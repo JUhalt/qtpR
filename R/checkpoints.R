@@ -67,5 +67,6 @@ qtp_compare <- function(estimate, se, predecessor, revised) {
   data.frame(estimate=estimate, predecessor=rep_len(predecessor,length(estimate)),
              revised=rep_len(revised,length(estimate)),
              absolute_error_gain=old$absolute_error-new$absolute_error,
+             squared_error_gain=old$signed_error^2-new$signed_error^2,
              log_lr_revised_vs_predecessor=new$log_lr-old$log_lr)
 }

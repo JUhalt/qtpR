@@ -87,3 +87,7 @@ The [TPB scoring data](inst/extdata/tpb.csv) contain the inputs and source ident
 The TPB file preserves the archived standard errors, including 12 estimates converted from Hedges' *g* whose interval widths remained on the original scale. The [methods audit](AUDIT.md) reports the sensitivity to transforming those endpoints and explains the treatment of founding estimates, missing years and overlapping samples. A high likelihood score can accompany a large prediction error; the [worked example](vignettes/getting-started.Rmd) shows how to inspect both.
 
 [Witte's original framework](https://doi.org/10.1027/2151-2604/a000606) · [Manuscript research materials](https://osf.io/ks8wp/)
+
+## Methodological validation
+
+The [study and results](studies/sim1-trajectory-labels/SUMMARY.md) examine how well HQ trajectories distinguish improving, stable, and worsening predictions. The [protocol](studies/sim1-trajectory-labels/PROTOCOL.md) records the generating models, cutoff choices, and independent criteria. Run the [base R analysis](studies/sim1-trajectory-labels/run.R) from the repository root. The [classification figure](studies/sim1-trajectory-labels/outputs/trajectory-recovery.png) compares the rules on the same simulated programs.

@@ -16,6 +16,7 @@ stopifnot(same$sampling["change_se"]==0, all(is.na(same$first_seen_summary)))
 stopifnot(qtp_checkpoint(a,ids[7:10],variances=v)$sampling["covariance"]==0,
           inherits(try(qtp_checkpoint(c(a,a),b),silent=TRUE),"try-error"))
 z <- qtp_compare(c(.4,.1),.1,.1,.4)
+stopifnot(isTRUE(all.equal(z$squared_error_gain,c(.09,-.09))))
 stopifnot(isTRUE(all.equal(z$log_lr_revised_vs_predecessor,c(4.5,-4.5))),
           isTRUE(all.equal(z$absolute_error_gain,c(.3,-.3))))
 d <- data.frame(source_id=c("A","B","C"),year=2010:2012,relation="r",estimate=.3,se=.1)
