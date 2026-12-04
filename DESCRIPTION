@@ -1,0 +1,11 @@
+Package: qtpR
+Type: Package
+Title: Evaluate Quantitative Commitments Across a Research Program
+Version: 0.0.1.9000
+Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "cre"))
+Description: Computes the point-prediction likelihood scores, normal prior
+    predictive Bayes factors, and period contributions used in the Quantifying
+    Theoretical Progress analysis. Supports explicit commitment and uncertainty
+    inputs and reports both raw and variance-scaled evidence scores.
+License: GPL-3
+Encoding: UTF-8
