@@ -1,77 +1,128 @@
 ---
-title: "Working with historical commitments"
+title: "Getting started with qtpR"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Working with historical commitments}
+  %\VignetteIndexEntry{Getting started with qtpR}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-A historical benchmark asks whether later studies recover an earlier quantitative commitment. In the TRA/TPB/RAA example, an effect is a correlation, and each row identifies the source and the relation the correlation describes.
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+```
 
-```{r setup}
+qtpR evaluates the quantitative commitments of a research program: the effect sizes a theory, or an earlier benchmark, says later studies should find. This vignette walks through one analysis on the bundled Theory of Reasoned Action / Theory of Planned Behavior / Reasoned Action Approach (TRA/TPB/RAA) data. It then shows how to set up your own data and how to compare theory revisions.
+
+## 1. Fit
+
+Each row of the data is one effect estimate (here a correlation from a meta-analysis), with the relation it describes, its publication year, its sampling standard error, and the commitment it is scored against.
+
+```{r fit}
 library(qtpR)
-effects <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-scores <- with(effects, qtp_score(estimate, se, delta, delta_se))
-annual <- qtp_periods(effects$year, scores$signed_scaled)
-qtp_table(subset(annual, year %in% c(1988, 1996, 2010)))
+tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
+fit <- qtp(tpb, founder = "provided")
+fit
 ```
 
-In 2010 the average signed score was negative. To see whether the decline came from one source, inspect the contributing records alongside their predicted values and errors.
+The warning lists issues worth reviewing before any interpretation:
 
-```{r observations}
-observations <- cbind(effects, scores)
-rows <- subset(observations, year == 2010 & !is.na(signed_scaled))
-head(rows[order(rows$signed_scaled), c("source_id", "relation", "estimate",
-                                        "delta", "absolute_error", "signed_scaled")])
+- **Retrodictions.** Rows published before their commitment can't test it.
+- **Thin relations.** Many relations have only one later source.
+- **Unchecked conversions.** Some effects were converted from Hedges' *g* and their SEs need checking.
+- **Repeated sources.** Some sources contribute several rows to one relation.
+
+`qtp_diagnostics()` gives the details per relation:
+
+```{r diagnostics}
+diag <- qtp_diagnostics(fit)
+head(diag[order(-diag$scored), c("relation", "founder_status", "scored", "scored_sources",
+                                 "later_sources", "tau", "repeated_source")])
 ```
 
-```{r annual, fig.width=7, fig.height=3.5, fig.alt="Annual signed contributions with a cross for the unscored 1996 period."}
-qtp_plot(annual)
+## 2. Summarize
+
+```{r summary}
+summary(fit)
 ```
 
-The historical series includes the founding observations. A stricter descriptive comparison keeps observations published after their anchor year. This also drops independent observations published in the same year. Later meta-analyses can share primary studies with earlier ones.
+The two blocks answer different questions.
 
-```{r holdout}
-later <- subset(observations, year > as.integer(anchor_year))
-c(rows = nrow(later), scored = sum(!is.na(later$signed_scaled)),
-  signed_TQ = sum(later$signed_scaled, na.rm = TRUE))
+**Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Here the benchmarks overpredict later effects (negative mean z). Fewer than the nominal 95% of effects fall inside their 95% predictive intervals. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
+
+**Evidence against zero** is Witte's theory quality (TQ). It sums, over scored rows, how much better the commitment did than a prediction of zero. It is large and positive here, as it is for almost any commitment of the right sign, so it should not be read as accuracy.
+
+## 3. Over time
+
+```{r trajectory}
+skill <- qtp_trajectory(fit)                    # log-score skill against the reference
+evidence <- qtp_trajectory(fit, "signed_scaled") # Witte's TQ
+tail(cbind(skill[c("year", "scored", "cumulative")], TQ = evidence$cumulative))
 ```
 
-For your own project, copy the installed `extdata/qtp-template.csv` sheet and fill in the source ID, relation, year, estimate and sampling SE. For supplied commitments, enter delta and its uncertainty on the same scale. Record the anchor ID and year in the provenance columns. An earliest-observation analysis can leave the supplied commitment fields blank. Record the source of each commitment and how you obtained each SE. A signed score of zero means the likelihood comparison stayed between the decision bounds. A missing score means the comparison could not be computed.
-## Repeated samples
-
-Consider six independent samples at a 2020 checkpoint. A review in 2026 retains four of them and adds four. Count only samples contributing the particular effect, and match multiple reports of one cohort to a common sample ID.
-
-```{r repeated-samples}
-a <- paste0("s", 1:6)
-b <- paste0("s", c(1, 3, 4, 5, 7:10))
-audit <- qtp_checkpoint(a, b)
-audit$counts
-audit$first_seen
+```{r plots, eval = has_ggplot2, fig.width = 7, fig.height = 4.5, fig.alt = "Cumulative log-score skill falling and cumulative TQ rising over the same years."}
+plot(fit, type = "accuracy")
+plot(fit, type = "evidence")
 ```
 
-The Jaccard overlap is 4/10. Half of the 2026 samples also appeared in 2020. Neither number supplies the sampling correlation without assumptions about the observations and their weights. For example, if each sample supplies an independent effect with sampling variance .04 and each checkpoint uses equal weights, the sampling correlation is about .577.
+Years whose included rows all lack a usable score are marked with a cross. By default the cumulative series skips them; `qtp_trajectory(fit, missing = "propagate")` stops the cumulative series at the first such year instead.
 
-```{r checkpoint-covariance}
-v <- setNames(rep(.04, 10), paste0("s", 1:10))
-qtp_checkpoint(a, b, variances = v)$sampling
+## 4. Sensitivity
+
+```{r sensitivity}
+s <- qtp_sensitivity(fit)
+s[s$alpha == .05, c("policy", "included", "mean_crps", "coverage_95", "skill_log",
+                    "signed_total", "bayes_total")]
 ```
 
-When the primary effects are available, supply the named vector as `effects` to recover the weighted summary of the newly seen studies. For a third or later checkpoint set `history` to the union of all preceding samples. A sample may return after skipping a review. Record the publication or collection date separately if temporal novelty matters. The full checkpoint describes the literature covered that year; the first-seen subset answers a distinct prediction question. The group of studies dropped between reviews also deserves inspection for changes in eligibility, domain or measurement.
+Scoring the founding estimates against themselves (`policy = "none"`) inflates TQ by more than half and makes the commitments look better calibrated.
 
-A change in the cumulative estimate has sampling variance equal to the sum of the two marginal variances minus twice their covariance. An average of the two estimates uses a positive covariance term. Ignoring overlap can therefore exaggerate precision for their average and understate precision for their difference. These formulas assume the same independent primary estimate for each shared ID and weights treated as fixed. For correlated effects from the same participants, retain an appropriate primary covariance matrix. Primary-study membership is unavailable in the distributed TPB scoring sheet; its empirical scores keep their descriptive interpretation.
+## 5. Your own data
 
-There is a concrete lead in the physical-activity literature. Hausenblas et al. (1997) list Godin and Gionet (1991) in their included-studies appendix. Hagger et al. (2002, Table 1) list the same electric-power-commission employee study (N = 444). This verifies reuse at the report level. Computing overlap for Attitude to Intention requires checking exactly which samples contributed that correlation in both reviews and extracting the complete eligible lists.
-
-## Theory revisions
-
-TRA, TPB and RAA motivate a comparison across versions. To compare two versions quantitatively, document the dated predictions and evaluate both on identical eligible observations after both predictions were fixed. An added construct can expand scope without changing the numerical prediction for a previously shared outcome. If the predecessor made no prediction, record the new coverage separately. The following numbers are illustrative.
-
-```{r revision-comparison}
-qtp_compare(estimate = c(.32,.20), se = c(.06,.07),
-            predecessor = .20, revised = .30)
+```{r template}
+names(qtp_template())
 ```
 
-The comparison reports reduction in absolute error and row-level log likelihood gain. These can be examined by relation and sample. Summing gains across repeated participants would require a dependence model.
+Write the template with `qtp_template("my-effects.csv")`, fill in one row per effect, and read it back with `qtp_read()`. The fields depend on the kind of commitment:
 
+- **Theory-derived prediction.** Set `anchor_type = "theory_derived"` and record the derivation in `anchor_rationale`.
+- **Benchmark taken from a study in the data.** Set `anchor_id` to that study's `source_id` so it is held out.
+- **Commitment fixed at a known date.** Set `anchor_year`, so that earlier studies are not counted as tests.
+
+```{r own-data}
+mine <- data.frame(
+  source_id = c("Smith2015", "Lee2017", "Kim2019", "Diaz2021", "Ono2023"),
+  relation = "attitude_to_intention", year = c(2015, 2017, 2019, 2021, 2023),
+  estimate = c(.41, .36, .44, .38, .40), se = c(.04, .05, .03, .04, .05),
+  delta = .45, delta_se = .03, anchor_type = "theory_derived", anchor_year = 2014)
+summary(qtp(mine, founder = "provided", tau = .05))
+```
+
+With a single relation, `tau` cannot be estimated reliably, so it is supplied here. With `founder = "earliest"`, qtpR instead uses the first estimate of each relation as its benchmark and pools tied first-year estimates.
+
+## 6. Theory revisions
+
+A revision is progressive in the predictive sense if the revised commitment predicts new samples better than its predecessor did. Score both on the same observations collected after both were fixed:
+
+```{r revision}
+rev <- qtp_compare(estimate = c(.32, .20, .29, .35), se = c(.06, .07, .05, .05),
+                   predecessor = .20, revised = .30, tau = .05,
+                   cluster = c("A", "B", "C", "C"))
+summary(rev)
+```
+
+The `cluster` argument groups observations from the same sample or source, so their gains are not counted as independent.
+
+## 7. Repeated samples
+
+Successive meta-analyses reuse samples. Suppose a 2020 review includes six samples and a 2026 review keeps four of them and adds four:
+
+```{r checkpoints}
+earlier <- paste0("s", 1:6)
+later <- paste0("s", c(1, 3, 4, 5, 7:10))
+cp <- qtp_checkpoint(earlier, later, variances = setNames(rep(.04, 10), paste0("s", 1:10)))
+cp$first_seen
+cp$sampling
+```
+
+The two pooled estimates share samples, so they are correlated (about .58 here). Ignoring that overstates the precision of their average and understates the precision of their difference. Only the first-seen samples are new tests of a prediction made at the first checkpoint. For a third or later review, pass the union of all earlier samples as `history`.

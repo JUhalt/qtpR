@@ -1,13 +1,28 @@
 Package: qtpR
 Type: Package
-Title: Evaluate Quantitative Commitments Across a Research Program
-Version: 0.0.1.9004
-Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "cre"))
-Description: Computes the point-prediction likelihood scores, normal prior
-    predictive Bayes factors, and period contributions used in the Quantifying
-    Theoretical Progress analysis. Supports explicit commitment and uncertainty
-    inputs and reports both raw and variance-scaled evidence scores.
+Title: Evaluate the Quantitative Commitments of Research Programs
+Version: 0.0.1.9005
+Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "cre"),
+    comment = c(ORCID = "0000-0003-1455-8737"))
+Description: Scores the quantitative commitments of a research program
+    against later evidence. Prediction accuracy is assessed with proper
+    scoring rules (CRPS, log score, interval coverage) whose predictive
+    distributions include sampling error, commitment uncertainty and
+    between-study heterogeneity, and commitments are compared with a
+    prequential cumulative meta-analysis and with their own revisions.
+    Also computes the hypothesis-quality and theory-quality scores of
+    Witte (2025) <doi:10.1027/2151-2604/a000606>, a signed variant and an
+    informed Bayes factor, which measure support for a commitment over a
+    zero effect, together with founder holdout rules, sample-overlap
+    checkpoints and diagnostics.
 License: GPL-3
-Suggests: ggplot2, knitr, rmarkdown
+URL: https://github.com/JUhalt/qtpR
+BugReports: https://github.com/JUhalt/qtpR/issues
+Depends: R (>= 4.0.0)
+Imports: stats, utils
+Suggests: ggplot2, knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/testthat/edition: 3
 Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

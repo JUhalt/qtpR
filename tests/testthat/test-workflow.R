@@ -1,0 +1,47 @@
+test_that("bundled data and template are read", {
+  x <- tpb_data()
+  expect_identical(nrow(x), 519L)
+  expect_identical(length(unique(x$source_id)), 60L)
+  expect_identical(nrow(qtp_read(system.file("extdata", "qtp-template.csv", package = "qtpR"))), 0L)
+  expect_true(all(c("source_id", "delta", "primary_studies") %in% names(qtp_template())))
+  path <- tempfile(fileext = ".csv")
+  qtp_template(path)
+  expect_error(qtp_template(path), "exists")
+  unlink(path)
+  for (name in c("itt_meta.csv", "ch_meta.csv"))
+    expect_gt(nrow(utils::read.csv(system.file("extdata", name, package = "qtpR"))), 0L)
+})
+
+test_that("Excel's Windows-1252 CSVs keep every row and accent", {
+  path <- tempfile(fileext = ".csv")
+  text <- "source_id,relation,year,estimate,se\nM\u00fcller2001,r,2001,.3,.05\nG\u00f6tz2002,r,2002,.31,.05\nB2003,r,2003,.29,.05\n"
+  writeBin(iconv(text, "UTF-8", "windows-1252", toRaw = TRUE)[[1]], path)
+  expect_message(x <- qtp_read(path), "Windows-1252")
+  expect_identical(nrow(x), 3L)
+  expect_identical(x$source_id[1], "M\u00fcller2001")
+  unlink(path)
+})
+
+test_that("semicolon CSVs, blank cells and missing optional columns are handled", {
+  path <- tempfile(fileext = ".csv")
+  writeLines(c("source_id;relation;year;estimate;se", "A;r;2001;0,3;0,05", "B;r;2002; ;0,05", ";;;;"), path)
+  x <- qtp_read(path)
+  expect_identical(nrow(x), 2L)
+  expect_equal(x$estimate, c(.3, NA))
+  expect_true(all(is.na(x$delta)))
+  writeLines(c("source_id,relation,year,estimate,se", "a,b,2020,wrong,.1"), path)
+  expect_error(qtp_read(path), "non-numeric value 'wrong'")
+  writeLines(c("source_id,relation,year,estimate", "a,b,2020,.1"), path)
+  expect_error(qtp_read(path), "Missing column")
+  unlink(path)
+})
+
+test_that("period plots and tables are produced", {
+  x <- tpb_data()
+  p <- qtp_periods(x$year, qtp_score(x$estimate, x$se, x$delta, x$delta_se)$signed_scaled)
+  expect_equal(round(sum(p$total, na.rm = TRUE), 5), 32.06845)
+  expect_true(is.na(p$total[p$year == 1996]))
+  expect_s3_class(qtp_table(p), "knitr_kable")
+  skip_if_not_installed("ggplot2")
+  expect_length(ggplot2::ggplot_build(qtp_plot(p))$data, 3L)
+})

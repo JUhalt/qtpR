@@ -4,7 +4,7 @@ out <- commandArgs(TRUE)
 out <- if(length(out)) out[1] else file.path(root,"outputs")
 dir.create(out,showWarnings=FALSE,recursive=TRUE)
 RNGkind("Mersenne-Twister","Inversion","Rejection")
-source("R/qtp.R"); source("R/checkpoints.R")
+source("R/qtp.R"); source("R/accuracy.R"); source("R/checkpoints.R")
 source(file.path(root,"pilot.R")); source(file.path(root,"validation.R"))
 stopifnot(all.equal(h <- qtp_score(.5,.1,.5,0)$signed_scaled,.125),
           isTRUE(all.equal(qtp_score(.5,.1,.5,0)$log_bf,12.5)))

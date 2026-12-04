@@ -1,162 +1,184 @@
-# qtpR · Quantifying Theoretical Progress in R
+# qtpR · Evaluating the quantitative commitments of research programs
 
-How well does a theory’s numerical prediction hold up in the next study? **qtpR** scores a predicted effect against a null effect of zero, measures how far the observation falls from the prediction, and tracks both quantities across a research program.
+A research program commits to numbers: attitudes should correlate about .45 with intentions, an intervention should move behaviour by about a fifth of a standard deviation. **qtpR** asks how well those commitments anticipate the evidence that follows, and whether revisions improve them.
 
-The worked example follows the Theory of Reasoned Action, Theory of Planned Behavior, and Reasoned Action Approach (TRA/TPB/RAA). Each relation has its own historical benchmark. You can also supply a value derived from a theory or fixed before a new study.
+It reports two families of scores that answer different questions:
 
-[Quick start](#quick-start) · [Scoring formulas](#scoring-formulas) · [Choosing a starting point](#choosing-a-starting-point) · [Use your own data](#use-your-own-data) · [Repeated samples and theory revisions](#repeated-samples-and-theory-revisions) · [Data and validation](#data-and-validation)
+| Question | Scores | Use for |
+|---|---|---|
+| How accurate was the commitment, and did it beat simply pooling the evidence available at the time? | Proper scoring rules (CRPS, log score), calibration (standardized error, interval coverage), skill against a running meta-analysis, paired comparisons of revisions | Appraising predictions and theory revisions |
+| Does the evidence favour the commitment over an effect of zero? | Witte's hypothesis quality (HQ) and theory quality (TQ), a signed variant, an informed Bayes factor | Reproducing earlier HQ/TQ analyses |
 
-## Quick start
+The second family is **not** a measure of accuracy or progress (see [why](#why-evidence-against-zero-is-not-accuracy)).
 
-Install the development package from an R session authenticated to this private repository. The installation includes the plotting and table packages and builds the worked vignette.
+[Install](#install) · [Quick start](#quick-start) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Your own data](#use-your-own-data) · [Revisions and repeated samples](#theory-revisions-and-repeated-samples) · [Status](#status-and-validation)
+
+## Install
 
 ```r
-# Run once if needed: install.packages("remotes")
+# install.packages("remotes")
 remotes::install_github("JUhalt/qtpR", dependencies = TRUE, build_vignettes = TRUE)
 ```
 
-Start with the supplied benchmark. This example holds out every observation from its own founding source.
+While the repository is private, installation needs a GitHub personal access token with access to it (set `GITHUB_PAT`).
+
+## Quick start
+
+The bundled example holds 519 effects from 60 meta-analyses of the Theory of Reasoned Action, Theory of Planned Behavior and Reasoned Action Approach (1988–2025). Each relation's commitment is a historical benchmark: the first meta-analytic estimate of that relation.
 
 ```r
 library(qtpR)
 
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-fit <- qtp(tpb, founder = "provided", exclude_founders = TRUE, framework = "both")
-
-summary(fit)                    # Counts, evidence totals, and mean absolute error
-head(diagnostics(fit))          # Inspect individual relations
-plot(fit, type = "calibration") # Observed effects against their predictions
+fit <- qtp(tpb, founder = "provided")   # warns about issues to review
+summary(fit)
 ```
 
-The fit retains **375** eligible rows. **341** have enough information for signed HQ, giving a variance-scaled signed total of **20.113**. Expect diagnostic warnings on these historical data, including relations with few later sources and converted effects that need their standard errors reviewed.
+```text
+Program summary (founder = 'provided', holdout = 'source')
+369 scored rows from 56 sources; commitments: historical
 
-![Observed correlations plotted against the historical prediction for each relation in the archived benchmark. The diagonal marks exact agreement.](figures/tpb-calibration.png)
+Prediction accuracy (341 rows)
+  mean absolute error 0.184   mean CRPS 0.145   95% coverage 0.730
+  mean z -0.710 (bias)   mean z^2 3.353 (about 1 if calibrated)
+  skill vs cumulative meta-analysis of earlier years (339 rows; positive favours the commitments):
+    log score -1.118 (SE 0.103)   CRPS -0.061 (SE 0.004)
 
-### How much does the founder policy matter?
+Evidence against zero (Witte HQ/TQ; not a measure of accuracy)
+  signed TQ 20.113 over 341 rows
+  Bayesian TQ 23.828 over 341 rows
+```
+
+By default, rows from a commitment's own source, rows whose source cannot be determined, and rows published before the commitment are held out (150 of 519 here). The founding benchmarks overpredict later effects (mean z = −0.71). Only 73% of later effects fall inside their 95% predictive intervals, even after allowing for between-study heterogeneity. They also predict later evidence worse than a meta-analysis of the studies published before each observation. Meanwhile their evidence-against-zero TQ keeps rising:
 
 ```r
-subset(sensitivity(fit), alpha == .05 & beta == .05)
+plot(fit, type = "accuracy")   # cumulative skill against the running meta-analysis
+plot(fit, type = "evidence")   # Witte's cumulative TQ
 ```
 
-| Observations included | Eligible | Scored | Signed TQ | Bayesian TQ |
-|---|---:|---:|---:|---:|
-| All observations, including the founding sources | 519 | 478 | 32.068 | 35.897 |
-| Different source from the founder | 375 | 341 | 20.113 | 23.828 |
-| Different source, published after the founding year | 367 | 339 | 19.913 | 23.596 |
+![Cumulative log-score skill of the TPB benchmarks against a running meta-analysis, falling over time](figures/tpb-accuracy.png)
 
-TQ here is the sum of variance-scaled scores. The first row reproduces the historical manuscript calculation. The third row also drops different sources published in the same year as the founder. Even a later publication can reuse earlier participants.
+![Cumulative evidence-against-zero TQ for the same rows, rising over time](figures/tpb-evidence.png)
+
+`qtp_diagnostics(fit)` lists, per relation, how its commitment was resolved, how many independent later sources it has, its heterogeneity, converted effect sizes and shared sources. `qtp_trajectory(fit, score)` gives any score by year. `qtp_sensitivity(fit)` repeats the summary under each holdout policy and Wald threshold:
+
+| Holdout policy | Scored rows | Signed TQ | Bayesian TQ | Mean CRPS | 95% coverage |
+|---|---:|---:|---:|---:|---:|
+| `"none"` (founders scored against themselves) | 478 | 32.068 | 35.897 | .112 | .81 |
+| `"source"` (default) | 341 | 20.113 | 23.828 | .145 | .73 |
+| `"later"` (published after the commitment's year) | 339 | 19.913 | 23.596 | .145 | .73 |
+
+The first row reproduces the TQ of the original manuscript analysis. More than a third of that TQ (11.96 of 32.07) comes from founding estimates scored against themselves.
+
+## Why evidence against zero is not accuracy
+
+Outside its inconclusive zone, the variance-scaled signed HQ of an observation `y` against commitment `δ` is exactly
+
+```text
+s² × log LR = y²/2 − (y − δ)²/2
+```
+
+That is half the reduction in squared error achieved by `δ` relative to a forecaster that always predicts zero. Any commitment of the right sign that beats "zero" earns credit, and observations that overshoot the commitment earn more:
+
+```r
+qtp_score(estimate = c(.30, .60), se = .05, delta = .30)[c("signed_scaled", "absolute_error")]
+qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)[c("z", "crps", "covered_95")]
+```
+
+| Observed | Scaled signed HQ | Absolute error | CRPS | Inside 95% interval |
+|---:|---:|---:|---:|:---:|
+| .30 | .045 | .00 | .026 | yes |
+| .60 | .135 | .30 | .237 | no |
+
+Summed over a literature, TQ also grows with publication volume, and it cannot tell a program whose predictions improve from one whose predictions deteriorate. On the TPB rows above, a "know-nothing" commitment of .25 for every relation earns a higher signed TQ (22.75) than the real benchmarks (20.11). The accuracy scores do not have these problems.
 
 ## Scoring formulas
 
-The scores use three inputs on the same effect scale: the observation `y`, its positive sampling standard error `s`, and the predicted effect `δ` (`delta` in R). All logs are natural logs.
+All scores use the observation `y`, its sampling standard error `s`, the commitment `δ` (`delta`) and its uncertainty `u` (`delta_se`), on one effect scale. Logs are natural.
 
-### Original and signed hypothesis quality (HQ)
+**Prediction accuracy** (`qtp_accuracy()`). A commitment is a forecast of the next observed effect. Its predictive distribution is `N(δ, σ²)` with `σ² = s² + u² + τ²`, where `τ` is the between-study SD of true effects (`qtp_tau()`; by default estimated per relation). Scores:
 
-Compare two normal models for the same observation. One predicts `δ` and the other predicts zero. Their log likelihood ratio is
+- **CRPS:** in effect-size units, lower is better; it equals the absolute error when `σ` is zero.
+- **Log score:** `log φ(y; δ, σ)`, higher is better.
+- **Standardized error:** `z = (y − δ)/σ`, with mean near 0 and mean square near 1 when calibrated.
+- **Coverage:** of the 50/80/95% predictive intervals.
+
+With `reference = "cumulative"` each observation is also forecast by a random-effects meta-analysis of all rows of its relation from earlier years. **Skill** is the difference in log score or CRPS, positive when the commitment wins. Its mean has a standard error clustered by source, and its cumulative sum over years (`plot(fit)`) is a prequential log Bayes factor of the commitments against the reference.
+
+**Evidence against zero** (`qtp_score()`). The log likelihood ratio of `N(δ, s²)` against `N(0, s²)` is
 
 ```text
 L = [y² − (y − δ)²] / (2s²)
 ```
 
-The two decision bounds are `U = log((1 − β) / α)` and `D = log(β / (1 − α))`. With the defaults `α = β = .05`, they are approximately +2.944 and −2.944.
-
-| Function | Returned score |
-|---|---|
-| `hq_original()` | Keep L when L ≥ U. Return zero otherwise. |
-| `hq_signed()` | Keep L when L ≥ U or L ≤ D. Return zero between the bounds. |
-
-A negative signed HQ favors zero over the prediction. A zero signed HQ means the observation crossed neither bound. A missing score means required input was unavailable.
-
-### Informed Bayesian HQ
-
-How much uncertainty surrounds the prediction itself? Supply `u` (`delta_se` in R), the standard deviation of a normal prior centered on `δ`. The predicted observation then has variance `v = s² + u²`. Under the point null, its variance is `s²`. The function `hq_bayes()` compares the predictive densities at the observed value and returns their **log Bayes factor**.
-
-```text
-v = s² + u²
-
-log(BF₁₀) = ½ × [log(s² / v) + y² / s² − (y − δ)² / v]
-```
-
-A positive value favors the informed prediction over zero. For example, an observed correlation of .30 with SE .10 gives the following result for a prediction of .20 with prior SD .10:
+Its Wald bounds are `U = log((1 − β)/α)` and `D = log(β/(1 − α))`, which are ±2.944 at the default `α = β = .05`. `hq_original()` keeps `L ≥ U`, and `hq_signed()` also keeps `L ≤ D`; otherwise the score is zero. `hq_bayes()` is the log Bayes factor of `N(δ, s² + u²)` against `N(0, s²)`:
 
 ```r
-hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)
-# 3.903426 on the natural-log scale
+hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)   # 3.903426
 ```
 
-Set `u = 0` for a point prediction, in which case the log Bayes factor equals L. Leave `u` missing when the prior width is unknown.
+A wide `u` lets the Bayes factor favour `δ` even when `y` is closer to zero than to `δ`; such rows are flagged in `bf_misleading`. TQ sums `s²`-scaled scores. The scaled Bayesian sum is a descriptive index, not a Bayes factor.
 
-### Scaling, accumulation, and prediction error
+## Commitments and holdout
 
-Multiply each row’s score by its sampling variance, `s²`, to obtain its scaled contribution. A period’s TQ sums those contributions over its scorable rows. Read the total alongside its row count and mean contribution, since the total also reflects publication volume. Bayesian TQ sums **scaled** log Bayes factors and has no direct interpretation as a joint Bayes factor.
+`founder` must be chosen explicitly:
 
-Consider a theory that predicts a correlation of .30. What happens if a study observes twice that value?
+- **`founder = "provided"`** scores the `delta` column. Record where each commitment came from:
+  - **`anchor_type`:** `theory_derived` (a formal model implies the value), `prospective_empirical` (fixed before the evaluation data), `historical` (a retrospective benchmark) or `unspecified`.
+  - **`anchor_id`:** the source it came from. Use the row's own `source_id` when that source is in the data, or a distinct ID such as `external` otherwise. Theory-derived commitments without an `anchor_id` are treated as external, and unmatched IDs trigger a spelling check.
+  - **`anchor_year`:** the year the commitment was fixed.
+- **`founder = "earliest"`** uses the first estimate of each relation in the data. Tied earliest estimates from different sources are pooled (`ties = "pool"`) or dropped (`ties = "drop"`). The earliest estimate in a spreadsheet is an empirical benchmark, not a theoretical prediction, and not necessarily the earliest in the literature.
 
-```r
-example_scores <- qtp_score(estimate = c(.30, .60), se = .05, delta = .30)
-example_scores[c("signed_scaled", "absolute_error")]
-```
+`holdout = "source"` (default) scores only rows from other sources that do not predate the commitment. `"later"` also drops rows from the commitment's own year. `"none"` scores everything, including founders against themselves.
 
-| Observed correlation | Scaled signed HQ | Absolute prediction error |
-|---:|---:|---:|
-| .30 | .045 | .00 |
-| .60 | .135 | .30 |
-
-The second observation favors .30 over zero more strongly, even though the theory missed it by .30. This is why qtpR reports prediction error alongside HQ. Signed error is `y − δ` and absolute error is `abs(y − δ)`.
-
-## Choosing a starting point
-
-Suppose a theory says attitudes should predict intentions. The first primary study reports a correlation of .15, and a later meta-analysis reports .30. Those numbers give you two different historical questions. How well did the first study anticipate subsequent observations? How well did the pooled estimate anticipate evidence collected after the review? If the theory specified only a positive association, both numerical values came from data.
-
-| Starting point | What a later comparison can tell you |
-|---|---|
-| A numerical prediction derived from the theory | How closely later observations match the magnitude the theory specified. Record the derivation and date. |
-| An early primary study | How well that study’s estimate generalizes to later samples. Retain its sampling uncertainty. |
-| A dated meta-analysis | How well the pooled estimate predicts subsequent evidence for the same relation and population. Record which samples supplied the estimate. |
-| A dated theory revision | Whether the revised prediction improves on the predecessor when both are scored on the same eligible outcomes. |
-
-The TPB example starts with meta-analyses because those are the records in its scoring sheet. In `founder = "earliest"`, *earliest* means the first eligible estimate **in the supplied data for that relation**. An earlier primary study may exist outside the sheet. A pooled estimate can be more precise, but that precision alone cannot establish that the theory committed to its value.
-
-To compare starting points fairly, fix each prediction, then score both on the same observations collected after the later benchmark was set. Exclude samples used to form either estimate. In the example above, studies already pooled into the .30 estimate cannot supply an independent test of it. Use `founder = "provided"` for dated commitments and `qtp_compare()` for paired predictions. The founder policies in `sensitivity(fit)` change which observations are scored against the existing commitment. Trying a different founding value requires supplying that value or fitting a new anchor.
+To compare starting points fairly, fix each commitment, then score them on the same observations collected after both were set. Exclude samples used to form either estimate.
 
 ## Use your own data
 
-Open the [blank CSV template](inst/extdata/qtp-template.csv) in Excel or LibreOffice Calc. Use one row per effect estimate and save as comma-separated UTF-8. The template can live anywhere on your computer.
+```r
+qtp_template("my-effects.csv")          # write the blank template, fill it in, save as CSV
+my_effects <- qtp_read("my-effects.csv")
+my_fit <- qtp(my_effects, founder = "provided")
+summary(my_fit)
+qtp_diagnostics(my_fit)
+```
+
+`qtp_read()` accepts Excel's default Windows encoding, semicolon-separated files with decimal commas, and blank cells. It needs one row per effect estimate:
 
 | Columns | What to record |
 |---|---|
-| `source_id`, `relation`, `year` | Stable study or meta-analysis ID, relationship tested, and publication year |
-| `estimate`, `se` | Effect and positive sampling standard error on the same scale |
-| `delta`, `delta_se` | Supplied numerical prediction and its prior SD. Keep these column headers even when the values are blank. |
-| `anchor_type`, `anchor_id`, `anchor_year` | Origin of the commitment, its source ID, and the year it was fixed |
-| `theory_version`, `anchor_rationale` | Theory version and how the numerical commitment was chosen |
+| `source_id`, `relation`, `year` | Stable study or meta-analysis ID, relationship tested, publication year (required) |
+| `estimate`, `se` | Effect and positive sampling standard error on one scale (required) |
+| `delta`, `delta_se` | Commitment and its uncertainty (for `founder = "provided"`) |
+| `anchor_type`, `anchor_id`, `anchor_year` | Origin, source and year of the commitment |
+| `theory_version`, `anchor_rationale` | Version of the theory and how the value was chosen. `qtp_aggregate(fit, by = "theory_version")` summarizes by version |
+| `primary_studies`, `metric` | Semicolon-separated primary-study IDs (for overlap checks) and effect metric |
 
-Choose `founder = "provided"` for a supplied commitment. Record its origin as `theory_derived`, `prospective_empirical`, or `historical`. To exclude a founding source, give it the same ID it has in `source_id`. For a prediction external to the dataset, give it its own distinct ID. Unknown anchor identities are excluded by the source-holdout policy.
+Column names can be mapped: `qtp(d, founder = "provided", effect = "r", se = "r_se", source = "study")`.
 
-Choose `founder = "earliest"` to take the earliest scorable estimate for each relation as its benchmark. This mode fills in the commitment from the data. Tied earliest candidates require an explicit choice. After filling in the sheet, the analysis is:
+## Theory revisions and repeated samples
+
+**Revisions.** `qtp_compare()` scores a predecessor and a revised commitment on the same observations, which should be collected after both were fixed. `summary()` averages the gains with clustered standard errors:
 
 ```r
-my_effects <- qtp_read("my-effects.csv")
-my_fit <- qtp(my_effects, founder = "earliest")
-summary(my_fit)
+rev <- qtp_compare(estimate = c(.32, .20), se = c(.06, .07),
+                   predecessor = .20, revised = .30, tau = .05)
+summary(rev)
 ```
 
-## Repeated samples and theory revisions
-
-Suppose a 2020 review includes six samples. A 2026 review retains four, drops two, and adds four. Use IDs for samples that contributed to the **specific relation** being scored. Multiple articles about the same cohort may need the same sample ID.
+**Repeated samples.** Successive meta-analyses reuse samples. `qtp_checkpoint()` lists shared, added and first-seen samples, the sampling covariance between two pooled estimates, and the estimate from samples never seen before:
 
 ```r
 earlier <- paste0("s", 1:6)
 later <- paste0("s", c(1, 3, 4, 5, 7:10))
-checkpoint <- qtp_checkpoint(earlier, later)
-checkpoint$first_seen  # s7, s8, s9, s10
+qtp_checkpoint(earlier, later)$first_seen   # s7, s8, s9, s10
 ```
 
-Half of the later review’s samples were reused. With primary effects, sampling variances, and fixed weights, `qtp_checkpoint()` also computes sampling covariance and a fresh-sample estimate. For a third or later review, pass the union of earlier sample IDs as `history`. To test a revision, use `qtp_compare()` to score the old and revised predictions on the same held-out observations. [Worked checkpoint and revision examples](vignettes/getting-started.Rmd#repeated-samples)
+The vignette (`vignette("getting-started", package = "qtpR")`) walks through these steps.
 
-## Data and validation
+## Status and validation
 
-- **Empirical benchmark.** The [TPB scoring sheet](inst/extdata/tpb.csv) retains the archived SEs. Twelve effects converted from Hedges’ *g* retained interval widths on the original scale. The [methods audit](AUDIT.md) reports what changes when the interval endpoints are transformed. The [integrated threat](inst/extdata/itt_meta.csv) and [intergroup contact](inst/extdata/ch_meta.csv) extractions retain their original schemas and can be opened with `read.csv()`.
-- **Annual evidence.** The [annual benchmark figure](figures/tpb-annual.png) distinguishes a year with five unscorable rows (1996) from a year with negative net evidence (2010). The [R Markdown vignette](vignettes/getting-started.Rmd) reproduces the table and plot.
-- **Methodological validation.** In the 256-condition simulation, the cumulative nondecrease rule called 61.0% of programs with worsening predictions consistently progressive. qtpR therefore exposes the underlying scores and diagnostics. The trajectory labels remain research hypotheses. [Protocol](studies/sim1-trajectory-labels/PROTOCOL.md) · [R code](studies/sim1-trajectory-labels/run.R) · [Study results](studies/sim1-trajectory-labels/SUMMARY.md) · [Classification figure](studies/sim1-trajectory-labels/outputs/trajectory-recovery.png)
-- **Sources.** [Witte’s original HQ framework](https://doi.org/10.1027/2151-2604/a000606) · [Manuscript research materials on OSF](https://osf.io/ks8wp/)
+- **Validated arithmetic.** The HQ, signed HQ and Bayes scores reproduce the original analysis scripts to 1e-10 on the archived TPB table (`studies/sim1-trajectory-labels/audit.R`, `tools/reproduce.R`). The accuracy scores are standard proper scoring rules and are tested against closed forms and numerical integration.
+- **Trajectory labels are not validated.** In the 256-condition simulation in [`studies/sim1-trajectory-labels`](studies/sim1-trajectory-labels/PROTOCOL.md), a rule labelling programs "consistently progressive" when cumulative TQ never decreases did so for 61.0% of programs whose predictions worsened. qtpR therefore reports scores and diagnostics, not verdicts.
+- **Data.** In the [TPB scoring sheet](inst/extdata/tpb.csv), twelve effects converted from Hedges' *g* keep interval widths from the original scale; see the [methods audit](AUDIT.md). The bundled [integrated threat](inst/extdata/itt_meta.csv) and [intergroup contact](inst/extdata/ch_meta.csv) extractions keep their original layouts and are not yet in qtpR's format.
+- **Sources.** [Witte (2025)](https://doi.org/10.1027/2151-2604/a000606) · [Witte & Zenker (2017)](https://doi.org/10.3389/fpsyg.2017.01847) · [Gneiting & Raftery (2007) on proper scoring rules](https://doi.org/10.1198/016214506000001437) · [Project materials on OSF](https://osf.io/ks8wp/)
