@@ -1,0 +1,41 @@
+---
+title: "Working with historical commitments"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Working with historical commitments}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+A historical benchmark asks whether later studies recover an earlier quantitative commitment. In the TRA/TPB/RAA example, an effect is a correlation, and each row identifies the source and the relation the correlation describes.
+
+```{r setup}
+library(qtpR)
+effects <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
+scores <- with(effects, qtp_score(estimate, se, delta, delta_se))
+annual <- qtp_periods(effects$year, scores$signed_scaled)
+qtp_table(subset(annual, year %in% c(1988, 1996, 2010)))
+```
+
+In 2010 the average signed score was negative. To see whether the decline came from one source, inspect the contributing records alongside their predicted values and errors.
+
+```{r observations}
+observations <- cbind(effects, scores)
+rows <- subset(observations, year == 2010 & !is.na(signed_scaled))
+head(rows[order(rows$signed_scaled), c("source_id", "relation", "estimate",
+                                        "delta", "absolute_error", "signed_scaled")])
+```
+
+```{r annual, fig.width=7, fig.height=3.5, fig.alt="Annual signed contributions with a cross for the unscored 1996 period."}
+qtp_plot(annual)
+```
+
+The historical series includes the founding observations. A stricter descriptive comparison keeps observations published after their anchor year. This also drops independent observations published in the same year. Later meta-analyses can share primary studies with earlier ones.
+
+```{r holdout}
+later <- subset(observations, year > as.integer(anchor_year))
+c(rows = nrow(later), scored = sum(!is.na(later$signed_scaled)),
+  signed_TQ = sum(later$signed_scaled, na.rm = TRUE))
+```
+
+For your own project, copy the installed `extdata/qtp-template.csv` sheet and fill in the seven columns. Record the source of each commitment and how you obtained each SE. A signed score of zero means the likelihood comparison stayed between the decision bounds. A missing score means the comparison could not be computed.

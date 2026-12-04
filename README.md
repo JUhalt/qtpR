@@ -1,25 +1,59 @@
 # qtpR
 
-Estimate how much more closely an observed effect agrees with a specified quantitative commitment than with zero. Inspect the prediction errors and the contribution of each period to the research-program total.
+How well does a published effect hold up as a quantitative prediction for the next study? **qtpR** compares an observed estimate with two commitments: a specified effect and a null effect of zero. It reports the likelihood evidence alongside the size and direction of the prediction error.
 
-Development prototype for Joshua Uhalt's *Quantifying Theoretical Progress*. The empirical benchmark uses the TRA/TPB/RAA analysis. The scoring functions also work with commitments supplied prospectively by a researcher.
+The package grew out of Joshua Uhalt's analysis of the Theory of Reasoned Action, Theory of Planned Behavior, and Reasoned Action Approach (TRA/TPB/RAA). In that application the first eligible meta-analytic estimate for each relation supplied a historical benchmark. A researcher with a prospectively specified prediction can enter it directly.
+
+## Try the published-effect benchmark
+
+Install the development version with `remotes::install_github("JUhalt/qtpR", dependencies = TRUE, build_vignettes = TRUE)`. Access to the private repository requires an authenticated GitHub account with permission to read it.
 
 ```r
 library(qtpR)
-scores <- qtp_score(estimate = c(.30, .00, .15), se = .05,
-                    delta = .30, delta_se = .04)
-scores[c("hq_signed", "log_bf", "absolute_error")]
-qtp_periods(c(2020, 2021, 2021), scores$signed_scaled)
+
+effects <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
+scores <- with(effects, qtp_score(estimate, se, delta, delta_se))
+annual <- qtp_periods(effects$year, scores$signed_scaled)
+
+qtp_table(subset(annual, year %in% c(1988, 1996, 2010)))
+qtp_plot(annual)
 ```
 
-The three signed HQ scores are 18, -18 and 0. In the third case the observation lies halfway between the point predictions and fits both equally well. A zero thresholded score can also arise when one prediction fits better but the evidence falls inside the decision bounds.
+| Year | Rows | Scored | Signed TQ | Mean per scored row |
+|---|---:|---:|---:|---:|
+| 1988 | 13 | 13 | 2.018 | 0.155 |
+| 1996 | 5 | 0 | — | — |
+| 2010 | 20 | 20 | −0.327 | −0.016 |
 
-Install a source archive with `install.packages("qtpR_0.0.1.9000.tar.gz", repos = NULL, type = "source")`. From a source checkout use `R CMD INSTALL .`.
+The five estimates from 1996 lack usable scores. The negative contribution in 2010 has a different meaning: the scores that year favored zero in aggregate. Across the full series, 478 of 519 rows contributed to a signed, variance-scaled TQ of 32.06845.
 
-## Empirical benchmark
+![Annual signed contributions in the TRA/TPB/RAA benchmark, showing missing scores in 1996 and a negative total in 2010.](figures/tpb-annual.png)
 
-Of 519 primary-tier rows from 60 meta-analyses, 478 supplied usable scores. The normalized signed and Bayesian sums across those rows were 32.06845 and 35.89686. Exact regression checks compare the original and signed HQ, the log Bayes factor, and the three scaled scores with the archived row-level columns. Run `Rscript tools/reproduce.R path/to/Data` from the source root using the accompanying manuscript data.
+A year can contribute more total evidence simply because it contains more estimates. Read the annual total alongside the mean and the number scored. When a whole observed period lacks scores, the strict cumulative column is missing from that point forward.
 
-Keep effect estimates, intervals, anchor predictions, and standard errors on a common scale. Choose an independent anchor for a predictive test. The caller supplies the anchor explicitly. A large score can coincide with poor absolute calibration; comparing scores with prediction errors makes that visible.
+## Bring your own data
 
-[Methods audit and release milestones](AUDIT.md) � [Original framework](https://doi.org/10.1027/2151-2604/a000606) � [Author's research materials](https://osf.io/ks8wp/)
+Download the [blank CSV](inst/extdata/qtp-template.csv) or copy it from an installed package. Open it in Excel or LibreOffice Calc, enter one estimate per row, and save as **UTF-8 CSV** with comma separators. Files can live anywhere on your computer.
+
+```r
+file.copy(system.file("extdata", "qtp-template.csv", package = "qtpR"), "my-effects.csv")
+# Fill in the sheet, save it, then:
+my_effects <- qtp_read("my-effects.csv")
+```
+
+| Column | What to enter |
+|---|---|
+| `source_id`, `relation` | A stable study or meta-analysis ID and the relationship tested |
+| `year` | Publication year |
+| `estimate`, `se` | Observed effect and its positive standard error on the same scale |
+| `delta`, `delta_se` | Predicted effect and the standard deviation of its normal prior. Leave `delta_se` blank for likelihood-only scoring; zero specifies a point prior. |
+
+Add columns such as `anchor_source`, `anchor_year`, outcome, subgroup, or a primary-study identifier to preserve the extraction record. The importer retains them. If one study supplies both the anchor and the observation, flag that comparison before interpreting it as evidence of predictive performance.
+
+## Data and methods
+
+The [TPB scoring data](inst/extdata/tpb.csv) contain the inputs and source identifiers used in the manuscript benchmark. The [integrated threat](inst/extdata/itt_meta.csv) and [intergroup contact](inst/extdata/ch_meta.csv) sheets preserve the earlier extractions in their original schema. Read those with `read.csv()`, select comparable effects and document an anchor before scoring. Their relation definitions and effect metrics differ.
+
+The TPB file preserves the archived standard errors, including 12 estimates converted from Hedges' *g* whose interval widths remained on the original scale. The [methods audit](AUDIT.md) reports the sensitivity to transforming those endpoints and explains the treatment of founding estimates, missing years and overlapping samples. A high likelihood score can accompany a large prediction error; the [worked example](vignettes/getting-started.Rmd) shows how to inspect both.
+
+[Witte's original framework](https://doi.org/10.1027/2151-2604/a000606) · [Manuscript research materials](https://osf.io/ks8wp/)

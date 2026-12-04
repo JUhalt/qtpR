@@ -1,0 +1,15 @@
+# Run from the repository root with the manuscript Data directory as the argument.
+d <- commandArgs(trailingOnly = TRUE)
+stopifnot(length(d) == 1L)
+out <- file.path("inst", "extdata")
+x <- read.csv(file.path(d, "tpb_meta_processed_v5.csv"), colClasses = "character")
+columns <- c(source_id="meta_id", relation="relation", year="year", estimate="effect_size",
+             se="se", delta="delta_theory", delta_se="delta_se", source="ref_short",
+             anchor_source="delta_source", anchor_year="delta_year", original_metric="effect_type_original")
+tpb <- x[unname(columns)]
+names(tpb) <- names(columns)
+utils::write.csv(tpb, file.path(out, "tpb.csv"), row.names=FALSE, na="", fileEncoding="UTF-8")
+for (name in c("itt_meta.csv", "ch_meta.csv")) {
+  ok <- file.copy(file.path(d, name), file.path(out, name), overwrite = TRUE)
+  if (!ok) stop("Could not copy ", name)
+}

@@ -1,0 +1,21 @@
+meta_id,ref_short,year,decade,theory_family,theory_version,domain,relation,effect_type,effect_size,k,N_effective,CI_lower,CI_upper,SE,core_relation,notes
+PettigrewTropp2006,Pettigrew & Tropp (2006),2006,2000s,CH,CH_direct,Mixed intergroup contexts,Contact_to_Prejudice,r,-0.215,713,250000,-0.22,-0.2,,TRUE,Foundational CH meta-analysis; 515 studies; random effects model
+PettigrewTropp2006,Pettigrew & Tropp (2006),2006,2000s,CH,CH_direct,Mixed intergroup contexts,Contact_to_Prejudice_experiments,r,-0.336,36,2947,-0.4,-0.27,,TRUE,Experimental studies only; stronger effect
+PettigrewTropp2006,Pettigrew & Tropp (2006),2006,2000s,CH,CH_direct,Mixed intergroup contexts,Contact_to_Prejudice_nochoice,r,-0.28,116,15133,-0.31,-0.25,,TRUE,No participant choice (rigorous design)
+PettigrewTropp2008,Pettigrew & Tropp (2008),2008,2000s,CH,CH_mediators,Intergroup bias,Contact_to_Anxiety,r,-0.29,60,13343,,,0.018,TRUE,Anxiety as mediator; random effects
+PettigrewTropp2008,Pettigrew & Tropp (2008),2008,2000s,CH,CH_mediators,Intergroup bias,Anxiety_to_Prejudice,r,0.37,60,13343,,,0.027,TRUE,Anxiety mediates contact-prejudice link
+PettigrewTropp2008,Pettigrew & Tropp (2008),2008,2000s,CH,CH_mediators,Intergroup bias,Contact_to_Knowledge,r,0.22,17,2543,,,0.048,FALSE,Knowledge as mediator; weaker effect
+PettigrewTropp2008,Pettigrew & Tropp (2008),2008,2000s,CH,CH_mediators,Intergroup bias,Knowledge_to_Prejudice,r,-0.14,17,2543,,,0.039,FALSE,Knowledge mediates weakly
+PettigrewTropp2008,Pettigrew & Tropp (2008),2008,2000s,CH,CH_mediators,Intergroup bias,Contact_to_Empathy,r,0.29,14,2369,,,0.044,TRUE,Empathy as mediator; estimated from SEM
+PettigrewTropp2008,Pettigrew & Tropp (2008),2008,2000s,CH,CH_mediators,Intergroup bias,Empathy_to_Prejudice,r,-0.28,14,2369,,,0.044,TRUE,Empathy mediates contact-prejudice link
+DaviesEtAl2011,Davies et al. (2011),2011,2010s,CH,CH_friendship,Cross-group friendship,Friendship_to_Prejudice,r,-0.26,135,57658,-0.28,-0.24,,TRUE,Cross-group friendship meta-analysis
+MilesCrisp2014,Miles & Crisp (2014),2014,2010s,CH,CH_imagined,Imagined contact,ImaginedContact_to_Prejudice,d,0.35,71,,,,,TRUE,Imagined contact; d=0.35 converts to r≈.17
+LemmerWagner2015,Lemmer & Wagner (2015),2015,2010s,CH,CH_intervention,Field interventions,ContactIntervention_to_Prejudice,d,0.33,123,11371,,,,TRUE,Field-based contact interventions; average d
+LemmerWagner2015,Lemmer & Wagner (2015),2015,2010s,CH,CH_intervention,Field interventions,ContactIntervention_to_Prejudice_delayed,d,0.26,25,1650,,,,TRUE,Delayed posttest (>1 month)
+Zhou2019,Zhou et al. (2019),2019,2010s,CH,CH_extended,Extended contact,ExtendedContact_to_Attitudes,r,0.25,115,47133,0.22,0.27,,TRUE,Extended contact hypothesis; 248 effect sizes
+Zhou2019,Zhou et al. (2019),2019,2010s,CH,CH_extended,Extended contact,ExtendedContact_to_Attitudes_partial,r,0.17,115,47133,0.14,0.19,,TRUE,Controlling for direct friendship
+Banas2020,Banas et al. (2020),2020,2020s,CH,CH_mediated,Mediated contact,MediaContact_pos_to_Prejudice,r,-0.23,,,,-0.29,-0.17,TRUE,Positive mediated contact reduces prejudice
+Banas2020,Banas et al. (2020),2020,2020s,CH,CH_mediated,Mediated contact,MediaContact_neg_to_Prejudice,r,0.31,,,,0.24,0.38,TRUE,Negative mediated contact increases prejudice
+Paluck2019,Paluck Green & Green (2019),2019,2010s,CH,CH_intervention,RCT interventions,ContactRCT_to_Prejudice,d,0.36,27,,,,,TRUE,Re-analysis of RCTs with delayed outcomes
+Paluck2021,Paluck et al. (2021),2021,2020s,CH,CH_intervention,Field interventions,ContactIntervention_to_Behavior,d,0.45,,,,,0.08,TRUE,Behavioral outcomes from contact interventions
+Imperato2024,Imperato et al. (2024),2024,2020s,CH,CH_online,Online/electronic contact,OnlineContact_to_Attitudes,r,-0.19,,,,,0.03,TRUE,Electronic/online contact effects

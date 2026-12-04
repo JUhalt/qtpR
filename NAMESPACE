@@ -1,2 +1,5 @@
 export(qtp_score)
 export(qtp_periods)
+export(qtp_read)
+export(qtp_plot)
+export(qtp_table)

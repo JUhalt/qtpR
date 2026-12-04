@@ -1,0 +1,16 @@
+meta_id,ref_short,year,decade,theory_family,theory_version,domain,relation,effect_type,effect_size,k,N_effective,CI_lower,CI_upper,SE,core_relation,notes
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,RealisticThreat_to_Attitudes,r,0.42,38,37516,0.37,0.47,,TRUE,Foundational ITT meta-analysis; CIs from Table 1
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,SymbolicThreat_to_Attitudes,r,0.45,53,30004,0.4,0.5,,TRUE,Symbolic/value threat
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,IntergroupAnxiety_to_Attitudes,r,0.46,34,7964,0.41,0.5,,TRUE,Anxiety as threat type
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,NegativeStereotypes_to_Attitudes,r,0.44,29,,,0.39,0.49,TRUE,Stereotypes as threat antecedent
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,RealisticThreat_to_Attitudes_beta,beta,0.13,,,,,,FALSE,Unique effect controlling other threats
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,SymbolicThreat_to_Attitudes_beta,beta,0.19,,,,,,FALSE,Unique effect controlling other threats
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,IntergroupAnxiety_to_Attitudes_beta,beta,0.26,,,,,,FALSE,Unique effect; strongest predictor
+Riek2006,Riek et al. (2006),2006,2000s,ITT,ITT_full,Mixed intergroup contexts,NegativeStereotypes_to_Attitudes_beta,beta,0.24,,,,,,FALSE,Unique effect controlling other threats
+Aberson2019,Aberson (2019),2019,2010s,ITT,ITT_paths,Intergroup attitudes,RealisticThreat_to_Attitudes,r,0.33,,,,0.28,0.37,TRUE,Path analysis approach
+Aberson2019,Aberson (2019),2019,2010s,ITT,ITT_paths,Intergroup attitudes,SymbolicThreat_to_Attitudes,r,0.4,,,,0.36,0.44,TRUE,Path analysis approach
+Cowling2019,Cowling et al. (2019),2019,2010s,ITT,ITT_immigrants,Prejudice toward immigrants,ThreatComposite_to_Attitudes,r,0.52,,,,0.48,0.56,TRUE,Composite threat measure
+Knez2020,Knez (2020),2020,2020s,ITT,ITT_migrants,Attitudes toward migrants,AllThreats_to_Attitudes,r,0.49,,,,0.43,0.55,TRUE,Thesis; migrants focus
+Knez2020,Knez (2020),2020,2020s,ITT,ITT_migrants,Attitudes toward migrants,AllThreats_to_Attitudes_Z,Z,0.54,,,,0.46,0.62,FALSE,Fisher Z transformed
+VanAssche2023,Van Assche et al. (2023),2023,2020s,ITT,ITT_SEM,Intergroup relations,Threat_to_Attitudes,beta,0.31,,,,,,TRUE,SEM meta-analysis
+Weber2025,Weber et al. (2025),2025,2020s,ITT,ITT_bias,Bias and threat,ThreatComposite_to_Attitudes,r,0.47,,,,0.41,0.53,TRUE,Recent comprehensive meta
