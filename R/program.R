@@ -95,7 +95,7 @@ qtp_calibration <- function(estimate, delta) {
   data.frame(signed_error=error, absolute_error=abs(error), squared_error=error^2)
 }
 
-qtp <- function(data, relation = relation, year = year, effect = estimate, se = se,
+qtp <- function(data, relation = relation, year = year, effect = "estimate", se = se,
                 founder = c("earliest","provided"), exclude_founders = TRUE,
                 framework = c("both","frequentist","bayes"), alpha=.05, beta=.05) {
   fields <- list(substitute(relation), substitute(year), substitute(effect), substitute(se))
