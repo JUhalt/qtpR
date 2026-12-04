@@ -4,7 +4,7 @@ How well does a theory’s numerical prediction hold up in the next study? **qtp
 
 The worked example follows the Theory of Reasoned Action, Theory of Planned Behavior, and Reasoned Action Approach (TRA/TPB/RAA). Each relation has its own historical benchmark. You can also supply a value derived from a theory or fixed before a new study.
 
-[Quick start](#quick-start) · [Scoring formulas](#scoring-formulas) · [Use your own data](#use-your-own-data) · [Repeated samples and theory revisions](#repeated-samples-and-theory-revisions) · [Data and validation](#data-and-validation)
+[Quick start](#quick-start) · [Scoring formulas](#scoring-formulas) · [Choosing a starting point](#choosing-a-starting-point) · [Use your own data](#use-your-own-data) · [Repeated samples and theory revisions](#repeated-samples-and-theory-revisions) · [Data and validation](#data-and-validation)
 
 ## Quick start
 
@@ -48,39 +48,47 @@ TQ here is the sum of variance-scaled scores. The first row reproduces the histo
 
 ## Scoring formulas
 
-Let $y$ be an observed effect, $s>0$ its sampling standard error, and $\delta$ the predicted effect, all on the same scale. The following scores use natural logarithms.
+The scores use three inputs on the same effect scale: the observation `y`, its positive sampling standard error `s`, and the predicted effect `δ` (`delta` in R). All logs are natural logs.
 
 ### Original and signed hypothesis quality (HQ)
 
-Under a normal sampling model, the log likelihood ratio for the prediction $\delta$ against zero is
+Compare two normal models for the same observation. One predicts `δ` and the other predicts zero. Their log likelihood ratio is
 
-$$
-L = \frac{y^2-(y-\delta)^2}{2s^2}.
-$$
+```text
+L = [y² − (y − δ)²] / (2s²)
+```
 
-The upper and lower decision bounds are $U=\log((1-\beta)/\alpha)$ and $D=\log(\beta/(1-\alpha))$. At the defaults $\alpha=\beta=.05$, the bounds are approximately $+2.944$ and $-2.944$.
+The two decision bounds are `U = log((1 − β) / α)` and `D = log(β / (1 − α))`. With the defaults `α = β = .05`, they are approximately +2.944 and −2.944.
 
 | Function | Returned score |
 |---|---|
-| `hq_original()` | Keep $L$ when $L \ge U$. Return zero otherwise. |
-| `hq_signed()` | Keep $L$ when $L \ge U$ or $L \le D$. Return zero between the bounds. |
+| `hq_original()` | Keep L when L ≥ U. Return zero otherwise. |
+| `hq_signed()` | Keep L when L ≥ U or L ≤ D. Return zero between the bounds. |
 
 A negative signed HQ favors zero over the prediction. A zero signed HQ means the observation crossed neither bound. A missing score means required input was unavailable.
 
 ### Informed Bayesian HQ
 
-Give the predicted effect a normal prior with mean $\delta$ and standard deviation $u$ (the `delta_se` column). The predictive variance under that model is $s^2+u^2$. `hq_bayes()` returns the **log Bayes factor** against the point null:
+How much uncertainty surrounds the prediction itself? Supply `u` (`delta_se` in R), the standard deviation of a normal prior centered on `δ`. The predicted observation then has variance `v = s² + u²`. Under the point null, its variance is `s²`. The function `hq_bayes()` compares the predictive densities at the observed value and returns their **log Bayes factor**.
 
-$$
-\log BF_{10} = \frac12 \left[\log\left(\frac{s^2}{s^2+u^2}\right)
-+ \frac{y^2}{s^2} - \frac{(y-\delta)^2}{s^2+u^2}\right].
-$$
+```text
+v = s² + u²
 
-This score is continuous. Set $u=0$ for a point prediction, in which case the log Bayes factor equals $L$. Leave $u$ missing when the prior width is unknown.
+log(BF₁₀) = ½ × [log(s² / v) + y² / s² − (y − δ)² / v]
+```
+
+A positive value favors the informed prediction over zero. For example, an observed correlation of .30 with SE .10 gives the following result for a prediction of .20 with prior SD .10:
+
+```r
+hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)
+# 3.903426 on the natural-log scale
+```
+
+Set `u = 0` for a point prediction, in which case the log Bayes factor equals L. Leave `u` missing when the prior width is unknown.
 
 ### Scaling, accumulation, and prediction error
 
-For a row with score $H_i$, the variance-scaled contribution is $s_i^2 H_i$. A period’s TQ sums those contributions over its scorable rows. Read the total alongside its row count and mean contribution, since the total also reflects publication volume. Bayesian TQ sums **scaled** log Bayes factors and has no direct interpretation as a joint Bayes factor.
+Multiply each row’s score by its sampling variance, `s²`, to obtain its scaled contribution. A period’s TQ sums those contributions over its scorable rows. Read the total alongside its row count and mean contribution, since the total also reflects publication volume. Bayesian TQ sums **scaled** log Bayes factors and has no direct interpretation as a joint Bayes factor.
 
 Consider a theory that predicts a correlation of .30. What happens if a study observes twice that value?
 
@@ -94,7 +102,22 @@ example_scores[c("signed_scaled", "absolute_error")]
 | .30 | .045 | .00 |
 | .60 | .135 | .30 |
 
-The second observation favors .30 over zero more strongly, even though the theory missed it by .30. This is why qtpR reports prediction error alongside HQ. Signed error is $y-\delta$ and absolute error is $|y-\delta|$.
+The second observation favors .30 over zero more strongly, even though the theory missed it by .30. This is why qtpR reports prediction error alongside HQ. Signed error is `y − δ` and absolute error is `abs(y − δ)`.
+
+## Choosing a starting point
+
+Suppose a theory says attitudes should predict intentions. The first primary study reports a correlation of .15, and a later meta-analysis reports .30. Those numbers give you two different historical questions. How well did the first study anticipate subsequent observations? How well did the pooled estimate anticipate evidence collected after the review? If the theory specified only a positive association, both numerical values came from data.
+
+| Starting point | What a later comparison can tell you |
+|---|---|
+| A numerical prediction derived from the theory | How closely later observations match the magnitude the theory specified. Record the derivation and date. |
+| An early primary study | How well that study’s estimate generalizes to later samples. Retain its sampling uncertainty. |
+| A dated meta-analysis | How well the pooled estimate predicts subsequent evidence for the same relation and population. Record which samples supplied the estimate. |
+| A dated theory revision | Whether the revised prediction improves on the predecessor when both are scored on the same eligible outcomes. |
+
+The TPB example starts with meta-analyses because those are the records in its scoring sheet. In `founder = "earliest"`, *earliest* means the first eligible estimate **in the supplied data for that relation**. An earlier primary study may exist outside the sheet. A pooled estimate can be more precise, but that precision alone cannot establish that the theory committed to its value.
+
+To compare starting points fairly, fix each prediction, then score both on the same observations collected after the later benchmark was set. Exclude samples used to form either estimate. In the example above, studies already pooled into the .30 estimate cannot supply an independent test of it. Use `founder = "provided"` for dated commitments and `qtp_compare()` for paired predictions. The founder policies in `sensitivity(fit)` change which observations are scored against the existing commitment. Trying a different founding value requires supplying that value or fitting a new anchor.
 
 ## Use your own data
 
