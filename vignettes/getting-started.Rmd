@@ -38,7 +38,7 @@ c(rows = nrow(later), scored = sum(!is.na(later$signed_scaled)),
   signed_TQ = sum(later$signed_scaled, na.rm = TRUE))
 ```
 
-For your own project, copy the installed `extdata/qtp-template.csv` sheet and fill in the seven columns. Record the source of each commitment and how you obtained each SE. A signed score of zero means the likelihood comparison stayed between the decision bounds. A missing score means the comparison could not be computed.
+For your own project, copy the installed `extdata/qtp-template.csv` sheet and fill in the source ID, relation, year, estimate and sampling SE. For supplied commitments, enter delta and its uncertainty on the same scale. Record the anchor ID and year in the provenance columns. An earliest-observation analysis can leave the supplied commitment fields blank. Record the source of each commitment and how you obtained each SE. A signed score of zero means the likelihood comparison stayed between the decision bounds. A missing score means the comparison could not be computed.
 ## Repeated samples
 
 Consider six independent samples at a 2020 checkpoint. A review in 2026 retains four of them and adds four. Count only samples contributing the particular effect, and match multiple reports of one cohort to a common sample ID.

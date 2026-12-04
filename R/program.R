@@ -68,6 +68,7 @@ qtp_founders <- function(data, founder = c("earliest", "provided")) {
       anchor_id <- lookup$source_id[match(d$anchor_source, lookup$source)]
     }
   }
+  anchor_id <- trimws(anchor_id)
   anchor_id[!is.na(anchor_id) & !nzchar(trimws(anchor_id))] <- NA_character_
   d$anchor_id <- anchor_id
   d$ambiguous_founder <- tied
@@ -159,7 +160,17 @@ qtp_trajectory <- function(fit, score = if (fit$framework=="bayes") "bf_scaled" 
   score <- match.arg(score,choices)
   x <- fit$rows[[score]]
   x[!fit$rows$included] <- NA_real_
-  qtp_periods(fit$rows$year,x)
+  periods <- qtp_periods(fit$rows$year,x)
+  year_index <- match(fit$rows$year, periods$year)
+  periods$included <- tabulate(year_index[fit$rows$included], nbins=nrow(periods))
+  # A period containing only verified excluded founders contributes no evaluation.
+  excluded_founder <- !fit$rows$included & fit$rows$same_source %in% TRUE
+  founder_only <- tabulate(year_index[excluded_founder], nbins=nrow(periods)) == periods$rows
+  increments <- periods$total
+  increments[founder_only] <- 0
+  periods$cumulative <- cumsum(increments)
+  periods$cumulative[founder_only] <- NA_real_
+  periods
 }
 
 qtp_diagnostics <- function(fit) {
@@ -173,9 +184,12 @@ qtp_diagnostics <- function(fit) {
     mismatch <- if (all(c("metric","se_metric") %in% names(x))) sum(x$metric!=x$se_metric,na.rm=TRUE) else NA_integer_
     overlap <- NA
     if ("primary_studies" %in% names(x)) {
-      identified <- !is.na(x$primary_studies) & nzchar(trimws(x$primary_studies))
-      members <- strsplit(as.character(x$primary_studies[identified]), ";", fixed=TRUE)
-      pairs <- unique(data.frame(source=rep(x$source_id[identified],lengths(members)),
+      members <- lapply(strsplit(as.character(x$primary_studies), ";", fixed=TRUE), function(ids) {
+        ids <- trimws(ids)
+        ids[!is.na(ids) & nzchar(ids)]
+      })
+      identified <- lengths(members) > 0L
+      pairs <- unique(data.frame(source=rep(x$source_id,lengths(members)),
                                  study=trimws(as.character(unlist(members)))))
       shared <- anyDuplicated(pairs$study[nzchar(pairs$study)]) > 0L
       if (shared || all(identified)) overlap <- shared

@@ -28,3 +28,20 @@ stopifnot(diagnostics(bay)$known_overlap,summary(bay)$included==nrow(sim))
 sim$se_metric <- "g"; sim$metric <- "r"
 stopifnot(inherits(try(qtp(sim,founder="provided"),silent=TRUE),"try-error"))
 stopifnot(all.equal(qtp_calibration(.3,.2)$absolute_error,.1))
+
+held <- data.frame(source_id=c("A","B","C"), relation="r", year=1:3,
+                   estimate=c(.4,.38,.41), se=.05, delta=.4, delta_se=.05,
+                   anchor_id=" A ", anchor_year=1, primary_studies=c(" ; ","s2","s3"))
+held_fit <- qtp(held, founder="provided")
+trajectory <- qtp_trajectory(held_fit)
+stopifnot(identical(held_fit$rows$included,c(FALSE,TRUE,TRUE)),
+          identical(trajectory$included,c(0L,1L,1L)),
+          is.na(trajectory$cumulative[1]), is.na(diagnostics(held_fit)$known_overlap),
+          isTRUE(all.equal(trajectory$cumulative[2:3], cumsum(trajectory$total[2:3]))))
+held$se[2] <- NA_real_
+incomplete <- suppressWarnings(qtp(held, founder="provided"))
+stopifnot(all(is.na(qtp_trajectory(incomplete)$cumulative)))
+held$anchor_id[1] <- NA_character_
+held$se[2] <- .05
+unresolved <- suppressWarnings(qtp(held, founder="provided"))
+stopifnot(all(is.na(qtp_trajectory(unresolved)$cumulative)))

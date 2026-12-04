@@ -2,6 +2,7 @@
 \alias{qtp_checkpoint}
 \alias{qtp_compare}
 \title{Compare evidence memberships or predictions at dated checkpoints}
+\description{Identify reused primary samples, compute sampling covariance for fixed-weight checkpoints, or compare two predictions on held-out observations.}
 \usage{
 qtp_checkpoint(previous, current, history = previous, effects = NULL,
                variances = NULL, previous_weights = NULL, current_weights = NULL)
