@@ -29,6 +29,7 @@ qtp_founders <- function(data, founder = c("earliest", "provided")) {
   anchor_id <- rep(NA_character_, n)
   tied <- rep(FALSE, n)
   if (founder == "earliest") {
+    d$anchor_type <- "historical"
     d$delta <- d$delta_se <- d$anchor_year <- rep(NA_real_, n)
     for (idx in split(seq_len(n), d$relation)) {
       valid <- idx[!is.na(d$estimate[idx]) & !is.na(d$se[idx])]
@@ -45,6 +46,11 @@ qtp_founders <- function(data, founder = c("earliest", "provided")) {
       anchor_id[idx] <- d$source_id[candidates]
     }
   } else {
+    if (!"anchor_type" %in% names(d)) d$anchor_type <- "unspecified"
+    d$anchor_type <- trimws(as.character(d$anchor_type))
+    d$anchor_type[is.na(d$anchor_type) | !nzchar(d$anchor_type)] <- "unspecified"
+    if (any(!d$anchor_type %in% c("theory_derived","prospective_empirical","historical","unspecified")))
+      stop("Unrecognized anchor_type; see ?qtp_founders")
     if (!"delta" %in% names(d)) stop("Provided commitments require delta")
     if (!"delta_se" %in% names(d)) d$delta_se <- NA_real_
     if (!"anchor_year" %in% names(d)) d$anchor_year <- NA_real_
@@ -133,6 +139,7 @@ qtp_aggregate <- function(fit, by = c("program","relation","year")) {
     x <- d[idx[d$included[idx]],,drop=FALSE]
     z <- data.frame(group=label, rows=length(idx), included=nrow(x),
                     sources=length(unique(x$source_id)), mean_absolute_error=available(x$absolute_error,mean))
+    z$anchor_type <- paste(sort(unique(d$anchor_type[idx])), collapse=", ")
     if (fit$framework!="bayes") {
       z$signed_scored <- sum(!is.na(x$signed_scaled))
       z$signed_total <- available(x$signed_scaled,sum)

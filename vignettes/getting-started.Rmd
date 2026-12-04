@@ -39,3 +39,39 @@ c(rows = nrow(later), scored = sum(!is.na(later$signed_scaled)),
 ```
 
 For your own project, copy the installed `extdata/qtp-template.csv` sheet and fill in the seven columns. Record the source of each commitment and how you obtained each SE. A signed score of zero means the likelihood comparison stayed between the decision bounds. A missing score means the comparison could not be computed.
+## Repeated samples
+
+Consider six independent samples at a 2020 checkpoint. A review in 2026 retains four of them and adds four. Count only samples contributing the particular effect, and match multiple reports of one cohort to a common sample ID.
+
+```{r repeated-samples}
+a <- paste0("s", 1:6)
+b <- paste0("s", c(1, 3, 4, 5, 7:10))
+audit <- qtp_checkpoint(a, b)
+audit$counts
+audit$first_seen
+```
+
+The Jaccard overlap is 4/10. Half of the 2026 samples also appeared in 2020. Neither number supplies the sampling correlation without assumptions about the observations and their weights. For example, if each sample supplies an independent effect with sampling variance .04 and each checkpoint uses equal weights, the sampling correlation is about .577.
+
+```{r checkpoint-covariance}
+v <- setNames(rep(.04, 10), paste0("s", 1:10))
+qtp_checkpoint(a, b, variances = v)$sampling
+```
+
+When the primary effects are available, supply the named vector as `effects` to recover the weighted summary of the newly seen studies. For a third or later checkpoint set `history` to the union of all preceding samples. A sample may return after skipping a review. Record the publication or collection date separately if temporal novelty matters. The full checkpoint describes the literature covered that year; the first-seen subset answers a distinct prediction question. The group of studies dropped between reviews also deserves inspection for changes in eligibility, domain or measurement.
+
+A change in the cumulative estimate has sampling variance equal to the sum of the two marginal variances minus twice their covariance. An average of the two estimates uses a positive covariance term. Ignoring overlap can therefore exaggerate precision for their average and understate precision for their difference. These formulas assume the same independent primary estimate for each shared ID and weights treated as fixed. For correlated effects from the same participants, retain an appropriate primary covariance matrix. Primary-study membership is unavailable in the distributed TPB scoring sheet; its empirical scores keep their descriptive interpretation.
+
+There is a concrete lead in the physical-activity literature. Hausenblas et al. (1997) list Godin and Gionet (1991) in their included-studies appendix. Hagger et al. (2002, Table 1) list the same electric-power-commission employee study (N = 444). This verifies reuse at the report level. Computing overlap for Attitude to Intention requires checking exactly which samples contributed that correlation in both reviews and extracting the complete eligible lists.
+
+## Theory revisions
+
+TRA, TPB and RAA motivate a comparison across versions. To compare two versions quantitatively, document the dated predictions and evaluate both on identical eligible observations after both predictions were fixed. An added construct can expand scope without changing the numerical prediction for a previously shared outcome. If the predecessor made no prediction, record the new coverage separately. The following numbers are illustrative.
+
+```{r revision-comparison}
+qtp_compare(estimate = c(.32,.20), se = c(.06,.07),
+            predecessor = .20, revised = .30)
+```
+
+The comparison reports reduction in absolute error and row-level log likelihood gain. These can be examined by relation and sample. Summing gains across repeated participants would require a dependence model.
+

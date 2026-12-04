@@ -1,7 +1,7 @@
 Package: qtpR
 Type: Package
 Title: Evaluate Quantitative Commitments Across a Research Program
-Version: 0.0.1.9002
+Version: 0.0.1.9003
 Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "cre"))
 Description: Computes the point-prediction likelihood scores, normal prior
     predictive Bayes factors, and period contributions used in the Quantifying

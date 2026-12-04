@@ -8,6 +8,7 @@ columns <- c(source_id="meta_id", relation="relation", year="year", estimate="ef
              anchor_source="delta_source", anchor_year="delta_year", original_metric="effect_type_original")
 tpb <- x[unname(columns)]
 names(tpb) <- names(columns)
+tpb$anchor_type <- "historical"
 utils::write.csv(tpb, file.path(out, "tpb.csv"), row.names=FALSE, na="", fileEncoding="UTF-8")
 for (name in c("itt_meta.csv", "ch_meta.csv")) {
   ok <- file.copy(file.path(d, name), file.path(out, name), overwrite = TRUE)

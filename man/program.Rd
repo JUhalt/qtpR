@@ -16,6 +16,7 @@
 \alias{summary.qtp_fit}
 \alias{plot.qtp_fit}
 \title{Evaluate a research program with explicit anchor and inclusion rules}
+\section{Origin of the commitment}{Use anchor_type = theory_derived when a formal model implies the quantitative value, prospective_empirical for an empirical benchmark fixed before evaluation, or historical for a retrospective benchmark. Supplied values of unknown origin are unspecified. Record anchor_id, anchor_year, theory_version and anchor_rationale with the data. Earliest-year selection always constructs a historical benchmark. Summary tables show the origins represented in the group.}
 \description{Score quantitative commitments, examine calibration and dependence, and summarize a program or relation over time.}
 \usage{
 qtp(data, relation = relation, year = year, effect = estimate, se = se,

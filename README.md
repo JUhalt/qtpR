@@ -59,6 +59,10 @@ For a new program, `qtp(data, effect = r, founder = "earliest")` uses each relat
 
 ## Input sheet
 
+A founding value can be implied by a formal theory (`theory_derived`), fixed from earlier evidence before evaluation (`prospective_empirical`), or reconstructed from the historical record (`historical`). Record how and when the numerical value was chosen. The bundled TPB commitments are historical. For a quantitative revision of an earlier theory, use `qtp_compare()` on common held-out outcomes for which both versions specify a value.
+
+Two meta-analyses can report different estimates while drawing on many of the same participants. Use `qtp_checkpoint()` with complete, relation-specific sample IDs to identify what entered, disappeared or returned. With aligned primary effects, sampling variances and fixed weights, it also computes the sampling covariance and estimates the effect among samples first seen at the current checkpoint. See the [checkpoint example](vignettes/getting-started.Rmd#repeated-samples).
+
 Download the [blank CSV](inst/extdata/qtp-template.csv) or copy it from an installed package. Open it in Excel or LibreOffice Calc, enter one estimate per row, and save as **UTF-8 CSV** with comma separators. Files can live anywhere on your computer.
 
 ```r

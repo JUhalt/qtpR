@@ -1,1 +1,1 @@
-source_id,relation,year,estimate,se,delta,delta_se
+source_id,relation,year,estimate,se,delta,delta_se,anchor_type,anchor_id,anchor_year,theory_version,anchor_rationale
