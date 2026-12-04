@@ -31,7 +31,33 @@ The five estimates from 1996 lack usable scores. The negative contribution in 20
 
 A year can contribute more total evidence simply because it contains more estimates. Read the annual total alongside the mean and the number scored. When a whole observed period lacks scores, the strict cumulative column is missing from that point forward.
 
-## Bring your own data
+## What happens when the founding evidence is held out?
+
+The manuscript includes the founding estimates in its historical total. To reproduce that calculation, keep the supplied commitments and include their sources. To evaluate a commitment on a subsequent publication, compare the same model under a stricter inclusion rule.
+
+```r
+fit <- qtp(effects, founder = "provided", exclude_founders = FALSE, framework = "both")
+summary(fit)
+audit <- diagnostics(fit)
+subset(sensitivity(fit), alpha == .05 & beta == .05)
+plot(fit, type = "calibration")
+```
+
+| Evaluation against the archived commitments | Eligible rows | Scored | Signed TQ | Bayesian TQ |
+|---|---:|---:|---:|---:|
+| All observations | 519 | 478 | 32.068 | 35.897 |
+| Different source from the anchor | 375 | 341 | 20.113 | 23.828 |
+| Later publication and different source | 367 | 339 | 19.913 | 23.596 |
+
+Both totals use variance-scaled scores. Mean signed contribution per scored row falls from 0.067 to 0.059 in the last comparison. The remaining publications can still share primary studies. The benchmark lacks the membership lists needed to quantify that overlap.
+
+![Observed correlations against their archived founding commitments, with the identity line marking perfect agreement.](figures/tpb-calibration.png)
+
+Distance from the line shows the prediction error. The likelihood score asks how well the commitment fits relative to zero. For a commitment of .30, an observation of .60 can strongly favor the commitment over zero even though it overshoots by .30.
+
+For a new program, `qtp(data, effect = r, founder = "earliest")` uses each relation's earliest eligible estimate and excludes its source from evaluation. Tied first-year candidates require an explicit choice. Use `hq_original()`, `hq_signed()` and `hq_bayes()` for individual evidence calculations. The Bayesian function returns the natural log of the predictive Bayes factor against zero.
+
+## Input sheet
 
 Download the [blank CSV](inst/extdata/qtp-template.csv) or copy it from an installed package. Open it in Excel or LibreOffice Calc, enter one estimate per row, and save as **UTF-8 CSV** with comma separators. Files can live anywhere on your computer.
 
