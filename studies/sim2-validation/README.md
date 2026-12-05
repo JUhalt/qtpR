@@ -12,16 +12,18 @@ Every score comes from qtpR, so the run also checks the software (amendment, sec
 ## Status
 
 - **Tested on 2026-12-05.** A clean copy of this folder was tested from a path with spaces against a pinned build of commit 83e05d3 (qtpR 0.0.1.9005; its installed code was verified to equal that commit's `R/` sources). The check configuration, then the smoke configuration, then `report.R` were run with the commands below, and all of them ran clean. Measured times are in "Run time".
-- **The confirmatory run must use the committed checkpoint-mode build** (the commit that adds `qtp_reviews()`, `qtp_progress()` and the study-level mode). Install that commit as described in "Pin the build", then repeat the check and smoke configurations with it before the full run.
-- **The reviews arm (`rv2b`, `rv2c`) is optional and untested.** It runs only if the installed qtpR exports both `qtp_reviews()` and `qtp_progress()`. `qtp_progress()` did not exist when this was written. Before dispatch, `run.R` runs the arm once and stops if it fails or disagrees with the fallback. If that happens, rerun with `--reviews no`.
+- **The confirmatory run uses the frozen build:** the commit tagged `sim2-validation-2026-12-05`, which contains the checkpoint-mode functions (`qtp_reviews()`, `qtp_progress()`) and the study-level mode. `run-sim.ps1` clones and installs that tag ("Pin the build" describes the same steps by hand), and its `dev` stage repeats the check and smoke configurations with it before the full run.
+- **The reviews arm (`rv2b`, `rv2c`) is a supplementary analysis, run after the core run.** It validates qtpR's checkpoint mode (`qtp_reviews()`, `qtp_progress()`) on the simulated programs. It was made to work after the amendment was written, and before both were frozen, so its plan, sizes and decision rules are in [SUPPLEMENT-REVIEWS-ARM.md](SUPPLEMENT-REVIEWS-ARM.md), not in the amendment. Its tag (`sim2-reviews-2026-12-05`) names the same frozen commit as the core tag, and it runs into its own output folders. The core run keeps `--reviews no`. See "The reviews arm" below.
 
 ## Quick start (Windows, one script)
 
-`run-sim.ps1` does everything below in two commands, from PowerShell in this folder:
+`run-sim.ps1` does everything below in two commands (four with the supplementary reviews arm), from PowerShell in this folder:
 
 ```
 .\run-sim.ps1 -Stage dev              # pinned build, tests and smoke run: about 10 minutes
 .\run-sim.ps1 -Stage full -Frozen     # after the amendment is frozen: about 5 hours on 10 cores
+.\run-sim.ps1 -Stage reviews-dev      # supplementary reviews arm, after the core run: tests, check, smoke
+.\run-sim.ps1 -Stage reviews -Frozen  # supplementary reviews arm, full sizes (SUPPLEMENT-REVIEWS-ARM.md)
 ```
 
 It clones tag `sim2-validation-2026-12-05` into `C:\qtpR-sim\src` and installs it into `C:\qtpR-sim\lib`. Output goes to `C:\qtpR-sim\out`. When the run finishes, the script zips the report tables, figures and log into `C:\qtpR-sim\sim2-validation-<stage>-results.zip`. An interrupted run resumes when the same command is repeated. Options: `-Base` (another local folder), `-Workers N`, `-RBin` (R's bin folder).
@@ -58,7 +60,8 @@ An independent MATLAB re-implementation of the generator could later serve as a 
 | `R/engine-fast.R` | Fast path: `qtp()` re-expressed with vectorized preparation and qtpR's scoring primitives |
 | `R/metrics.R` | Features through `qtp()` (package path) or the fast path |
 | `R/rules.R` | Legacy, V12, comparator, metadata-only, accuracy-core rules; realized latent classes; confusion metrics |
-| `R/reviews.R` | Optional reviews arm (`qtp_reviews()`, `qtp_progress()`) |
+| `R/reviews.R` | Supplementary reviews arm: review sheets of a program, `qtp_reviews()` and `qtp_progress()`, and the invariants checked on every program |
+| `SUPPLEMENT-REVIEWS-ARM.md` | Plan, sizes, outcomes and decision rules of the supplementary reviews arm (written after the amendment, and frozen with it) |
 | `R/cell.R` | `run_cell()`: one cell on a worker, atomic save, warning counts |
 | `R/provenance.R` | Commit SHA, source md5, installed-code fingerprint, non-synced output folder |
 | `R/report-lib.R` | Summaries, tuning, bootstrap MCSEs, per-study extraction |
@@ -126,16 +129,32 @@ Options of `run.R`:
 | `--workers N` | Number of workers. Default: physical cores − 1 (9 on a 10-core laptop; the test below used this default). |
 | `--study 2a,2c` | Run some studies only. Each study is resumable; the full run can be split as 2a, 2c, 2b, 2bh. |
 | `--cells 1:20` | Run some cells only (rerun one cell with `--cells 17`) |
-| `--reviews no` | Skip the optional reviews arm (default `auto`: on if this qtpR has `qtp_reviews()` and `qtp_progress()`) |
+| `--reviews yes` | Run the supplementary reviews arm. It must be named in `--study` (`--study rv2b,rv2c --reviews yes`), and it is never added to `--study all`. The default, `no`, never runs it, so the core run cannot pick it up by accident. |
 | `--allow-unpinned` | Full run with a build that does not match a clean commit. The override is recorded, and the run is then not confirmatory. |
 | `--allow-synced-out` | Accept an `--out` inside OneDrive, Dropbox or a similar folder (not recommended) |
 
-**The reviews arm.** Its run time has not been measured, because `qtp_progress()` did not exist yet. It is not part of the 4.5 h projection. To keep the core run within budget, use this order:
+**The reviews arm (supplementary; [SUPPLEMENT-REVIEWS-ARM.md](SUPPLEMENT-REVIEWS-ARM.md)).**
 
-1. Run the full configuration with `--reviews no`.
-2. Afterwards, run the arm into the same `--out` with `--study rv2b,rv2c`.
+- **What it does.**
+  - It rescores the first 10 programs of every 2b cell (`rv2b`) and 100 replicates of every 2c cell (`rv2c`) with `qtp_reviews()` and `qtp_progress()`.
+  - It checks invariants on every program: agreement with the `qtp()` fallback, a brute-force reference, theory rows and statuses.
+  - It tabulates the rejection rates of `qtp_progress()`'s tests under stable and changing effects.
+- **Where it is not.** It is not part of the core run or of its 4.5 h projection.
+- **How to run it.** After the core run, from the reviews tag, into a separate output root. `run.R` refuses to mix builds or extension code in one `--out`.
 
-`report.R` then reports both.
+```
+.\run-sim.ps1 -Stage reviews-dev        # tests, check and smoke of rv2b, rv2c (C:\qtpR-sim\out-reviews\check, \smoke)
+.\run-sim.ps1 -Stage reviews -Frozen    # full sizes (C:\qtpR-sim\out-reviews\full)
+```
+
+or by hand: `Rscript --vanilla run-all.R --stage dev|full --study rv2b,rv2c --reviews yes --lib "<LIB>" --pkg-src "<SRC>" --out-root "<OUT-REVIEWS>"`.
+
+- **Run time, measured 2026-12-05.**
+  - The whole `reviews-dev` stage took 12–20 minutes on 10 workers (tests, check, smoke and both reports).
+  - The full run is projected at 1.5–2.3 h for `rv2b` plus 0.2 h for `rv2c` on 10 workers.
+- **What `report.R` writes.**
+  - `rv2b-agreement.csv`, `rv2b-rejection.csv`, `rv2b-rejection-null-by-factor.csv`, `rv2c-agreement.csv`, `rv2c-rejection.csv` and `rv2c-rejection-by-cell.csv`.
+  - It refuses to tabulate if an invariant fails or `qtp_progress()` raised an error in any program.
 
 Resuming:
 
@@ -190,6 +209,7 @@ The commands above were run verbatim, with no `--workers`, so the default of 9 w
 - This folder was copied clean into `<SRC>/studies/sim2-validation`.
 - `<SRC>` is a clone of commit 83e05d3 at a path with spaces: `...\scratchpad\test copy\qtpR pinned`.
 - `<LIB>` holds the 83e05d3 build. Its installed code equals the clone's `R/`, object by object (59 objects).
+- Folder and path names in this section are given as they are after the renaming of 2026-12-05. The test ran at commit 83e05d3, under the folder's earlier name.
 
 **Results.** Every step exited with status 0.
 
@@ -214,7 +234,7 @@ The commands above were run verbatim, with no `--workers`, so the default of 9 w
   - It ran check → report → smoke → report in 10 min 14 s, exit status 0.
   - Its smoke run, on a busier machine, projected 4.9 h.
 - **With 800 evaluation programs per 2b cell** the projections were 6.3 h and 6.7 h. A development smoke run earlier the same day also gave 6.7 h. All are above the 6 h budget, so `config/full.R` uses 400 (amendment, section 7).
-- **The reviews arm is not included** (see "Options of `run.R`").
+- **The reviews arm is not included.** It is a separate supplementary run of about 2–2.5 h on 10 workers (see "Options of `run.R`").
 - **How reliable the projection is.** The per-program times were measured under 9-worker load on a shared machine. They agree with an independent measurement of about 59 programs per second on 10 workers. A machine with fewer or slower cores scales the projection proportionally.
 - **Output size.** The full run writes about 2 GB of cell files.
 

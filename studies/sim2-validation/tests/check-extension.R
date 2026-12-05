@@ -12,7 +12,7 @@ script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)
 here <- normalizePath(file.path(dirname(script), ".."), winslash = "/")
 lib <- opt("lib")
 if (is.na(lib)) suppressPackageStartupMessages(library(qtpR)) else suppressPackageStartupMessages(library(qtpR, lib.loc = lib))
-for (f in c("design.R", "generators.R", "engine-fast.R", "metrics.R", "rules.R", "provenance.R", "cell.R"))
+for (f in c("design.R", "generators.R", "engine-fast.R", "metrics.R", "rules.R", "reviews.R", "provenance.R", "cell.R"))
   sys.source(file.path(here, "R", f), envir = globalenv())
 pkg_src <- opt("pkg-src", find_pkg_src(here))
 
@@ -317,6 +317,51 @@ check("Rules on constructed features (metadata, gate, collapse, latent truth, me
   ok <- ok1 && ok2 && ok3 && ok4 && ok5 && ok6 && ok7
   list(ok = ok, detail = paste(c(ok1, ok2, ok3, ok4, ok5, ok6, ok7), collapse = " "))
 })
+
+# ------------------------------------------------------------------ 8. reviews arm (supplementary)
+if (reviews_available()) {
+  check("Reviews arm: review sheets have full membership (every scenario)", {
+    g <- study_grid("2b"); bad <- character(); n <- 0L
+    for (sc in MAIN_SCENARIOS) {
+      i <- match(sc, g$scenario) + 47L
+      assign(".Random.seed", task_seeds("2b", i, PREFLIGHT_OFFSET)$eval, envir = globalenv())
+      p <- generate_program(as.list(g[i, ]))
+      sh <- as_review_sheets(p)  # stops if pooled_in disagrees with a checkpoint's members
+      fit <- qtp_reviews(sh$samples, sh$reviews, holdout = "after_cutoff", tau = "relation",
+                         reference = "cumulative", paper_cor = 0)
+      r <- fit$reviews[fit$reviews$kind == "review", ]
+      n <- n + nrow(r)
+      if (any(r$members_in_data != r$k_used)) bad <- c(bad, sc)
+    }
+    list(ok = !length(bad), detail = sprintf("%d reviews (checkpoints and accommodations); members in data = k for all%s",
+                                             n, if (length(bad)) paste(": NOT in", paste(bad, collapse = ", ")) else ""))
+  })
+  check("Reviews arm: rv2b invariants (fallback, brute force, theory, statuses)", {
+    g <- study_grid("rv2b"); bad <- character(); tot <- 0; md <- 0
+    for (sc in MAIN_SCENARIOS) {
+      i <- match(sc, g$scenario) + 23L
+      assign(".Random.seed", task_seeds("rv2b", i, PREFLIGHT_OFFSET)$eval, envir = globalenv())
+      p <- generate_program(as.list(g[i, ]))
+      fb <- fit_program(study_rows(p)[STUDY_COLS], "package", "later")$rows
+      r <- score_reviews(p, fb, draws = 0L)
+      f <- reviews_failures(r$agreement)
+      if (length(f) || inherits(r$progress, "qtp_progress_error")) bad <- c(bad, paste(sc, paste(f, collapse = "+")))
+      tot <- tot + r$agreement[["rv_both"]]
+      md <- max(md, r$agreement[c("rv_ref_maxdiff", "rv_bf_maxdiff", "rv_theory_maxdiff")])
+    }
+    list(ok = !length(bad), detail = sprintf("10 programs, %d shared rows, max difference %.1e%s", tot, md,
+                                             if (length(bad)) paste("; FAILED:", paste(bad, collapse = ", ")) else ""))
+  })
+  check("Reviews arm: rv2c conditional test = direct recomputation", {
+    g <- study_grid("rv2c"); md <- 0
+    for (i in c(1L, 2L, 27L, 54L)) {
+      assign(".Random.seed", task_seeds("rv2c", i, PREFLIGHT_OFFSET)$eval, envir = globalenv())
+      r <- score_revision_reviews(gen_revision(as.list(g[i, ])), draws = 0L)
+      md <- max(md, if (inherits(r, "qtp_progress_error")) Inf else r$check)
+    }
+    list(ok = md <= 1e-9, detail = sprintf("4 cells (lateral and improving), max difference %.1e", md))
+  })
+}
 
 # ------------------------------------------------------------------ 7. provenance
 check("Provenance: code fingerprint stable; installed build vs --pkg-src", {

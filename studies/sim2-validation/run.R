@@ -1,9 +1,11 @@
 # Validation simulation: run the simulation (PROTOCOL-AMENDMENT.md). See README.md.
 #
-# Rscript --vanilla run.R --config check|smoke|full [--study all|2a|2b|2bh|2c] [--out DIR]
+# Rscript --vanilla run.R --config check|smoke|full [--study all|2a,2b,2bh,2c,rv2b,rv2c] [--out DIR]
 #         [--lib LIBRARY] [--pkg-src QTPR_CHECKOUT] [--workers N] [--cells 1:20]
-#         [--reviews auto|yes|no] [--allow-unpinned] [--allow-synced-out]
+#         [--reviews yes|no] [--allow-unpinned] [--allow-synced-out]
 #
+# --reviews   yes runs the supplementary reviews arm, which must then be named in --study
+#             (--study rv2b,rv2c); the default, no, never runs it (SUPPLEMENT-REVIEWS-ARM.md)
 # --lib       library holding the pinned qtpR build (default: the normal library paths)
 # --pkg-src   the qtpR source checkout that build was installed from (default: the checkout
 #             containing this folder); its commit and R sources are recorded and compared
@@ -71,15 +73,18 @@ if (!pinned) {
 prov$pinned <- pinned
 
 # ------------------------------------------------------------------ reviews arm
-rv_mode <- opt("reviews", "auto")
-rv_on <- switch(rv_mode, no = FALSE, auto = reviews_available(),
-                yes = if (reviews_available()) TRUE else die("--reviews yes, but this qtpR has no qtp_reviews()/qtp_progress()"),
-                die("--reviews must be auto, yes or no"))
-if (any(c("rv2b", "rv2c") %in% studies) && !reviews_available())
+# The supplementary arm runs only when rv2b or rv2c is named in --study AND --reviews yes is
+# given; it is never added to a run on its own. The default (--reviews no) keeps it off.
+rv_mode <- opt("reviews", "no")
+if (!rv_mode %in% c("yes", "no")) die("--reviews must be yes or no")
+rv_named <- any(c("rv2b", "rv2c") %in% studies)
+if (rv_named && rv_mode != "yes")
+  die("the reviews arm (rv2b, rv2c) runs only with --reviews yes (see SUPPLEMENT-REVIEWS-ARM.md)")
+if (rv_mode == "yes" && !rv_named)
+  die("--reviews yes needs the reviews arm named in --study (--study rv2b,rv2c)")
+if (rv_named && !reviews_available())
   die("the reviews arm (rv2b, rv2c) needs a qtpR build with qtp_reviews() and qtp_progress()")
-if (study_arg == "all" && rv_on) studies <- c(studies, "rv2b", "rv2c")
-cat("reviews arm:", if (any(c("rv2b", "rv2c") %in% studies)) "on (studies rv2b, rv2c)" else if (rv_mode == "no") "off (--reviews no)" else
-  "off (this qtpR has no qtp_reviews()/qtp_progress())", "\n")
+cat("reviews arm:", if (rv_named) paste0("on (supplementary; studies ", paste(intersect(studies, c("rv2b", "rv2c")), collapse = ", "), ")") else "off", "\n")
 
 # ------------------------------------------------------------------ tests (check config)
 if (isTRUE(cfg$run_tests)) {
@@ -109,19 +114,32 @@ preflight <- function(s) {
   if (s == "rv2c") {
     pr <- suppressWarnings(score_revision_reviews(gen_revision(cell), 20L, 1L))
     if (inherits(pr, "qtp_progress_error")) stop("reviews arm (2c): ", pr, " - rerun with --reviews no")
-    return(sprintf("rv2c cell %d: qtp_progress() ran", i))
+    if (!(pr$check <= 1e-9))
+      stop(sprintf("qtp_progress()' conditional gain test differs from its direct recomputation by %.3g", pr$check))
+    return(sprintf("rv2c cell %d: qtp_progress() ran; conditional test = direct recomputation (max diff %.1g)", i, pr$check))
+  }
+  if (s == "rv2b") {
+    # the cell above (benchmarks), a theory scenario (P1) and an accommodation scenario (D2)
+    cells <- c(i, match(c("P1", "D2"), g$scenario))
+    msg <- character()
+    for (ci in cells) {
+      assign(".Random.seed", task_seeds(s, ci, PREFLIGHT_OFFSET)$eval, envir = globalenv())
+      p <- generate_program(as.list(g[ci, ]))
+      fb <- suppressWarnings(fit_program(study_rows(p)[STUDY_COLS], "package", "later")$rows)
+      r <- suppressWarnings(score_reviews(p, fb, 20L, 1L))
+      ag <- r$agreement
+      if (length(bad <- reviews_failures(ag)))
+        stop(sprintf("reviews arm invariant(s) failed in cell %d: %s (reference %.3g, brute force %.3g, theory %.3g, fallback-only %d, status %d, anchor %d)",
+                     ci, paste(bad, collapse = ", "), ag[["rv_ref_maxdiff"]], ag[["rv_bf_maxdiff"]], ag[["rv_theory_maxdiff"]],
+                     ag[["rv_fallback_only"]], ag[["rv_status_bad"]], ag[["rv_anchor_mismatch"]]))
+      if (inherits(r$progress, "qtp_progress_error")) stop("qtp_progress() failed: ", r$progress, " - rerun with --reviews no")
+      msg <- c(msg, sprintf("cell %d (%s): %d shared rows, %d theory, %d reviews-only; max diff %.1g",
+                            ci, g$scenario[ci], ag[["rv_both"]], ag[["rv_theory_rows"]], ag[["rv_reviews_only"]],
+                            max(ag[c("rv_ref_maxdiff", "rv_bf_maxdiff", "rv_theory_maxdiff")])))
+    }
+    return(paste0("rv2b invariants hold: ", paste(msg, collapse = "; ")))
   }
   p <- generate_program(cell)
-  if (s == "rv2b") {
-    fb <- suppressWarnings(fit_program(study_rows(p)[STUDY_COLS], "package", "later")$rows)
-    r <- suppressWarnings(score_reviews(p, fb, 20L, 1L))
-    ag <- r$agreement
-    if (ag[["rv_ref_maxdiff"]] > 1e-9 || ag[["rv_theory_maxdiff"]] > 1e-9)
-      stop(sprintf("qtp_reviews() disagrees with the fallback on shared rows (reference %.3g, theory %.3g) - rerun with --reviews no",
-                   ag[["rv_ref_maxdiff"]], ag[["rv_theory_maxdiff"]]))
-    if (inherits(r$progress, "qtp_progress_error")) stop("qtp_progress() failed: ", r$progress, " - rerun with --reviews no")
-    return(sprintf("rv2b cell %d: %d shared rows agree exactly", i, ag[["rv_both"]]))
-  }
   a <- suppressWarnings(score_program(p, "package", check = TRUE))
   f <- score_program(p, "fast")
   if (!identical(names(a), names(f)) || !identical(is.na(a), is.na(f))) stop("feature names or NA patterns differ")

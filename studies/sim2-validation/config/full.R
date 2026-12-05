@@ -2,6 +2,11 @@
 # streams 371000-375000, used by nothing else). Run only after the amendment is frozen
 # (README, "Freeze"). Sizes are fixed by the amendment, section 7: 400 evaluation programs
 # per 2b cell, because 800 was projected at 6.7 h on 10 workers, above the 6 h budget.
+# rv2b and rv2c (the supplementary reviews arm, SUPPLEMENT-REVIEWS-ARM.md) keep the
+# amendment's sizes (section 7: 10 programs per 2b cell, 100 replicates per 2c cell) and
+# 200 null draws. Measured on 2026-12-05: 5.7 s per rv2b program in one idle process and
+# 8.6 s per program in the smoke run on 10 workers of a fully loaded machine; 1.5-1.6 s per
+# rv2c replicate. Projection on 10 workers: 1.5-2.3 h (rv2b) + 0.2 h (rv2c), within 6 h.
 cfg <- list(
   name = "full",
   seed_offset = 0L,

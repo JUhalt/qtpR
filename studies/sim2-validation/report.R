@@ -8,7 +8,7 @@ args <- commandArgs(TRUE)
 opt <- function(name, default = NA) { i <- match(paste0("--", name), args); if (is.na(i)) default else args[i + 1L] }
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 here <- normalizePath(dirname(script), winslash = "/")
-for (f in c("design.R", "generators.R", "rules.R", "provenance.R", "report-lib.R"))
+for (f in c("design.R", "generators.R", "rules.R", "reviews.R", "provenance.R", "report-lib.R"))
   sys.source(file.path(here, "R", f), envir = globalenv())
 out <- opt("out")
 if (is.na(out)) stop("give --out (the folder run.R wrote)")
@@ -53,6 +53,8 @@ validate <- function(x, s) {
   sz <- cfg$sizes[[s]]
   if (s %in% c("2a", "2b", "2bh", "2c") && NROW(x$eval) != sz[["B_eval"]]) p <- c(p, paste(id, "has", NROW(x$eval), "programs"))
   if (s == "2b" && NROW(x$cal) != sz[["B_cal"]]) p <- c(p, paste(id, "has", NROW(x$cal), "calibration programs"))
+  if (s %in% c("rv2b", "rv2c") && length(if (s == "rv2b") x$progress else x$reviews) != sz[["B_eval"]])
+    p <- c(p, paste(id, "has", length(if (s == "rv2b") x$progress else x$reviews), "programs"))
   if (s %in% c("2a", "2b", "2bh")) {
     if (NROW(x$package) != sz[["pkg"]]) p <- c(p, paste(id, "has", NROW(x$package), "package-path programs"))
     if (!isTRUE(x$eq_maxdiff <= 1e-9) || !isTRUE(x$eq_na_identical))
@@ -342,20 +344,129 @@ if ("2c" %in% names(man$cells)) {
 }
 
 # ------------------------------------------------------------------ reviews arm
+# Supplementary analysis (SUPPLEMENT-REVIEWS-ARM.md). Invariant failures and qtp_progress()
+# errors make the report refuse; the rejection tables are the arm's validation outcomes.
+# Rates at alpha = .05; MC SEs are clustered by program (rv2b: pairs of one program share
+# samples) or by replicate (rv2c).
+RV_ALPHA <- .05
+# scenarios whose mean effects are stable and whose samples are unbiased: the stable-effect
+# null of the review checkpoints holds (amendment, section 3.5); the others drift (P3, D1,
+# D2) or have inflated founding samples (S1)
+RV_NULL_SCENARIOS <- c("M", "M_scope", "P1", "P2", "S2", "D3")
+rv_rate <- function(rej, unit) {
+  ok <- !is.na(rej)
+  rej <- as.numeric(rej[ok]); unit <- unit[ok]
+  n <- length(rej)
+  if (!n) return(c(rate = NA_real_, mcse = NA_real_, tests = 0, units = 0))
+  r <- mean(rej)
+  g <- length(unique(unit))
+  dev <- rowsum(rej - r, unit)
+  c(rate = r, mcse = if (g > 1) sqrt(g / (g - 1) * sum(dev^2)) / n else NA_real_, tests = n, units = g)
+}
+# Size of the draw-based test p_stable <= alpha under the null with D draws: its p-value is
+# 2 (1 + m) / (D + 1) for the smaller tail count m, so it rejects when m <= alpha (D + 1) / 2 - 1
+# (0 for D < 2 / alpha - 1; .0392 for 50 draws, .0498 for 200).
+rv_size <- function(D) max(0, 2 * (floor(RV_ALPHA / 2 * (D + 1) - 1 + 1e-9) + 1) / (D + 1))
+rv_table <- function(d, by, tests) {
+  grp <- split(d, d[by], drop = TRUE)
+  do.call(rbind, lapply(grp, function(x) do.call(rbind, lapply(tests, function(t) {
+    v <- rv_rate(x[[t]] <= RV_ALPHA + 1e-12, x$unit)
+    cbind(x[1, by, drop = FALSE], test = t, rate = v[["rate"]], mcse = v[["mcse"]],
+          size_under_null = if (startsWith(t, "p_stable")) rv_size(cfg$reviews_draws) else RV_ALPHA,
+          tests = v[["tests"]], units = v[["units"]])
+  }))))
+}
 for (s in intersect(c("rv2b", "rv2c"), names(man$cells))) {
-  cat("\n== reviews arm", s, "\n")
+  cat("\n== reviews arm", s, "(supplementary)\n")
   parts <- read_study(s, function(x) {
-    if (s == "rv2b") data.frame(cell = x$cell$cell, x$agreement, progress_errors = sum(vapply(x$progress, inherits, TRUE, "qtp_progress_error")))
-    else data.frame(cell = x$cell$cell, progress_errors = sum(vapply(x$reviews, inherits, TRUE, "qtp_progress_error")))
+    cl <- x$cell
+    if (s == "rv2b") {
+      ag <- as.data.frame(x$agreement)
+      ag$failed <- vapply(seq_len(nrow(ag)), function(i) paste(reviews_failures(unlist(ag[i, ])), collapse = ";"), "")
+      ok <- !vapply(x$progress, inherits, TRUE, "qtp_progress_error")
+      tag <- function(tb, b) if (NROW(tb)) cbind(scenario = cl$scenario, founder = cl$founder, magnitude = cl$magnitude,
+                                                precision = cl$precision, tau = cl$tau, overlap = cl$overlap,
+                                                late_freq = cl$late_freq, cell = cl$cell, program = b,
+                                                unit = paste(cl$cell, b), tb, stringsAsFactors = FALSE)
+      pairs <- do.call(rbind, lapply(which(ok), function(b) { q <- x$progress[[b]]$pairs
+        tag(q[q$block == "reviews", c("relation", "review_a", "review_b", "n", "crps_gain_p", "p_stable_crps", "p_stable_log", "change_p")], b) }))
+      chk <- do.call(rbind, lapply(which(ok), function(b) { q <- x$progress[[b]]$reviews
+        tag(q[q$kind == "review" & q$n > 0, c("relation", "review_id", "n", "p_stable_crps", "p_stable_log")], b) }))
+      rel <- do.call(rbind, lapply(which(ok), function(b) tag(x$progress[[b]]$relations[c("relation", "pairs", "n", "p_stable_crps", "p_stable_log")], b)))
+      list(agreement = data.frame(cell = cl$cell, scenario = cl$scenario, program = seq_len(nrow(ag)), ag,
+                                  progress_error = !ok, stringsAsFactors = FALSE),
+           pairs = pairs, checkpoints = chk, relations = rel)
+    } else {
+      ok <- !vapply(x$reviews, inherits, TRUE, "qtp_progress_error")
+      pairs <- do.call(rbind, lapply(which(ok), function(b) { q <- x$reviews[[b]]$pairs
+        q <- q[q$block == "theory", c("relation", "n", "crps_gain", "crps_gain_p", "log_gain_p", "p_stable_crps")]
+        cbind(revision = cl$revision, overlap = cl$overlap, relations = cl$relations, mas = cl$mas, cell = cl$cell,
+              replicate = b, unit = paste(cl$cell, b), q, stringsAsFactors = FALSE) }))
+      list(agreement = data.frame(cell = cl$cell, revision = cl$revision, replicate = seq_along(x$reviews), progress_error = !ok,
+                                  check = vapply(x$reviews, function(r) if (inherits(r, "qtp_progress_error")) NA_real_ else r$check, 1)),
+           pairs = pairs)
+    }
   })
-  stop_if_problems()
-  rvt <- do.call(rbind, parts)
+  stop_if_problems()  # files missing or malformed: nothing is written
+  # The agreement table is written first, so that a refusal can be inspected; every
+  # problem is then queued, and the report stops before writing any rejection table.
+  rvt <- do.call(rbind, lapply(parts, `[[`, "agreement"))
   wcsv(rvt, paste0(s, "-agreement.csv"))
+  if (any(rvt$progress_error)) problems <- c(problems, sprintf("%s: qtp_progress() failed in %d programs", s, sum(rvt$progress_error)))
   if (s == "rv2b") {
-    bad <- sum(rvt$rv_ref_maxdiff > 1e-9 | rvt$rv_theory_maxdiff > 1e-9, na.rm = TRUE)
-    cat(sprintf("rows compared %d; programs with disagreement on shared rows: %d; qtp_progress errors: %d\n",
-                sum(rvt$rv_both), bad, sum(rvt$progress_errors)))
-  } else cat("qtp_progress errors:", sum(rvt$progress_errors), "\n")
+    nb <- sum(rvt$failed != "", na.rm = TRUE)
+    if (nb) problems <- c(problems, sprintf("rv2b: invariants failed in %d programs (%s)", nb, paste(unique(rvt$failed[rvt$failed != ""]), collapse = ", ")))
+    cat(sprintf("programs %d; rows compared with the fallback %d (max diff %.2g); brute-force reference rows %d (max diff %.2g); theory rows %d (max diff %.2g); reviews-only rows %d; failed invariants %d; qtp_progress errors %d\n",
+                nrow(rvt), sum(rvt$rv_both), max(rvt$rv_ref_maxdiff), sum(rvt$rv_bf_rows), max(rvt$rv_bf_maxdiff),
+                sum(rvt$rv_theory_rows), max(rvt$rv_theory_maxdiff), sum(rvt$rv_reviews_only), nb, sum(rvt$progress_error)))
+    stop_if_problems()
+    P <- do.call(rbind, lapply(parts, `[[`, "pairs")); C <- do.call(rbind, lapply(parts, `[[`, "checkpoints"))
+    Rl <- do.call(rbind, lapply(parts, `[[`, "relations"))
+    for (nm in c("P", "C", "Rl")) { d <- get(nm); d$null <- ifelse(d$scenario %in% RV_NULL_SCENARIOS, "stable (null holds)", "not stable"); assign(nm, d) }
+    tests_p <- c("p_stable_crps", "p_stable_log", "change_p", "crps_gain_p")
+    tests_c <- c("p_stable_crps", "p_stable_log")
+    rj <- rbind(cbind(level = "review pair (successive)", rv_table(P, c("null", "scenario"), tests_p)),
+                cbind(level = "review pair (successive)", scenario = "all null scenarios", rv_table(P[P$null == "stable (null holds)", ], "null", tests_p)),
+                cbind(level = "checkpoint vs reference", rv_table(C, c("null", "scenario"), tests_c)),
+                cbind(level = "checkpoint vs reference", scenario = "all null scenarios", rv_table(C[C$null == "stable (null holds)", ], "null", tests_c)),
+                cbind(level = "relation (pooled pairs)", rv_table(Rl, c("null", "scenario"), tests_c)),
+                cbind(level = "relation (pooled pairs)", scenario = "all null scenarios", rv_table(Rl[Rl$null == "stable (null holds)", ], "null", tests_c)))
+    rownames(rj) <- NULL
+    wcsv(rj, "rv2b-rejection.csv")
+    nul <- P[P$null == "stable (null holds)", ]
+    wcsv(do.call(rbind, lapply(c("founder", "magnitude", "precision", "tau", "late_freq", "overlap"), function(f) {
+      nul$level <- as.character(nul[[f]])
+      cbind(factor = f, rv_table(nul, c("null", "level"), tests_p))
+    })), "rv2b-rejection-null-by-factor.csv")
+    print(rj[rj$test %in% c("p_stable_crps", "change_p") & rj$level == "review pair (successive)", c("scenario", "test", "rate", "mcse", "size_under_null", "tests", "units")],
+          digits = 3, row.names = FALSE)
+  } else {
+    if (any(!(rvt$check <= 1e-9), na.rm = TRUE))
+      problems <- c(problems, sprintf("rv2c: qtp_progress()' conditional test differs from its direct recomputation in %d replicates (max %.3g)",
+                                      sum(rvt$check > 1e-9, na.rm = TRUE), max(rvt$check, na.rm = TRUE)))
+    cat(sprintf("replicates %d; max |qtp_progress - direct recomputation| %.2g; qtp_progress errors %d\n",
+                nrow(rvt), max(rvt$check, na.rm = TRUE), sum(rvt$progress_error)))
+    P <- do.call(rbind, lapply(parts, `[[`, "pairs"))
+    # Two SE-0 theory values: the stable-effect null is a single point, so the package
+    # must give no p-value (SUPPLEMENT-REVIEWS-ARM.md, sections 3.2 and 7).
+    if (any(!is.na(P$p_stable_crps)))
+      problems <- c(problems, sprintf("rv2c: p_stable_crps is not NA for %d SE-0 theory pairs",
+                                      sum(!is.na(P$p_stable_crps))))
+    stop_if_problems()
+    P$role <- ifelse(P$revision == "lateral", "type I error", "power")
+    tests <- c("crps_gain_p", "log_gain_p", "p_stable_crps")
+    # R5 reports power by relations and by checkpoints per relation (mas), so both margins
+    # are tabulated.
+    rj <- rbind(cbind(rv_table(P, c("role", "revision"), tests), overlap = "all", relations = "all", mas = "all"),
+                cbind(rv_table(P, c("role", "revision", "overlap"), tests), relations = "all", mas = "all"),
+                cbind(rv_table(P, c("role", "revision", "relations"), tests), overlap = "all", mas = "all"),
+                cbind(rv_table(P, c("role", "revision", "mas"), tests), overlap = "all", relations = "all"))
+    rj <- rj[c("role", "revision", "overlap", "relations", "mas", "test", "rate", "mcse", "size_under_null", "tests", "units")]
+    rownames(rj) <- NULL
+    wcsv(rj, "rv2c-rejection.csv")
+    wcsv(rv_table(P, c("role", "revision", "overlap", "relations", "mas", "cell"), tests), "rv2c-rejection-by-cell.csv")
+    print(rj[rj$overlap == "all" & rj$relations == "all" & rj$mas == "all", ], digits = 3, row.names = FALSE)
+  }
 }
 
 # ------------------------------------------------------------------ validation, warnings, timing
@@ -366,7 +477,14 @@ val <- do.call(rbind, lapply(split(ri, ri$study), function(d) data.frame(study =
 val$ns_fingerprint <- man$key$ns_fingerprint; val$git_sha <- man$key$git_sha; val$pinned <- isTRUE(man$provenance$pinned)
 wcsv(val, "validation.csv")
 expected_w <- c("retrodictions", "excluded by holdout", "own founding source", "Bayes factor favouring delta",
-                "fewer than two independent sources")
+                "fewer than two independent sources",
+                # reviews arm (qtp_reviews()): the last checkpoints have no later samples, the
+                # first samples of a relation have no earlier ones, and small relations can
+                # have tau estimated 0
+                "have no sample that can be scored", "have no comparable cumulative reference",
+                "tau was estimated as",
+                # qtp_progress(): late checkpoints are scored on few samples (one paper each)
+                "conditional standard errors are unreliable")
 if (length(warncat)) {
   wc <- aggregate(count ~ study + category, do.call(rbind, warncat), sum)
   wc$expected <- vapply(wc$category, function(k) any(vapply(expected_w, grepl, TRUE, x = k, fixed = TRUE)), TRUE)
@@ -380,6 +498,15 @@ fe <- new.env(); sys.source(file.path(here, "config", "full.R"), envir = fe); fs
 alt_B <- if (fsz$`2b`[["B_eval"]] == 800) 400L else 800L
 proj <- do.call(rbind, lapply(split(ri, ri$study), function(d) {
   s <- d$study[1]
+  if (s %in% c("rv2b", "rv2c")) {
+    # supplementary reviews arm: whole-cell seconds per program (generation, fallback fit,
+    # qtp_reviews(), qtp_progress() with this run's draws)
+    pp <- d$seconds / d$B
+    return(data.frame(study = sprintf("%s (supplementary; %d draws in this run, %d in full)", s,
+                                      as.integer(cfg$reviews_draws), as.integer(fe$cfg$reviews_draws)),
+                      measured_cells = nrow(d), fast_s_per_program = mean(pp), package_s_per_program = NA_real_,
+                      worker_hours_full = mean(pp) * fsz[[s]][["B_eval"]] * length(study_grid(s)$cell) / 3600))
+  }
   if (!s %in% c("2a", "2b", "2c")) return(NULL)
   # package path: the first program of a cell runs every equivalence check, the others do not
   fast_pp <- d$fast / d$B
@@ -405,6 +532,11 @@ if (!is.null(proj)) {
     cat(sprintf("\nprojected full run on 10 workers at this run's per-program times: %.1f h as configured (%d evaluation programs per 2b cell); %.1f h with %d\n",
                 sum(proj$wall_hours_10_workers[core]), as.integer(fsz$`2b`[["B_eval"]]),
                 sum(proj$wall_hours_10_workers[core4]), alt_B))
+  rvp <- startsWith(proj$study, "rv2")
+  if (any(rvp))
+    cat(sprintf("\nprojected supplementary reviews run (config/full.R sizes) on 10 workers: %.2f h (%s); draws scale the qtp_progress() share\n",
+                sum(proj$wall_hours_10_workers[rvp]),
+                paste(sprintf("%s %.2f h", sub(" .*", "", proj$study[rvp]), proj$wall_hours_10_workers[rvp]), collapse = ", ")))
   if (identical(cfg$name, "check"))
     cat("(not a usable projection: the check run puts every program on both engines in a few small cells; use the smoke run's)\n")
 }

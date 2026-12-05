@@ -3,6 +3,7 @@
 # Rscript --vanilla run-all.R --stage dev  [--lib LIB] [--pkg-src SRC] [--out-root DIR] [--workers N]
 #     check (tests + a few cells) -> report, then smoke (every cell, few programs) -> report
 # Rscript --vanilla run-all.R --stage full [--lib LIB] [--pkg-src SRC] [--out-root DIR] [--workers N]
+#     [--study rv2b,rv2c --reviews yes]   (passed to run.R; the supplementary reviews run)
 #     the confirmatory run (only after the amendment is frozen) -> report
 #
 # Output folders: <out-root>/check, <out-root>/smoke, <out-root>/full (default out-root: a local,
@@ -18,7 +19,7 @@ sys.source(file.path(here, "R", "provenance.R"), envir = environment())
 root <- opt("out-root", dirname(default_out("x")))
 rscript <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
 pass <- character()
-for (o in c("lib", "pkg-src", "workers", "reviews")) if (!is.na(v <- opt(o))) pass <- c(pass, paste0("--", o), shQuote(v))
+for (o in c("lib", "pkg-src", "workers", "reviews", "study")) if (!is.na(v <- opt(o))) pass <- c(pass, paste0("--", o), shQuote(v))
 for (f in c("allow-unpinned", "allow-synced-out")) if (paste0("--", f) %in% args) pass <- c(pass, paste0("--", f))
 step <- function(file, a) {
   cat("\n######## Rscript", basename(file), paste(a, collapse = " "), "\n")

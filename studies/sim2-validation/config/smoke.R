@@ -13,6 +13,6 @@ cfg <- list(
                "2c" = c(B_eval = 3, B_cal = 0, pkg = 0),
                "rv2b" = c(B_eval = 1, B_cal = 0, pkg = 0),
                "rv2c" = c(B_eval = 3, B_cal = 0, pkg = 0)),
-  reviews_draws = 50L,
+  reviews_draws = 200L,  # as config/full.R: representative timing; p_stable can reject at .05
   run_tests = FALSE
 )
