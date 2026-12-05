@@ -1,29 +1,137 @@
-name: R package check
+# Workflow derived from https://github.com/r-lib/actions/tree/v2/examples
+# Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-permissions:
-  contents: read
+
+name: R-CMD-check.yaml
+
+permissions: read-all
+
 jobs:
-  check:
-    runs-on: ${{ matrix.os }}
+  R-CMD-check:
+    runs-on: ${{ matrix.config.os }}
+
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        config:
+          - {os: macos-latest,   r: 'release'}
+          - {os: windows-latest, r: 'release'}
+          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
+          - {os: ubuntu-latest,   r: 'release'}
+          - {os: ubuntu-latest,   r: 'oldrel-1'}
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      # A NOTE fails these jobs (see `error-on` below), so the one check that
+      # gives a NOTE for a reason outside the package is switched off:
+      # "checking for future file timestamps" asks a web service for the time
+      # and reports "Unable to verify current time" when it does not answer.
+      # File timestamps are still compared with the runner's own clock.
+      _R_CHECK_SYSTEM_CLOCK_: false
+
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v5
+
+      # Hosted Ubuntu runners can occasionally retain a stale Google
+      # Chrome apt source, which makes setup-r fail during apt-get update.
+      - name: Remove stale Google Chrome apt source
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/google-chrome.list* /etc/apt/sources.list.d/google-chrome.sources*
+
       - uses: r-lib/actions/setup-pandoc@v2
+
+      # `always` rather than `true`: `true` enables Posit Package Manager only
+      # on x86_64 Windows and Linux, leaving the arm64 macOS runner on CRAN
+      # binaries. CRAN's macOS builder now compresses .tgz binaries with zstd,
+      # which pkgdepends cannot extract ("unknown archive type"), so the macOS
+      # job fails while Linux and Windows pass on the same commit. Posit
+      # Package Manager still serves gzip. Revert to `true` once
+      # https://github.com/r-lib/pkgdepends/issues/485 is fixed and released.
       - uses: r-lib/actions/setup-r@v2
         with:
-          r-version: release
-          use-public-rspm: true
+          r-version: ${{ matrix.config.r }}
+          http-user-agent: ${{ matrix.config.http-user-agent }}
+          use-public-rspm: always
+
+      # commonmark and xml2 are here for R CMD check itself: it reads NEWS.md
+      # ("checking package subdirectories") only when both are installed, and
+      # nothing the package depends on brings them in. Without them the check
+      # passed over a NEWS.md that win-builder and CRAN, which have both,
+      # reported as "Problems with news in 'NEWS.md'" (#145).
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          extra-packages: any::rcmdcheck, any::commonmark, any::xml2
           needs: check
+
+      # The same reading of NEWS.md, as a step of its own, so that a file R
+      # cannot read fails the job with the reason at the top of the log, and
+      # so that the check cannot be lost again without anyone noticing: the
+      # step stops if commonmark or xml2 is missing. It also asks that a
+      # release version in DESCRIPTION has its section in NEWS.md, which is
+      # what goes wrong when DESCRIPTION is bumped and line 1 of NEWS.md is
+      # left as "# qtpR (development version)".
+      - name: Check that R can read NEWS.md
+        shell: Rscript {0}
+        run: |
+          for (pkg in c("commonmark", "xml2")) {
+            if (!requireNamespace(pkg, quietly = TRUE)) {
+              stop(pkg, " is not installed, so R CMD check would skip NEWS.md.")
+            }
+          }
+          # R's own reader, the one R CMD check calls. It is not exported, so a
+          # version of R without it leaves the reading to R CMD check below.
+          reader <- get0(".build_news_db_from_package_NEWS_md", envir = asNamespace("tools"))
+          if (is.null(reader)) {
+            cat("This version of R has another NEWS reader; R CMD check reads NEWS.md.\n")
+            quit(save = "no", status = 0)
+          }
+          problems <- character()
+          news <- withCallingHandlers(
+            reader("NEWS.md"),
+            warning = function(w) {
+              problems <<- c(problems, conditionMessage(w))
+              invokeRestart("muffleWarning")
+            }
+          )
+          if (length(problems)) {
+            stop("R CMD check would report these problems with NEWS.md:\n", paste(problems, collapse = "\n"))
+          }
+          if (!inherits(news, "news_db") || !nrow(news)) {
+            stop("R finds no news entries in NEWS.md.")
+          }
+          versions <- unique(news$Version)
+          cat("Versions R reads from NEWS.md:", paste(versions, collapse = ", "), "\n")
+          version <- read.dcf("DESCRIPTION", fields = "Version")[[1]]
+          # A development version, such as 1.0.0.9000, has no section of its own.
+          release <- length(unlist(package_version(version))) <= 3L
+          if (release && !version %in% versions) {
+            stop(
+              "DESCRIPTION has version ", version, ", which has no section in NEWS.md. ",
+              "Line 1 of NEWS.md must read: # qtpR ", version
+            )
+          }
+
+      # error-on '"note"': a NOTE fails the job, as a WARNING does. With the
+      # default ('"warning"') a "no visible binding for global variable" NOTE
+      # stayed on master, green, from #164 until #167. Every job was free of
+      # NOTEs when this was set (run 37931098522 on master). A NOTE that a
+      # platform cannot avoid is better silenced where it arises, with the
+      # reason, than by going back to '"warning"'.
       - uses: r-lib/actions/check-r-package@v2
         with:
-          args: 'c("--no-manual", "--as-cran")'
-          error-on: '"warning"'
+          upload-snapshots: true
+          build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
+          error-on: '"note"'
+
+  # Checks the package against the minimum versions declared in DESCRIPTION
+  # Imports (for example `lavaan (>= 0.6-21)`), so a declared minimum is never
+  # an untested promise. Versions are read from DESCRIPTION rather than
+  # repeated here.

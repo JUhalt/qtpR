@@ -17,6 +17,15 @@
 * The help pages of `qtp()` and `qtp_compare()` now say that clustered standard errors are conditional on the commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses, with `qtp_progress()` for unconditional tests of estimated checkpoints. `?qtp_diagnostics` points from `known_overlap` to `qtp_reviews()`.
 * The README has a new section, "Reviews as checkpoints", and the vignette new sections 7 ("Reviews as checkpoints", replacing "Repeated samples") and 8 (a simulation of stable, drifting and changing programs). `qtp_checkpoint()` remains the low-level overlap calculator.
 
+## Assumption checks
+
+* New `qtp_check()` runs about 40 checks on `qtp()` and `qtp_reviews()` fits, grouped by assumption: data integrity, heterogeneity (DL, Paule-Mandel and REML tau with Q-profile intervals), independence (ICC, design effect, CR2 standard errors with Satterthwaite df), normality and calibration (PIT tests with one row per cluster resampled, coverage, scale bounds), exchangeability (effect types, founder deviation, trends, labels), influence and the legacy HQ/TQ assumptions. `qtp_check_thresholds()` returns the default thresholds.
+* `print()` gives an overview with one verdict per assumption (FAIL, WARN, NOTE, PASS, N/A). `print(x, detail = TRUE)` shows each test's statistic and threshold with a recommendation of what to try next, and `summary()` returns one row per check with its verdict and advice.
+
+## Real worked example
+
+* `inst/extdata/tpb-ib-*.csv`: dual-coded study-level data for TPB intention -> behaviour (140 samples from 119 papers, 8 reviews 1988-2011), with provenance, derivations and validation notes in `inst/extdata/tpb-ib/`. The README uses it as a worked example, after a new section on the history of the approach.
+
 # qtpR 0.0.1.9005
 
 ## Prediction accuracy
