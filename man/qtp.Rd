@@ -35,17 +35,28 @@ column) or \code{"earliest"} (the first estimate of each relation). Required.}
 excludes rows from the commitment's own source, rows whose source
 cannot be determined, and rows published before the commitment
 (retrodictions). \code{"later"} additionally requires publication after the
-commitment's year. \code{"none"} scores every row, including founding rows
-scored against themselves.}
+commitment's \code{anchor_year}. \code{"none"} scores every row, including
+founding rows scored against themselves. Rows without a commitment are
+never scored.}
 
 \item{framework}{Which evidence-against-zero series appear in summaries:
 \code{"both"}, \code{"frequentist"} or \code{"bayes"}.}
 
-\item{tau}{Between-study SD used in the accuracy scores: \code{"relation"}
-(default) estimates it per relation from the scored rows with
-\code{\link[=qtp_tau]{qtp_tau()}}, falling back to the program median for relations with
-fewer than two rows; or a nonnegative number, or a named vector with
-one value per relation.}
+\item{tau}{Between-study SD of true effects, used by the predictive
+distributions of both the commitments and the reference forecaster.
+\code{"relation"} (default) estimates one value per relation with
+\code{\link[=qtp_tau]{qtp_tau()}} from all its rows with usable estimates, whatever the
+holdout policy. Both forecasters then share a stable spread, but the
+estimate uses evidence published after the forecast, so the scores are
+not strictly prequential. \code{"prequential"} estimates it for each row
+from the rows of its relation published in strictly earlier years, so
+no forecast uses later evidence; estimates from few earlier rows are
+noisy, and an estimate of 0 makes both forecasters overconfident,
+which the log score punishes heavily. Either way, a relation with too
+few rows uses the median of the other relations' estimates, or 0 when
+there is none; column \code{tau_source} and the fit's issues report these
+fallbacks. Or a nonnegative number, or a named vector with one value
+per relation.}
 
 \item{reference}{\code{"cumulative"} (default) or \code{"none"}; see above.}
 
@@ -54,7 +65,9 @@ one value per relation.}
 \item{alpha, beta}{Wald error probabilities for the HQ scores.}
 
 \item{relation, year, effect, se, source, delta, delta_se}{Column names, as
-strings or bare names; see \code{\link[=qtp_prepare]{qtp_prepare()}}.}
+strings, as variables holding strings, or as bare names; see
+\code{\link[=qtp_prepare]{qtp_prepare()}}. A variable holding a name takes precedence over a
+column with the variable's own name.}
 
 \item{exclude_founders}{Deprecated. \code{TRUE} corresponds to
 \code{holdout = "source"} and \code{FALSE} to \code{holdout = "none"}.}
@@ -78,14 +91,24 @@ came to the observed effect, using proper scoring rules that account
 for sampling error, the commitment's uncertainty and between-study
 heterogeneity. With \code{reference = "cumulative"} each commitment is also
 compared with a reference forecaster that predicts every observation
-from a random-effects meta-analysis of all earlier years. Positive
-skill means the commitment predicted better than simply pooling the
-evidence available at the time.
+from a random-effects meta-analysis of the rows of its relation
+published in earlier years. Positive skill means the commitment
+predicted better than simply pooling the evidence available at the
+time.
 \item \strong{Evidence against zero} (\code{\link[=qtp_score]{qtp_score()}}): Witte's hypothesis-quality
 (HQ) and theory-quality (TQ) scores and an informed Bayes factor. These
 measure support for the commitment over a zero effect. They do not
 measure accuracy and are retained for reproducing earlier analyses.
 }
+
+The commitment's predictive uncertainty (column \code{commitment_sd})
+combines \code{delta_se} with the commitment's share of the between-study
+variance when it was copied from an estimate in the data (see
+\code{anchor_tau_share} in \code{\link[=qtp_founders]{qtp_founders()}}). The reference forecaster
+assigns the same variance to the same estimate, so neither forecaster
+is favoured by how heterogeneity is counted. A blank \code{delta_se} is
+treated as 0 (an exact prediction) by the accuracy scores; the Bayes
+factor is then not computed.
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))

@@ -19,20 +19,28 @@ onwards, which is appropriate only when every row should be scorable.}
 }
 \value{
 A data frame with columns \code{year}, \code{rows}, \code{included}, \code{scored},
-\code{unscored} (included rows lacking a score), \code{total}, \code{mean_score} and
-\code{cumulative}. Years with no included rows (for example, years holding
-only founding sources) contribute nothing.
+\code{no_reference} (included rows without earlier evidence, for which
+skill is undefined; 0 for other scores), \code{unscored} (other included
+rows lacking a score, for example a missing SE), \code{total}, \code{mean_score}
+and \code{cumulative} (\code{NA} before the first year with a score). Years with
+no included rows (for example, years holding only founding sources)
+contribute nothing.
 }
 \description{
 Sums a row-level score of the scored rows within each publication year
-and accumulates it. The cumulative log-score skill (\code{"skill_log"}, the
-default when a reference forecaster was fitted) is a prequential log
-Bayes factor of the commitments against the reference: it rises while
-the commitments predict new evidence better than pooling earlier
-evidence does. The evidence-against-zero series (\code{"signed_scaled"},
-\code{"bf_scaled"}, ...) reproduce Witte's cumulative TQ; they rise for
-almost any commitment of the right sign and cannot by themselves show
-that predictions are improving.
+and accumulates it. The cumulative CRPS skill (\code{"skill_crps"}, the
+default when a reference forecaster was fitted) adds up, in effect-size
+units, how much less forecast error the commitments made than the
+reference forecaster: it rises while the commitments predict new
+evidence better than pooling earlier evidence does. The log-score skill
+(\code{"skill_log"}) is the running sum of log predictive-density
+differences. It rewards honest uncertainty more sharply, but one
+observation far outside a narrow forecast can dominate it, and it is not
+a Bayes factor, because rows published in the same year are scored
+separately rather than jointly. The evidence-against-zero series
+(\code{"signed_scaled"}, \code{"bf_scaled"}, ...) reproduce Witte's cumulative
+TQ; they rise for almost any commitment of the right sign and cannot by
+themselves show that predictions are improving.
 }
 \seealso{
 Other trajectories:

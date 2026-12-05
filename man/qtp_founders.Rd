@@ -21,8 +21,8 @@ handled when \code{founder = "earliest"}.}
 }
 \value{
 \code{data} with columns \code{delta}, \code{delta_se}, \code{anchor_id},
-\code{anchor_year}, \code{anchor_type}, \code{founder_status}, \code{ambiguous_founder},
-\code{same_source}, \code{before_anchor} and \code{later}.
+\code{anchor_year}, \code{anchor_type}, \code{anchor_tau_share}, \code{founder_status},
+\code{ambiguous_founder}, \code{same_source}, \code{before_anchor} and \code{later}.
 }
 \description{
 Determines, for each row, the commitment (\code{delta}, \code{delta_se}) it is
@@ -51,6 +51,18 @@ leaves the relation without a commitment. Several estimates from one
 source are always pooled. The earliest estimate in the data is not
 necessarily the earliest in the literature, and it is an empirical
 benchmark rather than a theoretical prediction.
+
+A commitment copied from an estimate in the data is itself one draw from
+a heterogeneous literature: besides its sampling error it deviates from
+the average effect by that study's own between-study deviation. Column
+\code{anchor_tau_share} records how much of the between-study variance
+\eqn{\tau^2} it carries, which \code{\link[=qtp]{qtp()}} adds to the commitment's
+uncertainty: \eqn{\sum w^2 / (\sum w)^2} for estimates pooled with
+weights \eqn{w} (1 for a single founding estimate), \eqn{1/k} for a
+provided non-theoretical commitment whose \eqn{k} anchor IDs include a
+source reporting the relation in the data, and 0 otherwise. For an
+empirical commitment from outside the data, record its full uncertainty
+in \code{delta_se} (for a single study's estimate, include \eqn{\tau}).
 }
 \seealso{
 Other program:

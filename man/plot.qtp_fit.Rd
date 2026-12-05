@@ -28,8 +28,8 @@
 A ggplot object.
 }
 \description{
-\code{type = "accuracy"} (default) shows the cumulative log-score skill of the
-commitments against the reference forecaster by year (or mean CRPS by
+\code{type = "accuracy"} (default) shows the annual and cumulative CRPS skill
+of the commitments against the reference forecaster (or mean CRPS by
 year when no reference was fitted). \code{"calibration"} plots observed
 effects against commitments for the scored rows. \code{"evidence"} shows the
 annual and cumulative evidence-against-zero TQ (Witte); \code{"trajectory"}

@@ -21,7 +21,7 @@ onwards, which is appropriate only when every row should be scorable.}
 \value{
 A data frame with columns \code{year}, \code{rows}, \code{scored}, \code{unscored},
 \code{total} (\code{NA} when no row in the year was scored), \code{mean_score} and
-\code{cumulative}.
+\code{cumulative} (\code{NA} before the first year with a score).
 }
 \description{
 Sums scores within each year and accumulates them over years.

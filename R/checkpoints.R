@@ -136,7 +136,8 @@ qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, 
   new_acc <- qtp_accuracy(estimate, se, revised, revised_se, tau)
   n <- length(estimate)
   if (is.null(cluster)) cluster <- seq_len(n)
-  if (length(cluster) != n) stop("cluster must align with estimate", call. = FALSE)
+  if (length(cluster) != n || anyNA(cluster))
+    stop("cluster must align with estimate and contain no missing IDs", call. = FALSE)
   out <- data.frame(estimate = estimate, predecessor = rep_len(predecessor, n),
                     revised = rep_len(revised, n),
                     absolute_error_gain = old$absolute_error - new$absolute_error,

@@ -16,7 +16,7 @@ reports two families of scores, which answer different questions:
 \itemize{
 \item \strong{Prediction accuracy} (\code{\link[=qtp_accuracy]{qtp_accuracy()}}): proper scoring rules for
 each commitment treated as a forecast, its calibration, and its skill
-relative to a prequential cumulative meta-analysis. Use
+relative to a cumulative meta-analysis of the earlier evidence. Use
 \code{\link[=qtp_compare]{qtp_compare()}} to test whether a revised commitment predicts new
 samples better than its predecessor.
 \item \strong{Evidence against zero} (\code{\link[=qtp_score]{qtp_score()}}): the hypothesis-quality (HQ)

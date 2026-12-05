@@ -96,12 +96,14 @@ qtp_tau <- function(estimate, se, group = NULL) {
   })
 }
 
-# Prequential reference forecast: for every row, a random-effects pooled
-# estimate of all rows of the same group from strictly earlier years.
-reference_forecast <- function(year, estimate, se, group, tau) {
+# Reference forecast: for every row, a random-effects pooled estimate of the
+# rows of the same group from strictly earlier years (those flagged in `use`),
+# weighted with the row's own tau.
+reference_forecast <- function(year, estimate, se, group, tau, use = NULL) {
   n <- length(year)
   mean <- se_mean <- rep(NA_real_, n)
   usable <- !is.na(estimate) & !is.na(se)
+  if (!is.null(use)) usable <- usable & use
   for (idx in split(seq_len(n), as.character(group))) {
     for (i in idx) {
       prior <- idx[usable[idx] & year[idx] < year[i]]
@@ -115,12 +117,14 @@ reference_forecast <- function(year, estimate, se, group, tau) {
 }
 
 # Cluster-robust standard error of a mean; clusters are typically sources.
+# Rows with a missing cluster ID are dropped.
 cluster_se <- function(x, cluster) {
-  keep <- !is.na(x)
+  cluster <- as.character(cluster)
+  keep <- !is.na(x) & !is.na(cluster)
   x <- x[keep]
   cluster <- cluster[keep]
   g <- length(unique(cluster))
   if (g < 2L) return(NA_real_)
-  deviations <- tapply(x - mean(x), cluster, sum)
+  deviations <- rowsum(x - mean(x), cluster)
   sqrt(g / (g - 1) * sum(deviations^2)) / length(x)
 }

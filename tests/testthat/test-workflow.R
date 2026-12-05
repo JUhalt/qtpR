@@ -36,6 +36,24 @@ test_that("semicolon CSVs, blank cells and missing optional columns are handled"
   unlink(path)
 })
 
+test_that("unlabelled columns, trailing separators and odd layouts are read", {
+  path <- tempfile(fileext = ".csv")
+  writeLines(c("source_id,relation,year,estimate,se,", "A,r,2001,.30,.05,", "B,r,2003,.25,.04,checked"), path)
+  x <- qtp_read(path)
+  expect_identical(x$unnamed_6, c(NA, "checked"))
+  writeLines(c("source_id,relation,year,estimate,se", "A,r,2001,.30,.05,", "B,r,2003,.25,.04,"), path)
+  expect_equal(qtp_read(path)$estimate, c(.30, .25))
+  writeLines(c("source_id;relation;year;estimate;se;notes (author, year)", "A;r;2001;0,30;0,05;x"), path)
+  expect_equal(qtp_read(path)$se, .05)
+  writeLines(c("source_id\trelation\tyear\testimate\tse\tnote, here", "A\tr\t2001\t.3\t.05\tx"), path)
+  expect_equal(qtp_read(path)$estimate, .3)
+  writeBin(charToRaw("source_id;relation;year;estimate;se\rA;r;2001;0,30;0,05\rB;r;2002;0,20;0,05\r"), path)
+  expect_equal(qtp_read(path)$estimate, c(.3, .2))
+  writeBin(as.raw(c(0x73, 0x00, 0x6f, 0x00)), path)
+  expect_error(qtp_read(path), "NUL bytes")
+  unlink(path)
+})
+
 test_that("period plots and tables are produced", {
   x <- tpb_data()
   p <- qtp_periods(x$year, qtp_score(x$estimate, x$se, x$delta, x$delta_se)$signed_scaled)

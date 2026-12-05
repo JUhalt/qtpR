@@ -11,7 +11,7 @@ It reports two families of scores that answer different questions:
 
 The second family is **not** a measure of accuracy or progress (see [why](#why-evidence-against-zero-is-not-accuracy)).
 
-[Install](#install) · [Quick start](#quick-start) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Your own data](#use-your-own-data) · [Revisions and repeated samples](#theory-revisions-and-repeated-samples) · [Status](#status-and-validation)
+[Install](#install) · [Quick start](#quick-start) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Your own data](#use-your-own-data) · [Revisions and repeated samples](#theory-revisions-and-repeated-samples) · [Status](#status-and-validation)
 
 ## Install
 
@@ -35,40 +35,42 @@ summary(fit)
 ```
 
 ```text
-Program summary (founder = 'provided', holdout = 'source')
-369 scored rows from 56 sources; commitments: historical
+Program summary (founder = 'provided', holdout = 'source', tau = 'relation')
+369 rows included from 56 sources; commitments: historical
 
-Prediction accuracy (341 rows)
-  mean absolute error 0.184   mean CRPS 0.145   95% coverage 0.730
-  mean z -0.710 (bias)   mean z^2 3.353 (about 1 if calibrated)
-  skill vs cumulative meta-analysis of earlier years (339 rows; positive favours the commitments):
-    log score -1.118 (SE 0.103)   CRPS -0.061 (SE 0.004)
+Prediction accuracy (341 scored rows from 51 sources)
+  mean absolute error 0.184   mean CRPS 0.136   95% coverage 0.903
+  mean z -0.377 (bias)   mean z^2 1.248 (about 1 if calibrated)
+  skill vs cumulative meta-analysis of earlier years (339 rows from 51 sources; positive favours the commitments):
+    CRPS -0.051 (SE 0.003)   log score -0.423 (SE 0.047)
 
 Evidence against zero (Witte HQ/TQ; not a measure of accuracy)
   signed TQ 20.113 over 341 rows
   Bayesian TQ 23.828 over 341 rows
 ```
 
-By default, rows from a commitment's own source, rows whose source cannot be determined, and rows published before the commitment are held out (150 of 519 here). The founding benchmarks overpredict later effects (mean z = −0.71). Only 73% of later effects fall inside their 95% predictive intervals, even after allowing for between-study heterogeneity. They also predict later evidence worse than a meta-analysis of the studies published before each observation. Meanwhile their evidence-against-zero TQ keeps rising:
+A row counts as a test of its commitment only if it comes from another source and was not published before the commitment. Here 150 of 519 rows are held out: 137 from the founding meta-analyses themselves, 6 retrodictions and 7 without a commitment. Of the 369 included rows, 341 have the estimate and SE needed for a score.
+
+Allowing for between-study heterogeneity, including that of the founding estimate itself, 90% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right (mean z² = 1.25). They do overpredict later effects (mean z = −0.38). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .051 CRPS per observation (SE .003, clustered by source). Meanwhile their evidence-against-zero TQ keeps rising:
 
 ```r
-plot(fit, type = "accuracy")   # cumulative skill against the running meta-analysis
+plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis
 plot(fit, type = "evidence")   # Witte's cumulative TQ
 ```
 
-![Cumulative log-score skill of the TPB benchmarks against a running meta-analysis, falling over time](figures/tpb-accuracy.png)
+![Cumulative CRPS skill of the TPB benchmarks against a running meta-analysis, falling over time](figures/tpb-accuracy.png)
 
 ![Cumulative evidence-against-zero TQ for the same rows, rising over time](figures/tpb-evidence.png)
 
-`qtp_diagnostics(fit)` lists, per relation, how its commitment was resolved, how many independent later sources it has, its heterogeneity, converted effect sizes and shared sources. `qtp_trajectory(fit, score)` gives any score by year. `qtp_sensitivity(fit)` repeats the summary under each holdout policy and Wald threshold:
+`fit$issues` and `qtp_diagnostics(fit)` list, per relation, how its commitment was resolved, how many independent later sources it has, its heterogeneity, converted effect sizes and shared sources. `qtp_trajectory(fit, score)` gives any score by year. `qtp_sensitivity(fit)` repeats the summary under each holdout policy and Wald threshold; each row equals a refit with that `holdout`:
 
-| Holdout policy | Scored rows | Signed TQ | Bayesian TQ | Mean CRPS | 95% coverage |
-|---|---:|---:|---:|---:|---:|
-| `"none"` (founders scored against themselves) | 478 | 32.068 | 35.897 | .112 | .81 |
-| `"source"` (default) | 341 | 20.113 | 23.828 | .145 | .73 |
-| `"later"` (published after the commitment's year) | 339 | 19.913 | 23.596 | .145 | .73 |
+| Holdout policy | Included | Scored | Signed TQ | Bayesian TQ | Mean CRPS | 95% coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| `"none"` (founders scored against themselves) | 512 | 478 | 32.068 | 35.897 | .107 | .93 |
+| `"source"` (default) | 369 | 341 | 20.113 | 23.828 | .136 | .90 |
+| `"later"` (published after the commitment's year) | 367 | 339 | 19.913 | 23.596 | .136 | .90 |
 
-The first row reproduces the TQ of the original manuscript analysis. More than a third of that TQ (11.96 of 32.07) comes from founding estimates scored against themselves.
+The first row reproduces the TQ of the original manuscript analysis. More than a third of that TQ (11.96 of 32.07) comes from founding estimates scored against themselves. Skill is the same under every policy (CRPS −.051), because the founding rows have no earlier evidence to compare with.
 
 ## Why evidence against zero is not accuracy
 
@@ -90,20 +92,22 @@ qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)[c("z", "c
 | .30 | .045 | .00 | .026 | yes |
 | .60 | .135 | .30 | .237 | no |
 
-Summed over a literature, TQ also grows with publication volume, and it cannot tell a program whose predictions improve from one whose predictions deteriorate. On the TPB rows above, a "know-nothing" commitment of .25 for every relation earns a higher signed TQ (22.75) than the real benchmarks (20.11). The accuracy scores do not have these problems.
+Summed over a literature, TQ also grows with publication volume, and it cannot tell a program whose predictions improve from one whose predictions deteriorate. It does not reward theory-specific content either. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns a higher signed TQ (22.75) than the real benchmarks (20.11). The accuracy scores rank the two about equal on CRPS (.134 vs .136) and favour the benchmarks on log-score skill (−.42 vs −.79). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment added anything to the evidence already available.
 
 ## Scoring formulas
 
 All scores use the observation `y`, its sampling standard error `s`, the commitment `δ` (`delta`) and its uncertainty `u` (`delta_se`), on one effect scale. Logs are natural.
 
-**Prediction accuracy** (`qtp_accuracy()`). A commitment is a forecast of the next observed effect. Its predictive distribution is `N(δ, σ²)` with `σ² = s² + u² + τ²`, where `τ` is the between-study SD of true effects (`qtp_tau()`; by default estimated per relation). Scores:
+**Prediction accuracy** (`qtp_accuracy()`). A commitment is a forecast of the next observed effect. Its predictive distribution is `N(δ, σ²)` with `σ² = s² + u² + τ²`, where `τ` is the between-study SD of true effects. A commitment copied from an estimate in the data is itself one draw from the heterogeneous literature, so `qtp()` adds that estimate's share of `τ²` to `u²` (column `commitment_sd`). Scores:
 
 - **CRPS:** in effect-size units, lower is better; it equals the absolute error when `σ` is zero.
 - **Log score:** `log φ(y; δ, σ)`, higher is better.
 - **Standardized error:** `z = (y − δ)/σ`, with mean near 0 and mean square near 1 when calibrated.
 - **Coverage:** of the 50/80/95% predictive intervals.
 
-With `reference = "cumulative"` each observation is also forecast by a random-effects meta-analysis of all rows of its relation from earlier years. **Skill** is the difference in log score or CRPS, positive when the commitment wins. Its mean has a standard error clustered by source, and its cumulative sum over years (`plot(fit)`) is a prequential log Bayes factor of the commitments against the reference.
+With `reference = "cumulative"` each observation is also forecast by a random-effects meta-analysis of all rows of its relation from earlier years. **Skill** is the difference in CRPS or log score, positive when the commitment wins. Its mean has a standard error clustered by source. `plot(fit)` shows its cumulative sum over years. The log-score skill rewards honest uncertainty more sharply, but one observation far outside a narrow forecast can dominate it. Rows published in the same year are scored separately, so its sum is not a Bayes factor.
+
+By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird) from all its rows, and both forecasters use it. That gives them the same, stable spread, but it uses evidence published after each forecast. `tau = "prequential"` uses only earlier rows, so no forecast sees later evidence. With few earlier rows that estimate is noisy, and an estimate of zero makes both forecasters overconfident. A relation with too few rows borrows the median of the other relations, or 0, and `fit$issues` says how many scored rows did so.
 
 **Evidence against zero** (`qtp_score()`). The log likelihood ratio of `N(δ, s²)` against `N(0, s²)` is
 
@@ -125,13 +129,28 @@ A wide `u` lets the Bayes factor favour `δ` even when `y` is closer to zero tha
 
 - **`founder = "provided"`** scores the `delta` column. Record where each commitment came from:
   - **`anchor_type`:** `theory_derived` (a formal model implies the value), `prospective_empirical` (fixed before the evaluation data), `historical` (a retrospective benchmark) or `unspecified`.
-  - **`anchor_id`:** the source it came from. Use the row's own `source_id` when that source is in the data, or a distinct ID such as `external` otherwise. Theory-derived commitments without an `anchor_id` are treated as external, and unmatched IDs trigger a spelling check.
+  - **`anchor_id`:** the source it came from. Use the row's own `source_id` when that source is in the data, or `external` otherwise. Theory-derived commitments without an `anchor_id` are treated as external, and other unmatched IDs trigger a spelling check.
   - **`anchor_year`:** the year the commitment was fixed.
 - **`founder = "earliest"`** uses the first estimate of each relation in the data. Tied earliest estimates from different sources are pooled (`ties = "pool"`) or dropped (`ties = "drop"`). The earliest estimate in a spreadsheet is an empirical benchmark, not a theoretical prediction, and not necessarily the earliest in the literature.
 
-`holdout = "source"` (default) scores only rows from other sources that do not predate the commitment. `"later"` also drops rows from the commitment's own year. `"none"` scores everything, including founders against themselves.
+`holdout = "source"` (default) scores only rows from other sources that do not predate the commitment. `"later"` also drops rows from the commitment's own year. `"none"` scores everything, including founders against themselves. Rows without a commitment are never scored.
 
-To compare starting points fairly, fix each commitment, then score them on the same observations collected after both were set. Exclude samples used to form either estimate.
+Leave `delta_se` blank only for exact predictions; the accuracy scores then treat the commitment as a point value. For an empirical commitment from outside the data, record its full uncertainty in `delta_se`, including between-study heterogeneity if it is a single study's estimate.
+
+## Choosing a starting point
+
+Suppose a theory says attitudes should predict intentions. The first primary study reports a correlation of .15, and a later meta-analysis reports .30. A subsequent study finding .16 is close to the first study, below the pooled benchmark and consistent with the theory's directional prediction. All three statements can be true. Each starting point asks a different historical question: how well did the first study anticipate later samples, and how well did the pooled estimate anticipate evidence collected after the review? If the theory specified only a positive association, both numbers came from data.
+
+| Starting point | What a later comparison can tell you |
+|---|---|
+| A numerical prediction derived from the theory | How closely later observations match the magnitude the theory specified. Record the derivation and date. |
+| An early primary study | How well that study's estimate generalizes to later samples. Retain its sampling uncertainty. |
+| A dated meta-analysis | How well the pooled estimate predicts subsequent evidence for the same relation and population. Record which samples supplied the estimate. |
+| A dated theory revision | Whether the revised prediction improves on the predecessor when both are scored on the same eligible outcomes. |
+
+The TPB example uses the first eligible meta-analysis of each relation as a **historical benchmark**. That supports a precise claim: how well early pooled estimates anticipated later findings. The stronger claim that the theory itself predicted a particular magnitude needs a source showing where the theory committed to that number. In `founder = "earliest"`, *earliest* means the first eligible estimate **in the supplied data for that relation**. An earlier primary study may exist outside the sheet. A pooled estimate can be more precise, but that precision alone cannot establish that the theory committed to its value.
+
+To compare starting points fairly, fix each prediction, then score both on the same observations collected after the later benchmark was set. Exclude samples used to form either estimate: in the example above, studies already pooled into the .30 estimate cannot supply an independent test of it. Use `founder = "provided"` for dated commitments and `qtp_compare()` for paired predictions. The holdout policies in `qtp_sensitivity(fit)` change which observations are scored against the existing commitment. Trying a different founding value requires supplying that value.
 
 ## Use your own data
 
@@ -143,18 +162,18 @@ summary(my_fit)
 qtp_diagnostics(my_fit)
 ```
 
-`qtp_read()` accepts Excel's default Windows encoding, semicolon-separated files with decimal commas, and blank cells. It needs one row per effect estimate:
+`qtp_read()` accepts Excel's default Windows encoding, semicolon- or tab-separated files, decimal commas, blank cells and unlabelled columns. It needs one row per effect estimate:
 
 | Columns | What to record |
 |---|---|
 | `source_id`, `relation`, `year` | Stable study or meta-analysis ID, relationship tested, publication year (required) |
 | `estimate`, `se` | Effect and positive sampling standard error on one scale (required) |
-| `delta`, `delta_se` | Commitment and its uncertainty (for `founder = "provided"`) |
+| `delta`, `delta_se` | Commitment and its uncertainty (for `founder = "provided"`; leave `delta_se` blank only for exact predictions) |
 | `anchor_type`, `anchor_id`, `anchor_year` | Origin, source and year of the commitment |
 | `theory_version`, `anchor_rationale` | Version of the theory and how the value was chosen. `qtp_aggregate(fit, by = "theory_version")` summarizes by version |
 | `primary_studies`, `metric` | Semicolon-separated primary-study IDs (for overlap checks) and effect metric |
 
-Column names can be mapped: `qtp(d, founder = "provided", effect = "r", se = "r_se", source = "study")`.
+Column names can be mapped: `qtp(d, founder = "provided", effect = "r", se = "r_se", source = "study")`. To score two theory versions on the same observations, stack the rows once per version with a `theory_version` column. The reference forecaster and `τ` count each observation once, and `qtp_aggregate(fit, by = "theory_version")` compares the versions. `qtp_compare()` gives paired gains with clustered standard errors.
 
 ## Theory revisions and repeated samples
 

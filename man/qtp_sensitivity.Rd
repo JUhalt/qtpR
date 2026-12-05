@@ -18,9 +18,11 @@ columns of \code{\link[=qtp_aggregate]{qtp_aggregate()}}.
 \description{
 Recomputes the program summary for each holdout policy (\code{"none"},
 \code{"source"}, \code{"later"}; see \code{\link[=qtp]{qtp()}}) and each pair of Wald error
-probabilities (the fitted pair plus symmetric \code{thresholds}). Only the
-HQ columns depend on the thresholds; accuracy and Bayes columns change
-with the policy only.
+probabilities (the fitted pair plus symmetric \code{thresholds}). Each policy
+row equals the summary of \code{qtp(..., holdout = policy)} with the other
+settings of the fit: \code{tau} and the reference forecasts use all rows with
+usable estimates whatever the policy, so a policy changes only which
+rows are scored. Only the HQ columns depend on the thresholds.
 }
 \seealso{
 Other program:

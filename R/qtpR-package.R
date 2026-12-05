@@ -9,7 +9,7 @@
 #'
 #' * **Prediction accuracy** ([qtp_accuracy()]): proper scoring rules for
 #'   each commitment treated as a forecast, its calibration, and its skill
-#'   relative to a prequential cumulative meta-analysis. Use
+#'   relative to a cumulative meta-analysis of the earlier evidence. Use
 #'   [qtp_compare()] to test whether a revised commitment predicts new
 #'   samples better than its predecessor.
 #' * **Evidence against zero** ([qtp_score()]): the hypothesis-quality (HQ)

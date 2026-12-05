@@ -10,23 +10,29 @@ qtp_aggregate(fit, by = "program")
 \item{fit}{A \code{qtp_fit}.}
 
 \item{by}{\code{"program"} for one row, or the name of any column of
-\code{fit$rows} (for example \code{"relation"}, \code{"year"} or \code{"theory_version"}).}
+\code{fit$rows} (for example \code{"relation"}, \code{"year"} or \code{"theory_version"}).
+Rows with a missing value form the group \code{"<NA>"}.}
 }
 \value{
 A data frame with one row per group.
 }
 \description{
-Aggregates the scored rows of a fit. Accuracy columns: \code{accuracy_n}
-scored rows, \code{mean_absolute_error}, \code{mean_z} (bias in predictive-SD
-units), \code{mean_z2} (about 1 when the stated uncertainty is honest),
+Aggregates the rows of a fit. \code{rows} counts all rows, \code{included} those
+that count as tests of a commitment (see \code{holdout} in \code{\link[=qtp]{qtp()}}) and
+\code{sources} their distinct sources. Accuracy columns: \code{accuracy_n} scored
+rows (included rows with an estimate and SE) from \code{scored_sources}
+sources, \code{mean_absolute_error}, \code{mean_z} (bias in predictive-SD units),
+\code{mean_z2} (about 1 when the stated uncertainty is honest),
 \code{coverage_95}, \code{mean_crps} (lower is better) and \code{mean_log_score}. Skill
-columns compare the commitments with the reference forecaster:
+columns compare the commitments with the reference forecaster on the
+\code{skill_n} rows that have earlier evidence, from \code{skill_sources} sources:
 \code{skill_log} (mean log-score difference; positive favours the
 commitments) and \code{skill_crps} (mean CRPS reduction), each with a
-standard error clustered by source. Evidence-against-zero columns:
-\code{signed_scored}, \code{signed_total} (variance-scaled signed TQ),
-\code{bayes_scored} and \code{bayes_total} (sum of variance-scaled log Bayes
-factors, a descriptive index rather than a Bayes factor).
+standard error clustered by source, which is unreliable with few
+sources. Evidence-against-zero columns: \code{signed_scored}, \code{signed_total}
+(variance-scaled signed TQ), \code{bayes_scored} and \code{bayes_total} (sum of
+variance-scaled log Bayes factors, a descriptive index rather than a
+Bayes factor).
 }
 \seealso{
 Other program:

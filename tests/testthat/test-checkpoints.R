@@ -37,4 +37,8 @@ test_that("revision comparisons agree with the likelihood ratio and summarize by
   expect_identical(s$clusters, rep(3L, 4))
   expect_equal(s$mean[s$measure == "log_score_gain"], mean(w$log_score_gain))
   expect_false(isTRUE(all.equal(w$log_score_gain, w$log_lr_revised_vs_predecessor)))
+  expect_error(qtp_compare(c(.32, .20), .05, .20, .30, cluster = c("A", NA)), "no missing IDs")
+  f <- summary(qtp_compare(c(.32, .20, .28, .30), .05, .20, .30, tau = .05,
+                           cluster = factor(c("A", "A", "B", "C"), levels = c("A", "B", "C", "D"))))
+  expect_equal(f$se, s$se)
 })

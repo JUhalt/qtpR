@@ -23,7 +23,9 @@ scoring columns. Files saved by Excel in its default Windows encoding are
 detected and converted, so accented author names do not truncate the
 data. Semicolon-separated files with decimal commas (common in European
 locales) and tab-separated files are also recognized. Blank or
-whitespace-only cells are read as missing.
+whitespace-only cells are read as missing. A column without a header
+(for example, from a trailing separator) is dropped when empty and
+otherwise kept as \verb{unnamed_<position>}.
 }
 \details{
 Required columns: \code{source_id}, \code{relation}, \code{year}, \code{estimate}, \code{se}.

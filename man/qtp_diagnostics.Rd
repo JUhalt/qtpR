@@ -20,11 +20,14 @@ what may compromise its scores.
 Columns: \code{rows}, \code{included} and \code{scored} (rows with an accuracy score);
 \code{founder_status} (\code{resolved}, \code{pooled}, \code{tied}, \code{provided},
 \code{unknown_anchor}, \code{no_commitment} or \code{no_scorable_estimate});
-\code{same_source} and \code{unknown_anchor} row counts; \code{before_anchor} (rows
+\code{same_source}, \code{unknown_anchor} (rows with a commitment of unknown
+source) and \code{no_commitment} row counts; \code{before_anchor} (rows
 predating the commitment); \code{later_sources} (distinct non-founding
 sources with usable estimates published after the commitment, \code{NA} when
 the commitment year is unknown); \code{scored_sources} (distinct sources
-among scored rows); \code{missing_se}; \code{tau} (between-study SD used);
+among scored rows); \code{missing_se}; \code{tau} (median between-study SD used
+for the scored rows) and \code{tau_fallback} (scored rows whose \code{tau} came
+from other relations or was set to 0; see \code{tau} in \code{\link[=qtp]{qtp()}});
 \code{mixed_metrics}, \code{converted_rows_to_review} and \code{se_scale_mismatches}
 (only when the optional \code{metric}, \code{se_metric} and \code{original_metric}
 columns exist); \code{repeated_source} (a source contributes several scored

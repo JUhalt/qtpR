@@ -5,7 +5,9 @@
 #' detected and converted, so accented author names do not truncate the
 #' data. Semicolon-separated files with decimal commas (common in European
 #' locales) and tab-separated files are also recognized. Blank or
-#' whitespace-only cells are read as missing.
+#' whitespace-only cells are read as missing. A column without a header
+#' (for example, from a trailing separator) is dropped when empty and
+#' otherwise kept as `unnamed_<position>`.
 #'
 #' Required columns: `source_id`, `relation`, `year`, `estimate`, `se`.
 #' Optional columns used by [qtp()]: `delta`, `delta_se`, `anchor_type`,
@@ -33,6 +35,9 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
                               identical(bytes[1:2], as.raw(c(0xFE, 0xFF)))))
     stop("This file is UTF-16 text; save it from the spreadsheet as 'CSV UTF-8' instead", call. = FALSE)
   if (length(bytes) >= 3L && identical(bytes[1:3], as.raw(c(0xEF, 0xBB, 0xBF)))) bytes <- bytes[-(1:3)]
+  if (any(bytes == as.raw(0)))
+    stop("This file contains NUL bytes, as UTF-16 text does; save it from the spreadsheet as ",
+         "'CSV UTF-8' instead", call. = FALSE)
   text <- rawToChar(bytes)
   if (encoding == "auto") encoding <- if (validUTF8(text)) "UTF-8" else {
     message("File is not valid UTF-8; reading it as Windows-1252 (Excel's default CSV encoding)")
@@ -44,18 +49,46 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
   } else {
     text <- iconv(text, encoding, "UTF-8")
   }
-  header <- strsplit(text, "\r?\n")[[1L]][1L]
-  if (is.na(header)) stop("The file is empty", call. = FALSE)
-  sep <- if (grepl(",", header, fixed = TRUE)) "," else if (grepl(";", header, fixed = TRUE)) ";" else
-    if (grepl("\t", header, fixed = TRUE)) "\t" else ","
-  d <- utils::read.csv(text = text, colClasses = "character", check.names = FALSE, sep = sep,
-                       na.strings = c("", "NA"), strip.white = TRUE, encoding = "UTF-8")
-  if (anyDuplicated(names(d))) stop("Column names must be unique", call. = FALSE)
+  lines <- strsplit(text, "\r\n|\r|\n")[[1L]]
+  lines <- lines[nzchar(trimws(lines))]
+  if (!length(lines)) stop("The file is empty", call. = FALSE)
   required <- c("source_id", "relation", "year", "estimate", "se")
+  # Choose the separator that splits the header into the most required names.
+  separators <- c(",", ";", "\t")
+  found <- vapply(separators, function(s) {
+    fields <- trimws(gsub('^"|"$', "", strsplit(lines[1L], s, fixed = TRUE)[[1L]]))
+    sum(required %in% fields)
+  }, numeric(1))
+  sep <- separators[which.max(found)]
+  text <- paste(lines, collapse = "\n")
+  con <- textConnection(text)
+  width <- max(utils::count.fields(con, sep = sep, quote = "\"", comment.char = ""), na.rm = TRUE)
+  close(con)
+  raw <- utils::read.table(text = text, sep = sep, header = FALSE, quote = "\"", fill = TRUE,
+                           colClasses = "character", col.names = paste0("V", seq_len(width)),
+                           na.strings = c("", "NA"), strip.white = TRUE, comment.char = "",
+                           encoding = "UTF-8")
+  header <- trimws(as.character(unlist(raw[1L, ])))
+  header[is.na(header)] <- ""
+  d <- raw[-1L, , drop = FALSE]
+  d[] <- lapply(d, blank_to_na)
+  unnamed <- !nzchar(header)
+  if (any(unnamed)) {
+    # Unlabelled columns (often from a trailing separator) are dropped when
+    # empty and otherwise kept under a placeholder name.
+    blank <- vapply(d, function(x) all(is.na(x)), logical(1))
+    header[unnamed] <- paste0("unnamed_", which(unnamed))
+    keep <- !(unnamed & blank)
+    d <- d[keep]
+    header <- header[keep]
+  }
+  names(d) <- header
+  if (anyDuplicated(names(d)))
+    stop("Column names must be unique (repeated: ", paste(unique(names(d)[duplicated(names(d))]),
+                                                        collapse = ", "), ")", call. = FALSE)
   missing <- setdiff(required, names(d))
   if (length(missing)) stop("Missing column(s): ", paste(missing, collapse = ", "),
                             ". See qtp_template() for the expected layout.", call. = FALSE)
-  for (col in names(d)) d[[col]] <- blank_to_na(d[[col]])
   empty <- rowSums(!is.na(d)) == 0L
   d <- d[!empty, , drop = FALSE]
   for (col in c("delta", "delta_se")) if (!col %in% names(d)) d[[col]] <- NA_character_

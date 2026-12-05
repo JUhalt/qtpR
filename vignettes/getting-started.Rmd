@@ -25,10 +25,11 @@ fit <- qtp(tpb, founder = "provided")
 fit
 ```
 
-The warning lists issues worth reviewing before any interpretation:
+Of 519 rows, 369 count as tests of a commitment, and 341 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
+- **No commitment.** Seven rows have a blank `delta` and are not scored.
 - **Retrodictions.** Rows published before their commitment can't test it.
-- **Thin relations.** Many relations have only one later source.
+- **Thin relations.** Many relations are scored on only one later source.
 - **Unchecked conversions.** Some effects were converted from Hedges' *g* and their SEs need checking.
 - **Repeated sources.** Some sources contribute several rows to one relation.
 
@@ -48,34 +49,34 @@ summary(fit)
 
 The two blocks answer different questions.
 
-**Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Here the benchmarks overpredict later effects (negative mean z). Fewer than the nominal 95% of effects fall inside their 95% predictive intervals. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
+**Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Each benchmark here is a meta-analytic estimate in the data, so it also carries its own between-study deviation (`commitment_sd`). The benchmarks overpredict later effects (negative mean z), but their stated uncertainty is about right: mean z² is near 1 and coverage near 95%. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
 
 **Evidence against zero** is Witte's theory quality (TQ). It sums, over scored rows, how much better the commitment did than a prediction of zero. It is large and positive here, as it is for almost any commitment of the right sign, so it should not be read as accuracy.
 
 ## 3. Over time
 
 ```{r trajectory}
-skill <- qtp_trajectory(fit)                    # log-score skill against the reference
+skill <- qtp_trajectory(fit)                    # CRPS skill against the reference
 evidence <- qtp_trajectory(fit, "signed_scaled") # Witte's TQ
 tail(cbind(skill[c("year", "scored", "cumulative")], TQ = evidence$cumulative))
 ```
 
-```{r plots, eval = has_ggplot2, fig.width = 7, fig.height = 4.5, fig.alt = "Cumulative log-score skill falling and cumulative TQ rising over the same years."}
+```{r plots, eval = has_ggplot2, fig.width = 7, fig.height = 4.5, fig.alt = "Cumulative CRPS skill falling and cumulative TQ rising over the same years."}
 plot(fit, type = "accuracy")
 plot(fit, type = "evidence")
 ```
 
-Years whose included rows all lack a usable score are marked with a cross. By default the cumulative series skips them; `qtp_trajectory(fit, missing = "propagate")` stops the cumulative series at the first such year instead.
+Years whose included rows all lack an estimate or SE are marked with a cross. By default the cumulative series skips unscored rows. `qtp_trajectory(fit, missing = "propagate")` instead leaves the cumulative series missing from the first year that contains any unscored row. Rows without earlier evidence have no skill by design; they are counted as `no_reference`, not as unscored.
 
 ## 4. Sensitivity
 
 ```{r sensitivity}
 s <- qtp_sensitivity(fit)
-s[s$alpha == .05, c("policy", "included", "mean_crps", "coverage_95", "skill_log",
+s[s$alpha == .05, c("policy", "included", "mean_crps", "coverage_95", "skill_crps",
                     "signed_total", "bayes_total")]
 ```
 
-Scoring the founding estimates against themselves (`policy = "none"`) inflates TQ by more than half and makes the commitments look better calibrated.
+Scoring the founding estimates against themselves (`policy = "none"`) inflates TQ by more than half and makes the commitments look better calibrated. Skill does not change, because founding rows have no earlier evidence to compare with.
 
 ## 5. Your own data
 

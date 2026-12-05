@@ -46,4 +46,6 @@ test_that("cluster-robust SE treats rows from one cluster as one unit", {
   g <- c("a", "a", "b", "c")
   d <- tapply(x - mean(x), g, sum)
   expect_equal(qtpR:::cluster_se(x, g), sqrt(3 / 2 * sum(d^2)) / 4)
+  expect_equal(qtpR:::cluster_se(x, factor(g, levels = c("a", "b", "c", "d"))), qtpR:::cluster_se(x, g))
+  expect_equal(qtpR:::cluster_se(c(x, 9), c(g, NA)), qtpR:::cluster_se(x, g))
 })

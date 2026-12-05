@@ -105,7 +105,7 @@ qtp_score <- function(estimate, se, delta, delta_se = NA_real_, alpha = .05, bet
 #'   onwards, which is appropriate only when every row should be scorable.
 #' @return A data frame with columns `year`, `rows`, `scored`, `unscored`,
 #'   `total` (`NA` when no row in the year was scored), `mean_score` and
-#'   `cumulative`.
+#'   `cumulative` (`NA` before the first year with a score).
 #' @family trajectories
 #' @examples
 #' qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
@@ -130,9 +130,11 @@ qtp_periods <- function(year, score, missing = c("skip", "propagate")) {
   out
 }
 
-# Available-case or complete-case running sum of period totals.
+# Available-case or complete-case running sum of period totals, missing
+# before the first period with a total.
 accumulate <- function(total, incomplete, missing) {
   running <- cumsum(ifelse(is.na(total), 0, total))
+  running[cumsum(!is.na(total)) == 0] <- NA_real_
   if (missing == "propagate") running[cumsum(incomplete) > 0] <- NA_real_
   running
 }

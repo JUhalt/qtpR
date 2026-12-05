@@ -1,14 +1,17 @@
-# Resolve a column argument given as a string, a bare column name, or a
-# variable holding a string.
+# Resolve a column argument given as a string, an expression or variable
+# holding a string, or a bare column name. The expression is evaluated
+# first, so a wrapper such as function(data, se) qtp(data, se = se) uses the
+# column named by its argument even when a column called "se" also exists.
 column_arg <- function(expr, env, data, label) {
   if (is.character(expr) && length(expr) == 1L && !is.na(expr)) return(expr)
-  if (is.symbol(expr)) {
-    name <- as.character(expr)
-    if (name %in% names(data)) return(name)
-    value <- tryCatch(eval(expr, env), error = function(e) NULL)
-    if (is.character(value) && length(value) == 1L && !is.na(value)) return(value)
-    stop("Column '", name, "' (", label, ") not found in data", call. = FALSE)
-  }
+  value <- tryCatch(eval(expr, env), error = function(e) NULL)
+  if (is.character(value) && length(value) == 1L && !is.na(value)) return(value)
+  if (is.symbol(expr) && as.character(expr) %in% names(data)) return(as.character(expr))
+  if (is.numeric(value))
+    stop("qtp() takes column names, not values: give ", label, " as the name of a column ",
+         "(to use one value for every row, add it to the data as a column first)", call. = FALSE)
+  if (is.symbol(expr))
+    stop("Column '", as.character(expr), "' (", label, ") not found in data", call. = FALSE)
   stop("Give ", label, " as a column name", call. = FALSE)
 }
 
@@ -130,24 +133,39 @@ normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
 #' necessarily the earliest in the literature, and it is an empirical
 #' benchmark rather than a theoretical prediction.
 #'
+#' A commitment copied from an estimate in the data is itself one draw from
+#' a heterogeneous literature: besides its sampling error it deviates from
+#' the average effect by that study's own between-study deviation. Column
+#' `anchor_tau_share` records how much of the between-study variance
+#' \eqn{\tau^2} it carries, which [qtp()] adds to the commitment's
+#' uncertainty: \eqn{\sum w^2 / (\sum w)^2} for estimates pooled with
+#' weights \eqn{w} (1 for a single founding estimate), \eqn{1/k} for a
+#' provided non-theoretical commitment whose \eqn{k} anchor IDs include a
+#' source reporting the relation in the data, and 0 otherwise. For an
+#' empirical commitment from outside the data, record its full uncertainty
+#' in `delta_se` (for a single study's estimate, include \eqn{\tau}).
+#'
 #' @param data A data frame prepared by [qtp_prepare()] (or using its
 #'   default column names).
 #' @param founder `"provided"` or `"earliest"`; see Details.
 #' @param ties How tied earliest estimates from different sources are
 #'   handled when `founder = "earliest"`.
 #' @return `data` with columns `delta`, `delta_se`, `anchor_id`,
-#'   `anchor_year`, `anchor_type`, `founder_status`, `ambiguous_founder`,
-#'   `same_source`, `before_anchor` and `later`.
+#'   `anchor_year`, `anchor_type`, `anchor_tau_share`, `founder_status`,
+#'   `ambiguous_founder`, `same_source`, `before_anchor` and `later`.
 #' @family program
 #' @export
 qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("pool", "drop")) {
   founder <- match.arg(founder)
   ties <- match.arg(ties)
   d <- qtp_prepare(data)
+  if (any(grepl(";", d$source_id, fixed = TRUE)))
+    stop("source_id values cannot contain ';', which separates several anchor IDs", call. = FALSE)
   n <- nrow(d)
   anchor_id <- rep(NA_character_, n)
   tied <- rep(FALSE, n)
   status <- rep(NA_character_, n)
+  share <- rep(0, n)
   if (founder == "earliest") {
     if ("delta" %in% names(d) && any(!is.na(d$delta)))
       warning("founder = 'earliest' replaces the supplied delta values with the earliest ",
@@ -171,6 +189,7 @@ qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("po
       w <- 1 / d$se[candidates]^2
       d$delta[idx] <- sum(w * d$estimate[candidates]) / sum(w)
       d$delta_se[idx] <- sqrt(1 / sum(w))
+      share[idx] <- sum(w^2) / sum(w)^2
       anchor_id[idx] <- paste(sources, collapse = ";")
       status[idx] <- if (length(sources) > 1L) "pooled" else "resolved"
     }
@@ -202,9 +221,15 @@ qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("po
     external <- is.na(anchor_id) & d$anchor_type == "theory_derived"
     status[is.na(anchor_id) & !external & !is.na(d$delta)] <- "unknown_anchor"
     check_anchor_ids(anchor_id, d$anchor_type, d$source_id)
+    reporting <- split(d$source_id, d$relation)
+    ids <- split_ids(anchor_id)
+    in_data <- vapply(seq_len(n), function(i) any(ids[[i]] %in% reporting[[d$relation[i]]]), logical(1))
+    empirical <- in_data & d$anchor_type != "theory_derived" & !is.na(d$delta)
+    share[empirical] <- 1 / lengths(ids)[empirical]
   }
   ids <- split_ids(anchor_id)
   d$anchor_id <- anchor_id
+  d$anchor_tau_share <- share
   d$founder_status <- status
   d$ambiguous_founder <- tied
   d$same_source <- ifelse(is.na(anchor_id), NA, mapply(`%in%`, d$source_id, ids))
@@ -214,10 +239,12 @@ qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("po
   d
 }
 
-# Warn about supplied anchor IDs that match no source in the data.
+# Warn about supplied anchor IDs that match no source in the data, except
+# the documented marker for external commitments ("external...").
 check_anchor_ids <- function(anchor_id, anchor_type, source_id) {
   ids <- unique(unlist(split_ids(anchor_id[anchor_type != "theory_derived"])))
   unmatched <- setdiff(ids, source_id)
+  unmatched <- unmatched[!grepl("^external", unmatched, ignore.case = TRUE)]
   if (!length(unmatched)) return(invisible())
   near <- vapply(unmatched, function(id) {
     hit <- source_id[normalized_id(source_id) == normalized_id(id)]
@@ -229,11 +256,44 @@ check_anchor_ids <- function(anchor_id, anchor_type, source_id) {
           ". Correct them if these commitments come from sources in the data.", call. = FALSE)
 }
 
+# Rows that count as tests of a commitment under a holdout policy. A row
+# without a commitment never does.
 holdout_rows <- function(d, holdout) {
-  switch(holdout,
-         none = rep(TRUE, nrow(d)),
+  !is.na(d$delta) & switch(holdout,
+         none = TRUE,
          source = !is.na(d$same_source) & !d$same_source & !(d$before_anchor %in% TRUE),
          later = !is.na(d$same_source) & !d$same_source & d$later %in% TRUE)
+}
+
+exclusion_levels <- c("no commitment", "unknown anchor", "founding source", "retrodiction",
+                      "not after the commitment year")
+
+# Counts of excluded rows by their first applicable reason.
+exclusion_counts <- function(d) {
+  reason <- rep(NA_character_, nrow(d))
+  out <- !d$included
+  conditions <- list(is.na(d$delta), is.na(d$same_source), d$same_source %in% TRUE,
+                     d$before_anchor %in% TRUE, rep(TRUE, nrow(d)))
+  for (k in seq_along(conditions)) {
+    hit <- out & is.na(reason) & conditions[[k]]
+    reason[hit] <- exclusion_levels[k]
+  }
+  counts <- table(factor(reason[out], exclusion_levels))
+  stats::setNames(as.integer(counts), exclusion_levels)
+}
+
+format_counts <- function(counts) {
+  counts <- counts[counts > 0L]
+  if (!length(counts)) return("none")
+  paste(counts, names(counts), collapse = ", ")
+}
+
+# Rows usable as evidence by the reference forecaster and the tau estimate.
+# A row repeated with identical values (for example, observations stacked
+# once per theory version) counts once.
+evidence_rows <- function(d) {
+  key <- paste(d$relation, d$source_id, d$year, d$estimate, d$se, sep = "\r")
+  !is.na(d$estimate) & !is.na(d$se) & !duplicated(key)
 }
 
 #' Evaluate a research program's quantitative commitments
@@ -247,13 +307,23 @@ holdout_rows <- function(d, holdout) {
 #'   for sampling error, the commitment's uncertainty and between-study
 #'   heterogeneity. With `reference = "cumulative"` each commitment is also
 #'   compared with a reference forecaster that predicts every observation
-#'   from a random-effects meta-analysis of all earlier years. Positive
-#'   skill means the commitment predicted better than simply pooling the
-#'   evidence available at the time.
+#'   from a random-effects meta-analysis of the rows of its relation
+#'   published in earlier years. Positive skill means the commitment
+#'   predicted better than simply pooling the evidence available at the
+#'   time.
 #' * **Evidence against zero** ([qtp_score()]): Witte's hypothesis-quality
 #'   (HQ) and theory-quality (TQ) scores and an informed Bayes factor. These
 #'   measure support for the commitment over a zero effect. They do not
 #'   measure accuracy and are retained for reproducing earlier analyses.
+#'
+#' The commitment's predictive uncertainty (column `commitment_sd`)
+#' combines `delta_se` with the commitment's share of the between-study
+#' variance when it was copied from an estimate in the data (see
+#' `anchor_tau_share` in [qtp_founders()]). The reference forecaster
+#' assigns the same variance to the same estimate, so neither forecaster
+#' is favoured by how heterogeneity is counted. A blank `delta_se` is
+#' treated as 0 (an exact prediction) by the accuracy scores; the Bayes
+#' factor is then not computed.
 #'
 #' @param data An effect-level data frame; see [qtp_prepare()] and
 #'   [qtp_template()].
@@ -263,20 +333,33 @@ holdout_rows <- function(d, holdout) {
 #'   excludes rows from the commitment's own source, rows whose source
 #'   cannot be determined, and rows published before the commitment
 #'   (retrodictions). `"later"` additionally requires publication after the
-#'   commitment's year. `"none"` scores every row, including founding rows
-#'   scored against themselves.
+#'   commitment's `anchor_year`. `"none"` scores every row, including
+#'   founding rows scored against themselves. Rows without a commitment are
+#'   never scored.
 #' @param framework Which evidence-against-zero series appear in summaries:
 #'   `"both"`, `"frequentist"` or `"bayes"`.
-#' @param tau Between-study SD used in the accuracy scores: `"relation"`
-#'   (default) estimates it per relation from the scored rows with
-#'   [qtp_tau()], falling back to the program median for relations with
-#'   fewer than two rows; or a nonnegative number, or a named vector with
-#'   one value per relation.
+#' @param tau Between-study SD of true effects, used by the predictive
+#'   distributions of both the commitments and the reference forecaster.
+#'   `"relation"` (default) estimates one value per relation with
+#'   [qtp_tau()] from all its rows with usable estimates, whatever the
+#'   holdout policy. Both forecasters then share a stable spread, but the
+#'   estimate uses evidence published after the forecast, so the scores are
+#'   not strictly prequential. `"prequential"` estimates it for each row
+#'   from the rows of its relation published in strictly earlier years, so
+#'   no forecast uses later evidence; estimates from few earlier rows are
+#'   noisy, and an estimate of 0 makes both forecasters overconfident,
+#'   which the log score punishes heavily. Either way, a relation with too
+#'   few rows uses the median of the other relations' estimates, or 0 when
+#'   there is none; column `tau_source` and the fit's issues report these
+#'   fallbacks. Or a nonnegative number, or a named vector with one value
+#'   per relation.
 #' @param reference `"cumulative"` (default) or `"none"`; see above.
 #' @param ties Handling of tied earliest estimates; see [qtp_founders()].
 #' @param alpha,beta Wald error probabilities for the HQ scores.
 #' @param relation,year,effect,se,source,delta,delta_se Column names, as
-#'   strings or bare names; see [qtp_prepare()].
+#'   strings, as variables holding strings, or as bare names; see
+#'   [qtp_prepare()]. A variable holding a name takes precedence over a
+#'   column with the variable's own name.
 #' @param exclude_founders Deprecated. `TRUE` corresponds to
 #'   `holdout = "source"` and `FALSE` to `holdout = "none"`.
 #' @return An object of class `qtp_fit`: a list holding `rows` (the data
@@ -328,17 +411,21 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
       length(unique(stats::na.omit(x))) > 1L)))
     stop("Multiple effect metrics within a relation; harmonize them before scoring", call. = FALSE)
   d$included <- holdout_rows(d, holdout)
-  if (!any(d$included)) stop(no_rows_message(d, holdout), call. = FALSE)
+  if (!any(d$included & !is.na(d$estimate) & !is.na(d$se)))
+    stop(no_rows_message(d, holdout), call. = FALSE)
   s <- qtp_score(d$estimate, d$se, d$delta, d$delta_se, alpha, beta)
   d[names(s)] <- s
-  tau_values <- resolve_tau(tau, d)
+  evidence <- evidence_rows(d)
+  tau_values <- resolve_tau(tau, d, evidence)
   d$tau <- tau_values$tau
   d$tau_source <- tau_values$source
-  a <- qtp_accuracy(d$estimate, d$se, d$delta, d$delta_se, d$tau)
+  stated <- ifelse(is.na(d$delta_se), 0, d$delta_se)
+  d$commitment_sd <- ifelse(is.na(d$delta), NA_real_, sqrt(stated^2 + d$anchor_tau_share * d$tau^2))
+  a <- qtp_accuracy(d$estimate, d$se, d$delta, d$commitment_sd, d$tau)
   d[names(a)] <- a
   d$ref_delta <- d$ref_delta_se <- d$ref_log_score <- d$ref_crps <- NA_real_
   if (reference == "cumulative") {
-    ref <- reference_forecast(d$year, d$estimate, d$se, d$relation, d$tau)
+    ref <- reference_forecast(d$year, d$estimate, d$se, d$relation, d$tau, evidence)
     d[names(ref)] <- ref
     r <- qtp_accuracy(d$estimate, d$se, d$ref_delta, d$ref_delta_se, d$tau)
     d$ref_log_score <- r$log_score
@@ -357,63 +444,109 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
 }
 
 no_rows_message <- function(d, holdout) {
-  paste0("No observation can be scored with holdout = '", holdout, "': ",
-         sum(is.na(d$same_source)), " row(s) have an unknown anchor source, ",
-         sum(d$same_source %in% TRUE), " share the anchor source, ",
-         sum(d$before_anchor %in% TRUE), " predate the anchor. ",
-         "Supply anchor_id (give commitments not taken from these data a distinct ID such as ",
-         "'external'), mark theory-derived commitments with anchor_type = 'theory_derived', ",
-         "or use holdout = 'none'.")
+  ex <- exclusion_counts(d)
+  lacking <- sum(d$included & (is.na(d$estimate) | is.na(d$se)))
+  advice <- c(
+    if (ex[["no commitment"]] > 0L)
+      "fill in delta (founder = 'provided') or use founder = 'earliest'",
+    if (ex[["unknown anchor"]] > 0L)
+      paste("supply anchor_id (give commitments not taken from these data a distinct ID such as",
+            "'external') or mark theory-derived commitments with anchor_type = 'theory_derived'"),
+    if (ex[["not after the commitment year"]] > 0L)
+      "supply anchor_year for each commitment or use holdout = 'source'",
+    if (ex[["founding source"]] + ex[["retrodiction"]] > 0L)
+      "use holdout = 'none' to score founding rows and retrodictions anyway",
+    if (lacking > 0L) "supply estimate and se for the included rows")
+  paste0("No observation can be scored with holdout = '", holdout, "'. Excluded rows: ",
+         format_counts(ex), if (lacking) paste0("; included rows lacking an estimate or SE: ", lacking),
+         ". To score rows, ", paste(advice, collapse = "; "), ".")
 }
 
-resolve_tau <- function(tau, d) {
+# Per-row tau from the relation's own rows selected by `keep`, falling back
+# to the median over other relations, then to 0.
+tau_from <- function(keep, d, rows) {
+  est <- if (any(keep)) qtp_tau(d$estimate[keep], d$se[keep], d$relation[keep]) else numeric()
+  own <- unname(est[d$relation[rows]])
+  pooled <- if (any(!is.na(est))) stats::median(est, na.rm = TRUE) else NA_real_
+  list(tau = ifelse(!is.na(own), own, if (is.na(pooled)) 0 else pooled),
+       source = ifelse(!is.na(own), "relation", if (is.na(pooled)) "none (0)" else "other relations"))
+}
+
+resolve_tau <- function(tau, d, evidence) {
+  n <- nrow(d)
   if (is.character(tau)) {
-    if (!identical(tau, "relation")) stop("tau must be 'relation' or numeric", call. = FALSE)
-    use <- d$included & !is.na(d$estimate) & !is.na(d$se)
-    by_relation <- if (any(use)) qtp_tau(d$estimate[use], d$se[use], d$relation[use]) else numeric()
-    fallback <- stats::median(by_relation, na.rm = TRUE)
-    value <- unname(by_relation[d$relation])
-    source <- ifelse(is.na(value), "program median", "relation")
-    if (is.na(fallback)) fallback <- 0
-    if (all(is.na(by_relation))) source[] <- "none estimable (0)"
-    value[is.na(value)] <- fallback
+    if (length(tau) != 1L || !tau %in% c("prequential", "relation"))
+      stop("tau must be 'prequential', 'relation' or nonnegative numbers", call. = FALSE)
+    if (tau == "relation") return(tau_from(evidence, d, seq_len(n)))
+    value <- numeric(n)
+    source <- character(n)
+    for (y in unique(d$year)) {
+      rows <- which(d$year == y)
+      r <- tau_from(evidence & d$year < y, d, rows)
+      value[rows] <- r$tau
+      source[rows] <- r$source
+    }
     return(list(tau = value, source = source))
   }
-  if (!is.numeric(tau) || any(!is.finite(tau)) || any(tau < 0))
-    stop("tau must be 'relation' or nonnegative numbers", call. = FALSE)
-  if (length(tau) == 1L && is.null(names(tau))) return(list(tau = rep(tau, nrow(d)), source = "supplied"))
+  if (is.numeric(tau) && anyNA(tau) && !is.null(names(tau))) {
+    absent <- names(tau)[is.na(tau)]
+    stop("tau is missing for ", length(absent), " relation(s) (", paste(utils::head(absent, 5L), collapse = ", "),
+         if (length(absent) > 5L) ", ...", "); supply values or use tau = 'relation'", call. = FALSE)
+  }
+  if (!is.numeric(tau) || !length(tau) || any(!is.finite(tau)) || any(tau < 0))
+    stop("tau must be 'prequential', 'relation' or nonnegative numbers", call. = FALSE)
+  tau <- stats::setNames(as.vector(tau), names(tau))
+  if (length(tau) == 1L) return(list(tau = rep(unname(tau), n), source = rep("supplied", n)))
   if (is.null(names(tau)) || !all(unique(d$relation) %in% names(tau)))
     stop("A tau vector needs one named value per relation", call. = FALSE)
-  list(tau = unname(tau[d$relation]), source = "supplied")
+  list(tau = unname(tau[d$relation]), source = rep("supplied", n))
 }
 
 fit_issues <- function(fit) {
   d <- fit$rows
   inc <- d$included
+  scored <- inc & !is.na(d$crps)
   diag <- qtp_diagnostics(fit)
+  ex <- exclusion_counts(d)
   issues <- character()
-  add <- function(condition, text) if (condition) issues <<- c(issues, text)
-  add(any(diag$founder_status == "tied"), paste0(sum(diag$founder_status == "tied"),
-      " relation(s) have tied earliest estimates and no commitment (use ties = 'pool' or supply commitments)"))
-  add(fit$holdout != "none" && anyNA(d$same_source), paste0(sum(is.na(d$same_source)),
-      " row(s) with an unknown anchor source were excluded"))
-  add(fit$holdout != "none" && any(d$before_anchor %in% TRUE), paste0(sum(d$before_anchor %in% TRUE),
+  add <- function(condition, text) if (isTRUE(condition)) issues <<- c(issues, text)
+  tied <- sum(diag$founder_status == "tied")
+  add(tied > 0L, paste0(tied, " relation(s) have tied earliest estimates and no commitment ",
+                        "(use ties = 'pool' or supply commitments)"))
+  untied <- sum(is.na(d$delta) & !d$ambiguous_founder)
+  add(untied > 0L, paste0(untied, " row(s) have no commitment",
+                          if (fit$founder == "provided") " (blank delta)" else " (no scorable estimate in their relation)",
+                          " and were not scored"))
+  add(ex[["unknown anchor"]] > 0L, paste0(ex[["unknown anchor"]], " row(s) whose commitment has no ",
+      "known source (anchor_id) were excluded; see ?qtp_founders"))
+  add(ex[["retrodiction"]] > 0L, paste0(ex[["retrodiction"]],
       " row(s) published before their commitment were excluded as retrodictions"))
-  add(fit$holdout == "none" && any(d$same_source %in% TRUE), paste0(sum(d$same_source %in% TRUE),
+  add(ex[["not after the commitment year"]] > 0L, paste0(ex[["not after the commitment year"]],
+      " row(s) not published after their commitment's anchor_year (or with none) were excluded by holdout = 'later'"))
+  add(fit$holdout == "none" && any(inc & d$same_source %in% TRUE), paste0(sum(inc & d$same_source %in% TRUE),
       " row(s) are scored against their own founding source"))
-  few <- diag$scored_sources < 2L & diag$included > 0L
-  add(any(few), paste0(sum(few), " relation(s) have fewer than two independent sources with usable estimates"))
+  lacking <- sum(inc & is.na(d$crps))
+  add(lacking > 0L, paste0(lacking, " included row(s) lack an estimate or SE and have no score"))
+  few <- diag$scored > 0L & diag$scored_sources < 2L
+  add(any(few), paste0(sum(few), " relation(s) are scored on fewer than two independent sources"))
+  borrowed <- sum(scored & d$tau_source == "other relations")
+  add(borrowed > 0L, paste0("tau was taken from other relations for ", borrowed, " scored row(s) whose ",
+      "relation had fewer than two ", if (identical(fit$tau, "prequential")) "earlier " else "", "estimates"))
+  zero <- sum(scored & d$tau_source == "none (0)")
+  add(zero > 0L, paste0("tau could not be estimated for ", zero, " scored row(s) and was set to 0, so ",
+      "their predictive intervals ignore heterogeneity; supply tau to override"))
   add(any(diag$converted_rows_to_review > 0L, na.rm = TRUE), paste0(sum(diag$converted_rows_to_review, na.rm = TRUE),
       " scored row(s) were converted from d/g/OR; check that their SEs were converted too (mark checked rows with se_checked = TRUE)"))
   add(any(diag$repeated_source | diag$known_overlap %in% TRUE), paste0(sum(diag$repeated_source | diag$known_overlap %in% TRUE),
       " relation(s) contain repeated sources or shared primary studies; scores are not independent"))
   add(any(inc & d$delta %in% 0), paste0(sum(inc & d$delta %in% 0),
       " scored row(s) have delta = 0, so their evidence-against-zero scores are 0 by construction"))
-  if (fit$framework != "frequentist") {
-    add(all(is.na(d$delta_se[inc])), "delta_se is missing for every scored row, so no Bayes factors were computed")
+  blank <- sum(scored & is.na(d$delta_se))
+  add(blank > 0L, paste0(blank, " scored row(s) have a blank delta_se: the accuracy scores treat their ",
+      "commitments as exact and no Bayes factor was computed (enter delta_se = 0 for exact predictions)"))
+  if (fit$framework != "frequentist")
     add(any(inc & d$bf_misleading %in% TRUE), paste0(sum(inc & d$bf_misleading %in% TRUE),
         " scored row(s) have a Bayes factor favouring delta although the estimate is closer to zero (column bf_misleading)"))
-  }
   issues
 }
 
@@ -468,21 +601,27 @@ qtp_calibration <- function(estimate, delta) {
 
 #' Summarize a fit by program, relation, year or any column
 #'
-#' Aggregates the scored rows of a fit. Accuracy columns: `accuracy_n`
-#' scored rows, `mean_absolute_error`, `mean_z` (bias in predictive-SD
-#' units), `mean_z2` (about 1 when the stated uncertainty is honest),
+#' Aggregates the rows of a fit. `rows` counts all rows, `included` those
+#' that count as tests of a commitment (see `holdout` in [qtp()]) and
+#' `sources` their distinct sources. Accuracy columns: `accuracy_n` scored
+#' rows (included rows with an estimate and SE) from `scored_sources`
+#' sources, `mean_absolute_error`, `mean_z` (bias in predictive-SD units),
+#' `mean_z2` (about 1 when the stated uncertainty is honest),
 #' `coverage_95`, `mean_crps` (lower is better) and `mean_log_score`. Skill
-#' columns compare the commitments with the reference forecaster:
+#' columns compare the commitments with the reference forecaster on the
+#' `skill_n` rows that have earlier evidence, from `skill_sources` sources:
 #' `skill_log` (mean log-score difference; positive favours the
 #' commitments) and `skill_crps` (mean CRPS reduction), each with a
-#' standard error clustered by source. Evidence-against-zero columns:
-#' `signed_scored`, `signed_total` (variance-scaled signed TQ),
-#' `bayes_scored` and `bayes_total` (sum of variance-scaled log Bayes
-#' factors, a descriptive index rather than a Bayes factor).
+#' standard error clustered by source, which is unreliable with few
+#' sources. Evidence-against-zero columns: `signed_scored`, `signed_total`
+#' (variance-scaled signed TQ), `bayes_scored` and `bayes_total` (sum of
+#' variance-scaled log Bayes factors, a descriptive index rather than a
+#' Bayes factor).
 #'
 #' @param fit A `qtp_fit`.
 #' @param by `"program"` for one row, or the name of any column of
 #'   `fit$rows` (for example `"relation"`, `"year"` or `"theory_version"`).
+#'   Rows with a missing value form the group `"<NA>"`.
 #' @return A data frame with one row per group.
 #' @family program
 #' @export
@@ -492,7 +631,9 @@ qtp_aggregate <- function(fit, by = "program") {
   if (!is.character(by) || length(by) != 1L) stop("by must be a single string", call. = FALSE)
   groups <- if (by == "program") list(program = seq_len(nrow(d))) else {
     if (!by %in% names(d)) stop("Column '", by, "' not found in fit$rows", call. = FALSE)
-    split(seq_len(nrow(d)), as.character(d[[by]]))
+    key <- as.character(d[[by]])
+    key[is.na(key)] <- "<NA>"
+    split(seq_len(nrow(d)), key)
   }
   mean_or_na <- function(x) if (any(!is.na(x))) mean(x, na.rm = TRUE) else NA_real_
   sum_or_na <- function(x) if (any(!is.na(x))) sum(x, na.rm = TRUE) else NA_real_
@@ -504,11 +645,14 @@ qtp_aggregate <- function(fit, by = "program") {
     z <- data.frame(group = label, rows = length(idx), included = nrow(x),
                     sources = length(unique(x$source_id)),
                     anchor_type = paste(sort(unique(types)), collapse = ", "),
-                    accuracy_n = nrow(acc), mean_absolute_error = mean_or_na(acc$absolute_error),
+                    accuracy_n = nrow(acc), scored_sources = length(unique(acc$source_id)),
+                    mean_absolute_error = mean_or_na(acc$absolute_error),
                     mean_z = mean_or_na(acc$z), mean_z2 = mean_or_na(acc$z^2),
                     coverage_95 = mean_or_na(acc$covered_95), mean_crps = mean_or_na(acc$crps),
                     mean_log_score = mean_or_na(acc$log_score),
-                    skill_n = sum(!is.na(x$skill_log)), skill_log = mean_or_na(x$skill_log),
+                    skill_n = sum(!is.na(x$skill_log)),
+                    skill_sources = length(unique(x$source_id[!is.na(x$skill_log)])),
+                    skill_log = mean_or_na(x$skill_log),
                     skill_log_se = cluster_se(x$skill_log, x$source_id),
                     skill_crps = mean_or_na(x$skill_crps),
                     skill_crps_se = cluster_se(x$skill_crps, x$source_id))
@@ -531,52 +675,75 @@ check_fit <- function(fit) {
   if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp()", call. = FALSE)
 }
 
+skill_scores <- c("skill_log", "skill_crps")
+
 score_choices <- function(fit) {
-  c("skill_log", "skill_crps", "crps", "log_score", "absolute_error",
+  c(if (fit$reference != "none") skill_scores, "crps", "log_score", "absolute_error",
     if (fit$framework != "bayes") c("signed_scaled", "hq_signed", "positive_scaled", "hq_positive"),
     if (fit$framework != "frequentist") c("bf_scaled", "log_bf"))
 }
 
-default_score <- function(fit) if (fit$reference == "cumulative") "skill_log" else "crps"
+check_score <- function(fit, score) {
+  if (!is.character(score) || length(score) != 1L) stop("score must be a single string", call. = FALSE)
+  if (score %in% skill_scores && fit$reference == "none")
+    stop("No reference forecaster was fitted (reference = 'none'), so skill scores are unavailable",
+         call. = FALSE)
+  choices <- score_choices(fit)
+  if (!score %in% choices)
+    stop("score must be one of ", paste0("'", choices, "'", collapse = ", "), call. = FALSE)
+  score
+}
+
+default_score <- function(fit) if (fit$reference == "cumulative") "skill_crps" else "crps"
 
 default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else "signed_scaled"
 
 #' Scores of a fit over time
 #'
 #' Sums a row-level score of the scored rows within each publication year
-#' and accumulates it. The cumulative log-score skill (`"skill_log"`, the
-#' default when a reference forecaster was fitted) is a prequential log
-#' Bayes factor of the commitments against the reference: it rises while
-#' the commitments predict new evidence better than pooling earlier
-#' evidence does. The evidence-against-zero series (`"signed_scaled"`,
-#' `"bf_scaled"`, ...) reproduce Witte's cumulative TQ; they rise for
-#' almost any commitment of the right sign and cannot by themselves show
-#' that predictions are improving.
+#' and accumulates it. The cumulative CRPS skill (`"skill_crps"`, the
+#' default when a reference forecaster was fitted) adds up, in effect-size
+#' units, how much less forecast error the commitments made than the
+#' reference forecaster: it rises while the commitments predict new
+#' evidence better than pooling earlier evidence does. The log-score skill
+#' (`"skill_log"`) is the running sum of log predictive-density
+#' differences. It rewards honest uncertainty more sharply, but one
+#' observation far outside a narrow forecast can dominate it, and it is not
+#' a Bayes factor, because rows published in the same year are scored
+#' separately rather than jointly. The evidence-against-zero series
+#' (`"signed_scaled"`, `"bf_scaled"`, ...) reproduce Witte's cumulative
+#' TQ; they rise for almost any commitment of the right sign and cannot by
+#' themselves show that predictions are improving.
 #'
 #' @param fit A `qtp_fit`.
 #' @param score The row-level column to accumulate.
 #' @inheritParams qtp_periods
 #' @return A data frame with columns `year`, `rows`, `included`, `scored`,
-#'   `unscored` (included rows lacking a score), `total`, `mean_score` and
-#'   `cumulative`. Years with no included rows (for example, years holding
-#'   only founding sources) contribute nothing.
+#'   `no_reference` (included rows without earlier evidence, for which
+#'   skill is undefined; 0 for other scores), `unscored` (other included
+#'   rows lacking a score, for example a missing SE), `total`, `mean_score`
+#'   and `cumulative` (`NA` before the first year with a score). Years with
+#'   no included rows (for example, years holding only founding sources)
+#'   contribute nothing.
 #' @family trajectories
 #' @export
 qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) {
   check_fit(fit)
   missing <- match.arg(missing)
   if (is.null(score)) score <- default_score(fit)
-  score <- match.arg(score, score_choices(fit))
+  score <- check_score(fit, score)
   d <- fit$rows
   x <- d[[score]]
   x[!d$included] <- NA_real_
+  no_ref <- if (score %in% skill_scores)
+    d$included & !is.na(d$crps) & is.na(d$ref_delta) else rep(FALSE, nrow(d))
   years <- sort(unique(d$year))
   out <- do.call(rbind, lapply(years, function(y) {
     at <- d$year == y
     inc <- at & d$included
     scored <- inc & !is.na(x)
     data.frame(year = y, rows = sum(at), included = sum(inc), scored = sum(scored),
-               unscored = sum(inc) - sum(scored),
+               no_reference = sum(at & no_ref), unscored = sum(inc & is.na(x) & !no_ref),
                total = if (any(scored)) sum(x[scored]) else NA_real_,
                mean_score = if (any(scored)) mean(x[scored]) else NA_real_)
   }))
@@ -593,11 +760,14 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' Columns: `rows`, `included` and `scored` (rows with an accuracy score);
 #' `founder_status` (`resolved`, `pooled`, `tied`, `provided`,
 #' `unknown_anchor`, `no_commitment` or `no_scorable_estimate`);
-#' `same_source` and `unknown_anchor` row counts; `before_anchor` (rows
+#' `same_source`, `unknown_anchor` (rows with a commitment of unknown
+#' source) and `no_commitment` row counts; `before_anchor` (rows
 #' predating the commitment); `later_sources` (distinct non-founding
 #' sources with usable estimates published after the commitment, `NA` when
 #' the commitment year is unknown); `scored_sources` (distinct sources
-#' among scored rows); `missing_se`; `tau` (between-study SD used);
+#' among scored rows); `missing_se`; `tau` (median between-study SD used
+#' for the scored rows) and `tau_fallback` (scored rows whose `tau` came
+#' from other relations or was set to 0; see `tau` in [qtp()]);
 #' `mixed_metrics`, `converted_rows_to_review` and `se_scale_mismatches`
 #' (only when the optional `metric`, `se_metric` and `original_metric`
 #' columns exist); `repeated_source` (a source contributes several scored
@@ -640,12 +810,14 @@ qtp_diagnostics <- function(fit) {
     scored <- inc[!is.na(inc$crps), , drop = FALSE]
     data.frame(relation = label, rows = nrow(x), included = nrow(inc), scored = nrow(scored),
                founder_status = paste(unique(stats::na.omit(x$founder_status)), collapse = ", "),
-               same_source = sum(x$same_source %in% TRUE), unknown_anchor = sum(is.na(x$same_source)),
-               before_anchor = sum(x$before_anchor %in% TRUE),
+               same_source = sum(x$same_source %in% TRUE),
+               unknown_anchor = sum(is.na(x$same_source) & !is.na(x$delta)),
+               no_commitment = sum(is.na(x$delta)), before_anchor = sum(x$before_anchor %in% TRUE),
                later_sources = if (all(is.na(x$anchor_year))) NA_integer_ else
                  length(unique(x$source_id[later])),
                scored_sources = length(unique(scored$source_id)), missing_se = sum(is.na(x$se)),
-               tau = if (nrow(inc)) inc$tau[1L] else NA_real_,
+               tau = if (nrow(scored)) stats::median(scored$tau) else NA_real_,
+               tau_fallback = sum(scored$tau_source %in% c("other relations", "none (0)")),
                mixed_metrics = mixed, converted_rows_to_review = conversion,
                se_scale_mismatches = mismatch,
                repeated_source = anyDuplicated(scored$source_id) > 0L, known_overlap = overlap)
@@ -659,9 +831,11 @@ qtp_diagnostics <- function(fit) {
 #'
 #' Recomputes the program summary for each holdout policy (`"none"`,
 #' `"source"`, `"later"`; see [qtp()]) and each pair of Wald error
-#' probabilities (the fitted pair plus symmetric `thresholds`). Only the
-#' HQ columns depend on the thresholds; accuracy and Bayes columns change
-#' with the policy only.
+#' probabilities (the fitted pair plus symmetric `thresholds`). Each policy
+#' row equals the summary of `qtp(..., holdout = policy)` with the other
+#' settings of the fit: `tau` and the reference forecasts use all rows with
+#' usable estimates whatever the policy, so a policy changes only which
+#' rows are scored. Only the HQ columns depend on the thresholds.
 #'
 #' @param fit A `qtp_fit`.
 #' @param thresholds Symmetric alternative values for `alpha = beta`.
@@ -699,12 +873,10 @@ print.qtp_fit <- function(x, ...) {
   cat("<qtp_fit> ", nrow(d), " rows, ", length(unique(d$relation)), " relations, ",
       length(unique(d$source_id)), " sources\n", sep = "")
   cat("  founder = '", x$founder, "', holdout = '", x$holdout, "', reference = '",
-      x$reference, "', tau = ", if (is.character(x$tau)) paste0("'", x$tau, "'") else "supplied",
-      "\n", sep = "")
-  cat("  scored: ", sum(d$included), " rows (excluded: ", sum(d$same_source %in% TRUE & !d$included),
-      " founding-source, ", sum(is.na(d$same_source) & !d$included), " unknown-anchor, ",
-      sum(d$before_anchor %in% TRUE & !d$included), " retrodiction)\n", sep = "")
-  if (length(x$issues)) cat("  ", length(x$issues), " issue(s): see qtp_diagnostics()\n", sep = "")
+      x$reference, "', tau = ", tau_label(x$tau), "\n", sep = "")
+  cat("  included: ", sum(d$included), " rows (", sum(d$included & !is.na(d$crps)),
+      " scored); excluded: ", format_counts(exclusion_counts(d)), "\n", sep = "")
+  if (length(x$issues)) cat("  ", length(x$issues), " issue(s): see fit$issues and qtp_diagnostics()\n", sep = "")
   cat("Use summary(), qtp_trajectory(), qtp_diagnostics() and plot() for results.\n")
   invisible(x)
 }
@@ -720,27 +892,39 @@ print.qtp_fit <- function(x, ...) {
 #' @export
 summary.qtp_fit <- function(object, ...) {
   out <- qtp_aggregate(object)
-  attr(out, "settings") <- object[c("founder", "holdout", "reference", "framework")]
+  attr(out, "settings") <- object[c("founder", "holdout", "reference", "framework", "tau")]
   class(out) <- c("qtp_summary", class(out))
   out
 }
 
+tau_label <- function(tau) if (is.character(tau)) paste0("'", tau, "'") else "supplied"
+
+summary_columns <- c("included", "sources", "anchor_type", "accuracy_n", "scored_sources",
+                     "mean_absolute_error", "mean_crps", "coverage_95", "mean_z", "mean_z2",
+                     "skill_n", "skill_sources", "skill_log", "skill_log_se", "skill_crps",
+                     "skill_crps_se")
+
 #' @export
 print.qtp_summary <- function(x, digits = 3, ...) {
-  if (nrow(x) != 1L) return(print(as.data.frame(x), digits = digits, ...))
-  f <- function(v) formatC(v, digits = digits, format = "f")
   s <- attr(x, "settings")
-  cat("Program summary (founder = '", s$founder, "', holdout = '", s$holdout, "')\n", sep = "")
-  cat(x$included, " scored rows from ", x$sources, " sources; commitments: ", x$anchor_type, "\n\n", sep = "")
-  cat("Prediction accuracy (", x$accuracy_n, " rows)\n", sep = "")
+  if (nrow(x) != 1L || is.null(s) || !all(summary_columns %in% names(x)))
+    return(print(structure(as.data.frame(x), settings = NULL), digits = digits, ...))
+  f <- function(v) formatC(v, digits = digits, format = "f")
+  cat("Program summary (founder = '", s$founder, "', holdout = '", s$holdout, "', tau = ",
+      tau_label(s$tau), ")\n", sep = "")
+  cat(x$included, " rows included from ", x$sources, " sources; commitments: ", x$anchor_type,
+      "\n\n", sep = "")
+  cat("Prediction accuracy (", x$accuracy_n, " scored rows from ", x$scored_sources, " sources)\n", sep = "")
   cat("  mean absolute error ", f(x$mean_absolute_error), "   mean CRPS ", f(x$mean_crps),
       "   95% coverage ", f(x$coverage_95), "\n", sep = "")
   cat("  mean z ", f(x$mean_z), " (bias)   mean z^2 ", f(x$mean_z2), " (about 1 if calibrated)\n", sep = "")
   if (identical(s$reference, "cumulative")) {
-    cat("  skill vs cumulative meta-analysis of earlier years (", x$skill_n,
-        " rows; positive favours the commitments):\n", sep = "")
-    cat("    log score ", f(x$skill_log), " (SE ", f(x$skill_log_se), ")   CRPS ",
-        f(x$skill_crps), " (SE ", f(x$skill_crps_se), ")\n", sep = "")
+    cat("  skill vs cumulative meta-analysis of earlier years (", x$skill_n, " rows from ",
+        x$skill_sources, " sources; positive favours the commitments):\n", sep = "")
+    cat("    CRPS ", f(x$skill_crps), " (SE ", f(x$skill_crps_se), ")   log score ",
+        f(x$skill_log), " (SE ", f(x$skill_log_se), ")\n", sep = "")
+    if (x$skill_sources < 10L)
+      cat("    (standard errors from fewer than 10 sources are unreliable)\n")
   }
   cat("\nEvidence against zero (Witte HQ/TQ; not a measure of accuracy)\n")
   if (!is.null(x$signed_total))
@@ -752,8 +936,8 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 
 #' Plot a qtp fit
 #'
-#' `type = "accuracy"` (default) shows the cumulative log-score skill of the
-#' commitments against the reference forecaster by year (or mean CRPS by
+#' `type = "accuracy"` (default) shows the annual and cumulative CRPS skill
+#' of the commitments against the reference forecaster (or mean CRPS by
 #' year when no reference was fitted). `"calibration"` plots observed
 #' effects against commitments for the scored rows. `"evidence"` shows the
 #' annual and cumulative evidence-against-zero TQ (Witte); `"trajectory"`
@@ -785,27 +969,33 @@ plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "
   if (type == "trajectory") type <- "evidence"
   if (is.null(score)) score <- if (type == "evidence") default_evidence(x) else default_score(x)
   t <- qtp_trajectory(x, score)
-  if (type == "evidence" || score %in% c("skill_log", "skill_crps")) {
+  if (!any(t$scored > 0L)) stop("No included row has a '", score, "' score to plot", call. = FALSE)
+  years <- ggplot2::scale_x_continuous(breaks = function(lim) unique(round(pretty(lim))))
+  if (type == "evidence" || score %in% skill_scores) {
     long <- rbind(data.frame(year = t$year, value = t$total, panel = "Annual total"),
                   data.frame(year = t$year, value = t$cumulative, panel = "Cumulative"))
     long$panel <- factor(long$panel, c("Cumulative", "Annual total"))
-    unscorable <- t[t$included > 0 & t$scored == 0, , drop = FALSE]
-    return(ggplot2::ggplot(long, ggplot2::aes(x = .data$year, y = .data$value)) +
+    cumulative <- long[long$panel == "Cumulative" & !is.na(long$value), ]
+    unscorable <- t[t$unscored > 0 & t$scored == 0, , drop = FALSE]
+    p <- ggplot2::ggplot(long, ggplot2::aes(x = .data$year, y = .data$value)) +
       ggplot2::geom_hline(yintercept = 0, colour = "grey50") +
       ggplot2::geom_col(data = long[long$panel == "Annual total" & !is.na(long$value), ],
                         fill = "#246777", width = .8) +
-      ggplot2::geom_line(data = long[long$panel == "Cumulative", ], colour = "#246777") +
-      ggplot2::geom_point(data = long[long$panel == "Cumulative", ], colour = "#246777", size = 1.5) +
-      ggplot2::geom_point(data = data.frame(year = unscorable$year, value = 0,
-                                            panel = factor("Annual total", levels(long$panel))),
-                          shape = 4, size = 3, colour = "#913E24") +
-      ggplot2::facet_wrap(~panel, ncol = 1, scales = "free_y") +
-      ggplot2::labs(x = "Publication year", y = score_label(score),
-                    caption = "Cross: year whose scored rows all lacked a usable score.") +
-      ggplot2::theme_minimal(base_size = 12))
+      ggplot2::geom_line(data = cumulative, colour = "#246777") +
+      ggplot2::geom_point(data = cumulative, colour = "#246777", size = 1.5) +
+      ggplot2::facet_wrap(~panel, ncol = 1, scales = "free_y") + years +
+      ggplot2::labs(x = "Publication year", y = score_label(score)) +
+      ggplot2::theme_minimal(base_size = 12)
+    if (nrow(unscorable))
+      p <- p + ggplot2::geom_point(data = data.frame(year = unscorable$year, value = 0,
+                                                     panel = factor(rep("Annual total", nrow(unscorable)),
+                                                                    levels(long$panel))),
+                                   shape = 4, size = 3, colour = "#913E24") +
+        ggplot2::labs(caption = "Cross: year whose included rows all lacked a usable score.")
+    return(p)
   }
   ggplot2::ggplot(t[!is.na(t$mean_score), ], ggplot2::aes(x = .data$year, y = .data$mean_score)) +
-    ggplot2::geom_line(colour = "#246777") + ggplot2::geom_point(colour = "#246777") +
+    ggplot2::geom_line(colour = "#246777") + ggplot2::geom_point(colour = "#246777") + years +
     ggplot2::labs(x = "Publication year", y = paste("Mean", score_label(score))) +
     ggplot2::theme_minimal(base_size = 12)
 }

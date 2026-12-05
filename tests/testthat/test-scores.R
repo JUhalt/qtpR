@@ -35,4 +35,5 @@ test_that("periods accumulate available scores or propagate missing ones", {
   expect_identical(p$cumulative, c(1, 3, 3))
   expect_identical(qtp_periods(c(2021, 2020, 2021, 2022), c(2, 1, NA, NA), "propagate")$cumulative,
                    c(1, NA_real_, NA_real_))
+  expect_identical(qtp_periods(c(2020, 2021), c(NA, 1))$cumulative, c(NA_real_, 1))
 })
