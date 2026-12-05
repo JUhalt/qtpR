@@ -6,10 +6,11 @@
 #' compared versions commits to. A version that makes no commitment for a
 #' relation is *silent* there and is scored as the reference forecaster,
 #' that is, with skill 0: it neither gains nor loses against the running
-#' meta-analysis. Dropping a relation therefore changes a version's score
-#' by exactly what the old commitment did against the accumulated
-#' evidence: the version gains what the commitment lost and gives up what
-#' it earned. Silence earns no credit of its own, and the `from_a_only` and
+#' meta-analysis. When the versions are scored on the same observations
+#' (`after = "latest"` or a year), dropping a relation therefore changes a
+#' version's score by exactly what the old commitment did against the
+#' accumulated evidence: the version gains what the commitment lost and
+#' gives up what it earned. Silence earns no credit of its own, and the `from_a_only` and
 #' `from_b_only` columns of `pairs` show how much of a difference comes
 #' from dropped or added relations. Adding a relation helps only if the new
 #' commitment predicts better than the accumulated evidence.
@@ -151,7 +152,12 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
   if (!user_order) {
     versions <- unique(version[committed])
   } else {
-    if (!is.character(versions) || anyNA(versions) || anyDuplicated(versions))
+    # Labels are compared as text, as the `by` column is (numeric labels such as
+    # 1, 2, 3 and factors are accepted).
+    if (is.factor(versions) || is.numeric(versions)) versions <- as.character(versions)
+    if (!is.character(versions))
+      stop("versions must be a character vector of version labels", call. = FALSE)
+    if (anyNA(versions) || anyDuplicated(versions))
       stop("versions must be distinct version labels", call. = FALSE)
     versions <- unname(versions)
     if (length(versions) < 2L)

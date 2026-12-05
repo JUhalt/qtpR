@@ -90,10 +90,11 @@ the same observations: those of every relation that at least one of the
 compared versions commits to. A version that makes no commitment for a
 relation is \emph{silent} there and is scored as the reference forecaster,
 that is, with skill 0: it neither gains nor loses against the running
-meta-analysis. Dropping a relation therefore changes a version's score
-by exactly what the old commitment did against the accumulated
-evidence: the version gains what the commitment lost and gives up what
-it earned. Silence earns no credit of its own, and the \code{from_a_only} and
+meta-analysis. When the versions are scored on the same observations
+(\code{after = "latest"} or a year), dropping a relation therefore changes a
+version's score by exactly what the old commitment did against the
+accumulated evidence: the version gains what the commitment lost and
+gives up what it earned. Silence earns no credit of its own, and the \code{from_a_only} and
 \code{from_b_only} columns of \code{pairs} show how much of a difference comes
 from dropped or added relations. Adding a relation helps only if the new
 commitment predicts better than the accumulated evidence.

@@ -219,6 +219,14 @@ test_that("named versions, versions without commitments and missing clusters are
     expect_equal(named$observations, plain$observations)
   }
   expect_error(qtp_versions(fit, versions = c(only = "A")), "two or more versions to compare")
+  # Factor and numeric labels are compared as text, like the `by` column.
+  expect_equal(qtp_versions(fit, versions = factor(c("A", "C")))$pairs,
+               qtp_versions(fit, versions = c("A", "C"))$pairs)
+  num <- suppressWarnings(qtp(transform(stack_versions(obs, abc[c("A", "C")]),
+                                        theory_version = ifelse(theory_version == "A", 1, 3)),
+                              founder = "provided"))
+  expect_identical(qtp_versions(num, versions = c(1, 3))$versions$version, c("1", "3"))
+  expect_error(qtp_versions(fit, versions = list("A", "C")), "character vector of version labels")
   rows <- rbind(stack_versions(obs, abc[c("A", "B")]), transform(obs, theory_version = "D", delta = NA))
   with_d <- suppressWarnings(qtp(rows, founder = "provided"))
   expect_error(qtp_versions(with_d, versions = c("A", "D")), "no commitment")
