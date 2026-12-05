@@ -282,6 +282,101 @@ test_that("observations stacked for two theory versions count once as evidence",
   expect_true(qtp_diagnostics(copied_stack)$repeated_source)
 })
 
+test_that("copies labelled in another column are flagged with a hint naming the column", {
+  post <- data.frame(source_id = LETTERS[1:6], relation = "r", year = 2014:2019,
+                     estimate = c(.22, .28, .25, .31, .27, .30), se = .04, delta_se = 0,
+                     anchor_type = "theory_derived", anchor_year = 2013)
+  base <- "1 relation(s) contain repeated sources or shared primary studies; scores are not independent"
+  # Two versions making the same commitment, labelled in 'model' (issue #14).
+  model <- rbind(transform(post, model = "v1", delta = .30), transform(post, model = "v2", delta = .30))
+  expect_warning(fit <- qtp(model, founder = "provided"),
+                 "differ in column 'model': if it labels theory versions", fixed = TRUE)
+  expect_true(qtp_diagnostics(fit)$repeated_source)
+  hint <- fit$issues[startsWith(fit$issues, base)]
+  expect_length(hint, 1L)
+  expect_match(hint, "in a column named theory_version so that each observation counts once",
+               fixed = TRUE)
+  # The same stack labelled in theory_version is one observation per row.
+  tv <- rbind(transform(post, theory_version = "v1", delta = .30),
+              transform(post, theory_version = "v2", delta = .30))
+  expect_silent(fit_tv <- qtp(tv, founder = "provided"))
+  expect_false(qtp_diagnostics(fit_tv)$repeated_source)
+  expect_identical(fit_tv$rows$crps, fit$rows$crps)
+  # A true duplicate row, identical in every input column, keeps the plain message.
+  dup <- suppressWarnings(qtp(transform(rbind(post, post[1, ]), delta = .30), founder = "provided"))
+  expect_true(base %in% dup$issues)
+  expect_false(any(grepl("theory_version", dup$issues)))
+  dup_tv <- suppressWarnings(qtp(rbind(tv, tv[1, ]), founder = "provided"))
+  expect_true(base %in% dup_tv$issues)
+  # A second distinct estimate from one source is still flagged, without a hint.
+  again <- rbind(post, transform(post[1, ], year = 2020, estimate = .26))
+  repeated <- suppressWarnings(qtp(transform(again, delta = .30), founder = "provided"))
+  expect_true(qtp_diagnostics(repeated)$repeated_source)
+  expect_true(base %in% repeated$issues)
+  # Only input columns are named: copies that differ in anchor_year also differ
+  # in the computed before_anchor and later, which are not named, also when a
+  # fit's rows (with their computed columns) are scored again.
+  mixed <- rbind(transform(post, model = "v1", delta = .30),
+                 transform(post, model = "v2", delta = .30, anchor_year = NA))
+  for (data in list(mixed, suppressWarnings(qtp(mixed, founder = "provided"))$rows)) {
+    issues <- suppressWarnings(qtp(data, founder = "provided"))$issues
+    expect_match(issues, "differ in columns 'anchor_year', 'model': if one of them labels",
+                 fixed = TRUE, all = FALSE)
+    expect_false(any(grepl("later|before_anchor|crps", issues)))
+  }
+  # Columns the copies agree on by definition are not named, even when their
+  # raw values are written differently: the commitment (0.1 + 0.2 and 0.3) or
+  # an effect column mapped through qtp()'s column arguments ("0.22", "0.220").
+  sums <- rbind(transform(post, model = "v1", delta = .1 + .2), transform(post, model = "v2", delta = .3))
+  expect_warning(qtp(sums, founder = "provided"), "differ in column 'model': if it labels", fixed = TRUE)
+  text <- transform(post, r = as.character(estimate), delta = .30)
+  text$estimate <- NULL
+  text <- rbind(text, text[1, ])
+  text$r[7] <- "0.220"
+  mapped <- suppressWarnings(qtp(text, founder = "provided", effect = "r"))
+  expect_true(base %in% mapped$issues)
+  # Likely labels (few distinct values) are named before row IDs, and at most
+  # five columns are named.
+  noise <- data.frame(row_id = 1:6, coder = "x", note = "n", batch = 1, post)
+  noisy <- rbind(transform(noise, model = "v1", delta = .30),
+                 transform(noise, model = "v2", delta = .30, row_id = 7:12, coder = "y", note = "m",
+                           batch = 2))
+  expect_warning(qtp(noisy, founder = "provided"),
+                 "differ in columns 'coder', 'note', 'batch', 'model', 'row_id': if one", fixed = TRUE)
+  noisy$site <- rep(c("a", "b"), each = 6)
+  expect_warning(qtp(noisy, founder = "provided"),
+                 "differ in columns 'coder', 'note', 'batch', 'model', 'site' and 1 more: if one",
+                 fixed = TRUE)
+})
+
+test_that("copy_differences() finds the columns in which copies differ", {
+  d <- data.frame(included = TRUE, crps = 1, relation = "r", source_id = c("a", "a", "b", "b", "c"),
+                  year = 2000, estimate = c(.1, .1, .2, .2, .3), se = .1, delta = .3, delta_se = 0,
+                  anchor_id = "x", theory_version = NA,
+                  u = c(NA, 1, 2, 2, 5), w = c(NA, NA, 3, 3, 6), v = c("x", "y", "z", "z", "q"),
+                  k = c("p", "q", "p", "q", "r"))
+  d$l <- I(list(1, 2, 3, 3, 4))
+  # Copies are rows 1-2 and rows 3-4; row 5 has no copy. k differs in both
+  # copies with two values, so it comes first.
+  expect_identical(copy_differences(d, c("u", "w", "v", "k", "l")), c("k", "u", "v", "l"))
+  d$crps[2] <- NA
+  expect_identical(copy_differences(d, c("u", "w", "v", "k", "l")), "k")
+  d$crps[4] <- NA
+  expect_identical(copy_differences(d, c("u", "k")), character())
+})
+
+test_that("every column qtp() adds is an input field or a computed column", {
+  fields <- c("relation", "year", "estimate", "se", "source_id", "delta", "delta_se",
+              "anchor_id", "anchor_type", "anchor_year")
+  d <- small_program()
+  for (founder in c("provided", "earliest")) for (reference in c("cumulative", "none")) {
+    fit <- suppressWarnings(qtp(d, founder = founder, reference = reference, tau = .05))
+    expect_identical(setdiff(names(fit$rows), c(names(d), fields, computed_columns())),
+                     character(), label = paste(founder, reference))
+  }
+  expect_false(any(c(names(d), fields) %in% computed_columns()))
+})
+
 test_that("the deprecated exclude_founders argument still works", {
   expect_warning(fit <- qtp(small_program(), founder = "provided", exclude_founders = FALSE),
                  "deprecated")

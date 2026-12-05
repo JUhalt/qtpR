@@ -306,6 +306,79 @@ evidence_rows <- function(d) {
   !is.na(d$estimate) & !is.na(d$se) & !duplicated(key)
 }
 
+# One key per scored row: its observation (relation, source_id, year,
+# estimate, se) and its commitment (theory_version, delta, delta_se,
+# anchor_id). Scored rows that share a key copy one observation under one
+# commitment, which qtp_diagnostics() counts as a repeated source. Copies of
+# an observation stacked once per theory version differ in theory_version,
+# so they do not share a key. NA for rows that are not scored.
+copy_key_columns <- c("relation", "source_id", "year", "estimate", "se", "theory_version",
+                      "delta", "delta_se", "anchor_id")
+
+copy_key <- function(d) {
+  cols <- intersect(copy_key_columns, names(d))
+  key <- do.call(paste, c(unname(as.list(d[cols])), sep = "\r"))
+  key[!(d$included %in% TRUE & !is.na(d$crps))] <- NA_character_
+  key
+}
+
+# Columns of fit$rows that qtp() computes rather than reads from the data:
+# those qtp_founders() derives (it reads delta, delta_se, anchor_id,
+# anchor_type and anchor_year from the data with founder = "provided"), the
+# holdout flag, the qtp_score() and qtp_accuracy() columns, tau, the
+# reference forecast and the skill scores. A column the data supplies under
+# one of these names is overwritten, so it is not an input column either.
+# Copies of an observation differ in a computed column only when they differ
+# in an input column.
+computed_columns <- function() {
+  c("anchor_tau_share", "founder_status", "ambiguous_founder", "same_source", "before_anchor",
+    "later", "included", names(qtp_score(0, 1, 0)), "tau", "tau_source", "commitment_sd",
+    names(qtp_accuracy(0, 1, 0)), "ref_delta", "ref_delta_se", "ref_log_score", "ref_crps",
+    "skill_log", "skill_crps")
+}
+
+# Columns among `columns` in which the copies of some observation under one
+# commitment (rows sharing a copy_key()) differ. Those with the fewest
+# distinct values among the copied rows come first (ties in data order): a
+# version label has one value per version, a row ID or a note one per row.
+copy_differences <- function(d, columns, key = copy_key(d)) {
+  copied <- !is.na(key) & (duplicated(key) | duplicated(key, fromLast = TRUE))
+  if (!any(copied)) return(character())
+  group <- match(key[copied], key[copied])
+  n <- sum(copied)
+  distinct <- vapply(columns, function(col) {
+    x <- d[[col]]
+    if (!is.null(dim(x))) return(0L)
+    x <- x[copied]
+    value <- match(x, x)
+    # Keep one row per (group, value) pair: a group that still has two rows
+    # holds two different values.
+    pair <- !duplicated(as.double(group) * (n + 1) + value)
+    if (anyDuplicated(group[pair])) sum(!duplicated(value)) else 0L
+  }, integer(1))
+  differs <- distinct > 0L
+  columns[differs][order(distinct[differs])]
+}
+
+# The note added to the repeated-source issue when copies of an observation
+# under one commitment differ in input columns: they may be theory versions
+# stacked under a label column other than theory_version. The copy-key
+# columns and the data columns mapped onto them (`mapped`, the column
+# arguments of qtp()) are left out: the copies agree on them by definition,
+# even where the raw values are written differently (0.3 and 0.1 + 0.2, or
+# "0.22" and "0.220"). At most five columns are named.
+stacking_hint <- function(d, mapped = character()) {
+  cols <- copy_differences(d, setdiff(names(d), c(copy_key_columns, mapped, computed_columns())))
+  if (!length(cols)) return("")
+  shown <- paste0("'", utils::head(cols, 5L), "'", collapse = ", ")
+  if (length(cols) > 5L) shown <- paste0(shown, " and ", length(cols) - 5L, " more")
+  paste0(". Copies of one observation under one commitment differ in column",
+         if (length(cols) > 1L) "s", " ", shown, ": if ",
+         if (length(cols) > 1L) "one of them labels" else "it labels",
+         " theory versions stacked in one data set, put the labels in a column named ",
+         "theory_version so that each observation counts once")
+}
+
 #' Evaluate a research program's quantitative commitments
 #'
 #' The main entry point. Attaches a commitment to every observation
@@ -452,7 +525,7 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
   fit <- structure(list(rows = d, founder = founder, holdout = holdout, framework = framework,
                         tau = tau, reference = reference, ties = ties, alpha = alpha,
                         beta = beta), class = "qtp_fit")
-  fit$issues <- fit_issues(fit)
+  fit$issues <- fit_issues(fit, mapped = unlist(columns, use.names = FALSE))
   if (length(fit$issues))
     warning("qtp() found ", length(fit$issues), " issue(s) to review (see qtp_diagnostics(fit)):\n",
             paste0("* ", fit$issues, collapse = "\n"), call. = FALSE)
@@ -518,7 +591,9 @@ resolve_tau <- function(tau, d, evidence) {
   list(tau = unname(tau[d$relation]), source = rep("supplied", n))
 }
 
-fit_issues <- function(fit) {
+# `mapped`: the data columns named by qtp()'s column arguments (see
+# stacking_hint()).
+fit_issues <- function(fit, mapped = character()) {
   d <- fit$rows
   inc <- d$included
   scored <- inc & !is.na(d$crps)
@@ -553,8 +628,9 @@ fit_issues <- function(fit) {
       "their predictive intervals ignore heterogeneity; supply tau to override"))
   add(any(diag$converted_rows_to_review > 0L, na.rm = TRUE), paste0(sum(diag$converted_rows_to_review, na.rm = TRUE),
       " scored row(s) were converted from d/g/OR; check that their SEs were converted too (mark checked rows with se_checked = TRUE)"))
-  add(any(diag$repeated_source | diag$known_overlap %in% TRUE), paste0(sum(diag$repeated_source | diag$known_overlap %in% TRUE),
-      " relation(s) contain repeated sources or shared primary studies; scores are not independent"))
+  dependent <- diag$repeated_source | diag$known_overlap %in% TRUE
+  add(any(dependent), paste0(sum(dependent), " relation(s) contain repeated sources or shared ",
+      "primary studies; scores are not independent", stacking_hint(d, mapped)))
   add(any(inc & d$delta %in% 0), paste0(sum(inc & d$delta %in% 0),
       " scored row(s) have delta = 0, so their evidence-against-zero scores are 0 by construction"))
   blank <- sum(scored & is.na(d$delta_se))
@@ -790,11 +866,19 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' columns exist); `repeated_source` (a source contributes several distinct
 #' scored observations, or the same observation twice under one commitment;
 #' an observation stacked once per theory version, with a different
-#' `theory_version` label in each copy, counts once); and `known_overlap` (scored sources share primary studies listed
+#' `theory_version` label in each copy, counts once); and `known_overlap`
+#' (scored sources share primary studies listed
 #' in an optional `primary_studies` column of semicolon-separated IDs;
 #' `NA` when membership is incomplete). When the primary studies are
 #' known, scoring reviews against the samples they did not pool avoids the
 #' overlap altogether: see [qtp_reviews()] for study-level data.
+#'
+#' Only the `theory_version` column tells stacked versions apart. If the
+#' versions are labelled in another column, an observation for which two
+#' versions make the same commitment counts as a repeated source. The issue
+#' reported by [qtp()] then names the columns in which the copies differ
+#' (up to five, those with the fewest distinct values first).
+#' The scores are unaffected.
 #'
 #' `qtp_diagnostics()` is generic. The method for fits returned by [qtp()]
 #' is described here; for fits returned by [qtp_reviews()], see
@@ -845,11 +929,9 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
     # An observation stacked once per theory version is one observation (as in
     # evidence_rows()), not a repeated source. The same observation twice under
     # one commitment (same theory_version, delta, delta_se and anchor_id) is a
-    # copy, and is a repeated source.
+    # copy, and is a repeated source; see copy_key().
     obs_key <- paste(scored$source_id, scored$year, scored$estimate, scored$se, sep = "\r")
     distinct <- scored[!duplicated(obs_key), , drop = FALSE]
-    com_cols <- intersect(c("theory_version", "delta", "delta_se", "anchor_id"), names(scored))
-    com_key <- do.call(paste, c(list(obs_key), unname(as.list(scored[com_cols])), sep = "\r"))
     data.frame(relation = label, rows = nrow(x), included = nrow(inc), scored = nrow(scored),
                founder_status = paste(unique(stats::na.omit(x$founder_status)), collapse = ", "),
                same_source = sum(x$same_source %in% TRUE),
@@ -862,7 +944,8 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
                tau_fallback = sum(scored$tau_source %in% c("other relations", "none (0)")),
                mixed_metrics = mixed, converted_rows_to_review = conversion,
                se_scale_mismatches = mismatch,
-               repeated_source = anyDuplicated(distinct$source_id) > 0L || anyDuplicated(com_key) > 0L,
+               repeated_source = anyDuplicated(distinct$source_id) > 0L ||
+                 anyDuplicated(copy_key(scored)) > 0L,
                known_overlap = overlap)
   })
   out <- do.call(rbind, result)

@@ -28,7 +28,13 @@ qtp_versions(
 \arguments{
 \item{fit}{A \code{qtp_fit} whose rows are stacked once per version.}
 
-\item{by}{Name of the column of \code{fit$rows} holding the version labels.}
+\item{by}{Name of the column of \code{fit$rows} holding the version labels.
+\code{\link[=qtp]{qtp()}} tells stacked copies of an observation apart only by the
+\code{theory_version} column. With the labels in another column, an
+observation for which two versions make the same commitment counts as
+a repeated source (see \code{\link[=qtp_diagnostics]{qtp_diagnostics()}}), and \code{qtp_versions()} warns.
+The scores are unaffected. To avoid the warning, name the column
+\code{theory_version} before calling \code{\link[=qtp]{qtp()}}.}
 
 \item{score}{\code{"skill_crps"} (default) or \code{"skill_log"}; see \code{\link[=qtp]{qtp()}}. The
 fit needs \code{reference = "cumulative"}.}

@@ -68,6 +68,12 @@
 #'
 #' @param fit A `qtp_fit` whose rows are stacked once per version.
 #' @param by Name of the column of `fit$rows` holding the version labels.
+#'   [qtp()] tells stacked copies of an observation apart only by the
+#'   `theory_version` column. With the labels in another column, an
+#'   observation for which two versions make the same commitment counts as
+#'   a repeated source (see [qtp_diagnostics()]), and `qtp_versions()` warns.
+#'   The scores are unaffected. To avoid the warning, name the column
+#'   `theory_version` before calling [qtp()].
 #' @param score `"skill_crps"` (default) or `"skill_log"`; see [qtp()]. The
 #'   fit needs `reference = "cumulative"`.
 #' @param after `"latest"`, `"each"` or a single year; see Details.
@@ -178,6 +184,22 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
 
   ref_col <- if (score == "skill_crps") "ref_crps" else "ref_log_score"
   key <- paste(d$relation, d$source_id, d$year, d$estimate, d$se, sep = "\r")
+
+  # qtp() tells stacked copies of an observation apart only by theory_version
+  # (see copy_key()): copies under one commitment with different labels in
+  # another column were counted as repeated sources. The scores here do not
+  # depend on that flag.
+  copies <- copy_key(d)
+  copied <- !is.na(copies) & (duplicated(copies) | duplicated(copies, fromLast = TRUE))
+  labels <- unique(data.frame(copy = copies[copied], version = version[copied]))
+  relabelled <- copied & copies %in% labels$copy[duplicated(labels$copy)]
+  if (any(relabelled))
+    warning("qtp() flagged repeated sources in ", length(unique(d$relation[relabelled])),
+            " relation(s): ", length(unique(key[relabelled])), " observation(s) have copies with ",
+            "different '", by, "' labels that make the same commitment (see ",
+            "qtp_diagnostics(fit)$repeated_source). The scores are unaffected. To have each ",
+            "observation count once, put the version labels in a column named theory_version ",
+            "before calling qtp()", call. = FALSE)
 
   # Commitment dates: anchor_year, else the latest founding row of the
   # version's relation.

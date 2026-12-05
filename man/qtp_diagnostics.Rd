@@ -41,11 +41,19 @@ from other relations or was set to 0; see \code{tau} in \code{\link[=qtp]{qtp()}
 columns exist); \code{repeated_source} (a source contributes several distinct
 scored observations, or the same observation twice under one commitment;
 an observation stacked once per theory version, with a different
-\code{theory_version} label in each copy, counts once); and \code{known_overlap} (scored sources share primary studies listed
+\code{theory_version} label in each copy, counts once); and \code{known_overlap}
+(scored sources share primary studies listed
 in an optional \code{primary_studies} column of semicolon-separated IDs;
 \code{NA} when membership is incomplete). When the primary studies are
 known, scoring reviews against the samples they did not pool avoids the
 overlap altogether: see \code{\link[=qtp_reviews]{qtp_reviews()}} for study-level data.
+
+Only the \code{theory_version} column tells stacked versions apart. If the
+versions are labelled in another column, an observation for which two
+versions make the same commitment counts as a repeated source. The issue
+reported by \code{\link[=qtp]{qtp()}} then names the columns in which the copies differ
+(up to five, those with the fewest distinct values first).
+The scores are unaffected.
 
 \code{qtp_diagnostics()} is generic. The method for fits returned by \code{\link[=qtp]{qtp()}}
 is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}}, see

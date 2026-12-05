@@ -286,6 +286,26 @@ test_that("a revision of integrated threat theory is scored on all four threats"
   expect_true(all(r$mean[r$version == "v1"] < 0))
 })
 
+test_that("versions labelled in another column warn that qtp() counted repeated sources", {
+  obs <- version_obs()
+  rows <- stack_versions(obs, abc[c("A", "B")])
+  fit_tv <- suppressWarnings(qtp(rows, founder = "provided"))
+  names(rows)[names(rows) == "theory_version"] <- "model"
+  # A and B both commit r1 to .30, so qtp() counts its six scored rows twice.
+  expect_warning(fit <- qtp(rows, founder = "provided"), "differ in column 'model'")
+  expect_silent(by_tv <- qtp_versions(fit_tv))
+  expect_warning(x <- qtp_versions(fit, by = "model"),
+                 paste("flagged repeated sources in 1 relation(s): 6 observation(s) have copies",
+                       "with different 'model' labels"), fixed = TRUE)
+  expect_warning(qtp_versions(fit, by = "model"), "column named theory_version")
+  for (part in c("versions", "pairs", "relations", "observations", "union", "counts"))
+    expect_identical(x[[part]], by_tv[[part]], label = part)
+  # Versions that never make the same commitment give no warning.
+  ac <- stack_versions(obs, list(A = abc$A, B = c(r1 = .25, r2 = NA, r3 = NA)))
+  names(ac)[names(ac) == "theory_version"] <- "model"
+  expect_silent(qtp_versions(suppressWarnings(qtp(ac, founder = "provided")), by = "model"))
+})
+
 test_that("print and as.data.frame describe the rule and return the tables", {
   obs <- version_obs()
   x <- qtp_versions(fit_versions(obs, abc))
