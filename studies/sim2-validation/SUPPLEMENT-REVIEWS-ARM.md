@@ -109,7 +109,7 @@ All rates are two-sided at α = .05. Liberal band: [.025, .075] (Bradley, 1978).
 
 ## 6. Development runs (development seeds; disclosed)
 
-All runs below used the pinned build of development commit a8b5eb3 (qtpR 0.0.1.9006, installed code verified equal to the commit), on 2026-12-05, with the arm's code as fixed in section 5 items 1–4. They are development evidence only: the frozen commit also contains the qtpR changes of section 1. Before the full run, `run-sim.ps1 -Stage reviews-dev` is run again on the frozen build, and its results are reported with the full run.
+All runs below used the pinned build of development commit a8b5eb3 (qtpR 0.0.1.9006, installed code verified equal to the commit), on 2026-12-05. Their logs record that commit as 7cb45e2: the repository history was reworded on 2026-12-05 without changing any package code (`R/` is identical in every commit), and that changed every commit ID. The runs used the arm's code as fixed in section 5 items 1–4. They are development evidence only: the frozen commit also contains the qtpR changes of section 1. Before the full run, `run-sim.ps1 -Stage reviews-dev` is run again on the frozen build, and its results are reported with the full run.
 
 | Run | Seeds | Result |
 |---|---|---|

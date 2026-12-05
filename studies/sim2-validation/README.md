@@ -209,7 +209,7 @@ The commands above were run verbatim, with no `--workers`, so the default of 9 w
 - This folder was copied clean into `<SRC>/studies/sim2-validation`.
 - `<SRC>` is a clone of commit 83e05d3 at a path with spaces: `...\scratchpad\test copy\qtpR pinned`.
 - `<LIB>` holds the 83e05d3 build. Its installed code equals the clone's `R/`, object by object (59 objects).
-- Folder and path names in this section are given as they are after the renaming of 2026-12-05. The test ran at commit 83e05d3, under the folder's earlier name.
+- Folder and path names in this section are given as they are after the renaming of 2026-12-05. The test ran at commit 83e05d3, under the folder's earlier name. Its logs record that commit as 4ad8502: the repository history was reworded on 2026-12-05 without changing any package code (`R/` is identical in every commit), and that changed every commit ID.
 
 **Results.** Every step exited with status 0.
 
