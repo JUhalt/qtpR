@@ -6,8 +6,8 @@ This note fixes the plan of the reviews arm before its full run. The arm is a **
 
 - **One freeze, two tags.** The amendment and this note were frozen together, on 2026-12-05, at one commit that carries two tags: `sim2-validation-2026-12-05` (core run) and `sim2-reviews-2026-12-05` (this arm). The tags were pushed before any confirmatory run. Nothing was frozen or deposited before them.
 - **Before the freeze the arm could not run.** In development commit a8b5eb3 its pre-dispatch check stopped every run (section 5). The arm was made to work on 2026-12-05, before the freeze. That work changed:
-  - in this folder: the arm's code (`R/reviews.R`), its section of `report.R`, its tests (`tests/check-extension.R`, section 8) and the runner (`run-sim.ps1`, and `run.R`, which now runs the arm only when it is named in `--study` with `--reviews yes`);
-  - in qtpR: `qtp_progress()` (`NA` for a statistic whose null draws do not vary; section 5), `qtp_reviews()` (the fit keeps its review sheet), `qtp_check()` (checks of review fits), `qtp_diagnostics()` (a source counts as repeated only when it contributes several distinct estimates, or the same estimate twice under one commitment) and the new `qtp_versions()`.
+  - in this folder: the arm's code (`R/reviews.R`); its section of `report.R`, plus three shared parts of `report.R` that serve only the arm (checks of rv2b/rv2c cell files, four expected-warning categories that only `qtp_reviews()` emits, and the arm's timing rows); its tests (`tests/check-extension.R`, section 8); `config/smoke.R` (200 null draws; section 5) and a comment in `config/full.R`; and the runner (`run-sim.ps1`; `run-all.R`, which now passes `--study` on; and `run.R`, which now runs the arm only when it is named in `--study` with `--reviews yes`, replacing the run condition worded in amendment section 4.6);
+  - in qtpR: `qtp_progress()` (`NA` for a statistic whose null draws do not vary; section 5), `qtp_reviews()` (the fit keeps the effect rows of its samples sheet as `fit$sheet`), `qtp_check()` (checks of review fits), `qtp_diagnostics()` (a source counts as repeated only when it contributes several distinct estimates, or the same estimate twice under one commitment) and the new `qtp_versions()`.
 - **The core studies.** Their code in this folder (2a, 2b, 2bh, 2c) was not changed. The qtpR functions they call (`qtp()`, `qtp_compare()`, `qtp_tau()`, `qtp_trajectory()`, `qtp_accuracy()`, `qtp_score()`) were not changed either, except that `qtp()` takes its "repeated sources" warning from `qtp_diagnostics()`. The development runs raised that warning in no core program. `PROTOCOL-AMENDMENT.md` was changed only in names (folders, runner, tags) and in wording that named no study outcome.
 - **Order.** The supplementary run is made after the core run, with `run-sim.ps1 -Stage reviews -Frozen`, into its own folders (`C:\qtpR-sim\out-reviews`).
 - No core outcome table (2a, 2b, 2bh, 2c) was looked at while this arm was developed.
@@ -45,7 +45,7 @@ The questions:
 
 ### 3.3 Invariants checked on every program
 
-These are computed by `R/reviews.R`. `run.R` stops before dispatch if one fails on its check programs. `report.R` refuses to tabulate if one fails in any program. The tolerance is 1e-9.
+These are computed by `R/reviews.R`. `run.R` stops before dispatch if one fails on its check programs. `report.R` refuses to tabulate an arm if one fails in any of its programs, and a failure in either arm stops the report (exit status 1). The tolerance is 1e-9.
 
 1. **Fallback agreement.** On the samples scored by both methods, the reference (`ref_delta`, `ref_delta_se`, `ref_crps`, `ref_log_score`) and tau equal those of the study-level `qtp()` fallback. The fallback is `qtp()` on sample rows, scored against the commitment in force, with holdout "later".
    - In this design every sample is its own paper and `paper_cor = 0`. `qtp_reviews()`' reference pools earlier samples of other papers, so it is then the same pool as `qtp()`'s, with the same tau.
@@ -109,7 +109,7 @@ All rates are two-sided at α = .05. Liberal band: [.025, .075] (Bradley, 1978).
 
 ## 6. Development runs (development seeds; disclosed)
 
-All runs below used the pinned build of development commit a8b5eb3 (qtpR 0.0.1.9006, installed code verified equal to the commit), on 2026-12-05. Their logs record that commit as 7cb45e2: the repository history was reworded on 2026-12-05 without changing any package code (`R/` is identical in every commit), and that changed every commit ID. The runs used the arm's code as fixed in section 5 items 1–4. They are development evidence only: the frozen commit also contains the qtpR changes of section 1. Before the full run, `run-sim.ps1 -Stage reviews-dev` is run again on the frozen build, and its results are reported with the full run.
+All runs below used the pinned build of development commit a8b5eb3 (qtpR 0.0.1.9006, installed code verified equal to the commit), on 2026-12-05. The logs of the check and smoke runs record that commit as 7cb45e2: the repository history was reworded on 2026-12-05 without changing any package code (`R/` is identical in every commit), and that changed every commit ID. The rv2c-only run records no commit. The `run-sim.ps1` run was made from a local snapshot commit, 66e2f13, a child of 7cb45e2 that is not in this repository and differs from it only under `studies/` (the same `R/` tree and code fingerprint, af7050bc); its logs record that commit, and show this folder and its runner under their earlier names. The runs used the arm's code as fixed in section 5 items 1–4. They are development evidence only: the frozen commit also contains the qtpR changes of section 1. Before the full run, `run-sim.ps1 -Stage reviews-dev` is run again on the frozen build, and its results are reported with the full run.
 
 | Run | Seeds | Result |
 |---|---|---|
@@ -123,10 +123,10 @@ Rejection rates observed in these development runs (MC SE in parentheses):
 | Test | Null | Non-null |
 |---|---|---|
 | rv2b `p_stable_crps`, review pairs | pooled null scenarios .0479 (.0015) | S1 .130 (.008); P3 .294 (.011); D1 .293 (.011); D2 .455 (.016) |
-| rv2b `change_p` | .0465 (.0012) | S1 .091; D2 .159; D1 .042 and P3 .041 (the change test has little power under smooth drift, as documented) |
+| rv2b `change_p` | .0465 (.0012) | S1 .090; D2 .159; D1 .042 and P3 .041 (the change test has little power under smooth drift, as documented) |
 | rv2b checkpoint vs reference `p_stable_crps` | .0467 (.0014) | S1 .157; P3 .484; D1 .482; D2 .583 |
 | rv2b relation-level `p_stable_crps` | .0461 (.0031) | S1 .517; P3 .601; D1 .599; D2 .712 |
-| rv2b `crps_gain_p` (descriptive outcome E1) | pooled null scenarios .190 (.004) | D1 .764; D2 .780; P3 .755; S1 .333 |
+| rv2b `crps_gain_p` (descriptive outcome E1) | pooled null scenarios .189 (.004) | D1 .764; D2 .780; P3 .755; S1 .333 |
 | rv2c `crps_gain_p` | lateral .0516 (.0076) in smoke; .0472 (.0030) in the 20-replicate run | improving .869 (.021) in smoke; .883 (.008) in the 20-replicate run |
 | rv2c `log_gain_p` | lateral .0569 (.0079); .0446 (.0029) | improving .876; .890 |
 

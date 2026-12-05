@@ -433,11 +433,20 @@ for (s in intersect(c("rv2b", "rv2c"), names(man$cells))) {
                 cbind(level = "relation (pooled pairs)", scenario = "all null scenarios", rv_table(Rl[Rl$null == "stable (null holds)", ], "null", tests_c)))
     rownames(rj) <- NULL
     wcsv(rj, "rv2b-rejection.csv")
-    nul <- P[P$null == "stable (null holds)", ]
-    wcsv(do.call(rbind, lapply(c("founder", "magnitude", "precision", "tau", "late_freq", "overlap"), function(f) {
-      nul$level <- as.character(nul[[f]])
-      cbind(factor = f, rv_table(nul, c("null", "level"), tests_p))
-    })), "rv2b-rejection-null-by-factor.csv")
+    # null rates per factor level, for every comparison of R1 and R3 (column `comparison`;
+    # `level` is the factor's level)
+    nul_by_factor <- function(d, comparison, tests) {
+      nul <- d[d$null == "stable (null holds)", ]
+      do.call(rbind, lapply(c("founder", "magnitude", "precision", "tau", "late_freq", "overlap"), function(f) {
+        nul$level <- as.character(nul[[f]])
+        cbind(comparison = comparison, factor = f, rv_table(nul, c("null", "level"), tests))
+      }))
+    }
+    bf <- rbind(nul_by_factor(P, "review pair (successive)", tests_p),
+                nul_by_factor(C, "checkpoint vs reference", tests_c),
+                nul_by_factor(Rl, "relation (pooled pairs)", tests_c))
+    rownames(bf) <- NULL
+    wcsv(bf, "rv2b-rejection-null-by-factor.csv")
     print(rj[rj$test %in% c("p_stable_crps", "change_p") & rj$level == "review pair (successive)", c("scenario", "test", "rate", "mcse", "size_under_null", "tests", "units")],
           digits = 3, row.names = FALSE)
   } else {
@@ -483,7 +492,7 @@ expected_w <- c("retrodictions", "excluded by holdout", "own founding source", "
                 # have tau estimated 0
                 "have no sample that can be scored", "have no comparable cumulative reference",
                 "tau was estimated as",
-                # qtp_progress(): late checkpoints are scored on few samples (one paper each)
+                # qtp_reviews(): late checkpoints are scored on few samples (one paper each)
                 "conditional standard errors are unreliable")
 if (length(warncat)) {
   wc <- aggregate(count ~ study + category, do.call(rbind, warncat), sum)

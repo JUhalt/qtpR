@@ -113,7 +113,8 @@ preflight <- function(s) {
   }
   if (s == "rv2c") {
     pr <- suppressWarnings(score_revision_reviews(gen_revision(cell), 20L, 1L))
-    if (inherits(pr, "qtp_progress_error")) stop("reviews arm (2c): ", pr, " - rerun with --reviews no")
+    if (inherits(pr, "qtp_progress_error"))
+      stop("reviews arm (rv2c): ", pr, " - the arm cannot run on this build; report it under rule R0 of SUPPLEMENT-REVIEWS-ARM.md (the core run is unaffected)")
     if (!(pr$check <= 1e-9))
       stop(sprintf("qtp_progress()' conditional gain test differs from its direct recomputation by %.3g", pr$check))
     return(sprintf("rv2c cell %d: qtp_progress() ran; conditional test = direct recomputation (max diff %.1g)", i, pr$check))
@@ -129,10 +130,14 @@ preflight <- function(s) {
       r <- suppressWarnings(score_reviews(p, fb, 20L, 1L))
       ag <- r$agreement
       if (length(bad <- reviews_failures(ag)))
-        stop(sprintf("reviews arm invariant(s) failed in cell %d: %s (reference %.3g, brute force %.3g, theory %.3g, fallback-only %d, status %d, anchor %d)",
+        stop(sprintf(paste("reviews arm invariant(s) failed in cell %d: %s (reference %.3g, brute force %.3g, theory %.3g,",
+                           "NA mismatches %d/%d, fallback-only %d, status outside window %d, missing %d, extra %d, anchor %d)"),
                      ci, paste(bad, collapse = ", "), ag[["rv_ref_maxdiff"]], ag[["rv_bf_maxdiff"]], ag[["rv_theory_maxdiff"]],
-                     ag[["rv_fallback_only"]], ag[["rv_status_bad"]], ag[["rv_anchor_mismatch"]]))
-      if (inherits(r$progress, "qtp_progress_error")) stop("qtp_progress() failed: ", r$progress, " - rerun with --reviews no")
+                     as.integer(ag[["rv_ref_na_mismatch"]]), as.integer(ag[["rv_bf_na_mismatch"]]),
+                     as.integer(ag[["rv_fallback_only"]]), as.integer(ag[["rv_status_bad"]]), as.integer(ag[["rv_status_missing"]]),
+                     as.integer(ag[["rv_status_extra"]]), as.integer(ag[["rv_anchor_mismatch"]])))
+      if (inherits(r$progress, "qtp_progress_error"))
+        stop("qtp_progress() failed: ", r$progress, " - the reviews arm cannot run on this build; report it under rule R0 of SUPPLEMENT-REVIEWS-ARM.md (the core run is unaffected)")
       msg <- c(msg, sprintf("cell %d (%s): %d shared rows, %d theory, %d reviews-only; max diff %.1g",
                             ci, g$scenario[ci], ag[["rv_both"]], ag[["rv_theory_rows"]], ag[["rv_reviews_only"]],
                             max(ag[c("rv_ref_maxdiff", "rv_bf_maxdiff", "rv_theory_maxdiff")])))

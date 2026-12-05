@@ -7,13 +7,13 @@
 #
 # Supplementary reviews arm (SUPPLEMENT-REVIEWS-ARM.md; studies rv2b and rv2c, run after the
 # core run, from the reviews tag, into its own folders):
-#   5. Stage "reviews-dev": tests, check and smoke of rv2b and rv2c (about 15-20 minutes).
+#   5. Stage "reviews-dev": tests, check and smoke of rv2b and rv2c (about 12-20 minutes).
 #   6. Stage "reviews": the supplementary run at config/full.R sizes, then the report.
 #
 # Usage (PowerShell; the folder must be on a local drive, not synced):
 #   .\run-sim.ps1 -Stage dev                # first: about 10 minutes
 #   .\run-sim.ps1 -Stage full -Frozen       # after PROTOCOL-AMENDMENT.md is timestamped
-#   .\run-sim.ps1 -Stage reviews-dev        # after the core run; about 15-20 minutes
+#   .\run-sim.ps1 -Stage reviews-dev        # after the core run; about 12-20 minutes
 #   .\run-sim.ps1 -Stage reviews -Frozen    # after SUPPLEMENT-REVIEWS-ARM.md is tagged
 #
 # -Frozen confirms that the plan of the stage has been frozen (PROTOCOL-AMENDMENT.md for

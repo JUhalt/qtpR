@@ -154,7 +154,8 @@ or by hand: `Rscript --vanilla run-all.R --stage dev|full --study rv2b,rv2c --re
   - The full run is projected at 1.5–2.3 h for `rv2b` plus 0.2 h for `rv2c` on 10 workers.
 - **What `report.R` writes.**
   - `rv2b-agreement.csv`, `rv2b-rejection.csv`, `rv2b-rejection-null-by-factor.csv`, `rv2c-agreement.csv`, `rv2c-rejection.csv` and `rv2c-rejection-by-cell.csv`.
-  - It refuses to tabulate if an invariant fails or `qtp_progress()` raised an error in any program.
+  - It refuses to tabulate an arm if an invariant fails or `qtp_progress()` raised an error in any of its programs, and a failure in either arm stops the report (exit status 1).
+  - `rv2b-rejection-null-by-factor.csv` gives the null rates per factor level for every comparison of R1 and R3 (column `comparison`).
 
 Resuming:
 
@@ -207,9 +208,9 @@ The commands above were run verbatim, with no `--workers`, so the default of 9 w
 
 **Setup.**
 - This folder was copied clean into `<SRC>/studies/sim2-validation`.
-- `<SRC>` is a clone of commit 83e05d3 at a path with spaces: `...\scratchpad\test copy\qtpR pinned`.
+- `<SRC>` is a clone of commit 83e05d3 in a scratch folder whose path contains spaces (`...\qtpR pinned`).
 - `<LIB>` holds the 83e05d3 build. Its installed code equals the clone's `R/`, object by object (59 objects).
-- Folder and path names in this section are given as they are after the renaming of 2026-12-05. The test ran at commit 83e05d3, under the folder's earlier name. Its logs record that commit as 4ad8502: the repository history was reworded on 2026-12-05 without changing any package code (`R/` is identical in every commit), and that changed every commit ID.
+- Repository folder and script names in this section are given as they are after the renaming of 2026-12-05. The test ran at commit 83e05d3, under the folder's earlier name. Its logs record that commit as 4ad8502: the repository history was reworded on 2026-12-05 without changing any package code (`R/` is identical in every commit), and that changed every commit ID.
 
 **Results.** Every step exited with status 0.
 
@@ -234,7 +235,7 @@ The commands above were run verbatim, with no `--workers`, so the default of 9 w
   - It ran check → report → smoke → report in 10 min 14 s, exit status 0.
   - Its smoke run, on a busier machine, projected 4.9 h.
 - **With 800 evaluation programs per 2b cell** the projections were 6.3 h and 6.7 h. A development smoke run earlier the same day also gave 6.7 h. All are above the 6 h budget, so `config/full.R` uses 400 (amendment, section 7).
-- **The reviews arm is not included.** It is a separate supplementary run of about 2–2.5 h on 10 workers (see "Options of `run.R`").
+- **The reviews arm is not included.** It is a separate supplementary run of about 1.7–2.5 h on 10 workers (see "The reviews arm" above).
 - **How reliable the projection is.** The per-program times were measured under 9-worker load on a shared machine. They agree with an independent measurement of about 59 programs per second on 10 workers. A machine with fewer or slower cores scales the projection proportionally.
 - **Output size.** The full run writes about 2 GB of cell files.
 
