@@ -1,0 +1,212 @@
+# Validation simulation (Studies 2a, 2b, 2c)
+
+This folder runs the extension of `studies/sim1-trajectory-labels` defined in
+[PROTOCOL-AMENDMENT.md](PROTOCOL-AMENDMENT.md) (dated 2026-12-05):
+
+- **Study 2a.** Can per-test HQ "decline" (V12's "maturation") at constant accuracy, through founder self-scores, imprecise or inflated founders, scope expansion into smaller effects, falling checkpoint precision, sample reuse or publication volume? Which holdout removes it?
+- **Study 2b.** Which rules recover four generatively defined classes (progressive, maturing, stagnant, degenerative)? Ten scenarios × 96 factor cells, plus four held-out scenarios that only the confirmatory run generates.
+- **Study 2c.** Type I error and power of revision tests under sample overlap, by clustering choice.
+
+Every score comes from qtpR, so the run also checks the software (amendment, section 8).
+
+## Status
+
+- **Tested on 2026-12-05.** A clean copy of this folder was tested from a path with spaces against a pinned build of commit 83e05d3 (qtpR 0.0.1.9005; its installed code was verified to equal that commit's `R/` sources). The check configuration, then the smoke configuration, then `report.R` were run with the commands below, and all of them ran clean. Measured times are in "Run time".
+- **The confirmatory run must use the committed checkpoint-mode build** (the commit that adds `qtp_reviews()`, `qtp_progress()` and the study-level mode). Install that commit as described in "Pin the build", then repeat the check and smoke configurations with it before the full run.
+- **The reviews arm (`rv2b`, `rv2c`) is optional and untested.** It runs only if the installed qtpR exports both `qtp_reviews()` and `qtp_progress()`. `qtp_progress()` did not exist when this was written. Before dispatch, `run.R` runs the arm once and stops if it fails or disagrees with the fallback. If that happens, rerun with `--reviews no`.
+
+## Requirements
+
+- R ≥ 4.1 with its base packages (`parallel`, `stats`, `tools`, `utils`). No compiler, and no package besides qtpR.
+- A qtpR build installed from a committed checkout (see "Pin the build").
+- For the full run:
+  - about 2 GB of free disk in a **local, non-synced** folder;
+  - about 2–3 GB of RAM for `report.R` (an estimate: `report.R` keeps only compact per-program data; not measured at full size);
+  - about 4.5 hours on 10 workers, as projected on this laptop (budget: 6 hours; see "Run time").
+
+### Why R and not MATLAB
+
+You offered to run MATLAB. It is not used, for two reasons:
+
+1. **It cannot run here.** MATLAB's batch mode fails on this machine with licence error 5201, so no MATLAB code could have been tested.
+2. **It would validate the wrong code.** The extension exists to check qtpR's R implementation, the code readers will use. A MATLAB version would test MATLAB code, and it would have to re-implement `qtp()`'s founder, holdout, τ and reference logic by hand.
+
+An independent MATLAB re-implementation of the generator could later serve as a cross-language check, like the existing Python-versus-R pilot comparison. Each step below is one `Rscript` command.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `PROTOCOL-AMENDMENT.md` | Aims, design, rules, outcomes, disclosure of development runs, freeze procedure |
+| `run.R` | Driver: provenance and pinning checks, tests (check config), pre-dispatch engine check, one load-balanced `parLapplyLB` over cells; each worker saves its own cell file |
+| `report.R` | Validates every cell file, tunes the accuracy-core thresholds on calibration programs, writes `tables/*.csv` and `figures/*.png` |
+| `run-all.R` | One-command runner: `--stage dev` (check → report → smoke → report) or `--stage full` |
+| `config/check.R`, `config/smoke.R`, `config/full.R` | Sizes, cells and seed offsets |
+| `R/design.R` | Grids, seed bases, per-cell L'Ecuyer streams |
+| `R/generators.R` | Program generator (2a, 2b, held-out) and revision generator (2c) |
+| `R/engine-fast.R` | Fast path: `qtp()` re-expressed with vectorized preparation and qtpR's scoring primitives |
+| `R/metrics.R` | Features through `qtp()` (package path) or the fast path |
+| `R/rules.R` | Legacy, V12, comparator, metadata-only, accuracy-core rules; realized latent classes; confusion metrics |
+| `R/reviews.R` | Optional reviews arm (`qtp_reviews()`, `qtp_progress()`) |
+| `R/cell.R` | `run_cell()`: one cell on a worker, atomic save, warning counts |
+| `R/provenance.R` | Commit SHA, source md5, installed-code fingerprint, non-synced output folder |
+| `R/report-lib.R` | Summaries, tuning, bootstrap MCSEs, per-study extraction |
+| `tests/check-extension.R` | Standalone checks (closed forms, analytic expectations, engines, generator specification, seeds, rules) |
+
+## Pin the build
+
+The run records, and `report.R` checks, three things in every cell file:
+
+- the commit SHA of the qtpR checkout;
+- an md5 of its `R/*.R` sources;
+- a fingerprint of the installed qtpR code.
+
+`run.R` also checks that the installed code is identical, object by object, to the `R/` sources of `--pkg-src`. For `--config full` it stops unless that checkout is a clean commit (override: `--allow-unpinned`, recorded).
+
+1. Commit the qtpR state to be used, tag it, and push it.
+2. Clone the tag into a local, non-synced folder. Install it into its own library:
+
+   ```
+   git clone --branch <TAG> <REPO-URL or local path> "<SRC>"
+   mkdir "<LIB>"
+   R CMD INSTALL --library="<LIB>" "<SRC>"
+   ```
+
+   - `<SRC>`, for example `C:\Users\<you>\AppData\Local\qtpR-pinned\src`.
+   - `<LIB>`, for example `C:\Users\<you>\AppData\Local\qtpR-pinned\lib`.
+   - On Windows, if `R` is not on PATH, use `"C:\Program Files\R\R-4.6.2\bin\R.exe" CMD INSTALL ...`.
+   - qtpR needs no compiler.
+3. Run the commands below from `<SRC>/studies/sim2-validation`. The extension code is then part of the same commit.
+
+## Run
+
+On Windows, use the full path to Rscript if it is not on PATH, for example `"C:\Program Files\R\R-4.6.2\bin\Rscript.exe"`. Replace `<LIB>`, `<SRC>` and `<OUT>` with your folders:
+
+- `<OUT>` must be local and not synced by OneDrive, Dropbox or a similar service.
+- If you leave out `--out`, the default is `%LOCALAPPDATA%\qtpR-sim2-validation\<config>` (Windows) or the R user data folder.
+
+```
+cd "<SRC>/studies/sim2-validation"
+
+Rscript --vanilla run.R --config check --lib "<LIB>" --pkg-src "<SRC>" --out "<OUT>/check"
+Rscript --vanilla report.R --out "<OUT>/check"
+Rscript --vanilla run.R --config smoke --lib "<LIB>" --pkg-src "<SRC>" --out "<OUT>/smoke"
+Rscript --vanilla report.R --out "<OUT>/smoke"
+```
+
+Before the full run:
+
+1. Look at the smoke output: `tables/validation.csv`, `tables/warnings.csv` and `tables/timing-projection.csv`.
+2. Freeze the amendment (next section).
+
+Then run:
+
+```
+Rscript --vanilla run.R --config full --lib "<LIB>" --pkg-src "<SRC>" --out "<OUT>/full"
+Rscript --vanilla report.R --out "<OUT>/full"
+```
+
+The same in one command each: `Rscript --vanilla run-all.R --stage dev --lib "<LIB>" --pkg-src "<SRC>" --out-root "<OUT>"`, and later `--stage full`.
+
+Options of `run.R`:
+
+| Option | Effect |
+|---|---|
+| `--workers N` | Number of workers. Default: physical cores − 1 (9 on a 10-core laptop; the test below used this default). |
+| `--study 2a,2c` | Run some studies only. Each study is resumable; the full run can be split as 2a, 2c, 2b, 2bh. |
+| `--cells 1:20` | Run some cells only (rerun one cell with `--cells 17`) |
+| `--reviews no` | Skip the optional reviews arm (default `auto`: on if this qtpR has `qtp_reviews()` and `qtp_progress()`) |
+| `--allow-unpinned` | Full run with a build that does not match a clean commit. The override is recorded, and the run is then not confirmatory. |
+| `--allow-synced-out` | Accept an `--out` inside OneDrive, Dropbox or a similar folder (not recommended) |
+
+**The reviews arm.** Its run time has not been measured, because `qtp_progress()` did not exist yet. It is not part of the 4.5 h projection. To keep the core run within budget, use this order:
+
+1. Run the full configuration with `--reviews no`.
+2. Afterwards, run the arm into the same `--out` with `--study rv2b,rv2c`.
+
+`report.R` then reports both.
+
+Resuming:
+
+- Repeating a command skips the cell files that already exist, so an interrupted run continues where it stopped.
+- An `--out` folder holds one configuration and one build. `run.R` refuses to mix them, through `run-manifest.rds`.
+- Progress is appended to `<OUT>/<config>/progress.log` (one line per finished cell).
+- `run.R` exits with status 1 if any cell failed. It lists the failed cells; the same command then reruns only those.
+
+## Freeze (before `--config full`)
+
+The amendment becomes binding only when it is frozen before the confirmatory run:
+
+1. Commit this folder.
+2. Tag the commit, e.g. `sim2-validation-amendment-2026-12-05`.
+3. Push both to GitHub, or deposit `PROTOCOL-AMENDMENT.md` with an OSF timestamp.
+
+The full run must use that commit, or a later one that changes nothing in this folder and nothing in qtpR's `R/`. `report.R` writes the commit and fingerprints into `tables/provenance-and-session.txt`.
+
+## Outputs
+
+`<OUT>/<config>/`:
+
+- `2a/`, `2b/`, `2bh/`, `2c/`, `rv2b/`, `rv2c/`: one `cell_NNNN.rds` per cell. Each holds the cell definition, seeds, configuration, seed offset, provenance, features, timing and warning counts.
+- `tables/`, `figures/`: written by `report.R`.
+- `run-manifest.rds` and `.txt`, `run-log-*.csv`, `progress.log`, `sessionInfo.txt`.
+
+`report.R` refuses to tabulate (exit status 1, reasons in `report-problems.txt`) when any of the following holds:
+
+- a cell is missing;
+- cell files differ in configuration, seed offset, seeds, commit, source md5, code fingerprint or extension code;
+- the fast path differs from `qtp()` by more than 1e-9 in any cell, or their missing-value patterns differ.
+
+For check and smoke runs, `report.R` writes every table but prints no rule results. Only `validation.csv`, `warnings.csv` and `timing-projection.csv` are meant to be read before the confirmatory run (amendment, section 11).
+
+**Send back after the full run:**
+
+- `<OUT>/full/tables/` and `<OUT>/full/figures/`;
+- the console output of `run.R` and `report.R`;
+- `<OUT>/full/run-log-*.csv`.
+
+Keep the cell files (about 2 GB) for archiving (OSF). Send one or two of them only if a table looks wrong.
+
+## Run time
+
+### Test of 2026-12-05
+
+The commands above were run verbatim, with no `--workers`, so the default of 9 workers applied.
+
+**Machine.** The development laptop: Intel i5-1334U, 10 cores / 12 threads, Windows 11, R 4.6.2. Other jobs were running.
+
+**Setup.**
+- This folder was copied clean into `<SRC>/studies/sim2-validation`.
+- `<SRC>` is a clone of commit 83e05d3 at a path with spaces: `...\scratchpad\test copy\qtpR pinned`.
+- `<LIB>` holds the 83e05d3 build. Its installed code equals the clone's `R/`, object by object (59 objects).
+
+**Results.** Every step exited with status 0.
+
+| Step | Wall time | Result |
+|---|---|---|
+| `run.R --config check` | 1 min 7 s | 19/19 tests passed (about 50 s); pre-dispatch check max \|package − fast\| = 0; 24/24 cells; max \|package − fast\| = 0 over 54 package-path programs |
+| `report.R` on check | 13 s | validation passed |
+| `run.R --config smoke` | 6 min 24 s | 1,158/1,158 cells, 5,538 programs; max \|package − fast\| = 0 over 2,208 package-path programs; 5,896 warnings, all in expected categories |
+| `report.R` on smoke | 1 min 1 s | validation passed |
+
+**Full run, projected** from the smoke run's measured per-program times (`tables/timing-projection.csv`):
+
+| Part | Size | Wall time on 10 workers |
+|---|---|---|
+| 2a | 144 cells × (1,000 + 50 on both engines) | 0.66 h |
+| 2b | 960 cells × (400 evaluation + 200 calibration + 25 on both engines) | 3.14 h |
+| 2bh | 384 cells × (200 + 5) | 0.40 h |
+| 2c | 54 cells × 1,000 replicates | 0.35 h |
+| **Total** | | **≈ 4.5 h** |
+
+- **The one-command runner.** It was then tested from a fresh clean copy with an output root containing a space: `run-all.R --stage dev --out-root ".../run-test/run all"`.
+  - It ran check → report → smoke → report in 10 min 14 s, exit status 0.
+  - Its smoke run, on a busier machine, projected 4.9 h.
+- **With 800 evaluation programs per 2b cell** the projections were 6.3 h and 6.7 h. A development smoke run earlier the same day also gave 6.7 h. All are above the 6 h budget, so `config/full.R` uses 400 (amendment, section 7).
+- **The reviews arm is not included** (see "Options of `run.R`").
+- **How reliable the projection is.** The per-program times were measured under 9-worker load on a shared machine. They agree with an independent measurement of about 59 programs per second on 10 workers. A machine with fewer or slower cores scales the projection proportionally.
+- **Output size.** The full run writes about 2 GB of cell files.
+
+To shorten the full run:
+- run the studies separately, each with the same command plus `--study` (for example `--study 2a,2c`, then `--study 2b`, then `--study 2bh`);
+- or use more workers on a desktop.

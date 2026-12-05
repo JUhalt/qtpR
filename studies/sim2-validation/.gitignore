@@ -1,0 +1,5 @@
+# Cell files and run outputs belong in a local, non-synced folder (run.R --out), never here.
+outputs/
+*.rds
+*.tmp
+progress.log
