@@ -75,17 +75,23 @@
 #'   lies outside its Q-profile CI; warning per relation.
 #' * `tau_estimator_ratio`: PM/DL outside `tau_ratio`; warning per relation.
 #' * `tau_influential_row` (k \eqn{\ge} `min_k_loo`): leaving out one
-#'   estimate multiplies tau by a factor outside `tau_ratio`; warning.
+#'   estimate multiplies tau by a factor outside `tau_ratio`; warning. The
+#'   row checked is the one that changes tau most by factor,
+#'   \eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
 #' * `tau_k_small`: relations whose tau rests on 2 estimates (when the
 #'   commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
 #'   `min_k_loo` - 1; notes.
 #' * `tau_fallback`: scored rows whose tau came from other relations or was
 #'   set to 0; note.
 #' * `tau_sensitivity` and `tau_hindsight`: the fit rescored with
-#'   Paule-Mandel tau, and with each scored row left out of its own
-#'   relation's tau. Warning when 95% coverage moves by more than
-#'   `sens_coverage`, mean skill by more than `sens_skill_se` cluster-robust
-#'   SEs, or skill changes sign.
+#'   Paule-Mandel tau (in the fit's tau mode; relation mode for a supplied
+#'   tau), and with each scored row left out of its own relation's tau.
+#'   Warning when 95% coverage moves by more than `sens_coverage`, mean
+#'   skill by more than `sens_skill_se` cluster-robust SEs, or skill changes
+#'   sign. `tau_hindsight` is evaluated only for `tau = "relation"` fits: a
+#'   prequential tau never includes the scored row and a supplied tau is
+#'   informed by no row, so it is skipped there (the leave-one-out row of
+#'   `tau_sensitivity` is still reported, computed in relation mode).
 #'
 #' @section 3. Independence and dependence (`"dependence"`):
 #' For z, `covered_95`, `skill_crps` and `skill_log`, after centring each
@@ -121,9 +127,26 @@
 #' with the asymptotic p-value of Marsaglia & Marsaglia (2004). Because
 #' rows from one source are dependent, both tests are repeated on `B` draws
 #' of one row per source, and the median p is used.
+#'
+#' Rows scored against the same forecast share its error, so their z are
+#' dependent even across sources: a commitment group (relation, or review x
+#' relation, and \eqn{\delta}) shares \eqn{\delta - \mu}, with SD
+#' \eqn{u} = `commitment_sd`, and rows given the same reference forecast
+#' share its error, with SD `ref_delta_se`. Under a calibrated forecaster
+#' \eqn{z_i = \sqrt{1 - r_i^2}\,e_i - r_i c_g} with independent standard
+#' normal \eqn{e_i} and \eqn{c_g} (one per forecast \eqn{g}) and loading
+#' \eqn{r_i = u_i/\sigma_i}. When some rows share a forecast and `B > 0`,
+#' the p-values (all rows and each draw) are Monte Carlo p-values,
+#' \eqn{(1 + \#\{A^{2*} \ge A^2\})/(M + 1)} and the same for KS, against
+#' \eqn{M} = max(`B`, 2000) samples simulated from this model (for the
+#' draws, each on its own random one-row-per-source selection). When no
+#' two rows share a forecast's error (every commitment stated exactly), the
+#' asymptotic p-values are used; they are exact for independent rows.
 #' * `pit_commitment`: median Anderson-Darling p below `pit_serious`
 #'   (serious) or `pit_warning` (warning); a rejection on all rows only is a
-#'   note. With `B = 0` the severity is at most a note.
+#'   note. With `B = 0` the severity is at most a note, and the asymptotic
+#'   p treats each commitment as exact, so it rejects too often when rows
+#'   share a commitment's error.
 #' * `pit_reference`: the same, at most a warning (a model check).
 #' * `pit_interpretation`: what the two results together mean.
 #' * `tails`: more than `tail_ratio` times 2.5% of rows (and at least
@@ -131,8 +154,12 @@
 #'   rows and `z3_ratio` times the expected number with \eqn{|z| > 3} (note).
 #' * `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`,
 #'   `ref_coverage_wide`: per relation with at least `cov_min_n` rows,
-#'   one-sided binomial tests (level `cov_p`) of the 50% and 95% interval
-#'   coverage; warning with at least `cov_warn_n` rows, note otherwise.
+#'   one-sided tests (level `cov_p`) of the 50% and 95% interval coverage;
+#'   warning with at least `cov_warn_n` rows, note otherwise. The count of
+#'   covered rows is binomial when no two rows share a forecast; otherwise
+#'   its null distribution under the shared-error model above is computed
+#'   exactly (Poisson-binomial given each shared error, integrated over it
+#'   by quadrature), without random numbers.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
 #'   warning when at least `scale_share` of the rows put more than
@@ -214,19 +241,25 @@
 #' | `infl_se`, `flip_warning`, `flip_serious` | 1, 1, 1.96 | influence checks |
 #' | `hq_dead`, `hq_changed`, `hq_top5_note`, `hq_top5_warning` | .25, .20, .25, .50 | hq checks |
 #'
-#' The PIT rule is conservative: with independent rows the median
-#' one-row-per-source test rejects less often than its nominal level, and
-#' with dependent rows the all-row tests reject far too often, which the
-#' median does not.
+#' The PIT rule is conservative once the shared forecast error is in the
+#' null (or when every commitment is stated as exact): the median
+#' one-row-per-source test rejects at most at its nominal level for a
+#' calibrated forecaster (exactly at it when every source has one row), and
+#' with rows dependent within sources the all-row tests reject too often,
+#' which the median does not. With `B = 0` the all-row test treats each
+#' forecast as exact, so for commitments with an uncertainty
+#' (`commitment_sd` > 0) it rejects far too often; it then gives at most a
+#' note. The commitment's location is tested by `founder_deviation`.
 #'
 #' @section Reproducibility:
-#' Only the one-row-per-source draws use random numbers. They run under
-#' `set.seed(seed)`, and the caller's random-number state is restored
-#' afterwards. With `seed = NULL` one integer is first drawn from the
-#' current stream (so an earlier [set.seed()] reproduces the result) and
-#' stored in `x$settings$seed`. With `B = 0`, or without the calibration
-#' checks, no random numbers are used. The draws take a few seconds for
-#' large fits; use `B = 0` for interactive use.
+#' Only the one-row-per-source draws and the simulated null samples of the
+#' PIT tests use random numbers. They run under `set.seed(seed)`, and the
+#' caller's random-number state is restored afterwards. With `seed = NULL`
+#' one integer is first drawn from the current stream (so an earlier
+#' [set.seed()] reproduces the result) and stored in `x$settings$seed`.
+#' With `B = 0`, or without the calibration checks, no random numbers are
+#' used. The draws take a few seconds for large fits; use `B = 0` for
+#' interactive use.
 #'
 #' @section Study-level fits:
 #' For fits returned by `qtp_reviews()` the clusters are papers, the
@@ -241,7 +274,7 @@
 #'   `"dependence"`, `"calibration"`, `"comparability"`, `"influence"` and
 #'   `"hq"`.
 #' @param B Number of one-row-per-source draws for the PIT tests; `0`
-#'   skips them.
+#'   skips them (and the simulated shared-error null).
 #' @param seed `NULL` or one whole number; see Reproducibility.
 #' @param aux_tau Estimator of tau for the checks' own random-effects
 #'   computations (founder deviation, trend, PET, the sign and outlier
@@ -521,6 +554,14 @@ check_n_column <- function(n, rows) {
   if (length(hit)) hit[1L] else NULL
 }
 
+# The commitment's SD, the part of the predictive SD that every row scored
+# against the commitment shares: column commitment_sd, or the predictive
+# variance beyond sampling error and tau.
+chk_commitment_sd <- function(s) {
+  if ("commitment_sd" %in% names(s)) return(ifelse(is.na(s$commitment_sd), 0, s$commitment_sd))
+  sqrt(pmax(0, s$pred_sd^2 - s$se^2 - s$tau^2))
+}
+
 # The check frame of a qtp() fit.
 check_frame_fit <- function(fit, opt) {
   if (!is.list(fit) || !is.data.frame(fit$rows)) stop("Supply a fit returned by qtp()", call. = FALSE)
@@ -537,11 +578,27 @@ check_frame_fit <- function(fit, opt) {
   s$.group <- s$relation
   s$.ref_sd <- sqrt(s$se^2 + s$ref_delta_se^2 + s$tau^2)
   s$.ref_z <- (s$estimate - s$ref_delta) / s$.ref_sd
+  s$.commitment_sd <- chk_commitment_sd(s)
   s$.skill <- !is.na(s$skill_log) & !is.na(s$skill_crps)
   s$.unit <- check_row_labels(s$source_id, s$relation, s$year, s$.row)
   mode <- if (is.character(fit$tau)) fit$tau else "supplied"
-  later <- function(key) ev & d$relation == key$relation & d$same_source %in% FALSE &
-    !(d$before_anchor %in% TRUE)
+  # The later evidence of one commitment: other sources, not before its
+  # anchor, each repeated row once. Same-source and before-anchor are decided
+  # relative to this commitment (as qtp() sets them), not read from the copy
+  # of a row that evidence_rows() kept, which may belong to another stacked
+  # theory version with another anchor.
+  later <- function(key) {
+    own <- d$relation == key$relation & d$delta %in% key$delta & d$anchor_id %in% key$anchor_id
+    same <- if (is.na(key$anchor_id)) rep(d$same_source[own][1L], nrow(d)) else
+      d$source_id %in% split_ids(key$anchor_id)[[1L]]
+    before <- d$year < (if ("anchor_year" %in% names(d)) d$anchor_year[own][1L] else NA_real_)
+    cand <- d$relation == key$relation & !is.na(d$estimate) & !is.na(d$se) & same %in% FALSE &
+      !(before %in% TRUE)
+    k <- paste(d$relation, d$source_id, d$year, d$estimate, d$se, sep = "\r")
+    out <- cand
+    out[cand] <- !duplicated(k[cand])
+    out
+  }
   list(class = "qtp_fit", fit = fit, rows = d, ev = ev, evidence = d[ev, , drop = FALSE],
        scored = s, mode = mode, tau_method = fit$tau_method %||% "DL",
        framework = fit$framework %||% "both", reference = fit$reference %||% "cumulative",
@@ -598,6 +655,7 @@ check_frame_review <- function(fit, opt) {
   s$.group <- paste(s$review_id, s$relation)
   s$.ref_sd <- sqrt(s$se^2 + s$ref_delta_se^2 + s$tau^2)
   s$.ref_z <- (s$estimate - s$ref_delta) / s$.ref_sd
+  s$.commitment_sd <- chk_commitment_sd(s)
   s$.skill <- !is.na(s$skill_log) & !is.na(s$skill_crps) &
     (if ("ref_status" %in% names(s)) s$ref_status %in% "ok" else TRUE)
   s$.unit <- paste(s$review_id, s$relation, s$sample_id)
@@ -787,31 +845,129 @@ chk_ks <- function(z) {
   c(D = unname(k$statistic), p = k$p.value)
 }
 
-# KS and AD p-values on B draws of one row per cluster.
-chk_resample <- function(z, cluster, B, seed) {
+# B draws of one row per cluster: a matrix of row indices with one row per
+# cluster (clusters in sorted order) and one column per draw.
+chk_draw_rows <- function(cluster, B) {
   cluster <- as.character(cluster)
-  idx <- split(seq_along(z), factor(cluster, levels = chk_sort(unique(cluster))))
-  chk_with_seed(seed, vapply(seq_len(B), function(b) {
-    zz <- z[vapply(idx, function(r) r[sample.int(length(r), 1L)], integer(1))]
-    c(ks = chk_ks(zz)[["p"]], ad = chk_ad_p(chk_ad_stat(zz)))
-  }, c(ks = 0, ad = 0)))
+  idx <- split(seq_along(cluster), factor(cluster, levels = chk_sort(unique(cluster))))
+  matrix(vapply(seq_len(B), function(b) vapply(idx, function(r) r[sample.int(length(r), 1L)], integer(1)),
+                integer(length(idx))), nrow = length(idx))
 }
 
-chk_pit <- function(z, cluster, B, seed, label) {
+# KS and AD p-values on B draws of one row per cluster.
+chk_resample <- function(z, cluster, B, seed) {
+  force(z)
+  force(cluster)
+  chk_with_seed(seed, {
+    S <- chk_draw_rows(cluster, B)
+    vapply(seq_len(B), function(b) {
+      zz <- z[S[, b]]
+      c(ks = chk_ks(zz)[["p"]], ad = chk_ad_p(chk_ad_stat(zz)))
+    }, c(ks = 0, ad = 0))
+  })
+}
+
+# ---- the shared-error null of the PIT and coverage tests
+#
+# Rows scored against the same forecast (one commitment, or one reference
+# forecast) share its error: z_i = (e_i - c)/sigma_i with e_i ~ N(0, sigma_i^2
+# - u_i^2) of the row and c ~ N(0, u^2) of the forecast, where u_i is the
+# forecast's SD (commitment_sd, or ref_delta_se). Standardized,
+# z_i = sqrt(1 - r_i^2) e_i - r_i c with standard normal e_i and c and the
+# loading r_i = u_i/sigma_i. Rows of different forecasts are independent.
+
+# Loadings r = shared_sd/sd in [0, 1]; 0 for a row that is alone in its
+# forecast group (its z is then N(0, 1) and independent of the others).
+chk_loading <- function(sd, shared_sd, shared) {
+  r <- ifelse(is.na(shared_sd) | is.na(sd) | !(sd > 0), 0, shared_sd / sd)
+  r <- pmin(1, pmax(0, r))
+  r[!(duplicated(shared) | duplicated(shared, fromLast = TRUE))] <- 0
+  r
+}
+
+# Number of simulated null samples of the Monte Carlo PIT null.
+chk_null_size <- function(B) max(2000L, as.integer(B))
+
+# Null z for the row indices in the columns of S (one simulated sample per
+# column): own errors plus one shared normal per forecast group and column.
+chk_null_z <- function(S, r, g) {
+  M <- ncol(S)
+  C <- matrix(stats::rnorm(max(g) * M), max(g), M)
+  rs <- r[S]
+  matrix(sqrt(1 - rs^2) * stats::rnorm(length(S)) - rs * C[cbind(g[S], as.vector(col(S)))], nrow(S))
+}
+
+# Anderson-Darling A^2 and Kolmogorov-Smirnov D of each column of z.
+chk_pit_cols <- function(Z) {
+  n <- nrow(Z)
+  Zs <- matrix(Z[order(col(Z), Z)], n)
+  i <- seq_len(n)
+  lF <- stats::pnorm(Zs, log.p = TRUE)
+  lS <- stats::pnorm(Zs, lower.tail = FALSE, log.p = TRUE)
+  ad <- -n - colSums((2 * i - 1) * (lF + lS[n:1, , drop = FALSE])) / n
+  U <- exp(lF)
+  dev <- t(pmax(i / n - U, U - (i - 1) / n))
+  list(ad = ad, ks = dev[cbind(seq_len(ncol(Z)), max.col(dev, ties.method = "first"))])
+}
+
+# Monte Carlo upper-tail p-values of `obs` against the null sample `null`.
+chk_mc_p <- function(obs, null) {
+  M <- length(null)
+  (1 + M - findInterval(obs, sort(null), left.open = TRUE)) / (M + 1)
+}
+
+chk_pit <- function(z, cluster, B, seed, label, sd = NULL, shared_sd = NULL, shared = NULL) {
   ok <- !is.na(z)
   z <- z[ok]
   cluster <- cluster[ok]
   n <- length(z)
+  r <- if (is.null(shared_sd)) numeric(n) else chk_loading(sd[ok], shared_sd[ok], shared[ok])
+  g <- if (is.null(shared)) seq_len(n) else match(shared[ok], unique(shared[ok]))
   u <- stats::pnorm(z)
   A2 <- chk_ad_stat(z)
   ks <- chk_ks(z)
-  rs <- if (B > 0L) chk_resample(z, cluster, B, seed) else NULL
+  ad_p <- chk_ad_p(A2)
+  ks_p <- ks[["p"]]
+  # Asymptotic p-values when no row shares its forecast's error with another
+  # (they are then exact for independent rows) or without draws (B = 0);
+  # otherwise Monte Carlo p-values under the shared-error null, from M
+  # simulated samples for all rows and M for random one-row-per-cluster
+  # selections (pooled over selections, so each draw's p is valid).
+  mc <- B > 0L && any(r > 0)
+  M <- if (mc) chk_null_size(B) else 0L
+  if (B > 0L && !mc) {
+    rs <- chk_resample(z, cluster, B, seed)
+  } else if (mc) {
+    rs <- chk_with_seed(seed, {
+      S <- chk_draw_rows(cluster, B)
+      obs <- chk_pit_cols(matrix(z[S], nrow(S)))
+      cl <- as.character(cluster)
+      idx <- split(seq_len(n), factor(cl, levels = chk_sort(unique(cl))))
+      m <- lengths(idx, use.names = FALSE)
+      start <- cumsum(c(0L, m[-length(m)]))
+      pick <- start + 1L + as.integer(floor(stats::runif(length(m) * M) * m))
+      null <- chk_pit_cols(chk_null_z(matrix(unlist(idx, use.names = FALSE)[pick], length(m)), r, g))
+      # All rows, in chunks of about 1e6 values.
+      step <- max(1L, as.integer(1e6 %/% n))
+      all_null <- list(ad = numeric(), ks = numeric())
+      for (from in seq(1L, M, by = step)) {
+        k <- min(step, M - from + 1L)
+        x <- chk_pit_cols(chk_null_z(matrix(seq_len(n), n, k), r, g))
+        all_null <- list(ad = c(all_null$ad, x$ad), ks = c(all_null$ks, x$ks))
+      }
+      all_obs <- chk_pit_cols(matrix(z, n))
+      ad_p <- chk_mc_p(all_obs$ad, all_null$ad)
+      ks_p <- chk_mc_p(all_obs$ks, all_null$ks)
+      rbind(ks = chk_mc_p(obs$ks, null$ks), ad = chk_mc_p(obs$ad, null$ad))
+    })
+  }
   med <- function(k) if (B > 0L) stats::median(rs[k, ]) else NA_real_
   share <- function(k) if (B > 0L) mean(rs[k, ] < .05) else NA_real_
   data.frame(forecaster = label, n = n, clusters = length(unique(cluster)), ks_D = ks[["D"]],
-             ks_p = ks[["p"]], ad_A2 = A2, ad_p = chk_ad_p(A2), src_B = B,
+             ks_p = ks_p, ad_A2 = A2, ad_p = ad_p, src_B = B,
              src_ks_p_median = med("ks"), src_ks_share_p05 = share("ks"),
              src_ad_p_median = med("ad"), src_ad_share_p05 = share("ad"),
+             shared_r2 = mean(r^2), null_sims = M,
              tail_low = mean(u < .025), tail_high = mean(u > .975),
              n_tail_low = sum(u < .025), n_tail_high = sum(u > .975),
              z3_obs = sum(abs(z) > 3), z3_exp = n * 2 * stats::pnorm(-3),
@@ -821,21 +977,65 @@ chk_pit <- function(z, cluster, B, seed, label) {
              stringsAsFactors = FALSE)
 }
 
-# Per-group coverage of the 50% and 95% central predictive intervals.
-chk_coverage <- function(z, group, label) {
+# Null distribution P(X = 0..n) of the number of rows with |z| <= q under the
+# shared-error null: given each forecast group's shared error c the count is
+# Poisson-binomial; it is integrated over c by quadrature and convolved
+# across groups. With all loadings 0 it is binomial.
+chk_count_dist <- function(q, r, g) {
+  node <- seq(-7, 7, length.out = 281L)
+  w <- stats::dnorm(node)
+  w <- w / sum(w)
+  p0 <- 2 * stats::pnorm(q) - 1
+  out <- 1
+  for (k in unique(g)) {
+    rr <- r[g == k]
+    m <- length(rr)
+    dk <- if (all(rr == 0)) stats::dbinom(0:m, m, p0) else {
+      own <- pmax(sqrt(1 - rr^2), 1e-12)
+      P <- matrix(0, length(node), m + 1L)
+      P[, 1L] <- 1
+      for (j in seq_len(m)) {
+        p <- stats::pnorm((q + rr[j] * node) / own[j]) - stats::pnorm((-q + rr[j] * node) / own[j])
+        P[, 2:(j + 1L)] <- P[, 2:(j + 1L)] * (1 - p) + P[, 1:j] * p
+        P[, 1L] <- P[, 1L] * (1 - p)
+      }
+      colSums(P * w)
+    }
+    conv <- numeric(length(out) + m)
+    for (x in seq_along(dk)) conv[x:(x + length(out) - 1L)] <- conv[x:(x + length(out) - 1L)] + dk[x] * out
+    out <- conv
+  }
+  out
+}
+
+# Per-group coverage of the 50% and 95% central predictive intervals, with
+# one-sided tests: binomial when no two rows of the group share a forecast,
+# otherwise under the shared-error null (chk_count_dist()).
+chk_coverage <- function(z, group, label, sd = NULL, shared_sd = NULL, shared = NULL) {
   ok <- !is.na(z)
   if (!any(ok)) return(NULL)
   groups <- split(which(ok), factor(group[ok], levels = chk_sort(group[ok])))
-  out <- lapply(names(groups), function(g) {
-    i <- groups[[g]]
+  q50 <- stats::qnorm(.75)
+  q95 <- stats::qnorm(.975)
+  out <- lapply(names(groups), function(gg) {
+    i <- groups[[gg]]
     n <- length(i)
-    x50 <- sum(abs(z[i]) <= stats::qnorm(.75))
-    x95 <- sum(abs(z[i]) <= stats::qnorm(.975))
-    data.frame(forecaster = label, group = g, n = n, cov50 = x50 / n, cov95 = x95 / n,
-               mean_z = mean(z[i]), mean_z2 = mean(z[i]^2),
-               p_narrow50 = stats::pbinom(x50, n, .5),
-               p_wide50 = stats::pbinom(x50 - 1, n, .5, lower.tail = FALSE),
-               p_narrow95 = stats::pbinom(x95, n, .95), stringsAsFactors = FALSE)
+    x50 <- sum(abs(z[i]) <= q50)
+    x95 <- sum(abs(z[i]) <= q95)
+    r <- if (is.null(shared_sd)) numeric(n) else chk_loading(sd[i], shared_sd[i], shared[i])
+    if (all(r == 0)) {
+      p <- c(stats::pbinom(x50, n, .5), stats::pbinom(x50 - 1, n, .5, lower.tail = FALSE),
+             stats::pbinom(x95, n, .95))
+    } else {
+      g <- match(shared[i], unique(shared[i]))
+      d50 <- chk_count_dist(q50, r, g)
+      d95 <- chk_count_dist(q95, r, g)
+      p <- pmin(1, c(sum(d50[seq_len(x50 + 1L)]), sum(d50[(x50 + 1L):(n + 1L)]),
+                     sum(d95[seq_len(x95 + 1L)])))
+    }
+    data.frame(forecaster = label, group = gg, n = n, cov50 = x50 / n, cov95 = x95 / n,
+               mean_z = mean(z[i]), mean_z2 = mean(z[i]^2), shared_r2 = mean(r^2),
+               p_narrow50 = p[1L], p_wide50 = p[2L], p_narrow95 = p[3L], stringsAsFactors = FALSE)
   })
   do.call(rbind, out)
 }
@@ -968,7 +1168,9 @@ check_tau_table <- function(ev, s, level, method) {
     if (k >= 3L) {
       t0 <- sqrt(h[[paste0("tau2_", method)]])
       l <- vapply(seq_len(k), function(j) sqrt(tau2_estimate(y[-j], v[-j], method)), numeric(1))
-      j <- which.max(abs(l - t0))
+      # The row that changes tau most by factor (the scale of tau_ratio); a
+      # leave-one-out tau of 0 gives |log| = Inf, so that row is chosen.
+      j <- if (t0 > 0) which.max(abs(log(l / t0))) else which.max(l)
       q <- (y - h[["mu_FE"]])^2 / v
       loo <- c(min(l), max(l), if (t0 > 0) l[j] / t0 else NA_real_)
       loo_row <- paste(ev$source_id[i[j]], ev$year[i[j]])
@@ -1438,7 +1640,10 @@ check_run <- function(cf, opt) {
       fb <- sum(s$tau_source %in% c("other relations", "none (0)"))
       flag(A, "tau_fallback", "program", NA, "rows", fb, "0", if (fb) "note" else "ok",
            if (fb) sprintf("%d scored row(s) borrowed tau from other relations or used 0.", fb) else
-             "Every scored row used its own relation's tau.")
+             if (cf$mode == "supplied") "Every scored row used the supplied tau." else
+               if (cf$mode == "prequential")
+                 "Every scored row used its own relation's tau from strictly earlier years." else
+                   "Every scored row used its own relation's tau.")
     }
     if (!cf$rescore) {
       skip(A, "tau_sensitivity", paste0("Tau sensitivity: ", cf$rescore_reason, "."))
@@ -1449,9 +1654,18 @@ check_run <- function(cf, opt) {
       base <- sens[1L, ]
       se_c <- chk_cr2(sk$skill_crps, sk$.cluster)[["se_cr2"]]
       se_l <- chk_cr2(sk$skill_log, sk$.cluster)[["se_cr2"]]
-      mode_note <- if (cf$mode == "supplied") " in relation mode (the fit's tau was supplied)" else ""
+      mode_note <- if (cf$mode == "supplied") " in relation mode (the fit's tau was supplied)" else
+        if (cf$mode == "prequential") " (prequential: from strictly earlier years)" else ""
       nfb <- attr(sens, "loo_fallback")
-      for (m in c("PM", paste0("LOO_", method))) {
+      # Leaving a row out of its own tau is a hindsight check only for
+      # relation-mode tau: a prequential tau never includes the scored row, and
+      # a supplied tau is informed by no row. The LOO row of tau_sensitivity is
+      # still computed (in relation mode) for reference.
+      if (cf$mode != "relation")
+        skip(A, "tau_hindsight", paste0("Leave-one-out tau: ", if (cf$mode == "prequential")
+          sprintf("the fit's prequential tau never includes the scored row (it uses strictly earlier years); the LOO_%s row of x$tau_sensitivity is a relation-mode (hindsight) comparison.", method) else
+            "the fit's tau was supplied, so no row informs it."))
+      for (m in c("PM", if (cf$mode == "relation") paste0("LOO_", method))) {
         x <- sens[sens$model == m, ]
         trig <- c(abs(x$coverage_95 - base$coverage_95) > th$sens_coverage,
                   abs(x$skill_crps - base$skill_crps) > th$sens_skill_se * se_c,
@@ -1538,8 +1752,15 @@ check_run <- function(cf, opt) {
   # ---------------------------------------------------------------- calibration
   if (run("calibration")) {
     A <- "calibration"
-    cal <- chk_pit(s$z, s$.cluster, opt$B, seed, "commitment")
-    if (nrow(sk)) cal <- rbind(cal, chk_pit(sk$.ref_z, sk$.cluster, opt$B, seed, "reference"))
+    # Rows scored against one forecast share its error: each commitment
+    # (group and delta) and each reference forecast (relation, mean and SE).
+    key <- function(...) paste(..., sep = "\r")
+    num <- function(x) sprintf("%.15g", x)
+    s_shared <- key(s$.group, num(s$delta))
+    sk_shared <- key(sk$relation, num(sk$ref_delta), num(sk$ref_delta_se))
+    cal <- chk_pit(s$z, s$.cluster, opt$B, seed, "commitment", s$pred_sd, s$.commitment_sd, s_shared)
+    if (nrow(sk)) cal <- rbind(cal, chk_pit(sk$.ref_z, sk$.cluster, opt$B, seed, "reference", sk$.ref_sd,
+                                            sk$ref_delta_se, sk_shared))
     out$calibration <- cal
     pfail <- function(x) if (opt$B > 0L) x$src_ad_p_median < th$pit_warning else x$ad_p < th$pit_warning
     for (f in c("commitment", "reference")) {
@@ -1553,10 +1774,15 @@ check_run <- function(cf, opt) {
         if (opt$B > 0L && x$src_ad_p_median < th$pit_warning) "warning" else
           if (x$ad_p < th$pit_warning) "note" else "ok"
       if (f == "reference" && sev == "serious") sev <- "warning"
+      what <- if (f == "commitment") "commitment" else "reference forecast"
       draws <- if (opt$B > 0L)
-        sprintf("; with one row per %s (%d draws, seed %d) the median p is %s (AD) and %s (KS)",
-                w$cluster, opt$B, seed, chk_pf(x$src_ad_p_median), chk_pf(x$src_ks_p_median)) else
-          sprintf(" (no one-row-per-%s draws: B = 0)", w$cluster)
+        sprintf("; with one row per %s (%d draws, seed %d) the median p is %s (AD) and %s (KS)%s",
+                w$cluster, opt$B, seed, chk_pf(x$src_ad_p_median), chk_pf(x$src_ks_p_median),
+                if (x$null_sims > 0)
+                  sprintf(", simulated (%d samples) with the error that rows scored against one %s share",
+                          x$null_sims, what) else "") else
+          sprintf(" (no one-row-per-%s draws: B = 0%s)", w$cluster,
+                  if (x$shared_r2 > 0) sprintf("; the asymptotic p treats each %s as exact, although rows scored against it share its error (on average %s of their predictive variance), so it rejects too often", what, chk_pct(x$shared_r2, 0)) else "")
       flag(A, chk, "program", NA, if (opt$B > 0L) "src_ad_p_median" else "ad_p",
            if (opt$B > 0L) x$src_ad_p_median else x$ad_p, sprintf("median p >= %s", th$pit_warning), sev,
            sprintf("%s PIT: Anderson-Darling A^2 = %.2f (p %s) and KS p %s on all %d rows%s. Mean z %.2f, SD %.2f; deciles %s.",
@@ -1569,7 +1795,9 @@ check_run <- function(cf, opt) {
     } else {
       cfail <- pfail(cal[1L, ])
       rfail <- pfail(cal[2L, ])
-      interp <- if (cfail && !rfail)
+      interp <- if (cfail && !rfail && opt$B == 0L && cal$shared_r2[1L] > 0)
+        "The reference forecaster passes and the commitments fail on all rows, but with B = 0 the commitment test ignores the error that rows scored against one commitment share, so it rejects too often; rerun with B > 0 before reading this as a finding about the commitments." else
+        if (cfail && !rfail)
         "The reference forecaster passes and the commitments fail: the predictive model (normal, this tau) is adequate, so the miscalibration is a finding about the commitments." else
           if (cfail && rfail)
             "Both fail: the shared predictive model (tau, normality, SEs, dependence) is suspect, so commitment calibration cannot be interpreted on its own; skill, a difference, may still be." else
@@ -1592,8 +1820,9 @@ check_run <- function(cf, opt) {
                    if (f == "commitment") "Commitments" else "Reference", chk_pct(x$tail_low),
                    chk_pct(x$tail_high), x$z3_obs, x$z3_exp))
     }
-    cv <- rbind(chk_coverage(s$z, s$.group, "commitment"),
-                if (nrow(sk)) chk_coverage(sk$.ref_z, sk$.group, "reference"))
+    cv <- rbind(chk_coverage(s$z, s$.group, "commitment", s$pred_sd, s$.commitment_sd, s_shared),
+                if (nrow(sk)) chk_coverage(sk$.ref_z, sk$.group, "reference", sk$.ref_sd, sk$ref_delta_se,
+                                           sk_shared))
     if (!is.null(cv)) {
       cv$verdict <- ifelse(cv$n >= th$cov_min_n, chk_verdict(cv, th$cov_p), NA_character_)
       rownames(cv) <- NULL
@@ -1624,7 +1853,7 @@ check_run <- function(cf, opt) {
         }
         flag(A, chk, scope, g, if (v == "too wide") "cov50" else "cov95",
              if (v == "too wide") x$cov50[i] else x$cov95[i],
-             sprintf("one-sided binomial p >= %s (50%% and 95%% intervals)", th$cov_p),
+             sprintf("one-sided p >= %s (50%% and 95%% intervals; shared forecast error included)", th$cov_p),
              if (x$n[i] >= th$cov_warn_n) "warning" else "note",
              sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f%s).", g,
                      if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
@@ -1809,7 +2038,9 @@ check_run <- function(cf, opt) {
         x <- if (is.null(inf$summary)) NULL else
           inf$summary[inf$summary$score == sc & inf$summary$unit_type == u, , drop = FALSE]
         if (!NROW(x)) {
-          skip(A, chk, sprintf("%s: fewer than two rows.", sc))
+          skip(A, chk, if (sc != "z" && !nrow(sk))
+            sprintf("%s: no rows with skill (no reference forecast).", sc) else
+              sprintf("%s: fewer than two rows with a value.", sc))
           next
         }
         if (is.na(x$top_unit)) {

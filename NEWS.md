@@ -22,6 +22,14 @@
 * New `qtp_check()` runs about 40 checks on `qtp()` and `qtp_reviews()` fits, grouped by assumption: data integrity, heterogeneity (DL, Paule-Mandel and REML tau with Q-profile intervals), independence (ICC, design effect, CR2 standard errors with Satterthwaite df), normality and calibration (PIT tests with one row per cluster resampled, coverage, scale bounds), exchangeability (effect types, founder deviation, trends, labels), influence and the legacy HQ/TQ assumptions. `qtp_check_thresholds()` returns the default thresholds.
 * `print()` gives an overview with one verdict per assumption (FAIL, WARN, NOTE, PASS, N/A). `print(x, detail = TRUE)` shows each test's statistic and threshold with a recommendation of what to try next, and `summary()` returns one row per check with its verdict and advice.
 
+## Fixes from an adversarial review (2026-12-05)
+
+* `qtp_check()`: the PIT and coverage tests now include the error that rows scored against one commitment (or one reference forecast) share. Before, correctly specified programs failed `pit_commitment` most of the time; in simulation the rejection rate is now close to nominal (5.9%, MC SE 0.8%), while biased commitments are still flagged. On the bundled TPB fit, `pit_commitment` changes from serious to ok.
+* `qtp_check()`: `tau_influential_row` picks the row that changes tau most by factor; `founder_deviation` judges stacked theory versions against their own anchor; `tau_hindsight` is skipped for prequential and supplied tau; advice texts depend on the overlap state, the effect scale and the fit's clustering unit; the detailed view lists checks that passed for some scores.
+* `qtp_reviews()`: a review whose data hold more members than its `k` no longer gets a variance larger than a k-sample pool can have (a one-sample review gets SE^2 + tau^2 exactly); issues name the relation of multi-relation reviews; a membership entry for a sample of another relation says so; numeric sample and paper IDs are no longer written in scientific notation.
+* `qtp_progress()`: the printed Monte Carlo SE of the stable-effect p-value is that of a doubled tail, sqrt(p(2 - p)/D); the nested-overlap SE is no longer described as a bound; no seed is reported when no draws were made; `first_seen` ignores reviews without a commitment.
+* `qtp_fisher_z()` gives missing SEs for missing sample sizes; `qtp_se_from_ci()` names missing df; `qtp_simulate_reviews()` returns plain row names.
+
 ## Real worked example
 
 * `inst/extdata/tpb-ib-*.csv`: dual-coded study-level data for TPB intention -> behaviour (140 samples from 119 papers, 8 reviews 1988-2011), with provenance, derivations and validation notes in `inst/extdata/tpb-ib/`. The README uses it as a worked example, after a new section on the history of the approach.

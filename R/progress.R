@@ -113,7 +113,9 @@
 #' two-sided p-value is
 #' \eqn{\min(1, 2 \min((1 + \#\{T^* \ge T\}) / (D + 1),
 #'   (1 + \#\{T^* \le T\}) / (D + 1)))} for \eqn{D} draws, so it is at least
-#' \eqn{2 / (D + 1)}; its Monte Carlo SE is about \eqn{\sqrt{p(1-p)/D}}.
+#' \eqn{2 / (D + 1)}. It doubles a tail proportion \eqn{q = p/2}, so its
+#' Monte Carlo SE, printed as `MC SE`, is about \eqn{2\sqrt{q(1-q)/D} =
+#' \sqrt{p(2-p)/D}}.
 #' `null_mean_*` is the mean of the draws, which equals the precision-only
 #' expectation when the scoring \eqn{\tau} is the generating one.
 #'
@@ -129,11 +131,18 @@
 #' `change_z` is the change divided by this SE, and `change_p`
 #' \eqn{= 2 \Phi(-|z|)}. `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
 #' review has no members in the data its overlap is unknown
-#' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE;
-#' `change_se_min` \eqn{= \sqrt{|U_a - U_b|}} and `change_p_max` give the SE
-#' and p-value if one review's samples were nested in the other's, the
-#' largest possible overlap. The true p-value lies between `change_p_max`
-#' and `change_p`.
+#' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE.
+#' `change_se_min` \eqn{= \sqrt{|U_a - U_b|}} and `change_p_max` give the
+#' SE and p-value if the less precise review's samples were nested in the
+#' more precise review's and the more precise review pooled them
+#' efficiently (with weights optimal for \eqn{\tau_g} and \eqn{\rho_p}), so
+#' that \eqn{C_{ab} = \min(U_a, U_b)}. This is a reference case, not a
+#' bound: when the more precise review pools inefficiently (for example a
+#' fixed-effect review when \eqn{\tau_g > 0}, weights that ignore
+#' \eqn{\rho_p > 0}, or a published SE smaller than its members imply),
+#' \eqn{C_{ab}} can exceed \eqn{\min(U_a, U_b)}, up to
+#' \eqn{\sqrt{U_a U_b}}, and the p-value with the overlap known can then lie
+#' outside the range from `change_p_max` to `change_p`.
 #'
 #' @section Random numbers:
 #' All draws happen inside `qtp_progress()`, in chunks of at most 500 (fewer
@@ -143,8 +152,10 @@
 #' whole number that seed is used. Either way the draws run under that seed
 #' and the caller's random-number state is restored afterwards: a call with
 #' a seed leaves `.Random.seed` unchanged, and a call without one moves the
-#' stream on by that single integer. [print()], [summary()] and [plot()]
-#' never draw.
+#' stream on by that single integer. When no draw is made (`draws = 0`, or
+#' no pair or checkpoint has a statistic to test), the stream is not moved,
+#' `settings$seed` is `NA` even if a seed was supplied, and the print says
+#' "no null draws". [print()], [summary()] and [plot()] never draw.
 #'
 #' @section Limitations:
 #' These apply to [qtp_reviews()] fits and to the tests here.
@@ -227,7 +238,8 @@
 #'     `cutoff_b`; `n` (common samples) from `clusters` papers; the overlap
 #'     of their members from [qtp_checkpoint()]: `shared`, `added`,
 #'     `dropped`, `first_seen` (members of `review_b` that no earlier review
-#'     of the block pooled) and `jaccard` (`NA` unless both have members in
+#'     of the block pooled; reviews without a commitment do not count) and
+#'     `jaccard` (`NA` unless both have members in
 #'     the data), `overlap_cor` and `overlap_known`; the gains `crps_gain`,
 #'     `crps_gain_se`, `crps_gain_p`, `log_gain`, `log_gain_se`,
 #'     `log_gain_p`, `expected_crps_gain`, `expected_log_gain`,
@@ -335,7 +347,10 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
   parts <- lapply(plan, progress_relation, d = d, reference = fit$reference, by = by)
 
   # The stable-effect null draws, under the seed; the caller's state is restored.
-  if (draws > 0) {
+  # Without a statistic to test, nothing is drawn and no seed is taken or stored.
+  tested <- any(vapply(parts, function(p) length(p$tests$obs) > 0L, logical(1)))
+  drawn <- draws > 0 && tested
+  if (drawn) {
     if (is.null(seed)) seed <- sample.int(.Machine$integer.max, 1L)
     seed <- as.integer(seed)
     genv <- globalenv()
@@ -351,7 +366,7 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
       parts[[r]] <- progress_fill(parts[[r]], null, draws)
     }
   }
-  seed <- if (is.null(seed)) NA_integer_ else as.integer(seed)
+  seed <- if (drawn) as.integer(seed) else NA_integer_
 
   pair_table <- progress_null_sd(progress_bind(lapply(parts, `[[`, "pairs"),
                                                progress_pair_template()))
@@ -516,7 +531,9 @@ progress_pair <- function(x, d, block, a, b, by) {
   theory <- block != "reviews"
   row$overlap_known <- theory || (length(ra$members) > 0L && length(rb$members) > 0L)
   if (!theory && row$overlap_known) {
-    earlier <- vapply(reviews, function(r) r$kind == "review" &&
+    # The history: members of the earlier checkpoints of the block (reviews
+    # with a commitment), so a review without one adds nothing.
+    earlier <- vapply(reviews, function(r) r$kind == "review" && isTRUE(r$theta$defined) &&
                         (r$cutoff < rb$cutoff || (r$cutoff == rb$cutoff && r$year < rb$year)),
                       logical(1))
     history <- unique(c(ra$members, unlist(lapply(reviews[earlier], `[[`, "members"))))
@@ -906,10 +923,8 @@ print.qtp_progress <- function(x, ...) {
     return(invisible(x))
   }
   relations <- x$relations$relation
-  draws <- if (s$draws > 0) paste0(s$draws, " null draws, seed ", s$seed) else
-    "no null draws"
-  cat("Progress of checkpoints (", progress_count(length(relations), "relation"), "; ", draws,
-      "; paper_cor ", list_items(sprintf("%s = %.2f", relations, s$paper_cor_used[relations])),
+  cat("Progress of checkpoints (", progress_count(length(relations), "relation"), "; ",
+      progress_draws(s), "; paper_cor ",list_items(sprintf("%s = %.2f", relations, s$paper_cor_used[relations])),
       ")\n", sep = "")
   cat("  ", s$commitment, " commitments, holdout '", s$holdout, "', pairs = '", s$pairs, "'\n",
       sep = "")
@@ -926,6 +941,13 @@ print.qtp_progress <- function(x, ...) {
 # "1 paper", "2 papers".
 progress_count <- function(n, word) paste0(n, " ", word, if (n != 1L) "s")
 
+# "2000 null draws, seed 1", or "no null draws" when none were made (the seed
+# is then NA, also with draws > 0 when nothing could be tested).
+progress_draws <- function(s) {
+  if (s$draws > 0 && !is.na(s$seed)) paste0(s$draws, " null draws, seed ", s$seed) else
+    "no null draws"
+}
+
 # Numbers with two significant digits (keeping trailing zeros), p-values and
 # their Monte Carlo SEs without a leading zero.
 progress_num <- function(x) {
@@ -939,8 +961,9 @@ progress_p <- function(p) {
   paste("p =", sub("^0\\.", ".", progress_num(p)))
 }
 
+# The SE of a doubled tail proportion: 2 * sqrt(q * (1 - q) / D) with q = p / 2.
 progress_mc_se <- function(p, draws) {
-  sub("^0\\.", ".", formatC(sqrt(p * (1 - p) / draws), digits = 1L, format = "fg"))
+  sub("^0\\.", ".", formatC(sqrt(p * (2 - p) / draws), digits = 1L, format = "fg"))
 }
 
 # The four answers for one pair (a one-row data frame of $pairs).
@@ -966,7 +989,8 @@ progress_pair_lines <- function(p, s) {
     text <- paste0("4. ", lead, progress_num(p$change), " (", se, "): z = ",
                    sprintf("%.2f", p$change_z), ", ", progress_p(p$change_p))
     if (!p$overlap_known && !is.na(p$change_p_max))
-      text <- c(text, paste0("     with the largest possible overlap: SE ",
+      text <- c(text, paste0("     if one review's samples were nested in the other's and ",
+                             "efficiently pooled: SE ",
                              progress_num(p$change_se_min), ", ", progress_p(p$change_p_max)))
     text
   }
@@ -1062,9 +1086,8 @@ summary.qtp_progress <- function(object, ...) {
 print.qtp_progress_summary <- function(x, ...) {
   s <- attr(x, "settings")
   if (!is.null(s)) {
-    draws <- if (s$draws > 0) paste0(s$draws, " null draws, seed ", s$seed) else "no null draws"
     cat("Progress pooled over the review pairs of each relation (pairs = '", s$pairs, "'; ",
-        draws, ")\n", sep = "")
+        progress_draws(s), ")\n", sep = "")
   }
   print(structure(as.data.frame(x), settings = NULL), row.names = FALSE, ...)
   invisible(x)
@@ -1130,8 +1153,7 @@ plot.qtp_progress <- function(x, y, measure = c("crps", "log"), ...) {
                                                  "stable-effect p >= .05")),
                                    c("stable-effect p < .05", "stable-effect p >= .05",
                                      "not tested")))
-  s <- x$settings
-  draws <- if (s$draws > 0) paste0(s$draws, " null draws, seed ", s$seed) else "no null draws"
+  draws <- progress_draws(x$settings)
   colours <- stats::setNames(review_colours, c("reviews", "with a theory value"))
   aes <- ggplot2::aes
   intervals <- data[!is.na(data$lower), , drop = FALSE]

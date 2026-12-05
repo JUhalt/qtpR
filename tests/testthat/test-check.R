@@ -434,8 +434,11 @@ test_that("TPB calibration checks give the specified values", {
   rc <- cv[cv$forecaster == "reference", ][match(rel, cv$group[cv$forecaster == "reference"]), ]
   expect_identical(cc$n, c(48L, 47L, 45L, 44L, 34L, 26L, 24L, 14L, 12L, 10L))
   expect_rounds(c(cc$cov50[1], cc$cov95[1], cc$cov50[6]), c(0, .479, .192), 3)
-  expect_identical(cc$verdict, c("too narrow", "too wide", "ok", "too wide", "too wide", "too narrow", "ok",
-                                 "ok", "too wide", "ok"))
+  # With the shared commitment error in the null, Att_to_Beh (50% coverage
+  # .192, p .094) and Att_to_PBC are no longer flagged; founder_deviation
+  # tests Att_to_Beh's commitment location directly.
+  expect_identical(cc$verdict, c("too narrow", "too wide", "ok", "too wide", "too wide", "ok", "ok",
+                                 "ok", "ok", "ok"))
   expect_identical(rc$verdict, c("too wide", "ok", "too narrow", "too wide", "too wide", "too wide", "ok", "ok",
                                  "too wide", "ok"))
   # Groups with fewer than 5 rows get no verdict.
@@ -463,13 +466,19 @@ test_that("TPB resampled PIT p-values match the specification (B = 1000, seed 1)
   chk <- qtp_check(check_tpb_fit(), checks = "calibration", B = 1000, seed = 1)
   cal <- chk$calibration
   near <- function(x, y) expect_lte(max(abs(x - y)), .02)
-  near(cal$src_ks_p_median, c(.0126, .378))
-  near(cal$src_ad_p_median, c(.00315, .270))
-  near(cal$src_ks_share_p05, c(.764, .040))
-  near(cal$src_ad_share_p05, c(.908, .032))
+  # Every TPB commitment carries tau (anchor_tau_share 1), so about half of
+  # each row's predictive variance is shared within its relation, and the
+  # p-values are simulated under that shared-error null. Treating the
+  # commitments as exact gave .0126 and .00315 (serious).
+  expect_identical(cal$null_sims, c(2000L, 2000L))
+  near(cal$shared_r2, c(.459, .060))
+  near(cal$src_ks_p_median, c(.161, .378))
+  near(cal$src_ad_p_median, c(.130, .276))
+  near(cal$src_ks_share_p05, c(.094, .026))
+  near(cal$src_ad_share_p05, c(.144, .028))
+  near(cal$ad_p, c(.134, .004))
   expect_identical(worst(chk)[c("pit_commitment", "pit_reference", "pit_interpretation")],
-                   c(pit_commitment = "serious", pit_reference = "note", pit_interpretation = "note"))
-  expect_match(chk$flags$message[chk$flags$check == "pit_interpretation"], "finding about the commitments")
+                   c(pit_commitment = "ok", pit_reference = "note", pit_interpretation = "ok"))
   expect_identical(chk$settings$seed, 1L)
 })
 
@@ -752,4 +761,147 @@ test_that("qtp_check() runs on a review fit", {
   expect_identical(chk$dependence$clusters[1], length(unique(rf$rows$paper_id[rf$rows$included &
                                                                                  !is.na(rf$rows$crps)])))
   expect_error(utils::capture.output(print(chk)), NA)
+})
+
+# ------------------------------------------------------------- review 2026-12-05
+
+# Six relations, each scored by the same 12 single-year sources, with theory
+# commitments drawn around the true mean with their stated SD (.1) and the
+# true tau supplied: a correctly specified program in which the rows of a
+# relation share their commitment's error. `bias` shifts every commitment.
+check_shared_program <- function(seed, bias = 0, R = 6, k = 12) {
+  y <- chk_with_seed(seed, {
+    theta <- stats::runif(R, .1, .5)
+    delta <- theta + stats::rnorm(R, 0, .1) + bias
+    list(delta = delta, est = rep(theta, each = k) + stats::rnorm(R * k, 0, sqrt(.05^2 + .1^2)))
+  })
+  d <- data.frame(source_id = sprintf("S%02d", rep(1:k, R)), relation = rep(paste0("r", 1:R), each = k),
+                  year = rep(2001:(2000 + k), R), estimate = y$est, se = .05,
+                  delta = rep(y$delta, each = k), delta_se = .1, anchor_type = "theory_derived",
+                  anchor_id = "external", anchor_year = 2000)
+  suppressWarnings(qtp(d, founder = "provided", tau = .1))
+}
+
+test_that("the shared-error null has its known values", {
+  # Without shared error the count of covered rows is binomial.
+  expect_equal(chk_count_dist(stats::qnorm(.75), rep(0, 6), rep(1, 6)), stats::dbinom(0:6, 6, .5))
+  # With shared error it is a proper distribution that matches simulation.
+  r <- c(.7, .7, .7, .5, .5)
+  g <- c(1, 1, 1, 2, 2)
+  d <- chk_count_dist(stats::qnorm(.975), r, g)
+  expect_equal(sum(d), 1, tolerance = 1e-10)
+  sim <- chk_with_seed(3L, chk_null_z(matrix(1:5, 5, 20000), r, g))
+  emp <- tabulate(colSums(abs(sim) <= stats::qnorm(.975)) + 1L, 6L) / 20000
+  expect_lt(max(abs(emp - d)), .01)
+  # The mean coverage is still the nominal one, but the count is overdispersed.
+  expect_equal(sum(0:5 * d), 5 * .95, tolerance = 1e-6)
+  expect_gt(sum((0:5)^2 * d) - (5 * .95)^2, 5 * .95 * .05)
+  # Each simulated z is N(0, 1); rows of one forecast correlate r_i r_j.
+  expect_equal(c(mean(sim[1, ]), stats::sd(sim[1, ]), stats::cor(sim[1, ], sim[2, ]),
+                 stats::cor(sim[1, ], sim[4, ])), c(0, 1, .49, 0), tolerance = .03)
+  # Rows alone in their forecast group get loading 0.
+  expect_identical(chk_loading(c(1, 1, 1), c(.5, .5, .5), c("a", "a", "b")), c(.5, .5, 0))
+
+  # Column statistics agree with the one-sample functions.
+  Z <- chk_with_seed(4L, matrix(stats::rnorm(60), 20))
+  st <- chk_pit_cols(Z)
+  expect_equal(st$ad, apply(Z, 2, chk_ad_stat), tolerance = 1e-10)
+  expect_equal(st$ks, apply(Z, 2, function(z) chk_ks(z)[["D"]]), tolerance = 1e-10)
+  expect_equal(chk_mc_p(c(0, 2, 5), c(1, 2, 3, 4)), c(1, .8, .2))
+})
+
+test_that("PIT and coverage tests include the shared commitment error", {
+  fit <- check_shared_program(13L)
+  # Treating each commitment as exact rejects this correctly specified program.
+  asym <- qtp_check(fit, checks = "calibration", B = 0)
+  expect_lt(asym$calibration$ad_p[1], .01)
+  expect_identical(asym$calibration$null_sims, c(0L, 0L))
+  expect_match(asym$flags$message[asym$flags$check == "pit_commitment"], "rejects too often")
+  expect_match(asym$flags$message[asym$flags$check == "pit_interpretation"], "rerun with B > 0")
+  chk <- qtp_check(fit, checks = "calibration", B = 100, seed = 1)
+  cal <- chk$calibration
+  # Each reference forecast scores one row here (one source per relation and
+  # year), so the reference keeps the asymptotic p-values.
+  expect_identical(cal$null_sims, c(2000L, 0L))
+  expect_gt(cal$shared_r2[1], .3)
+  expect_gt(cal$ad_p[1], .05)
+  expect_gt(cal$src_ad_p_median[1], .05)
+  expect_identical(worst(chk)[["pit_commitment"]], "ok")
+  expect_match(chk$flags$message[chk$flags$check == "pit_commitment"], "simulated \\(2000 samples\\)")
+  expect_false(any(chk$coverage$verdict[chk$coverage$forecaster == "commitment"] != "ok", na.rm = TRUE))
+  # Reproducible with the seed, and the caller's random numbers are untouched.
+  with_rng_kept({
+    set.seed(99)
+    before <- .Random.seed
+    again <- qtp_check(fit, checks = "calibration", B = 100, seed = 1)
+    expect_identical(.Random.seed, before)
+  })
+  expect_identical(again$calibration, cal)
+  expect_identical(again$coverage, chk$coverage)
+  # A commitment off by more than its stated SD is still detected.
+  bad <- qtp_check(check_shared_program(1L, bias = .3), checks = "calibration", B = 100, seed = 1)
+  expect_identical(worst(bad)[c("pit_commitment", "coverage_narrow")],
+                   c(pit_commitment = "serious", coverage_narrow = "warning"))
+  # Commitments stated as exact keep the asymptotic p-values.
+  e1 <- qtp_check(check_e1_fit(), checks = "calibration", B = 20, seed = 1)$calibration
+  expect_identical(e1$null_sims[1], 0L)
+  expect_identical(e1$shared_r2[1], 0)
+})
+
+test_that("tau_influential_row picks the row that changes tau most by factor", {
+  d <- data.frame(source_id = paste0("S", 1:5), relation = "x", year = 2001:2005,
+                  estimate = c(.25, .18, .43, .29, .22), se = c(.095, .035, .09, .034, .031),
+                  delta = .3, delta_se = NA, anchor_type = "theory_derived", anchor_id = "external",
+                  anchor_year = 2000)
+  chk <- qtp_check(suppressWarnings(qtp(d, founder = "provided")), checks = "heterogeneity", B = 0)
+  expect_identical(chk$tau$loo_row, "S3 2003")
+  expect_rounds(chk$tau$loo_ratio, .644, 3)
+  f <- chk$flags[chk$flags$check == "tau_influential_row", ]
+  expect_identical(as.character(f$severity), "warning")
+  expect_match(f$message, "dropping S3 2003")
+})
+
+test_that("founder_deviation judges each stacked theory version against its own anchor", {
+  obs <- data.frame(source_id = c("B", "A", paste0("S", 1:6)), year = c(2000, 2001, 2002:2007),
+                    estimate = c(.30, .80, .31, .29, .33, .27, .30, .32), se = .03)
+  mk <- function(v, delta, id, yr) cbind(obs, relation = "x", theory_version = v, delta = delta,
+                                         delta_se = NA, anchor_type = "historical", anchor_id = id,
+                                         anchor_year = yr)
+  v2 <- mk("v2", .30, "B", 2000)
+  v1 <- mk("v1", .80, "A", 2001)
+  fd <- function(d) {
+    x <- qtp_check(suppressWarnings(qtp(d, founder = "provided")), checks = "comparability", B = 0)$founder
+    x <- x[order(x$anchor), c("anchor", "k_later", "dev_z")]
+    rownames(x) <- NULL
+    x
+  }
+  alone <- rbind(fd(v1), fd(v2))
+  rownames(alone) <- NULL
+  expect_identical(alone$k_later, c(6L, 7L))
+  expect_rounds(alone$dev_z, c(40.55, -.372), c(2, 3))
+  expect_equal(fd(rbind(v2, v1)), alone)
+  expect_equal(fd(rbind(v1, v2)), alone)
+})
+
+test_that("tau_hindsight is skipped for prequential and supplied tau", {
+  skip_on_cran()
+  pre <- qtp_check(check_tpb_variant(founder = "provided", tau = "prequential"), checks = "heterogeneity",
+                   B = 0)
+  f <- pre$flags[pre$flags$check == "tau_hindsight", ]
+  expect_identical(as.character(f$severity), "skipped")
+  expect_match(f$message, "never includes the scored row")
+  expect_identical(pre$tau_sensitivity$model, c("fit", "PM", "REML", "LOO_DL"))
+  sup <- qtp_check(check_tpb_variant(founder = "provided", tau = .1), checks = "heterogeneity", B = 0)
+  f <- sup$flags[sup$flags$check %in% c("tau_hindsight", "tau_fallback"), ]
+  expect_identical(as.character(f$severity[f$check == "tau_hindsight"]), "skipped")
+  expect_match(f$message[f$check == "tau_hindsight"], "supplied, so no row informs it")
+  expect_identical(f$message[f$check == "tau_fallback"], "Every scored row used the supplied tau.")
+})
+
+test_that("influence checks without a reference say that there are no skill rows", {
+  fit <- suppressWarnings(qtp(small_program(), founder = "provided", reference = "none"))
+  chk <- qtp_check(fit, checks = "influence", B = 0)
+  f <- chk$flags[chk$flags$check == "influence_row" & chk$flags$severity == "skipped", ]
+  expect_identical(f$message, c("skill_crps: no rows with skill (no reference forecast).",
+                                "skill_log: no rows with skill (no reference forecast)."))
 })

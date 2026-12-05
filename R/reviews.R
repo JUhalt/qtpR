@@ -152,9 +152,13 @@
 #' \eqn{m_c / (k_c \sum_{i \in M_c} 1 / (s_i^2 + t^2)) = SE_c^2}
 #' (back-solved from the published SE). With \eqn{w_i = 1/(s_i^2 + \tau_*^2)}
 #' over \eqn{M_c},
-#' \deqn{h_c = \frac{m_c}{k_c} \frac{\sum w_i^2}{W^2}, \quad
-#'   g_c = \frac{m_c}{k_c} \frac{X(w)}{W^2}}
-#' (\eqn{h_c = 1/k_c} and \eqn{g_c = 0} without members), and
+#' \deqn{h_c = \min\left(1, \frac{m_c}{k_c} \frac{\sum w_i^2}{W^2}\right), \quad
+#'   g_c = \min\left(\frac{m_c}{k_c} \frac{X(w)}{W^2}, 1 - h_c\right)}
+#' (\eqn{h_c = 1/k_c} and \eqn{g_c = 0} without members). The caps keep
+#' \eqn{h_c \le 1} and \eqn{h_c + g_c \le 1}, as for any weighted mean of
+#' \eqn{k_c} samples; they bind only when the data hold more members than
+#' \eqn{k_c} (so \eqn{k_c = 1} always gives \eqn{h_c = 1} and
+#' \eqn{g_c = 0}). Then
 #' \deqn{u_{cj}^2 = \max(0, SE_c^2 - \tau_*^2 h_c) + \tau_j^2 h_c +
 #'   \rho_p \tau_j^2 g_c,}
 #' where \eqn{\rho_p} is `paper_cor`. For a random-effects SE whose \eqn{\tau}
@@ -815,7 +819,13 @@ prepare_membership <- function(membership, s, rv, has_pooled_in) {
         which(s$paper_id == pid[i] & s$relation %in% rels)
       if (!length(hit)) {
         what <- if (!is.na(sid[i])) c("sample", sid[i]) else c("paper", pid[i])
-        near <- near_match(what[2L], if (!is.na(sid[i])) s$sample_id else s$paper_id)
+        ids <- if (!is.na(sid[i])) s$sample_id else s$paper_id
+        # The exact ID under another relation (a wrong relation in the
+        # membership sheet or in the samples), else a near match.
+        other <- unique(s$relation[ids %in% what[2L] & !s$relation %in% rels])
+        near <- if (length(other))
+          paste0("in the data for relation ", paste(other, collapse = ", "), ", not ",
+                 paste(rels, collapse = ", ")) else near_match(what[2L], ids)
         unknown_sample <- c(unknown_sample, paste0(what[1L], " '", what[2L], "' (", rid[i], "; ",
                                                    origin, if (nzchar(near)) "; ", near, ")"))
         next
@@ -849,7 +859,8 @@ prepare_membership <- function(membership, s, rv, has_pooled_in) {
   }
   if (length(unknown_sample))
     issues$unknown_sample <- paste0(length(unknown_sample), " membership entr(ies) name samples or ",
-                                    "papers that are not in the data and were ignored: ",
+                                    "papers that are not in the data for the review's relation and ",
+                                    "were ignored: ",
                                     list_items(unknown_sample))
   if (length(papers))
     issues$papers <- paste0(length(papers), " membership entr(ies) name a paper and were expanded ",
@@ -1022,6 +1033,11 @@ published_commitment <- function(x, se_m, paper_m, k, tau_j, tau_gen, paper_cor,
       total <- sum(w)
       h <- (m / k) * sum(w^2) / total^2
       g <- (m / k) * paper_cross(w, paper_m) / total^2
+      # A weighted mean of k samples has h <= 1 and h + g <= 1. The m / k
+      # extrapolation can exceed this only when the data hold more members
+      # than k (m > k; for k = 1 it gives exactly h = 1, g = 0).
+      h <- min(1, h)
+      g <- min(g, 1 - h)
       a <- w / total
     } else {
       h <- 1 / k
@@ -1217,6 +1233,14 @@ review_issues <- function(fit, membership_issues, rv) {
   usable_row <- !is.na(d$estimate) & !is.na(d$se)
   scored <- d$included & usable_row
   review <- info$kind == "review"
+  # info has one row per review and relation: name a row by its review_id,
+  # plus its relation when the review has rows for several relations.
+  multi <- info$review_id %in% info$review_id[duplicated(info$review_id)]
+  name <- ifelse(multi, paste0(info$review_id, " (", info$relation, ")"), info$review_id)
+  label <- ifelse(multi, paste0(quoted(info$review_id), " (", info$relation, ")"),
+                  quoted(info$review_id))
+  multi_row <- d$review_id %in% info$review_id[multi]
+  row_review <- ifelse(multi_row, paste0(d$review_id, ", relation ", d$relation), d$review_id)
 
   issues <- c(issues, membership_issues$unknown_sample, membership_issues$unknown_review)
   only_reviews <- setdiff(unique(info$relation), s$relation)
@@ -1239,7 +1263,7 @@ review_issues <- function(fit, membership_issues, rv) {
   add(any(blank_cutoff), paste0(
     "cutoff_year is blank for ", sum(blank_cutoff), " review(s), so their publication year was ",
     "used as the last year searched (samples published between the search and the publication ",
-    "then count as missed): ", list_items(quoted(info$review_id[blank_cutoff]))))
+    "then count as missed): ", list_items(label[blank_cutoff])))
 
   # Coverage, with candidate unrecorded members: samples published before the
   # cutoff that the review did not pool.
@@ -1253,10 +1277,10 @@ review_issues <- function(fit, membership_issues, rv) {
       candidates <- d$sample_id[rows & d$status %in% c("missed", "same_paper") &
                                   d$year < x$cutoff_year]
       lead <- if (is.na(x$k)) {
-        paste0(x$review_id, ": k is blank, so its ", x$members_in_data, " members in the data ",
+        paste0(name[c], ": k is blank, so its ", x$members_in_data, " members in the data ",
                "were used as k")
       } else {
-        paste0(x$review_id, ": ", x$members_in_data, " of ", x$k, " members in the data",
+        paste0(name[c], ": ", x$members_in_data, " of ", x$k, " members in the data",
                if (x$members_in_data > x$k) ", more than k (check k and the membership)")
       }
       show <- length(candidates) > 0L && (is.na(x$k) || x$members_in_data < x$k)
@@ -1274,73 +1298,73 @@ review_issues <- function(fit, membership_issues, rv) {
   add(any(none), paste0(
     sum(none), " review(s) have no members in the data: they cannot be recomputed, their ",
     "overlap with other reviews is unknown, and the null model of qtp_progress() treats them ",
-    "as independent of the samples: ", list_items(quoted(info$review_id[none]))))
+    "as independent of the samples: ", list_items(label[none])))
   solved <- which(info$tau_star_source %in% "back-solved")
   add(length(solved) > 0L, paste0(
     "tau was back-solved from the published SE for ", length(solved), " random-effects ",
-    "review(s) without a tau: ", list_items(sprintf("'%s' (%.4f)", info$review_id[solved],
-                                                    info$tau_star[solved]))))
+    "review(s) without a tau: ", list_items(paste0(label[solved],
+                                                   sprintf(" (%.4f)", info$tau_star[solved])))))
   stated <- which(info$tau_star_source %in% c("as stated (no tau, no members)",
                                               "as stated (k unknown)"))
   add(length(stated) > 0L, paste0(
     length(stated), " review(s) have no tau and no members in the data (or no k), so their SE ",
     "was used as stated and may omit heterogeneity: ",
-    list_items(quoted(info$review_id[stated]))))
+    list_items(label[stated])))
   small <- which(grepl("^0 \\(SE below", info$tau_star_source))
   add(length(small) > 0L, paste0(
     length(small), " review(s) report an SE smaller than the fixed-effect SE of their members ",
     "in the data, so tau* = 0 was used; check the scale and the membership: ",
-    list_items(quoted(info$review_id[small]))))
+    list_items(label[small])))
   coverage <- info$members_in_data / info$k_used
   off <- which(review & !is.na(info$discrepancy_se_units) & abs(info$discrepancy_se_units) > 2 &
                  coverage >= .8)
   add(length(off) > 0L, paste0(
     length(off), " review(s) differ from the random-effects pool of their members in the data ",
     "by more than 2 published SEs (check the scale, corrections and membership): ",
-    list_items(sprintf("'%s' (published %.3f, recomputed %.3f)", info$review_id[off],
-                       info$estimate[off], info$rec_estimate[off]))))
+    list_items(paste0(label[off], sprintf(" (published %.3f, recomputed %.3f)",
+                                          info$estimate[off], info$rec_estimate[off])))))
   corrected <- review & info$corrected
   add(any(corrected), paste0(
     sum(corrected), " review(s) report artefact-corrected estimates (corrected = TRUE), which ",
     "forecast corrected rather than observed effects; prefer the bare-bones values or use ",
-    "commitment = 'recomputed': ", list_items(quoted(info$review_id[corrected]))))
+    "commitment = 'recomputed': ", list_items(label[corrected])))
   late <- d$status == "pooled" & d$kind == "review" & d$year > d$cutoff_year
   in_press <- late & d$year <= d$review_year
   add(any(in_press), paste0(
     sum(in_press), " member(s) were published after their review's cutoff year (in press at ",
-    "the search?): ", list_items(paste0(quoted(d$sample_id[in_press]), " (", d$review_id[in_press],
+    "the search?): ", list_items(paste0(quoted(d$sample_id[in_press]), " (", row_review[in_press],
                                         ")"))))
   after <- late & d$year > d$review_year
   add(any(after), paste0(
     sum(after), " member(s) were published after their review's publication year, which is ",
     "likely a year or membership error: ",
-    list_items(paste0(quoted(d$sample_id[after]), " (", d$review_id[after], ")"))))
+    list_items(paste0(quoted(d$sample_id[after]), " (", row_review[after], ")"))))
   one <- review & info$k_used %in% 1
   add(any(one), paste0(
     sum(one), " review(s) pooled a single sample (k = 1), so they forecast with that sample's ",
-    "SE plus tau: ", list_items(quoted(info$review_id[one]))))
+    "SE plus tau: ", list_items(label[one])))
   missing <- info$commitment_status == "no_published_estimate" &
     (fit$commitment == "published" | !review)
   add(any(missing), paste0(
     sum(missing), " review(s) have no published estimate or SE and were not scored",
     if (fit$commitment == "published" && any(missing & review))
       "; use commitment = 'recomputed' to score the pool of their members", ": ",
-    list_items(quoted(info$review_id[missing]))))
+    list_items(label[missing])))
   blank_se <- !review & is.na(info$se) & !is.na(info$estimate)
   add(any(blank_se), paste0(
     sum(blank_se), " theory row(s) have a blank se, read as 0 (an exact prediction): ",
-    list_items(quoted(info$review_id[blank_se]))))
+    list_items(label[blank_se])))
   empty <- info$commitment_status == "no_eligible_samples"
   add(any(empty), paste0(
     sum(empty), " review(s) have no sample that can be scored with holdout = '", fit$holdout, "': ",
-    list_items(quoted(info$review_id[empty]))))
+    list_items(label[empty])))
   missed_share <- info$n_missed / (info$n_missed + info$n_pooled)
   high <- which(review & is.na(info$k) & missed_share > .5)
   add(length(high) > 0L, paste0(
     length(high), " review(s) without k did not pool most of the samples published before ",
     "their cutoff; check pooled_in or supply k: ",
-    list_items(sprintf("'%s' (%d missed, %d pooled)", info$review_id[high], info$n_missed[high],
-                       info$n_pooled[high]))))
+    list_items(paste0(label[high], sprintf(" (%d missed, %d pooled)", info$n_missed[high],
+                                           info$n_pooled[high])))))
   usable <- s[s$usable, , drop = FALSE]
   dup_key <- paste(usable$relation, usable$paper_id, usable$year, usable$estimate, usable$se,
                    sep = "\r")
@@ -1402,6 +1426,6 @@ review_issues <- function(fit, membership_issues, rv) {
   other <- review & info$model == "other" & !is.na(info$estimate) & !is.na(info$se)
   add(any(other), paste0(
     sum(other), " review(s) with model = 'other' use their SE as stated: ",
-    list_items(quoted(info$review_id[other]))))
+    list_items(label[other])))
   issues
 }

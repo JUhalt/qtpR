@@ -111,9 +111,10 @@ test_that("the progress print gives the four answers of section 6.3", {
     paste0("  4. Pooled estimate moved by -0.060 (overlap-aware SE 0.031, overlap r = .55): ",
            "z = -1.97, p = .049"),
     "  Note: 2 papers. Treat this as an illustration of the method, not as evidence."))
+  # MC SE sqrt(p(2 - p) / D) is .003 for p in [.07, .11] with D = 20000.
   expect_match(pair[4], paste0("^  3\\. Stable-effect test \\(gain beyond precision, both values ",
                                "treated as estimates\\): p = \\.(0[789]|1[01])\\d? \\(MC SE ",
-                               "\\.002\\)$"))
+                               "\\.003\\)$"))
   expect_true(paste0("Checkpoints vs cumulative meta-analysis (stable-effect test of skill ",
                      "beyond precision):") %in% out)
   # The review p-values are Monte Carlo values (R1 about .14, R2 about .044).
@@ -121,6 +122,38 @@ test_that("the progress print gives the four answers of section 6.3", {
                            "\\(MC SE \\.00\\d\\); 6 samples from 6 papers$"), all = FALSE)
   expect_match(out, paste0("^  R2: skill \\+0\\.0084, expected \\+0\\.0004, p = \\.0\\d+ ",
                            "\\(MC SE \\.00\\d\\); 2 samples from 2 papers$"), all = FALSE)
+})
+
+test_that("the printed MC SE is that of a doubled tail proportion", {
+  # p = min(1, 2q) for a tail proportion q of D draws, so its Monte Carlo SE
+  # is 2 sqrt(q(1 - q) / D) = sqrt(p(2 - p) / D); sqrt(p(1 - p) / D) gave
+  # .005, .01, .02 and 0 here.
+  expect_identical(progress_mc_se(.05, 2000), ".007")
+  expect_identical(progress_mc_se(.5, 2000), ".02")
+  expect_identical(progress_mc_se(.9, 200), ".07")
+  expect_identical(progress_mc_se(1, 2000), ".02")
+
+  # The spread of the p-value across seeds matches the formula (at p = .5
+  # the old formula was 1.7 times too small).
+  set.seed(1)
+  draws <- 400
+  t_obs <- stats::qnorm(.75)
+  p_hat <- replicate(2000, {
+    t_star <- stats::rnorm(draws)
+    min(1, 2 * min(1 + sum(t_star >= t_obs), 1 + sum(t_star <= t_obs)) / (draws + 1))
+  })
+  p_bar <- mean(p_hat)
+  expect_equal(stats::sd(p_hat), sqrt(p_bar * (2 - p_bar) / draws), tolerance = .1)
+
+  # The print uses it for pairs and checkpoints (the README example).
+  x <- qtp_progress(progress_example(), draws = 2000, seed = 1)
+  out <- capture.output(print(x))
+  mc_se <- function(p) sub("^0\\.", ".", formatC(sqrt(p * (2 - p) / 2000), digits = 1L,
+                                                  format = "fg"))
+  expect_true(any(endsWith(out, paste0(" (MC SE ", mc_se(x$pairs$p_stable_crps), ")"))))
+  for (i in 1:2)
+    expect_true(any(grepl(paste0(" (MC SE ", mc_se(x$reviews$p_stable_crps[i]), "); "), out,
+                          fixed = TRUE)))
 })
 
 test_that("recomputed commitments use the overlap of proposal 3 (test 22)", {
@@ -217,6 +250,47 @@ test_that("results are reproducible and leave the random-number state alone (tes
   expect_identical(.Random.seed, before)
 })
 
+test_that("no seed is taken or stored when no null draw is made", {
+  zero <- qtp_progress(progress_example(), draws = 0, seed = 5)
+  expect_identical(zero$settings$seed, NA_integer_)
+  expect_match(capture.output(print(zero))[1], "^Progress of checkpoints \\(1 relation; no null draws; ")
+
+  # One review and no reference: nothing to test, so nothing is drawn, the
+  # stream does not move and the print does not claim draws.
+  one <- progress_example(reviews = progress_sheets()$reviews[1, ], reference = "none")
+  set.seed(1)
+  before <- .Random.seed
+  x <- qtp_progress(one, draws = 2000)
+  expect_identical(.Random.seed, before)
+  expect_identical(x$settings$seed, NA_integer_)
+  expect_identical(x$settings$draws, 2000)
+  expect_true(all(is.na(c(x$reviews$p_stable_crps, x$relations$p_stable_crps))))
+  expect_match(capture.output(print(x))[1], "^Progress of checkpoints \\(1 relation; no null draws; ")
+  expect_output(print(summary(x)), "pairs = 'successive'; no null draws\\)")
+  expect_identical(qtp_progress(one, draws = 2000, seed = 3)$settings$seed, NA_integer_)
+})
+
+test_that("first_seen ignores earlier reviews without a commitment", {
+  ex <- progress_sheets()
+  samples <- ex$samples
+  samples$pooled_in[samples$sample_id %in% c("s7", "s8")] <- "R2;Rx"
+  # Rx (2023) pools s7 and s8 but publishes no estimate, so under the
+  # default published commitments it has none and is not in the block.
+  reviews <- rbind(ex$reviews, transform(ex$reviews[1, ], review_id = "Rx", year = 2023,
+                                         cutoff_year = 2023, estimate = NA, se = NA, tau = NA,
+                                         k = 2))
+  fit <- progress_example(samples, reviews)
+  expect_identical(fit$reviews$commitment_status[fit$reviews$review_id == "Rx"],
+                   "no_published_estimate")
+  p <- qtp_progress(fit, pairs = "all", draws = 0)$pairs
+  expect_identical(paste(p$review_a, p$review_b), "R1 R2")
+  expect_identical(c(p$shared, p$added, p$dropped, p$first_seen), c(4L, 4L, 2L, 4L))
+  # Recomputed from its members, Rx has a commitment, so s7 and s8 were seen.
+  recomputed <- progress_example(samples, reviews, commitment = "recomputed")
+  p <- qtp_progress(recomputed, pairs = "all", draws = 0)$pairs
+  expect_identical(p$first_seen[paste(p$review_a, p$review_b) == "R1 R2"], 2L)
+})
+
 test_that("draws = 0 skips only the stable-effect tests, and by gives strata (test 25)", {
   fit <- progress_example()
   none <- qtp_progress(fit, draws = 0)
@@ -276,7 +350,40 @@ test_that("a review without members has an unknown overlap (test 26)", {
   expect_gt(p$change_p, p$change_p_max)
   out <- capture.output(print(qtp_progress(fit, draws = 0)))
   expect_match(out, "SE 0\\.040 if they share no samples; overlap unknown", all = FALSE)
-  expect_match(out, "with the largest possible overlap: SE 0\\.021, p = \\.0042", all = FALSE)
+  expect_match(out, paste0("^       if one review's samples were nested in the other's and ",
+                           "efficiently pooled: SE 0\\.021, p = \\.0042$"), all = FALSE)
+})
+
+test_that("the nested SE of an unknown overlap is not presented as a bound", {
+  # R1 pools one precise sample. R2 is a fixed-effect review of that sample
+  # and another, so R1's samples are nested in R2's, but R2's weights ignore
+  # tau and the two share more than min(U_a, U_b).
+  samples <- data.frame(sample_id = paste0("s", 1:4), paper_id = paste0("P", 1:4),
+                        relation = "att_int", year = c(2009, 2010, 2022, 2023),
+                        estimate = c(.30, .20, .25, .22), se = c(.02, .06, .05, .05),
+                        pooled_in = c("R1;R2", "R2", NA, NA), metric = "fisher_z",
+                        stringsAsFactors = FALSE)
+  w <- 1 / c(.02, .06)^2
+  reviews <- data.frame(review_id = c("R1", "R2"), relation = "att_int", year = c(2015, 2020),
+                        cutoff_year = c(2015, 2020),
+                        estimate = c(.30, sum(w * c(.30, .20)) / sum(w)),
+                        se = c(.02, 1 / sqrt(sum(w))), tau = NA, k = c(1, 2), model = "fixed",
+                        kind = "review", metric = "fisher_z", stringsAsFactors = FALSE)
+  known <- qtp_progress(progress_example(samples, reviews, paper_cor = 0), draws = 0)$pairs
+  samples$pooled_in <- c("R1", NA, NA, NA)
+  unknown <- qtp_progress(progress_example(samples, reviews, paper_cor = 0), draws = 0)
+  p <- unknown$pairs
+  expect_true(known$overlap_known)
+  expect_false(p$overlap_known)
+  # With the overlap known the SE is below sqrt(|U_a - U_b|), and the p-value
+  # lies outside the range from change_p_max to change_p.
+  expect_lt(known$change_se, p$change_se_min)
+  expect_lt(known$change_p, p$change_p_max)
+  expect_lt(p$change_p_max, p$change_p)
+  out <- capture.output(print(unknown))
+  expect_false(any(grepl("largest possible", out)))
+  expect_match(out, paste0("^       if one review's samples were nested in the other's and ",
+                           "efficiently pooled: SE "), all = FALSE)
 })
 
 test_that("pairs follow the dates, and concurrent reviews are never paired", {

@@ -275,13 +275,13 @@ Progress of checkpoints (1 relation; 2000 null draws, seed 1; paper_cor att_int 
 att_int  R1 (2020) -> R2 (2026): 2 new samples from 2 papers both could not have pooled
   1. R2 forecast them better by 0.027 CRPS (conditional SE 0.010; t on 1 df, p = .23)
   2. Expected from R2's greater precision alone: 0.0025
-  3. Stable-effect test (gain beyond precision, both values treated as estimates): p = .094 (MC SE .007)
+  3. Stable-effect test (gain beyond precision, both values treated as estimates): p = .094 (MC SE .009)
   4. Pooled estimate moved by -0.060 (overlap-aware SE 0.031, overlap r = .55): z = -1.97, p = .049
   Note: 2 papers. Treat this as an illustration of the method, not as evidence.
 
 Checkpoints vs cumulative meta-analysis (stable-effect test of skill beyond precision):
-  R1: skill -0.0113, expected -0.0011, p = .15 (MC SE .008); 6 samples from 6 papers
-  R2: skill +0.0084, expected +0.0004, p = .052 (MC SE .005); 2 samples from 2 papers
+  R1: skill -0.0113, expected -0.0011, p = .15 (MC SE .01); 6 samples from 6 papers
+  R2: skill +0.0084, expected +0.0004, p = .052 (MC SE .007); 2 samples from 2 papers
 ```
 
 | Question | Look at | Interpretation |
@@ -456,15 +456,15 @@ chk
 ```
 
 ```text
-42 checks: 1 FAIL, 6 WARN, 5 NOTE, 25 PASS, 5 N/A (56 findings in x$flags)
+42 checks: 0 FAIL, 7 WARN, 5 NOTE, 25 PASS, 5 N/A (56 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
   WARN  3. Independence and dependence (5 checks)
         warn: icc_z; note: few_clusters_relation
-  FAIL  4. Normality, calibration and scale (9 checks)
-        fail: pit_commitment; warn: pit_reference, coverage_narrow, ref_coverage_narrow;
-          note: pit_interpretation
+  WARN  4. Normality, calibration and scale (9 checks)
+        warn: pit_commitment, pit_reference, coverage_narrow, ref_coverage_narrow; note:
+          pit_interpretation
   WARN  5. Exchangeability and comparability (8 checks)
         warn: trend, published_vs_recomputed; note: effect_type
   NOTE  6. Influence (5 checks)
@@ -492,12 +492,12 @@ The checks:
 | Influence | Whether one row, source, relation or review drives a mean score |
 | Legacy HQ/TQ | Decisions in the inconclusive zone, decisions that change once τ is allowed, concentration of TQ, misleading Bayes factors |
 
-In the TPB example the calibration test fails, in two ways:
+In the TPB example no assumption fails outright, but calibration draws a warning, in two ways:
 
-- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: the PIT values pile up in the lowest two deciles, and the mean z is −.26.
-- **The spread is not normal.** 95% coverage is about right, but only a third of samples fall inside the central 50% interval, where half should.
+- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: the PIT values pile up in the lowest two deciles, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate; the median p is .011.
+- **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should.
 
-The reference meta-analysis fails in the same way, so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
+The reference meta-analysis fails more clearly (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
 
 ## Use your own data
 

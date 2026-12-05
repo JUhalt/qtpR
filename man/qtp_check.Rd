@@ -54,7 +54,7 @@ qtp_check(fit, ...)
 \code{"hq"}.}
 
 \item{B}{Number of one-row-per-source draws for the PIT tests; \code{0}
-skips them.}
+skips them (and the simulated shared-error null).}
 
 \item{seed}{\code{NULL} or one whole number; see Reproducibility.}
 
@@ -147,21 +147,27 @@ with sampling SE \eqn{s_i}, \eqn{v_i = s_i^2}, \eqn{w_i = 1/v_i},
 }
 
 
-The PIT rule is conservative: with independent rows the median
-one-row-per-source test rejects less often than its nominal level, and
-with dependent rows the all-row tests reject far too often, which the
-median does not.
+The PIT rule is conservative once the shared forecast error is in the
+null (or when every commitment is stated as exact): the median
+one-row-per-source test rejects at most at its nominal level for a
+calibrated forecaster (exactly at it when every source has one row), and
+with rows dependent within sources the all-row tests reject too often,
+which the median does not. With \code{B = 0} the all-row test treats each
+forecast as exact, so for commitments with an uncertainty
+(\code{commitment_sd} > 0) it rejects far too often; it then gives at most a
+note. The commitment's location is tested by \code{founder_deviation}.
 }
 
 \section{Reproducibility}{
 
-Only the one-row-per-source draws use random numbers. They run under
-\code{set.seed(seed)}, and the caller's random-number state is restored
-afterwards. With \code{seed = NULL} one integer is first drawn from the
-current stream (so an earlier \code{\link[=set.seed]{set.seed()}} reproduces the result) and
-stored in \code{x$settings$seed}. With \code{B = 0}, or without the calibration
-checks, no random numbers are used. The draws take a few seconds for
-large fits; use \code{B = 0} for interactive use.
+Only the one-row-per-source draws and the simulated null samples of the
+PIT tests use random numbers. They run under \code{set.seed(seed)}, and the
+caller's random-number state is restored afterwards. With \code{seed = NULL}
+one integer is first drawn from the current stream (so an earlier
+\code{\link[=set.seed]{set.seed()}} reproduces the result) and stored in \code{x$settings$seed}.
+With \code{B = 0}, or without the calibration checks, no random numbers are
+used. The draws take a few seconds for large fits; use \code{B = 0} for
+interactive use.
 }
 
 \section{Study-level fits}{

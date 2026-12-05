@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 2 FAIL, 19 WARN, 17 NOTE, 6 PASS, 1 N/A (75 findings in x$flags)
+      45 checks: 2 FAIL, 19 WARN, 17 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
       
         FAIL  1. Data integrity (7 checks)
               fail: duplicate_values; warn: sign_suspect, implied_n; note: outliers,
@@ -43,7 +43,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 2 FAIL, 19 WARN, 17 NOTE, 6 PASS, 1 N/A (75 findings in x$flags)
+      45 checks: 2 FAIL, 19 WARN, 17 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
       
       1. Data integrity: FAIL
         [FAIL] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -71,7 +71,7 @@
         [WARN] Implied N from (1 - r^2)/SE: median 667, 95th percentile 22592. 1
                row(s) imply fewer than 10 participants: Trafimow2002 Att_to_Int.
                [rows_N_lt_min = 1; threshold: implied N >= 10]
-               Try: An SE implying fewer than 10 participants (or far more than
+               Try: An SE implying implausibly few participants (or far more than
                     reported) is usually an extraction error or a different metric:
                     check the source and recompute the SE.
         [NOTE] 9 estimates lie more than 3 SD from the rest of their relation (0.9
@@ -83,9 +83,11 @@
                multiple of .01); 32 of them (25 scored) could be off by 25% or more.
                They hold 6.6% of unscaled HQ. [share_rounded = 0.605; threshold: >=
                20% with errors >= 25%]
-               Try: Where the source gives N, recompute the SE from it
-                    (qtp_fisher_z(r, n)) instead of from a rounded interval; treat
-                    log scores and HQ of these rows with caution.
+               Try: Where the source gives N, recompute the SE of r as (1 -
+                    r^2)/sqrt(N - 1) instead of from a rounded interval, or move the
+                    whole analysis to Fisher z (qtp_fisher_z(r, n) converts estimates
+                    and SEs; convert the commitments too); treat log scores and HQ of
+                    these rows with caution.
         [PASS] within_relation_duplicates
         [N/A]  No CI columns: estimates were not checked against their intervals.
       
@@ -95,8 +97,9 @@
                PBC_to_Beh (tau_DL 0.25), PBC_to_Int (tau_DL 0.25), SN_to_Int (tau_DL
                0.10).
                Try: DL tau is unreliable in these relations (often one row with a
-                    tiny SE dominates). Compare with PM or REML in x$tau and
-                    x$tau_sensitivity, and check the most influential row.
+                    tiny SE dominates). Compare it with PM and REML tau in x$tau and
+                    with the scores under them in x$tau_sensitivity, and check the
+                    most influential row.
         [WARN] one estimate moves DL tau by more than a factor of 1.50 in 6
                relations: Att_to_Beh (loo_ratio 0.29), Att_to_Int (loo_ratio 0.49),
                Att_to_PBC (loo_ratio 0.31), PBC_to_Beh (loo_ratio 0.42), PBC_to_Int
@@ -124,9 +127,11 @@
         [NOTE] 6 relation(s) (12 scored rows) estimate tau from 3-4 estimates; their
                Q-profile upper limits reach 1.787. [relations_k3 = 6; threshold: k >=
                5]
-               Try: With 2-4 estimates tau is barely identified, and with 2 the
-                    commitment's coverage is guaranteed. Report these relations as
-                    descriptive, or supply a common tau.
+               Try: With few estimates tau is barely identified, and when a relation
+                    has only two and the commitment is one of them, its coverage is
+                    100% by construction. Report these relations as descriptive, or
+                    supply tau (tau = a number, or a named vector with one value per
+                    relation).
         [PASS] tau_estimator_ratio, tau_fallback
       
       3. Independence and dependence: WARN
@@ -136,13 +141,14 @@
                all rows treat them as independent; see the one-row-per-source results
                below. [deff = 5.54; threshold: <= 1.25 ok, <= 2 note]
                Try: Rows from the same source are correlated: read mean z, coverage
-                    and the PIT tests as optimistic. Use the cluster-robust SEs in
-                    summary(fit), or analyse one row per source.
+                    and the PIT tests on all rows as optimistic. Use the
+                    cluster-robust (CR2) SEs and p-values for mean z and coverage in
+                    x$dependence, or analyse one row per source.
         [NOTE] Skill differences are less clustered (ICC 0.044 for skill_crps, 0.090
                for skill_log; design effects 1.61, 2.25); summary() already clusters
                their SEs by source. [deff_max = 2.25; threshold: <= 2]
-               Try: Skill SEs are already clustered by source; report the effective
-                    sample size alongside n.
+               Try: The skill SEs of summary(fit) are already clustered by source;
+                    report the effective sample size alongside n.
         [NOTE] 51 sources, but the largest holds 50 of 339 skill rows: they act like
                22.7 equal sources. CR2 SE of skill_log 0.0468 (CR1 0.0469) with
                Satterthwaite df 21.9; use t(22) rather than the normal distribution
@@ -154,42 +160,49 @@
         [NOTE] 24 of 34 relations with skill rows have fewer than 10 sources (18 have
                fewer than 2), so their own skill SEs are unreliable or undefined.
                [groups_lt_min = 24; threshold: 0]
-               Try: Relation-level results rest on few sources: interpret
+               Try: Results of single relations rest on few sources: interpret the
                     program-level aggregates (qtp_aggregate(fit, "program")) and
                     treat relation results as descriptive.
         [NOTE] Primary-study overlap between sources is unknown (no primary_studies
                column). Unknown is not the same as absent: overlapping meta-analyses
                are pooled by the reference and tau as if disjoint. [state = NA;
                threshold: known_none or declared_none]
-               Try: Primary-study overlap between estimates is unknown. List primary
-                    studies, or use the study-level checkpoint mode (qtp_samples(),
-                    qtp_reviews()), which accounts for shared samples.
+               Try: Primary-study overlap is unknown: list each row's primary studies
+                    in a primary_studies column (semicolon-separated IDs), or use the
+                    study-level checkpoint mode (qtp_samples(), qtp_reviews()), which
+                    counts each shared sample once.
       
       4. Normality, calibration and scale: WARN
         [WARN] Commitments: 8.5% of rows below the 2.5% predictive quantile and 1.2%
                above the 97.5% quantile (2.5% each expected); 3 rows with |z| > 3
                (0.9 expected). [tail_rate = 0.085; threshold: each tail <= 0.05, or
                fewer than 5 rows]
-               Try: Too many estimates fall in one tail: the commitments are biased
-                    in that direction. See founder_deviation and trend.
-        [WARN] Att_to_Beh: commitment intervals too narrow (n 26; 50% coverage 0.19,
-               95% coverage 1.00). [cov95 = 1; threshold: one-sided binomial p >=
-               0.025 (50% and 95% intervals)]
+               Try: Too many estimates fall in the tails of a forecaster's predictive
+                    distribution. When the commitments' misses fall in one tail, the
+                    commitments are biased in that direction (see founder_deviation
+                    and trend); when both forecasters miss, or many rows have |z| >
+                    3, suspect the shared model (tau, SEs, normality) or outliers.
         [WARN] Att_to_Int: commitment intervals too narrow (n 48; 50% coverage 0.00,
-               95% coverage 0.48). [cov95 = 0.479; threshold: one-sided binomial p >=
-               0.025 (50% and 95% intervals)]
+               95% coverage 0.48). [cov95 = 0.479; threshold: one-sided p >= 0.025
+               (50% and 95% intervals; shared forecast error included)]
                Try: Commitment intervals are too narrow: the commitment is off-centre
                     or overconfident. Compare with founder_deviation; if
                     overconfidence is the issue, state a larger commitment SD.
-        [WARN] Commitment intervals too wide in 4 relations: Att_to_PBC (cov50 0.83),
-               PBC_to_Beh (cov50 0.82), PBC_to_Int (cov50 0.98), SN_to_Int (cov50
-               0.83).
+        [WARN] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
+               95% coverage 1.00). [cov50 = 0.824; threshold: one-sided p >= 0.025
+               (50% and 95% intervals; shared forecast error included)]
+        [WARN] PBC_to_Int: commitment intervals too wide (n 44; 50% coverage 0.98,
+               95% coverage 1.00). [cov50 = 0.977; threshold: one-sided p >= 0.025
+               (50% and 95% intervals; shared forecast error included)]
+        [WARN] SN_to_Int: commitment intervals too wide (n 47; 50% coverage 0.83, 95%
+               coverage 1.00). [cov50 = 0.83; threshold: one-sided p >= 0.025 (50%
+               and 95% intervals; shared forecast error included)]
                Try: Commitment intervals are too wide, so the scores are lenient: tau
                     may be inflated (see the heterogeneity checks) or the commitment
                     SD too large.
         [WARN] Int_to_Beh: reference intervals too narrow (n 45; 50% coverage 0.42,
-               95% coverage 0.84). [cov95 = 0.844; threshold: one-sided binomial p >=
-               0.025 (50% and 95% intervals)]
+               95% coverage 0.84). [cov95 = 0.844; threshold: one-sided p >= 0.025
+               (50% and 95% intervals; shared forecast error included)]
                Try: The reference forecaster is overconfident here, so tau is
                     probably too small for this relation: check the tau estimator and
                     dependence.
@@ -207,28 +220,37 @@
                [share_mass_gt = 0.493; threshold: < 10% of rows with > 5% mass
                outside [-1, 1]]
                Try: Predictive intervals extend past |r| = 1: analyse correlations on
-                    the Fisher z scale (qtp_fisher_z()), which keeps forecasts inside
-                    the bounds.
+                    the Fisher z scale (convert estimates and SEs with
+                    qtp_fisher_z(r, n), and the commitments with atanh()); forecasts
+                    on z map back inside the bounds.
         [NOTE] Commitments' PIT: Anderson-Darling A^2 = 20.81 (p < 1e-6) and KS p <
-               1e-6 on all 341 rows (no one-row-per-source draws: B = 0). Mean z
-               -0.38, SD 1.05; deciles 59 40 40 38 37 40 29 25 19 14. [ad_p =
-               5.21e-139; threshold: median p >= 0.05]
+               1e-6 on all 341 rows (no one-row-per-source draws: B = 0; the
+               asymptotic p treats each commitment as exact, although rows scored
+               against it share its error (on average 46% of their predictive
+               variance), so it rejects too often). Mean z -0.38, SD 1.05; deciles 59
+               40 40 38 37 40 29 25 19 14. [ad_p = 5.21e-139; threshold: median p >=
+               0.05]
                Try: The commitments' predictive distributions do not fit the later
                     evidence. Use the coverage, tails and founder checks to tell bias
                     (location) from overconfidence (spread); this is a finding about
                     the commitments, not a reason to drop rows.
         [NOTE] Reference forecaster's (model check) PIT: Anderson-Darling A^2 = 4.82
                (p 0.003) and KS p 0.040 on all 339 rows (no one-row-per-source draws:
-               B = 0). Mean z -0.01, SD 0.95; deciles 21 27 31 36 46 51 44 33 33 17.
-               [ad_p = 0.0035; threshold: median p >= 0.05]
+               B = 0; the asymptotic p treats each reference forecast as exact,
+               although rows scored against it share its error (on average 6% of
+               their predictive variance), so it rejects too often). Mean z -0.01, SD
+               0.95; deciles 21 27 31 36 46 51 44 33 33 17. [ad_p = 0.0035;
+               threshold: median p >= 0.05]
                Try: The model shared by both forecasters (normal errors, this tau)
-                    fits poorly: check outliers and tau, and consider analysing
-                    correlations on the Fisher z scale.
+                    fits poorly: check outliers, tau and the SEs, and consider
+                    analysing the correlations on the Fisher z scale
+                    (qtp_fisher_z()).
         [NOTE] Both fail: the shared predictive model (tau, normality, SEs,
                dependence) is suspect, so commitment calibration cannot be
                interpreted on its own; skill, a difference, may still be.
                Try: Read the commitment calibration together with the reference
                     result, as the message states.
+        [PASS] tails (reference)
       
       5. Exchangeability and comparability: FAIL
         [FAIL] Att_to_Int: the commitment (0.870, from Kim1993b) lies 3.9 predictive
@@ -260,7 +282,8 @@
                0.05/10)]
                Try: Estimates drift over time: changes in measures, designs or
                     populations may be confounded with theory change. Check
-                    moderators, or score within periods (qtp_periods()).
+                    moderators, and compare the scores across years
+                    (qtp_aggregate(fit, "year")) or refit within periods.
         [WARN] Labels differing only in case are scored as separate relations:
                PBC_to_Int vs PBC_to_int. [labels = 2; threshold: 0]
                Try: Harmonise relation labels: case variants split one relation into
@@ -280,8 +303,10 @@
                     Add an effect_type column if it is missing.
         [NOTE] 108 of 144 labels have a single row (0 of them scored). [labels = 108;
                threshold: descriptive]
-               Try: Single-row relations cannot be scored; drop them or merge them
-                    with their base relation if they measure the same effect.
+               Try: Single-row relations get no tau of their own (they borrow it or
+                    are excluded) and give no evidence about change over time; drop
+                    them, merge them with their base relation if they measure the
+                    same effect, or report them separately.
         [NOTE] 9 scored row(s) were converted from d/g/OR; their SEs must be on the r
                scale too. [rows = 9; threshold: 0]
                Try: Rows converted from d or odds ratios carry conversion
@@ -320,6 +345,7 @@
                -0.137; threshold: same sign and |mean - median| <= 1 SE]
                Try: Log skill is driven by a few extreme rows: lead with CRPS skill,
                     which is robust, and report the median log skill.
+        [PASS] influence_row (skill_crps, z), influence_source (skill_crps, z)
       
       7. Legacy HQ/TQ and Bayes factor assumptions: WARN
         [WARN] HQ assumes no heterogeneity. With the fit's tau in both hypotheses,
@@ -337,7 +363,9 @@
                with tau in both hypotheses, 0 do (median log BF 58.7 vs 2.3).
                [bf_misleading = 13; threshold: 0]
                Try: Some Bayes factors favour the commitment although it is further
-                    from the estimate than zero: use the tau-aware Bayes factor.
+                    from the estimate than zero: report the tau-aware Bayes factor
+                    (given in the message; per row hq_bayes(estimate, sqrt(se^2 +
+                    tau^2), delta, delta_se)) instead.
         [PASS] hq_dead_zone, hq_se_rounding
       
       Tables: x$tau, x$tau_sensitivity, x$dependence, x$calibration, x$coverage,

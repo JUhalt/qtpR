@@ -55,7 +55,8 @@ the review and the theory value), \code{year_a}, \code{year_b}, \code{cutoff_a},
 \code{cutoff_b}; \code{n} (common samples) from \code{clusters} papers; the overlap
 of their members from \code{\link[=qtp_checkpoint]{qtp_checkpoint()}}: \code{shared}, \code{added},
 \code{dropped}, \code{first_seen} (members of \code{review_b} that no earlier review
-of the block pooled) and \code{jaccard} (\code{NA} unless both have members in
+of the block pooled; reviews without a commitment do not count) and
+\code{jaccard} (\code{NA} unless both have members in
 the data), \code{overlap_cor} and \code{overlap_known}; the gains \code{crps_gain},
 \code{crps_gain_se}, \code{crps_gain_p}, \code{log_gain}, \code{log_gain_se},
 \code{log_gain_p}, \code{expected_crps_gain}, \code{expected_log_gain},
@@ -207,7 +208,9 @@ in several pairs and the recursive reference are all accounted for. The
 two-sided p-value is
 \eqn{\min(1, 2 \min((1 + \#\{T^* \ge T\}) / (D + 1),
   (1 + \#\{T^* \le T\}) / (D + 1)))} for \eqn{D} draws, so it is at least
-\eqn{2 / (D + 1)}; its Monte Carlo SE is about \eqn{\sqrt{p(1-p)/D}}.
+\eqn{2 / (D + 1)}. It doubles a tail proportion \eqn{q = p/2}, so its
+Monte Carlo SE, printed as \verb{MC SE}, is about \eqn{2\sqrt{q(1-q)/D} =
+\sqrt{p(2-p)/D}}.
 \verb{null_mean_*} is the mean of the draws, which equals the precision-only
 expectation when the scoring \eqn{\tau} is the generating one.
 
@@ -223,11 +226,18 @@ the normalized weights for a recomputed one, 0 without members) and
 \code{change_z} is the change divided by this SE, and \code{change_p}
 \eqn{= 2 \Phi(-|z|)}. \code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
 review has no members in the data its overlap is unknown
-(\code{overlap_known = FALSE}) and taken as 0, which gives the largest SE;
-\code{change_se_min} \eqn{= \sqrt{|U_a - U_b|}} and \code{change_p_max} give the SE
-and p-value if one review's samples were nested in the other's, the
-largest possible overlap. The true p-value lies between \code{change_p_max}
-and \code{change_p}.
+(\code{overlap_known = FALSE}) and taken as 0, which gives the largest SE.
+\code{change_se_min} \eqn{= \sqrt{|U_a - U_b|}} and \code{change_p_max} give the
+SE and p-value if the less precise review's samples were nested in the
+more precise review's and the more precise review pooled them
+efficiently (with weights optimal for \eqn{\tau_g} and \eqn{\rho_p}), so
+that \eqn{C_{ab} = \min(U_a, U_b)}. This is a reference case, not a
+bound: when the more precise review pools inefficiently (for example a
+fixed-effect review when \eqn{\tau_g > 0}, weights that ignore
+\eqn{\rho_p > 0}, or a published SE smaller than its members imply),
+\eqn{C_{ab}} can exceed \eqn{\min(U_a, U_b)}, up to
+\eqn{\sqrt{U_a U_b}}, and the p-value with the overlap known can then lie
+outside the range from \code{change_p_max} to \code{change_p}.
 }
 
 \section{Random numbers}{
@@ -239,8 +249,10 @@ integer is drawn from the current random-number stream (so an earlier
 whole number that seed is used. Either way the draws run under that seed
 and the caller's random-number state is restored afterwards: a call with
 a seed leaves \code{.Random.seed} unchanged, and a call without one moves the
-stream on by that single integer. \code{\link[=print]{print()}}, \code{\link[=summary]{summary()}} and \code{\link[=plot]{plot()}}
-never draw.
+stream on by that single integer. When no draw is made (\code{draws = 0}, or
+no pair or checkpoint has a statistic to test), the stream is not moved,
+\code{settings$seed} is \code{NA} even if a seed was supplied, and the print says
+"no null draws". \code{\link[=print]{print()}}, \code{\link[=summary]{summary()}} and \code{\link[=plot]{plot()}} never draw.
 }
 
 \section{Limitations}{

@@ -44,11 +44,20 @@ the detailed view: every test's result in plain language with its
 statistic and pass rule, grouped by assumption and sorted from FAIL to
 NOTE, each followed by a recommendation of what to do or try next. When
 one check flags more than 3 relations with the same verdict they are
-collapsed into one line. \code{summary()} returns one row per check with its
-verdict and advice, and \code{as.data.frame()} returns the findings or any
-other table of the result.
+collapsed into one line. A last \verb{[PASS]} line per assumption names the
+checks that passed; a check that also has findings with another verdict
+is listed with the scores or forecasters that passed, for example
+\code{influence_row (z)} or \code{tails (reference)}. \code{summary()} returns one row
+per check with its verdict and advice, and \code{as.data.frame()} returns the
+findings or any other table of the result.
 }
 \details{
+The advice fits the result where the right step depends on it: the
+effect scale (for example how to recompute a rounded SE), the state of
+the primary-study overlap (unknown, partly known or shared), whether the
+fit has the tau-sensitivity table, and the clustering unit (source or
+paper).
+
 Verdicts map the severities of the findings: FAIL (serious; the
 assumption is likely violated), WARN (warning; a possible problem), NOTE
 (note; passed, with a caveat to read), PASS (ok) and N/A (skipped; the

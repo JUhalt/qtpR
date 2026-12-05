@@ -15,7 +15,17 @@ column_arg <- function(expr, env, data, label, caller = "qtp()") {
   stop("Give ", label, " as a column name", call. = FALSE)
 }
 
+# Text with blanks as NA. Numbers are written in full, never in scientific
+# notation (as.character(1e5) is "1e+05"), so a numeric ID column (readxl, a
+# hand-built data frame) matches the same IDs read as text.
 blank_to_na <- function(x) {
+  if (is.numeric(x)) {
+    text <- as.character(x)
+    sci <- !is.na(x) & grepl("e", text, fixed = TRUE)
+    text[sci] <- vapply(x[sci], format, character(1), scientific = FALSE, digits = 15,
+                        trim = TRUE)
+    x <- text
+  }
   x <- trimws(as.character(x))
   x[!is.na(x) & !nzchar(x)] <- NA_character_
   x

@@ -167,3 +167,48 @@ test_that("correlations and confidence intervals convert to the analysis scale",
   expect_error(qtp_se_from_ci(.5, 1, transform = "fisher_z"), "strictly between -1 and 1")
   expect_error(qtp_se_from_ci(.1, .3, level = 95), "level")
 })
+
+test_that("missing sample sizes give missing SEs; a missing df names its position", {
+  # A blank n column read as logical NA, like a blank r column
+  expect_identical(qtp_fisher_z(c(.3, .4), n = c(NA, NA))$se, c(NA_real_, NA_real_))
+  expect_identical(qtp_fisher_z(c(.3, .4), n = NA)$se, c(NA_real_, NA_real_))
+  expect_equal(qtp_fisher_z(c(.3, .4), n = c(NA, 103))$se, c(NA, .1))
+  expect_error(qtp_fisher_z(c(.3, .4), n = c("50", "60")), "n must be numeric sample sizes")
+  expect_error(qtp_fisher_z(c(.3, .4), n = c(50, 60, 70)), "n must be one sample size or one per")
+  expect_error(qtp_se_from_ci(c(.1, .2), c(.3, .4), df = c(9, NA)),
+               "df is missing at position(s) 2: give each interval's degrees of freedom",
+               fixed = TRUE)
+  expect_error(qtp_se_from_ci(.1, .3, df = NA), "df is missing at position(s) 1", fixed = TRUE)
+  expect_error(qtp_se_from_ci(.1, .3, df = 0), "df must be positive")
+  expect_identical(qtp_se_from_ci(c(.1, NA), c(.3, .4), df = c(9, 9))[2], NA_real_)
+})
+
+test_that("numeric IDs are written in full, so they match the same IDs read as text", {
+  expect_identical(blank_to_na(c(100000, 1.5, NA, 1e15, -2e5, 100001, 120000)),
+                   c("100000", "1.5", NA, "1000000000000000", "-200000", "100001", "120000"))
+  expect_identical(blank_to_na(c(100000L, NA)), c("100000", NA))
+  expect_identical(blank_to_na(c(" a ", "", NA)), c("a", NA, NA))
+  d <- data.frame(sample_id = c(100000, 100001, 200000, 300000, 300001), relation = "x",
+                  year = c(2000, 2001, 2002, 2006, 2007), estimate = c(.3, .2, .25, .3, .35),
+                  se = .1, paper_id = c(100000, 100000, 200000, 300000, 300000))
+  x <- qtp_samples(d)
+  expect_identical(x$sample_id, c("100000", "100001", "200000", "300000", "300001"))
+  expect_identical(unique(x$paper_id), c("100000", "200000", "300000"))
+  # A membership sheet read with qtp_read() holds the IDs as text.
+  path <- tempfile(fileext = ".csv")
+  on.exit(unlink(path))
+  writeLines(c("review_id,sample_id", "R1,100000", "R1,100001", "R1,200000"), path)
+  membership <- qtp_read(path, type = "membership")
+  rv <- data.frame(review_id = "R1", relation = "x", year = 2004, cutoff_year = 2003,
+                   estimate = .25, se = .06, tau = .05, k = 3)
+  fit <- suppressWarnings(qtp_reviews(d[names(d) != "paper_id"], rv, membership, tau = .05))
+  expect_identical(fit$reviews$members_in_data, 3L)
+  expect_false(any(grepl("not in the data|e\\+05", fit$issues)))
+  # Numeric membership against text samples
+  text <- d
+  text$sample_id <- as.character(c("100000", "100001", "200000", "300000", "300001"))
+  numeric_membership <- data.frame(review_id = "R1", sample_id = c(100000, 100001, 200000))
+  fit <- suppressWarnings(qtp_reviews(text[names(d) != "paper_id"], rv, numeric_membership,
+                                      tau = .05))
+  expect_identical(fit$reviews$members_in_data, 3L)
+})

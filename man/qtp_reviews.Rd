@@ -222,9 +222,13 @@ The review's own heterogeneity \eqn{\tau_*} is 0 for \code{model = "fixed"} or
 \eqn{m_c / (k_c \sum_{i \in M_c} 1 / (s_i^2 + t^2)) = SE_c^2}
 (back-solved from the published SE). With \eqn{w_i = 1/(s_i^2 + \tau_*^2)}
 over \eqn{M_c},
-\deqn{h_c = \frac{m_c}{k_c} \frac{\sum w_i^2}{W^2}, \quad
-  g_c = \frac{m_c}{k_c} \frac{X(w)}{W^2}}
-(\eqn{h_c = 1/k_c} and \eqn{g_c = 0} without members), and
+\deqn{h_c = \min\left(1, \frac{m_c}{k_c} \frac{\sum w_i^2}{W^2}\right), \quad
+  g_c = \min\left(\frac{m_c}{k_c} \frac{X(w)}{W^2}, 1 - h_c\right)}
+(\eqn{h_c = 1/k_c} and \eqn{g_c = 0} without members). The caps keep
+\eqn{h_c \le 1} and \eqn{h_c + g_c \le 1}, as for any weighted mean of
+\eqn{k_c} samples; they bind only when the data hold more members than
+\eqn{k_c} (so \eqn{k_c = 1} always gives \eqn{h_c = 1} and
+\eqn{g_c = 0}). Then
 \deqn{u_{cj}^2 = \max(0, SE_c^2 - \tau_*^2 h_c) + \tau_j^2 h_c +
   \rho_p \tau_j^2 g_c,}
 where \eqn{\rho_p} is \code{paper_cor}. For a random-effects SE whose \eqn{\tau}

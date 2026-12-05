@@ -158,6 +158,47 @@ test_that("a one-sample review forecasts with its SE plus tau (test 11)", {
   expect_identical(fit$reviews$h_published, 1)
 })
 
+test_that("h and g never exceed what a pool of k samples reaches when the data hold more than k", {
+  ex <- review_example()
+  # k = 1 but six members of R1 in the data: still SE^2 + tau^2.
+  rv <- ex$reviews
+  rv$k[1] <- 1
+  fit <- review_fit(reviews = rv, tau = .05, paper_cor = 0)
+  expect_identical(fit$reviews$tau_star_source[1], "k = 1")
+  expect_identical(c(fit$reviews$h_published[1], fit$reviews$g_published[1]), c(1, 0))
+  expect_equal(unique(review_rows(fit, "R1")$commitment_sd), sqrt(.03^2 + .05^2),
+               tolerance = 1e-12)
+  expect_match(fit$issues, "pooled a single sample \\(k = 1\\).*: 'R1'", all = FALSE)
+  # k = 1 with membership by paper: paper P2 expands to two samples (s2, s3).
+  samples <- ex$samples
+  samples$pooled_in <- ifelse(grepl("R2", samples$pooled_in), "R2", "")
+  rv$se[1] <- .08
+  membership <- data.frame(review_id = "R1", paper_id = "P2")
+  for (pc in c(0, .5)) {
+    fit <- review_fit(samples, rv, membership, tau = .05, paper_cor = pc)
+    expect_identical(fit$reviews$members_in_data[1], 2L)
+    expect_identical(c(fit$reviews$h_published[1], fit$reviews$g_published[1]), c(1, 0))
+    expect_equal(unique(review_rows(fit, "R1")$commitment_sd), sqrt(.08^2 + .05^2),
+                 tolerance = 1e-12)
+    expect_equal(fit$linear$att_int$reviews$R1$published$U, .08^2 + .05^2, tolerance = 1e-12)
+  }
+  # k = 2 with three members of unequal SE: h was 1.20 before the cap.
+  s <- data.frame(sample_id = paste0("t", 1:5), paper_id = paste0("Q", 1:5), relation = "a",
+                  year = c(2000, 2001, 2002, 2010, 2011), estimate = c(.2, .3, .25, .22, .28),
+                  se = c(.01, .2, .2, .05, .05), pooled_in = c("A", "A", "A", "", ""))
+  two <- data.frame(review_id = "A", relation = "a", year = 2005, cutoff_year = 2005,
+                    estimate = .2, se = .02, tau = .05, k = 2)
+  fit <- suppressWarnings(qtp_reviews(s, two, tau = .05, paper_cor = 0))
+  expect_identical(c(fit$reviews$h_published, fit$reviews$g_published), c(1, 0))
+  # u^2 = max(0, SE^2 - tau*^2 h) + tau^2 h = 0 + .05^2 with h = 1
+  expect_equal(unique(fit$rows$commitment_sd[fit$rows$included]), .05, tolerance = 1e-12)
+  # The cap never binds when m <= k: k = 3 gives the uncapped m / k factor.
+  two$k <- 3
+  fit <- suppressWarnings(qtp_reviews(s, two, tau = .05, paper_cor = 0))
+  w <- 1 / (c(.01, .2, .2)^2 + .05^2)
+  expect_equal(fit$reviews$h_published, sum(w^2) / sum(w)^2, tolerance = 1e-12)
+})
+
 test_that("the cumulative reference counts each sample once (test 12)", {
   zero <- review_fit(tau = .05, paper_cor = 0)
   s <- zero$samples
@@ -367,6 +408,65 @@ test_that("problems that do not stop the fit are collected as issues (test 20)",
   near <- data.frame(review_id = "R1", sample_id = "S1")
   near_fit <- review_fit(samples, ex$reviews, near, tau = .05)
   expect_match(near_fit$issues, "sample 'S1' \\(R1; membership row 1; did you mean 's1'\\?\\)",
+               all = FALSE)
+})
+
+test_that("issues name the relation of a review that has rows for several relations", {
+  s <- data.frame(sample_id = c(paste0("x", 1:7), paste0("y", 1:4)),
+                  relation = rep(c("x", "y"), c(7, 4)),
+                  year = c(2000, 2001, 2002, 2006, 2007, 2008, 2004, 2000, 2001, 2006, 2007),
+                  estimate = c(.3, .2, .25, .3, .35, .28, .3, .5, .45, .4, .55), se = .1,
+                  pooled_in = c("R1", "R1", "R1", "", "", "", "R1", "", "", "", ""))
+  # R1 has all 4 members in x (x7 in press) and 0 of 2 in y.
+  rv <- data.frame(review_id = "R1", relation = c("x", "y"), year = 2004, cutoff_year = 2003,
+                   estimate = c(.25, .5), se = .06, tau = .05, k = c(4, 2))
+  issues <- suppressWarnings(qtp_reviews(s, rv, tau = .05))$issues
+  expect_match(issues, "Partial coverage .*: R1 \\(y\\): 0 of 2 members in the data \\(earlier",
+               all = FALSE)
+  expect_match(issues, "1 review\\(s\\) have no members in the data: .*: 'R1' \\(y\\)$", all = FALSE)
+  expect_match(issues, paste0("1 member\\(s\\) were published after their review's cutoff year ",
+                              ".*: 'x7' \\(R1, relation x\\)$"), all = FALSE)
+  expect_false(any(grepl("R1 \\(x\\)|'R1' \\(x\\)|'R1'$|R1: ", issues)))
+  # k blank: R1 pooled 1 of 3 earlier x samples and none of y; R2 (one relation) keeps its ID.
+  s <- s[s$sample_id != "x7", ]
+  s$pooled_in <- c("R1", "", "", "", "", "", "R2", "R2", "", "")
+  rv <- data.frame(review_id = c("R1", "R1", "R2"), relation = c("x", "y", "y"), year = 2004,
+                   cutoff_year = 2003, estimate = c(.25, .5, .47), se = .06, tau = .05, k = NA)
+  issues <- suppressWarnings(qtp_reviews(s, rv, tau = .05))$issues
+  expect_match(issues, paste0("R1 \\(x\\): k is blank, so its 1 members in the data were used as ",
+                              "k \\(earlier unpooled samples x2, x3: if R1 pooled them, add R1 to ",
+                              "their pooled_in\\); R2: k is blank"), all = FALSE)
+  expect_match(issues, "have no members in the data: .*: 'R1' \\(y\\)$", all = FALSE)
+  expect_match(issues, "pooled a single sample \\(k = 1\\).*: 'R1' \\(x\\)$", all = FALSE)
+  expect_match(issues, "have no tau and no members .*: 'R1' \\(y\\)$", all = FALSE)
+  expect_match(issues, paste0("2 review\\(s\\) without k did not pool most .*: 'R1' \\(x\\) ",
+                              "\\(2 missed, 1 pooled\\), 'R1' \\(y\\) \\(2 missed, 0 pooled\\)$"),
+               all = FALSE)
+})
+
+test_that("a membership entry for a sample of another relation names that relation", {
+  s <- data.frame(sample_id = c("s1", "s2", "s3", "s4", "s5"), relation = c("y", "x", "x", "x", "x"),
+                  year = c(2000, 2001, 2002, 2006, 2007), estimate = c(.3, .2, .25, .3, .35),
+                  se = .1)
+  rv <- data.frame(review_id = "R1", relation = "x", year = 2004, cutoff_year = 2003,
+                   estimate = .25, se = .06, tau = .05, k = 2)
+  m <- data.frame(review_id = "R1", sample_id = c("s1", "s2"), paper_id = NA)
+  fit <- suppressWarnings(qtp_reviews(s, rv, m, tau = .05))
+  expect_match(fit$issues, paste0("^1 membership entr\\(ies\\) name samples or papers that are not ",
+                                  "in the data for the review's relation and were ignored: sample ",
+                                  "'s1' \\(R1; membership row 1; in the data for relation y, not x\\)$"),
+               all = FALSE)
+  expect_identical(fit$reviews$members_in_data, 1L)
+  # By paper (paper IDs default to the sample IDs), and with the relation in the sheet
+  m <- data.frame(review_id = "R1", sample_id = c(NA, "s2"), paper_id = c("s1", NA),
+                  relation = "x")
+  fit <- suppressWarnings(qtp_reviews(s, rv, m, tau = .05))
+  expect_match(fit$issues, "paper 's1' \\(R1; membership row 1; in the data for relation y, not x\\)",
+               all = FALSE)
+  # A sample in no relation still gets the near match only.
+  m <- data.frame(review_id = "R1", sample_id = c("S2", "s2"))
+  fit <- suppressWarnings(qtp_reviews(s, rv, m, tau = .05))
+  expect_match(fit$issues, "sample 'S2' \\(R1; membership row 1; did you mean 's2'\\?\\)",
                all = FALSE)
 })
 

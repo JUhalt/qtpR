@@ -205,6 +205,24 @@ test_that("a review that pools no sample is dropped with a warning", {
   expect_true(all(is.na(sim$samples$pooled_in)))
 })
 
+test_that("the reviews table has row names 1..n also with a single review", {
+  set.seed(1)
+  one <- qtp_simulate_reviews(review_years = 2010)
+  expect_identical(rownames(one$reviews), "1")
+  expect_identical(attr(one$reviews, "row.names"), 1L)
+  expect_null(names(one$reviews$estimate))
+  expect_false(any(grepl("^estimate", capture.output(print(one$reviews)))))
+  # One review kept out of several, and named review years
+  set.seed(1)
+  kept <- suppressWarnings(qtp_simulate_reviews(review_years = c(2010, 2015), inclusion = .05))
+  expect_identical(nrow(kept$reviews), 1L)
+  expect_identical(rownames(kept$reviews), "1")
+  set.seed(1)
+  named <- qtp_simulate_reviews(review_years = c(a = 2010, b = 2015))
+  expect_identical(rownames(named$reviews), c("1", "2"))
+  expect_null(names(named$reviews$cutoff_year))
+})
+
 test_that("qtp_simulate_reviews() validates its arguments", {
   expect_error(qtp_simulate_reviews(years = c(2001, 2000)), "years must be increasing")
   expect_error(qtp_simulate_reviews(years = 2000), "years must be increasing")

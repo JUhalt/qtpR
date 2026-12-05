@@ -11,11 +11,12 @@ qtp_fisher_z(r, n = NULL)
 kept.}
 
 \item{n}{Optional sample sizes, greater than 3: one value, or one per
-correlation.}
+correlation. Missing values (also an all-\code{NA} column) give a missing
+\code{se}.}
 }
 \value{
 A data frame with columns \code{estimate} (Fisher z) and \code{se} (\code{NA}
-when \code{n} is not given).
+when \code{n} is not given or missing).
 }
 \description{
 Study-level checkpoints (\code{\link[=qtp_samples]{qtp_samples()}}, \code{\link[=qtp_reviews]{qtp_reviews()}}) need every

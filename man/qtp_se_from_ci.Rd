@@ -18,7 +18,8 @@ qtp_se_from_ci(
 \item{level}{Confidence level, strictly between 0 and 1.}
 
 \item{df}{Degrees of freedom of the t quantile; \code{Inf} (default) uses the
-normal quantile. One value, or one per interval.}
+normal quantile. One value, or one per interval, never missing (missing
+limits give a missing SE, but a missing \code{df} stops with its positions).}
 
 \item{transform}{\code{"identity"} (default), \code{"fisher_z"} (limits are
 correlations) or \code{"log"} (limits are ratios).}

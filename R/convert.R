@@ -10,9 +10,10 @@
 #' @param r Correlations, strictly between -1 and 1. Missing values are
 #'   kept.
 #' @param n Optional sample sizes, greater than 3: one value, or one per
-#'   correlation.
+#'   correlation. Missing values (also an all-`NA` column) give a missing
+#'   `se`.
 #' @return A data frame with columns `estimate` (Fisher z) and `se` (`NA`
-#'   when `n` is not given).
+#'   when `n` is not given or missing).
 #' @references Borenstein, M., Hedges, L. V., Higgins, J. P. T., &
 #'   Rothstein, H. R. (2009). *Introduction to meta-analysis*. Wiley.
 #'   \doi{10.1002/9780470743386}
@@ -28,7 +29,10 @@ qtp_fisher_z <- function(r, n = NULL) {
          paste(utils::head(which(abs(r) >= 1), 5L), collapse = ", "), ")", call. = FALSE)
   se <- rep(NA_real_, length(r))
   if (!is.null(n)) {
-    if (!is.numeric(n) || !length(n) %in% c(1L, length(r)))
+    # An all-missing n (a blank column read as logical) gives missing SEs.
+    if (is.logical(n) && all(is.na(n))) n <- as.numeric(n)
+    if (!is.numeric(n)) stop("n must be numeric sample sizes", call. = FALSE)
+    if (!length(n) %in% c(1L, length(r)))
       stop("n must be one sample size or one per correlation", call. = FALSE)
     if (any(n <= 3, na.rm = TRUE))
       stop("Sample sizes must exceed 3 for the Fisher z standard error (positions ",
@@ -56,7 +60,8 @@ qtp_fisher_z <- function(r, n = NULL) {
 #' @param lower,upper Lower and upper confidence limits, as reported.
 #' @param level Confidence level, strictly between 0 and 1.
 #' @param df Degrees of freedom of the t quantile; `Inf` (default) uses the
-#'   normal quantile. One value, or one per interval.
+#'   normal quantile. One value, or one per interval, never missing (missing
+#'   limits give a missing SE, but a missing `df` stops with its positions).
 #' @param transform `"identity"` (default), `"fisher_z"` (limits are
 #'   correlations) or `"log"` (limits are ratios).
 #' @return A numeric vector of standard errors on the analysis scale.
@@ -79,10 +84,13 @@ qtp_se_from_ci <- function(lower, upper, level = .95, df = Inf,
   upper <- rep_len(upper, n)
   if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1)
     stop("level must be a single number strictly between 0 and 1", call. = FALSE)
-  if (!is.numeric(df) || !length(df) %in% c(1L, n) || anyNA(df) || any(df <= 0))
+  positions <- function(bad) paste(utils::head(which(bad), 5L), collapse = ", ")
+  if ((is.numeric(df) || is.logical(df)) && anyNA(df))
+    stop("df is missing at position(s) ", positions(is.na(df)), ": give each interval's ",
+         "degrees of freedom (Inf for a normal interval)", call. = FALSE)
+  if (!is.numeric(df) || !length(df) %in% c(1L, n) || any(df <= 0))
     stop("df must be positive (Inf for a normal interval): one value or one per interval",
          call. = FALSE)
-  positions <- function(bad) paste(utils::head(which(bad), 5L), collapse = ", ")
   either <- function(test) (!is.na(lower) & test(lower)) | (!is.na(upper) & test(upper))
   reversed <- !is.na(lower) & !is.na(upper) & lower > upper
   if (any(reversed))

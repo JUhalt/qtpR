@@ -177,11 +177,13 @@ qtp_simulate_reviews <- function(years = 2000:2030, papers_per_year = 3, per_pap
                           if (length(ids)) paste(ids, collapse = ";") else NA_character_
                         }, character(1)),
                         stringsAsFactors = FALSE)
+  # unname(): one kept review would otherwise take its row name from the
+  # column name of pools[kept, "estimate"].
   reviews <- data.frame(review_id = review_ids[kept], relation = rep("simulated", sum(kept)),
-                        year = as.numeric(review_years[kept]), cutoff_year = cutoffs[kept],
-                        estimate = pools[kept, "estimate"], se = pools[kept, "se"],
-                        tau = pools[kept, "tau"], k = k[kept], model = rep("random", sum(kept)),
-                        stringsAsFactors = FALSE)
+                        year = as.numeric(review_years[kept]), cutoff_year = unname(cutoffs[kept]),
+                        estimate = unname(pools[kept, "estimate"]), se = unname(pools[kept, "se"]),
+                        tau = unname(pools[kept, "tau"]), k = k[kept],
+                        model = rep("random", sum(kept)), stringsAsFactors = FALSE)
   list(samples = samples, reviews = reviews)
 }
 
