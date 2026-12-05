@@ -11,6 +11,8 @@ It reports two families of scores that answer different questions:
 
 The second family is **not** a measure of accuracy or progress (see [why](#why-evidence-against-zero-is-not-accuracy)).
 
+**A step-by-step procedure.** `vignette("procedure", package = "qtpR")` sets out what to decide, record, run and report at each of nine steps, works through the TPB example below, and shows which step answers which common objection (evidence against zero, the starting point, overlap, changes in measurement or publication, applicability beyond psychology, validation).
+
 [Install](#install) · [Quick start](#quick-start) · [History](#a-short-history) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data) · [Worked example](#worked-example-forty-years-of-tpb-intentionbehaviour-reviews) · [Checking assumptions](#checking-assumptions) · [Your own data](#use-your-own-data) · [Theory revisions](#theory-revisions) · [Status](#status-and-validation)
 
 ## Install
@@ -416,7 +418,7 @@ qtp_progress(fit, seed = 1)
 qtp_decompose(fit)
 ```
 
-Each review is scored only on samples dated after its search cutoff that it did not pool (380 review–sample pairs from 57 papers). Fisher z scale; CRPS skill against a cumulative meta-analysis of all samples available at the review's cutoff, positive when the review wins:
+Each review is scored only on samples dated after its search cutoff that it did not pool (380 review–sample pairs from 57 papers). Fisher z scale; CRPS skill against a running (cumulative) meta-analysis of all samples published in earlier years than each new sample (from other papers), positive when the review wins:
 
 | Review | Cutoff | Pooled z (r) | New samples | 95% coverage | Mean z | Skill (SE) | Expected from precision |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -432,7 +434,7 @@ Each review is scored only on samples dated after its search cutoff that it did 
 
 What it shows:
 
-- **No net learning about the magnitude.** Taken together, the published reviews forecast new samples about as well as pooling everything available (+.001 CRPS, SE .002). Successive reviews do not improve on their predecessors: the gain pooled over the seven pairs is −.0015 (stable-effect p = .19). The estimate wanders around r ≈ .45–.50, and its forecasts are dominated by large between-sample heterogeneity (τ ≈ .27 on the z scale).
+- **No net learning about the magnitude.** Taken together, the published reviews forecast new samples about as well as pooling everything available (+.001 CRPS, SE .002). Successive reviews do not improve on their predecessors: the gain pooled over the seven pairs is −.0015 (stable-effect p = .19). The estimate wanders around r ≈ .45–.50, and its forecasts are dominated by large between-sample heterogeneity (τ ≈ .30 on the z scale).
 - **One review overshot.** Van den Putte's 1993 estimate (r ≈ .62) overpredicted the next 70 samples. It forecast them worse than Kim & Hunter's estimate from the same year (by .063 CRPS, p < .001), and Randall & Wolff (1994) corrected it.
 - **How a review is pooled matters as much as which studies it pools.** `qtp_decompose()` splits each review's skill into analysis, selection and recency. For the three reviews with per-study tables, the *analysis* part is the largest: their bare-bones, N-weighted estimates forecast better than a random-effects re-pool of their own samples. The re-pool gives small samples with high correlations more weight on the z scale.
 - **What this is, and what it is not.** This tests *knowledge progress*: did successive summaries of the evidence learn? The theory itself states no number for intention → behaviour, so these results do not test *theory progress*. A dated theory value would be entered as a `kind = "theory"` row (see above).
@@ -492,12 +494,12 @@ The checks:
 | Influence | Whether one row, source, relation or review drives a mean score |
 | Legacy HQ/TQ | Decisions in the inconclusive zone, decisions that change once τ is allowed, concentration of TQ, misleading Bayes factors |
 
-In the TPB example no assumption fails outright, but calibration draws a warning, in two ways:
+In the TPB example calibration is the weak point, in two ways:
 
-- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: the PIT values pile up in the lowest two deciles, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate; the median p is .011.
+- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: the PIT values pile up in the lowest two deciles, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is about .01, which is the FAIL threshold, so the verdict is borderline: WARN at `B = 200, seed = 1` (median p .011, shown above) and FAIL in 5 of 9 runs with `B` = 100, 200 or 500 and seeds 1 to 3. Read it as a calibration problem either way.
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should.
 
-The reference meta-analysis fails more clearly (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
+The reference meta-analysis fits worse still (median p < .001; its check is a model check, so its verdict stops at WARN), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
 
 ## Use your own data
 
@@ -534,12 +536,37 @@ summary(rev)
 
 These standard errors are conditional on the two commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses. For successive reviews of primary samples, see [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data).
 
-The vignette (`vignette("getting-started", package = "qtpR")`) walks through these steps.
+The vignettes walk through these steps: `vignette("getting-started", package = "qtpR")` for a first analysis and `vignette("procedure", package = "qtpR")` for the whole procedure, including scoring a theory's own values (its Step 8).
+
+### Scoring theory revisions on the union of relations
+
+Revisions often drop relations as well as change values. Averaging each version over its own relations rewards dropping: a revision that keeps only the relations its predecessor predicted well scores higher without predicting anything better. `qtp_versions()` therefore scores every version on the union of the relations the versions commit to. Where a version makes no commitment it is *silent* and scores as the reference forecaster, skill 0. Dropping a relation then changes a version's score by exactly what the old commitment did against the accumulated evidence: the version gains what that commitment lost and gives up what it earned. Silence earns nothing of its own, and the paired split (`from_shared`, `from_a_only`, `from_b_only`) shows how much of a difference comes from dropped or added relations. Adding a relation helps only if it predicts better than the accumulated evidence. Explained variance behaves differently: in-sample R² cannot fall when predictors are added, so it rewards adding them, whereas an out-of-sample score falls when an added commitment predicts badly.
+
+```r
+# Simulated: the first version commits to four threats, the revision to two
+threats <- c("realistic", "symbolic", "anxiety", "stereotypes")
+obs <- data.frame(relation = rep(threats, each = 8), source_id = paste0("s", 1:32),
+                  year = rep(seq(1999, 2013, 2), 4), se = .06, delta_se = .02,
+                  anchor_type = "theory_derived",
+                  estimate = rep(c(.35, .40, .45, .20), each = 8) +
+                             c(-.04, .03, -.01, .05, -.03, .02, 0, -.02))
+v1 <- transform(obs, theory_version = "v1", anchor_year = 2000, delta = .30)
+v2 <- transform(obs, theory_version = "v2", anchor_year = 2002,
+                delta = c(realistic = .35, symbolic = .40)[relation])
+fit <- qtp(rbind(v1, v2), founder = "provided")
+x <- qtp_versions(fit)
+x
+```
+
+Both versions are scored on the same 24 observations: those published after 2002, when the later version was fixed, and included for every version that commits to their relation. The revision gains .052 (clustered SE .007). The output splits the gain: .036 comes from the two threats it no longer commits to, where the first version predicted worse than the meta-analysis, and .016 from better values for the two shared threats. `after = "each"` scores each version on its own included rows instead (descriptive, not paired), and a year, such as `after = 2005`, sets the cut-off when commitment dates are unknown. `as.data.frame(x, what = "relations")` gives the mean skill per version and relation.
+
+Commitments to zero-order effects cannot show a revision that changes only unique (partial) effects, such as the effect of one threat controlling for the others. Scoring such a revision needs both versions to commit to the unique effects as relations of their own ([issue #10](https://github.com/JUhalt/qtpR/issues/10)).
 
 ## Status and validation
 
 - **Validated arithmetic.** The HQ, signed HQ and Bayes scores reproduce the original analysis scripts to 1e-10 on the archived TPB table (`studies/sim1-trajectory-labels/audit.R`, `tools/reproduce.R`). The accuracy scores are standard proper scoring rules and are tested against closed forms and numerical integration.
 - **Trajectory labels are not validated.** In the 256-condition simulation in [`studies/sim1-trajectory-labels`](studies/sim1-trajectory-labels/PROTOCOL.md), a rule labelling programs "consistently progressive" when cumulative TQ never decreases did so for 61.0% of programs whose predictions worsened. qtpR therefore reports scores and diagnostics, not verdicts.
+- **Validation simulation (preregistered; running).** [`studies/sim2-validation`](studies/sim2-validation/PROTOCOL-AMENDMENT.md) tests, on simulated programmes with known truth, whether the accuracy scores avoid the maturation artefact of cumulative TQ (Study 2a), how well trajectory classes are recovered (2b), and the error rates of the revision tests under sample overlap (2c). A [supplementary arm](studies/sim2-validation/SUPPLEMENT-REVIEWS-ARM.md) checks the false-positive rate and power of `qtp_reviews()` and `qtp_progress()`. Results will be added here when the frozen runs finish.
 - **Data.** In the [TPB scoring sheet](inst/extdata/tpb.csv), twelve effects converted from Hedges' *g* keep interval widths from the original scale; see the [methods audit](AUDIT.md). The bundled [integrated threat](inst/extdata/itt_meta.csv) and [intergroup contact](inst/extdata/ch_meta.csv) extractions keep their original layouts and are not yet in qtpR's format.
 - **Real study-level example.** The TPB intention–behaviour files were transcribed by two independent coders. A 25-sample audit against the page images found no transcription errors, and re-pooling each review's printed rows reproduces its published estimate (`inst/extdata/tpb-ib/validation.md`).
 - **Sources.** Lakatos (1970), *Criticism and the Growth of Knowledge*, 91–196 · Meehl (1990), *Psychological Inquiry*, 1, 108–141 · Dawid (1984), *JRSS A*, 147, 278–292 · [Witte (2025)](https://doi.org/10.1027/2151-2604/a000606) · [Witte & Zenker (2017)](https://doi.org/10.3389/fpsyg.2017.01847) · [Gneiting & Raftery (2007) on proper scoring rules](https://doi.org/10.1198/016214506000001437) · [Project materials on OSF](https://osf.io/ks8wp/)

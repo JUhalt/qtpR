@@ -1,5 +1,17 @@
 # qtpR 0.0.1.9006
 
+## Theory revisions and the procedure
+
+* New `qtp_versions()` scores theory versions on the union of the relations any of them commits to. A version that is silent on a relation is scored as the reference forecast there (skill 0), so dropping a relation changes a version's score only by what the dropped commitment did against the accumulated evidence, and that part is reported separately. Paired differences get clustered SEs and are split exactly into the parts from shared relations and from each version's own relations (`from_shared`, `from_a_only`, `from_b_only`). `after = "latest"` scores every version on observations published after the latest version was fixed; `after = "each"` gives descriptive differences only.
+* New vignette `vignette("procedure")`: nine steps (state the question, date the commitments, record membership and moderators, check assumptions, score, test change, sensitivity, theory revisions, report), each with what to decide, record, run and report, worked on the bundled TPB intention-behaviour reviews, with answers to common objections and a reporting checklist.
+
+## Fixes before the validation runs
+
+* `qtp_progress()`: when the null draws of a statistic do not vary, its `p_stable_*` is now `NA` and the print says why. This happens for two theory values with SE 0, which the stable-effect null takes to equal the effect exactly; before, any nonzero difference got the minimum p-value, 2/(draws + 1). Use the conditional test (`crps_gain_p`) for such pairs.
+* `qtp_check()` on `qtp_reviews()` fits now reads the CI, sample-size and `effect_type` columns of the samples sheet, effect by effect: estimates outside their own CI, implausible implied N and mixed effect types are found for review fits too, and the reviews' own CIs are checked. The fit keeps the effect-level sheet as `fit$sheet`; scores are unchanged.
+* `qtp()` no longer warns about repeated sources when observations are stacked once per theory version: `qtp_diagnostics()`'s `repeated_source` counts an observation repeated with identical values once, as the reference forecaster and tau already did.
+* The regression test of `qtp()` on the TPB data allows a relative difference of 1e-10, because platforms differ in the last digits of the CRPS.
+
 ## Study-level checkpoints
 
 * New `qtp_reviews()` scores each review of a relation (a meta-analysis, systematic review or data evaluation) as a forecast of the primary samples it did not pool and could not have pooled. Rows are samples, so every sample counts once: overlapping reviews are not double counted, and heterogeneity comes from the samples rather than from the spread of reviews. It scores the published estimates (default) or a recomputation from each review's members, compares each review with a running meta-analysis of the earlier samples (`reference = "cumulative"`) or of the samples the review could have pooled (`"available"`), and allows for samples clustered in papers (`paper_cor`). The holdouts `"after_cutoff"` (default), `"after_review"`, `"outside"` and `"none"` decide which samples count as forecasts. Problems are collected in `fit$issues` and raised as one warning that names the reviews and samples.
