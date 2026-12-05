@@ -15,6 +15,17 @@ Every score comes from qtpR, so the run also checks the software (amendment, sec
 - **The confirmatory run must use the committed checkpoint-mode build** (the commit that adds `qtp_reviews()`, `qtp_progress()` and the study-level mode). Install that commit as described in "Pin the build", then repeat the check and smoke configurations with it before the full run.
 - **The reviews arm (`rv2b`, `rv2c`) is optional and untested.** It runs only if the installed qtpR exports both `qtp_reviews()` and `qtp_progress()`. `qtp_progress()` did not exist when this was written. Before dispatch, `run.R` runs the arm once and stops if it fails or disagrees with the fallback. If that happens, rerun with `--reviews no`.
 
+## Quick start (Windows, one script)
+
+`run-sim.ps1` does everything below in two commands, from PowerShell in this folder:
+
+```
+.\run-sim.ps1 -Stage dev              # pinned build, tests and smoke run: about 10 minutes
+.\run-sim.ps1 -Stage full -Frozen     # after the amendment is frozen: about 5 hours on 10 cores
+```
+
+It clones tag `sim2-validation-2026-12-05` into `C:\qtpR-sim\src` and installs it into `C:\qtpR-sim\lib`. Output goes to `C:\qtpR-sim\out`. When the run finishes, the script zips the report tables, figures and log into `C:\qtpR-sim\sim2-validation-<stage>-results.zip`. An interrupted run resumes when the same command is repeated. Options: `-Base` (another local folder), `-Workers N`, `-RBin` (R's bin folder).
+
 ## Requirements
 
 - R ≥ 4.1 with its base packages (`parallel`, `stats`, `tools`, `utils`). No compiler, and no package besides qtpR.
