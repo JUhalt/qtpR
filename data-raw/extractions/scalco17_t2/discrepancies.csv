@@ -1,0 +1,13 @@
+file,row,column,coderA_value,coderB_value,final_value,reason
+table.csv,all,"all 10 r_* value columns, N, study, year, id",(identical),(identical),(identical),"0 value disagreements across 24 rows x 10 correlations + N/study/year/id; page image p.7 checked for random rows 4,7,8,9,12,16,19,21,22,24 (seed 20171): all match. Cross-checks: N sums to 11,349; non-n.r counts and N match Table 4 k/N for all 10 relations; att-int, sn-int, pbc-int, int-beh values match Table 3 stem-and-leaf exactly; DL re-pool reproduces Table 4 r and Q to within rounding"
+table.csv,all,*_sig and *_fn columns (absent marker),(blank),-,-,"Formatting only; task asks for ""-"" where absent. No substantive marker disagreement"
+table.csv,19,notes,note without PBC-BEH remark,"adds ""(no a printed on PBC-BEH)""",B wording,Image p.7 confirms PBC-BEH 0.600*** carries no footnote a
+pooled.csv,"Attitude-SN, Attitude-PBC, SN-PBC, Attitude-Behavior, SN-Behavior (Table 4 and p.10 text restatements)",all,(not extracted),10 rows,excluded,"Not among the named relations (att-int, sn-int, pbc-int, int-beh, pbc-beh); B values themselves match Table 4/p.10 images. Note: p.10 prints attitude-behavior as ""SEatt-pbc = 0.44"" (label misprint, B correct)"
+pooled.csv,PBC-Behavior excluding outlier Vassallo et al. 2016,row presence,"row with estimate ""not printed""",(absent; mentioned only in summary),"included as ""not printed""","Image p.9: ""A further meta-analytic process where the outlier was removed was performed"" with no estimate printed"
+pooled.csv,SN->Attitude->Intention mediation,row presence,"CI 0.12-0.19, estimate not printed",(absent),included,"Image p.11: ""(95% CI = [0.12,0.19])""; indirect effect for SN-intention"
+pooled.csv,SN->PBC->Intention mediation,row presence,"CI 0.02-0.05, estimate not printed",(absent),included,"Image p.11: ""(95% CI = [0.02,0.05])"""
+pooled.csv,text restatements p.10,estimate_as_printed,0.61 / 0.50 / 0.32 / 0.33 / 0.55,SEatt-int = 0.61 etc.,numeric (label moved to metric),"Formatting only; same numbers, verified on image p.10"
+pooled.csv,MASEM Model 3 five studies PBC->Behavior,N,not stated,-,not stated,"Image p.10 gives no N for the five-study refit (6223-2905=3318 implied, noted)"
+pooled.csv,MASEM rows,heterogeneity_as_printed,not reported,-,-,Formatting only
+pooled.csv,Table 4 / Model 2 / Model 3 rows for named relations,"estimates, k, N, CI, Q, I2",(identical),(identical),(identical),"All verified on images p.8 (Fig. 3), p.9 (Table 4, Fig. 4), p.10 (text, Table 5 note)"
+search.txt,-,content,"March 2016 quote, p.4; latest year 2016; received 1 Sep 2016",same quote; latest 2016; earliest 1992,merged,No disagreement; quote verified on image p.4

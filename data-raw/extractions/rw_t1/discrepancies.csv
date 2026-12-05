@@ -1,0 +1,13 @@
+row,column,coder_A_value,coder_B_value,final_value,reason
+pooled: time-category F test,(whole row),"row present (F = .4409, p > .05; p. 411)",absent (mentioned only in notes of the Table 2 rows),"row included: F = .4409, p > .05, page 7/411, k blank",Printed moderator test result for the relation (p. 411 image); belongs in pooled.csv. Coder A right.
+pooled: time-category F test,k,98,(no row),blank (noted),k is not printed with the F test; left blank and noted rather than inferred.
+"pooled: log time x I-B r, self-report",estimate_as_printed,. 03,.03,.03,Image p. 412 shows '. 03' with a stray typesetting space; value is .03. Kept as .03 and noted the printed spacing. Formatting only; both coders recorded the same printed fact.
+pooled: type of behaviour moderator,estimate_as_printed,over 19 per cent,(blank),over 19 per cent,Image p. 413: 'explained over 19 per cent of the variance'. The estimate belongs in estimate_as_printed. Coder A right.
+pooled: type of behaviour moderator,heterogeneity_as_printed,"F = 3.44, p < .01","full sentence incl. 'over 19 per cent ... (F = 3.44, p < .01)'","F = 3.44, p < .01",Test statistic only; the percentage moved to the estimate column. Coder A right.
+pooled: log-time and moderator rows (7 rows),interval_type,(blank),none,none,No interval printed for these results. Coder B's explicit value adopted. Formatting only.
+pooled: self-report and alcohol/drug rows,heterogeneity_as_printed,wording variant,wording variant,merged wording,"Same printed statistics (z = 1.61, p = .05; chi square 11.77 vs 11.07). Wording only, no value difference."
+pooled: alcohol/drug row,k,(blank),(blank),12,"Added by the reconciler. p. 411 prints drug/alcohol-related activities N = 12, which is the k for this subgroup r. Both coders left it blank."
+table rows 1-98,all data columns,-,-,no disagreements,"Zero disagreements in study, year, activity, N, r, self_report, intention_type, behaviour_type, time_category, page or carried-down flag. All 98 rows re-verified on 300 dpi page images (PDF pp. 5-6)."
+table row 25,notes,(none),stray accent mark over 'good',note added,Image confirms a print artefact over 'good'. Value 'good' unchanged. Annotation only.
+table rows 50/51,notes,on row 50,on row 51,both rows,Page-break note. Annotation only.
+"table rows 61, 62, 67",notes,(none),(none),footnote 1 note added,Footnote 1 p. 408 says the Albrecht & Carpenter (1976) and Gordon (1989) lags were estimated as mid-semester (eight weeks). Added by the reconciler. Annotation only.

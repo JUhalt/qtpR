@@ -1,0 +1,6 @@
+row,column,coderA_value,coderB_value,final_value,reason
+80 (A) / sub_Immigrant (B),marker,bold; shaded row,bold; shaded row; Q and I2 cells blank,bold; shaded row,"Annotation wording only; page 23 image shows a bold, shaded row. Blank Q/I2 cells recorded in notes instead of marker. No printed value at stake."
+95 (A) / sub_Refugee (B),marker,bold; shaded row,bold; shaded row; Q and I2 cells blank,bold; shaded row,"Annotation wording only; page 24 image shows a bold, shaded row. Blank Q/I2 cells recorded in notes."
+80-96,row (identifier),"sequential 1-96 incl. summary rows (Immigrant = 80, Refugee = 95, Overall = 96)",studies 1-93 plus sub_Immigrant / sub_Refugee / overall,row = sequential 1-96 (A); added study_row = 1-93 for study rows (B),Numbering convention only; both versions have the same 96 rows in the same printed order. Final keeps both identifiers.
+"80, 95, 96",row_type,subgroup_summary / overall_summary,subtotal / overall,subgroup_summary / overall_summary,Label vocabulary only.
+"30-38, 84, 92, 93 (A numbering)",public_dataset,ESS / DPES (+ explanation in notes),yes: ... (column public_dataset_flag),ESS / DPES (+ explanation in notes),Same 12 rows flagged by both; format only. Basis checked: p.17 (13 data sets from ESS and DPES) and reference list [Data set] entries; 13th set (Thomassen DPES 1994) not in this block.
