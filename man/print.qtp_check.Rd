@@ -6,7 +6,7 @@
 \alias{as.data.frame.qtp_check}
 \title{Print, summarize and tabulate assumption checks}
 \usage{
-\method{print}{qtp_check}(x, all = FALSE, width = getOption("width"), ...)
+\method{print}{qtp_check}(x, detail = FALSE, all = FALSE, width = getOption("width"), ...)
 
 \method{summary}{qtp_check}(object, ...)
 
@@ -15,8 +15,11 @@
 \arguments{
 \item{x, object}{A \code{qtp_check} object.}
 
-\item{all}{Print every finding, including those that passed, without
-collapsing.}
+\item{detail}{Print the detailed view (test results and advice) instead
+of the overview.}
+
+\item{all}{Print every finding of the detailed view, including those
+that passed, without collapsing. Implies \code{detail = TRUE}.}
 
 \item{width}{Line width for wrapping.}
 
@@ -25,7 +28,7 @@ collapsing.}
 \item{row.names, optional}{Passed to \code{\link[=as.data.frame]{as.data.frame()}}.}
 
 \item{what}{\code{"flags"} (default; one row per finding), \code{"checks"} (one row
-per check with its worst severity and number of findings), the name of
+per check with its verdict, worst severity, number of findings and advice), the name of
 any table of the result (for example \code{"tau"}, \code{"coverage"} or
 \code{"founder"}), \code{"duplicates"} (the links between relations) or
 \code{"duplicate_pairs"} (the repeated values).}
@@ -35,19 +38,29 @@ any table of the result (for example \code{"tau"}, \code{"coverage"} or
 \code{as.data.frame()} return data frames.
 }
 \description{
-\code{print()} reports the findings of \code{\link[=qtp_check]{qtp_check()}} in plain language,
-grouped by assumption and sorted from serious to note within each group;
-passed and skipped checks are listed at the end of each group. When one
-check flags more than 3 relations with the same severity they are
+\code{print()} gives an overview: one line per assumption with a verdict, and
+the names of the checks that did not pass. \code{print(x, detail = TRUE)} gives
+the detailed view: every test's result in plain language with its
+statistic and pass rule, grouped by assumption and sorted from FAIL to
+NOTE, each followed by a recommendation of what to do or try next. When
+one check flags more than 3 relations with the same verdict they are
 collapsed into one line. \code{summary()} returns one row per check with its
-worst severity, and \code{as.data.frame()} returns the findings or any other
-table of the result.
+verdict and advice, and \code{as.data.frame()} returns the findings or any
+other table of the result.
+}
+\details{
+Verdicts map the severities of the findings: FAIL (serious; the
+assumption is likely violated), WARN (warning; a possible problem), NOTE
+(note; passed, with a caveat to read), PASS (ok) and N/A (skipped; the
+check could not be run on this fit). A check's verdict is that of its
+worst finding, and an assumption's verdict is that of its worst check.
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 fit <- suppressWarnings(qtp(tpb, founder = "provided"))
 chk <- qtp_check(fit, checks = c("heterogeneity", "dependence"), B = 0)
-print(chk, all = TRUE)
+print(chk)
+print(chk, detail = TRUE)
 summary(chk)
 as.data.frame(chk, what = "dependence")
 }

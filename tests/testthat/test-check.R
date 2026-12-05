@@ -648,7 +648,11 @@ test_that("as.data.frame(), summary() and print() work", {
   s <- summary(chk)
   expect_identical(s, as.data.frame(chk, what = "checks"))
   expect_identical(nrow(s), nrow(unique(f[c("assumption", "check")])))
-  expect_identical(names(s), c("assumption", "check", "severity", "findings"))
+  expect_identical(names(s), c("assumption", "check", "verdict", "severity", "findings", "advice"))
+  expect_identical(s$verdict, unname(c(skipped = "N/A", ok = "PASS", note = "NOTE", warning = "WARN",
+                                       serious = "FAIL")[as.character(s$severity)]))
+  expect_true(all(nzchar(s$advice[s$severity >= "note"])))
+  expect_true(all(s$advice[s$severity < "note"] == ""))
   expect_identical(sum(s$findings), nrow(f))
   expect_identical(as.data.frame(chk, what = "tau"), chk$tau)
   expect_identical(as.data.frame(chk, what = "duplicates"), chk$duplicates$links)
@@ -659,14 +663,19 @@ test_that("as.data.frame(), summary() and print() work", {
   out <- utils::capture.output(res <- withVisible(print(chk, width = 70)))
   expect_false(res$visible)
   expect_identical(res$value, chk)
-  body <- out[startsWith(out, "  [")]
   expect_true(all(nchar(out) < 70))
-  expect_identical(sum(startsWith(body, "  [serious]")), 3L)
-  expect_true(any(grepl("^45 checks: 2 serious", out)))
+  expect_true(any(grepl("^45 checks: 2 FAIL", out)))
+  expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),
+                   length(unique(as.character(s$assumption))))
+  det <- utils::capture.output(print(chk, detail = TRUE, width = 70))
+  expect_true(all(nchar(det) < 70))
+  expect_identical(sum(startsWith(det, "  [FAIL]")), 3L)
+  expect_gt(sum(grepl("^ +Try: ", det)), 0L)
   all_out <- utils::capture.output(print(chk, all = TRUE))
-  expect_gt(length(all_out), length(utils::capture.output(print(chk))))
+  expect_gt(length(all_out), length(det))
 
   expect_snapshot(print(chk))
+  expect_snapshot(print(chk, detail = TRUE))
 })
 
 test_that("check groups and thresholds can be chosen", {
