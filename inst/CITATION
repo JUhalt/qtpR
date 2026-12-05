@@ -1,0 +1,13 @@
+bibentry(
+  bibtype = "Manual",
+  title = "{qtpR}: Evaluate the Quantitative Commitments of Research Programs",
+  author = person("Joshua", "Uhalt", comment = c(ORCID = "0000-0003-1455-8737")),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/JUhalt/qtpR",
+  textVersion = paste0(
+    "Uhalt, J. (2026). qtpR: Evaluate the Quantitative Commitments of ",
+    "Research Programs. R package version ", meta$Version, ". ",
+    "https://github.com/JUhalt/qtpR"
+  )
+)

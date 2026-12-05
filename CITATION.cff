@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use qtpR, please cite it as below. In R, citation(\"qtpR\") gives the installed version."
+type: software
+title: "qtpR: Evaluate the Quantitative Commitments of Research Programs"
+authors:
+  - family-names: Uhalt
+    given-names: Joshua
+    orcid: "https://orcid.org/0000-0003-1455-8737"
+license: GPL-3.0-only
+repository-code: "https://github.com/JUhalt/qtpR"
+url: "https://github.com/JUhalt/qtpR"
+abstract: >-
+  qtpR scores the quantitative commitments of a research program against
+  later evidence. Each commitment is treated as a forecast and scored with
+  proper scoring rules (CRPS, log score, interval coverage) against a
+  cumulative meta-analysis of the evidence available before it. With
+  study-level data, each review is scored on the primary samples it did not
+  pool, and successive reviews are tested for progress beyond their
+  precision. Assumption checks and a step-by-step procedure come with the
+  package.
+keywords:
+  - research programs
+  - theory evaluation
+  - forecast evaluation
+  - proper scoring rules
+  - meta-analysis
+  - R

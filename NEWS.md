@@ -1,5 +1,11 @@
 # qtpR 0.0.1.9006
 
+## A second worked example, and contributing
+
+* New vignette `vignette("itt")`: a second worked example on integrated threat theory (realistic and symbolic threat and attitudes toward migrants). It uses three reviews (2006, 2019, 2020) and 159 samples. The data are bundled as `itt-samples.csv`, `itt-reviews.csv` and `itt-membership.csv`, with their provenance in `inst/extdata/itt/`. Every sample comes from the latest review, so only the two earlier reviews can be scored, and the vignette says what the data cannot show.
+* When `qtp()` flags a repeated source because an observation is copied under the same commitment, and the copies differ in other columns, the message now names those columns. If they label theory versions, it says to put the label in a `theory_version` column. `qtp_versions(by = )` with another column warns once in the same case. Flags and scores are unchanged.
+* New `CITATION` (`citation("qtpR")`), `CITATION.cff`, `CONTRIBUTING.md` and a code of conduct.
+
 ## Theory revisions and the procedure
 
 * New `qtp_versions()` scores theory versions on the union of the relations any of them commits to. A version that is silent on a relation is scored as the reference forecast there (skill 0), so, when the versions are scored on the same observations (`after = "latest"` or a year), dropping a relation changes a version's score only by what the dropped commitment did against the accumulated evidence, and that part is reported separately. Paired differences get clustered SEs and are split exactly into the parts from shared relations and from each version's own relations (`from_shared`, `from_a_only`, `from_b_only`). `after = "latest"` scores every version on observations published after the latest version was fixed; `after = "each"` gives descriptive differences only.

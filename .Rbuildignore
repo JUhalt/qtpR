@@ -20,3 +20,4 @@
 \.Rcheck$
 ^qtpR_.*\.tar\.gz$
 ^data-raw$
+^CODE_OF_CONDUCT\.md$
