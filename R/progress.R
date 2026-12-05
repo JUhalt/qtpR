@@ -1,0 +1,1154 @@
+# Progress of review checkpoints: qtp_progress() and its methods. Pairs of
+# checkpoints of a relation are compared on the samples neither could have
+# pooled, conditionally (both values taken as fixed), against what their
+# precision alone predicts, and unconditionally under a stable-effect null
+# model whose draws are linear in the samples (fit$linear; see the comment at
+# the top of R/reviews.R). Only qtp_progress() draws random numbers.
+
+#' Test whether later checkpoints forecast new samples better
+#'
+#' Compares the checkpoints of each relation of a review fit, pair by pair,
+#' on the samples that neither could have pooled, and compares each
+#' checkpoint with the reference forecaster (the running meta-analysis).
+#' For every pair it answers four questions: did the later checkpoint
+#' forecast these samples better, taking both values as given; how much
+#' better should it be from its greater precision alone; is the gain larger
+#' than precision explains when both checkpoints are treated as estimates of
+#' a stable effect; and did the pooled estimate itself move.
+#'
+#' @section Pairs:
+#' Within each relation, checkpoints are ordered by their dates (cutoff
+#' year, then publication year). Checkpoints with identical dates are
+#' concurrent and never paired. Pairs are built within three blocks:
+#' * `reviews`: reviews against reviews, as `pairs` says: `"successive"`
+#'   (default) pairs each review with every review of the immediately
+#'   preceding date, `"first"` with every review of the earliest date, and
+#'   `"all"` every ordered pair.
+#' * `theory`: theory values against theory values, paired the same way.
+#' * `theory_vs_review`: every review against every theory value, whatever
+#'   their dates. Positive gains favour the theory value.
+#'
+#' Theory values never break the chain of reviews, and only the `reviews`
+#' block enters the pooled test of each relation. Checkpoints without a
+#' commitment in the fit (no published estimate, or no members to recompute)
+#' are left out. A pair is scored on its common eligible samples: the
+#' samples scored for both checkpoints under the fit's `holdout` (with the
+#' default `"after_cutoff"`, the samples that neither pooled, that share no
+#' paper with a member of either, and that were published after both cutoff
+#' years). Pairs without such samples are kept for the change test.
+#'
+#' @section The four answers:
+#' 1. *Did the later checkpoint forecast these new samples better, taking
+#'    both values as given?* `crps_gain`, with `crps_gain_se` and
+#'    `crps_gain_p`. This is about these two values and these samples only.
+#' 2. *How much better should it be from its greater precision alone?*
+#'    `expected_crps_gain`. A more precise checkpoint is expected to win
+#'    slightly even if nothing changed.
+#' 3. *Is the gain larger than precision explains, treating both checkpoints
+#'    as estimates of a stable effect?* `p_stable_crps`. This is the test of
+#'    whether the field learned something.
+#' 4. *Did the pooled estimate move?* `change` and `change_p`. This is about
+#'    the estimates and needs no new samples, but it has little power when
+#'    the effect drifts.
+#'
+#' And for each checkpoint: *does it beat pooling all earlier samples,
+#' beyond its precision?* `$reviews`, `skill_crps` and `p_stable_crps`.
+#'
+#' The same columns exist for the log score (`log_gain`, ...). Answers 1 and
+#' 3 can disagree: answer 1 is conditional on the two published values and
+#' rejects often under a stable effect when the later checkpoint is more
+#' precise, so it is not a test of change; answer 3 is.
+#'
+#' @section Formulas:
+#' **1. Conditional gain.** For each common sample \eqn{j}, the gain is
+#' \eqn{CRPS_{a,j} - CRPS_{b,j}} (and \eqn{\log f_{b,j} - \log f_{a,j}} for
+#' the log score), where checkpoint \eqn{c} predicts
+#' \eqn{N(\delta_c, s_j^2 + u_{cj}^2 + \tau_j^2)}, as computed by
+#' [qtp_compare()] with the heterogeneity folded into the commitments' SDs.
+#' The mean gain gets a standard error clustered by paper, and
+#' `crps_gain_p` uses a t distribution with \eqn{G - 1} degrees of freedom
+#' for \eqn{G} papers (none for one paper). It takes both published values
+#' as fixed (Diebold & Mariano, 1995). Checkpoints estimated from
+#' overlapping data are not fixed, and ignoring their estimation error
+#' distorts such tests (West, 1996; Clark & McCracken, 2001); test 3 allows
+#' for it.
+#'
+#' **2. Precision-only expectation.** With \eqn{P_c = s_j^2 + u_{cj}^2 +
+#' \tau_j^2}, `expected_crps_gain` is the mean of
+#' \eqn{(\sqrt{P_a} - \sqrt{P_b}) / \sqrt{\pi}} and `expected_log_gain` the
+#' mean of \eqn{\log(P_a / P_b) / 2}: the gains two calibrated checkpoints of
+#' a stable effect would show from their precision alone. `excess_*` is the
+#' gain minus its expectation.
+#'
+#' **3. Stable-effect test.** Under the null hypothesis, the mean effect of
+#' the relation is stable and every checkpoint is an unbiased estimate of it
+#' with its stated variance. Each of `draws` draws simulates every usable
+#' sample once, \eqn{y^*_i = a_{p(i)} + b_i + e_i} with paper effects
+#' \eqn{a_p \sim N(0, \rho_p \tau_g^2)}, sample effects
+#' \eqn{b_i \sim N(0, (1 - \rho_p) \tau_g^2)} and sampling errors
+#' \eqn{e_i \sim N(0, s_i^2)}, where \eqn{\tau_g} and \eqn{\rho_p} are
+#' `fit$tau_gen` and `fit$paper_cor_used`. \eqn{\tau_g} is the supplied
+#' `tau`, or else the DerSimonian-Laird estimate from all usable samples of
+#' the relation (the scoring \eqn{\tau_j} with `tau = "relation"`). The
+#' samples thus have covariance \eqn{\Sigma} with \eqn{\Sigma_{ii} = s_i^2 +
+#' \tau_g^2}, \eqn{\Sigma_{il} = \rho_p \tau_g^2} for two samples of one
+#' paper and 0 otherwise. The null variance \eqn{U_c} of checkpoint \eqn{c}
+#' is its \eqn{u^2} from [qtp_reviews()] evaluated at \eqn{\tau_g} instead
+#' of \eqn{\tau_j} (\eqn{a' \Sigma a} for a recomputed review with weights
+#' \eqn{a}; \eqn{SE_c^2} for a review taken as stated; \eqn{se^2} for a
+#' theory value). Each checkpoint is then drawn from
+#' the simulated samples: a recomputed review is the weighted mean of its
+#' members, \eqn{\theta^*_c = \sum_i a_i y^*_i}; a published review with
+#' members is \eqn{\theta^*_c = \pi_c \sum_i a_i y^*_i + r_c Z_c} with
+#' \eqn{a} its normalized weights, \eqn{Q_c = a' \Sigma a},
+#' \eqn{\pi_c = \min(1, m_c/k_c, \sqrt{U_c/Q_c})},
+#' \eqn{r_c^2 = U_c - \pi_c^2 Q_c} and \eqn{Z_c \sim N(0, 1)}, so its
+#' variance is exactly its null variance \eqn{U_c} and it shares as much
+#' with its members as its coverage allows; a review without members, or a
+#' theory value, is \eqn{\sqrt{U_c} Z_c}. The reference forecasts are
+#' recomputed from the simulated samples with the fitted weights. Every
+#' draw gives each pair's mean gain, each checkpoint's mean skill and each
+#' relation's pooled gain, so shared members, shared papers, samples used
+#' in several pairs and the recursive reference are all accounted for. The
+#' two-sided p-value is
+#' \eqn{\min(1, 2 \min((1 + \#\{T^* \ge T\}) / (D + 1),
+#'   (1 + \#\{T^* \le T\}) / (D + 1)))} for \eqn{D} draws, so it is at least
+#' \eqn{2 / (D + 1)}; its Monte Carlo SE is about \eqn{\sqrt{p(1-p)/D}}.
+#' `null_mean_*` is the mean of the draws, which equals the precision-only
+#' expectation when the scoring \eqn{\tau} is the generating one.
+#'
+#' **4. Change test.** `change` is \eqn{\delta_b - \delta_a}, with
+#' \eqn{SE = \sqrt{U_a + U_b - 2 C_{ab}}}, where \eqn{C_{ab}} is the
+#' covariance of the two checkpoints through their shared members. With
+#' \eqn{a} and \eqn{b} the members' weights in the two checkpoints' draws
+#' above (\eqn{\pi_c} times the normalized weights for a published review,
+#' the normalized weights for a recomputed one, 0 without members) and
+#' \eqn{A_p}, \eqn{B_p} their sums within paper \eqn{p},
+#' \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
+#'   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
+#' `change_z` is the change divided by this SE, and `change_p`
+#' \eqn{= 2 \Phi(-|z|)}. `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+#' review has no members in the data its overlap is unknown
+#' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE;
+#' `change_se_min` \eqn{= \sqrt{|U_a - U_b|}} and `change_p_max` give the SE
+#' and p-value if one review's samples were nested in the other's, the
+#' largest possible overlap. The true p-value lies between `change_p_max`
+#' and `change_p`.
+#'
+#' @section Random numbers:
+#' All draws happen inside `qtp_progress()`, in chunks of at most 500 (fewer
+#' for relations with many samples, to save memory). With `seed = NULL` one
+#' integer is drawn from the current random-number stream (so an earlier
+#' [set.seed()] reproduces the result) and stored in `settings$seed`; with a
+#' whole number that seed is used. Either way the draws run under that seed
+#' and the caller's random-number state is restored afterwards: a call with
+#' a seed leaves `.Random.seed` unchanged, and a call without one moves the
+#' stream on by that single integer. [print()], [summary()] and [plot()]
+#' never draw.
+#'
+#' @section Limitations:
+#' These apply to [qtp_reviews()] fits and to the tests here.
+#'
+#' 1. **Plug-in heterogeneity.** The predictive distributions take
+#'    \eqn{\tau} and `paper_cor` as known, so they are overconfident when
+#'    few samples inform them, and every test is conditional on them. They
+#'    are normal, not the t distributions that would allow for the
+#'    uncertainty in \eqn{\tau} (IntHout et al., 2016). A `paper_cor`
+#'    estimated from few papers is noisy (an issue then suggests refits with
+#'    `paper_cor = 0` and `1`); when the samples of a paper agree, the
+#'    estimate errs towards 1, which is conservative.
+#' 2. **Hindsight \eqn{\tau}.** With `tau = "relation"`, \eqn{\tau} comes
+#'    from all samples, including later ones, so a drifting effect is partly
+#'    absorbed as heterogeneity and coverage looks better than it was. Every
+#'    forecaster gets the same \eqn{\tau}, so comparisons stay fair.
+#'    `tau = "prequential"` uses only earlier samples but is noisier.
+#' 3. **Normal model on the analysis scale.** Correlations must be entered
+#'    as Fisher z and ratios as logs, and published values converted the
+#'    same way ([qtp_fisher_z()], [qtp_se_from_ci()]). The discrepancy
+#'    between published and recomputed values catches only gross errors.
+#' 4. **Membership errors.** A member missing from `pooled_in` is treated as
+#'    a sample the review did not pool: published after the cutoff year (in
+#'    press at the search), it becomes a forecast of the review's own data;
+#'    published earlier, it counts as missed. The issues list candidate
+#'    unrecorded members and a large share of missed samples;
+#'    `holdout = "after_review"` is a stricter sensitivity analysis.
+#' 5. **Scope mismatch.** New samples may fall outside a review's inclusion
+#'    criteria, so define relations narrowly. The selection component of
+#'    [qtp_decompose()] reflects the remaining mismatch.
+#' 6. **Right-censoring.** The latest checkpoints have few eligible samples,
+#'    and their tests little power. The conditional standard errors are
+#'    unreliable with fewer than 10 papers; with 2 papers, read the results
+#'    as an illustration of the method rather than as evidence.
+#' 7. **Multiplicity.** Each pair, checkpoint and relation is tested
+#'    separately. `p_holm_*` adjusts the pooled tests for the number of
+#'    relations (Holm, 1979); nothing adjusts across pairs.
+#' 8. **Composites.** Several effects of one sample are averaged with
+#'    `effect_cor` (.8 by default, a common convention), which is an
+#'    assumption.
+#' 9. **Whole years.** Ties in years are handled by policy: samples from a
+#'    review's cutoff year are not scored by default, references use only
+#'    samples from strictly earlier years, and checkpoints with the same
+#'    dates are never paired.
+#' 10. **The stable null** assumes the stated SEs, normal effects and
+#'    errors, the generating model above, and that members missing from the
+#'    data are independent across reviews. Shared unseen members would
+#'    raise the overlap, so this last assumption makes both the
+#'    stable-effect test and the change test conservative.
+#' 11. **Computation.** The rows table has one row per review and sample of
+#'    its relation, and the null draws grow with `draws` times the scored
+#'    rows times the pool sizes. Draws are made in chunks to limit memory;
+#'    use `draws = 0` while checking the data.
+#'
+#' Strata (`by`) are descriptive and have no stable-effect test: the
+#' checkpoints estimate the mean of all samples, so a stable null within a
+#' stratum would be misspecified when the mix of samples changes. Gains in
+#' new-method samples only point to a change in methods or measures; gains
+#' in every stratum point to a change in the effect. A reference that
+#' adjusts for moderators by meta-regression (Raudenbush, 2009) and a
+#' small-study reference are planned.
+#'
+#' @param fit A fit returned by [qtp_reviews()].
+#' @param pairs Which checkpoints are paired within a block: `"successive"`
+#'   (default), `"first"` or `"all"`; see Pairs.
+#' @param by `NULL` (default) or the name of a column of `fit$rows` (for
+#'   example a moderator, or `"paper_id"`) by which the gains of every pair
+#'   are also described in `$strata`.
+#' @param draws Number of draws of the stable-effect null model; `0` skips
+#'   these tests (`p_stable_*` and `null_mean_*` are then `NA`).
+#' @param seed `NULL` (default) or one whole number; see Random numbers.
+#' @param object,x A `qtp_progress` object (for `print()`, a summary).
+#' @param row.names,optional Unused; for compatibility with
+#'   [as.data.frame()].
+#' @param ... Unused.
+#' @return An object of class `qtp_progress`, a list with:
+#'   * `pairs`: one row per pair, with `relation`, `block`, `review_a`,
+#'     `review_b` (the earlier and later checkpoint; for `theory_vs_review`,
+#'     the review and the theory value), `year_a`, `year_b`, `cutoff_a`,
+#'     `cutoff_b`; `n` (common samples) from `clusters` papers; the overlap
+#'     of their members from [qtp_checkpoint()]: `shared`, `added`,
+#'     `dropped`, `first_seen` (members of `review_b` that no earlier review
+#'     of the block pooled) and `jaccard` (`NA` unless both have members in
+#'     the data), `overlap_cor` and `overlap_known`; the gains `crps_gain`,
+#'     `crps_gain_se`, `crps_gain_p`, `log_gain`, `log_gain_se`,
+#'     `log_gain_p`, `expected_crps_gain`, `expected_log_gain`,
+#'     `excess_crps_gain`, `excess_log_gain`, `null_mean_crps`,
+#'     `null_mean_log`; and the tests `p_stable_crps`, `p_stable_log`,
+#'     `change`, `change_se`, `change_z`, `change_p`, `change_se_min` and
+#'     `change_p_max` (`NA` when the overlap is known). Positive gains
+#'     favour `review_b`.
+#'   * `reviews`: one row per checkpoint (in the order of `fit$reviews`)
+#'     with its skill against the reference on its scored samples that have
+#'     one (`ref_status == "ok"`): `relation`, `review_id`, `kind`, `n`,
+#'     `clusters`, `skill_crps`, `skill_crps_se`, `expected_skill_crps`,
+#'     `null_mean_crps`, `p_stable_crps`, and the same for the log score.
+#'     `n` is 0 with `reference = "none"`.
+#'   * `relations`: one row per relation with the `reviews` block pooled
+#'     over its pairs, weighting every review-sample row equally: `relation`,
+#'     `pairs`, `n` (rows), `clusters`, `crps_gain`, `crps_gain_se`,
+#'     `expected_crps_gain`, `p_stable_crps`, the same for the log score,
+#'     and `p_holm_crps` and `p_holm_log` (Holm-adjusted across relations).
+#'   * `strata`: `NULL` without `by`; otherwise one row per pair and value of
+#'     `by` (taken from `review_b`'s row of each sample), with `relation`,
+#'     `block`, `review_a`, `review_b`, `stratum`, `n`, `clusters`,
+#'     `crps_gain`, `crps_gain_se`, `crps_gain_p`, `expected_crps_gain`,
+#'     `log_gain`, `log_gain_se` and `expected_log_gain`.
+#'   * `gains`: the per-sample gains of every pair, a [qtp_compare()] table
+#'     with the columns `relation`, `block`, `review_a`, `review_b` and
+#'     `sample_id` in front; `summary()` gives clustered means.
+#'   * `settings`: `pairs`, `by`, `draws`, `seed` (`NA` when no draws were
+#'     made), and the fit's `commitment`, `holdout`, `reference`,
+#'     `paper_cor_used` and `tau_gen`.
+#'
+#'   `summary()` returns `relations` (class `qtp_progress_summary`) and
+#'   `as.data.frame()` returns `pairs`; neither draws again.
+#' @references Clark, T. E., & McCracken, M. W. (2001). Tests of equal
+#'   forecast accuracy and encompassing for nested models. *Journal of
+#'   Econometrics, 105*(1), 85-110. \doi{10.1016/S0304-4076(01)00071-9}
+#'
+#'   Diebold, F. X., & Mariano, R. S. (1995). Comparing predictive accuracy.
+#'   *Journal of Business & Economic Statistics, 13*(3), 253-263.
+#'   \doi{10.1080/07350015.1995.10524599}
+#'
+#'   Gneiting, T., & Raftery, A. E. (2007). Strictly proper scoring rules,
+#'   prediction, and estimation. *Journal of the American Statistical
+#'   Association, 102*(477), 359-378. \doi{10.1198/016214506000001437}
+#'
+#'   Holm, S. (1979). A simple sequentially rejective multiple test
+#'   procedure. *Scandinavian Journal of Statistics, 6*(2), 65-70.
+#'
+#'   IntHout, J., Ioannidis, J. P. A., Rovers, M. M., & Goeman, J. J.
+#'   (2016). Plea for routinely presenting prediction intervals in
+#'   meta-analysis. *BMJ Open, 6*(7), e010247.
+#'   \doi{10.1136/bmjopen-2015-010247}
+#'
+#'   Konstantopoulos, S. (2011). Fixed effects and variance components
+#'   estimation in three-level meta-analysis. *Research Synthesis Methods,
+#'   2*(1), 61-76. \doi{10.1002/jrsm.35}
+#'
+#'   Raudenbush, S. W. (2009). Analyzing effect sizes: Random-effects
+#'   models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), *The
+#'   handbook of research synthesis and meta-analysis* (2nd ed., pp.
+#'   295-315). Russell Sage Foundation.
+#'
+#'   West, K. D. (1996). Asymptotic inference about predictive ability.
+#'   *Econometrica, 64*(5), 1067-1084. \doi{10.2307/2171956}
+#' @family checkpoints
+#' @examples
+#' samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv",
+#'                                 package = "qtpR"), type = "samples")
+#' reviews <- qtp_read(system.file("extdata", "checkpoint-example-reviews.csv",
+#'                                 package = "qtpR"), type = "reviews")
+#' fit <- suppressWarnings(qtp_reviews(samples, reviews, tau = .05))
+#' progress <- qtp_progress(fit, draws = 200, seed = 1)
+#' progress
+#' progress$pairs[c("review_a", "review_b", "n", "crps_gain", "expected_crps_gain",
+#'                  "p_stable_crps", "change", "change_p")]
+#' progress$reviews[c("review_id", "n", "skill_crps", "p_stable_crps")]
+#' @export
+qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL, draws = 2000,
+                         seed = NULL) {
+  check_review_fit(fit)
+  pairs <- match.arg(pairs)
+  d <- fit$rows
+  if (!is.null(by)) {
+    if (!is.character(by) || length(by) != 1L || is.na(by))
+      stop("by must be NULL or the name of one column of fit$rows (for example a moderator)",
+           call. = FALSE)
+    if (!by %in% names(d)) {
+      near <- near_match(by, names(d))
+      stop("Column '", by, "' not found in fit$rows", if (nzchar(near)) paste0(" (", near, ")"),
+           call. = FALSE)
+    }
+  }
+  if (!is.numeric(draws) || length(draws) != 1L || !is.finite(draws) || draws < 0 ||
+      draws != trunc(draws))
+    stop("draws must be one whole number, 0 or more (0 skips the stable-effect tests)",
+         call. = FALSE)
+  if (!is.null(seed) && (!is.numeric(seed) || length(seed) != 1L || !is.finite(seed) ||
+                         seed != trunc(seed) || abs(seed) > .Machine$integer.max))
+    stop("seed must be NULL or one whole number", call. = FALSE)
+  if (!length(fit$linear))
+    stop("The fit has no relation with both usable samples and reviews, so there is nothing ",
+         "to compare", call. = FALSE)
+
+  plan <- lapply(fit$linear, progress_plan, d = d, pairs = pairs)
+  parts <- lapply(plan, progress_relation, d = d, reference = fit$reference, by = by)
+
+  # The stable-effect null draws, under the seed; the caller's state is restored.
+  if (draws > 0) {
+    if (is.null(seed)) seed <- sample.int(.Machine$integer.max, 1L)
+    seed <- as.integer(seed)
+    genv <- globalenv()
+    had_state <- exists(".Random.seed", envir = genv, inherits = FALSE)
+    old_state <- if (had_state) get(".Random.seed", envir = genv, inherits = FALSE)
+    on.exit(if (had_state) assign(".Random.seed", old_state, envir = genv) else
+      if (exists(".Random.seed", envir = genv, inherits = FALSE))
+        rm(".Random.seed", envir = genv), add = TRUE)
+    set.seed(seed)
+    for (r in names(parts)) {
+      if (!length(parts[[r]]$tests$obs)) next
+      null <- progress_null(plan[[r]], parts[[r]]$tests, d, fit$reference, draws)
+      parts[[r]] <- progress_fill(parts[[r]], null, draws)
+    }
+  }
+  seed <- if (is.null(seed)) NA_integer_ else as.integer(seed)
+
+  pair_table <- progress_null_sd(progress_bind(lapply(parts, `[[`, "pairs"),
+                                               progress_pair_template()))
+  relations <- progress_null_sd(progress_bind(lapply(parts, `[[`, "relation"),
+                                              progress_relation_template()))
+  relations$table$p_holm_crps <- stats::p.adjust(relations$table$p_stable_crps, "holm")
+  relations$table$p_holm_log <- stats::p.adjust(relations$table$p_stable_log, "holm")
+  review_table <- progress_null_sd(progress_review_table(fit, parts))
+  strata <- if (is.null(by)) NULL else
+    progress_bind(lapply(parts, `[[`, "strata"), progress_strata_template())
+  gains <- progress_bind(lapply(parts, `[[`, "gains"), progress_gain_template())
+  class(gains) <- c("qtp_comparison", "data.frame")
+  structure(list(pairs = pair_table$table, reviews = review_table$table,
+                 relations = relations$table, strata = strata, gains = gains,
+                 settings = list(pairs = pairs, by = by, draws = draws, seed = seed,
+                                 commitment = fit$commitment, holdout = fit$holdout,
+                                 reference = fit$reference, paper_cor_used = fit$paper_cor_used,
+                                 tau_gen = fit$tau_gen)),
+            class = "qtp_progress",
+            null_sd = list(pairs = pair_table$sd, reviews = review_table$sd,
+                           relations = relations$sd))
+}
+
+# The checkpoints of one relation (element l of fit$linear): their scored
+# rows in sample order, and the pairs to compare.
+progress_plan <- function(l, d, pairs) {
+  scored <- d$included & !is.na(d$estimate) & !is.na(d$se)
+  reviews <- lapply(l$reviews, function(x) {
+    rows <- which(scored & d$relation == l$relation & d$review_id == x$review_id)
+    pos <- match(d$sample_id[rows], l$sample_id)
+    o <- order(pos)
+    rows <- rows[o]
+    list(review_id = x$review_id, kind = x$kind, year = x$year, cutoff = x$cutoff_year,
+         members = x$members, theta = x$theta, pool = x$avail$pool, rows = rows, pos = pos[o],
+         ok = !is.na(d$skill_crps[rows]))
+  })
+  list(l = l, reviews = reviews, pairs = progress_pairs(reviews, pairs))
+}
+
+# Pairs (a, b) of positions in `reviews`, by block. Checkpoints without a
+# commitment are left out, and concurrent ones (same cutoff and year) are
+# never paired.
+progress_pairs <- function(reviews, pairs) {
+  defined <- vapply(reviews, function(x) isTRUE(x$theta$defined), logical(1))
+  kind <- vapply(reviews, `[[`, "", "kind")
+  cutoff <- vapply(reviews, `[[`, numeric(1), "cutoff")
+  year <- vapply(reviews, `[[`, numeric(1), "year")
+  dated <- function(i) i[order(cutoff[i], year[i])]
+  chain <- function(i) {
+    i <- dated(i)
+    key <- paste(cutoff[i], year[i])
+    g <- match(key, unique(key))
+    out <- list()
+    for (b in seq_along(i)) for (a in seq_along(i)) {
+      take <- switch(pairs, successive = g[a] == g[b] - 1L, first = g[a] == 1L && g[b] > 1L,
+                     all = g[a] < g[b])
+      if (take) out[[length(out) + 1L]] <- c(i[a], i[b])
+    }
+    out
+  }
+  review <- dated(which(defined & kind == "review"))
+  theory <- dated(which(defined & kind == "theory"))
+  versus <- list()
+  for (b in theory) for (a in review) versus[[length(versus) + 1L]] <- c(a, b)
+  blocks <- list(reviews = chain(review), theory = chain(theory), theory_vs_review = versus)
+  ab <- do.call(rbind, c(list(matrix(integer(0), 0L, 2L)), unlist(blocks, recursive = FALSE)))
+  data.frame(block = rep(names(blocks), lengths(blocks)), a = as.integer(ab[, 1L]),
+             b = as.integer(ab[, 2L]), stringsAsFactors = FALSE)
+}
+
+# Observed statistics of one relation: the pairs table, the per-sample gains,
+# the strata, the pooled relation line, each checkpoint's skill, and the
+# statistics the null draws must reproduce.
+progress_relation <- function(x, d, reference, by) {
+  l <- x$l
+  reviews <- x$reviews
+  out <- lapply(seq_len(nrow(x$pairs)), function(k)
+    progress_pair(x, d, x$pairs$block[k], x$pairs$a[k], x$pairs$b[k], by))
+  pair_rows <- do.call(rbind, c(list(progress_pair_template()), lapply(out, `[[`, "row")))
+  rownames(pair_rows) <- NULL
+
+  # Statistics tested by the null draws, stacked: review skill, pair gains,
+  # then the pooled gain of the reviews block.
+  tested_reviews <- if (reference == "none") integer(0) else
+    which(vapply(reviews, function(r) any(r$ok), logical(1)))
+  skill <- lapply(tested_reviews, function(i) {
+    rows <- reviews[[i]]$rows[reviews[[i]]$ok]
+    c(crps = mean(d$skill_crps[rows]), log = mean(d$skill_log[rows]))
+  })
+  tested_pairs <- which(pair_rows$n > 0L)
+  chain <- intersect(tested_pairs, which(pair_rows$block == "reviews"))
+  chain_gains <- do.call(rbind, lapply(out[chain], `[[`, "gains"))
+  pooled <- if (length(chain))
+    c(crps = mean(chain_gains$crps_gain), log = mean(chain_gains$log_score_gain))
+  obs_crps <- c(vapply(skill, `[[`, 0, "crps"), pair_rows$crps_gain[tested_pairs], pooled["crps"])
+  obs_log <- c(vapply(skill, `[[`, 0, "log"), pair_rows$log_gain[tested_pairs], pooled["log"])
+  tests <- list(reviews = tested_reviews, pairs = tested_pairs, chain = chain,
+                a = x$pairs$a[tested_pairs], b = x$pairs$b[tested_pairs],
+                common = lapply(out[tested_pairs], `[[`, "common"),
+                n = pair_rows$n[tested_pairs], obs = unname(c(obs_crps, obs_log)))
+
+  relation <- progress_relation_template()
+  relation[1L, "relation"] <- l$relation
+  relation$pairs <- sum(pair_rows$block == "reviews")
+  relation$n <- if (length(chain)) nrow(chain_gains) else 0L
+  relation$clusters <- if (length(chain)) length(unique(chain_gains$cluster)) else 0L
+  if (length(chain)) {
+    expected <- do.call(rbind, lapply(out[chain], `[[`, "expected"))
+    relation$crps_gain <- pooled[["crps"]]
+    relation$crps_gain_se <- cluster_se(chain_gains$crps_gain, chain_gains$cluster)
+    relation$expected_crps_gain <- mean(expected[, "crps"])
+    relation$log_gain <- pooled[["log"]]
+    relation$log_gain_se <- cluster_se(chain_gains$log_score_gain, chain_gains$cluster)
+    relation$expected_log_gain <- mean(expected[, "log"])
+  }
+  review_rows <- lapply(seq_along(reviews), function(i) {
+    r <- reviews[[i]]
+    rows <- r$rows[r$ok]
+    if (!i %in% tested_reviews) rows <- integer(0)
+    paper <- d$paper_id[rows]
+    mean_na <- function(v) if (length(v)) mean(v) else NA_real_
+    data.frame(relation = l$relation, review_id = r$review_id, kind = r$kind,
+               n = length(rows), clusters = length(unique(paper)),
+               skill_crps = mean_na(d$skill_crps[rows]),
+               skill_crps_se = cluster_se(d$skill_crps[rows], paper),
+               expected_skill_crps = mean_na(d$expected_skill_crps[rows]),
+               null_mean_crps = NA_real_, p_stable_crps = NA_real_,
+               skill_log = mean_na(d$skill_log[rows]),
+               skill_log_se = cluster_se(d$skill_log[rows], paper),
+               expected_skill_log = mean_na(d$expected_skill_log[rows]),
+               null_mean_log = NA_real_, p_stable_log = NA_real_, null_sd_crps = NA_real_,
+               null_sd_log = NA_real_, stringsAsFactors = FALSE)
+  })
+  list(pairs = pair_rows, reviews = do.call(rbind, review_rows), relation = relation,
+       gains = do.call(rbind, c(list(progress_gain_template()), lapply(out, `[[`, "gains"))),
+       strata = if (!is.null(by))
+         do.call(rbind, c(list(progress_strata_template()), lapply(out, `[[`, "strata"))),
+       tests = tests)
+}
+
+# One pair of checkpoints a (earlier, or the review) and b (later, or the
+# theory value): its row of the pairs table, per-sample gains and strata.
+progress_pair <- function(x, d, block, a, b, by) {
+  l <- x$l
+  reviews <- x$reviews
+  ra <- reviews[[a]]
+  rb <- reviews[[b]]
+  common <- intersect(ra$pos, rb$pos)
+  ia <- match(common, ra$pos)
+  ib <- match(common, rb$pos)
+  rows_a <- ra$rows[ia]
+  rows_b <- rb$rows[ib]
+  row <- progress_pair_template()
+  row[1L, c("relation", "block", "review_a", "review_b")] <-
+    list(l$relation, block, ra$review_id, rb$review_id)
+  row[c("year_a", "year_b", "cutoff_a", "cutoff_b")] <- list(ra$year, rb$year, ra$cutoff, rb$cutoff)
+  row$n <- length(common)
+  paper <- d$paper_id[rows_a]
+  row$clusters <- length(unique(paper))
+
+  # Overlap of the members. A theory value has none, so its overlap is known.
+  theory <- block != "reviews"
+  row$overlap_known <- theory || (length(ra$members) > 0L && length(rb$members) > 0L)
+  if (!theory && row$overlap_known) {
+    earlier <- vapply(reviews, function(r) r$kind == "review" &&
+                        (r$cutoff < rb$cutoff || (r$cutoff == rb$cutoff && r$year < rb$year)),
+                      logical(1))
+    history <- unique(c(ra$members, unlist(lapply(reviews[earlier], `[[`, "members"))))
+    overlap <- qtp_checkpoint(l$sample_id[ra$members], l$sample_id[rb$members],
+                              history = l$sample_id[history])
+    row[c("shared", "added", "dropped", "first_seen")] <-
+      as.list(lengths(overlap[c("shared", "added", "dropped", "first_seen")]))
+    row$jaccard <- overlap$jaccard
+  }
+
+  # 4. Change test with the overlap covariance.
+  ta <- ra$theta
+  tb <- rb$theta
+  covariance <- progress_covariance(l, ra$members, ta$weight, rb$members, tb$weight)
+  row$change <- tb$delta - ta$delta
+  row$change_se <- sqrt(max(0, ta$var + tb$var - 2 * covariance))
+  if (row$change_se > 0) {
+    row$change_z <- row$change / row$change_se
+    row$change_p <- 2 * stats::pnorm(-abs(row$change_z))
+  }
+  if (ta$var > 0 && tb$var > 0) row$overlap_cor <- covariance / sqrt(ta$var * tb$var)
+  if (!row$overlap_known) {
+    row$change_se_min <- sqrt(abs(ta$var - tb$var))
+    if (row$change_se_min > 0)
+      row$change_p_max <- 2 * stats::pnorm(-abs(row$change) / row$change_se_min)
+  }
+  result <- list(row = row, gains = NULL, strata = NULL, common = list(a = ia, b = ib))
+  if (!length(common)) return(result)
+
+  # 1. Conditional gains (both values fixed) and 2. precision-only expectations.
+  gains <- progress_compare(d, rows_a, rows_b)
+  p_a <- d$pred_sd[rows_a]^2
+  p_b <- d$pred_sd[rows_b]^2
+  expected <- cbind(crps = (sqrt(p_a) - sqrt(p_b)) / sqrt(pi), log = 0.5 * log(p_a / p_b))
+  stats <- progress_gain_stats(gains, expected)
+  row[names(stats)] <- stats
+  row$excess_crps_gain <- row$crps_gain - row$expected_crps_gain
+  row$excess_log_gain <- row$log_gain - row$expected_log_gain
+  result$row <- row
+  result$expected <- expected
+  result$gains <- cbind(data.frame(relation = l$relation, block = block, review_a = ra$review_id,
+                                   review_b = rb$review_id, sample_id = d$sample_id[rows_a],
+                                   stringsAsFactors = FALSE),
+                        as.data.frame(gains))
+  if (!is.null(by)) {
+    value <- as.character(d[[by]][rows_b])
+    value[is.na(value)] <- "<NA>"
+    keys <- sort(unique(value), method = "radix")
+    result$strata <- do.call(rbind, lapply(keys, function(k) {
+      i <- value == k
+      s <- progress_gain_stats(gains[i, , drop = FALSE], expected[i, , drop = FALSE])
+      cbind(data.frame(relation = l$relation, block = block, review_a = ra$review_id,
+                       review_b = rb$review_id, stratum = k, stringsAsFactors = FALSE),
+            as.data.frame(s[c("n", "clusters", "crps_gain", "crps_gain_se", "crps_gain_p",
+                              "expected_crps_gain", "log_gain", "log_gain_se",
+                              "expected_log_gain")]))
+    }))
+  }
+  result
+}
+
+# qtp_compare() of the two checkpoints on aligned rows, with tau folded into
+# the commitments' SDs (the identical predictive distributions).
+progress_compare <- function(d, rows_a, rows_b) {
+  qtp_compare(d$estimate[rows_a], d$se[rows_a], d$delta[rows_a], d$delta[rows_b],
+              predecessor_se = sqrt(d$commitment_sd[rows_a]^2 + d$tau[rows_a]^2),
+              revised_se = sqrt(d$commitment_sd[rows_b]^2 + d$tau[rows_b]^2), tau = 0,
+              cluster = d$paper_id[rows_a])
+}
+
+# Mean gains with paper-clustered SEs and t p-values on G - 1 df.
+progress_gain_stats <- function(gains, expected) {
+  paper <- gains$cluster
+  g <- length(unique(paper))
+  t_p <- function(estimate, se) if (g >= 2L && !is.na(se) && se > 0)
+    2 * stats::pt(-abs(estimate / se), g - 1L) else NA_real_
+  crps_se <- cluster_se(gains$crps_gain, paper)
+  log_se <- cluster_se(gains$log_score_gain, paper)
+  list(n = nrow(gains), clusters = g, crps_gain = mean(gains$crps_gain), crps_gain_se = crps_se,
+       crps_gain_p = t_p(mean(gains$crps_gain), crps_se),
+       log_gain = mean(gains$log_score_gain), log_gain_se = log_se,
+       log_gain_p = t_p(mean(gains$log_score_gain), log_se),
+       expected_crps_gain = mean(expected[, "crps"]), expected_log_gain = mean(expected[, "log"]))
+}
+
+# Covariance of two checkpoints drawn as linear forms wa' y* and wb' y* over
+# their members (positions ma and mb) under the generating model.
+progress_covariance <- function(l, ma, wa, mb, wb) {
+  ids <- union(ma, mb)
+  if (!length(ids) || !length(wa) || !length(wb)) return(0)
+  x <- y <- numeric(length(ids))
+  x[match(ma, ids)] <- wa
+  y[match(mb, ids)] <- wb
+  tau2 <- l$tau_gen^2
+  paper <- l$paper[ids]
+  cross <- sum(rowsum(x, paper) * rowsum(y, paper)) - sum(x * y)
+  sum(x * y * (l$se[ids]^2 + tau2)) + l$paper_cor * tau2 * cross
+}
+
+# The stable-effect null draws of one relation. Returns, for each stacked
+# statistic of `tests`, the counts of draws at or above and at or below the
+# observed value, and the sum and sum of squares of the draws. Draws come in
+# chunks of at most 500, fewer for large relations (to bound memory).
+progress_null <- function(x, tests, d, reference, draws) {
+  l <- x$l
+  reviews <- x$reviews
+  n_rev <- length(tests$reviews)
+  n_pair <- length(tests$pairs)
+  k <- n_rev + n_pair + (length(tests$chain) > 0L)
+  needed <- sort(unique(c(tests$reviews, tests$a, tests$b)))
+  rows_max <- max(length(l$sample_id), vapply(reviews, function(r) length(r$rows), 1L))
+  chunk <- as.integer(max(50, min(500, floor(2.5e5 / rows_max))))
+  # Weight matrices are stored up to a total of 4e6 cells (32 MB).
+  budget <- 4e6
+  operator <- function(targets, pool) {
+    op <- progress_operator(l, targets, pool, budget)
+    if (!is.null(op$w)) budget <<- budget - length(op$w)
+    op
+  }
+  ref_sd <- function(rows) sqrt(d$se[rows]^2 + d$ref_delta_se[rows]^2 + d$tau[rows]^2)
+  # The cumulative reference of a sample does not depend on the review, so
+  # its scores are computed once per chunk for all targets.
+  cumulative <- NULL
+  if (n_rev && reference == "cumulative") {
+    pos <- unlist(lapply(reviews[tests$reviews], function(r) r$pos[r$ok]))
+    rows <- unlist(lapply(reviews[tests$reviews], function(r) r$rows[r$ok]))
+    keep <- which(!duplicated(pos))
+    keep <- keep[order(pos[keep])]
+    cumulative <- operator(pos[keep], NULL)
+    cumulative$sd <- ref_sd(rows[keep])
+  }
+  prep <- vector("list", length(reviews))
+  for (i in needed) {
+    r <- reviews[[i]]
+    p <- list(test = match(i, tests$reviews), pairs = list())
+    ok <- if (is.na(p$test)) integer(0) else which(r$ok)
+    # Pairs in which this checkpoint is a (gain + its score) or b (gain - its score).
+    for (q in seq_len(n_pair)) {
+      if (tests$a[q] == i)
+        p$pairs[[length(p$pairs) + 1L]] <- list(q = q, sign = 1, idx = tests$common[[q]]$a)
+      if (tests$b[q] == i)
+        p$pairs[[length(p$pairs) + 1L]] <- list(q = q, sign = -1, idx = tests$common[[q]]$b)
+    }
+    # Only the rows used by a test are scored.
+    use <- sort(unique(c(ok, unlist(lapply(p$pairs, `[[`, "idx")))))
+    p$pos <- r$pos[use]
+    p$sd <- d$pred_sd[r$rows[use]]
+    p$ok <- match(ok, use)
+    for (j in seq_along(p$pairs)) p$pairs[[j]]$idx <- match(p$pairs[[j]]$idx, use)
+    if (length(ok)) {
+      if (is.null(cumulative)) {
+        p$op <- operator(r$pos[ok], r$pool)
+        p$ref_sd <- ref_sd(r$rows[ok])
+      } else {
+        p$ref <- match(r$pos[ok], cumulative$targets)
+      }
+    }
+    prep[[i]] <- p
+  }
+  obs <- matrix(tests$obs, k, 2L)
+  tol <- 1e-12 * pmax(abs(obs), 1)
+  acc <- list(ge = matrix(0, k, 2L), le = matrix(0, k, 2L), sum = matrix(0, k, 2L),
+              sq = matrix(0, k, 2L))
+  done <- 0
+  while (done < draws) {
+    size <- min(chunk, draws - done)
+    y <- progress_draw_samples(l, size)
+    theta <- vector("list", length(reviews))
+    for (i in needed) theta[[i]] <- progress_draw_theta(reviews[[i]], y, size)
+    if (!is.null(cumulative))
+      ref <- progress_scores(y[cumulative$targets, , drop = FALSE],
+                             progress_reference(l, cumulative, y), cumulative$sd)
+    crps_null <- log_null <- matrix(NA_real_, k, size)
+    pair_crps <- pair_log <- matrix(0, max(n_pair, 1L), size)
+    for (i in needed) {
+      p <- prep[[i]]
+      if (!length(p$pos)) next
+      yi <- y[p$pos, , drop = FALSE]
+      s <- progress_scores(yi, rep(theta[[i]], each = nrow(yi)), p$sd)
+      if (length(p$ok)) {
+        rs <- if (is.null(p$op))
+          list(crps = ref$crps[p$ref, , drop = FALSE], log = ref$log[p$ref, , drop = FALSE]) else
+            progress_scores(yi[p$ok, , drop = FALSE], progress_reference(l, p$op, y), p$ref_sd)
+        crps_null[p$test, ] <- colMeans(rs$crps - s$crps[p$ok, , drop = FALSE])
+        log_null[p$test, ] <- colMeans(s$log[p$ok, , drop = FALSE] - rs$log)
+      }
+      for (q in p$pairs) {
+        pair_crps[q$q, ] <- pair_crps[q$q, ] + q$sign * colSums(s$crps[q$idx, , drop = FALSE])
+        pair_log[q$q, ] <- pair_log[q$q, ] - q$sign * colSums(s$log[q$idx, , drop = FALSE])
+      }
+    }
+    if (n_pair) {
+      crps_null[n_rev + seq_len(n_pair), ] <- pair_crps[seq_len(n_pair), , drop = FALSE] / tests$n
+      log_null[n_rev + seq_len(n_pair), ] <- pair_log[seq_len(n_pair), , drop = FALSE] / tests$n
+    }
+    if (length(tests$chain)) {
+      chain <- match(tests$chain, tests$pairs)
+      total <- sum(tests$n[chain])
+      crps_null[k, ] <- colSums(pair_crps[chain, , drop = FALSE]) / total
+      log_null[k, ] <- colSums(pair_log[chain, , drop = FALSE]) / total
+    }
+    for (m in 1:2) {
+      v <- if (m == 1L) crps_null else log_null
+      acc$ge[, m] <- acc$ge[, m] + rowSums(v >= obs[, m] - tol[, m])
+      acc$le[, m] <- acc$le[, m] + rowSums(v <= obs[, m] + tol[, m])
+      acc$sum[, m] <- acc$sum[, m] + rowSums(v)
+      acc$sq[, m] <- acc$sq[, m] + rowSums(v^2)
+    }
+    done <- done + size
+  }
+  acc
+}
+
+# CRPS and log score of normal forecasts, as normal_crps() and dnorm(),
+# sharing the standardized errors.
+progress_scores <- function(y, mean, sd) {
+  z <- (y - mean) / sd
+  log_phi <- -0.5 * z^2 - 0.5 * log(2 * pi)
+  list(crps = sd * (z * (2 * stats::pnorm(z) - 1) + 2 * exp(log_phi) - 1 / sqrt(pi)),
+       log = log_phi - log(sd))
+}
+
+# One chunk of null draws of the usable samples of a relation (samples x
+# draws): paper effects, sample effects and sampling errors around mu = 0.
+progress_draw_samples <- function(l, size) {
+  n <- length(l$sample_id)
+  share <- l$paper_cor * l$tau_gen^2
+  y <- matrix(stats::rnorm(n * size), n, size) *
+    sqrt((1 - l$paper_cor) * l$tau_gen^2 + l$se^2)
+  if (share > 0)
+    y <- y + matrix(stats::rnorm(max(l$paper) * size, 0, sqrt(share)), max(l$paper),
+                    size)[l$paper, , drop = FALSE]
+  y
+}
+
+# Null draws of a checkpoint: its weights on its members plus an
+# independent residual, so that its variance is its null variance U.
+progress_draw_theta <- function(r, y, size) {
+  theta <- r$theta
+  out <- if (length(r$members) && any(theta$weight != 0))
+    drop(crossprod(theta$weight, y[r$members, , drop = FALSE])) else numeric(size)
+  if (isTRUE(theta$resid_var > 0)) out <- out + sqrt(theta$resid_var) * stats::rnorm(size)
+  out
+}
+
+# The fitted reference weights of a set of targets (linear_weights()).
+# Targets with the same tau (and year, for the cumulative reference) share
+# one row of weights unless a candidate comes from their own paper, so only
+# the distinct rows are kept, and stored when they fit in `budget` cells.
+progress_operator <- function(l, targets, pool, budget) {
+  earlier <- is.null(pool)
+  cols <- if (earlier) seq_along(l$sample_id) else pool
+  first <- rep(Inf, max(l$paper))
+  years <- tapply(l$year[cols], l$paper[cols], min)
+  first[as.integer(names(years))] <- years
+  own <- first[l$paper[targets]] < if (earlier) l$year[targets] else Inf
+  key <- paste(sprintf("%.17g", l$tau[targets]), if (earlier) l$year[targets],
+               ifelse(own, targets, 0L))
+  distinct <- !duplicated(key)
+  op <- list(targets = targets, pool = pool, cols = cols, rows = targets[distinct],
+             map = match(key, key[distinct]), w = NULL)
+  if (sum(distinct) * length(cols) <= budget)
+    op$w <- linear_weights(l, op$rows, pool)[, cols, drop = FALSE]
+  op
+}
+
+# Reference forecasts of the targets of an operator from the null draws y,
+# with the fitted weights (rebuilt in blocks of rows when not stored).
+progress_reference <- function(l, op, y) {
+  yc <- y[op$cols, , drop = FALSE]
+  if (!is.null(op$w)) return((op$w %*% yc)[op$map, , drop = FALSE])
+  out <- matrix(0, length(op$rows), ncol(y))
+  for (block in split(seq_along(op$rows), (seq_along(op$rows) - 1L) %/% 256L))
+    out[block, ] <- linear_weights(l, op$rows[block], op$pool)[, op$cols, drop = FALSE] %*% yc
+  out[op$map, , drop = FALSE]
+}
+
+# Fills the null means, p-values and null SDs of one relation.
+progress_fill <- function(part, null, draws) {
+  tests <- part$tests
+  n_rev <- length(tests$reviews)
+  n_pair <- length(tests$pairs)
+  p <- pmin(2 * pmin((1 + null$ge) / (draws + 1), (1 + null$le) / (draws + 1)), 1)
+  mean <- null$sum / draws
+  sd <- if (draws > 1) sqrt(pmax((null$sq - null$sum^2 / draws) / (draws - 1), 0)) else
+    matrix(NA_real_, nrow(p), 2L)
+  put <- function(table, rows, at, columns, value) {
+    table[rows, columns[1L]] <- value[at, 1L]
+    table[rows, columns[2L]] <- value[at, 2L]
+    table
+  }
+  fill <- function(table, rows, at) {
+    table <- put(table, rows, at, c("p_stable_crps", "p_stable_log"), p)
+    if ("null_mean_crps" %in% names(table))
+      table <- put(table, rows, at, c("null_mean_crps", "null_mean_log"), mean)
+    put(table, rows, at, c("null_sd_crps", "null_sd_log"), sd)
+  }
+  part$reviews <- fill(part$reviews, tests$reviews, seq_len(n_rev))
+  part$pairs <- fill(part$pairs, tests$pairs, n_rev + seq_len(n_pair))
+  if (length(tests$chain)) part$relation <- fill(part$relation, 1L, nrow(p))
+  part
+}
+
+# Rows of $reviews in the order of fit$reviews; checkpoints of relations
+# without usable samples get n = 0.
+progress_review_table <- function(fit, parts) {
+  rv <- fit$reviews
+  tested <- do.call(rbind, lapply(parts, `[[`, "reviews"))
+  at <- match(paste(rv$relation, rv$review_id, sep = "\r"),
+              paste(tested$relation, tested$review_id, sep = "\r"))
+  out <- tested[at, , drop = FALSE]
+  absent <- is.na(at)
+  out[absent, c("relation", "review_id", "kind")] <- rv[absent, c("relation", "review_id", "kind")]
+  out$n[absent] <- 0L
+  out$clusters[absent] <- 0L
+  rownames(out) <- NULL
+  out
+}
+
+# Binds the per-relation tables (NULL entries skipped) onto a template.
+progress_bind <- function(tables, template) {
+  out <- do.call(rbind, c(list(template), unname(tables[!vapply(tables, is.null, logical(1))])))
+  rownames(out) <- NULL
+  out
+}
+
+progress_pair_template <- function() {
+  num <- NA_real_
+  data.frame(relation = NA_character_, block = NA_character_, review_a = NA_character_,
+             review_b = NA_character_, year_a = num, year_b = num, cutoff_a = num,
+             cutoff_b = num, n = NA_integer_, clusters = NA_integer_, shared = NA_integer_,
+             added = NA_integer_, dropped = NA_integer_, first_seen = NA_integer_,
+             jaccard = num, overlap_cor = num, overlap_known = NA, crps_gain = num,
+             crps_gain_se = num, crps_gain_p = num, log_gain = num, log_gain_se = num,
+             log_gain_p = num, expected_crps_gain = num, expected_log_gain = num,
+             excess_crps_gain = num, excess_log_gain = num, null_mean_crps = num,
+             null_mean_log = num, p_stable_crps = num, p_stable_log = num, change = num,
+             change_se = num, change_z = num, change_p = num, change_se_min = num,
+             change_p_max = num, null_sd_crps = num, null_sd_log = num,
+             stringsAsFactors = FALSE)[0L, ]
+}
+
+progress_relation_template <- function() {
+  num <- NA_real_
+  data.frame(relation = NA_character_, pairs = NA_integer_, n = NA_integer_,
+             clusters = NA_integer_, crps_gain = num, crps_gain_se = num,
+             expected_crps_gain = num, p_stable_crps = num, log_gain = num, log_gain_se = num,
+             expected_log_gain = num, p_stable_log = num, p_holm_crps = num, p_holm_log = num,
+             null_sd_crps = num, null_sd_log = num, stringsAsFactors = FALSE)[0L, ]
+}
+
+# The SDs of the null draws are kept out of the documented tables: they are
+# stored in attr(x, "null_sd") (used to check the null model's calibration).
+progress_null_sd <- function(table) {
+  columns <- c("null_sd_crps", "null_sd_log")
+  sd <- table[columns]
+  names(sd) <- c("crps", "log")
+  table[columns] <- NULL
+  list(table = table, sd = sd)
+}
+
+progress_strata_template <- function() {
+  num <- NA_real_
+  data.frame(relation = NA_character_, block = NA_character_, review_a = NA_character_,
+             review_b = NA_character_, stratum = NA_character_, n = NA_integer_,
+             clusters = NA_integer_, crps_gain = num, crps_gain_se = num, crps_gain_p = num,
+             expected_crps_gain = num, log_gain = num, log_gain_se = num,
+             expected_log_gain = num, stringsAsFactors = FALSE)[0L, ]
+}
+
+progress_gain_template <- function() {
+  num <- NA_real_
+  data.frame(relation = NA_character_, block = NA_character_, review_a = NA_character_,
+             review_b = NA_character_, sample_id = NA_character_, estimate = num,
+             predecessor = num, revised = num, absolute_error_gain = num,
+             squared_error_gain = num, log_lr_revised_vs_predecessor = num,
+             log_score_gain = num, crps_gain = num, cluster = NA_character_,
+             stringsAsFactors = FALSE)[0L, ]
+}
+
+#' @rdname qtp_progress
+#' @export
+print.qtp_progress <- function(x, ...) {
+  s <- x$settings
+  if (is.null(s) || !is.data.frame(x$pairs) || !is.data.frame(x$relations)) {
+    print(unclass(x), ...)
+    return(invisible(x))
+  }
+  relations <- x$relations$relation
+  draws <- if (s$draws > 0) paste0(s$draws, " null draws, seed ", s$seed) else
+    "no null draws"
+  cat("Progress of checkpoints (", progress_count(length(relations), "relation"), "; ", draws,
+      "; paper_cor ", list_items(sprintf("%s = %.2f", relations, s$paper_cor_used[relations])),
+      ")\n", sep = "")
+  cat("  ", s$commitment, " commitments, holdout '", s$holdout, "', pairs = '", s$pairs, "'\n",
+      sep = "")
+  p <- x$pairs
+  if (!nrow(p)) cat("\nNo two checkpoints of one relation can be paired (each needs a",
+                    "commitment, and concurrent ones are not paired).\n")
+  for (k in seq_len(nrow(p)))
+    cat("\n", paste0(progress_pair_lines(p[k, ], s), "\n"), sep = "")
+  progress_review_lines(x$reviews, s, several = length(relations) > 1L)
+  progress_relation_lines(x$relations, s)
+  invisible(x)
+}
+
+# "1 paper", "2 papers".
+progress_count <- function(n, word) paste0(n, " ", word, if (n != 1L) "s")
+
+# Numbers with two significant digits (keeping trailing zeros), p-values and
+# their Monte Carlo SEs without a leading zero.
+progress_num <- function(x) {
+  if (is.na(x)) return("NA")
+  sub("\\.$", "", formatC(signif(x, 2L), digits = 2L, format = "fg", flag = "#"))
+}
+
+progress_p <- function(p) {
+  if (is.na(p)) return("p not available")
+  if (p < .001) return("p < .001")
+  paste("p =", sub("^0\\.", ".", progress_num(p)))
+}
+
+progress_mc_se <- function(p, draws) {
+  sub("^0\\.", ".", formatC(sqrt(p * (1 - p) / draws), digits = 1L, format = "fg"))
+}
+
+# The four answers for one pair (a one-row data frame of $pairs).
+progress_pair_lines <- function(p, s) {
+  versus <- p$block == "theory_vs_review"
+  a <- p$review_a
+  b <- p$review_b
+  head <- paste0(p$relation, "  ", if (p$block == "theory") "theory ", a, " (", p$year_a, ")",
+                 if (versus) " vs theory " else " -> ", b, " (", p$year_b, "): ")
+  lead <- if (versus) paste0(b, " differs from ", a, " by ") else
+    if (p$block == "theory") "Theory value moved by " else "Pooled estimate moved by "
+  change <- if (is.na(p$change_p)) {
+    paste0("4. ", lead, progress_num(p$change), " (SE 0: both values are exact, so no test)")
+  } else {
+    se <- if (p$block == "reviews" && p$overlap_known) {
+      paste0("overlap-aware SE ", progress_num(p$change_se), ", overlap r = ",
+             sub("^0\\.", ".", sprintf("%.2f", p$overlap_cor)))
+    } else if (!p$overlap_known) {
+      paste0("SE ", progress_num(p$change_se), " if they share no samples; overlap unknown")
+    } else {
+      paste0("SE ", progress_num(p$change_se))
+    }
+    text <- paste0("4. ", lead, progress_num(p$change), " (", se, "): z = ",
+                   sprintf("%.2f", p$change_z), ", ", progress_p(p$change_p))
+    if (!p$overlap_known && !is.na(p$change_p_max))
+      text <- c(text, paste0("     with the largest possible overlap: SE ",
+                             progress_num(p$change_se_min), ", ", progress_p(p$change_p_max)))
+    text
+  }
+  if (p$n == 0L)
+    return(c(paste0(head, "no sample is scored for both"),
+             "  1-3. No forecasts to compare.", paste0("  ", change)))
+  new <- p$block == "reviews" && s$holdout %in% c("after_cutoff", "after_review")
+  head <- paste0(head, progress_count(p$n, if (new) "new sample" else "sample"), " from ",
+                 progress_count(p$clusters, "paper"),
+                 if (new) " both could not have pooled" else " scored for both")
+  gain <- p$crps_gain
+  first <- if (gain == 0) paste0("1. ", b, " forecast them as well as ", a) else
+    paste0("1. ", b, " forecast them ", if (gain > 0) "better" else "worse", " by ",
+           progress_num(abs(gain)), " CRPS")
+  first <- paste0(first, if (is.na(p$crps_gain_se)) " (conditional SE needs 2 or more papers)" else
+    paste0(" (conditional SE ", progress_num(p$crps_gain_se), "; t on ", p$clusters - 1L,
+           " df, ", progress_p(p$crps_gain_p), ")"))
+  expected <- paste0("2. Expected from ", b, "'s ",
+                     if (p$expected_crps_gain >= 0) "greater" else "lower",
+                     " precision alone: ", progress_num(p$expected_crps_gain))
+  stable <- if (is.na(p$p_stable_crps)) "3. Stable-effect test: not run (draws = 0)" else
+    paste0("3. Stable-effect test (gain beyond precision, both values treated as estimates): ",
+           progress_p(p$p_stable_crps), " (MC SE ", progress_mc_se(p$p_stable_crps, s$draws),
+           ")")
+  note <- if (p$clusters < 5L) {
+    paste0("Note: ", progress_count(p$clusters, "paper"), ". Treat this as an illustration of ",
+           "the method, not as evidence.")
+  } else if (p$clusters < 10L) {
+    paste0("Note: ", p$clusters, " papers, so the conditional SE in 1 is unreliable.")
+  }
+  c(head, paste0("  ", c(first, expected, stable, change, note)))
+}
+
+# The stable-effect tests of each checkpoint against the reference.
+progress_review_lines <- function(r, s, several) {
+  if (s$reference == "none") {
+    cat("\nNo reference was fitted (reference = 'none'), so the checkpoints are not tested",
+        "against one.\n")
+    return(invisible())
+  }
+  reference <- if (s$reference == "cumulative") "cumulative meta-analysis" else
+    "the samples available to each review"
+  cat("\nCheckpoints vs ", reference, " (stable-effect test of skill beyond precision):\n",
+      sep = "")
+  tested <- r$n > 0L
+  label <- if (several) paste(r$relation, r$review_id) else r$review_id
+  for (i in which(tested)) {
+    test <- if (is.na(r$p_stable_crps[i])) "not tested (draws = 0)" else
+      paste0(progress_p(r$p_stable_crps[i]), " (MC SE ",
+             progress_mc_se(r$p_stable_crps[i], s$draws), ")")
+    cat("  ", label[i], ": skill ", sprintf("%+.4f", r$skill_crps[i]), ", expected ",
+        sprintf("%+.4f", r$expected_skill_crps[i]), ", ", test, "; ",
+        progress_count(r$n[i], "sample"), " from ", progress_count(r$clusters[i], "paper"),
+        "\n", sep = "")
+  }
+  if (any(!tested))
+    cat("  No sample with a comparable reference: ", list_items(label[!tested]), "\n", sep = "")
+  invisible()
+}
+
+# The pooled test of each relation, when it adds to the pair lines.
+progress_relation_lines <- function(r, s) {
+  show <- nrow(r) > 1L || any(r$pairs > 1L)
+  if (!show) return(invisible())
+  cat("\nPooled over the review pairs of each relation (stable-effect test",
+      if (nrow(r) > 1L) ", Holm-adjusted across relations", "):\n", sep = "")
+  for (i in seq_len(nrow(r))) {
+    if (r$n[i] == 0L) {
+      cat("  ", r$relation[i], ": no pair of reviews shares a scored sample\n", sep = "")
+      next
+    }
+    test <- if (is.na(r$p_stable_crps[i])) "not tested (draws = 0)" else
+      paste0(progress_p(r$p_stable_crps[i]),
+             if (nrow(r) > 1L) paste0(" (Holm ", sub("^p ", "", progress_p(r$p_holm_crps[i])),
+                                      ")"))
+    cat("  ", r$relation[i], ": gain ", progress_num(r$crps_gain[i]), " CRPS over ",
+        progress_count(r$pairs[i], "pair"), " (", r$n[i], " rows from ",
+        progress_count(r$clusters[i], "paper"), "), expected ",
+        progress_num(r$expected_crps_gain[i]), ", ", test, "\n", sep = "")
+  }
+  invisible()
+}
+
+#' @rdname qtp_progress
+#' @export
+summary.qtp_progress <- function(object, ...) {
+  structure(object$relations, class = c("qtp_progress_summary", "data.frame"),
+            settings = object$settings)
+}
+
+#' @rdname qtp_progress
+#' @export
+print.qtp_progress_summary <- function(x, ...) {
+  s <- attr(x, "settings")
+  if (!is.null(s)) {
+    draws <- if (s$draws > 0) paste0(s$draws, " null draws, seed ", s$seed) else "no null draws"
+    cat("Progress pooled over the review pairs of each relation (pairs = '", s$pairs, "'; ",
+        draws, ")\n", sep = "")
+  }
+  print(structure(as.data.frame(x), settings = NULL), row.names = FALSE, ...)
+  invisible(x)
+}
+
+#' @rdname qtp_progress
+#' @export
+as.data.frame.qtp_progress <- function(x, row.names = NULL, optional = FALSE, ...) {
+  x$pairs
+}
+
+#' Plot the gains of checkpoint pairs
+#'
+#' Draws, for each pair of checkpoints compared by [qtp_progress()], the
+#' mean gain of the later checkpoint (for `theory_vs_review` pairs, of the
+#' theory value) on their common samples, with its conditional 95%
+#' t-interval (\eqn{G - 1} degrees of freedom for \eqn{G} papers; no
+#' interval with one paper). A tick marks the gain expected from the
+#' difference in precision alone, and the marker is filled when the
+#' stable-effect test gives \eqn{p < .05}. One panel per relation; pairs
+#' without common samples are left out.
+#'
+#' @param x A `qtp_progress` object.
+#' @param y Unused.
+#' @param measure `"crps"` (default) for the CRPS gain or `"log"` for the
+#'   log-score gain.
+#' @param ... Unused.
+#' @return A ggplot object (ggplot2 must be installed).
+#' @family checkpoints
+#' @examples
+#' samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv",
+#'                                 package = "qtpR"), type = "samples")
+#' reviews <- qtp_read(system.file("extdata", "checkpoint-example-reviews.csv",
+#'                                 package = "qtpR"), type = "reviews")
+#' fit <- suppressWarnings(qtp_reviews(samples, reviews, tau = .05))
+#' progress <- qtp_progress(fit, draws = 200, seed = 1)
+#' if (requireNamespace("ggplot2", quietly = TRUE)) plot(progress)
+#' @export
+plot.qtp_progress <- function(x, y, measure = c("crps", "log"), ...) {
+  measure <- match.arg(measure)
+  if (!inherits(x, "qtp_progress") || !is.data.frame(x$pairs))
+    stop("Supply a result of qtp_progress()", call. = FALSE)
+  if (!requireNamespace("ggplot2", quietly = TRUE))
+    stop("Install ggplot2 to plot progress", call. = FALSE)
+  p <- x$pairs[x$pairs$n > 0L, , drop = FALSE]
+  if (!nrow(p))
+    stop("No pair of checkpoints shares a scored sample, so there is no gain to plot",
+         call. = FALSE)
+  gain <- p[[paste0(measure, "_gain")]]
+  se <- p[[paste0(measure, "_gain_se")]]
+  half <- ifelse(p$clusters >= 2L & !is.na(se), stats::qt(.975, pmax(p$clusters - 1L, 1L)) * se,
+                 NA_real_)
+  label <- paste0(p$review_a, ifelse(p$block == "theory_vs_review", " vs ", " -> "), p$review_b)
+  tested <- p[[paste0("p_stable_", measure)]]
+  data <- data.frame(relation = p$relation, pair = factor(label, rev(unique(label))),
+                     gain = gain, lower = gain - half, upper = gain + half,
+                     expected = p[[paste0("expected_", measure, "_gain")]],
+                     kind = ifelse(p$block == "reviews", "reviews", "with a theory value"),
+                     test = factor(ifelse(is.na(tested), "not tested",
+                                          ifelse(tested < .05, "stable-effect p < .05",
+                                                 "stable-effect p >= .05")),
+                                   c("stable-effect p < .05", "stable-effect p >= .05",
+                                     "not tested")))
+  s <- x$settings
+  draws <- if (s$draws > 0) paste0(s$draws, " null draws, seed ", s$seed) else "no null draws"
+  colours <- stats::setNames(review_colours, c("reviews", "with a theory value"))
+  aes <- ggplot2::aes
+  intervals <- data[!is.na(data$lower), , drop = FALSE]
+  ggplot2::ggplot(data, aes(x = .data$gain, y = .data$pair, colour = .data$kind)) +
+    ggplot2::geom_vline(xintercept = 0, colour = "grey50") +
+    ggplot2::geom_segment(data = intervals, aes(x = .data$lower, xend = .data$upper,
+                                                yend = .data$pair)) +
+    ggplot2::geom_point(aes(x = .data$expected), shape = 124, size = 5) +
+    ggplot2::geom_point(aes(shape = .data$test), size = 2.5, fill = "white") +
+    ggplot2::scale_shape_manual(values = c("stable-effect p < .05" = 16,
+                                           "stable-effect p >= .05" = 21, "not tested" = 4),
+                                name = NULL) +
+    ggplot2::scale_colour_manual(values = colours, name = NULL) +
+    ggplot2::facet_wrap(~relation, scales = "free_y") +
+    ggplot2::labs(x = paste(if (measure == "crps") "CRPS" else "Log-score",
+                            "gain (positive favours the second checkpoint)"),
+                  y = NULL,
+                  caption = paste0("Bars: conditional 95% t-intervals. Ticks: gain expected ",
+                                   "from precision alone.\nStable-effect test: ", draws, ".")) +
+    ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom", legend.box = "vertical")
+}

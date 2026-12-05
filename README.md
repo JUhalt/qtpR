@@ -11,7 +11,7 @@ It reports two families of scores that answer different questions:
 
 The second family is **not** a measure of accuracy or progress (see [why](#why-evidence-against-zero-is-not-accuracy)).
 
-[Install](#install) · [Quick start](#quick-start) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Your own data](#use-your-own-data) · [Revisions and repeated samples](#theory-revisions-and-repeated-samples) · [Status](#status-and-validation)
+[Install](#install) · [Quick start](#quick-start) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data) · [Your own data](#use-your-own-data) · [Theory revisions](#theory-revisions) · [Status](#status-and-validation)
 
 ## Install
 
@@ -152,6 +152,236 @@ The TPB example uses the first eligible meta-analysis of each relation as a **hi
 
 To compare starting points fairly, fix each prediction, then score both on the same observations collected after the later benchmark was set. Exclude samples used to form either estimate: in the example above, studies already pooled into the .30 estimate cannot supply an independent test of it. Use `founder = "provided"` for dated commitments and `qtp_compare()` for paired predictions. The holdout policies in `qtp_sensitivity(fit)` change which observations are scored against the existing commitment. Trying a different founding value requires supplying that value.
 
+## Reviews as checkpoints (study-level data)
+
+The rows of the TPB example are meta-analytic estimates, and meta-analyses of one relation pool many of the same primary samples. Scoring reviews against later reviews therefore:
+
+- partly scores a review against its own data, because later reviews re-pool most of its samples;
+- counts a sample once for every review that pools it, so a running meta-analysis of reviews double counts;
+- understates heterogeneity, because pooled estimates vary far less than the samples they pool (their spread reflects only about 1/k of the between-sample variance `τ²`);
+- clusters standard errors by source, which misses the samples that different sources share.
+
+`qtp_reviews()` works with the primary samples instead. Every sample enters once, and each review (a meta-analysis, systematic review or data evaluation) is scored as a forecast of the samples it did not pool and could not have pooled, against a running meta-analysis of all earlier samples. The forecast target is the published sample estimates, not true effects: a review that anticipates publication bias is right about the literature it forecasts.
+
+**Two sheets.** Write them with `qtp_template(type = "samples")` and `qtp_template(type = "reviews")`, and read them back with `qtp_read(path, type = )`:
+
+| Sheet | One row per | Columns |
+|---|---|---|
+| samples | effect estimate of a primary sample | `sample_id` (an independent sample or cohort), `paper_id` (its report, the cluster for standard errors), `relation`, `year` (of the first report), `estimate` and `se` on one analysis scale per relation (Fisher z for correlations), `pooled_in` (`;`-separated IDs of the reviews that pooled this sample for this relation) |
+| reviews | review and relation | `review_id`, `relation`, `year` (published), `cutoff_year` (last year searched), the published `estimate`, `se` and `tau`, `k` (samples pooled), `model` (`random`, `fixed` or `other`), `kind` (`review` or `theory`) |
+
+Which samples each review pooled comes from `pooled_in`, from a membership sheet (`qtp_template(type = "membership")`: one row per review and sample or paper, coded from each review's table of included studies), or both. Without either, `qtp_reviews()` stops, unless `membership = FALSE` declares that no sample in the data was pooled. Several effects from one sample (measures, time points) are averaged into one composite.
+
+**Example.** The bundled sheets are hypothetical: 12 samples of one relation (`att_int`, on the Fisher z scale) from 10 papers published 2009–2028, and two reviews. R1 (2020) pooled s1–s6; R2 (2026) pooled s1, s3–s5 and s7–s10.
+
+```r
+samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv", package = "qtpR"),
+                    type = "samples")
+reviews <- qtp_read(system.file("extdata", "checkpoint-example-reviews.csv", package = "qtpR"),
+                    type = "reviews")
+fit <- qtp_reviews(samples, reviews, tau = .05)   # warns about 3 issues to review
+fit
+```
+
+```text
+<qtp_review_fit> 12 samples (10 papers), 2 reviews of 1 relation
+  commitment = 'published', holdout = 'after_cutoff', reference = 'cumulative', tau = supplied
+  paper_cor: estimated (att_int 1.00 from 2 multi-sample papers)
+  scored: 8 review-sample pairs from 6 papers; not scored: 14 pooled, 2 same paper
+  3 issue(s): see fit$issues and qtp_diagnostics()
+Use summary(), qtp_progress(), qtp_decompose(), qtp_membership() and plot() for results.
+```
+
+`tau` is supplied because 12 samples estimate it at 0, which would make every forecast overconfident. The issues: R1 and R2 report 7 and 9 samples but have 6 and 8 in the data (s2 and s6 may be unrecorded R2 members); `paper_cor`, the correlation of true effects within a paper, rests on two papers; and 6 papers are too few for reliable conditional standard errors.
+
+```r
+summary(fit)
+```
+
+```text
+Review checkpoints: published commitments, holdout 'after_cutoff', reference = cumulative meta-analysis
+ review  year  cutoff  k  in_data  scored  papers    CRPS    log  cover95  mean_z   skill CRPS (SE)  expected
+ R1      2020    2020  7        6       6       6  0.0449  1.139     1.00   -0.87  -0.0113 (0.0034)   -0.0011
+ R2      2026    2026  9        8       2       2  0.0225  1.558     1.00   -0.27   0.0084 (0.0045)    0.0004
+ all                                    8       6  0.0393  1.244     1.00   -0.72  -0.0063 (0.0016)   -0.0008
+expected: the skill that greater precision alone would give if the effect were stable.
+Skill SEs are conditional on the published values (fewer than 10 papers: unreliable).
+qtp_progress() tests whether checkpoints beat the reference, and each other, beyond their precision.
+```
+
+R1 forecast the six samples published after 2020 with a mean CRPS of .045 and trailed the running meta-analysis by .011 per sample (SE .003, clustered by paper). R2 beat it by .008 on two samples. A review's predictive uncertainty adds to its published SE the heterogeneity its weights carry, so neither forecaster gains from how heterogeneity is counted (formulas in `?qtp_reviews`).
+
+**What is scored.** Each sample gets one status relative to each review:
+
+```r
+qtp_membership(fit)
+```
+
+```text
+   relation sample_id paper_id year R1 R2
+1   att_int        s1       P1 2009  P  P
+2   att_int        s2       P2 2010  P  S
+3   att_int        s3       P2 2010  P  P
+4   att_int        s4       P4 2018  P  P
+5   att_int        s5       P5 2019  P  P
+6   att_int        s6       P5 2019  P  S
+7   att_int        s7       P7 2021 R*  P
+8   att_int        s8       P8 2023 R*  P
+9   att_int        s9       P9 2025 R*  P
+10  att_int       s10      P10 2026 R*  P
+11  att_int       s11      P11 2027 R* R*
+12  att_int       s12      P12 2028 R* R*
+```
+
+| Status (code) | Meaning | Scored by default | Why |
+|---|---|:---:|---|
+| pooled (`P`) | the review lists the sample | no | a review cannot forecast its own data |
+| same paper (`S`) | not pooled, but from the paper of a member | no | it shares that paper's effect with the review |
+| missed (`M`) | published before the cutoff year, not pooled | no | available but left out, perhaps for reasons tied to its effect |
+| cutoff year (`C`) | published in the cutoff year, not pooled | no | it may or may not have been searchable |
+| after cutoff (`A`), after review (`R`) | published after the cutoff year, or after the review | yes | the review could not have pooled it |
+
+`*` marks the scored samples. `holdout = "after_review"` scores only `R`; `"outside"` adds missed and cutoff-year samples as retrodictions (`T` for theory values); `"none"` scores everything. `qtp_sensitivity(fit)` repeats the summary under every holdout and commitment without refitting. `qtp_diagnostics(fit)` gives, per review, its coverage of the data, the `tau` behind its published SE, the gap between its published value and a recomputation from its members, and the counts by status. `plot(fit)` draws the samples by year with each review's value, band and cutoff.
+
+**Did the field learn?** `qtp_progress()` compares successive reviews on the samples neither could have pooled, and each review with the running meta-analysis:
+
+```r
+progress <- qtp_progress(fit, seed = 1)
+progress
+```
+
+```text
+Progress of checkpoints (1 relation; 2000 null draws, seed 1; paper_cor att_int = 1.00)
+  published commitments, holdout 'after_cutoff', pairs = 'successive'
+
+att_int  R1 (2020) -> R2 (2026): 2 new samples from 2 papers both could not have pooled
+  1. R2 forecast them better by 0.027 CRPS (conditional SE 0.010; t on 1 df, p = .23)
+  2. Expected from R2's greater precision alone: 0.0025
+  3. Stable-effect test (gain beyond precision, both values treated as estimates): p = .094 (MC SE .007)
+  4. Pooled estimate moved by -0.060 (overlap-aware SE 0.031, overlap r = .55): z = -1.97, p = .049
+  Note: 2 papers. Treat this as an illustration of the method, not as evidence.
+
+Checkpoints vs cumulative meta-analysis (stable-effect test of skill beyond precision):
+  R1: skill -0.0113, expected -0.0011, p = .15 (MC SE .008); 6 samples from 6 papers
+  R2: skill +0.0084, expected +0.0004, p = .052 (MC SE .005); 2 samples from 2 papers
+```
+
+| Question | Look at | Interpretation |
+|---|---|---|
+| 1. Did the later checkpoint forecast these new samples better, taking both published values as given? | `crps_gain` ± SE, `crps_gain_p` (t, G − 1 df for G papers) | About these two numbers and these samples only |
+| 2. How much better should it be just from being more precise? | `expected_crps_gain` | A later review is expected to win slightly even if nothing changed |
+| 3. Is the improvement more than precision explains, treating both checkpoints as estimates of a stable effect? | `p_stable_crps` | **This is the "did the field learn?" test** |
+| 4. Did the pooled estimate itself move? | `change`, `change_p` (overlap-aware) | About estimates; needs no new samples; little power when the effect drifts |
+| Does a checkpoint beat simply pooling all earlier samples? | `progress$reviews`, `p_stable_crps` | Skill beyond precision |
+
+The answers can differ, and here they do. Two samples from two papers leave the conditional t test 1 degree of freedom (p = .23). The stable-effect test treats both reviews as estimates and gives p ≈ .09, a Monte Carlo p-value from 2,000 draws of a model in which the effect is stable (the printed MC SE shows its precision; the seed is stored, so the result can be reproduced). The change test (p = .049) asks only whether the pooled estimate moved, allowing for the samples the two reviews share (overlap r = .55). This example shows the mechanics, not learning; section 8 of the vignette shows the tests on simulated programs. Answer 1 and the summary's skill SEs take the published values as fixed, so they come out "significant" more often than their level even when nothing changed: they are not tests of change. `qtp_checkpoint()` remains available as a low-level calculator of the overlap of two lists of sample IDs.
+
+**Why a review beat or trailed the meta-analysis.** `qtp_decompose()` splits each review's skill exactly into three parts:
+
+```r
+qtp_decompose(fit)
+```
+
+```text
+Skill of the published reviews against the cumulative meta-analysis, decomposed
+  total = analysis + selection + recency, for every decomposed review-sample pair:
+    total     = S(published)  - S(cumulative)
+    analysis  = S(published)  - S(recomputed)   estimator, corrections, coverage gap
+    selection = S(recomputed) - S(available)    which available samples were pooled
+    recency   = S(available)  - S(cumulative)   samples from the cutoff year on
+  S is minus the CRPS (crps columns) or the log score (log columns): positive values
+  favour the first-named forecaster. expected_*: the value from precision alone if the
+  effect were stable. SEs are clustered by paper.
+
+ group component n clusters     crps crps_se expected_crps      log  log_se expected_log
+    R1     total 6        6 -0.01127 0.00342      -0.00114 -0.20614 0.06724     -0.02470
+    R1  analysis 6        6 -0.00096 0.00018       0.00055 -0.01469 0.00490      0.01170
+    R1 selection 6        6  0.00000 0.00000       0.00000  0.00000 0.00000      0.00000
+    R1   recency 6        6 -0.01031 0.00331      -0.00169 -0.19145 0.06380     -0.03640
+    R2     total 2        2  0.00840 0.00452       0.00037  0.15205 0.08516      0.00825
+    R2  analysis 2        2  0.00467 0.00316       0.00062  0.08920 0.05723      0.01403
+    R2 selection 2        2  0.00455 0.00218      -0.00011  0.07904 0.04413     -0.00236
+    R2   recency 2        2 -0.00082 0.00082      -0.00015 -0.01619 0.01619     -0.00341
+```
+
+*Analysis* compares the published value with a random-effects pool of the review's members in the data (estimator, corrections, metric, members the data lack); *selection* compares the members with every sample available before the cutoff (inclusion decisions); *recency* compares the samples available at the cutoff with all earlier samples (evidence published since). R1's deficit is almost all recency (−.0103 of −.0113): the samples published after 2020 are smaller than those before. R1 pooled every sample available to it, so its selection part is 0. Each part has its precision-only expectation, so signs can be read against what precision alone predicts.
+
+**Rival explanations.** A later review may forecast better because the effect changed, or because the samples changed: new methods, measures or populations. Strata separate the two. In this simulated program a new method, used by more papers each year, lowers the effect by .12:
+
+```r
+set.seed(1)
+sim <- qtp_simulate_reviews(method_effect = -.12, tau = .08)
+fit_m <- qtp_reviews(sim$samples, sim$reviews, moderators = "method")
+by_method <- qtp_progress(fit_m, by = "method", seed = 1)
+by_method$strata[c("review_a", "review_b", "stratum", "n", "crps_gain", "crps_gain_se")]
+qtp_aggregate(fit_m, by = "method")[c("group", "accuracy_n", "skill_crps", "skill_crps_se")]
+```
+
+```text
+  review_a review_b stratum  n    crps_gain crps_gain_se
+1    R2008    R2015     new 34  0.008940324  0.002223688
+2    R2008    R2015     old 14  0.002215937  0.003694983
+3    R2015    R2022     new 21  0.004834288  0.003962244
+4    R2015    R2022     old  6 -0.010735143  0.004251339
+  group accuracy_n    skill_crps skill_crps_se
+1   new         92 -0.0065562234   0.002393778
+2   old         52  0.0007037202   0.002071980
+```
+
+The later reviews forecast new-method samples better, and old-method samples no better or worse: the signature of a change in the mix of samples, not in the effect. The reviews also trail the running meta-analysis on new-method samples only, because it absorbs the growing share of new-method samples sooner. Strata are descriptive and have no stable-effect test, because the reviews estimate the mean over all samples.
+
+| Pattern | Points to |
+|---|---|
+| Gains only in new-method samples | A change in the mix of methods or measures (composition) |
+| Gains in all strata | A change in the effect |
+| A published value far from the recomputation from its members (`discrepancy` in `qtp_diagnostics()`, the analysis part of `qtp_decompose()`) | Corrections or the metric |
+| Early reviews overpredict large or registered samples | Publication practice (a formal small-study reference is planned) |
+
+**Knowledge progress and theory progress.** Reviews summarize what the evidence says; a theory commits to values of its own. Enter a dated theory value as a reviews-sheet row with `kind = "theory"` and its stated uncertainty in `se` (0 for an exact value). It has no members, the samples published before it are retrodictions, and its pairs are kept apart from the chain of reviews:
+
+```r
+theory <- data.frame(review_id = "T1", relation = "att_int", year = 2015, cutoff_year = 2015,
+                     estimate = .25, se = 0, kind = "theory")
+fit_t <- qtp_reviews(samples, merge(reviews, theory, all = TRUE), tau = .05)
+qtp_progress(fit_t, seed = 1)$pairs[c("block", "review_a", "review_b", "n", "crps_gain",
+                                      "expected_crps_gain", "p_stable_crps")]
+```
+
+```text
+             block review_a review_b n   crps_gain expected_crps_gain p_stable_crps
+1          reviews       R1       R2 2  0.02715524        0.002500521    0.09395302
+2 theory_vs_review       R1       T1 6  0.01097267        0.004621614    0.36581709
+3 theory_vs_review       R2       T1 2 -0.01527401        0.002184200    0.05697151
+```
+
+In `theory_vs_review` pairs, positive gains favour the theory value: T1 forecast the six samples after 2020 better than R1 did, and the two after 2026 worse than R2. The review pair R1 → R2 is unchanged.
+
+**Entering published reviews.** All samples and reviews of a relation must be on one analysis scale. Two helpers convert reported values:
+
+```r
+qtp_fisher_z(.30, n = 103)                         # a sample's correlation and N
+qtp_se_from_ci(.18, .32, transform = "fisher_z")   # SE from a review's 95% CI for r
+```
+
+```text
+   estimate  se
+1 0.3095196 0.1
+[1] 0.0381804
+```
+
+| What the review reports | `estimate` | `se` | `tau` | `model` |
+|---|---|---|---|---|
+| Random-effects mean with a Wald 95% CI (DL, REML, PM; RevMan) | on the analysis scale (log OR, Fisher z, ...) | `qtp_se_from_ci(lower, upper, transform = )` | reported τ, transformed (from τ², not I²) | `random` |
+| Fixed- or common-effect mean | as above | as above | blank | `fixed` |
+| Hartung–Knapp–Sidik–Jonkman interval | as above | `qtp_se_from_ci(..., df = k - 1)` | reported τ | `other` |
+| Multilevel or robust-variance meta-analysis | as above | its SE | reported total τ | `other` |
+| Hunter–Schmidt bare-bones (r̄, SD_r, SD_ρ) | `atanh(r̄)` | about `SD_r / (sqrt(k) * (1 - r̄²))` | about `SD_ρ / (1 - r̄²)` | `random` |
+| Psychometric (artefact-corrected) estimate | prefer the bare-bones values; otherwise set `corrected = TRUE` | | | |
+| Bayesian meta-analysis | posterior mean | posterior SD | posterior median τ | `other` |
+| A theory or model prediction | the predicted value | its stated uncertainty (0 = exact) | blank | `kind = theory` |
+
+`?qtp_reviews` has the full guide (including physical-constant adjustments) and the formulas. The assumptions and limitations (plug-in τ, membership errors, scope, few papers) are listed in `?qtp_progress`.
+
 ## Use your own data
 
 ```r
@@ -175,7 +405,7 @@ qtp_diagnostics(my_fit)
 
 Column names can be mapped: `qtp(d, founder = "provided", effect = "r", se = "r_se", source = "study")`. To score two theory versions on the same observations, stack the rows once per version with a `theory_version` column. The reference forecaster and `τ` count each observation once, and `qtp_aggregate(fit, by = "theory_version")` compares the versions. `qtp_compare()` gives paired gains with clustered standard errors.
 
-## Theory revisions and repeated samples
+## Theory revisions
 
 **Revisions.** `qtp_compare()` scores a predecessor and a revised commitment on the same observations, which should be collected after both were fixed. `summary()` averages the gains with clustered standard errors:
 
@@ -185,13 +415,7 @@ rev <- qtp_compare(estimate = c(.32, .20), se = c(.06, .07),
 summary(rev)
 ```
 
-**Repeated samples.** Successive meta-analyses reuse samples. `qtp_checkpoint()` lists shared, added and first-seen samples, the sampling covariance between two pooled estimates, and the estimate from samples never seen before:
-
-```r
-earlier <- paste0("s", 1:6)
-later <- paste0("s", c(1, 3, 4, 5, 7:10))
-qtp_checkpoint(earlier, later)$first_seen   # s7, s8, s9, s10
-```
+These standard errors are conditional on the two commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses. For successive reviews of primary samples, see [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data).
 
 The vignette (`vignette("getting-started", package = "qtpR")`) walks through these steps.
 

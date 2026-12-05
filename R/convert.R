@@ -1,0 +1,100 @@
+#' Convert correlations to Fisher z
+#'
+#' Study-level checkpoints ([qtp_samples()], [qtp_reviews()]) need every
+#' sample and every review of a relation on one analysis scale. For
+#' correlations that scale is Fisher's z, \eqn{z = \tanh^{-1}(r)}, whose
+#' sampling SE \eqn{1/\sqrt{n - 3}} depends only on the sample size.
+#' Convert a review's pooled correlation the same way, and its confidence
+#' limits with [qtp_se_from_ci()] (`transform = "fisher_z"`).
+#'
+#' @param r Correlations, strictly between -1 and 1. Missing values are
+#'   kept.
+#' @param n Optional sample sizes, greater than 3: one value, or one per
+#'   correlation.
+#' @return A data frame with columns `estimate` (Fisher z) and `se` (`NA`
+#'   when `n` is not given).
+#' @references Borenstein, M., Hedges, L. V., Higgins, J. P. T., &
+#'   Rothstein, H. R. (2009). *Introduction to meta-analysis*. Wiley.
+#'   \doi{10.1002/9780470743386}
+#' @family conversion
+#' @examples
+#' qtp_fisher_z(c(.30, .45), n = c(103, 60))
+#' @export
+qtp_fisher_z <- function(r, n = NULL) {
+  if (is.logical(r) && all(is.na(r))) r <- as.numeric(r)
+  if (!is.numeric(r) || !length(r)) stop("r must be a numeric vector of correlations", call. = FALSE)
+  if (any(abs(r) >= 1, na.rm = TRUE))
+    stop("Correlations must lie strictly between -1 and 1 (positions ",
+         paste(utils::head(which(abs(r) >= 1), 5L), collapse = ", "), ")", call. = FALSE)
+  se <- rep(NA_real_, length(r))
+  if (!is.null(n)) {
+    if (!is.numeric(n) || !length(n) %in% c(1L, length(r)))
+      stop("n must be one sample size or one per correlation", call. = FALSE)
+    if (any(n <= 3, na.rm = TRUE))
+      stop("Sample sizes must exceed 3 for the Fisher z standard error (positions ",
+           paste(utils::head(which(n <= 3), 5L), collapse = ", "), ")", call. = FALSE)
+    se <- 1 / sqrt(rep_len(n, length(r)) - 3)
+  }
+  data.frame(estimate = atanh(r), se = se)
+}
+
+#' Standard error from a confidence interval
+#'
+#' Recovers the standard error of an estimate on its analysis scale from a
+#' reported symmetric confidence interval:
+#' \eqn{SE = (g(upper) - g(lower)) / (2 q)}, where \eqn{g} is the
+#' transformation to the analysis scale and \eqn{q} the quantile of the
+#' normal distribution (`df = Inf`) or of the t distribution with `df`
+#' degrees of freedom at \eqn{(1 + level) / 2}.
+#'
+#' Use `transform = "fisher_z"` for intervals reported for correlations,
+#' `"log"` for ratios (odds, risk or hazard ratios), and `df = k - 1` for
+#' Hartung-Knapp-Sidik-Jonkman intervals of a meta-analysis of `k`
+#' samples. The interval must be symmetric on the analysis scale, as Wald
+#' intervals are.
+#'
+#' @param lower,upper Lower and upper confidence limits, as reported.
+#' @param level Confidence level, strictly between 0 and 1.
+#' @param df Degrees of freedom of the t quantile; `Inf` (default) uses the
+#'   normal quantile. One value, or one per interval.
+#' @param transform `"identity"` (default), `"fisher_z"` (limits are
+#'   correlations) or `"log"` (limits are ratios).
+#' @return A numeric vector of standard errors on the analysis scale.
+#' @family conversion
+#' @examples
+#' qtp_se_from_ci(.18, .32, transform = "fisher_z")   # correlation CI
+#' qtp_se_from_ci(.8, 1.5, transform = "log")          # odds-ratio CI
+#' qtp_se_from_ci(.10, .30, df = 9)                    # HKSJ interval, k = 10
+#' @export
+qtp_se_from_ci <- function(lower, upper, level = .95, df = Inf,
+                           transform = c("identity", "fisher_z", "log")) {
+  transform <- match.arg(transform)
+  if (is.logical(lower) && all(is.na(lower))) lower <- as.numeric(lower)
+  if (is.logical(upper) && all(is.na(upper))) upper <- as.numeric(upper)
+  n <- max(length(lower), length(upper))
+  if (!is.numeric(lower) || !is.numeric(upper) || !length(lower) || !length(upper) ||
+      !all(c(length(lower), length(upper)) %in% c(1L, n)))
+    stop("lower and upper must be numeric vectors of the same length", call. = FALSE)
+  lower <- rep_len(lower, n)
+  upper <- rep_len(upper, n)
+  if (!is.numeric(level) || length(level) != 1L || !is.finite(level) || level <= 0 || level >= 1)
+    stop("level must be a single number strictly between 0 and 1", call. = FALSE)
+  if (!is.numeric(df) || !length(df) %in% c(1L, n) || anyNA(df) || any(df <= 0))
+    stop("df must be positive (Inf for a normal interval): one value or one per interval",
+         call. = FALSE)
+  positions <- function(bad) paste(utils::head(which(bad), 5L), collapse = ", ")
+  either <- function(test) (!is.na(lower) & test(lower)) | (!is.na(upper) & test(upper))
+  reversed <- !is.na(lower) & !is.na(upper) & lower > upper
+  if (any(reversed))
+    stop("lower is above upper at position(s) ", positions(reversed), call. = FALSE)
+  outside <- either(function(x) abs(x) >= 1)
+  if (transform == "fisher_z" && any(outside))
+    stop("Correlation limits must lie strictly between -1 and 1 (position(s) ",
+         positions(outside), ")", call. = FALSE)
+  nonpositive <- either(function(x) x <= 0)
+  if (transform == "log" && any(nonpositive))
+    stop("Ratio limits must be positive for transform = 'log' (position(s) ",
+         positions(nonpositive), ")", call. = FALSE)
+  g <- switch(transform, identity = identity, fisher_z = atanh, log = log)
+  (g(upper) - g(lower)) / (2 * stats::qt(.5 + level / 2, rep_len(df, n)))
+}

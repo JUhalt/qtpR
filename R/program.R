@@ -2,13 +2,13 @@
 # holding a string, or a bare column name. The expression is evaluated
 # first, so a wrapper such as function(data, se) qtp(data, se = se) uses the
 # column named by its argument even when a column called "se" also exists.
-column_arg <- function(expr, env, data, label) {
+column_arg <- function(expr, env, data, label, caller = "qtp()") {
   if (is.character(expr) && length(expr) == 1L && !is.na(expr)) return(expr)
   value <- tryCatch(eval(expr, env), error = function(e) NULL)
   if (is.character(value) && length(value) == 1L && !is.na(value)) return(value)
   if (is.symbol(expr) && as.character(expr) %in% names(data)) return(as.character(expr))
   if (is.numeric(value))
-    stop("qtp() takes column names, not values: give ", label, " as the name of a column ",
+    stop(caller, " takes column names, not values: give ", label, " as the name of a column ",
          "(to use one value for every row, add it to the data as a column first)", call. = FALSE)
   if (is.symbol(expr))
     stop("Column '", as.character(expr), "' (", label, ") not found in data", call. = FALSE)
@@ -324,6 +324,12 @@ evidence_rows <- function(d) {
 #' is favoured by how heterogeneity is counted. A blank `delta_se` is
 #' treated as 0 (an exact prediction) by the accuracy scores; the Bayes
 #' factor is then not computed.
+#'
+#' The skill standard errors, clustered by source (see [qtp_aggregate()]),
+#' are conditional on the commitments: exact for fixed theory values,
+#' conditional for estimated benchmarks. For study-level data, where each
+#' review is scored on the samples it did not pool, see [qtp_reviews()];
+#' [qtp_progress()] gives unconditional tests of estimated checkpoints.
 #'
 #' @param data An effect-level data frame; see [qtp_prepare()] and
 #'   [qtp_template()].
@@ -656,11 +662,11 @@ qtp_aggregate <- function(fit, by = "program") {
                     skill_log_se = cluster_se(x$skill_log, x$source_id),
                     skill_crps = mean_or_na(x$skill_crps),
                     skill_crps_se = cluster_se(x$skill_crps, x$source_id))
-    if (fit$framework != "bayes") {
+    if (fit$framework %in% c("both", "frequentist")) {
       z$signed_scored <- sum(!is.na(x$signed_scaled))
       z$signed_total <- sum_or_na(x$signed_scaled)
     }
-    if (fit$framework != "frequentist") {
+    if (fit$framework %in% c("both", "bayes")) {
       z$bayes_scored <- sum(!is.na(x$bf_scaled))
       z$bayes_total <- sum_or_na(x$bf_scaled)
     }
@@ -679,8 +685,9 @@ skill_scores <- c("skill_log", "skill_crps")
 
 score_choices <- function(fit) {
   c(if (fit$reference != "none") skill_scores, "crps", "log_score", "absolute_error",
-    if (fit$framework != "bayes") c("signed_scaled", "hq_signed", "positive_scaled", "hq_positive"),
-    if (fit$framework != "frequentist") c("bf_scaled", "log_bf"))
+    if (fit$framework %in% c("both", "frequentist"))
+      c("signed_scaled", "hq_signed", "positive_scaled", "hq_positive"),
+    if (fit$framework %in% c("both", "bayes")) c("bf_scaled", "log_bf"))
 }
 
 check_score <- function(fit, score) {
@@ -694,7 +701,7 @@ check_score <- function(fit, score) {
   score
 }
 
-default_score <- function(fit) if (fit$reference == "cumulative") "skill_crps" else "crps"
+default_score <- function(fit) if (fit$reference != "none") "skill_crps" else "crps"
 
 default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else "signed_scaled"
 
@@ -773,13 +780,28 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' columns exist); `repeated_source` (a source contributes several scored
 #' rows); and `known_overlap` (scored sources share primary studies listed
 #' in an optional `primary_studies` column of semicolon-separated IDs;
-#' `NA` when membership is incomplete).
+#' `NA` when membership is incomplete). When the primary studies are
+#' known, scoring reviews against the samples they did not pool avoids the
+#' overlap altogether: see [qtp_reviews()] for study-level data.
+#'
+#' `qtp_diagnostics()` is generic. The method for fits returned by [qtp()]
+#' is described here; for fits returned by [qtp_reviews()], see
+#' [qtp_diagnostics.qtp_review_fit()].
 #'
 #' @param fit A `qtp_fit`.
+#' @param ... Passed to methods; unused by the `qtp_fit` method.
 #' @return A data frame with one row per relation.
 #' @family program
 #' @export
-qtp_diagnostics <- function(fit) {
+qtp_diagnostics <- function(fit, ...) UseMethod("qtp_diagnostics")
+
+#' @rdname qtp_diagnostics
+#' @export
+qtp_diagnostics.default <- function(fit, ...) check_fit(fit)
+
+#' @rdname qtp_diagnostics
+#' @export
+qtp_diagnostics.qtp_fit <- function(fit, ...) {
   check_fit(fit)
   d <- fit$rows
   ids <- split(seq_len(nrow(d)), d$relation)
@@ -837,13 +859,26 @@ qtp_diagnostics <- function(fit) {
 #' usable estimates whatever the policy, so a policy changes only which
 #' rows are scored. Only the HQ columns depend on the thresholds.
 #'
+#' `qtp_sensitivity()` is generic. The method for fits returned by [qtp()]
+#' is described here; for fits returned by [qtp_reviews()], see
+#' [qtp_sensitivity.qtp_review_fit()].
+#'
 #' @param fit A `qtp_fit`.
 #' @param thresholds Symmetric alternative values for `alpha = beta`.
+#' @param ... Passed to methods; unused by the `qtp_fit` method.
 #' @return A data frame with columns `policy`, `alpha`, `beta` and the
 #'   columns of [qtp_aggregate()].
 #' @family program
 #' @export
-qtp_sensitivity <- function(fit, thresholds = c(.01, .05, .10)) {
+qtp_sensitivity <- function(fit, ...) UseMethod("qtp_sensitivity")
+
+#' @rdname qtp_sensitivity
+#' @export
+qtp_sensitivity.default <- function(fit, ...) check_fit(fit)
+
+#' @rdname qtp_sensitivity
+#' @export
+qtp_sensitivity.qtp_fit <- function(fit, thresholds = c(.01, .05, .10), ...) {
   check_fit(fit)
   d <- fit$rows
   if (!is.numeric(thresholds) || !length(thresholds) || any(!is.finite(thresholds)) ||

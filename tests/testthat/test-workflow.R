@@ -63,3 +63,94 @@ test_that("period plots and tables are produced", {
   skip_if_not_installed("ggplot2")
   expect_length(ggplot2::ggplot_build(qtp_plot(p))$data, 3L)
 })
+
+test_that("each sheet type round-trips through its template and the example files are read", {
+  for (type in c("effects", "samples", "reviews", "membership")) {
+    path <- tempfile(fileext = ".csv")
+    expect_identical(qtp_template(path, type = type), path)
+    x <- qtp_read(path, type = type)
+    expect_identical(nrow(x), 0L, label = type)
+    expect_identical(names(x), names(qtp_template(type = type)), label = type)
+    expect_identical(nrow(qtp_template(type = type)), 0L)
+    unlink(path)
+  }
+  expect_identical(names(qtp_template(type = "samples")),
+                   c("sample_id", "paper_id", "relation", "year", "estimate", "se", "pooled_in",
+                     "metric", "notes"))
+  expect_identical(names(qtp_template(type = "reviews")),
+                   c("review_id", "relation", "year", "cutoff_year", "estimate", "se", "tau", "k",
+                     "model", "kind", "corrected", "metric", "label"))
+  expect_identical(names(qtp_template(type = "membership")),
+                   c("review_id", "sample_id", "paper_id", "relation", "notes"))
+  expect_identical(qtp_template(), qtp_template(type = "effects"))
+  samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv", package = "qtpR"),
+                      type = "samples")
+  expect_identical(nrow(samples), 12L)
+  expect_identical(names(samples), names(qtp_template(type = "samples")))
+  expect_equal(samples$estimate, c(.30, .36, .28, .25, .22, .27, .20, .18, .24, .19, .21, .17))
+  expect_equal(samples$se, c(.08, .10, .07, .06, .05, .06, .05, .06, .07, .05, .06, .05))
+  expect_identical(samples$pooled_in[c(1, 2, 11)], c("R1;R2", "R1", NA))
+  expect_true(all(grepl("Hypothetical", samples$notes)))
+  reviews <- qtp_read(system.file("extdata", "checkpoint-example-reviews.csv", package = "qtpR"),
+                      type = "reviews")
+  expect_identical(reviews$review_id, c("R1", "R2"))
+  expect_equal(reviews[c("year", "cutoff_year", "estimate", "se", "tau", "k")],
+               data.frame(year = c(2020, 2026), cutoff_year = c(2020, 2026), estimate = c(.27, .21),
+                          se = c(.03, .02), tau = c(.04, .03), k = c(7, 9)))
+  expect_identical(reviews$model, c("random", "random"))
+  expect_false(any(c("delta", "delta_se") %in% c(names(samples), names(reviews))))
+})
+
+test_that("the samples, reviews and membership readers check their own columns", {
+  path <- tempfile(fileext = ".csv")
+  read_error <- function(lines, type, message) {
+    writeLines(lines, path)
+    expect_error(qtp_read(path, type = type), message, fixed = TRUE)
+  }
+  writeLines(c("review_id,relation,year,cutoff_year,estimate,se,tau,k,kind",
+               "T1,r,2015,,0.25,0,,,theory", "R1,r,2020,2019,0.3,,0.1,5,review"), path)
+  x <- qtp_read(path, type = "reviews")
+  expect_identical(x$se, c(0, NA))
+  expect_identical(x$cutoff_year, c(NA, 2019))
+  expect_false(any(c("delta", "delta_se") %in% names(x)))
+  read_error(c("review_id;relation;year;cutoff_year;estimate;se", "R1;r;2020;2021;0,3;0,02"),
+             "reviews", "cannot be later than year (the publication year): 'R1' (data row 1)")
+  read_error(c("review_id,relation,year,se,tau,k", "R1,r,2020,-0.1,,", "R2,r,2021,.1,,"),
+             "reviews", "se must be zero or positive (0 marks an exact theory value): 'R1'")
+  read_error(c("review_id,relation,year,se,tau,k", "R1,r,2020,.1,-.1,", "R2,r,2021,.1,,2.5"),
+             "reviews", "tau must be zero or positive: 'R1' (data row 1)")
+  read_error(c("review_id,relation,year,se,k", "R1,r,2020,.1,4", "R2,r,2021,.1,2.5"),
+             "reviews", "must be a positive whole number: 'R2' (data row 2)")
+  read_error(c("review_id,relation,year", "R1,r,2020.5"), "reviews",
+             "year must contain a whole year in every row: 'R1' (data row 1)")
+  read_error(c("review_id,relation,year", ",r,2020", "R2,,2021"), "reviews",
+             "review_id is required in every row (missing in data row 1)")
+  read_error(c("review_id,relation", "R1,r"), "reviews",
+             "Missing column(s): year. See qtp_template(type = \"reviews\")")
+
+  read_error(c("sample_id,relation,year,estimate,se", "s1,r,2001,.3,.1", "s2,r,2002,.2,0"),
+             "samples", "SE is unknown): 's2' (data row 2)")
+  read_error(c("sample_id,relation,year,estimate,se", "s1;s2,r,2001,.3,.1"), "samples",
+             "sample_id cannot contain ';', which separates review IDs in pooled_in: 's1;s2'")
+  read_error(c("review_id,relation,year", "R1;R2,r,2020"), "reviews",
+             "review_id cannot contain ';'")
+  writeLines(c("sample_id,relation,year,estimate,se,pooled_in", "s1,r,2001,,,R1",
+               "s2,r,2002,.2,.1,"), path)
+  x <- qtp_read(path, type = "samples")
+  expect_identical(x$estimate, c(NA, .2))
+  expect_false(any(c("delta", "delta_se") %in% names(x)))
+  read_error(c("sample_id,relation,year,estimate,se", "s1,r,,.3,.1"), "samples",
+             "year is required in every row (missing in data row 1)")
+  read_error(c("source_id,relation,year,estimate,se", "s1,r,2001,.3,.1"), "samples",
+             "Missing column(s): sample_id")
+
+  read_error(c("review_id,sample_id,paper_id,relation", "R1,s1,,r", "R1,,P2,", "R2,,,r",
+               "R2,s3,P3,r"), "membership", "needs a sample_id or a paper_id: 'R2' (data row 3)")
+  read_error(c("review_id,sample_id,paper_id,relation", "R1,s1,,r", "R1,,P2,", "R2,s3,P3,r"),
+             "membership", "not both: 'R2' (data row 3)")
+  read_error(c("review_id,relation", "R1,r"), "membership", "Missing column: sample_id or paper_id")
+  writeLines(c("review_id,sample_id", "R1,s1", "R2,s2"), path)
+  expect_identical(qtp_read(path, type = "membership")$sample_id, c("s1", "s2"))
+  unlink(path)
+})
+

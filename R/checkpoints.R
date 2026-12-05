@@ -30,6 +30,13 @@ checkpoint_values <- function(x, ids, label, positive = FALSE) {
 #' checkpoints and understates the precision of their difference. The
 #' formulas assume one independent estimate per sample ID and fixed weights.
 #'
+#' `qtp_checkpoint()` is the low-level calculator for two lists of sample
+#' IDs. With a samples sheet and a reviews sheet, [qtp_reviews()] scores
+#' every review on the samples it did not pool, and [qtp_progress()]
+#' computes the same overlap counts and the covariance of each pair of
+#' reviews with their own weights, samples clustered in papers and
+#' between-sample heterogeneity.
+#'
 #' @param previous,current Character vectors of sample IDs contributing the
 #'   specific relation at each checkpoint. Several reports of one cohort
 #'   should share one ID.
@@ -107,6 +114,11 @@ qtp_checkpoint <- function(previous, current, history = previous, effects = NULL
 #' over observations from the same participants overstates the evidence;
 #' [summary()][summary.qtp_comparison] reports means with standard errors
 #' clustered by `cluster`.
+#'
+#' These clustered standard errors are conditional on the two commitments:
+#' exact for fixed theory values, conditional for estimated benchmarks
+#' such as meta-analyses. See [qtp_progress()] for unconditional tests of
+#' estimated checkpoints.
 #'
 #' @inheritParams qtp_score
 #' @param predecessor,revised The two commitments (scalars or aligned

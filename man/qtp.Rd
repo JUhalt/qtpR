@@ -109,6 +109,12 @@ assigns the same variance to the same estimate, so neither forecaster
 is favoured by how heterogeneity is counted. A blank \code{delta_se} is
 treated as 0 (an exact prediction) by the accuracy scores; the Bayes
 factor is then not computed.
+
+The skill standard errors, clustered by source (see \code{\link[=qtp_aggregate]{qtp_aggregate()}}),
+are conditional on the commitments: exact for fixed theory values,
+conditional for estimated benchmarks. For study-level data, where each
+review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{qtp_reviews()}};
+\code{\link[=qtp_progress]{qtp_progress()}} gives unconditional tests of estimated checkpoints.
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
@@ -118,7 +124,10 @@ summary(fit)
 }
 \seealso{
 Other program:
+\code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},
+\code{\link[=qtp_check]{qtp_check()}},
+\code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}},
 \code{\link[=qtp_diagnostics]{qtp_diagnostics()}},
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},

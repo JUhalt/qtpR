@@ -29,6 +29,16 @@ measures of accuracy or of progress.
 
 Founding sources, retrodictions and unknown anchors are held out by
 default; see \code{\link[=qtp_founders]{qtp_founders()}} and \code{\link[=qtp_diagnostics]{qtp_diagnostics()}}.
+
+\strong{Reviews as checkpoints.} When the data are primary samples and the
+reviews (meta-analyses) that pooled them, \code{\link[=qtp_reviews]{qtp_reviews()}} scores each
+review as a forecast of the samples it did not pool, counting every
+sample once, and compares it with a running meta-analysis.
+\code{\link[=qtp_progress]{qtp_progress()}} tests whether later reviews forecast new samples better
+than earlier ones beyond what their greater precision explains, and
+\code{\link[=qtp_decompose]{qtp_decompose()}} splits a review's skill into analysis, selection and
+recency. Start from \code{qtp_template(type = "samples")} and
+\code{qtp_template(type = "reviews")}, or try \code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}}.
 }
 \seealso{
 Useful links:

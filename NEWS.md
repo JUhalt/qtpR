@@ -1,3 +1,22 @@
+# qtpR 0.0.1.9006
+
+## Study-level checkpoints
+
+* New `qtp_reviews()` scores each review of a relation (a meta-analysis, systematic review or data evaluation) as a forecast of the primary samples it did not pool and could not have pooled. Rows are samples, so every sample counts once: overlapping reviews are not double counted, and heterogeneity comes from the samples rather than from the spread of reviews. It scores the published estimates (default) or a recomputation from each review's members, compares each review with a running meta-analysis of the earlier samples (`reference = "cumulative"`) or of the samples the review could have pooled (`"available"`), and allows for samples clustered in papers (`paper_cor`). The holdouts `"after_cutoff"` (default), `"after_review"`, `"outside"` and `"none"` decide which samples count as forecasts. Problems are collected in `fit$issues` and raised as one warning that names the reviews and samples.
+* New `qtp_samples()` prepares a samples sheet: several effects from one sample are averaged into one composite (`effect_cor = .8`), and errors name the samples and sheet rows.
+* New `qtp_progress()` answers, for each pair of successive reviews: did the later one forecast the new samples better, taking both values as given; how much better should it be from its precision alone; is the gain larger than precision explains when both are treated as estimates of a stable effect (a simulation test whose seed is stored, leaving the caller's random-number stream as it was); and did the pooled estimate move (a change test that allows for shared samples). It also tests each review against the running meta-analysis, pools the pairs of each relation (Holm-adjusted across relations), and describes gains within strata (`by =`). Methods: `print()`, `summary()`, `plot()` and `as.data.frame()`.
+* New `qtp_decompose()` splits a review's skill against the running meta-analysis into analysis, selection and recency, each with the value precision alone would give.
+* New `qtp_membership()` shows which samples each review pooled and which it was scored on.
+* `summary()`, `plot()`, `qtp_diagnostics()` and `qtp_sensitivity()` have methods for review fits; `qtp_aggregate()` and `qtp_trajectory()` work on them unchanged.
+* Theory values enter the reviews sheet as rows with `kind = "theory"`; their comparisons with reviews are kept apart from the chain of reviews.
+* New `qtp_simulate_reviews()` simulates primary samples and the reviews that pooled them, with a stable or drifting effect, a change in methods, or several samples per paper.
+* New `qtp_fisher_z()` and `qtp_se_from_ci()` convert correlations and confidence intervals to the analysis scale.
+* `qtp_read()` and `qtp_template()` gain `type = c("effects", "samples", "reviews", "membership")`. The `"effects"` layout reads and writes exactly as before. Templates for the new sheets and a hypothetical example (`checkpoint-example-samples.csv`, `checkpoint-example-reviews.csv`) are bundled.
+* `qtp_diagnostics()` and `qtp_sensitivity()` are now S3 generics. Their methods for `qtp()` fits keep the previous behaviour, and positional arguments still work.
+* `qtp()` results are unchanged: a new regression test compares fits of the bundled TPB data, their summaries, aggregates, trajectories, diagnostics and sensitivity tables, and `qtp_read()` and `qtp_template()` output, exactly (tolerance 0) with a snapshot taken before these changes (`tools/make-regression-snapshot.R`).
+* The help pages of `qtp()` and `qtp_compare()` now say that clustered standard errors are conditional on the commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses, with `qtp_progress()` for unconditional tests of estimated checkpoints. `?qtp_diagnostics` points from `known_overlap` to `qtp_reviews()`.
+* The README has a new section, "Reviews as checkpoints", and the vignette new sections 7 ("Reviews as checkpoints", replacing "Repeated samples") and 8 (a simulation of stable, drifting and changing programs). `qtp_checkpoint()` remains the low-level overlap calculator.
+
 # qtpR 0.0.1.9005
 
 ## Prediction accuracy

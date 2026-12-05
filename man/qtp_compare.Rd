@@ -55,6 +55,12 @@ over observations from the same participants overstates the evidence;
 \link[=summary.qtp_comparison]{summary()} reports means with standard errors
 clustered by \code{cluster}.
 }
+\details{
+These clustered standard errors are conditional on the two commitments:
+exact for fixed theory values, conditional for estimated benchmarks
+such as meta-analyses. See \code{\link[=qtp_progress]{qtp_progress()}} for unconditional tests of
+estimated checkpoints.
+}
 \examples{
 x <- qtp_compare(estimate = c(.32, .20, .28), se = c(.06, .07, .05),
                  predecessor = .20, revised = .30, tau = .05)
@@ -63,6 +69,17 @@ summary(x)
 }
 \seealso{
 Other checkpoints:
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}}
+\code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
+\code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
+\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
+\code{\link[=qtp_decompose]{qtp_decompose()}},
+\code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
+\code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_progress]{qtp_progress()}},
+\code{\link[=qtp_reviews]{qtp_reviews()}},
+\code{\link[=qtp_samples]{qtp_samples()}},
+\code{\link[=qtp_sensitivity.qtp_review_fit]{qtp_sensitivity.qtp_review_fit()}},
+\code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}},
+\code{\link[=summary.qtp_review_fit]{summary.qtp_review_fit()}}
 }
 \concept{checkpoints}

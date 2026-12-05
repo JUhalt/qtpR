@@ -22,5 +22,15 @@
 #' Founding sources, retrodictions and unknown anchors are held out by
 #' default; see [qtp_founders()] and [qtp_diagnostics()].
 #'
+#' **Reviews as checkpoints.** When the data are primary samples and the
+#' reviews (meta-analyses) that pooled them, [qtp_reviews()] scores each
+#' review as a forecast of the samples it did not pool, counting every
+#' sample once, and compares it with a running meta-analysis.
+#' [qtp_progress()] tests whether later reviews forecast new samples better
+#' than earlier ones beyond what their greater precision explains, and
+#' [qtp_decompose()] splits a review's skill into analysis, selection and
+#' recency. Start from `qtp_template(type = "samples")` and
+#' `qtp_template(type = "reviews")`, or try [qtp_simulate_reviews()].
+#'
 #' @keywords internal
 "_PACKAGE"

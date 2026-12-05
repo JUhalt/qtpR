@@ -46,6 +46,13 @@ pooled estimates and the estimate from samples never seen before.
 Ignoring overlap overstates the precision of an average of the two
 checkpoints and understates the precision of their difference. The
 formulas assume one independent estimate per sample ID and fixed weights.
+
+\code{qtp_checkpoint()} is the low-level calculator for two lists of sample
+IDs. With a samples sheet and a reviews sheet, \code{\link[=qtp_reviews]{qtp_reviews()}} scores
+every review on the samples it did not pool, and \code{\link[=qtp_progress]{qtp_progress()}}
+computes the same overlap counts and the covariance of each pair of
+reviews with their own weights, samples clustered in papers and
+between-sample heterogeneity.
 }
 \examples{
 earlier <- paste0("s", 1:6)
@@ -56,6 +63,17 @@ qtp_checkpoint(earlier, later, variances = v)$sampling
 }
 \seealso{
 Other checkpoints:
-\code{\link[=qtp_compare]{qtp_compare()}}
+\code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
+\code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
+\code{\link[=qtp_compare]{qtp_compare()}},
+\code{\link[=qtp_decompose]{qtp_decompose()}},
+\code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
+\code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_progress]{qtp_progress()}},
+\code{\link[=qtp_reviews]{qtp_reviews()}},
+\code{\link[=qtp_samples]{qtp_samples()}},
+\code{\link[=qtp_sensitivity.qtp_review_fit]{qtp_sensitivity.qtp_review_fit()}},
+\code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}},
+\code{\link[=summary.qtp_review_fit]{summary.qtp_review_fit()}}
 }
 \concept{checkpoints}

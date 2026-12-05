@@ -2,9 +2,13 @@
 % Please edit documentation in R/workflow.R
 \name{qtp_read}
 \alias{qtp_read}
-\title{Read an effect-level CSV file}
+\title{Read a qtpR sheet saved as CSV}
 \usage{
-qtp_read(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1"))
+qtp_read(
+  path,
+  encoding = c("auto", "UTF-8", "windows-1252", "latin1"),
+  type = c("effects", "samples", "reviews", "membership")
+)
 }
 \arguments{
 \item{path}{Path to the CSV file.}
@@ -12,31 +16,63 @@ qtp_read(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1"))
 \item{encoding}{\code{"auto"} (default) reads UTF-8 and falls back to
 Windows-1252 when the file is not valid UTF-8. Otherwise the encoding to
 assume.}
+
+\item{type}{The layout of the sheet: \code{"effects"}, \code{"samples"},
+\code{"reviews"} or \code{"membership"}; see Details.}
 }
 \value{
-A data frame with numeric \code{year}, \code{estimate}, \code{se}, \code{delta},
-\code{delta_se} (and \code{anchor_year} when present).
+A data frame. For \code{"effects"}, numeric \code{year}, \code{estimate}, \code{se},
+\code{delta}, \code{delta_se} (and \code{anchor_year} when present); for \code{"samples"},
+numeric \code{year}, \code{estimate}, \code{se}; for \code{"reviews"}, numeric \code{year},
+\code{cutoff_year}, \code{estimate}, \code{se}, \code{tau} and \code{k} when present.
 }
 \description{
-Reads a spreadsheet saved as CSV (see \code{\link[=qtp_template]{qtp_template()}}) and checks the
-scoring columns. Files saved by Excel in its default Windows encoding are
+Reads a spreadsheet saved as CSV (see \code{\link[=qtp_template]{qtp_template()}}) and checks its
+columns. Files saved by Excel in its default Windows encoding are
 detected and converted, so accented author names do not truncate the
 data. Semicolon-separated files with decimal commas (common in European
 locales) and tab-separated files are also recognized. Blank or
-whitespace-only cells are read as missing. A column without a header
-(for example, from a trailing separator) is dropped when empty and
-otherwise kept as \verb{unnamed_<position>}.
+whitespace-only cells are read as missing, and empty rows are dropped. A
+column without a header (for example, from a trailing separator) is
+dropped when empty and otherwise kept as \verb{unnamed_<position>}. Error
+messages count data rows: the rows below the header, not counting empty
+rows.
 }
 \details{
+\code{type} selects the layout of the sheet:
+\itemize{
+\item \code{"effects"} (default): one row per effect estimate, for \code{\link[=qtp]{qtp()}}.
 Required columns: \code{source_id}, \code{relation}, \code{year}, \code{estimate}, \code{se}.
 Optional columns used by \code{\link[=qtp]{qtp()}}: \code{delta}, \code{delta_se}, \code{anchor_type},
-\code{anchor_id}, \code{anchor_year}, \code{theory_version}, \code{primary_studies}, \code{metric},
-\code{se_metric}, \code{original_metric} and \code{se_checked}. Other columns are kept
-as text.
+\code{anchor_id}, \code{anchor_year}, \code{theory_version}, \code{primary_studies},
+\code{metric}, \code{se_metric}, \code{original_metric} and \code{se_checked}. Blank
+\code{delta} and \code{delta_se} columns are added when absent.
+\item \code{"samples"}: one row per effect estimate of a primary sample, for
+\code{\link[=qtp_samples]{qtp_samples()}} and \code{\link[=qtp_reviews]{qtp_reviews()}}. Required columns: \code{sample_id},
+\code{relation}, \code{year}, \code{estimate}, \code{se} (the \code{estimate} and \code{se} cells may
+be blank). \code{se} must be positive where present. Optional columns:
+\code{paper_id}, \code{pooled_in}, \code{metric}, \code{notes} and any moderators.
+\item \code{"reviews"}: one row per review and relation. Required columns:
+\code{review_id}, \code{relation}, \code{year}. Optional columns: \code{cutoff_year},
+\code{estimate}, \code{se}, \code{tau}, \code{k}, \code{model}, \code{kind}, \code{corrected}, \code{metric}
+and \code{label}. \code{se} and \code{tau} must be nonnegative (\code{se = 0} marks an exact
+theory value; blank cells are allowed), \code{k} a positive whole number,
+and \code{cutoff_year} not later than \code{year}.
+\item \code{"membership"}: which reviews pooled which samples. Required columns:
+\code{review_id} and \code{sample_id} or \code{paper_id}; each row names exactly one
+sample or one paper. Optional columns: \code{relation}, \code{notes}.
+}
+
+Numeric columns (\code{year}, \code{estimate}, \code{se}, ...) are converted; other
+columns are kept as text. Only the \code{"effects"} layout gains \code{delta}
+columns.
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 str(tpb[1:5])
+samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv",
+                                package = "qtpR"), type = "samples")
+head(samples)
 }
 \seealso{
 Other data:

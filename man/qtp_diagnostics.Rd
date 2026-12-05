@@ -2,12 +2,20 @@
 % Please edit documentation in R/program.R
 \name{qtp_diagnostics}
 \alias{qtp_diagnostics}
+\alias{qtp_diagnostics.default}
+\alias{qtp_diagnostics.qtp_fit}
 \title{Data-quality and dependence diagnostics}
 \usage{
-qtp_diagnostics(fit)
+qtp_diagnostics(fit, ...)
+
+\method{qtp_diagnostics}{default}(fit, ...)
+
+\method{qtp_diagnostics}{qtp_fit}(fit, ...)
 }
 \arguments{
 \item{fit}{A \code{qtp_fit}.}
+
+\item{...}{Passed to methods; unused by the \code{qtp_fit} method.}
 }
 \value{
 A data frame with one row per relation.
@@ -33,12 +41,21 @@ from other relations or was set to 0; see \code{tau} in \code{\link[=qtp]{qtp()}
 columns exist); \code{repeated_source} (a source contributes several scored
 rows); and \code{known_overlap} (scored sources share primary studies listed
 in an optional \code{primary_studies} column of semicolon-separated IDs;
-\code{NA} when membership is incomplete).
+\code{NA} when membership is incomplete). When the primary studies are
+known, scoring reviews against the samples they did not pool avoids the
+overlap altogether: see \code{\link[=qtp_reviews]{qtp_reviews()}} for study-level data.
+
+\code{qtp_diagnostics()} is generic. The method for fits returned by \code{\link[=qtp]{qtp()}}
+is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}}, see
+\code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}}.
 }
 \seealso{
 Other program:
+\code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},
+\code{\link[=qtp_check]{qtp_check()}},
+\code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}},
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
 \code{\link[=qtp_sensitivity]{qtp_sensitivity()}},

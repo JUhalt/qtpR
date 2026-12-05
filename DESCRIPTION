@@ -1,7 +1,7 @@
 Package: qtpR
 Type: Package
 Title: Evaluate the Quantitative Commitments of Research Programs
-Version: 0.0.1.9005
+Version: 0.0.1.9006
 Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "cre"),
     comment = c(ORCID = "0000-0003-1455-8737"))
 Description: Scores the quantitative commitments of a research program
@@ -14,7 +14,10 @@ Description: Scores the quantitative commitments of a research program
     Witte (2025) <doi:10.1027/2151-2604/a000606>, a signed variant and an
     informed Bayes factor, which measure support for a commitment over a
     zero effect, together with founder holdout rules, sample-overlap
-    checkpoints and diagnostics.
+    checkpoints and diagnostics. With study-level data, each review
+    (meta-analysis) is scored as a forecast of the primary samples it did
+    not pool, and successive reviews are tested for progress beyond their
+    precision under a stable-effect null model.
 License: GPL-3
 URL: https://github.com/JUhalt/qtpR
 BugReports: https://github.com/JUhalt/qtpR/issues

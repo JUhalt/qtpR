@@ -282,3 +282,17 @@ test_that("simulated programs with heterogeneity are scored", {
   expect_true(all(fit$rows$included))
   expect_gt(fit$rows$tau[1], 0)
 })
+
+test_that("diagnostics and sensitivity are generics, and summaries guard other fit types", {
+  fit <- qtp(small_program(), founder = "provided")
+  expect_error(qtp_diagnostics(list()), "Supply a fit returned by qtp()", fixed = TRUE)
+  expect_error(qtp_sensitivity(data.frame()), "Supply a fit returned by qtp()", fixed = TRUE)
+  expect_identical(qtp_sensitivity(fit, .05), qtp_sensitivity(fit, thresholds = .05))
+  expect_identical(qtp_diagnostics(fit), qtp_diagnostics.qtp_fit(fit))
+  other <- fit
+  other$framework <- "none"
+  other$reference <- "available"
+  expect_false(any(c("signed_total", "bayes_total") %in% names(qtp_aggregate(other))))
+  expect_false(any(c("signed_scaled", "bf_scaled") %in% score_choices(other)))
+  expect_identical(default_score(other), "skill_crps")
+})

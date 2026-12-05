@@ -66,8 +66,11 @@ in \code{delta_se} (for a single study's estimate, include \eqn{\tau}).
 }
 \seealso{
 Other program:
+\code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},
+\code{\link[=qtp_check]{qtp_check()}},
+\code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}},
 \code{\link[=qtp_diagnostics]{qtp_diagnostics()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
 \code{\link[=qtp_sensitivity]{qtp_sensitivity()}},

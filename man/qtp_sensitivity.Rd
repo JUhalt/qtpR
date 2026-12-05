@@ -2,12 +2,20 @@
 % Please edit documentation in R/program.R
 \name{qtp_sensitivity}
 \alias{qtp_sensitivity}
+\alias{qtp_sensitivity.default}
+\alias{qtp_sensitivity.qtp_fit}
 \title{Sensitivity of program summaries to holdout policy and Wald thresholds}
 \usage{
-qtp_sensitivity(fit, thresholds = c(0.01, 0.05, 0.1))
+qtp_sensitivity(fit, ...)
+
+\method{qtp_sensitivity}{default}(fit, ...)
+
+\method{qtp_sensitivity}{qtp_fit}(fit, thresholds = c(0.01, 0.05, 0.1), ...)
 }
 \arguments{
 \item{fit}{A \code{qtp_fit}.}
+
+\item{...}{Passed to methods; unused by the \code{qtp_fit} method.}
 
 \item{thresholds}{Symmetric alternative values for \code{alpha = beta}.}
 }
@@ -24,10 +32,18 @@ settings of the fit: \code{tau} and the reference forecasts use all rows with
 usable estimates whatever the policy, so a policy changes only which
 rows are scored. Only the HQ columns depend on the thresholds.
 }
+\details{
+\code{qtp_sensitivity()} is generic. The method for fits returned by \code{\link[=qtp]{qtp()}}
+is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}}, see
+\code{\link[=qtp_sensitivity.qtp_review_fit]{qtp_sensitivity.qtp_review_fit()}}.
+}
 \seealso{
 Other program:
+\code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},
+\code{\link[=qtp_check]{qtp_check()}},
+\code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}},
 \code{\link[=qtp_diagnostics]{qtp_diagnostics()}},
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
