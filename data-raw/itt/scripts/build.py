@@ -5,9 +5,10 @@ samples.csv, reviews.csv, membership.csv, matching_log.csv,
 unmatched_membership.csv and work/derived.json into build/itt/.
 Run with: python -I -X utf8 build.py
 """
+import os
 import csv, json, math, re, unicodedata, statistics
 
-ROOT = "C:/Users/TheGr/AppData/Local/Temp/claude/s/374784564941/scratchpad/chain/"
+ROOT = os.environ.get("QTP_ITT_ROOT", "chain/")  # folder holding extract/ and build/ (set QTP_ITT_ROOT)
 EX = ROOT + "extract/"
 OUT = ROOT + "build/itt/"
 

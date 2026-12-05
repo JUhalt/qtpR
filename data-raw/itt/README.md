@@ -26,9 +26,9 @@ Three meta-analyses serve as checkpoints:
 | `matching_log.csv` | 245 logged match decisions, in both directions (review list to Knez, and Knez paper to review list) |
 | `validation.md` | Re-pooling checks against Knez Table 3 and Cowling Table 1, derivations for Riek, file checks, status counts |
 | `verification_fixes.csv` | Changes made by the independent verification pass (one row per change) |
-| `work/` | `build.py` (builds every CSV), `validate.R` (independent base-R DL and Paule-Mandel checks, output in `r_check.txt`), `validate.py` (file checks, writes `validation.md`), `derived.json`, `explore.py` |
+| `scripts/` | `build.py` (builds every CSV), `validate.R` (independent base-R DL and Paule-Mandel checks, output in `r_check.txt`), `validate.py` (file checks, writes `validation.md`), `derived.json`, `explore.py`. This was the `work/` folder of the build, and `validation.md` still calls it that. |
 
-To rebuild, run these from `work/` in order:
+To rebuild, run these from `scripts/` in order:
 
 1. `python -I -X utf8 build.py`
 2. `Rscript validate.R <extract dir> <build dir>`
@@ -159,7 +159,7 @@ Notes on the derivations:
   - Q is off by about 1.6% because Z is printed to 2 dp, and that rounding is up to one SE for the ESS rows.
   - Using CI-implied N or z-implied variances changes nothing material.
 - **Cowling re-pool.** Cowling is reproduced from the three Knez rows; see Membership.
-- **Base-R cross-check.** An independent base-R computation (`work/validate.R`) gives the same DL values.
+- **Base-R cross-check.** An independent base-R computation (`scripts/validate.R`) gives the same DL values.
 - **File checks.** All schema checks pass.
 
 ## Estimand drift between the checkpoints

@@ -1,0 +1,317 @@
+---
+title: "A second worked example: intergroup threat"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A second worked example: intergroup threat}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+# Inline number formats: .051, -.051 (with a minus sign), +.051
+num <- function(x, d = 3) {
+  s <- formatC(x, digits = d, format = "f")
+  s <- sub("^(-?)0\\.", "\\1.", s)
+  sub("^-", intToUtf8(8722), s)
+}
+sgn <- function(x, d = 3) paste0(if (x > 0) "+" else "", num(x, d))
+pv <- function(p) {
+  if (is.na(p)) return("NA")
+  if (p < .001) "< .001" else paste("=", num(p, if (p < .0095) 3 else 2))
+}
+pct <- function(x) paste0(formatC(100 * x, digits = 1, format = "f"), "%")
+# Whole numbers up to ten as words; cap = TRUE for the start of a sentence
+words <- c("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+nw <- function(n, cap = FALSE) {
+  w <- if (n >= 0 && n <= 10) words[n + 1] else as.character(n)
+  if (cap) paste0(toupper(substring(w, 1, 1)), substring(w, 2)) else w
+}
+# Words that follow the sign of a result
+better <- function(x) if (x > 0) "better" else "worse"
+beat <- function(x) if (x > 0) "beat" else "trailed"
+above <- function(z) if (z > 0) "above" else "below"
+RT <- "RealisticThreat_to_Attitudes"
+ST <- "SymbolicThreat_to_Attitudes"
+```
+
+Integrated threat theory says that people who see an outgroup as a threat hold more negative attitudes towards it. Two of its threats are **realistic threat** (to jobs, resources and safety) and **symbolic threat** (to values and identity). This vignette applies the steps of `vignette("procedure", package = "qtpR")` to how these two threats relate to attitudes towards migrants, with three meta-analyses as checkpoints. It is short, and it is mostly about what such data can and cannot show.
+
+**Status: an illustration, not a test.** Only the latest of the three reviews prints its per-study effects, so every sample comes from that one table. The two earlier reviews contribute their pooled values and, by paper, which samples they pooled. The sources, coding rules, derivations and known problems are in `system.file("extdata", "itt", package = "qtpR")` (`README.md` and `validation.md`).
+
+## The reviews
+
+```{r reviews}
+library(qtpR)
+ex <- function(f) system.file("extdata", f, package = "qtpR")
+reviews <- qtp_read(ex("itt-reviews.csv"), type = "reviews")
+threat <- function(relation) sub("Threat_to_Attitudes", "", relation)
+knitr::kable(data.frame(reviews[c("review_id", "year", "cutoff_year")],
+                        threat = threat(reviews$relation),
+                        reviews[c("estimate", "se", "tau", "k")],
+                        r = tanh(reviews$estimate)), digits = 3)
+```
+
+```{r reviews-numbers, include = FALSE}
+rv <- function(id, rel, col) reviews[[col]][reviews$review_id == id & reviews$relation == rel]
+others <- reviews$estimate[reviews$review_id != "Cowling2019"]
+```
+
+All values are on the Fisher z scale. Positive values mean that more threat goes with more negative attitudes.
+
+- **Riek, Mania and Gaertner (2006)** pooled studies of every kind of outgroup: race, gender, sexual orientation, illness, national and laboratory groups, and migrants. It prints no SE, interval or tau. The SE and tau here were derived from its k, total N and Q, assuming equal sample sizes, so they are approximate and its tau (`r num(rv("Riek2006", RT, "tau"))` and `r num(rv("Riek2006", ST, "tau"))`) is a lower bound. Its cutoff (`r rv("Riek2006", RT, "cutoff_year")`) is inferred from its latest reference.
+- **Cowling, Anderson and Ferguson (2019)** covers refugees and asylum seekers only, and its threat estimates rest on k = `r rv("Cowling2019", RT, "k")` studies. Its estimates (z = `r num(rv("Cowling2019", RT, "estimate"), 2)` and `r num(rv("Cowling2019", ST, "estimate"), 2)`) lie far above those of the other two reviews (`r num(min(others), 2)` to `r num(max(others), 2)`). Its search ended in `r rv("Cowling2019", RT, "cutoff_year")`.
+- **Knez (2020)** is an unpublished honours thesis on immigrants and refugees. Its search ended in `r rv("Knez2020", RT, "cutoff_year")`, and its Table 2 prints one row per effect. `k` counts its independent samples, not its printed rows.
+
+## The samples
+
+```{r samples}
+samples <- qtp_read(ex("itt-samples.csv"), type = "samples")
+members <- qtp_read(ex("itt-membership.csv"), type = "membership")
+samples$published <- as.logical(samples$published)
+samples$N <- as.numeric(samples$N)
+prepared <- qtp_samples(samples, moderators = c("migrant_type", "published"))
+table(threat(prepared$relation), prepared$published, dnn = c("threat", "published"))
+```
+
+```{r samples-numbers, include = FALSE}
+n_rel <- table(samples$relation)
+rows_printed <- tapply(as.numeric(samples$n_rows), samples$relation, sum)
+computed <- samples[!samples$published, ]
+n_comp <- table(computed$relation)
+n_ess <- length(unique(computed$sample_id[computed$data_source == "ESS_computed_by_Knez"]))
+n_dpes <- length(unique(computed$sample_id[computed$data_source == "DPES_computed_by_Knez"]))
+n_share <- tapply(samples$N * !samples$published, samples$relation, sum) /
+  tapply(samples$N, samples$relation, sum)
+riek_papers <- unique(members$paper_id[members$review_id == "Riek2006"])
+cowling_papers <- unique(members$paper_id[members$review_id == "Cowling2019"])
+```
+
+The file has `r nrow(samples)` rows: `r n_rel[[RT]]` realistic-threat and `r n_rel[[ST]]` symbolic-threat samples from `r length(unique(samples$paper_id))` papers, dated `r min(samples$year)`–`r max(samples$year)`. Knez prints `r rows_printed[[RT]]` and `r rows_printed[[ST]]` rows. Rows from the same participants (several outcomes, targets or threat measures) were averaged into one sample when the file was built, so `qtp_samples()` forms no further composites (`r attr(prepared, "composites")`). Every sample lists `Knez2020` in `pooled_in`. The membership sheet adds `r nrow(members)` rows by paper: `r nw(length(riek_papers))` papers for Riek et al. and `r nw(length(cowling_papers))` for Cowling et al.
+
+Not every sample is a published one. Knez computed `r n_comp[[RT]]` realistic-threat and `r n_comp[[ST]]` symbolic-threat samples from public survey data (`r nw(n_ess)` rounds of the European Social Survey and `r nw(n_dpes)` Dutch Parliamentary Election Studies) and does not say how. These samples are very large: they hold `r pct(n_share[[RT]])` (realistic) and `r pct(n_share[[ST]])` (symbolic) of all participants.
+
+## Which samples to score
+
+The large survey samples dominate the DerSimonian–Laird estimate of the between-sample SD, tau, which `qtp_reviews()` uses for every forecast:
+
+```{r tau}
+mods <- c("migrant_type", "data_source")
+fit_all <- suppressWarnings(qtp_reviews(samples, reviews, membership = members,
+                                        moderators = mods))
+fit <- suppressWarnings(qtp_reviews(samples[samples$published, ], reviews,
+                                    membership = members, moderators = mods))
+rbind(all = fit_all$tau_gen, published = fit$tau_gen)
+```
+
+```{r tau-numbers, include = FALSE}
+cover_riek <- function(f) {
+  s <- summary(f)
+  s$coverage_95[which(s$review_id == "Riek2006" & s$relation == RT)]
+}
+```
+
+With every sample, tau is `r num(fit_all$tau_gen[[RT]], 2)` (realistic) and `r num(fit_all$tau_gen[[ST]], 2)` (symbolic). Without the computed samples it is `r num(fit$tau_gen[[RT]], 2)` and `r num(fit$tau_gen[[ST]], 2)`. A Paule–Mandel estimate on all samples is close to the second pair (`validation.md`, section 3a). The low values make every forecast too confident: with all samples, Riek et al.'s 95% intervals for realistic threat hold `r num(cover_riek(fit_all), 2)` of the later samples; with the published samples they hold `r num(cover_riek(fit), 2)`. The rest of this vignette therefore uses the published samples. The last section shows what the computed samples would change.
+
+## What the fit can score
+
+```{r fit}
+fit
+writeLines(strwrap(fit$issues, width = 90, exdent = 2))
+```
+
+```{r fit-numbers, include = FALSE}
+diag <- qtp_diagnostics(fit)
+dg <- function(id, rel, col) diag[[col]][diag$review_id == id & diag$relation == rel]
+refugee <- function(id, rel) {
+  sum(fit$rows$included & fit$rows$review_id == id & fit$rows$relation == rel &
+        fit$rows$migrant_type == "Refugee")
+}
+```
+
+Each issue has a known cause:
+
+- **Paper-level membership.** Riek et al. and Cowling et al. list papers, not samples, so every sample of a listed paper counts as pooled. Riek et al.'s list does not say which threat each paper measured, so membership is assumed for both.
+- **Partial coverage.** Riek et al. pooled `r dg("Riek2006", RT, "k")` and `r dg("Riek2006", ST, "k")` samples, but only `r dg("Riek2006", RT, "members_in_data")` of them per threat are in these data, all from migrant studies. Knez has `r dg("Knez2020", RT, "members_in_data")` of `r dg("Knez2020", RT, "k")` and `r dg("Knez2020", ST, "members_in_data")` of `r dg("Knez2020", ST, "k")` members here because the computed samples were dropped.
+- **Published against recomputed.** Knez's published realistic-threat value (`r num(rv("Knez2020", RT, "estimate"), 2)`) is below a random-effects pool of its published samples (`r num(dg("Knez2020", RT, "rec_estimate"), 2)`). Knez pooled the low computed samples, and counted several dependent rows of one sample separately.
+- **A member after the cutoff.** Cowling et al. pooled the Mancini et al. study as a manuscript; the samples sheet dates it by its later article.
+- **Nothing to score for Knez.** Knez pooled every sample and is the last checkpoint.
+
+```{r scored, R.options = list(width = 100)}
+diag$threat <- threat(diag$relation)
+diag[c("review_id", "threat", "k", "members_in_data", "n_pooled", "n_missed", "n_cutoff_year",
+       "n_after_cutoff", "n_after_review", "scored", "scored_papers")]
+```
+
+So two of the three reviews can be scored, each on the samples published after its cutoff that it did not pool:
+
+- Riek et al. on `r dg("Riek2006", RT, "scored")` realistic-threat samples from `r dg("Riek2006", RT, "scored_papers")` papers, and `r dg("Riek2006", ST, "scored")` symbolic-threat samples from `r dg("Riek2006", ST, "scored_papers")` papers.
+- Cowling et al. on `r dg("Cowling2019", RT, "scored")` samples from `r dg("Cowling2019", RT, "scored_papers")` papers and `r dg("Cowling2019", ST, "scored")` samples from `r dg("Cowling2019", ST, "scored_papers")` papers. Only `r refugee("Cowling2019", RT)` and `r refugee("Cowling2019", ST)` of them are refugee samples, the population Cowling et al. reviewed.
+- Knez on none.
+
+## Assumption checks
+
+The procedure checks the assumptions before looking at the scores (Step 4 of `vignette("procedure", package = "qtpR")`).
+
+```{r check}
+chk <- qtp_check(fit, B = 100, seed = 1)
+chk
+```
+
+```{r check-numbers, include = FALSE}
+sm <- summary(chk)
+verdict <- function(check) sm$verdict[sm$check == check][1]
+dep <- chk$dependence[chk$dependence$score == "z", ]
+fl <- chk$flags
+label <- c(Riek2006 = "Riek et al.", Cowling2019 = "Cowling et al.", Knez2020 = "Knez")
+of_n <- function(k, n, cap = FALSE) {
+  if (k == n) paste(if (cap) "All" else "all", nw(n)) else paste(nw(k, cap), "of the", nw(n))
+}
+# Scored pairs above the 97.5% predictive quantile, and whose forecasts they are
+scored_rows <- fit$rows[fit$rows$included, ]
+upper <- scored_rows$z > qnorm(.975)
+up_review <- scored_rows$review_id[upper]
+riek_mz <- with(scored_rows[scored_rows$review_id == "Riek2006", ], tapply(z, relation, mean))
+# Reviews and relations where the running meta-analysis's 95% intervals are too narrow
+narrow <- fl[fl$check == "ref_coverage_narrow" & fl$severity %in% c("warning", "serious") &
+               fl$statistic == "cov95", ]
+narrow_text <- if (nrow(narrow)) {
+  parts <- vapply(seq_len(nrow(narrow)), function(i) {
+    id <- strsplit(narrow$id[i], " ")[[1]]
+    paste0(label[[id[1]]], " (", tolower(threat(id[2])), " threat), where they hold ",
+           num(narrow$value[i], 2), " of its ", dg(id[1], id[2], "scored"), " later samples")
+  }, "")
+  paste0(" The running meta-analysis's 95% intervals are too narrow for ",
+         paste(parts, collapse = " and "), ".")
+} else ""
+```
+
+`B = 100` keeps this page fast; use the default for a report. Each finding has a cause in the data:
+
+- **Dependence (`icc_z`: `r verdict("icc_z")`).** Samples from one paper are strongly correlated (design effect `r num(dep$deff, 1)` for z), so the `r dep$n` scored pairs carry the information of about `r round(dep$n_eff)` independent rows.
+- **Calibration (`tails`: `r verdict("tails")`; `ref_coverage_narrow`: `r verdict("ref_coverage_narrow")`).** The reviews' forecasts miss more often than a normal model with this tau allows, and the excess is above the forecasts: `r pct(mean(upper))` of the scored pairs lie above the 97.5% predictive quantile, against 2.5% expected. `r of_n(sum(up_review == "Riek2006"), length(up_review), cap = TRUE)` are forecasts by Riek et al.: on average, the later samples lie `r above(riek_mz[[RT]])` its all-outgroup values (mean z `r num(riek_mz[[RT]], 2)` for realistic and `r num(riek_mz[[ST]], 2)` for symbolic threat). `qtp_check()` reads misses in one tail as a bias in the commitments.`r narrow_text` `print(chk, detail = TRUE)` gives the numbers.
+- **Published against recomputed (`published_vs_recomputed`: `r verdict("published_vs_recomputed")`).** Knez for the reason given above, and Riek et al. because its members in these data are migrant samples, which pool higher than its all-outgroup values.
+- **Repeated values (`duplicate_values`: `r verdict("duplicate_values")`).** Knez prints identical realistic- and symbolic-threat rows for one paper (Pattison and Davidson, 2019), which suggests a duplicated row in the source.
+
+## Scores
+
+```{r score, R.options = list(width = 130)}
+s <- summary(fit)
+s
+```
+
+```{r score-numbers, include = FALSE}
+sc <- function(id, rel, col) s[[col]][which(s$review_id == id & s$relation == rel)]
+# Mean z of Cowling et al.'s scored samples by migrant type
+cowling_mz <- function(rel, type) {
+  r <- scored_rows[scored_rows$review_id == "Cowling2019" & scored_rows$relation == rel, ]
+  mean(r$z[r$migrant_type == type])
+}
+```
+
+The reference is a running meta-analysis of the earlier migrant samples. Riek et al.'s all-outgroup values `r beat(sc("Riek2006", RT, "skill_crps"))` it by `r num(abs(sc("Riek2006", RT, "skill_crps")))` CRPS per sample for realistic threat (SE `r num(sc("Riek2006", RT, "skill_crps_se"))`, which treats the published values as fixed), where the later samples lie `r above(sc("Riek2006", RT, "mean_z"))` its forecast on average (mean z `r num(sc("Riek2006", RT, "mean_z"), 2)`). For symbolic threat they `r beat(sc("Riek2006", ST, "skill_crps"))` it by `r num(abs(sc("Riek2006", ST, "skill_crps")))` (SE `r num(sc("Riek2006", ST, "skill_crps_se"))`). The later samples lie `r above(sc("Cowling2019", RT, "mean_z"))` Cowling et al.'s values on average (mean z `r num(sc("Cowling2019", RT, "mean_z"), 2)` and `r num(sc("Cowling2019", ST, "mean_z"), 2)`). The refugee samples, the population it reviewed, lie `r above(cowling_mz(RT, "Refugee"))` them too (mean z `r num(cowling_mz(RT, "Refugee"), 2)` and `r num(cowling_mz(ST, "Refugee"), 2)`); the immigrant samples, the majority, lie further `r above(cowling_mz(RT, "Immigrant"))` (`r num(cowling_mz(RT, "Immigrant"), 2)` and `r num(cowling_mz(ST, "Immigrant"), 2)`). So the immigrant majority widens the gap but does not cause it. With `r sc("Cowling2019", RT, "scored_sources")` and `r sc("Cowling2019", ST, "scored_sources")` papers, its skill SEs are rough.
+
+## Progress
+
+```{r progress}
+progress <- qtp_progress(fit, draws = 200, seed = 1)
+progress
+```
+
+```{r progress-numbers, include = FALSE}
+pp <- function(rel, a, col) progress$pairs[[col]][progress$pairs$relation == rel &
+                                                    progress$pairs$review_a == a]
+gain <- c(pp(RT, "Riek2006", "crps_gain"), pp(ST, "Riek2006", "crps_gain"))
+gain_se <- c(pp(RT, "Riek2006", "crps_gain_se"), pp(ST, "Riek2006", "crps_gain_se"))
+gain_p <- c(pp(RT, "Riek2006", "p_stable_crps"), pp(ST, "Riek2006", "p_stable_crps"))
+gain_papers <- c(pp(RT, "Riek2006", "clusters"), pp(ST, "Riek2006", "clusters"))
+stable_text <- if (all(gain_p >= .05)) {
+  "neither differs from what precision alone would give"
+} else if (all(gain_p < .05)) {
+  "both differ from what precision alone would give"
+} else "one differs from what precision alone would give"
+draws <- progress$settings$draws
+pr <- function(id, rel, col) progress$reviews[[col]][progress$reviews$review_id == id &
+                                                       progress$reviews$relation == rel]
+```
+
+This page uses `r draws` draws to stay fast, so the smallest possible p-value is 2/`r draws + 1` ≈ `r num(2 / (draws + 1), 2)` and each p-value carries a Monte Carlo SE (printed); use the default `draws = 2000` for a report.
+
+Each threat has one pair that can be scored: Riek et al. → Cowling et al., on `r pp(RT, "Riek2006", "n")` (realistic) and `r pp(ST, "Riek2006", "n")` (symbolic) samples that neither could have pooled, from `r gain_papers[1]` and `r gain_papers[2]` papers. On these samples Cowling et al. forecast `r better(gain[1])` for realistic threat (`r sgn(gain[1])` CRPS; `r sgn(pp(RT, "Riek2006", "expected_crps_gain"))` expected from precision; stable-effect p `r pv(gain_p[1])`) and `r better(gain[2])` for symbolic threat (`r sgn(gain[2])`; `r sgn(pp(ST, "Riek2006", "expected_crps_gain"))` expected; p `r pv(gain_p[2])`). The gains' conditional SEs are `r num(gain_se[1])` and `r num(gain_se[2])``r if (all(abs(gain) < gain_se)) ", larger than the gains themselves" else ""`, and `r stable_text`. With `r gain_papers[1]` and `r gain_papers[2]` papers, the test can detect only large differences`r if (any(gain_papers < 10)) ", and the output notes that the conditional SE is unreliable with fewer than 10 papers" else ""`. These gains also compare an all-outgroup review with a refugee review on mostly immigrant samples, so they cannot show whether the field learned (see the strata below).
+
+The output block "Checkpoints vs cumulative meta-analysis" tests each review against the running meta-analysis and treats both values as estimates. There, Riek et al.'s realistic-threat skill (`r sgn(pr("Riek2006", RT, "skill_crps"))`, against `r sgn(pr("Riek2006", RT, "expected_skill_crps"), 4)` expected from precision) has p `r pv(pr("Riek2006", RT, "p_stable_crps"))`; the SE under Scores treats the published values as fixed.
+
+The pair Cowling et al. → Knez shares no sample that both could forecast, so only answer 4, the change in the pooled estimate, exists for it. Both pairs show large changes: the pooled estimate moved by `r sgn(pp(RT, "Riek2006", "change"), 2)` and `r sgn(pp(ST, "Riek2006", "change"), 2)` on the Fisher z scale from Riek et al. to Cowling et al. (test z = `r num(pp(RT, "Riek2006", "change_z"), 2)` and `r num(pp(ST, "Riek2006", "change_z"), 2)`), and by `r sgn(pp(RT, "Cowling2019", "change"), 2)` and `r sgn(pp(ST, "Cowling2019", "change"), 2)` from Cowling et al. to Knez (test z = `r num(pp(RT, "Cowling2019", "change_z"), 2)` and `r num(pp(ST, "Cowling2019", "change_z"), 2)`). Each change is a move between populations (all outgroups, refugees, all migrants), so it says more about the populations than about learning.
+
+Cowling et al. reviewed refugees only, so the first pair is clearer by population:
+
+```{r strata, R.options = list(width = 100)}
+strata <- qtp_progress(fit, by = "migrant_type", draws = 0)$strata
+strata$threat <- threat(strata$relation)
+print(strata[c("threat", "review_a", "review_b", "stratum", "n", "clusters", "crps_gain",
+               "crps_gain_se", "expected_crps_gain")], digits = 3)
+```
+
+```{r strata-numbers, include = FALSE}
+st <- function(rel, stratum, col) strata[[col]][strata$relation == rel & strata$stratum == stratum]
+```
+
+On refugee samples Cowling et al. forecast `r better(st(RT, "Refugee", "crps_gain"))` than Riek et al. (`r sgn(st(RT, "Refugee", "crps_gain"))` realistic, `r sgn(st(ST, "Refugee", "crps_gain"))` symbolic), and on immigrant samples `r better(st(RT, "Immigrant", "crps_gain"))` (`r sgn(st(RT, "Immigrant", "crps_gain"))` and `r sgn(st(ST, "Immigrant", "crps_gain"))`). This is the pattern a narrower target population would produce; it is not evidence that the field learned. No stratum gain is more than `r num(max(abs(strata$crps_gain / strata$crps_gain_se)), 1)` conditional SEs from zero, and the refugee strata hold `r st(RT, "Refugee", "n")` and `r st(ST, "Refugee", "n")` samples from `r nw(st(RT, "Refugee", "clusters"))` and `r nw(st(ST, "Refugee", "clusters"))` papers, so this is an illustration only. Strata are descriptive and have no stable-effect test.
+
+## Decomposing the skill
+
+```{r decompose, R.options = list(width = 100)}
+dec <- qtp_decompose(fit)
+dec
+```
+
+```{r decompose-numbers, include = FALSE}
+dc <- function(group, comp, col = "crps") dec[[col]][dec$group == group & dec$component == comp]
+# Is a part distinguishable from zero at the 5% level?
+clear <- function(group, comp) {
+  abs(dc(group, comp)) > qnorm(.975) * dc(group, comp, "crps_se")
+}
+cowling_clear <- c(clear("Cowling2019", "total"), clear("Cowling2019", "selection"))
+```
+
+For Cowling et al. the split can be computed exactly, because all `r nw(length(cowling_papers))` of its member papers are in the data. The analysis part is near zero (`r sgn(dc("Cowling2019", "analysis"), 4)`, SE `r num(dc("Cowling2019", "analysis", "crps_se"), 4)`): its published values match a random-effects pool of its three studies. Nearly all of its total (`r sgn(dc("Cowling2019", "total"))`, SE `r num(dc("Cowling2019", "total", "crps_se"))`) is the selection part (`r sgn(dc("Cowling2019", "selection"))`, SE `r num(dc("Cowling2019", "selection", "crps_se"))`), but on `r dc("Cowling2019", "total", "clusters")` papers `r if (!any(cowling_clear)) "neither is distinguishable from zero" else if (all(cowling_clear)) "both are distinguishable from zero" else "only one is distinguishable from zero"`. If the selection part is real, it reflects scope: Cowling et al. pooled three refugee studies, while the samples available before its cutoff were mostly immigrant samples. For Riek et al. the analysis and selection parts rest on `r dg("Riek2006", RT, "members_in_data")` of its `r dg("Riek2006", RT, "k")` and `r dg("Riek2006", ST, "k")` samples, all from migrant studies, so they say little about how it pooled.
+
+## What the computed samples change
+
+```{r sensitivity}
+settings <- list(
+  "published samples (above)" = fit,
+  "all samples, DL tau" = fit_all,
+  "all samples, tau of the published samples" =
+    suppressWarnings(qtp_reviews(samples, reviews, membership = members, moderators = mods,
+                                 tau = fit$tau_gen))
+)
+sens <- do.call(rbind, lapply(settings, function(f) {
+  qtp_aggregate(f, by = "program")[c("accuracy_n", "coverage_95", "mean_z", "skill_crps",
+                                     "skill_crps_se")]
+}))
+print(sens, digits = 2)
+```
+
+```{r sensitivity-numbers, include = FALSE}
+sv <- function(row, col) sens[[col]][rownames(sens) == row]
+```
+
+With every sample, the survey samples dated after the reviews' cutoffs become later samples too, so more pairs are scored (`r sv("all samples, DL tau", "accuracy_n")` against `r sv("published samples (above)", "accuracy_n")`). With the low DL tau, only `r num(sv("all samples, DL tau", "coverage_95"), 2)` of the later samples fall inside the 95% intervals. With the tau of the published samples, coverage is `r num(sv("all samples, tau of the published samples", "coverage_95"), 2)`. Whether the computed samples belong in the data at all is a decision for the analyst. The files keep them, flagged by `published` and `data_source`.
+
+## What these data cannot show
+
+- **Whether Knez's values forecast later samples.** Knez pooled every sample, and no later sample is in the data.
+- **Whether the field learned between Riek et al. and Cowling et al.** The two reviews target different populations (all outgroups and refugees). Of the samples they are compared on, `r st(RT, "Immigrant", "n")` of `r pp(RT, "Riek2006", "n")` (realistic) and `r st(ST, "Immigrant", "n")` of `r pp(ST, "Riek2006", "n")` (symbolic) are immigrant samples, outside Cowling et al.'s population. Their gains and the change in their estimates reflect this mismatch as much as any learning.
+- **Whether the field learned between Cowling et al. and Knez.** The two share no sample that both could forecast, and the change in their estimates compares refugees with all migrants.
+- **How Riek et al. did in its own domain.** It pooled every kind of outgroup; these data hold migrant samples only, so its scores test transfer from all outgroups to migrants. Its membership is by paper, assumed for both threats, and covers `r dg("Riek2006", RT, "members_in_data")` of its `r dg("Riek2006", RT, "k")` and `r dg("Riek2006", ST, "k")` samples. Its SE and tau are approximations, and its cutoff is inferred.
+- **Samples that Knez did not include.** Every later sample is one that Knez found and kept, so each review is scored on one later review's selection.
+- **Independent checkpoints.** Two of Cowling et al.'s three studies are unpublished data sets that reappear in Knez, and Knez's thesis supervisor is a co-author of Cowling et al.
+- **Exact values.** Knez prints z to two decimals, may have used standardized regression weights for some rows, and has a few rows whose printed N does not fit their interval (`README.md`, "Source anomalies").
+- **Theory progress.** Integrated threat theory states no value for these correlations. The scores concern summaries of the evidence (knowledge progress), not the theory's own numbers.
+
+`README.md` in `system.file("extdata", "itt", package = "qtpR")` lists the open problems. `vignette("procedure", package = "qtpR")` shows the full procedure on a larger example.
+
+```{r session}
+packageVersion("qtpR")
+```
