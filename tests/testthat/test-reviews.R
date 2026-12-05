@@ -634,3 +634,36 @@ test_that("printing a review fit gives the settings and counts", {
   zero <- capture.output(print(review_fit(tau = .05, paper_cor = 0)))
   expect_identical(zero[3], "  paper_cor: 0 (supplied)")
 })
+
+test_that("fit$sheet keeps the effect rows of the samples sheet and leaves the scores alone", {
+  ex <- review_example()
+  # s1 gets a second effect (a composite), and the sheet gets the columns
+  # qtp_check() reads: CI bounds, sample size and effect type.
+  s <- rbind(ex$samples, transform(ex$samples[1, ], estimate = .34, se = .09))
+  names(s)[names(s) == "estimate"] <- "z"
+  plain <- review_fit(s, effect = "z", tau = .05)
+  s$ci_lower <- s$z - 1.96 * s$se
+  s$ci_upper <- s$z + 1.96 * s$se
+  s$n <- round(1 / s$se^2 + 3)
+  s$effect_type <- c(rep("observed", 12), "corrected")
+  fit <- review_fit(s, effect = "z", tau = .05)
+  # The columns change no score, sample or review.
+  expect_identical(fit[setdiff(names(fit), "sheet")], plain[setdiff(names(plain), "sheet")])
+  expect_identical(fit$rows, plain$rows)
+  sh <- fit$sheet
+  expect_identical(names(sh), c("relation", "sample_id", "paper_id", "year", "sheet_row", "estimate",
+                                "se", "metric", "notes", "ci_lower", "ci_upper", "n", "effect_type"))
+  expect_identical(sh$sheet_row, 1:13)
+  expect_identical(sh$sample_id, s$sample_id)
+  expect_identical(sh$paper_id, s$paper_id)
+  expect_identical(sh$estimate, s$z)
+  expect_identical(sh$se, s$se)
+  expect_identical(as.list(sh[c("ci_lower", "ci_upper", "n", "effect_type")]),
+                   as.list(s[c("ci_lower", "ci_upper", "n", "effect_type")]))
+  expect_identical(plain$sheet[1:9], sh[1:9])
+  # The composite of s1 averages the effects that the sheet keeps apart.
+  expect_identical(fit$samples$effects[fit$samples$sample_id == "s1"], 2L)
+  expect_identical(fit$samples$sheet_rows[fit$samples$sample_id == "s1"], "1;13")
+  # A table from qtp_samples() has no sheet.
+  expect_null(review_fit(suppressWarnings(qtp_samples(s, effect = "z")), tau = .05)$sheet)
+})

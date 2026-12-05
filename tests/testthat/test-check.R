@@ -763,6 +763,103 @@ test_that("qtp_check() runs on a review fit", {
   expect_error(utils::capture.output(print(chk)), NA)
 })
 
+# A samples sheet on the Fisher z scale with per-effect CI bounds, sample
+# sizes and effect types, and a reviews sheet with CI bounds. Sample s6 has
+# two effects (a composite). Planted defects: the CI of s2 (row 2) is shifted
+# above its estimate; s3 (row 3, SE .05, implied N 403) reports n = 20; the
+# second effect of s6 (row 7, SE .08, implied N 159) reports n = 30 and is a
+# corrected correlation; R1's interval lies above its estimate.
+sheet_program <- function() {
+  se <- c(.10, .09, .05, .08, .07, .10, .08, .06, .09)
+  d <- data.frame(sample_id = c("s1", "s2", "s3", "s4", "s5", "s6", "s6", "s7", "s8"),
+                  paper_id = c("P1", "P2", "P3", "P4", "P5", "P6", "P6", "P7", "P8"),
+                  relation = "x", year = c(2001:2006, 2006, 2007, 2008),
+                  estimate = c(.30, .25, .35, .28, .32, .27, .31, .26, .33), se = se,
+                  pooled_in = c("R1", "R1", "R1", "R1", "", "", "", "", ""), metric = "fisher_z",
+                  stringsAsFactors = FALSE)
+  d$ci_lower <- d$estimate - 1.96 * se
+  d$ci_upper <- d$estimate + 1.96 * se
+  d$ci_lower[2] <- d$estimate[2] + .1
+  d$ci_upper[2] <- d$estimate[2] + .3
+  d$n <- round(1 / se^2 + 3)
+  d$n[c(3, 7)] <- c(20, 30)
+  d$effect_type <- ifelse(seq_len(9) == 7, "corrected", "observed")
+  rv <- data.frame(review_id = c("R1", "R2"), relation = "x", year = c(2005, 2009),
+                   cutoff_year = c(2004, 2008), estimate = c(.30, .29), se = c(.04, .03), tau = .05,
+                   k = c(4, 9), model = "random", ci_lower = c(.35, .29 - 1.96 * .03),
+                   ci_upper = c(.45, .29 + 1.96 * .03), stringsAsFactors = FALSE)
+  list(samples = d, reviews = rv)
+}
+
+test_that("review fits check the CI, sample size and effect type of each effect in the samples sheet", {
+  x <- sheet_program()
+  fit <- suppressWarnings(qtp_reviews(x$samples, x$reviews, tau = .05))
+  chk <- qtp_check(fit, checks = c("integrity", "comparability"), B = 0)
+  f <- chk$flags[chk$flags$check %in% c("ci_consistency", "implied_n", "effect_type"), ]
+  expect_identical(as.character(f$severity), c("serious", "serious", "note", "warning", "warning"))
+  expect_identical(f$id[1:2], c("P2 x", "review R1 x"))
+  expect_identical(f$message[1:2], c(
+    "P2 x (samples row 2): estimate 0.250 lies outside its own interval [0.350, 0.550]; columns may be shifted.",
+    "review R1 x: estimate 0.300 lies outside its own interval [0.350, 0.450]; columns may be shifted."))
+  expect_match(f$message[3], "2 row\\(s\\) have an SE that does not match .*: P2 x \\(samples row 2\\), review R1 x\\.$")
+  expect_match(f$message[4], "2 row\\(s\\) have an SE smaller than their reported n allows")
+  expect_match(f$message[4], "P3 x \\(samples row 3\\), P6 x \\(samples row 7\\)\\.$")
+  expect_identical(f$message[5], "x: scored rows mix corrected, observed effects.")
+  # Each effect and each review is checked once, against its own interval.
+  ci <- chk$ci
+  expect_identical(ci$table, c(rep("sheet", 9), "reviews", "reviews"))
+  expect_identical(ci$row, c(1:9, 1:2))
+  expect_identical(which(ci$outside), c(2L, 10L))
+  # The implied-N range is that of the samples table (s6 as one composite);
+  # the reported n is compared with each effect's own SE.
+  expect_identical(c(chk$implied_n$rows_lt_10, chk$implied_n$rows_gt_2x), c(0L, 2L))
+  expect_equal(chk$implied_n$q100, 1 / .05^2 + 3)
+  expect_identical(chk$effect_type$scored, 5L)
+  # The columns are found when named, and n = FALSE drops the comparison.
+  expect_identical(qtp_check(fit, checks = "integrity", B = 0, n = "n")$implied_n,
+                   chk$implied_n)
+  expect_true(is.na(qtp_check(fit, checks = "integrity", B = 0, n = FALSE)$implied_n$rows_gt_2x))
+  names(fit$sheet)[names(fit$sheet) == "effect_type"] <- "kind_of_r"
+  et <- qtp_check(fit, checks = "comparability", B = 0, effect_type = "kind_of_r")
+  expect_identical(et$effect_type, chk$effect_type)
+  # A table from qtp_samples() keeps only its moderators: then only the
+  # reviews sheet's intervals are seen.
+  tab <- suppressWarnings(qtp_samples(x$samples))
+  fs <- suppressWarnings(qtp_reviews(tab, x$reviews, tau = .05))
+  expect_null(fs$sheet)
+  cs <- qtp_check(fs, checks = "integrity", B = 0)
+  expect_identical(cs$ci$table, c("reviews", "reviews"))
+  expect_true(is.na(cs$implied_n$rows_gt_2x))
+  expect_error(qtp_check(fs, checks = "integrity", B = 0, n = "n"), "Column 'n' \\(n\\) not found")
+})
+
+test_that("a samples sheet without CI, sample size or effect_type columns is checked as before", {
+  x <- sheet_program()
+  keep <- c("sample_id", "paper_id", "relation", "year", "estimate", "se", "pooled_in", "metric")
+  rv <- x$reviews[setdiff(names(x$reviews), c("ci_lower", "ci_upper"))]
+  fit <- suppressWarnings(qtp_reviews(x$samples[keep], rv, tau = .05))
+  old <- fit
+  old["sheet"] <- list(NULL)
+  chk <- qtp_check(fit, B = 20, seed = 1)
+  expect_identical(chk, qtp_check(old, B = 20, seed = 1))
+  f <- chk$flags[chk$flags$check %in% c("ci_consistency", "implied_n", "effect_type"), ]
+  expect_identical(as.character(f$severity), c("skipped", "ok", "note"))
+  expect_identical(f$message[1], "No CI columns: estimates were not checked against their intervals.")
+  expect_match(f$message[2], "No row implies fewer than 10 participants\\.$")
+  expect_match(f$message[3], "^No effect_type column")
+  expect_null(chk$ci)
+  expect_null(chk$effect_type)
+  expect_true(is.na(chk$implied_n$rows_gt_2x))
+  # The bundled example, with and without its sheet.
+  path <- function(file) system.file("extdata", file, package = "qtpR")
+  ex <- suppressWarnings(qtp_reviews(qtp_read(path("checkpoint-example-samples.csv"), type = "samples"),
+                                     qtp_read(path("checkpoint-example-reviews.csv"), type = "reviews"),
+                                     tau = .05))
+  ex_old <- ex
+  ex_old["sheet"] <- list(NULL)
+  expect_identical(qtp_check(ex, B = 20, seed = 1), qtp_check(ex_old, B = 20, seed = 1))
+})
+
 # ------------------------------------------------------------- review 2026-12-05
 
 # Six relations, each scored by the same 12 single-year sources, with theory

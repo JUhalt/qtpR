@@ -115,7 +115,12 @@
 #'   (1 + \#\{T^* \le T\}) / (D + 1)))} for \eqn{D} draws, so it is at least
 #' \eqn{2 / (D + 1)}. It doubles a tail proportion \eqn{q = p/2}, so its
 #' Monte Carlo SE, printed as `MC SE`, is about \eqn{2\sqrt{q(1-q)/D} =
-#' \sqrt{p(2-p)/D}}.
+#' \sqrt{p(2-p)/D}}. When two or more draws of a statistic do not vary,
+#' there is no test and `p_stable_*` is `NA`. This happens for a pair of theory values
+#' with SE 0: the null takes each to equal the stable effect exactly, so both
+#' forecast every simulated sample identically and the null gain is always 0,
+#' whatever the two values are. Use the conditional gain (answer 1) for such
+#' pairs.
 #' `null_mean_*` is the mean of the draws, which equals the precision-only
 #' expectation when the scoring \eqn{\tau} is the generating one.
 #'
@@ -696,7 +701,7 @@ progress_null <- function(x, tests, d, reference, draws) {
   obs <- matrix(tests$obs, k, 2L)
   tol <- 1e-12 * pmax(abs(obs), 1)
   acc <- list(ge = matrix(0, k, 2L), le = matrix(0, k, 2L), sum = matrix(0, k, 2L),
-              sq = matrix(0, k, 2L))
+              sq = matrix(0, k, 2L), lo = matrix(Inf, k, 2L), hi = matrix(-Inf, k, 2L))
   done <- 0
   while (done < draws) {
     size <- min(chunk, draws - done)
@@ -741,6 +746,8 @@ progress_null <- function(x, tests, d, reference, draws) {
       acc$le[, m] <- acc$le[, m] + rowSums(v <= obs[, m] + tol[, m])
       acc$sum[, m] <- acc$sum[, m] + rowSums(v)
       acc$sq[, m] <- acc$sq[, m] + rowSums(v^2)
+      acc$lo[, m] <- pmin(acc$lo[, m], apply(v, 1L, min))
+      acc$hi[, m] <- pmax(acc$hi[, m], apply(v, 1L, max))
     }
     done <- done + size
   }
@@ -817,6 +824,11 @@ progress_fill <- function(part, null, draws) {
   n_rev <- length(tests$reviews)
   n_pair <- length(tests$pairs)
   p <- pmin(2 * pmin((1 + null$ge) / (draws + 1), (1 + null$le) / (draws + 1)), 1)
+  # A statistic whose null draws never vary (two theory values with SE 0, which the
+  # null takes to equal the stable effect exactly) has no test: its p-value would be
+  # the minimum for any nonzero difference. A single draw cannot vary, so the
+  # rule needs two or more.
+  if (draws > 1) p[null$hi - null$lo <= 1e-12 * pmax(1, abs(null$hi))] <- NA_real_
   mean <- null$sum / draws
   sd <- if (draws > 1) sqrt(pmax((null$sq - null$sum^2 / draws) / (draws - 1), 0)) else
     matrix(NA_real_, nrow(p), 2L)
@@ -976,7 +988,8 @@ progress_pair_lines <- function(p, s) {
   lead <- if (versus) paste0(b, " differs from ", a, " by ") else
     if (p$block == "theory") "Theory value moved by " else "Pooled estimate moved by "
   change <- if (is.na(p$change_p)) {
-    paste0("4. ", lead, progress_num(p$change), " (SE 0: both values are exact, so no test)")
+    paste0("4. ", lead, progress_num(p$change),
+           if (p$block == "theory") " (SE 0: both values are exact, so no test)" else " (SE 0, so no test)")
   } else {
     se <- if (p$block == "reviews" && p$overlap_known) {
       paste0("overlap-aware SE ", progress_num(p$change_se), ", overlap r = ",
@@ -1008,10 +1021,20 @@ progress_pair_lines <- function(p, s) {
   first <- paste0(first, if (is.na(p$crps_gain_se)) " (conditional SE needs 2 or more papers)" else
     paste0(" (conditional SE ", progress_num(p$crps_gain_se), "; t on ", p$clusters - 1L,
            " df, ", progress_p(p$crps_gain_p), ")"))
-  expected <- paste0("2. Expected from ", b, "'s ",
-                     if (p$expected_crps_gain >= 0) "greater" else "lower",
-                     " precision alone: ", progress_num(p$expected_crps_gain))
-  stable <- if (is.na(p$p_stable_crps)) "3. Stable-effect test: not run (draws = 0)" else
+  expected <- if (p$expected_crps_gain == 0) "2. Expected from precision alone: 0" else
+    paste0("2. Expected from ", b, "'s ", if (p$expected_crps_gain > 0) "greater" else "lower",
+           " precision alone: ", progress_num(p$expected_crps_gain))
+  stable <- if (is.na(p$p_stable_crps)) {
+    if (s$draws == 0) {
+      "3. Stable-effect test: not run (draws = 0)"
+    } else if (p$block == "theory" && isTRUE(p$change_se == 0)) {
+      paste0("3. Stable-effect test: none, because both values are exact (SE 0) and its null ",
+             "takes each to equal the stable effect",
+             if (!is.na(p$crps_gain_p)) "; use 1")
+    } else {
+      "3. Stable-effect test: none (its null draws do not vary)"
+    }
+  } else
     paste0("3. Stable-effect test (gain beyond precision, both values treated as estimates): ",
            progress_p(p$p_stable_crps), " (MC SE ", progress_mc_se(p$p_stable_crps, s$draws),
            ")")
@@ -1038,7 +1061,9 @@ progress_review_lines <- function(r, s, several) {
   tested <- r$n > 0L
   label <- if (several) paste(r$relation, r$review_id) else r$review_id
   for (i in which(tested)) {
-    test <- if (is.na(r$p_stable_crps[i])) "not tested (draws = 0)" else
+    test <- if (is.na(r$p_stable_crps[i])) {
+      if (s$draws > 0) "no test (its null draws do not vary)" else "not tested (draws = 0)"
+    } else
       paste0(progress_p(r$p_stable_crps[i]), " (MC SE ",
              progress_mc_se(r$p_stable_crps[i], s$draws), ")")
     cat("  ", label[i], ": skill ", sprintf("%+.4f", r$skill_crps[i]), ", expected ",
@@ -1062,7 +1087,9 @@ progress_relation_lines <- function(r, s) {
       cat("  ", r$relation[i], ": no pair of reviews shares a scored sample\n", sep = "")
       next
     }
-    test <- if (is.na(r$p_stable_crps[i])) "not tested (draws = 0)" else
+    test <- if (is.na(r$p_stable_crps[i])) {
+      if (s$draws > 0) "no test (its null draws do not vary)" else "not tested (draws = 0)"
+    } else
       paste0(progress_p(r$p_stable_crps[i]),
              if (nrow(r) > 1L) paste0(" (Holm ", sub("^p ", "", progress_p(r$p_holm_crps[i])),
                                       ")"))

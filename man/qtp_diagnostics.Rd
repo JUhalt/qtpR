@@ -38,8 +38,10 @@ for the scored rows) and \code{tau_fallback} (scored rows whose \code{tau} came
 from other relations or was set to 0; see \code{tau} in \code{\link[=qtp]{qtp()}});
 \code{mixed_metrics}, \code{converted_rows_to_review} and \code{se_scale_mismatches}
 (only when the optional \code{metric}, \code{se_metric} and \code{original_metric}
-columns exist); \code{repeated_source} (a source contributes several scored
-rows); and \code{known_overlap} (scored sources share primary studies listed
+columns exist); \code{repeated_source} (a source contributes several distinct
+scored observations, or the same observation twice under one commitment;
+an observation stacked once per theory version, with a different
+\code{theory_version} label in each copy, counts once); and \code{known_overlap} (scored sources share primary studies listed
 in an optional \code{primary_studies} column of semicolon-separated IDs;
 \code{NA} when membership is incomplete). When the primary studies are
 known, scoring reviews against the samples they did not pool avoids the
@@ -59,6 +61,7 @@ Other program:
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
 \code{\link[=qtp_sensitivity]{qtp_sensitivity()}},
-\code{\link[=qtp_simulate]{qtp_simulate()}}
+\code{\link[=qtp_simulate]{qtp_simulate()}},
+\code{\link[=qtp_versions]{qtp_versions()}}
 }
 \concept{program}

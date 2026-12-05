@@ -111,6 +111,13 @@ and pooled sample, with \code{paper_id} and \code{via} (\code{pooled_in},
 \code{membership} or \code{membership (paper)}).
 \item \code{paper_cor_used} and \code{tau_gen}: per relation, the paper correlation
 and the \eqn{\tau} of the null model of \code{\link[=qtp_progress]{qtp_progress()}}.
+\item \code{sheet}: the effect rows of \code{samples}, one per row and in its order,
+with the \code{relation}, \code{sample_id}, \code{paper_id} and \code{year} of their
+sample, \code{sheet_row} (the row, as in \code{sheet_rows} of
+\code{\link[=qtp_samples]{qtp_samples()}}), the effect's own \code{estimate} and \code{se}, and the
+sheet's other columns. \code{\link[=qtp_check]{qtp_check()}} reads the CI bounds, sample sizes
+and effect types there, so they need not be moderators. \code{NULL} when
+\code{samples} is a table returned by \code{\link[=qtp_samples]{qtp_samples()}}.
 \item \code{linear}: internal quantities for \code{\link[=qtp_progress]{qtp_progress()}}.
 \item the settings \code{commitment}, \code{holdout}, \code{tau}, \code{reference},
 \code{paper_cor}, \code{effect_cor}, \code{moderators}, \code{framework} (\code{"none"}),

@@ -1,6 +1,8 @@
 # qtp() results must not change when new features are added. The snapshot was
 # saved by tools/make-regression-snapshot.R before the study-level checkpoint
-# functions existed; every value and attribute must match exactly.
+# functions existed. Every value and attribute must match to 1e-10 (relative):
+# the snapshot was made on Windows, and other platforms' maths libraries differ
+# in the last binary digits of the CRPS, but any real change is far larger.
 
 snapshot_path <- test_path("fixtures", "tpb-snapshot.rds")
 
@@ -21,12 +23,12 @@ recompute_fit <- function(fit) {
 test_that("qtp() results on the TPB data match the saved snapshot exactly", {
   old <- readRDS(snapshot_path)
   tpb <- tpb_data()
-  expect_equal(tpb, old$read, tolerance = 0)
-  expect_equal(qtp_template(), old$template, tolerance = 0)
+  expect_identical(tpb, old$read)
+  expect_identical(qtp_template(), old$template)
   for (founder in c("provided", "earliest")) {
     new <- recompute_fit(suppressWarnings(qtp(tpb, founder = founder)))
     for (part in names(old[[founder]]))
-      expect_equal(new[[part]], old[[founder]][[part]], tolerance = 0,
+      expect_equal(new[[part]], old[[founder]][[part]], tolerance = 1e-10,
                    label = paste(founder, part))
   }
 })

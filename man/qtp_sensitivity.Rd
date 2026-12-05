@@ -47,6 +47,7 @@ Other program:
 \code{\link[=qtp_diagnostics]{qtp_diagnostics()}},
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
-\code{\link[=qtp_simulate]{qtp_simulate()}}
+\code{\link[=qtp_simulate]{qtp_simulate()}},
+\code{\link[=qtp_versions]{qtp_versions()}}
 }
 \concept{program}

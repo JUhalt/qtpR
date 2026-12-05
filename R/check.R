@@ -268,6 +268,31 @@
 #' does not yet store (rescoring under another tau, the legacy HQ checks)
 #' are reported as skipped with the reason.
 #'
+#' The columns named by `ci`, `n` and `effect_type` are read from the effect
+#' rows of the samples sheet as given to `qtp_reviews()` (`fit$sheet`), so
+#' they need not be passed as moderators, and each effect is checked on its
+#' own even when several effects of a sample were averaged into a composite:
+#' * `ci_consistency` compares each effect's estimate and SE with its own
+#'   interval, and also checks every row of the reviews sheet
+#'   (`fit$reviews`: the published `estimate` and `se` against the `ci`
+#'   columns, which must then be on the same analysis scale) when it has the
+#'   `ci` columns. Its table `ci` has a column `table`: `sheet` (`row` is the
+#'   row of the samples sheet), `samples` (`row` is the row of
+#'   `fit$samples`) or `reviews` (the row of `fit$reviews`).
+#' * `implied_n` compares the sample size with the N implied by each
+#'   effect's own SE (the composite's SE would imply too large an N); the
+#'   implied-N range and the rows implying fewer than `implied_n_min`
+#'   participants are those of the samples table.
+#' * `effect_type` classifies the usable effect rows of the samples scored
+#'   in at least one review.
+#'
+#' A column missing from the sheet is looked for in `fit$samples` and
+#' `fit$rows` instead, where only moderator columns are kept. When
+#' `qtp_reviews()` was given a table from [qtp_samples()], there is no sheet
+#' (`fit$sheet` is `NULL`), and only the columns of that table are seen:
+#' keep them with `qtp_samples(moderators = )`, which requires them to be
+#' constant within a sample, or pass the sheet itself to `qtp_reviews()`.
+#'
 #' @param fit A `qtp_fit` returned by [qtp()], or a fit returned by
 #'   `qtp_reviews()`.
 #' @param checks `"all"` or a subset of `"integrity"`, `"heterogeneity"`,
@@ -288,12 +313,18 @@
 #'   or `"other"`. Used by `implied_n` and `scale_bounds`.
 #' @param effect_type Name of an optional column classifying each
 #'   estimate as observed, corrected or partial; `NULL` skips the check.
+#'   For `qtp_reviews()` fits, a column of the samples sheet (see
+#'   Study-level fits).
 #' @param ci Names of optional columns holding the lower and upper bounds
-#'   of each estimate's 95% confidence interval.
+#'   of each estimate's 95% confidence interval, on the scale of the
+#'   estimate. For `qtp_reviews()` fits, columns of the samples sheet, the
+#'   reviews sheet or both (see Study-level fits).
 #' @param ci_tol Tolerance for an estimate outside its interval (half a
 #'   unit of the last reported decimal).
 #' @param n Name of an optional sample-size column. `NULL` looks for `n`,
-#'   `N` and `N_effective`; `FALSE` skips the comparison.
+#'   `N` and `N_effective`; `FALSE` skips the comparison. For
+#'   `qtp_reviews()` fits, a column of the samples sheet (see Study-level
+#'   fits).
 #' @param thresholds A named list overriding entries of
 #'   [qtp_check_thresholds()].
 #' @param ... Unused; unknown arguments are an error.
@@ -640,7 +671,10 @@ check_overlap_fit <- function(s) {
 }
 
 # The check frame of a qtp_reviews() fit. Only columns documented in
-# ?qtp_reviews are used, and each is checked for before use.
+# ?qtp_reviews are used, and each is checked for before use. The CI, sample
+# size and effect_type columns are read from the effect rows of the samples
+# sheet (fit$sheet) when it has them, else from fit$samples and fit$rows
+# (moderators); the CI check also runs on fit$reviews.
 check_frame_review <- function(fit, opt) {
   if (!is.list(fit) || !is.data.frame(fit$rows)) stop("Supply a fit returned by qtp_reviews()", call. = FALSE)
   d <- fit$rows
@@ -675,12 +709,34 @@ check_frame_review <- function(fit, opt) {
   key <- paste(smp$relation, smp$sample_id, sep = "\r")
   smp$.scored <- key %in% paste(s$relation, s$sample_id, sep = "\r")
   ev <- !is.na(smp$estimate) & !is.na(smp$se)
-  check_columns_exist(opt, list(d, smp, fit$reviews %||% data.frame()))
+  sheet <- check_review_sheet(fit$sheet, s)
+  rv <- fit$reviews
+  check_columns_exist(opt, Filter(is.data.frame, list(d, smp, rv, sheet)))
+  has <- function(t, cols) is.data.frame(t) && length(cols) > 0L && all(cols %in% names(t))
+  # CI bounds: each effect against its own interval, and each review.
+  ci_rows <- list(sheet = if (has(sheet, opt$ci)) sheet, samples = if (!has(sheet, opt$ci)) smp)
+  if (has(rv, c("review_id", "relation", "estimate", "se", opt$ci))) {
+    rv <- as.data.frame(rv, stringsAsFactors = FALSE)
+    rv$source_id <- rv$review_id
+    rv$.row <- seq_len(nrow(rv))
+    ci_rows$reviews <- rv
+  }
+  # Sample size: compared with the SE of each effect when the sheet has it.
+  n_rows <- smp
+  n_col <- check_n_column(opt$n, smp)
+  sheet_n <- if (is.data.frame(sheet)) check_n_column(opt$n, sheet)
+  n_sheet <- has(sheet, sheet_n)
+  if (n_sheet) {
+    n_rows <- sheet
+    n_col <- sheet_n
+  }
+  effect_rows <- if (!is.null(opt$effect_type) && has(sheet, opt$effect_type)) sheet else d
   mode <- if (is.character(fit$tau)) fit$tau else "supplied"
   list(class = "qtp_review_fit", fit = fit, rows = smp, ev = ev, evidence = smp[ev, , drop = FALSE],
        scored = s, mode = mode, tau_method = fit$tau_method %||% "DL",
        framework = "none", reference = fit$reference %||% "cumulative",
-       scale = check_scale(opt$scale, smp, s), n_col = check_n_column(opt$n, smp),
+       scale = check_scale(opt$scale, smp, s), n_col = n_col, n_rows = n_rows, n_sheet = n_sheet,
+       ci_rows = Filter(Negate(is.null), ci_rows),
        words = list(cluster = "paper", clusters = "papers", group = "review x relation group",
                     groups = "review x relation groups", rows = "scored review-sample pairs",
                     Cluster = "Paper"),
@@ -692,7 +748,23 @@ check_frame_review <- function(fit, opt) {
                               "does not provide yet"),
        founder_keys = function() check_founder_keys_review(s),
        overlap = function() check_overlap_review(fit),
-       effect_rows = d, published = fit$reviews)
+       effect_rows = effect_rows, published = fit$reviews)
+}
+
+# The effect rows of a review fit's samples sheet (fit$sheet), with the
+# columns the integrity checks use: source_id (the paper), .row (the row of
+# the sheet) and .scored (a usable effect of a sample scored in some review).
+# NULL for fits without a sheet.
+check_review_sheet <- function(sheet, s) {
+  if (!is.data.frame(sheet) || !all(c("relation", "sample_id", "estimate", "se") %in% names(sheet)))
+    return(NULL)
+  sheet <- as.data.frame(sheet, stringsAsFactors = FALSE)
+  if (!"paper_id" %in% names(sheet)) sheet$paper_id <- sheet$sample_id
+  sheet$source_id <- sheet$paper_id
+  sheet$.row <- if ("sheet_row" %in% names(sheet)) sheet$sheet_row else seq_len(nrow(sheet))
+  sheet$.scored <- paste(sheet$relation, sheet$sample_id, sep = "\r") %in%
+    paste(s$relation, s$sample_id, sep = "\r") & !is.na(sheet$estimate) & !is.na(sheet$se)
+  sheet
 }
 
 check_founder_keys_review <- function(s) {
@@ -1504,8 +1576,17 @@ check_run <- function(cf, opt) {
              "note", sprintf("%d other relation pair(s) share 1-%d values within a %s (%s); plausible at 2-decimal rounding.",
                              nrow(iso), max(iso$shared), w$cluster, chk_list(unique(iso$source_id))))
     }
-    ci_cols <- all(opt$ci %in% names(rows))
-    cib <- if (ci_cols) check_ci_table(rows, opt$ci, th$ci_tol, th$se_ci_ratio) else NULL
+    # The tables with CI bounds: the fit's rows, or for a review fit the
+    # effect rows of the samples sheet (else the samples table) and the
+    # reviews. Rows of several tables are labelled with their table.
+    ci_tabs <- cf$ci_rows %||% list(rows = rows)
+    ci_tabs <- ci_tabs[vapply(ci_tabs, function(t) all(opt$ci %in% names(t)), logical(1))]
+    ci_cols <- length(ci_tabs) > 0L
+    cib <- if (ci_cols) do.call(rbind, lapply(names(ci_tabs), function(k) {
+      x <- check_ci_table(ci_tabs[[k]], opt$ci, th$ci_tol, th$se_ci_ratio)
+      if (!is.null(cf$ci_rows)) x$table <- rep(k, nrow(x))
+      x
+    })) else NULL
     if (!is.null(cib) && !any(!is.na(cib$ci_lower) | !is.na(cib$ci_upper))) cib <- NULL
     out$ci <- cib
     if (is.null(cib)) {
@@ -1513,30 +1594,39 @@ check_run <- function(cf, opt) {
         "The CI columns are empty: estimates were not checked against their intervals." else
           "No CI columns: estimates were not checked against their intervals.")
     } else {
+      # "source relation" ("review ..." for review rows); messages add the
+      # row of an effect row of the samples sheet.
+      ci_id <- function(x) {
+        lab <- paste(x$source_id, x$relation)
+        if (is.null(x$table)) lab else ifelse(x$table == "reviews", paste("review", lab), lab)
+      }
+      ci_label <- function(x) {
+        lab <- ci_id(x)
+        if (is.null(x$table)) lab else
+          ifelse(x$table == "sheet", paste0(lab, " (samples row ", x$row, ")"), lab)
+      }
       bad <- cib[cib$outside | cib$reversed, , drop = FALSE]
       bound <- function(x) ifelse(is.na(x), "NA", chk_f(x))
       for (i in seq_len(nrow(bad)))
-        flag(A, "ci_consistency", "row", paste(bad$source_id[i], bad$relation[i]),
+        flag(A, "ci_consistency", "row", ci_id(bad[i, ]),
              if (bad$reversed[i]) "reversed" else "estimate", bad$estimate[i],
              sprintf("inside [lower - %s, upper + %s]", th$ci_tol, th$ci_tol), "serious",
              if (bad$reversed[i])
-               sprintf("%s %s: the lower bound %s exceeds the upper bound %s; columns may be swapped or shifted.",
-                       bad$source_id[i], bad$relation[i], bound(bad$ci_lower[i]), bound(bad$ci_upper[i])) else
-               sprintf("%s %s: estimate %.3f lies outside its own interval [%s, %s]; columns may be shifted.",
-                       bad$source_id[i], bad$relation[i], bad$estimate[i], bound(bad$ci_lower[i]),
+               sprintf("%s: the lower bound %s exceeds the upper bound %s; columns may be swapped or shifted.",
+                       ci_label(bad[i, ]), bound(bad$ci_lower[i]), bound(bad$ci_upper[i])) else
+               sprintf("%s: estimate %.3f lies outside its own interval [%s, %s]; columns may be shifted.",
+                       ci_label(bad[i, ]), bad$estimate[i], bound(bad$ci_lower[i]),
                        bound(bad$ci_upper[i])))
       om <- cib[cib$one_missing & !(cib$outside | cib$reversed), , drop = FALSE]
       if (nrow(om))
         flag(A, "ci_consistency", "program", NA, "one_bound_missing", nrow(om), "0", "warning",
-             sprintf("%d row(s) report only one CI bound: %s.", nrow(om),
-                     chk_list(paste(om$source_id, om$relation))))
+             sprintf("%d row(s) report only one CI bound: %s.", nrow(om), chk_list(ci_label(om))))
       mm <- cib[cib$se_mismatch, , drop = FALSE]
       if (nrow(mm))
         flag(A, "ci_consistency", "program", NA, "se_ci_mismatch", nrow(mm),
              sprintf("SE/(width/3.92) in [%.2f, %.2f]", th$se_ci_ratio[1L], th$se_ci_ratio[2L]), "note",
              sprintf("%d row(s) have an SE that does not match the width of their 95%% CI (SE / (width / 3.92) outside [%.2f, %.2f]): %s.",
-                     nrow(mm), th$se_ci_ratio[1L], th$se_ci_ratio[2L],
-                     chk_list(paste(mm$source_id, mm$relation))))
+                     nrow(mm), th$se_ci_ratio[1L], th$se_ci_ratio[2L], chk_list(ci_label(mm))))
       if (!nrow(bad) && !nrow(om) && !nrow(mm))
         flag(A, "ci_consistency", "program", NA, "rows", 0, "0", "ok",
              "Every estimate lies inside its interval and SEs match the widths.")
@@ -1892,7 +1982,7 @@ check_run <- function(cf, opt) {
   if (run("comparability")) {
     A <- "comparability"
     er <- cf$effect_rows
-    er$.scored <- er$included & !is.na(er$crps)
+    if (!".scored" %in% names(er)) er$.scored <- er$included & !is.na(er$crps)
     if (is.null(opt$effect_type)) {
       skip(A, "effect_type", "effect_type = NULL: effect types were not checked.")
     } else if (no_et) {
@@ -2170,14 +2260,23 @@ check_implied_n <- function(cf, th, flag, skip) {
     skip(A, "implied_n", "Not a correlation or Fisher z scale: implied sample sizes were not checked.")
     return(NULL)
   }
-  N <- if (scale == "r") ((1 - u$estimate^2) / u$se)^2 + 1 else 1 / u$se^2 + 3
+  implied <- function(x) if (scale == "r") ((1 - x$estimate^2) / x$se)^2 + 1 else 1 / x$se^2 + 3
+  N <- implied(u)
   small <- u[N < th$implied_n_min, , drop = FALSE]
   q <- stats::quantile(N, c(0, .05, .5, .95, 1), names = FALSE)
   ncol <- cf$n_col
   over <- NULL
   if (!is.null(ncol)) {
-    reported <- suppressWarnings(as.numeric(u[[ncol]]))
-    over <- u[!is.na(reported) & N > th$implied_n_ratio * reported, , drop = FALSE]
+    # The reported N is compared with the SE of the rows that carry it: for
+    # a review fit, each effect row of the samples sheet when the sheet has
+    # the column (a composite's SE is not that of one effect).
+    nu <- cf$n_rows %||% cf$rows
+    nu <- nu[!is.na(nu$estimate) & !is.na(nu$se), , drop = FALSE]
+    reported <- suppressWarnings(as.numeric(nu[[ncol]]))
+    over <- nu[!is.na(reported) & implied(nu) > th$implied_n_ratio * reported, , drop = FALSE]
+    over$.label <- paste(over$source_id, over$relation)
+    if (isTRUE(cf$n_sheet) && nrow(over))
+      over$.label <- paste0(over$.label, " (samples row ", over$.row, ")")
   }
   formula <- if (scale == "r") "(1 - r^2)/SE" else "1/SE^2 + 3"
   head <- sprintf("Implied N from %s: median %.0f, 95th percentile %.0f.", formula, q[3L], q[4L])
@@ -2189,7 +2288,7 @@ check_implied_n <- function(cf, th, flag, skip) {
     flag(A, "implied_n", "program", NA, "rows_N_gt_ratio", nrow(over),
          sprintf("implied N <= %s x reported %s", th$implied_n_ratio, ncol), "warning",
          sprintf("%s %d row(s) have an SE smaller than their reported %s allows (implied N more than %s times it): %s.",
-                 head, nrow(over), ncol, th$implied_n_ratio, chk_list(paste(over$source_id, over$relation))))
+                 head, nrow(over), ncol, th$implied_n_ratio, chk_list(over$.label)))
   if (!nrow(small) && !NROW(over))
     flag(A, "implied_n", "program", NA, "rows_N_lt_min", 0, sprintf("implied N >= %s", th$implied_n_min), "ok",
          sprintf("%s No row implies fewer than %s participants%s.", head, th$implied_n_min,

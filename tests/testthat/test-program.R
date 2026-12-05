@@ -267,6 +267,19 @@ test_that("observations stacked for two theory versions count once as evidence",
   one <- qtp(transform(post, delta = .30), founder = "provided")
   expect_equal(both$rows$ref_delta_se[7:12], one$rows$ref_delta_se)
   expect_equal(both$rows$tau[7:12], one$rows$tau)
+  # Stacking is not a repeated source; a second estimate from one source is.
+  expect_false(qtp_diagnostics(both)$repeated_source)
+  expect_false(any(grepl("repeated sources", both$issues)))
+  again <- rbind(post, transform(post[1, ], year = 2020, estimate = .26))
+  expect_warning(repeated <- qtp(transform(again, delta = .30), founder = "provided"),
+                 "repeated sources")
+  expect_true(qtp_diagnostics(repeated)$repeated_source)
+  # A row copied under the same commitment is a repeated source, stacked or not.
+  expect_warning(copied <- qtp(transform(rbind(post, post[1, ]), delta = .30), founder = "provided"),
+                 "repeated sources")
+  expect_true(qtp_diagnostics(copied)$repeated_source)
+  copied_stack <- suppressWarnings(qtp(rbind(stacked, stacked[1, ]), founder = "provided"))
+  expect_true(qtp_diagnostics(copied_stack)$repeated_source)
 })
 
 test_that("the deprecated exclude_founders argument still works", {

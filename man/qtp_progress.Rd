@@ -210,7 +210,12 @@ two-sided p-value is
   (1 + \#\{T^* \le T\}) / (D + 1)))} for \eqn{D} draws, so it is at least
 \eqn{2 / (D + 1)}. It doubles a tail proportion \eqn{q = p/2}, so its
 Monte Carlo SE, printed as \verb{MC SE}, is about \eqn{2\sqrt{q(1-q)/D} =
-\sqrt{p(2-p)/D}}.
+\sqrt{p(2-p)/D}}. When two or more draws of a statistic do not vary,
+there is no test and \verb{p_stable_*} is \code{NA}. This happens for a pair of theory values
+with SE 0: the null takes each to equal the stable effect exactly, so both
+forecast every simulated sample identically and the null gain is always 0,
+whatever the two values are. Use the conditional gain (answer 1) for such
+pairs.
 \verb{null_mean_*} is the mean of the draws, which equals the precision-only
 expectation when the scoring \eqn{\tau} is the generating one.
 

@@ -192,6 +192,53 @@ test_that("theory values are compared with every review (test 16)", {
   expect_output(print(x), "att_int  R1 \\(2020\\) vs theory T1 \\(2015\\): 6 samples from 6 papers")
 })
 
+test_that("two exact theory values get no stable-effect test, other pairs keep theirs", {
+  rv <- progress_sheets()$reviews
+  # (transform() looks names up in the data first, so the arguments get other names.)
+  theory <- function(id, when, value, value_se)
+    transform(rv[1, ], review_id = id, year = when, cutoff_year = when, estimate = value,
+              se = value_se, tau = NA, k = NA, kind = "theory")
+  exact <- rbind(rv, theory("T1", 2012, .25, 0), theory("T2", 2015, .40, 0))
+  x <- qtp_progress(progress_example(reviews = exact, paper_cor = 0), draws = 200, seed = 1)
+  p <- x$pairs
+  th <- p$block == "theory"
+  expect_identical(sum(th), 1L)
+  # The null takes both to equal the stable effect, so its gain is always 0.
+  expect_true(is.na(p$p_stable_crps[th]) && is.na(p$p_stable_log[th]))
+  expect_identical(p$null_mean_crps[th], 0)
+  # The conditional test still answers, and every other pair is tested.
+  expect_lt(p$crps_gain_p[th], .001)
+  expect_false(anyNA(p$p_stable_crps[!th]))
+  expect_false(anyNA(x$reviews$p_stable_crps))
+  expect_output(print(x), "Stable-effect test: none, because both values are exact")
+  # With a stated uncertainty the null varies and the test is run.
+  vague <- exact
+  vague$se[vague$review_id == "T2"] <- .05
+  y <- qtp_progress(progress_example(reviews = vague, paper_cor = 0), draws = 200, seed = 1)
+  expect_false(anyNA(y$pairs$p_stable_crps))
+})
+
+test_that("a review pair with constant null draws gets no test; one draw is not constant", {
+  ex <- progress_sheets()
+  # R2 pools exactly R1's members, so the two recomputed checkpoints forecast alike.
+  same <- ex$samples
+  same$pooled_in <- ifelse(grepl("R1", same$pooled_in), "R1;R2", NA_character_)
+  fit <- progress_example(samples = same, paper_cor = 0, commitment = "recomputed")
+  x <- qtp_progress(fit, draws = 50, seed = 1)
+  p <- x$pairs[x$pairs$block == "reviews", ]
+  expect_identical(nrow(p), 1L)
+  expect_true(is.na(p$p_stable_crps) && is.na(p$p_stable_log))
+  out <- capture.output(print(x))
+  expect_true(any(grepl("3. Stable-effect test: none (its null draws do not vary)", out, fixed = TRUE)))
+  expect_false(any(grepl("both values are exact", out, fixed = TRUE)))
+  expect_true(any(grepl("Pooled estimate moved by 0 (SE 0, so no test)", out, fixed = TRUE)))
+  expect_true(any(grepl("2. Expected from precision alone: 0", out, fixed = TRUE)))
+  # A single draw cannot vary, so no statistic loses its p-value for that reason.
+  one <- qtp_progress(progress_example(paper_cor = 0), draws = 1, seed = 1)
+  expect_false(anyNA(one$pairs$p_stable_crps))
+  expect_false(anyNA(one$reviews$p_stable_crps))
+})
+
 test_that("the null draws are calibrated: null means match the expectations (test 23)", {
   skip_on_cran()
   x <- qtp_progress(progress_example(paper_cor = 0), draws = 2e5, seed = 1)

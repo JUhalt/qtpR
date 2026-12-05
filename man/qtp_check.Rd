@@ -72,16 +72,22 @@ lies in (-1, 1); Fisher z when \code{metric} says so), \code{"r"}, \code{"fisher
 or \code{"other"}. Used by \code{implied_n} and \code{scale_bounds}.}
 
 \item{effect_type}{Name of an optional column classifying each
-estimate as observed, corrected or partial; \code{NULL} skips the check.}
+estimate as observed, corrected or partial; \code{NULL} skips the check.
+For \code{qtp_reviews()} fits, a column of the samples sheet (see
+Study-level fits).}
 
 \item{ci}{Names of optional columns holding the lower and upper bounds
-of each estimate's 95\% confidence interval.}
+of each estimate's 95\% confidence interval, on the scale of the
+estimate. For \code{qtp_reviews()} fits, columns of the samples sheet, the
+reviews sheet or both (see Study-level fits).}
 
 \item{ci_tol}{Tolerance for an estimate outside its interval (half a
 unit of the last reported decimal).}
 
 \item{n}{Name of an optional sample-size column. \code{NULL} looks for \code{n},
-\code{N} and \code{N_effective}; \code{FALSE} skips the comparison.}
+\code{N} and \code{N_effective}; \code{FALSE} skips the comparison. For
+\code{qtp_reviews()} fits, a column of the samples sheet (see Study-level
+fits).}
 
 \item{thresholds}{A named list overriding entries of
 \code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}}.}
@@ -177,6 +183,33 @@ commitment groups are review x relation, and the evidence is the samples
 table (each sample once). The checks that need quantities \code{qtp_reviews()}
 does not yet store (rescoring under another tau, the legacy HQ checks)
 are reported as skipped with the reason.
+
+The columns named by \code{ci}, \code{n} and \code{effect_type} are read from the effect
+rows of the samples sheet as given to \code{qtp_reviews()} (\code{fit$sheet}), so
+they need not be passed as moderators, and each effect is checked on its
+own even when several effects of a sample were averaged into a composite:
+\itemize{
+\item \code{ci_consistency} compares each effect's estimate and SE with its own
+interval, and also checks every row of the reviews sheet
+(\code{fit$reviews}: the published \code{estimate} and \code{se} against the \code{ci}
+columns, which must then be on the same analysis scale) when it has the
+\code{ci} columns. Its table \code{ci} has a column \code{table}: \code{sheet} (\code{row} is the
+row of the samples sheet), \code{samples} (\code{row} is the row of
+\code{fit$samples}) or \code{reviews} (the row of \code{fit$reviews}).
+\item \code{implied_n} compares the sample size with the N implied by each
+effect's own SE (the composite's SE would imply too large an N); the
+implied-N range and the rows implying fewer than \code{implied_n_min}
+participants are those of the samples table.
+\item \code{effect_type} classifies the usable effect rows of the samples scored
+in at least one review.
+}
+
+A column missing from the sheet is looked for in \code{fit$samples} and
+\code{fit$rows} instead, where only moderator columns are kept. When
+\code{qtp_reviews()} was given a table from \code{\link[=qtp_samples]{qtp_samples()}}, there is no sheet
+(\code{fit$sheet} is \code{NULL}), and only the columns of that table are seen:
+keep them with \code{qtp_samples(moderators = )}, which requires them to be
+constant within a sample, or pass the sheet itself to \code{qtp_reviews()}.
 }
 
 \examples{
@@ -242,6 +275,7 @@ Other program:
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
 \code{\link[=qtp_sensitivity]{qtp_sensitivity()}},
-\code{\link[=qtp_simulate]{qtp_simulate()}}
+\code{\link[=qtp_simulate]{qtp_simulate()}},
+\code{\link[=qtp_versions]{qtp_versions()}}
 }
 \concept{program}

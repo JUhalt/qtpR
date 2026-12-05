@@ -297,6 +297,13 @@
 #'     `membership` or `membership (paper)`).
 #'   * `paper_cor_used` and `tau_gen`: per relation, the paper correlation
 #'     and the \eqn{\tau} of the null model of [qtp_progress()].
+#'   * `sheet`: the effect rows of `samples`, one per row and in its order,
+#'     with the `relation`, `sample_id`, `paper_id` and `year` of their
+#'     sample, `sheet_row` (the row, as in `sheet_rows` of
+#'     [qtp_samples()]), the effect's own `estimate` and `se`, and the
+#'     sheet's other columns. [qtp_check()] reads the CI bounds, sample sizes
+#'     and effect types there, so they need not be moderators. `NULL` when
+#'     `samples` is a table returned by [qtp_samples()].
 #'   * `linear`: internal quantities for [qtp_progress()].
 #'   * the settings `commitment`, `holdout`, `tau`, `reference`,
 #'     `paper_cor`, `effect_cor`, `moderators`, `framework` (`"none"`),
@@ -510,8 +517,8 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
   fit <- structure(list(rows = d, samples = samples_out, reviews = reviews_out,
                         membership = mem$table, linear = linear,
                         paper_cor_used = paper_cor_used, tau_gen = tau_gen,
-                        commitment = commitment, holdout = holdout, tau = tau,
-                        reference = reference, paper_cor = paper_cor,
+                        sheet = prepared$sheet, commitment = commitment, holdout = holdout,
+                        tau = tau, reference = reference, paper_cor = paper_cor,
                         effect_cor = prepared$effect_cor, moderators = moderators,
                         framework = "none", founder = "reviews"),
                    class = c("qtp_review_fit", "qtp_fit"))
@@ -620,12 +627,14 @@ review_samples <- function(samples, columns, moderators, effect_cor) {
            call. = FALSE)
     if (is.null(has_pooled_in)) has_pooled_in <- any(nzchar(s$pooled_in))
     if (is.null(used_cor)) used_cor <- effect_cor
+    sheet <- NULL
   } else if (is.data.frame(samples)) {
     s <- build_samples(samples, columns, moderators, effect_cor)
     issues <- attr(s, "issues")
     has_pooled_in <- attr(s, "has_pooled_in")
     used_cor <- effect_cor
     s <- as.data.frame(s, stringsAsFactors = FALSE)
+    sheet <- review_sheet(samples, columns, s)
   } else {
     stop("samples must be a data frame with one row per effect estimate (see ",
          "qtp_template(type = \"samples\")) or a table returned by qtp_samples()", call. = FALSE)
@@ -638,7 +647,28 @@ review_samples <- function(samples, columns, moderators, effect_cor) {
   s <- s[order(s$relation, s$year, s$sample_id, method = "radix"), , drop = FALSE]
   rownames(s) <- NULL
   list(samples = s, moderators = moderators, issues = if (is.null(issues)) character() else issues,
-       has_pooled_in = isTRUE(has_pooled_in), effect_cor = used_cor)
+       has_pooled_in = isTRUE(has_pooled_in), effect_cor = used_cor, sheet = sheet)
+}
+
+# The effect rows of a samples sheet, kept for the integrity checks of
+# qtp_check() (CI bounds, sample size, effect type), which concern single
+# effects rather than the composites of fit$samples. One row per row of
+# `data`, in its order: the relation, sample_id, paper_id and year of the
+# row's sample, sheet_row (the row of `data`, as in sheet_rows), the effect's
+# estimate and se, then every other column of `data`. `s` is the table
+# build_samples() made from `data` with `columns`.
+review_sheet <- function(data, columns, s) {
+  data <- as.data.frame(data, stringsAsFactors = FALSE)
+  columns <- c(columns, sample_defaults[setdiff(names(sample_defaults), names(columns))])
+  rows <- lapply(strsplit(s$sheet_rows, ";", fixed = TRUE), as.integer)
+  of <- integer(nrow(data))
+  of[unlist(rows)] <- rep(seq_len(nrow(s)), lengths(rows))
+  out <- data.frame(relation = s$relation[of], sample_id = s$sample_id[of],
+                    paper_id = s$paper_id[of], year = s$year[of], sheet_row = seq_len(nrow(data)),
+                    estimate = as_numeric_column(data[[columns[["effect"]]]], "estimate"),
+                    se = as_numeric_column(data[[columns[["se"]]]], "se"), stringsAsFactors = FALSE)
+  for (col in setdiff(names(data), c(columns, names(out)))) out[[col]] <- data[[col]]
+  out
 }
 
 # Validates the reviews sheet, fills cutoff_year, model, kind and corrected,

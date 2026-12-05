@@ -787,8 +787,10 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' from other relations or was set to 0; see `tau` in [qtp()]);
 #' `mixed_metrics`, `converted_rows_to_review` and `se_scale_mismatches`
 #' (only when the optional `metric`, `se_metric` and `original_metric`
-#' columns exist); `repeated_source` (a source contributes several scored
-#' rows); and `known_overlap` (scored sources share primary studies listed
+#' columns exist); `repeated_source` (a source contributes several distinct
+#' scored observations, or the same observation twice under one commitment;
+#' an observation stacked once per theory version, with a different
+#' `theory_version` label in each copy, counts once); and `known_overlap` (scored sources share primary studies listed
 #' in an optional `primary_studies` column of semicolon-separated IDs;
 #' `NA` when membership is incomplete). When the primary studies are
 #' known, scoring reviews against the samples they did not pool avoids the
@@ -840,6 +842,14 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
       if (shared || all(identified)) overlap <- shared
     }
     scored <- inc[!is.na(inc$crps), , drop = FALSE]
+    # An observation stacked once per theory version is one observation (as in
+    # evidence_rows()), not a repeated source. The same observation twice under
+    # one commitment (same theory_version, delta, delta_se and anchor_id) is a
+    # copy, and is a repeated source.
+    obs_key <- paste(scored$source_id, scored$year, scored$estimate, scored$se, sep = "\r")
+    distinct <- scored[!duplicated(obs_key), , drop = FALSE]
+    com_cols <- intersect(c("theory_version", "delta", "delta_se", "anchor_id"), names(scored))
+    com_key <- do.call(paste, c(list(obs_key), unname(as.list(scored[com_cols])), sep = "\r"))
     data.frame(relation = label, rows = nrow(x), included = nrow(inc), scored = nrow(scored),
                founder_status = paste(unique(stats::na.omit(x$founder_status)), collapse = ", "),
                same_source = sum(x$same_source %in% TRUE),
@@ -852,7 +862,8 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
                tau_fallback = sum(scored$tau_source %in% c("other relations", "none (0)")),
                mixed_metrics = mixed, converted_rows_to_review = conversion,
                se_scale_mismatches = mismatch,
-               repeated_source = anyDuplicated(scored$source_id) > 0L, known_overlap = overlap)
+               repeated_source = anyDuplicated(distinct$source_id) > 0L || anyDuplicated(com_key) > 0L,
+               known_overlap = overlap)
   })
   out <- do.call(rbind, result)
   rownames(out) <- NULL
