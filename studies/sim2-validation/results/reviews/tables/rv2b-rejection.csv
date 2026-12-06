@@ -1,0 +1,89 @@
+"level","null","scenario","test","rate","mcse","size_under_null","tests","units"
+"review pair (successive)","not stable","D1","p_stable_crps",0.300381000762002,0.0036503549420912,0.0497512437810945,39370,960
+"review pair (successive)","not stable","D1","p_stable_log",0.300533401066802,0.00354210219185507,0.0497512437810945,39370,960
+"review pair (successive)","not stable","D1","change_p",0.0416015625,0.000970543196011922,0.05,46080,960
+"review pair (successive)","not stable","D1","crps_gain_p",0.764179417863048,0.00442136629062031,0.05,38101,960
+"review pair (successive)","not stable","D2","p_stable_crps",0.460339718488729,0.00524111894684792,0.0497512437810945,75592,960
+"review pair (successive)","not stable","D2","p_stable_log",0.466808657000741,0.00514220845457459,0.0497512437810945,75592,960
+"review pair (successive)","not stable","D2","change_p",0.157615056884686,0.00316037440698059,0.05,85436,960
+"review pair (successive)","not stable","D2","crps_gain_p",0.776318307318007,0.00484875636945347,0.05,73162,960
+"review pair (successive)","stable (null holds)","D3","p_stable_crps",0.0463641535321086,0.00104818602192988,0.0497512437810945,59766,960
+"review pair (successive)","stable (null holds)","D3","p_stable_log",0.0443730549141652,0.00100397132930949,0.0497512437810945,59766,960
+"review pair (successive)","stable (null holds)","D3","change_p",0.0466727712555864,0.000847773401179756,0.05,73169,960
+"review pair (successive)","stable (null holds)","D3","crps_gain_p",0.186650812247539,0.00275457074648237,0.05,57187,960
+"review pair (successive)","stable (null holds)","M","p_stable_crps",0.0504060913705584,0.00128129568358062,0.0497512437810945,39400,960
+"review pair (successive)","stable (null holds)","M","p_stable_log",0.0468527918781726,0.00122658806782662,0.0497512437810945,39400,960
+"review pair (successive)","stable (null holds)","M","change_p",0.0477647569444444,0.00108404151119655,0.05,46080,960
+"review pair (successive)","stable (null holds)","M","crps_gain_p",0.195740551315341,0.0033288749607675,0.05,38127,960
+"review pair (successive)","stable (null holds)","M_scope","p_stable_crps",0.0468468164730871,0.00109429846181358,0.0497512437810945,59321,960
+"review pair (successive)","stable (null holds)","M_scope","p_stable_log",0.0451610728072689,0.00108472819403791,0.0497512437810945,59321,960
+"review pair (successive)","stable (null holds)","M_scope","change_p",0.0476216692358511,0.000812680565027871,0.05,72656,960
+"review pair (successive)","stable (null holds)","M_scope","crps_gain_p",0.187945012336976,0.00276252006352605,0.05,56740,960
+"review pair (successive)","stable (null holds)","P1","p_stable_crps",0.0488182579777106,0.0013573940618456,0.0497512437810945,39391,960
+"review pair (successive)","stable (null holds)","P1","p_stable_log",0.047295067401183,0.00132489792317789,0.0497512437810945,39391,960
+"review pair (successive)","stable (null holds)","P1","change_p",0.0484592013888889,0.00107811724260372,0.05,46080,960
+"review pair (successive)","stable (null holds)","P1","crps_gain_p",0.195276210471067,0.00326341086707264,0.05,38105,960
+"review pair (successive)","stable (null holds)","P2","p_stable_crps",0.0478213416169927,0.00107964923443509,0.0497512437810945,59555,960
+"review pair (successive)","stable (null holds)","P2","p_stable_log",0.0455545294265805,0.00104832800340255,0.0497512437810945,59555,960
+"review pair (successive)","stable (null holds)","P2","change_p",0.0477718360071301,0.000873373874357525,0.05,72930,960
+"review pair (successive)","stable (null holds)","P2","crps_gain_p",0.184592436606124,0.00266572349875942,0.05,56985,960
+"review pair (successive)","not stable","P3","p_stable_crps",0.300535628157287,0.00357295127469043,0.0497512437810945,39393,960
+"review pair (successive)","not stable","P3","p_stable_log",0.298022491305562,0.0035130799168359,0.0497512437810945,39393,960
+"review pair (successive)","not stable","P3","change_p",0.0428385416666667,0.0010227168051724,0.05,46080,960
+"review pair (successive)","not stable","P3","crps_gain_p",0.76054378920295,0.00456967916080684,0.05,38103,960
+"review pair (successive)","not stable","S1","p_stable_crps",0.129187694960818,0.00262093561888312,0.0497512437810945,39431,960
+"review pair (successive)","not stable","S1","p_stable_log",0.123735132256347,0.00253260572183528,0.0497512437810945,39431,960
+"review pair (successive)","not stable","S1","change_p",0.0877604166666667,0.00159916506135068,0.05,46080,960
+"review pair (successive)","not stable","S1","crps_gain_p",0.332791356341131,0.00439920173069705,0.05,38132,960
+"review pair (successive)","stable (null holds)","S2","p_stable_crps",0.0500025381999086,0.00136046233149674,0.0497512437810945,39398,960
+"review pair (successive)","stable (null holds)","S2","p_stable_log",0.0477689222803188,0.00133293329036287,0.0497512437810945,39398,960
+"review pair (successive)","stable (null holds)","S2","change_p",0.0485243055555556,0.00106876027692754,0.05,46080,960
+"review pair (successive)","stable (null holds)","S2","crps_gain_p",0.193440130043785,0.00313989899388075,0.05,38141,960
+"review pair (successive)","stable (null holds)","all null scenarios","p_stable_crps",0.0480980760095812,0.000483248442444631,0.0497512437810945,296831,5760
+"review pair (successive)","stable (null holds)","all null scenarios","p_stable_log",0.0459352291371184,0.000470017587361755,0.0497512437810945,296831,5760
+"review pair (successive)","stable (null holds)","all null scenarios","change_p",0.0477009481925517,0.000383830672738898,0.05,356995,5760
+"review pair (successive)","stable (null holds)","all null scenarios","crps_gain_p",0.189771631876895,0.00120582501433982,0.05,285285,5760
+"checkpoint vs reference","not stable","D1","p_stable_crps",0.488211832483935,0.0064121079567022,0.0497512437810945,45130,960
+"checkpoint vs reference","not stable","D1","p_stable_log",0.478861068025704,0.00636479743602701,0.0497512437810945,45130,960
+"checkpoint vs reference","not stable","D2","p_stable_crps",0.576557820732508,0.00608232204356626,0.0497512437810945,62443,960
+"checkpoint vs reference","not stable","D2","p_stable_log",0.569463350575725,0.00608281406153811,0.0497512437810945,62443,960
+"checkpoint vs reference","stable (null holds)","D3","p_stable_crps",0.0455801686283862,0.000927988014480647,0.0497512437810945,71281,960
+"checkpoint vs reference","stable (null holds)","D3","p_stable_log",0.0395336765758056,0.000830066250510014,0.0497512437810945,71281,960
+"checkpoint vs reference","stable (null holds)","M","p_stable_crps",0.045903454384411,0.00119099612756897,0.0497512437810945,45160,960
+"checkpoint vs reference","stable (null holds)","M","p_stable_log",0.0397032772364925,0.00110651384506328,0.0497512437810945,45160,960
+"checkpoint vs reference","stable (null holds)","M_scope","p_stable_crps",0.0457843912355997,0.000942179152178755,0.0497512437810945,70832,960
+"checkpoint vs reference","stable (null holds)","M_scope","p_stable_log",0.0403348768918003,0.000883150338589718,0.0497512437810945,70832,960
+"checkpoint vs reference","stable (null holds)","P1","p_stable_crps",0.046222675023809,0.00119104549752075,0.0497512437810945,45151,960
+"checkpoint vs reference","stable (null holds)","P1","p_stable_log",0.0389803105136099,0.00112198715003245,0.0497512437810945,45151,960
+"checkpoint vs reference","stable (null holds)","P2","p_stable_crps",0.0462495251227646,0.00097353013647289,0.0497512437810945,71071,960
+"checkpoint vs reference","stable (null holds)","P2","p_stable_log",0.0395801381716875,0.000920304660768596,0.0497512437810945,71071,960
+"checkpoint vs reference","not stable","P3","p_stable_crps",0.489225522113702,0.0063801087639018,0.0497512437810945,45153,960
+"checkpoint vs reference","not stable","P3","p_stable_log",0.480322459194295,0.00633004782866951,0.0497512437810945,45153,960
+"checkpoint vs reference","not stable","S1","p_stable_crps",0.160319532650306,0.00360865849226231,0.0497512437810945,45191,960
+"checkpoint vs reference","not stable","S1","p_stable_log",0.14277179084331,0.00323339310499404,0.0497512437810945,45191,960
+"checkpoint vs reference","stable (null holds)","S2","p_stable_crps",0.0469462775145046,0.00120555678687997,0.0497512437810945,45158,960
+"checkpoint vs reference","stable (null holds)","S2","p_stable_log",0.0400593471810089,0.00109220138332334,0.0497512437810945,45158,960
+"checkpoint vs reference","stable (null holds)","all null scenarios","p_stable_crps",0.0460601228155215,0.000428755927290495,0.0497512437810945,348653,5760
+"checkpoint vs reference","stable (null holds)","all null scenarios","p_stable_log",0.0397243104175211,0.000397182727597282,0.0497512437810945,348653,5760
+"relation (pooled pairs)","not stable","D1","p_stable_crps",0.610243055555556,0.0107259495298387,0.0497512437810945,5760,960
+"relation (pooled pairs)","not stable","D1","p_stable_log",0.609548611111111,0.0108702360673166,0.0497512437810945,5760,960
+"relation (pooled pairs)","not stable","D2","p_stable_crps",0.691493055555556,0.00968952788186471,0.0497512437810945,5760,960
+"relation (pooled pairs)","not stable","D2","p_stable_log",0.699305555555556,0.009638769687776,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","D3","p_stable_crps",0.0471689195576141,0.00199311813658773,0.0497512437810945,10579,960
+"relation (pooled pairs)","stable (null holds)","D3","p_stable_log",0.0422535211267606,0.00188252266785847,0.0497512437810945,10579,960
+"relation (pooled pairs)","stable (null holds)","M","p_stable_crps",0.0449652777777778,0.00275263041111587,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","M","p_stable_log",0.0418402777777778,0.00268254535054211,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","M_scope","p_stable_crps",0.0444634053849071,0.00210028678263533,0.0497512437810945,10548,960
+"relation (pooled pairs)","stable (null holds)","M_scope","p_stable_log",0.0418088737201365,0.0019928303392117,0.0497512437810945,10548,960
+"relation (pooled pairs)","stable (null holds)","P1","p_stable_crps",0.0449652777777778,0.00284957446508413,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","P1","p_stable_log",0.0397569444444444,0.00260189672436128,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","P2","p_stable_crps",0.0484039026238515,0.0021160613615748,0.0497512437810945,10557,960
+"relation (pooled pairs)","stable (null holds)","P2","p_stable_log",0.0435729847494553,0.00197268755478761,0.0497512437810945,10557,960
+"relation (pooled pairs)","not stable","P3","p_stable_crps",0.610763888888889,0.0107722949038865,0.0497512437810945,5760,960
+"relation (pooled pairs)","not stable","P3","p_stable_log",0.609722222222222,0.0109417304803471,0.0497512437810945,5760,960
+"relation (pooled pairs)","not stable","S1","p_stable_crps",0.49375,0.0105152615831234,0.0497512437810945,5760,960
+"relation (pooled pairs)","not stable","S1","p_stable_log",0.488541666666667,0.0106589148530709,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","S2","p_stable_crps",0.0446180555555556,0.00284467314524593,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","S2","p_stable_log",0.0407986111111111,0.00266547903941399,0.0497512437810945,5760,960
+"relation (pooled pairs)","stable (null holds)","all null scenarios","p_stable_crps",0.0460338207662773,0.000962963451081933,0.0497512437810945,48964,5760
+"relation (pooled pairs)","stable (null holds)","all null scenarios","p_stable_log",0.0419287639898701,0.000906526676719648,0.0497512437810945,48964,5760

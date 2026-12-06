@@ -52,9 +52,9 @@ script_dir <- local({
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
   if (is.na(f)) getwd() else dirname(normalizePath(f, winslash = "/"))
 })
-REPO_STUDY <- "C:/Users/TheGr/OneDrive/Documents/Articles/R Packages/qtpR/studies/sim2-validation"
+REPO_STUDY <- Sys.getenv("QTP_STUDY_DIR", normalizePath(file.path(script_dir, ".."), winslash = "/", mustWork = FALSE))  # the study folder (this script lives in its results/)
 core_dir <- opt("core", if (DRY) "C:/qtpR-sim/out/smoke/tables" else "C:/qtpR-sim/out/full/tables")
-rev_dir <- opt("reviews", if (DRY) "C:/Users/TheGr/AppData/Local/Temp/claude/s/374784564941/scratchpad/rvsmoke/o4/tables"
+rev_dir <- opt("reviews", if (DRY) "C:/qtpR-sim/out-reviews/check/tables"
                           else "C:/qtpR-sim/out-reviews/full/tables")
 out_dir <- opt("out", script_dir)
 protocol_file <- opt("protocol", file.path(REPO_STUDY, "PROTOCOL-AMENDMENT.md"))

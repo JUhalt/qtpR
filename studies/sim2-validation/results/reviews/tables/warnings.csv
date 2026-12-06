@@ -1,0 +1,21 @@
+"study","category","count","expected"
+"rv2b","* N relation(s) are scored on fewer than N papers (RN: N), so their conditional standard errors are unreliable (qtp_progress() uses t with G - N df)",90,TRUE
+"rv2b","* N relation(s) are scored on fewer than N papers (RN: N, RN: N), so their conditional standard errors are unreliable (qtp_progress() uses t with G - N df)",116,TRUE
+"rv2b","* N relation(s) are scored on fewer than N papers (RN: N, RN: N, RN: N), so their conditional standard errors are unreliable (qtp_progress() uses t with G - N df)",83,TRUE
+"rv2b","* N relation(s) are scored on fewer than N papers (RN: N, RN: N, RN: N, RN: N), so their conditional standard errors are unreliable (qtp_progress() uses t with G - N df)",51,TRUE
+"rv2b","* N relation(s) are scored on fewer than N papers (RN: N, RN: N, RN: N, RN: N, RN: N and N more), so their conditional standard errors are unreliable (qtp_progress() uses t with G - N df)",89,TRUE
+"rv2b","* N relation(s) are scored on fewer than N papers (RN: N, RN: N, RN: N, RN: N, RN: N), so their conditional standard errors are unreliable (qtp_progress() uses t with G - N df)",11,TRUE
+"rv2b","* N review(s) have no sample that can be scored with holdout = 'after_cutoff': 'MAN_N' (RN), 'MAN_N' (RN), 'MAN_N' (RN), 'MAN_N' (RN), 'MAN_N' (RN) and N more",9600,TRUE
+"rv2b","* N row(s) not published after their commitment's anchor_year (or with none) were excluded by holdout = 'later'",479,TRUE
+"rv2b","* N row(s) published before their commitment were excluded as retrodictions",7680,TRUE
+"rv2b","* N scored row(s) have a Bayes factor favouring delta although the estimate is closer to zero (column bf_misleading)",7611,TRUE
+"rv2b","* N scored row(s) have no comparable cumulative reference, so their skill is NA: N no_earlier_sample",3840,TRUE
+"rv2c","* N scored row(s) have no comparable cumulative reference, so their skill is NA: N no_earlier_sample",5400,TRUE
+"rv2b","* tau was estimated as N for N scored row(s) (RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",733,TRUE
+"rv2c","* tau was estimated as N for N scored row(s) (RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",94,TRUE
+"rv2b","* tau was estimated as N for N scored row(s) (RN, RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",440,TRUE
+"rv2c","* tau was estimated as N for N scored row(s) (RN, RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",4,TRUE
+"rv2b","* tau was estimated as N for N scored row(s) (RN, RN, RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",296,TRUE
+"rv2b","* tau was estimated as N for N scored row(s) (RN, RN, RN, RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",178,TRUE
+"rv2b","* tau was estimated as N for N scored row(s) (RN, RN, RN, RN, RN and N more), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",102,TRUE
+"rv2b","* tau was estimated as N for N scored row(s) (RN, RN, RN, RN, RN), so their forecasts ignore heterogeneity and log scores are fragile; supply tau or rely on CRPS",88,TRUE

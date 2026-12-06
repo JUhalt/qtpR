@@ -135,6 +135,32 @@ The eight interpretation limits are quoted in full at the end of `results/first-
 - **TPB and ITT re-analyses cannot show "progressive" under these definitions**, so a "not progressive" result for them is not evidence against them.
 - **Agreement with generatively defined classes in simulation does not establish construct validity in real research programs.**
 
-## Supplementary reviews arm
+## Supplementary reviews arm (SUPPLEMENT-REVIEWS-ARM.md)
 
-Pending: the frozen reviews run (`run-sim.ps1 -Stage reviews -Frozen`) is in progress. Its decision rules (R0–R5, E1; SUPPLEMENT-REVIEWS-ARM.md, section 4) will be evaluated by `results/first-report.R --only reviews` and added here.
+**The run.** Same frozen build (tag `sim2-reviews-2026-12-05`, commit 359dedd), 2026-12-05.
+- **reviews-dev** passed at 19:18.
+- **The frozen reviews stage** ran from 19:18 to 21:27: 1,014 cells, with 9,600 rv2b programs and 5,400 rv2c replicates. Every cell finished, and `report.R` refused nothing.
+
+**Evaluation.** `results/first-report.R --only reviews` evaluated the decision rules as written. The output is `results/first-report-reviews.md`, and the tables are in `results/reviews/`.
+
+| Rule | Outcome | Verdict |
+|---|---|---|
+| R0 invariants and errors | 0 failed invariants in 9,600 programs. 0 `qtp_progress()` errors. The fallback and brute-force references agree to 2e-14. rv2c's conditional test equals a direct recomputation exactly. No row is missing, extra or outside its window. | **PASS** |
+| R1 stable-effect test (`p_stable_crps`), successive review pairs, null scenarios pooled (primary) | .0481 (MC SE .0005). The band is [.025, .075] and the attainable size is .0498. No null scenario and none of 13 factor levels falls outside the band. | **PASS** |
+| R2 the same test, non-null scenarios | S1 .129, P3 .301, D1 .300, D2 .460. Each exceeds the null rate by more than 3 MC SEs. | detects all four |
+| R3 secondary tests, validity | `p_stable_log` .046. Change test .048. Checkpoint vs reference: .046 (CRPS) and .040 (log). Relation-level pooled test: .046 (CRPS) and .042 (log). No scenario or factor level falls outside the band. | **PASS** (all) |
+| R3 secondary tests, detection | Every test detects all four non-null scenarios, except the change test. The change test detects S1 (.088) and D2 (.158) but not P3 (.043) or D1 (.042). | reported |
+| R4 conditional gain test (`crps_gain_p`), rv2c lateral cells pooled (primary for rv2c) | .0496 (MC SE .0014). By overlap 0, .5 and .8: .049, .049, .051. No cell falls outside the band. `log_gain_p` gives .0500. | **PASS** |
+| R5 the same test, improving cells | .888 against .050 lateral. Power holds at 4, 8 and 16 relations and at 3, 6 and 12 checkpoints per relation. `log_gain_p` gives .895. | **has power** |
+| E1 conditional gain test on review pairs under a stable effect (descriptive) | .190 (MC SE .001), between .185 and .196 in every null scenario | reported |
+
+**Interpretation that the verdicts select** (supplement, section 4): R0, R1 and R4 pass, so "the checkpoint-mode procedure is fit for use in qtpR's worked examples and documented procedure: the stable-effect test for review sequences, and the conditional gain test for fixed (theory) values."
+
+What this means in practice:
+- **For successive reviews, use `qtp_progress()`'s stable-effect test (`p_stable_crps`).** It holds its size under every null scenario and factor level, and it detects inflated founding samples and drift.
+- **Do not use the conditional gain test (`crps_gain_p`) for review pairs.** It rejects 19% of review pairs under a stable effect (E1), which confirms the warning in qtpR's documentation. It is valid for fixed theory values (R4).
+- **The change test (`change_p`) holds its size, but it does not detect the gradual departures of P3 and D1.** A pooled estimate that does not move is no evidence against drift.
+
+**Notes recorded by the evaluation script.**
+- Rates are over non-missing p-values, as `report.R` computes them. A p-value is missing, for example, when its null draws do not vary.
+- R3 names the comparisons, not their statistics. So whether the log-score rows of the checkpoint-vs-reference and relation-level tests are rule outcomes is open. Both pass under either reading.
