@@ -1,0 +1,35 @@
+List of 4
+ $ key       :List of 6
+  ..$ config        :List of 7
+  .. ..$ name         : chr "full"
+  .. ..$ seed_offset  : int 0
+  .. ..$ studies      : chr [1:4] "2a" "2b" "2bh" "2c"
+  .. ..$ cells        : NULL
+  .. ..$ sizes        :List of 6
+  .. ..$ reviews_draws: int 200
+  .. ..$ run_tests    : logi FALSE
+  ..$ seed_offset   : int 0
+  ..$ ns_fingerprint: chr "aaf157037668bb7675a2d58583591104"
+  ..$ git_sha       : chr "359deddda3e1a10e2cb5fd4599b3735180d8e102"
+  ..$ src_md5       : chr "4eb7df75e1d66bceb706b3f0462aeec1"
+  ..$ ext_md5       : chr "91d4e29e6579dca8e23608a17db15178"
+ $ provenance:List of 13
+  ..$ qtpR_version        : chr "0.0.1.9006"
+  ..$ qtpR_library        : chr "C:/qtpR-sim/lib"
+  ..$ ns_fingerprint      : chr "aaf157037668bb7675a2d58583591104"
+  ..$ pkg_src             : chr "C:/qtpR-sim/src"
+  ..$ git_sha             : chr "359deddda3e1a10e2cb5fd4599b3735180d8e102"
+  ..$ git_dirty           : logi FALSE
+  ..$ src_md5             : chr "4eb7df75e1d66bceb706b3f0462aeec1"
+  ..$ build_matches_source: logi TRUE
+  ..$ build_detail        : chr "all 263 objects identical"
+  ..$ ext_md5             : chr "91d4e29e6579dca8e23608a17db15178"
+  ..$ R_version           : chr "R version 4.6.2 (2026-10-29 ucrt)"
+  ..$ platform            : chr "x86_64-w64-mingw32"
+  ..$ pinned              : logi TRUE
+ $ created   : chr "2026-12-05 18:42:19 UTC"
+ $ cells     :List of 4
+  ..$ 2a : int [1:144] 1 2 3 4 5 6 7 8 9 10 ...
+  ..$ 2b : int [1:960] 1 2 3 4 5 6 7 8 9 10 ...
+  ..$ 2bh: int [1:384] 1 2 3 4 5 6 7 8 9 10 ...
+  ..$ 2c : int [1:54] 1 2 3 4 5 6 7 8 9 10 ...

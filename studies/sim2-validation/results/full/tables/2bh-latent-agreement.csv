@@ -1,0 +1,9 @@
+"scenario","founder","intended","agreement_absolute","agreement_calibrated"
+"D4","imprecise","degenerative",1,1
+"M2","imprecise","maturing",0.160208333333333,0.63
+"P4","imprecise","progressive",1,1
+"S3","imprecise","stagnant",1,1
+"D4","precise","degenerative",1,1
+"M2","precise","maturing",0.532708333333333,0.879895833333333
+"P4","precise","progressive",1,1
+"S3","precise","stagnant",1,1

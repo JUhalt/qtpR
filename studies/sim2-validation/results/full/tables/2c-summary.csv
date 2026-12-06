@@ -1,0 +1,91 @@
+"revision","role","overlap","level","gain","cluster","reject_normal","reject_t","mcse","cells"
+"improving","power",0,"meta","crps_gain","relation",1,0.999888888888889,0.000111055541659718,9
+"lateral","type I error",0,"meta","crps_gain","relation",0.0997777777777778,0.0487777777777778,0.00227006009601204,9
+"improving","power",0.5,"meta","crps_gain","relation",0.999444444444444,0.996333333333333,0.000629942188215575,9
+"lateral","type I error",0.5,"meta","crps_gain","relation",0.100777777777778,0.0508888888888889,0.00231614835662065,9
+"improving","power",0.8,"meta","crps_gain","relation",0.998555555555556,0.989111111111111,0.00107085981376683,9
+"lateral","type I error",0.8,"meta","crps_gain","relation",0.106444444444444,0.0534444444444444,0.00236983356190073,9
+"improving","power",0,"study","crps_gain","relation",1,0.999222222222222,0.000292941657697936,9
+"lateral","type I error",0,"study","crps_gain","relation",0.0986666666666667,0.0505555555555556,0.00230869799232231,9
+"improving","power",0.5,"study","crps_gain","relation",0.999666666666667,0.994444444444444,0.000768741154721772,9
+"lateral","type I error",0.5,"study","crps_gain","relation",0.105777777777778,0.0518888888888889,0.00233748572320193,9
+"improving","power",0.8,"study","crps_gain","relation",0.999222222222222,0.979555555555556,0.00142720481369946,9
+"lateral","type I error",0.8,"study","crps_gain","relation",0.105777777777778,0.0511111111111111,0.00232062145784643,9
+"improving","power",0,"meta","log_score_gain","relation",0.998444444444444,0.958666666666667,0.00188120659992595,9
+"lateral","type I error",0,"meta","log_score_gain","relation",0.0922222222222222,0.0435555555555556,0.00215027991287267,9
+"improving","power",0.5,"meta","log_score_gain","relation",0.996666666666667,0.944,0.00216202351490735,9
+"lateral","type I error",0.5,"meta","log_score_gain","relation",0.0965555555555556,0.043,0.0021374410684245,9
+"improving","power",0.8,"meta","log_score_gain","relation",0.991666666666667,0.907555555555556,0.00266967422990656,9
+"lateral","type I error",0.8,"meta","log_score_gain","relation",0.0985555555555556,0.0457777777777778,0.00220215382784252,9
+"improving","power",0,"study","log_score_gain","relation",1,0.992888888888889,0.000864955575823492,9
+"lateral","type I error",0,"study","log_score_gain","relation",0.100555555555556,0.0466666666666667,0.00222239443777135,9
+"improving","power",0.5,"study","log_score_gain","relation",0.999222222222222,0.975555555555556,0.00150720901415354,9
+"lateral","type I error",0.5,"study","log_score_gain","relation",0.101222222222222,0.0475555555555556,0.00224219359083141,9
+"improving","power",0.8,"study","log_score_gain","relation",0.995888888888889,0.936444444444444,0.00228085429089547,9
+"lateral","type I error",0.8,"study","log_score_gain","relation",0.0974444444444444,0.0483333333333333,0.00226006937509602,9
+"improving","power",0,"meta","squared_error_gain","relation",1,0.999555555555556,0.000221777332442216,9
+"lateral","type I error",0,"meta","squared_error_gain","relation",0.100222222222222,0.0498888888888889,0.0022945856830352,9
+"improving","power",0.5,"meta","squared_error_gain","relation",0.999222222222222,0.991777777777778,0.000928319868244657,9
+"lateral","type I error",0.5,"meta","squared_error_gain","relation",0.0998888888888889,0.0496666666666667,0.0022897220705784,9
+"improving","power",0.8,"meta","squared_error_gain","relation",0.998111111111111,0.972444444444444,0.00163674624533094,9
+"lateral","type I error",0.8,"meta","squared_error_gain","relation",0.104555555555556,0.0534444444444444,0.00237004714231387,9
+"improving","power",0,"study","squared_error_gain","relation",1,0.999333333333333,0.000271347801962039,9
+"lateral","type I error",0,"study","squared_error_gain","relation",0.100888888888889,0.0472222222222222,0.00223543571580714,9
+"improving","power",0.5,"study","squared_error_gain","relation",0.999888888888889,0.994111111111111,0.000790241407091201,9
+"lateral","type I error",0.5,"study","squared_error_gain","relation",0.104444444444444,0.0528888888888889,0.00235866670854008,9
+"improving","power",0.8,"study","squared_error_gain","relation",0.998888888888889,0.982,0.00134466481205917,9
+"lateral","type I error",0.8,"study","squared_error_gain","relation",0.102555555555556,0.0496666666666667,0.00228906957215652,9
+"improving","power",0,"meta","crps_gain","row",1,1,0,9
+"lateral","type I error",0,"meta","crps_gain","row",0.0582222222222222,0.0516666666666667,0.00233233047231707,9
+"improving","power",0.5,"meta","crps_gain","row",1,1,0,9
+"lateral","type I error",0.5,"meta","crps_gain","row",0.201222222222222,0.186777777777778,0.00409613036299106,9
+"improving","power",0.8,"meta","crps_gain","row",0.999888888888889,0.999777777777778,0.000156977626777328,9
+"lateral","type I error",0.8,"meta","crps_gain","row",0.331555555555556,0.315333333333333,0.00485156459426706,9
+"improving","power",0,"meta","log_score_gain","row",1,0.999888888888889,0.000111055541659718,9
+"lateral","type I error",0,"meta","log_score_gain","row",0.0864444444444444,0.072,0.00272273917993908,9
+"improving","power",0.5,"meta","log_score_gain","row",1,0.999666666666667,0.00019216119776356,9
+"lateral","type I error",0.5,"meta","log_score_gain","row",0.218555555555556,0.202777777777778,0.00421902364224558,9
+"improving","power",0.8,"meta","log_score_gain","row",0.999888888888889,0.999666666666667,0.00019216119776356,9
+"lateral","type I error",0.8,"meta","log_score_gain","row",0.323111111111111,0.306888888888889,0.00481665833653003,9
+"improving","power",0,"meta","squared_error_gain","row",1,1,0,9
+"lateral","type I error",0,"meta","squared_error_gain","row",0.0551111111111111,0.0466666666666667,0.00222248887289081,9
+"improving","power",0.5,"meta","squared_error_gain","row",1,1,0,9
+"lateral","type I error",0.5,"meta","squared_error_gain","row",0.198555555555556,0.184444444444444,0.00407576395929056,9
+"improving","power",0.8,"meta","squared_error_gain","row",1,0.999888888888889,0.000111055541659718,9
+"lateral","type I error",0.8,"meta","squared_error_gain","row",0.332333333333333,0.315666666666667,0.00484940495267839,9
+"improving","power",0,"study","crps_gain","sample",1,1,0,9
+"lateral","type I error",0,"study","crps_gain","sample",0.0514444444444444,0.0503333333333333,0.00230433033040077,9
+"improving","power",0.5,"study","crps_gain","sample",1,1,0,9
+"lateral","type I error",0.5,"study","crps_gain","sample",0.0567777777777778,0.0554444444444444,0.00241110343060733,9
+"improving","power",0.8,"study","crps_gain","sample",1,1,0,9
+"lateral","type I error",0.8,"study","crps_gain","sample",0.0535555555555556,0.0518888888888889,0.00233699976491966,9
+"improving","power",0,"study","log_score_gain","sample",1,1,0,9
+"lateral","type I error",0,"study","log_score_gain","sample",0.0567777777777778,0.0557777777777778,0.00241701785443177,9
+"improving","power",0.5,"study","log_score_gain","sample",1,1,0,9
+"lateral","type I error",0.5,"study","log_score_gain","sample",0.0698888888888889,0.0681111111111111,0.00265218987086353,9
+"improving","power",0.8,"study","log_score_gain","sample",0.999777777777778,0.999777777777778,0.000156977626777328,9
+"lateral","type I error",0.8,"study","log_score_gain","sample",0.0736666666666667,0.0702222222222222,0.00268901744412617,9
+"improving","power",0,"study","squared_error_gain","sample",1,1,0,9
+"lateral","type I error",0,"study","squared_error_gain","sample",0.0461111111111111,0.0456666666666667,0.00220008697920091,9
+"improving","power",0.5,"study","squared_error_gain","sample",1,1,0,9
+"lateral","type I error",0.5,"study","squared_error_gain","sample",0.0527777777777778,0.0515555555555556,0.00232971147474436,9
+"improving","power",0.8,"study","squared_error_gain","sample",1,1,0,9
+"lateral","type I error",0.8,"study","squared_error_gain","sample",0.0532222222222222,0.051,0.00231843124909714,9
+"improving","power",0,"meta","crps_gain","source",1,0.997888888888889,0.000479698979685293,9
+"lateral","type I error",0,"meta","crps_gain","source",0.134777777777778,0.0533333333333333,0.00236691182872076,9
+"improving","power",0.5,"meta","crps_gain","source",1,0.998888888888889,0.000349602949390051,9
+"lateral","type I error",0.5,"meta","crps_gain","source",0.320888888888889,0.188222222222222,0.004101992891146,9
+"improving","power",0.8,"meta","crps_gain","source",1,0.999777777777778,0.000156977626777328,9
+"lateral","type I error",0.8,"meta","crps_gain","source",0.528,0.376888888888889,0.00505099916774816,9
+"improving","power",0,"meta","log_score_gain","source",0.999888888888889,0.967,0.00169109140008954,9
+"lateral","type I error",0,"meta","log_score_gain","source",0.175,0.0742222222222222,0.00276038555188614,9
+"improving","power",0.5,"meta","log_score_gain","source",0.999888888888889,0.982555555555556,0.00130591720759259,9
+"lateral","type I error",0.5,"meta","log_score_gain","source",0.342111111111111,0.194444444444444,0.00413639671426446,9
+"improving","power",0.8,"meta","log_score_gain","source",1,0.994888888888889,0.00073753007890116,9
+"lateral","type I error",0.8,"meta","log_score_gain","source",0.518888888888889,0.352666666666667,0.00496202368115527,9
+"improving","power",0,"meta","squared_error_gain","source",1,0.988666666666667,0.00106901362173585,9
+"lateral","type I error",0,"meta","squared_error_gain","source",0.126888888888889,0.048,0.00225155090581614,9
+"improving","power",0.5,"meta","squared_error_gain","source",1,0.996888888888889,0.000579655069847578,9
+"lateral","type I error",0.5,"meta","squared_error_gain","source",0.316555555555556,0.183777777777778,0.00406481135577344,9
+"improving","power",0.8,"meta","squared_error_gain","source",1,0.999444444444444,0.000247830089146616,9
+"lateral","type I error",0.8,"meta","squared_error_gain","source",0.525111111111111,0.375444444444444,0.00504523121617745,9

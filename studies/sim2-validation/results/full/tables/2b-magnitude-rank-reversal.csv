@@ -1,0 +1,9 @@
+"comparison","measure","p_ranks_worse_program_higher","mcse","combinations"
+"large-magnitude stagnant vs small-magnitude progressive","meta_none_hq_mean",0.998750933159722,0.000127541267844335,48
+"large-magnitude stagnant vs small-magnitude progressive","study_hq_mean",0.986537087673611,0.000417904195623228,48
+"large-magnitude stagnant vs small-magnitude progressive","study_crps_mean",0.0138971354166667,0.000356775516462166,48
+"large-magnitude stagnant vs small-magnitude progressive","study_skill_crps",0.0176561631944444,0.00040595107673027,48
+"large-magnitude degenerative vs small-magnitude progressive","meta_none_hq_mean",0.961288151041667,0.000584114222854322,48
+"large-magnitude degenerative vs small-magnitude progressive","study_hq_mean",0.881715436921296,0.00101119616053475,48
+"large-magnitude degenerative vs small-magnitude progressive","study_crps_mean",0.00954849537037037,0.000289633849970948,48
+"large-magnitude degenerative vs small-magnitude progressive","study_skill_crps",0.048454759837963,0.000649795236048415,48
