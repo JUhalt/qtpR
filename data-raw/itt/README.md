@@ -10,7 +10,7 @@ Three meta-analyses serve as checkpoints:
 | review_id | Review | Year | Search cutoff | Target population | Per-study data |
 |---|---|---|---|---|---|
 | Riek2006 | Riek, Mania & Gaertner, *PSPR* 10:336-353 | 2006 | 2005 (inferred) | all outgroups | none in the PDF (online appendix only) |
-| Cowling2019 | Cowling, Anderson & Ferguson, *J Refugee Studies* 32:502-524 | 2019 | 2017 (stated: April 2017) | refugees and asylum seekers | none (3 threat studies, identified indirectly) |
+| Cowling2019 | Cowling, Anderson & Ferguson, *J Refugee Studies* 32(3):502-524 | 2019 | 2017 (stated: April 2017) | refugees and asylum seekers | none (3 threat studies, identified indirectly) |
 | Knez2020 | Knez, unpublished honours thesis, Australian Catholic University | 2020 | 2020 (stated: 1 April 2020) | migrants (immigrants and refugees) | Table 2, one row per effect |
 
 **Status: an illustration, not a definitive test.** Only Knez prints per-study effects. Every sample comes from Knez's Table 2, and Riek and Cowling contribute pooled values and paper-level membership only. See "Caveats".
@@ -150,7 +150,7 @@ Notes on the derivations:
   - The Table 2 "Overall" rows (0.52/0.52) are a fixed-effect combination of the migrant-type subgroups, not the Table 3 estimate.
 - **Cutoffs.**
   - Riek: inferred. No dates are printed; the latest asterisked reference is 2005, and 2004 manuscripts were "in preparation". Run sensitivity at 2004 and 2006.
-  - Cowling: stated (April 2017). Cowling's `year` is the volume year 2019; the accepted manuscript says "in press" (DOI .../fey062), so advance access was probably 2018. Run sensitivity at year 2018.
+  - Cowling: stated (April 2017). Cowling's `year` is the volume year 2019; the accepted manuscript says "in press" (DOI .../fey062). Crossref (checked 2026-12-06) records online publication on 21 Aug 2019 and print in Sep 2019, but the DOI record was created on 9 Oct 2018, which fits an accepted manuscript online from then. Run sensitivity at year 2018.
   - Knez: stated (1 April 2020). The thesis is dated November 2020.
 
 ## Validation (details in validation.md)
