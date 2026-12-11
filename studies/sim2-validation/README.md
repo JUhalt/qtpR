@@ -15,6 +15,7 @@ Every score comes from qtpR, so the run also checks the software (amendment, sec
 - **Tested on 2026-12-05.** A clean copy of this folder was tested from a path with spaces against a pinned build of commit 83e05d3 (qtpR 0.0.1.9005; its installed code was verified to equal that commit's `R/` sources). The check configuration, then the smoke configuration, then `report.R` were run with the commands below, and all of them ran clean. Measured times are in "Run time".
 - **The confirmatory run uses the frozen build:** the commit tagged `sim2-validation-2026-12-05`, which contains the checkpoint-mode functions (`qtp_reviews()`, `qtp_progress()`) and the study-level mode. `run-sim.ps1` clones and installs that tag ("Pin the build" describes the same steps by hand), and its `dev` stage repeats the check and smoke configurations with it before the full run.
 - **The reviews arm (`rv2b`, `rv2c`) is a supplementary analysis, run after the core run.** It validates qtpR's checkpoint mode (`qtp_reviews()`, `qtp_progress()`) on the simulated programs. It was made to work after the amendment was written, and before both were frozen, so its plan, sizes and decision rules are in [SUPPLEMENT-REVIEWS-ARM.md](SUPPLEMENT-REVIEWS-ARM.md), not in the amendment. Its tag (`sim2-reviews-2026-12-05`) names the same frozen commit as the core tag, and it runs into its own output folders. The core run keeps `--reviews no`. See "The reviews arm" below.
+- **Exploratory figures (post hoc, not preregistered).** [`exploratory/`](exploratory/README.md) summarizes the evaluation programs of the frozen full run over the six periods, by scenario and by true type, for the 10 main and the 4 held-out scenarios. It covers the legacy cumulative TQ, the CRPS and CRPS skill of the core commitments, and the true RMS bias of the core and of the novel relations. It reads only the cell files, changes no table of `report.R`, and tests nothing. The figures were made after the confirmatory results were seen; agreement with the designed types in simulation is not evidence that the scores classify real research programs.
 
 ## Quick start (Windows, one script)
 
@@ -66,6 +67,7 @@ An independent MATLAB re-implementation of the generator could later serve as a 
 | `R/cell.R` | `run_cell()`: one cell on a worker, atomic save, warning counts |
 | `R/provenance.R` | Commit SHA, source md5, installed-code fingerprint, non-synced output folder |
 | `R/report-lib.R` | Summaries, tuning, bootstrap MCSEs, per-study extraction |
+| `exploratory/` | Post hoc summaries and figures, not part of the preregistered analysis (see its README) |
 | `tests/check-extension.R` | Standalone checks (closed forms, analytic expectations, engines, generator specification, seeds, rules) |
 
 ## Pin the build
