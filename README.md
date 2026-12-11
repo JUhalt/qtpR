@@ -7,9 +7,9 @@ It reports two families of scores that answer different questions:
 | Question | Scores | Use for |
 |---|---|---|
 | How accurate was the commitment, and did it beat simply pooling the evidence available at the time? | Proper scoring rules (CRPS, log score), calibration (standardized error, interval coverage), skill against a running meta-analysis, paired comparisons of revisions | Appraising predictions and theory revisions |
-| Does the evidence favour the commitment over an effect of zero? | Witte's hypothesis quality (HQ) and theory quality (TQ), a signed variant, an informed Bayes factor | Reproducing earlier HQ/TQ analyses |
+| Does the evidence favour the commitment over an effect of zero? | Witte's hypothesis quality (HQ) and theory quality (TQ), with and without his subtraction for refuted hypotheses; a variance-scaled form and an informed Bayes factor | Reproducing earlier HQ/TQ analyses |
 
-The second family is **not** a measure of accuracy or progress (see [why](#why-evidence-against-zero-is-not-accuracy)).
+The second family is **not** a measure of accuracy, and on its own it does not track progress (see [why](#why-evidence-against-zero-is-not-accuracy)).
 
 **A step-by-step procedure.** `vignette("procedure", package = "qtpR")` sets out what to decide, record, run and report at each of nine steps, works through the TPB example below, and shows which step answers which common objection (evidence against zero, the starting point, overlap, changes in measurement or publication, applicability beyond psychology, validation).
 
@@ -46,9 +46,9 @@ Prediction accuracy (341 scored rows from 51 sources)
   skill vs cumulative meta-analysis of earlier years (339 rows from 51 sources; positive favours the commitments):
     CRPS -0.051 (SE 0.003)   log score -0.423 (SE 0.047)
 
-Evidence against zero (Witte HQ/TQ; not a measure of accuracy)
-  signed TQ 20.113 over 341 rows
-  Bayesian TQ 23.828 over 341 rows
+Evidence against zero (legacy HQ/TQ; not a measure of accuracy)
+  signed TQ, variance-scaled 20.113 over 341 rows
+  Bayes factor sum, variance-scaled 23.828 over 341 rows
 ```
 
 A row counts as a test of its commitment only if it comes from another source and was not published before the commitment. Here 150 of 519 rows are held out: 137 from the founding meta-analyses themselves, 6 retrodictions and 7 without a commitment. Of the 369 included rows, 341 have the estimate and SE needed for a score.
@@ -57,16 +57,16 @@ Allowing for between-study heterogeneity, including that of the founding estimat
 
 ```r
 plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis
-plot(fit, type = "evidence")   # Witte's cumulative TQ
+plot(fit, type = "evidence")   # cumulative variance-scaled signed TQ (legacy)
 ```
 
-![Cumulative CRPS skill of the TPB benchmarks against a running meta-analysis, falling over time](figures/tpb-accuracy.png)
+![Cumulative CRPS skill of the TPB benchmarks against a running meta-analysis, falling over time](man/figures/tpb-accuracy.png)
 
-![Cumulative evidence-against-zero TQ for the same rows, rising over time](figures/tpb-evidence.png)
+![Cumulative evidence-against-zero TQ for the same rows, rising over time](man/figures/tpb-evidence.png)
 
 `fit$issues` and `qtp_diagnostics(fit)` list, per relation, how its commitment was resolved, how many independent later sources it has, its heterogeneity, converted effect sizes and shared sources. `qtp_trajectory(fit, score)` gives any score by year. `qtp_sensitivity(fit)` repeats the summary under each holdout policy and Wald threshold; each row equals a refit with that `holdout`:
 
-| Holdout policy | Included | Scored | Signed TQ | Bayesian TQ | Mean CRPS | 95% coverage |
+| Holdout policy | Included | Scored | Signed TQ, variance-scaled | Bayes factor sum, variance-scaled | Mean CRPS | 95% coverage |
 |---|---:|---:|---:|---:|---:|---:|
 | `"none"` (founders scored against themselves) | 512 | 478 | 32.068 | 35.897 | .107 | .93 |
 | `"source"` (default) | 369 | 341 | 20.113 | 23.828 | .136 | .90 |
@@ -80,9 +80,9 @@ The first row reproduces the TQ of the original manuscript analysis. More than a
 
 **Meehl (1978, 1990)** argued that the usual test in psychology, a significance test against zero, is too weak to appraise a theory. With large samples almost every directional prediction comes out "significant", whatever the theory's merit. A theory earns credit only for risky predictions: point values or narrow ranges that would be embarrassing if wrong.
 
-**Witte and Zenker (2017) and Witte (2025)** turned this into numbers. A theory states a point effect δ, and each new study is weighed with a Wald sequential likelihood ratio of δ against zero. That gives hypothesis quality (HQ) per test, and theory quality (TQ) as the sum over tests. qtpR reproduces these scores exactly. As the next section shows, though, a likelihood ratio *against zero* rewards any non-zero effect, so TQ measures evidence that the effect exists, not how accurate the commitment was.
+**Witte and Zenker (2017) and Witte (2025)** turned this into numbers. A theory states a point effect δ. Each new study is weighed with the likelihood ratio of δ against zero, which has to pass Wald's criterion (1 − β)/α. That gives hypothesis quality (HQ) per test, and theory quality (TQ) as the sum over the theory's hypotheses. Witte (2025) reads rising TQ over time as one of five marks of a progressive programme. Two others are how close predicted effects come to observed ones, and how well the theory predicts future events. qtpR computes HQ and TQ (see [Scoring formulas](#scoring-formulas) for how it reads the paper), and it reproduces exactly the original analysis scripts that used them. As the next section shows, though, a likelihood ratio *against zero* rewards any effect closer to δ than to zero, including overshoots. So TQ measures evidence that the effect exists, not how accurate the commitment was.
 
-**Forecast evaluation** (Dawid, 1984; Gneiting & Raftery, 2007) supplies the missing piece. Treat each commitment as a dated forecast: a predictive distribution for evidence not yet collected. Score it with a proper scoring rule, which cannot be gamed by hedging, and compare it with a reference forecaster that uses only the evidence available at the time. qtpR's core follows this route:
+**Forecast evaluation** (Dawid, 1984; Gneiting & Raftery, 2007) measures what TQ leaves out: how close each commitment came, and how well it predicted evidence not yet collected. These are the concerns behind Witte's first and fifth criteria. Treat each commitment as a dated forecast: a predictive distribution for evidence not yet collected. Score it with a proper scoring rule, which cannot be gamed by hedging, and compare it with a reference forecaster that uses only the evidence available at the time. qtpR's core follows this route:
 
 - **Commitment.** A number fixed at a date, whether a theory's value, an early study or a meta-analysis.
 - **Test.** Only data the commitment could not have used.
@@ -112,7 +112,7 @@ qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)[c("z", "c
 | .30 | .045 | .00 | .026 | yes |
 | .60 | .135 | .30 | .237 | no |
 
-Summed over a literature, TQ also grows with publication volume, and it cannot tell a program whose predictions improve from one whose predictions deteriorate. It does not reward theory-specific content either. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns a higher signed TQ (22.75) than the real benchmarks (20.11). The accuracy scores rank the two about equal on CRPS (.134 vs .136) and favour the benchmarks on log-score skill (−.42 vs −.79). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment added anything to the evidence already available.
+Summed over a literature, TQ also grows with the number of studies, and it does not reliably tell a program whose predictions improve from one whose predictions deteriorate. It never falls while estimates stay closer to δ than to zero, whether they overshoot the commitment or fall short of it. It rises with each such estimate precise enough to pass the criterion; for precise studies, that is any estimate beyond about δ/2. The signed form falls only for estimates closer to zero than to δ, and only once they pass the refutation criterion. It does not reward theory-specific content either. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns a higher variance-scaled signed TQ than the real benchmarks (22.75 vs 20.11), and a higher unscaled one (144,119 vs 126,970). The accuracy scores rank the two about equal on CRPS (.134 vs .136) and favour the benchmarks on log-score skill (−.42 vs −.79). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment added anything to the evidence already available.
 
 ## Scoring formulas
 
@@ -141,7 +141,15 @@ Its Wald bounds are `U = log((1 − β)/α)` and `D = log(β/(1 − α))`, which
 hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)   # 3.903426
 ```
 
-A wide `u` lets the Bayes factor favour `δ` even when `y` is closer to zero than to `δ`; such rows are flagged in `bf_misleading`. TQ sums `s²`-scaled scores. The scaled Bayesian sum is a descriptive index, not a Bayes factor.
+A wide `u` lets the Bayes factor favour `δ` even when `y` is closer to zero than to `δ`; such rows are flagged in `bf_misleading`.
+
+How this follows Witte (2025):
+
+- `L` is the natural log of his likelihood ratio. Witte and Zenker (2017) print decimal logs, which equal `L / 2.303`. Witte writes the hypotheses for *d*, and on another scale, such as Fisher's z, the values differ.
+- `hq_original()` is his HQ on the natural-log scale: `L` once the likelihood ratio passes the criterion, otherwise zero. `hq_signed()` adds his rule that a refuted hypothesis is subtracted. qtpR applies it to each observation, subtracting the observed log inverse ratio once that passes (1 − α)/β. Subtracting the criterion itself is another reading.
+- The paper prints the aggregate over studies as HQ* = log Σ LR, but it justifies it by noting that likelihood ratios multiply and add only as logs. qtpR follows the justification and sums log ratios. It applies the criterion to each observation before summing. Witte and Zenker (2017) apply it to the accumulated evidence.
+- The headline TQ in `summary()` sums `s²`-scaled scores, as the original analysis scripts did. The scaling is not in Witte (2025). It removes each study's precision from the size of its score, though precision still decides whether the score passes the criterion, whereas his likelihood ratio grows with precision. Witte's TQ, as qtpR reads the paper, is the unscaled sum: the last `cumulative` value of `qtp_trajectory(fit, "hq_signed")` (not available when `framework = "bayes"`). On the TPB rows it is 126,970, against 20.11 scaled, because a few very precise rows dominate it. The Bayes factor is also an addition of those scripts, and its scaled sum is a descriptive index, not a Bayes factor.
+- Witte asks for α = β, which is the default.
 
 ## Commitments and holdout
 
@@ -567,8 +575,15 @@ Commitments to zero-order effects cannot show a revision that changes only uniqu
 ## Status and validation
 
 - **Validated arithmetic.** The HQ, signed HQ and Bayes scores reproduce the original analysis scripts to 1e-10 on the archived TPB table (`studies/sim1-trajectory-labels/audit.R`, `tools/reproduce.R`). The accuracy scores are standard proper scoring rules and are tested against closed forms and numerical integration.
-- **Trajectory labels are not validated.** In the 256-condition simulation in [`studies/sim1-trajectory-labels`](studies/sim1-trajectory-labels/PROTOCOL.md), a rule labelling programs "consistently progressive" when cumulative TQ never decreases did so for 61.0% of programs whose predictions worsened. qtpR therefore reports scores and diagnostics, not verdicts.
-- **Validation simulation (preregistered; running).** [`studies/sim2-validation`](studies/sim2-validation/PROTOCOL-AMENDMENT.md) tests, on simulated programmes with known truth, whether the accuracy scores avoid the maturation artefact of cumulative TQ (Study 2a), how well trajectory classes are recovered (2b), and the error rates of the revision tests under sample overlap (2c). A [supplementary arm](studies/sim2-validation/SUPPLEMENT-REVIEWS-ARM.md) checks the false-positive rate and power of `qtp_reviews()` and `qtp_progress()`. Results will be added here when the frozen runs finish.
+- **Trajectory labels are not validated.** In the 256-condition simulation in [`studies/sim1-trajectory-labels`](studies/sim1-trajectory-labels/PROTOCOL.md), a rule labelling programs "consistently progressive" when cumulative variance-scaled TQ never decreases did so for 61.0% of programs whose predictions worsened. That rule applies Witte's criterion (d), that TQ does not decrease from one time to the next, to every pair of successive periods. It uses the variance-scaled TQ of the original analysis scripts, not Witte's unscaled TQ. qtpR therefore reports scores and diagnostics, not verdicts.
+- **Validation simulation (preregistered; done).** [`studies/sim2-validation`](studies/sim2-validation/PROTOCOL-AMENDMENT.md) tested the package on simulated programmes with known truth, using a frozen build. The [results](studies/sim2-validation/RESULTS.md):
+  - Under constant accuracy, per-test HQ declines anyway in 82–99% of programmes, against about 50% without the artefact. No holdout removes it (2a).
+  - The primary rule combines the accuracy scores with provenance metadata. It recovers the four trajectory classes with balanced accuracy .849, against .239 for the legacy TQ rule (chance .25). Its recall of progressive programmes depends on the metadata: on accuracy alone the rule reaches .533, and on metadata alone .583 (2b).
+  - Revision tests that cluster by relation or by sample keep their nominal 5% error rate under sample overlap. Tests that cluster by row or by source do not (2c).
+  - In the [supplementary arm](studies/sim2-validation/SUPPLEMENT-REVIEWS-ARM.md), `qtp_reviews()` and `qtp_progress()` pass every preregistered rule.
+    - The stable-effect test for review sequences (`p_stable_crps`) has a false-positive rate of .048, and it detects all four non-null scenarios (rejection rates .13–.46).
+    - The conditional gain test for fixed theory values has a false-positive rate of .050 and power .888.
+    - A descriptive check found that the conditional gain test over-rejects on review pairs under a stable effect (.19). For successive reviews, use `p_stable_crps`.
 - **Data.** In the [TPB scoring sheet](inst/extdata/tpb.csv), twelve effects converted from Hedges' *g* keep interval widths from the original scale; see the [methods audit](AUDIT.md). The bundled [integrated threat](inst/extdata/itt_meta.csv) and [intergroup contact](inst/extdata/ch_meta.csv) review-level extractions keep their original layouts and are not yet in qtpR's format. The study-level integrated threat example (`inst/extdata/itt-*.csv`, `vignette("itt")`) is in qtpR's format.
 - **Real study-level example.** The TPB intention–behaviour files were transcribed by two independent coders. A 25-sample audit against the page images found no transcription errors, and re-pooling each review's printed rows reproduces its published estimate (`inst/extdata/tpb-ib/validation.md`). For the integrated threat example, re-pooling Knez's (2020) printed rows reproduces its pooled estimates (`inst/extdata/itt/validation.md`).
 - **Sources.** Lakatos (1970), *Criticism and the Growth of Knowledge*, 91–196 · Meehl (1990), *Psychological Inquiry*, 1, 108–141 · Dawid (1984), *JRSS A*, 147, 278–292 · [Witte (2025)](https://doi.org/10.1027/2151-2604/a000606) · [Witte & Zenker (2017)](https://doi.org/10.3389/fpsyg.2017.01847) · [Gneiting & Raftery (2007) on proper scoring rules](https://doi.org/10.1198/016214506000001437) · [Project materials on OSF](https://osf.io/ks8wp/)

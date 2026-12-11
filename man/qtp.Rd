@@ -95,8 +95,11 @@ from a random-effects meta-analysis of the rows of its relation
 published in earlier years. Positive skill means the commitment
 predicted better than simply pooling the evidence available at the
 time.
-\item \strong{Evidence against zero} (\code{\link[=qtp_score]{qtp_score()}}): Witte's hypothesis-quality
-(HQ) and theory-quality (TQ) scores and an informed Bayes factor. These
+\item \strong{Evidence against zero} (\code{\link[=qtp_score]{qtp_score()}}): Witte's (2025)
+hypothesis-quality (HQ) scores (\code{hq_positive}, \code{hq_signed}), their
+variance-scaled forms from the original analysis scripts
+(\code{positive_scaled}, \code{signed_scaled}), which the TQ totals of
+\link[=summary.qtp_fit]{summary()} sum, and an informed Bayes factor. These
 measure support for the commitment over a zero effect. They do not
 measure accuracy and are retained for reproducing earlier analyses.
 }

@@ -18,3 +18,8 @@ A one-row data frame of class \code{qtp_summary}.
 Program-level accuracy, skill and evidence-against-zero summaries; see
 \code{\link[=qtp_aggregate]{qtp_aggregate()}} for the columns.
 }
+\examples{
+set.seed(1)
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+summary(fit)
+}

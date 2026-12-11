@@ -215,11 +215,14 @@ constant within a sample, or pass the sheet itself to \code{qtp_reviews()}.
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+\donttest{
+# About 5 seconds: the bootstrap checks refit the program B times
 chk <- qtp_check(fit, B = 50, seed = 1)
 chk
 summary(chk)
 chk$tau[chk$tau$k >= 10, c("relation", "k", "tau_DL", "tau_PM", "tau_lo", "tau_hi")]
 as.data.frame(chk)[1:3, c("check", "severity", "message")]
+}
 }
 \references{
 Anderson, T. W., & Darling, D. A. (1954). A test of goodness of fit.

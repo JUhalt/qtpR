@@ -10,16 +10,17 @@ Description: Scores the quantitative commitments of a research program
     distributions include sampling error, commitment uncertainty and
     between-study heterogeneity, and commitments are compared with a
     prequential cumulative meta-analysis and with their own revisions.
-    Also computes the hypothesis-quality and theory-quality scores of
-    Witte (2025) <doi:10.1027/2151-2604/a000606>, a signed variant and an
-    informed Bayes factor, which measure support for a commitment over a
-    zero effect, together with founder holdout rules, sample-overlap
+    Also computes, as legacy indices, the hypothesis-quality and
+    theory-quality scores of Witte (2025) <doi:10.1027/2151-2604/a000606>,
+    with and without his subtraction for refuted hypotheses, a
+    variance-scaled form and an informed Bayes factor, which measure
+    support for a commitment over a zero effect, together with founder holdout rules, sample-overlap
     checkpoints and diagnostics. With study-level data, each review
     (meta-analysis) is scored as a forecast of the primary samples it did
     not pool, and successive reviews are tested for progress beyond their
     precision under a stable-effect null model.
 License: GPL-3
-URL: https://github.com/JUhalt/qtpR
+URL: https://github.com/JUhalt/qtpR, https://juhalt.github.io/qtpR/
 BugReports: https://github.com/JUhalt/qtpR/issues
 Depends: R (>= 4.0.0)
 Imports: stats, utils

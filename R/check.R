@@ -202,7 +202,8 @@
 #'
 #' @section 7. Legacy HQ/TQ and Bayes factor (`"hq"`):
 #' With \eqn{U = \log((1 - \beta)/\alpha)} and \eqn{D = \log(\beta/(1 - \alpha))},
-#' Witte's log likelihood ratio \eqn{L = \delta(y - \delta/2)/s^2} decides
+#' the log likelihood ratio of Witte's HQ, \eqn{L = \delta(y - \delta/2)/s^2}
+#' under a normal model, decides
 #' corroborate (\eqn{L \ge U}), disconfirm (\eqn{L \le D}) or dead zone.
 #' The tau-aware version uses \eqn{s^2 + \tau^2}.
 #' * `hq_dead_zone`: dead-zone share above `hq_dead`; note.
@@ -383,11 +384,14 @@
 #' @examples
 #' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 #' fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+#' \donttest{
+#' # About 5 seconds: the bootstrap checks refit the program B times
 #' chk <- qtp_check(fit, B = 50, seed = 1)
 #' chk
 #' summary(chk)
 #' chk$tau[chk$tau$k >= 10, c("relation", "k", "tau_DL", "tau_PM", "tau_lo", "tau_hi")]
 #' as.data.frame(chk)[1:3, c("check", "severity", "message")]
+#' }
 #' @export
 qtp_check <- function(fit, ...) UseMethod("qtp_check")
 

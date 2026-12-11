@@ -1,0 +1,38 @@
+# Decisions that block v0.1.0 (status 2026-12-10)
+
+The package works. R CMD check --as-cran gives 0 errors and 0 warnings, and the preregistered validation simulation passes every decision rule. Most of what is left for v0.1.0 needs the maintainer to decide; the code then takes about a session. Each item gives a recommendation. Reply with the item's number and "yes", or with a change.
+
+| # | Decision | Recommendation | Blocks v0.1.0? |
+|---|---|---|---|
+| D1 | Make `JUhalt/qtpR` public | Yes, when PR #1 is merged. First reread `AUDIT.md`, which mentions submitted drafts and a review (no names). R-universe, GitHub Pages, free CI, and the links in DESCRIPTION and CITATION all need a public repository. | Yes |
+| D2 | Maintainer email | Use the address CRAN already has for your other packages. It avoids a new-maintainer confirmation and survives a job change. | Only for CRAN |
+| D3 | Licence | Keep GPL-3 for the code. State CC BY 4.0 for the bundled effect-size extractions. | No |
+| D4 | Documentation language | Set `Language: en-GB`. The text is consistently British: favour, behaviour, programme, labelled, artefact. The spell check found no real typos. | No |
+| D5 | Scope | Include the review mode (`qtp_reviews()`, `qtp_progress()`): the supplementary simulation validated it (R0–R5 pass). Document that the conditional gain test on review pairs over-rejects under a stable effect (.19 at a nominal .05), so `p_stable_crps` is the test to use. | Yes |
+| D6 | API names. Renames are free before the first release and need a deprecation cycle after it. | (a) `qtp_score()` → `qtp_hq()`, which makes the legacy status visible. (b) Drop `qtp_calibration()`, which returns errors, not calibration, and duplicates `qtp_score()` columns. (c) `qtp_checkpoint()` → `qtp_overlap()`, since "checkpoint" now means a review. (d) `qtp(framework = )` → `evidence = c("both", "signed", "bayes")`. (e) `qtp(founder = )` → `commitment =`, to match `qtp_reviews(commitment = )`. | Yes |
+| D7 | Legacy HQ/TQ functions | Keep them exported, labelled superseded, in their own reference section (already set up in `_pkgdown.yml`). | No |
+| D8 | Bundled data | Keep TPB and the new ITT study-level example. Move `ch_meta.csv` and `itt_meta.csv` (raw layout, undocumented, known CI problems) to `data-raw/`. | Yes |
+| D9 | Minimum R version | `R (>= 4.1.0)`, which ggplot2 needs, tested by an `oldrel` CI job. | No |
+| D10 | Coverage target | Report coverage at 0.1.0 and fail CI below 85%. Aim for full line coverage at 1.0. | No |
+| D11 | Zenodo DOI | Turn on the GitHub–Zenodo integration before the v0.1.0 release, so each release can be cited by DOI. | No |
+| D12 | Logo | Skip for 0.1.0. | No |
+
+## Data corrections (issue #8)
+
+One decision covers all of them: approve that the corrections are prepared on a branch. Each changed row would show the old value, the new value, the source and the page. You then approve or reject each row. The original values stay reproducible from the tagged original analysis. The items:
+
+- **McEachan et al. (2011):** in all six behaviour domains, the rows repeat across relations (Att_to_Beh = SN_to_Int, PBC_to_Beh = Att_to_Int; 44 rows). Re-extract them from the paper's tables.
+- **27 estimates lie outside their own CI.** Check each against its source, then correct either the CI or the estimate.
+- **TopaMoriano2010:** negative PBC correlations with an SE of .005. Check the source for reverse coding and for the right SE.
+- **Kim & Hunter (1993):** the founders are disattenuated correlations, while the later rows are observed ones. Either flag them in a column, or replace them with the observed values where the paper reports those.
+- **Trafimow et al. (2002):** the implied N is 7.4. The SEs from Sandberg & Conner are implausible. Check both against the sources.
+- **`itt_meta.csv`:** a CI column shift in 7 of 15 rows, plus Riek CIs that Riek does not print. Moving the file out (D8) settles both.
+
+Correcting TPB rows changes the README's headline numbers. The README, the figures and the regression snapshot are regenerated in the same change.
+
+## After the decisions
+
+1. Apply D4, D6, D8 and D9, plus the approved data corrections. Rerun the tests, the check and the README figures.
+2. The maintainer merges PR #1 into `main` and makes the repository public (D1).
+3. Add the pkgdown and test-coverage workflows. They need the public repository.
+4. Bump to 0.1.0, finish NEWS, tag the release, and register the package with R-universe (a `packages.json` in the maintainer's `JUhalt.r-universe.dev` repository).

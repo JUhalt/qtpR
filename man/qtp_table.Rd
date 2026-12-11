@@ -19,6 +19,12 @@ A \code{knitr_kable} table.
 \description{
 Formats \code{\link[=qtp_periods]{qtp_periods()}} or \code{\link[=qtp_trajectory]{qtp_trajectory()}} output with knitr.
 }
+\examples{
+if (requireNamespace("knitr", quietly = TRUE)) {
+  periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
+  qtp_table(periods)
+}
+}
 \seealso{
 Other trajectories:
 \code{\link[=qtp_periods]{qtp_periods()}},

@@ -20,11 +20,15 @@ relative to a cumulative meta-analysis of the earlier evidence. Use
 \code{\link[=qtp_compare]{qtp_compare()}} to test whether a revised commitment predicts new
 samples better than its predecessor.
 \item \strong{Evidence against zero} (\code{\link[=qtp_score]{qtp_score()}}): the hypothesis-quality (HQ)
-and theory-quality (TQ) scores of Witte (2025), a signed variant and an
+and theory-quality (TQ) scores of Witte (2025), with and without his
+subtraction for refuted hypotheses, plus a variance-scaled form and an
 informed Bayes factor. These favour any commitment of the right sign
-whose observed effects are not near zero, rise when effects overshoot
-the commitment, and grow with publication volume. They are not
-measures of accuracy or of progress.
+whose observed effects lie closer to it than to zero, rise when effects
+overshoot the commitment, and grow with the number of studies. Witte
+(2025) counts rising TQ as one of five criteria of a progressive
+programme. On its own it does not separate improving from worsening
+predictions, so qtpR reports it as a legacy index, not as a measure of
+accuracy or of progress.
 }
 
 Founding sources, retrodictions and unknown anchors are held out by
@@ -44,6 +48,7 @@ recency. Start from \code{qtp_template(type = "samples")} and
 Useful links:
 \itemize{
   \item \url{https://github.com/JUhalt/qtpR}
+  \item \url{https://juhalt.github.io/qtpR/}
   \item Report bugs at \url{https://github.com/JUhalt/qtpR/issues}
 }
 

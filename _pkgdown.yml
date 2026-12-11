@@ -1,0 +1,86 @@
+url: https://juhalt.github.io/qtpR/
+
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    left: [intro, articles, reference, news]
+    right: [search, github]
+
+articles:
+  - title: Worked examples
+    navbar: ~
+    contents:
+      - getting-started
+      - procedure
+      - itt
+
+reference:
+  - title: Read and prepare data
+    desc: Templates, reading spreadsheets, and putting effects on a common scale.
+    contents:
+      - qtp_template
+      - qtp_read
+      - qtp_prepare
+      - qtp_samples
+      - qtp_fisher_z
+      - qtp_se_from_ci
+
+  - title: Score a research programme
+    desc: Score dated commitments as forecasts of later evidence.
+    contents:
+      - qtp
+      - qtp_founders
+      - summary.qtp_fit
+      - plot.qtp_fit
+      - qtp_aggregate
+      - qtp_trajectory
+      - qtp_versions
+      - qtp_sensitivity
+      - qtp_diagnostics
+
+  - title: Reviews as forecasts
+    desc: Score each published review's forecast of the samples that came after it, and test whether revisions forecast better.
+    contents:
+      - qtp_reviews
+      - summary.qtp_review_fit
+      - plot.qtp_review_fit
+      - qtp_membership
+      - qtp_diagnostics.qtp_review_fit
+      - qtp_sensitivity.qtp_review_fit
+      - qtp_progress
+      - plot.qtp_progress
+      - qtp_decompose
+      - qtp_checkpoint
+      - qtp_compare
+
+  - title: Check assumptions
+    contents:
+      - qtp_check
+      - print.qtp_check
+      - qtp_check_thresholds
+
+  - title: Scores for single observations
+    contents:
+      - qtp_accuracy
+      - qtp_tau
+      - qtp_calibration
+
+  - title: "Legacy: evidence against zero"
+    desc: Witte's hypothesis-quality and theory-quality scores. They measure evidence against an effect of zero, not accuracy.
+    contents:
+      - qtp_score
+      - hq_original
+      - qtp_periods
+      - qtp_plot
+      - qtp_table
+
+  - title: Simulation
+    contents:
+      - qtp_simulate
+      - qtp_simulate_reviews
+
+  - title: Package
+    contents:
+      - qtpR-package

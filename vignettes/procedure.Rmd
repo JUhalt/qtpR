@@ -97,7 +97,7 @@ The type of commitment decides what a good score means:
 ::: {.concern}
 **Concern 2. The premise is not justified. Why should the accuracy of dated quantitative commitments measure progress, and why not the strength of evidence against an effect of zero?**
 
-**Answer.** Lakatos called a programme progressive when its predictions of new facts are later borne out, and Meehl argued that a theory earns credit only for risky predictions: numbers that would be embarrassing if wrong. Scoring a dated number on data it could not have used measures exactly that. Evidence against zero does not. It grows for any commitment of the right sign, grows with the number of studies published, and gives more credit to an observation that overshoots the commitment than to one that hits it (below). In the simulation study in `studies/sim1-trajectory-labels` (256,000 simulated programmes), a rule based on cumulative evidence against zero labelled 61% of programmes whose predictions worsened "consistently progressive", while a rule based on prediction error in fresh samples recognized 82% of them.
+**Answer.** Lakatos called a programme progressive when its predictions of new facts are later borne out, and Meehl argued that a theory earns credit only for risky predictions: numbers that would be embarrassing if wrong. Scoring a dated number on data it could not have used measures exactly that. Evidence against zero does not. Witte (2025) himself counts rising TQ as only one of five criteria, next to how close predicted effects come to observed ones. On its own, it grows for almost any commitment of the right sign, grows with the number of studies published, and gives more credit to an observation that overshoots the commitment than to one that hits it (below). In the simulation study in `studies/sim1-trajectory-labels` (256,000 simulated programmes), a rule based on cumulative evidence against zero labelled 61% of programmes whose predictions worsened "consistently progressive", while a rule based on prediction error in fresh samples recognized 82% of them.
 :::
 
 A commitment of .30 meets one observation of .30 and one of .60:
@@ -113,7 +113,7 @@ hq <- qtp_score(estimate = c(.30, .60), se = .05, delta = .30)$signed_scaled
 crps <- qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)$crps
 ```
 
-Evidence against zero (`signed_scaled`, Witte's hypothesis quality) is `r nw(round(hq[2] / hq[1]))` times larger for the miss than for the hit. The accuracy scores rank them the right way round: the continuous ranked probability score (CRPS, lower is better) is `r num(crps[1])` for the hit and `r num(crps[2])` for the miss, and only the hit lies inside the 95% predictive interval.
+Evidence against zero (`signed_scaled`, the variance-scaled signed HQ) is `r nw(round(hq[2] / hq[1]))` times larger for the miss than for the hit. The accuracy scores rank them the right way round: the continuous ranked probability score (CRPS, lower is better) is `r num(crps[1])` for the hit and `r num(crps[2])` for the miss, and only the hit lies inside the 95% predictive interval.
 
 ::: {.formula}
 **Formula.** Outside its inconclusive zone, the variance-scaled evidence against zero of an observation y for a commitment δ is y²/2 − (y − δ)²/2: half the reduction in squared error relative to a forecaster that always says zero. It is skill against a forecaster nobody would use.

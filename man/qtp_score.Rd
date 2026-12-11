@@ -51,6 +51,46 @@ reduction in squared error achieved by \eqn{\delta} relative to a forecast
 of zero. It therefore rises when an observation overshoots a positive
 commitment, and its sum grows with the number of observations.
 }
+\section{Correspondence with Witte (2025)}{
+
+\itemize{
+\item \eqn{L} is the natural log of Witte's likelihood ratio
+\eqn{L(d = \delta)/L(d = 0)}, computed under a normal model with known
+standard error on the scale of \code{estimate}. Witte writes the hypotheses
+for \eqn{d}; on another scale (such as Fisher's z) the values differ.
+Witte and Zenker (2017) report decimal logs, which equal
+\eqn{L / \log 10}.
+\item \eqn{U} and \eqn{-D} are the logs of his Wald criteria
+\eqn{(1-\beta)/\alpha} and \eqn{(1-\alpha)/\beta}. He asks that
+\eqn{\alpha = \beta}, as in the defaults.
+\item \code{hq_positive} is his HQ (the likelihood ratio when it reaches the
+criterion, otherwise zero), on the log scale. \code{hq_signed} adds his rule
+that a refuted hypothesis is subtracted. qtpR applies it to each
+observation, subtracting the observed log inverse ratio once it reaches
+\eqn{(1-\alpha)/\beta}. Subtracting the criterion itself is another
+reading.
+\item Witte prints the aggregate over studies as \eqn{HQ^* = \log \sum_i LR_i},
+but he justifies it by noting that likelihood ratios multiply and
+add only as logs. qtpR follows the justification: it sums log ratios.
+It applies the Wald criterion to each observation before summing.
+Witte and Zenker (2017) apply it to the accumulated evidence.
+\item The variance-scaled columns, the totals that \link[=summary.qtp_fit]{summary()}
+and \code{\link[=qtp_aggregate]{qtp_aggregate()}} report, and the informed Bayes factor are not in
+Witte (2025). They come from the original analysis scripts. Scaling by
+\eqn{s^2} removes each study's precision from the size of its score
+(precision still decides whether it passes the criterion), whereas
+Witte's likelihood ratio grows with it. Witte's TQ, as qtpR reads the
+paper, is the unscaled sum: the \code{cumulative} column of
+\code{qtp_trajectory(fit, "hq_signed")}, or of \code{"hq_positive"} without the
+subtraction (not available when \code{framework = "bayes"}).
+\item Witte (2025) proposes five criteria. qtpR computes HQ (b), TQ (c) and
+the TQ series for (d). The closeness of predicted to observed effects
+(a) and the prediction of future events (e) are measured here by the
+accuracy and skill scores of \code{\link[=qtp_accuracy]{qtp_accuracy()}} and \code{\link[=qtp]{qtp()}}, not by
+Witte's similarity index.
+}
+}
+
 \examples{
 # A prediction of .30; observations at the prediction and at twice it
 qtp_score(estimate = c(.30, .60), se = .05, delta = .30)
@@ -59,6 +99,10 @@ qtp_score(estimate = c(.30, .60), se = .05, delta = .30)
 Witte, E. H. (2025). What is a well-developed empirical
 research program in psychology and how to measure it. \emph{Zeitschrift fuer
 Psychologie, 233}(4), 284-285. \doi{10.1027/2151-2604/a000606}
+
+Witte, E. H., & Zenker, F. (2017). From discovery to justification:
+Outline of an ideal research program in empirical psychology.
+\emph{Frontiers in Psychology, 8}, 1847. \doi{10.3389/fpsyg.2017.01847}
 }
 \seealso{
 \code{\link[=qtp_accuracy]{qtp_accuracy()}} for proper scoring of the commitment's accuracy.

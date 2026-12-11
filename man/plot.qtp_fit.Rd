@@ -32,6 +32,16 @@ A ggplot object.
 of the commitments against the reference forecaster (or mean CRPS by
 year when no reference was fitted). \code{"calibration"} plots observed
 effects against commitments for the scored rows. \code{"evidence"} shows the
-annual and cumulative evidence-against-zero TQ (Witte); \code{"trajectory"}
-is an alias of \code{"evidence"}.
+annual and cumulative values of a legacy evidence-against-zero index: by
+default the variance-scaled signed TQ (the variance-scaled Bayes factor
+sum when \code{framework = "bayes"}); choose another with \code{score} (see
+\code{\link[=qtp_trajectory]{qtp_trajectory()}}). \code{"trajectory"} is an alias of \code{"evidence"}.
+}
+\examples{
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  set.seed(1)
+  fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+  plot(fit)
+  plot(fit, type = "calibration")
+}
 }

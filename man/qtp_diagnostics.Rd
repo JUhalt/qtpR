@@ -59,6 +59,11 @@ The scores are unaffected.
 is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}}, see
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}}.
 }
+\examples{
+set.seed(1)
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+qtp_diagnostics(fit)
+}
 \seealso{
 Other program:
 \code{\link[=print.qtp_check]{print.qtp_check()}},

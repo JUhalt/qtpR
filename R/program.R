@@ -164,6 +164,10 @@ normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
 #'   `anchor_year`, `anchor_type`, `anchor_tau_share`, `founder_status`,
 #'   `ambiguous_founder`, `same_source`, `before_anchor` and `later`.
 #' @family program
+#' @examples
+#' set.seed(1)
+#' anchored <- qtp_founders(qtp_simulate(), founder = "provided")
+#' head(anchored[c("year", "delta", "anchor_year", "founder_status", "later")])
 #' @export
 qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("pool", "drop")) {
   founder <- match.arg(founder)
@@ -394,8 +398,11 @@ stacking_hint <- function(d, mapped = character()) {
 #'   published in earlier years. Positive skill means the commitment
 #'   predicted better than simply pooling the evidence available at the
 #'   time.
-#' * **Evidence against zero** ([qtp_score()]): Witte's hypothesis-quality
-#'   (HQ) and theory-quality (TQ) scores and an informed Bayes factor. These
+#' * **Evidence against zero** ([qtp_score()]): Witte's (2025)
+#'   hypothesis-quality (HQ) scores (`hq_positive`, `hq_signed`), their
+#'   variance-scaled forms from the original analysis scripts
+#'   (`positive_scaled`, `signed_scaled`), which the TQ totals of
+#'   [summary()][summary.qtp_fit] sum, and an informed Bayes factor. These
 #'   measure support for the commitment over a zero effect. They do not
 #'   measure accuracy and are retained for reproducing earlier analyses.
 #'
@@ -644,8 +651,10 @@ fit_issues <- function(fit, mapped = character()) {
 
 #' Hypothesis-quality scores (wrappers)
 #'
-#' Convenience wrappers returning one column of [qtp_score()]: original
-#' (positive-only) HQ, signed HQ, and the informed log Bayes factor.
+#' Convenience wrappers returning one column of [qtp_score()]: Witte's HQ
+#' without (`hq_original()`) and with (`hq_signed()`) his subtraction for
+#' refuted hypotheses, and the informed log Bayes factor (`hq_bayes()`),
+#' which is not part of Witte (2025).
 #'
 #' @inheritParams qtp_score
 #' @return A numeric vector.
@@ -716,6 +725,11 @@ qtp_calibration <- function(estimate, delta) {
 #'   Rows with a missing value form the group `"<NA>"`.
 #' @return A data frame with one row per group.
 #' @family program
+#' @examples
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' qtp_aggregate(fit)
+#' qtp_aggregate(fit, by = "year")[1:3, c("group", "scored_sources", "mean_crps")]
 #' @export
 qtp_aggregate <- function(fit, by = "program") {
   check_fit(fit)
@@ -803,10 +817,16 @@ default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else
 #' differences. It rewards honest uncertainty more sharply, but one
 #' observation far outside a narrow forecast can dominate it, and it is not
 #' a Bayes factor, because rows published in the same year are scored
-#' separately rather than jointly. The evidence-against-zero series
-#' (`"signed_scaled"`, `"bf_scaled"`, ...) reproduce Witte's cumulative
-#' TQ; they rise for almost any commitment of the right sign and cannot by
-#' themselves show that predictions are improving.
+#' separately rather than jointly. The evidence-against-zero series are
+#' legacy indices. `"hq_signed"` and `"hq_positive"` give Witte's (2025)
+#' cumulative TQ as qtpR reads it (see [qtp_score()]), with and without
+#' his subtraction for refuted hypotheses.
+#' `"signed_scaled"` (the default of `plot(fit, type = "evidence")`
+#' unless `framework = "bayes"`) and
+#' `"bf_scaled"` are the variance-scaled forms of the original analysis
+#' scripts, not Witte's. All of them rise for almost any commitment of the
+#' right sign and cannot by themselves show that predictions are
+#' improving.
 #'
 #' @param fit A `qtp_fit`.
 #' @param score The row-level column to accumulate.
@@ -819,6 +839,13 @@ default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else
 #'   no included rows (for example, years holding only founding sources)
 #'   contribute nothing.
 #' @family trajectories
+#' @examples
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' # Cumulative CRPS skill against the running meta-analysis
+#' qtp_trajectory(fit)[c("year", "scored", "cumulative")]
+#' # Cumulative evidence against zero (legacy TQ)
+#' qtp_trajectory(fit, "signed_scaled")[c("year", "cumulative")]
 #' @export
 qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) {
   check_fit(fit)
@@ -888,6 +915,10 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' @param ... Passed to methods; unused by the `qtp_fit` method.
 #' @return A data frame with one row per relation.
 #' @family program
+#' @examples
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' qtp_diagnostics(fit)
 #' @export
 qtp_diagnostics <- function(fit, ...) UseMethod("qtp_diagnostics")
 
@@ -973,6 +1004,10 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
 #' @return A data frame with columns `policy`, `alpha`, `beta` and the
 #'   columns of [qtp_aggregate()].
 #' @family program
+#' @examples
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' qtp_sensitivity(fit)[c("policy", "alpha", "scored_sources", "skill_crps", "signed_total")]
 #' @export
 qtp_sensitivity <- function(fit, ...) UseMethod("qtp_sensitivity")
 
@@ -1028,6 +1063,10 @@ print.qtp_fit <- function(x, ...) {
 #' @param object A `qtp_fit`.
 #' @param ... Unused.
 #' @return A one-row data frame of class `qtp_summary`.
+#' @examples
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' summary(fit)
 #' @export
 summary.qtp_fit <- function(object, ...) {
   out <- qtp_aggregate(object)
@@ -1065,11 +1104,11 @@ print.qtp_summary <- function(x, digits = 3, ...) {
     if (x$skill_sources < 10L)
       cat("    (standard errors from fewer than 10 sources are unreliable)\n")
   }
-  cat("\nEvidence against zero (Witte HQ/TQ; not a measure of accuracy)\n")
+  cat("\nEvidence against zero (legacy HQ/TQ; not a measure of accuracy)\n")
   if (!is.null(x$signed_total))
-    cat("  signed TQ ", f(x$signed_total), " over ", x$signed_scored, " rows\n", sep = "")
+    cat("  signed TQ, variance-scaled ", f(x$signed_total), " over ", x$signed_scored, " rows\n", sep = "")
   if (!is.null(x$bayes_total))
-    cat("  Bayesian TQ ", f(x$bayes_total), " over ", x$bayes_scored, " rows\n", sep = "")
+    cat("  Bayes factor sum, variance-scaled ", f(x$bayes_total), " over ", x$bayes_scored, " rows\n", sep = "")
   invisible(x)
 }
 
@@ -1079,8 +1118,10 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 #' of the commitments against the reference forecaster (or mean CRPS by
 #' year when no reference was fitted). `"calibration"` plots observed
 #' effects against commitments for the scored rows. `"evidence"` shows the
-#' annual and cumulative evidence-against-zero TQ (Witte); `"trajectory"`
-#' is an alias of `"evidence"`.
+#' annual and cumulative values of a legacy evidence-against-zero index: by
+#' default the variance-scaled signed TQ (the variance-scaled Bayes factor
+#' sum when `framework = "bayes"`); choose another with `score` (see
+#' [qtp_trajectory()]). `"trajectory"` is an alias of `"evidence"`.
 #'
 #' @param x A `qtp_fit`.
 #' @param y Unused.
@@ -1089,6 +1130,13 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 #'   [qtp_trajectory()].
 #' @param ... Unused.
 #' @return A ggplot object.
+#' @examples
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   set.seed(1)
+#'   fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#'   plot(fit)
+#'   plot(fit, type = "calibration")
+#' }
 #' @export
 plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "trajectory"),
                          score = NULL, ...) {

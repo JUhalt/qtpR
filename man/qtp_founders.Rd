@@ -64,6 +64,11 @@ source reporting the relation in the data, and 0 otherwise. For an
 empirical commitment from outside the data, record its full uncertainty
 in \code{delta_se} (for a single study's estimate, include \eqn{\tau}).
 }
+\examples{
+set.seed(1)
+anchored <- qtp_founders(qtp_simulate(), founder = "provided")
+head(anchored[c("year", "delta", "anchor_year", "founder_status", "later")])
+}
 \seealso{
 Other program:
 \code{\link[=print.qtp_check]{print.qtp_check()}},

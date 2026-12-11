@@ -322,6 +322,11 @@ qtp_template <- function(path = NULL, overwrite = FALSE,
 #' @param periods Output of [qtp_periods()] or [qtp_trajectory()].
 #' @return A ggplot object.
 #' @family trajectories
+#' @examples
+#' if (requireNamespace("ggplot2", quietly = TRUE)) {
+#'   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
+#'   qtp_plot(periods)
+#' }
 #' @export
 qtp_plot <- function(periods) {
   if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 to use qtp_plot()", call. = FALSE)
@@ -350,6 +355,11 @@ qtp_plot <- function(periods) {
 #' @param ... Passed to [knitr::kable()].
 #' @return A `knitr_kable` table.
 #' @family trajectories
+#' @examples
+#' if (requireNamespace("knitr", quietly = TRUE)) {
+#'   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
+#'   qtp_table(periods)
+#' }
 #' @export
 qtp_table <- function(periods, digits = 3, ...) {
   if (!requireNamespace("knitr", quietly = TRUE)) stop("Install knitr to use qtp_table()", call. = FALSE)

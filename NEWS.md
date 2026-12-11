@@ -1,5 +1,17 @@
 # qtpR 0.0.1.9006
 
+## Checked against Witte (2025)
+
+* The HQ and TQ formulas were checked line by line against Witte (2025) and the worked examples of Witte and Zenker (2017). They match: the likelihood ratio of the commitment against zero, the Wald criteria (1 − β)/α and (1 − α)/β, HQ equal to the likelihood ratio once it passes the criterion, and the default α = β. No computed value changed.
+* The documentation now says which parts are Witte's and which are qtpR's or the original analysis scripts'. `hq_signed()` implements Witte's own rule for subtracting refuted hypotheses; it is not a qtpR variant. The `s²`-scaled TQ that `summary()` reports, and the informed Bayes factor, come from the original analysis scripts. Witte's TQ, as qtpR reads it, is the unscaled sum (`qtp_trajectory(fit, "hq_signed")`). `?qtp_score` has a new section, "Correspondence with Witte (2025)". It covers the paper's two readings of the aggregate HQ*, the log base, and the five criteria.
+* `summary()` now prints "signed TQ, variance-scaled" and "Bayes factor sum, variance-scaled" under "legacy HQ/TQ".
+* The README reports the results of the validation simulation.
+
+## Release preparation
+
+* Examples for every exported topic, including `qtp_aggregate()`, `qtp_diagnostics()`, `qtp_founders()`, `qtp_sensitivity()`, `qtp_trajectory()`, `qtp_plot()`, `qtp_table()`, `summary()` and `plot()`. The slow `qtp_check()` example is now in `\donttest{}`.
+* README figures are in `man/figures`. Also new: a spelling wordlist and a pkgdown configuration.
+
 ## A second worked example, and contributing
 
 * New vignette `vignette("itt")`: a second worked example on integrated threat theory (realistic and symbolic threat and attitudes toward migrants). It uses three reviews (2006, 2019, 2020) and 159 samples. The data are bundled as `itt-samples.csv`, `itt-reviews.csv` and `itt-membership.csv`, with their provenance in `inst/extdata/itt/`. Every sample comes from the latest review, so only the two earlier reviews can be scored, and the vignette says what the data cannot show.

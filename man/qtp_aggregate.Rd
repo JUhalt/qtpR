@@ -34,6 +34,12 @@ sources. Evidence-against-zero columns: \code{signed_scored}, \code{signed_total
 variance-scaled log Bayes factors, a descriptive index rather than a
 Bayes factor).
 }
+\examples{
+set.seed(1)
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+qtp_aggregate(fit)
+qtp_aggregate(fit, by = "year")[1:3, c("group", "scored_sources", "mean_crps")]
+}
 \seealso{
 Other program:
 \code{\link[=print.qtp_check]{print.qtp_check()}},
