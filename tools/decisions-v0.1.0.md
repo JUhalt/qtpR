@@ -12,10 +12,12 @@
   - D9: `R (>= 4.1.0)`, with an R 4.1 CI job.
   - D12: no logo.
 - **#8:** the corrections were checked a second time, independently, against the PDFs. All six groups were accepted on 2026-12-11 and applied (`tools/data-corrections-8.md`).
+- **Decided 2026-12-11:**
+  - D1: the repository stays private until the project is accurate: the checks of the data against the original papers, the maintainer's own use of the package, and the simulation studies that show which criteria make sense.
+  - D11: no Zenodo. The maintainer's other packages do not use it; a tagged release and `citation("qtpR")` are enough.
+  - D2: DESCRIPTION uses the same personal address as the maintainer's other packages.
 - **Waiting on the maintainer:**
-  - D1: merge PR #1 and make the repository public.
-  - D2: confirm which address CRAN has. Only CRAN needs it.
-  - D11: switch on Zenodo, which needs the maintainer's sign-in.
+  - D1: merge PR #1.
   - D10: the coverage gate is added with the workflows, once the repository is public.
 
 The package works. R CMD check --as-cran gives 0 errors and 0 warnings, and the preregistered validation simulation passes every decision rule. Most of what is left for v0.1.0 needs the maintainer to decide; the code then takes about a session. Each item gives a recommendation. Reply with the item's number and "yes", or with a change.

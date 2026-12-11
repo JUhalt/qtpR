@@ -59,11 +59,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Joshua Uhalt \email{JUhalt@eou.edu} (\href{https://orcid.org/0000-0003-1455-8737}{ORCID})
+\strong{Maintainer}: Joshua Uhalt \email{Josh.Uhalt@gmail.com} (\href{https://orcid.org/0000-0003-1455-8737}{ORCID})
 
 Authors:
 \itemize{
-  \item Joshua Uhalt \email{JUhalt@eou.edu} (\href{https://orcid.org/0000-0003-1455-8737}{ORCID})
+  \item Joshua Uhalt \email{Josh.Uhalt@gmail.com} (\href{https://orcid.org/0000-0003-1455-8737}{ORCID})
 }
 
 }
