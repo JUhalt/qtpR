@@ -24,7 +24,9 @@ jobs:
           - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-latest,   r: 'release'}
           - {os: ubuntu-latest,   r: 'oldrel-1'}
-          - {os: ubuntu-latest,   r: '4.1'}
+          # R 4.1 runs on an older image: on ubuntu-latest its dependency
+          # installation fails before the package is checked.
+          - {os: ubuntu-22.04,    r: '4.1'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
