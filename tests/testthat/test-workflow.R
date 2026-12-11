@@ -1,7 +1,7 @@
 test_that("bundled data and template are read", {
   x <- tpb_data()
-  expect_identical(nrow(x), 519L)
-  expect_identical(length(unique(x$source_id)), 60L)
+  expect_identical(nrow(x), 494L)
+  expect_identical(length(unique(x$source_id)), 58L)
   expect_identical(nrow(qtp_read(system.file("extdata", "qtp-template.csv", package = "qtpR"))), 0L)
   expect_true(all(c("source_id", "delta", "primary_studies") %in% names(qtp_template())))
   path <- tempfile(fileext = ".csv")

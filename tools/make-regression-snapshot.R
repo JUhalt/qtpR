@@ -3,7 +3,7 @@
 # Run from the package root on a build whose qtp() results are the reference
 # (the snapshot was first made at commit 83e05d3, before the study-level
 # checkpoint functions were added, and remade on 2026-12-11 after the data
-# corrections of issue #8):
+# corrections of issue #8 and again after the second round of corrections):
 #
 #   Rscript tools/make-regression-snapshot.R
 #

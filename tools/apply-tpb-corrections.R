@@ -14,10 +14,22 @@
 #
 #   Rscript tools/apply-tpb-corrections.R preview --file=data-raw/tpb-corrections-2.csv
 #
+# A round can also remove rows whose statistic does not fit the dataset and
+# for which the source prints no replacement. Those are listed, with every
+# stored value so that a row can be put back, in a removals file:
+#
+#   Rscript tools/apply-tpb-corrections.R remove --file=data-raw/tpb-removals-2.csv
+#
+# Each listed row is marked "remove" or "keep". The step runs after the same
+# round's corrections, on the row numbers the data have at that point, and
+# stops unless every listed row still holds exactly the values recorded and
+# no remaining row takes its commitment from a removed one.
+#
 # Preview writes nothing and scores with the working tree (pkgload).
 # Both modes check each old value, so a round runs only on the data it was
 # written against: the first round on data before any correction (such as
-# tools/prepare-data.R writes), the second on data after the first round.
+# tools/prepare-data.R writes), the second on data after the first round,
+# and the second round's removals on data after its corrections.
 # On other data they stop at the first changed cell.
 #
 # Every row of the corrections file must be marked "accept" or "reject"
@@ -37,7 +49,8 @@
 #   tpb-original.csv, the data before any correction, and need no change;
 # * note that tools/prepare-data.R rebuilds tpb.csv from the original
 #   analysis table and so undoes the corrections: rerun this script after it,
-#   once per round and in order.
+#   once per round and in order (apply the first round, apply the second,
+#   then the second round's removals).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
@@ -48,10 +61,48 @@ file_arg <- grep("^--file=", args, value = TRUE)
 corrections_path <- if (length(file_arg)) sub("^--file=", "", file_arg[1]) else
   file.path("data-raw", "tpb-corrections.csv")
 args <- setdiff(args, file_arg)
+numeric_columns <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
+
+remove_rows <- function(tpb, rx) {
+  if (anyNA(rx$decision) || !all(rx$decision %in% c("remove", "keep")))
+    stop("Mark every row of the removals file 'remove' or 'keep' first", call. = FALSE)
+  if (anyDuplicated(rx$row) || any(rx$row < 1L | rx$row > nrow(tpb)))
+    stop("The removals file lists a row twice or a row the data do not have", call. = FALSE)
+  for (i in seq_len(nrow(rx))) {
+    for (column in names(tpb)) {
+      current <- tpb[[column]][rx$row[i]]
+      recorded <- rx[[column]][i]
+      same <- if (is.na(current) || is.na(recorded)) is.na(current) && is.na(recorded) else
+        if (column %in% numeric_columns) isTRUE(abs(as.numeric(current) - as.numeric(recorded)) <= 1e-9) else
+        identical(current, recorded)
+      if (!same)
+        stop(rx$id[i], ": ", column, " of row ", rx$row[i], " is ", current, ", not ", recorded, call. = FALSE)
+    }
+  }
+  drop <- rx$row[rx$decision == "remove"]
+  kept <- setdiff(seq_len(nrow(tpb)), drop)
+  orphaned <- kept[paste(tpb$anchor_source[kept], tpb$relation[kept]) %in%
+                   paste(tpb$source[drop], tpb$relation[drop])]
+  if (length(orphaned))
+    stop("Row(s) ", paste(orphaned, collapse = ", "),
+         " take their commitment from a row marked for removal", call. = FALSE)
+  tpb[kept, , drop = FALSE]
+}
+
+if (length(args) && args[1] == "remove") {
+  if (!length(file_arg)) stop("Name the removals file with --file=", call. = FALSE)
+  rx <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8",
+                        colClasses = "character")
+  rx$row <- as.integer(rx$row)
+  new <- remove_rows(tpb, rx)
+  utils::write.csv(new, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  cat("Removed", nrow(tpb) - nrow(new), "rows from", path, "which now has", nrow(new), "rows\n")
+  quit(save = "no", status = 0)
+}
+
 cx <- utils::read.csv(corrections_path, na.strings = "",
                       encoding = "UTF-8", colClasses = c(row = "integer", old = "character",
                                                          new = "character"))
-numeric_columns <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
 
 apply_corrections <- function(tpb, cx) {
   original_relation <- tpb$relation
@@ -95,7 +146,7 @@ headline <- function(d) {
 }
 
 if (!length(args) || !args[1] %in% c("preview", "apply"))
-  stop("Use 'apply', or 'preview' with an optional group letter, and optionally --file=", call. = FALSE)
+  stop("Use 'apply', 'remove', or 'preview' with an optional group letter, and optionally --file=", call. = FALSE)
 if (args[1] == "preview") {
   suppressMessages(pkgload::load_all(".", quiet = TRUE))
   if (length(args) > 1L) cx <- cx[startsWith(cx$group, paste0(args[2], ".")), , drop = FALSE]
