@@ -37,6 +37,13 @@ jobs:
       # and reports "Unable to verify current time" when it does not answer.
       # File timestamps are still compared with the runner's own clock.
       _R_CHECK_SYSTEM_CLOCK_: false
+      # The R 4.1 job stops while pak sets up, right after pak lists its
+      # repositories, with no error in the log. The only visible difference
+      # from the jobs that pass is that the Bioconductor release paired with
+      # R 4.1 (3.14) no longer answers. qtpR needs nothing from Bioconductor,
+      # so pak is told to leave it out on that job. This is an attempt, not a
+      # diagnosis: if the job still fails there, the cause is elsewhere.
+      PKG_USE_BIOCONDUCTOR: ${{ matrix.config.r == '4.1' && 'false' || 'true' }}
 
     steps:
       - uses: actions/checkout@v5
