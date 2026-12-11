@@ -1,0 +1,13 @@
+row,source_id,relation,year,estimate,se,basis
+1,DownsHausenblas2005,Int_to_Beh,2005,0.450780571280258,0.00459183673469383,"Downs & Hausenblas (2005): checked against the paper in the first round (issue #8); its confidence intervals are computed on the r scale, so the SE taken from them is already on the r scale."
+2,DownsHausenblas2005,PBC_to_Beh,2005,0.247092907252396,0.00510204081632654,"Downs & Hausenblas (2005): checked against the paper in the first round (issue #8); its confidence intervals are computed on the r scale, so the SE taken from them is already on the r scale."
+3,DownsHausenblas2005,PBC_to_Int,2005,0.410364677328798,0.00408163265306123,"Downs & Hausenblas (2005): checked against the paper in the first round (issue #8); its confidence intervals are computed on the r scale, so the SE taken from them is already on the r scale."
+4,DownsHausenblas2005,Att_to_Int,2005,0.471731968564972,0.00408163265306123,"Downs & Hausenblas (2005): checked against the paper in the first round (issue #8); its confidence intervals are computed on the r scale, so the SE taken from them is already on the r scale."
+5,DownsHausenblas2005,SN_to_Int,2005,0.282945147243684,0.00510204081632654,"Downs & Hausenblas (2005): checked against the paper in the first round (issue #8); its confidence intervals are computed on the r scale, so the SE taken from them is already on the r scale."
+6,Hausenblas1997,Int_to_Beh,1997,0.478544499492619,0.023247,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).
+7,Hausenblas1997,Att_to_Int,1997,0.520759202022183,0.015877,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).
+8,Hausenblas1997,SN_to_Int,1997,0.269629925519971,0.029576,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).
+9,Hausenblas1997,PBC_to_Int,1997,0.436383882787984,0.015841,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).
+10,Hausenblas1997,PBC_to_Beh,1997,0.450780571280258,0.018144,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).
+11,Hausenblas1997,Att_to_Beh,1997,0.387232484355092,0.027049,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).
+12,Hausenblas1997,SN_to_Beh,1997,0.0896376994958906,0.042699,Hausenblas et al. (1997): the SE was converted from the Hedges' g scale to the r scale in the first round of corrections (issue #8).

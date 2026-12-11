@@ -14,6 +14,10 @@
 #
 #   Rscript tools/apply-tpb-corrections.R preview --file=data-raw/tpb-corrections-2.csv
 #
+# data-raw/tpb-corrections-3.csv (the merge of two labels, 2026-12-11) is
+# applied the same way, after the second round's removals: its row numbers
+# are those of the sheet at that point.
+#
 # A round can also remove rows whose statistic does not fit the dataset and
 # for which the source prints no replacement. Those are listed, with every
 # stored value so that a row can be put back, in a removals file:
@@ -25,11 +29,19 @@
 # stops unless every listed row still holds exactly the values recorded and
 # no remaining row takes its commitment from a removed one.
 #
+# The converted rows whose SE conversion has been checked are listed in
+# data-raw/tpb-se-checked.csv. This step marks them in a `se_checked` column,
+# which stops qtp()'s reminder to check them. It is the last step, because
+# the earlier files describe the sheet without that column:
+#
+#   Rscript tools/apply-tpb-corrections.R checked --file=data-raw/tpb-se-checked.csv
+#
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
-# value of each listed row. So no step runs twice on the same data, and the
-# second round's removals stop unless both rounds of corrections have been
-# applied. The order of the two correction rounds is not enforced: applied
+# value of each listed row. So no correction or removal runs twice on the
+# same data, and the second round's removals stop unless both rounds of
+# corrections have been applied. (The checked step can be repeated: it sets
+# the same marks again.) The order of the two correction rounds is not enforced: applied
 # in either order they give the same sheet (checked on 2026-12-11).
 #
 # Every row of the corrections file must be marked "accept" or "reject"
@@ -49,8 +61,8 @@
 #   tpb-original.csv, the data before any correction, and need no change;
 # * note that tools/prepare-data.R rebuilds tpb.csv from the original
 #   analysis table and so undoes the corrections: rerun this script after it,
-#   once per round and in order (apply the first round, apply the second,
-#   then the second round's removals).
+#   once per round (apply the first round and the second, then the second
+#   round's removals, then the third round, then the checked rows).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
@@ -91,6 +103,27 @@ remove_rows <- function(tpb, rx) {
     stop("Row(s) ", paste(orphaned, collapse = ", "),
          " take their commitment from a row marked for removal", call. = FALSE)
   tpb[kept, , drop = FALSE]
+}
+
+if (length(args) && args[1] == "checked") {
+  if (!length(file_arg)) stop("Name the file of checked rows with --file=", call. = FALSE)
+  ck <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
+  ck$row <- as.integer(ck$row)
+  if (anyNA(ck$row) || anyDuplicated(ck$row) || any(ck$row < 1L | ck$row > nrow(tpb)))
+    stop("The file of checked rows lists a row twice or a row the data do not have", call. = FALSE)
+  for (i in seq_len(nrow(ck))) {
+    r <- ck$row[i]
+    same <- identical(tpb$source_id[r], ck$source_id[i]) && identical(tpb$relation[r], ck$relation[i]) &&
+      isTRUE(abs(as.numeric(tpb$estimate[r]) - as.numeric(ck$estimate[i])) <= 1e-9) &&
+      isTRUE(abs(as.numeric(tpb$se[r]) - as.numeric(ck$se[i])) <= 1e-9)
+    if (!same) stop("Row ", r, " is not the ", ck$source_id[i], " ", ck$relation[i],
+                    " row with the estimate and SE that were checked", call. = FALSE)
+  }
+  tpb$se_checked <- NA_character_
+  tpb$se_checked[ck$row] <- "TRUE"
+  utils::write.csv(tpb, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  cat("Marked", nrow(ck), "rows as checked in", path, "\n")
+  quit(save = "no", status = 0)
 }
 
 if (length(args) && args[1] == "remove") {
@@ -150,7 +183,7 @@ headline <- function(d) {
 }
 
 if (!length(args) || !args[1] %in% c("preview", "apply"))
-  stop("Use 'apply', 'remove', or 'preview' with an optional group letter, and optionally --file=", call. = FALSE)
+  stop("Use 'apply', 'remove', 'checked', or 'preview' with an optional group letter, and optionally --file=", call. = FALSE)
 if (args[1] == "preview") {
   suppressMessages(pkgload::load_all(".", quiet = TRUE))
   if (length(args) > 1L) cx <- cx[startsWith(cx$group, paste0(args[2], ".")), , drop = FALSE]

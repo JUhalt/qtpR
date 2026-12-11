@@ -1,11 +1,9 @@
 # Draws the benchmark design on the TPB data: tpb-benchmark.png
 #
-# NEEDS REVISION BEFORE USE. This script was written against tpb.csv as it was before
-# the second round of corrections (tools/data-corrections-2.md), which was applied on
-# 2026-12-11 and changed several plotted rows. Its checks of the caption's claims
-# (stopifnot) describe the earlier data, so the script now stops at the first of them,
-# and the caption's sentence about proposed corrections is out of date. The figure
-# is not in the README or in man/figures.
+# Written for tpb.csv as corrected on 2026-12-11 (NEWS.md). The caption makes
+# claims about particular rows; each is checked below with stopifnot(), so the
+# script stops instead of drawing a caption that the data no longer support.
+# After a change to tpb.csv, read the failing check and revise the caption.
 #
 # For each relation the founding meta-analysis sets the commitment delta, which
 # then stays fixed. Under qtp()'s default holdout = "source" the founding source
@@ -141,8 +139,10 @@ stopifnot(nrow(preq_miss) == sum(per_relation$scored) - sum(per_relation$preq_in
 # DerSimonian-Laird tau outside its Q-profile CI, REML for comparison, and the
 # row that moves tau most when left out (tau_influential_row).
 tt <- ck$tau[match(names(panels), ck$tau$relation), ]
-stopifnot(identical(tt$relation, names(panels)), max(abs(tt$tau_DL - per_relation$tau)) < 1e-12,
-          all(tt$dl_outside_ci))
+stopifnot(identical(tt$relation, names(panels)), max(abs(tt$tau_DL - per_relation$tau)) < 1e-12)
+# The panels whose DL tau lies outside its Q-profile CI are named in the caption.
+dl_outside <- tt$relation[tt$dl_outside_ci %in% TRUE]
+stopifnot(length(dl_outside) >= 1L)
 # Coverage too wide (commitment): exactly the two right-hand panels.
 cv <- ck$coverage
 wide <- cv$group[cv$forecaster == "commitment" & cv$group %in% names(panels) & cv$verdict %in% "too wide"]
@@ -161,29 +161,21 @@ rescore_with <- function(tau_new) {
 }
 reml <- rescore_with(tt$tau_REML)
 # TopaMoriano2010 (r = -0.24 in PBC_to_Int; SE from a CI printed to two
-# decimals) is the most influential row in all four relations, and
-# qtp_check() flags its PBC_to_Int row as sign-suspect.
-stopifnot(all(tt$loo_row == "TopaMoriano2010 2010"))
+# decimals) is the most influential row in the two panels the caption
+# discusses, and qtp_check() flags its PBC_to_Int row as sign-suspect.
+stopifnot(all(tt$loo_row[tt$relation %in% c("Att_to_Int", "PBC_to_Int")] == "TopaMoriano2010 2010"))
+# Each relation rescored with its own leave-one-out tau (the row in loo_row left out).
 loo <- rescore_with(tt$loo_min)
 q_share <- stats::setNames(tt$q_share, tt$relation)
 sg <- ck$sign
 stopifnot(any(sg$source_id == "TopaMoriano2010" & sg$relation == "PBC_to_Int" & sg$sign_suspect),
-          any(sg$source_id == "Li2019" & sg$relation == "Int_to_Beh" & sg$sign_suspect),
-          !any(sg$relation %in% names(panels) & sg$sign_suspect &
-                 !sg$source_id %in% c("TopaMoriano2010", "Li2019")),
+          !any(sg$relation %in% names(panels) & sg$sign_suspect %in% TRUE &
+                 !sg$source_id %in% "TopaMoriano2010"),
           q_share[["PBC_to_Int"]] > .5, q_share[["Att_to_Int"]] > .5,
           !any(loo$topa_inside[loo$relation %in% c("Att_to_Int", "PBC_to_Int")]))
 
 # ---------------------------------------------------------------- annotated rows
-# Values under re-check (flagged for re-extraction; the data are not changed
-# here) and the row that sets most of tau in two panels.
-recheck <- d[(d$source_id == "Li2019" & d$relation == "Int_to_Beh" & d$estimate < 0) |
-             (d$source_id == "Ouellette1998" & d$relation == "PBC_to_Int"), ]
-stopifnot(nrow(recheck) == 3L)
-li_other <- d$estimate[d$source_id == "Li2019" & d$relation == "Int_to_Beh" & d$estimate >= 0]
-stopifnot(length(li_other) == 1L)
-li <- recheck[recheck$source_id == "Li2019", ]
-ou <- recheck[recheck$source_id == "Ouellette1998", ]
+# The row that sets most of tau in two panels.
 topa_att <- d[d$source_id == "TopaMoriano2010" & d$relation == "Att_to_Int", ]
 topa_pbc <- d[d$source_id == "TopaMoriano2010" & d$relation == "PBC_to_Int", ]
 stopifnot(nrow(topa_att) == 1L, nrow(topa_pbc) == 1L, topa_pbc$estimate < 0,
@@ -191,25 +183,22 @@ stopifnot(nrow(topa_att) == 1L, nrow(topa_pbc) == 1L, topa_pbc$estimate < 0,
 
 x_lim <- c(1984, 2027)
 y_lim <- c(-1.1, 1.62)
-# Note placement: the Ouellette note sits left of the band in its panel (the
-# only free space beside those rows); the Topa notes sit under their points,
-# below the pale bars (the PBC one left-aligned at the point, in lines short
-# enough to end before 2027 at 7 in wide).
+# Note placement: the notes sit under their points, below the pale bars (the
+# perceived-control one left-aligned at the point, in lines short enough to
+# end before 2027 at 7 in wide).
 notes <- data.frame(
-  panel = factor(panels[c("Int_to_Beh", "PBC_to_Int", "Att_to_Int", "PBC_to_Int")], levels = panels),
-  x = c(li$x - .9, x_lim[1] + .4, topa_att$x, topa_pbc$x - .3),
-  y = c(li$estimate, mean(ou$estimate), topa_att$estimate - .2, topa_pbc$estimate - .13),
-  hjust = c(1, 0, .5, 0), vjust = c(.5, .5, 1, 1),
-  label = c(sprintf("%s: under re-check,\nsign flagged (its other row: %.2f)", li$source, li_other),
-            sprintf("%s:\nunder re-check\n(no SE)", sub(" & ", " &\n", ou$source[1L], fixed = TRUE)),
-            sprintf("%s:\nsets most of this panel's \u03c4", topa_att$source),
+  panel = factor(panels[c("Att_to_Int", "PBC_to_Int")], levels = panels),
+  x = c(topa_att$x, topa_pbc$x - .3),
+  y = c(topa_att$estimate - .2, topa_pbc$estimate - .13),
+  hjust = c(.5, 0), vjust = c(1, 1),
+  label = c(sprintf("%s:\nsets most of this panel's \u03c4", topa_att$source),
             sprintf("%s:\nsign flagged; sets most\nof this panel's \u03c4", topa_pbc$source)))
 leaders <- data.frame(
-  panel = factor(panels[c("Att_to_Int", "PBC_to_Int", "PBC_to_Int")], levels = panels),
-  x    = c(topa_att$x, topa_pbc$x, x_lim[1] + 11.3),
-  xend = c(topa_att$x, topa_pbc$x, min(ou$x) - .5),
-  y    = c(topa_att$estimate - .05, topa_pbc$estimate - .04, mean(ou$estimate)),
-  yend = c(topa_att$estimate - .18, topa_pbc$estimate - .115, mean(ou$estimate)))
+  panel = factor(panels[c("Att_to_Int", "PBC_to_Int")], levels = panels),
+  x    = c(topa_att$x, topa_pbc$x),
+  xend = c(topa_att$x, topa_pbc$x),
+  y    = c(topa_att$estimate - .05, topa_pbc$estimate - .04),
+  yend = c(topa_att$estimate - .18, topa_pbc$estimate - .115))
 
 # ---------------------------------------------------------------- layout
 band_years <- 2
@@ -255,12 +244,18 @@ point_guide <- guide_legend(ncol = 3, byrow = TRUE, order = 2)
 pct <- function(a, b) sprintf("%.1f%%", 100 * a / b)
 # Non-breaking spaces (\u00a0) keep counts and code together when the caption wraps.
 of <- function(a, b) paste0(a, "\u00a0of\u00a0", b)
-in_order <- function(v) paste0(paste(v[-length(v)], collapse = ", "), " and ", v[length(v)])
+in_order <- function(v) if (length(v) < 2L) paste(v) else
+  paste0(paste(v[-length(v)], collapse = ", "), " and ", v[length(v)])
+short_name <- c(Att_to_Int = "attitude", SN_to_Int = "subjective-norm", Int_to_Beh = "intention\u2013behavior",
+                PBC_to_Int = "perceived-control")
+dl_where <- if (length(dl_outside) == length(panels)) "in all four relations" else
+  sprintf("in the %s panel%s", in_order(short_name[dl_outside]), if (length(dl_outside) == 1L) "" else "s")
 converted <- d$original_metric %in% c("g", "d")
 stopifnot(sum(converted) == 8L, all(tapply(converted, d$relation, sum) == 2L),
           all(d$original_metric[converted] == "g"),
           any(converted & d$role == roles[["founding"]] & d$relation == "PBC_to_Int"))
 number_words <- c("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine")
+count_word <- function(n) if (n == 0L) "None" else if (n <= length(number_words)) number_words[n] else as.character(n)
 ix <- function(rel) match(rel, names(panels))
 caption_paragraphs <- c(
   paste0("Exploratory. \u03c4 (the SD of true correlations across estimates) is estimated from all estimates in each ",
@@ -269,9 +264,9 @@ caption_paragraphs <- c(
          "\u03b4 forecasts well."),
   paste(
     sprintf(paste0("\u03c4 is the DerSimonian-Laird estimate, which qtp_check() flags as outside its Q-profile 95%% CI ",
-                   "in all four relations; REML gives %s in panel order (DL: %s), and with it %s (%s) would be inside ",
+                   "%s; REML gives %s in panel order (DL: %s), and with it %s (%s) would be inside ",
                    "and %d interval%s would pass r\u00a0=\u00a01."),
-            in_order(sprintf("%.3f", tt$tau_REML)), paste(sprintf("%.3f", tt$tau_DL), collapse = ", "),
+            dl_where, in_order(sprintf("%.3f", tt$tau_REML)), paste(sprintf("%.3f", tt$tau_DL), collapse = ", "),
             of(sum(reml$inside), sum(reml$scored)), pct(sum(reml$inside), sum(reml$scored)),
             sum(reml$cross_1), if (sum(reml$cross_1) == 1L) "" else "s"),
     sprintf(paste0("Two estimates from %s, both with very small SEs, dominate the heterogeneity (Cochran's Q). Their ",
@@ -287,13 +282,14 @@ caption_paragraphs <- c(
             of(loo$inside[ix("Att_to_Int")], loo$scored[ix("Att_to_Int")]))),
   sprintf(paste0("With \u03c4 from earlier years only (tau\u00a0=\u00a0\"prequential\"), coverage is %s in panel order: ",
                  "%s pooled (%s), against %s (%s) as plotted. %s of the %d misses have \u03c4\u00a0=\u00a00, %s ",
-                 "because no relation yet had two earlier estimates, so \u03c4 could not be estimated."),
+                 "because no relation yet had two estimates from earlier years, so \u03c4 could not be estimated."),
           in_order(of(per_relation$preq_inside, per_relation$scored)),
           of(sum(per_relation$preq_inside), sum(per_relation$scored)),
           pct(sum(per_relation$preq_inside), sum(per_relation$scored)),
           of(sum(per_relation$inside), sum(per_relation$scored)),
           pct(sum(per_relation$inside), sum(per_relation$scored)),
-          number_words[preq_tau0], nrow(preq_miss), tolower(number_words[preq_none])),
+          count_word(preq_tau0), nrow(preq_miss),
+          if (preq_none == preq_tau0) "all" else tolower(count_word(preq_none))),
   paste(
     paste0("Predictive SD = \u221a(SE\u00b2 + SE(\u03b4)\u00b2 + 2\u03c4\u00b2); \u03c4 enters twice because \u03b4 is ",
            "itself one estimate from a heterogeneous literature. Each panel's PI \u00b1 value is the median half-width."),
@@ -301,7 +297,7 @@ caption_paragraphs <- c(
                    "[-1,\u00a01] (up to %.0f%% for a row), which qtp_check() flags as scale_bounds (R/check.R)."),
             in_order(of(per_relation$cross_1, per_relation$scored)), 100 * max(per_relation$max_mass_outside)),
     sprintf(paste0("Shown: the four relations with the most scored estimates (%d to %d, from %d to %d sources). ",
-                   "Across all %d scored relation labels (some are spelling variants of one relation), %s (%s) are ",
+                   "Across all %d scored relations, %s (%s) are ",
                    "inside, or %s (%s) with prequential \u03c4; the lowest is %s, %s."),
             min(per_relation$scored), max(per_relation$scored), min(per_relation$sources), max(per_relation$sources),
             nrow(ranking), of(sum(ranking$inside), sum(ranking$scored)), pct(sum(ranking$inside), sum(ranking$scored)),
@@ -309,11 +305,9 @@ caption_paragraphs <- c(
             pct(sum(ranking_preq$inside), sum(ranking_preq$scored)),
             plain_relation(lowest$relation), of(lowest$inside, lowest$scored)),
     paste0(number_words[sum(converted)], " plotted estimates (two per panel, including the perceived-control founding ",
-           "value) were converted from Hedges' g. The figure uses the current tpb.csv. A finished re-extraction has ",
-           "proposed corrections to many plotted rows (estimates or SEs) that are not yet applied; the rows marked ",
-           "under re-check are the ones that most affect this figure, and coverage and \u03c4 will change once the ",
-           "corrections are decided. Rows sharing a year are spread rightward by up to 0.8 years. ",
-           "Data: inst/extdata/tpb.csv; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
+           "value) were converted from Hedges' g; the conversion of their SEs has been checked. ",
+           "Rows sharing a year are spread rightward by up to 0.8 years. ",
+           "Data: inst/extdata/tpb.csv as corrected on 2026-12-11; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
 )
 caption_width <- 123
 caption_lines <- unlist(lapply(caption_paragraphs, strwrap, width = caption_width))
@@ -390,7 +384,7 @@ cat("\nqtp_check tau (DL, Q-profile CI, REML, leave-one-out):\n")
 print(tt[c("relation", "tau_DL", "tau_lo", "tau_hi", "tau_REML", "loo_row", "loo_min", "q_share")],
       row.names = FALSE, digits = 4)
 cat("\nRescored with REML tau:\n"); print(reml, row.names = FALSE, digits = 4)
-cat("\nRescored with tau without TopaMoriano2010:\n"); print(loo, row.names = FALSE, digits = 4)
+cat("\nRescored with each relation's leave-one-out tau (loo_row left out):\n"); print(loo, row.names = FALSE, digits = 4)
 cat("\nPrequential misses in the four panels:\n")
 print(preq_miss[c("relation", "source_id", "year", "estimate", "tau", "tau_source")], row.names = FALSE, digits = 4)
 cat(sprintf("\nAll relations: %d labels, %d of %d inside; prequential %d of %d.\n", nrow(ranking),

@@ -84,7 +84,7 @@ Domain reviews (samples only; pooled values in domain_reviews.csv):
 
 **Reviews (step 3).**
 - `estimate` is the z value of the printed uncorrected pooled r.
-- `se` and `tau` are random-effects-equivalent values derived in derivations.md, so `model = random`. None of the eight reviews prints an SE.
+- `se` and `tau` are random-effects-equivalent values derived in derivations.md, so `model = random`, for seven reviews. Notani (1998) is entered as a fixed-effect mean with a blank `tau` (see below). None of the eight reviews prints an SE.
 - `corrected = FALSE` and `kind = review`.
 - `cutoff_year` is the end of the search where one is stated (RW 1992, OW98 1994, AC01 1997, McE11 2010). Otherwise it is the stated or observed latest included study (Sheppard 1986, KH 1986, VdP 1988, Notani 1995).
 - `k` is the number of independent samples in this register for the three per-study checkpoints (34, 42, 63; the printed row counts 87, 47, 98 are in the label). For the list-only reviews it is the printed count (58 groups, 19 outcomes, 45 tests, 48 tests, 237 tests).
@@ -96,7 +96,7 @@ Domain reviews (samples only; pooled values in domain_reviews.csv):
 | VanDenPutte1993 | 1993 | 1988 | .620 | 0.7250 | 0.0456 | 0.3407 | 58 |
 | RandallWolff1994 | 1994 | 1992 | .45 | 0.4847 | 0.0253 | 0.2382 | 63 |
 | OuelletteWood1998 | 1998 | 1994 | .54 | 0.6042 | 0.0645 (approx.) | 0.2729 (approx.) | 19 |
-| Notani1998 | 1998 | 1995 | z .47 | 0.4700 | 0.0228 | 0.1261 | 45 |
+| Notani1998 | 1998 | 1995 | z .47 | 0.4700 | 0.0129 (approx.) | blank (fixed effect) | 45 |
 | ArmitageConner2001 | 2001 | 1997 | .47 | 0.5101 | 0.0320 (approx.) | 0.2083 (approx.) | 48 |
 | McEachan2011 | 2011 | 2010 | not printed (.399 reconstructed) | 0.4227 | 0.0143 | 0.2119 | 237 |
 
@@ -121,10 +121,10 @@ Reference lists: VdP 113 entries, 35 matched; OW98 60, 12 matched; Notani 36 art
 
 ## What is derived rather than printed
 
-- tpb-ib-reviews.csv `se` and `tau` (all eight rows). They come from printed SDs, variances, chi2/Q, credibility limits or intervals, using the Hunter-Schmidt and Hedges-Olkin relations in derivations.md.
+- tpb-ib-reviews.csv `se` (all eight rows) and `tau` (seven rows). They come from printed SDs, variances, chi2/Q, credibility limits or intervals, using the Hunter-Schmidt and Hedges-Olkin relations in derivations.md.
 - OW98 and AC01 `se`/`tau` are approximate. Neither review prints N, so the mean N of the matched member samples is used as an equal-n proxy (219 and 174). derivations.md gives values for other proxies (n = 100 to 300: SE .055-.096 for OW98 and .024-.043 for AC01).
 - The McE11 `estimate` is reconstructed. Its overall uncorrected r is in a supplementary table that was not available. The N-weighted mean of the six Table 2 behavior-type r_c values is .399; the same weighting of the type rho values reproduces the printed overall rho .43. tau scales the printed SD_rho .19 by r_c/rho.
-- Notani's interval .17-.77 is read as +/- 1.96 SD of study z, not as a confidence interval.
+- Notani's printed interval .17-.77 is not used. It equals z +/- 1.96/sqrt(k - 3), which depends on the number of tests alone, so it gives neither an SE nor a tau. The row is entered as a fixed-effect mean (`model = fixed`, blank `tau`) with an approximate SE: 1/sqrt(k(n - 3)) at the median n of 136, which is .0129 (n = 100 to 300: .0151 to .0086). Until 2026-12-11 the interval was read as +/- 1.96 SD of the study z values, which gave se .0228 and tau .126; derivations.md has the details.
 - VdP's s.d. .214 and population variance .044 are read on the r scale. This gives tau_z .341 and SE_z .046. The synthesis table's ~.21/.029 are the same numbers before the z conversion.
 - Canonical r and N for 15 discrepant samples follow the rule above, not the primary papers.
 - Domain classifications and the BI/BE coding for Sheppard/RW-absent samples were coded here.
@@ -133,7 +133,7 @@ Reference lists: VdP 113 entries, 35 matched; OW98 60, 12 matched; Notani 36 art
 
 1. **Estimand drift in the future sets.** Every sample after 1992 comes from a domain review: condom use (to 1996), screening (to 2006), organic food (2002-2016) and physical activity with disability (1986, 2004-2010). Randall & Wolff and every later checkpoint therefore have no broad-TRA samples to forecast. For Sheppard, KH and VdP only 12-15 broad-TRA samples (1987-1992) lie after the cutoff. A forecast test of the broad checkpoints is mostly scored on domain-specific samples. Use the `source_set` or `domain` moderators for `by =` strata, or restrict the data, and say so.
 2. **Sparse membership for list-only reviews.** The register contains only samples printed in the seven per-study tables. McE11, AC01, Notani and OW98 each list 36-208 references, but only 5-14 of their papers are in the register. Many register samples dated before their cutoffs are therefore status "missed" (e.g. 116 for McE11, 99 for AC01). Most fall outside those reviews' scope (health behaviors, prospective TPB tests, habit studies, PBC-measuring studies), so their missed counts reflect scope, not omission.
-3. **Derived SEs.** k counts rows, not independent samples, in Sheppard and RW. The SEs follow each review's own analysis (87 and 98 rows); with the register's 34 and 63 samples the Sheppard SE would rise from .031 to .049. OW98 and AC01 are approximate (item above). KH tau uses the printed SD .21; the chi2-derived SD gives tau .271 instead of .266.
+3. **Derived SEs.** k counts rows, not independent samples, in Sheppard and RW. The SEs follow each review's own analysis (87 and 98 rows); with the register's 34 and 63 samples the Sheppard SE would rise from .031 to .049. OW98, AC01 and Notani are approximate (items above). KH tau uses the printed SD .21; the chi2-derived SD gives tau .271 instead of .266.
 4. **Cutoffs inferred.**
    - Sheppard 1986 depends on the 1968 -> 1986 correction (otherwise 1985).
    - VdP gives 1988 (abstract) and 1989 (method).

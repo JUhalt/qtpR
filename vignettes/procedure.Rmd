@@ -145,7 +145,7 @@ cbind(reviews[c("review_id", "year", "cutoff_year", "estimate", "se", "tau", "k"
 r_range <- round(tanh(range(reviews$estimate)), 2)
 ```
 
-The estimates are on the Fisher z scale; `tanh()` turns them back into correlations of `r num(r_range[1], 2)` to `r num(r_range[2], 2)`. None of the eight reviews prints a standard error. The SEs and taus here were derived from what each review does print, and two of them are approximate (`derivations.md` in `system.file("extdata", "tpb-ib", package = "qtpR")`, which also documents the sources, coding rules and known problems of the example). Four reviews state when their search ended; for the other four the cutoff is the year of the latest included study.
+The estimates are on the Fisher z scale; `tanh()` turns them back into correlations of `r num(r_range[1], 2)` to `r num(r_range[2], 2)`. None of the eight reviews prints a standard error. The SEs and taus here were derived from what each review does print, and three of the SEs are approximate. One review (Notani, 1998) is entered as a fixed-effect mean with a blank tau, because it prints nothing that measures the spread of its studies (`derivations.md` in `system.file("extdata", "tpb-ib", package = "qtpR")`, which also documents the sources, coding rules and known problems of the example). Four reviews state when their search ended; for the other four the cutoff is the year of the latest included study.
 
 When a commitment forecasts a new sample, qtpR adds the sample's own sampling error and the heterogeneity between samples to the commitment's stated uncertainty. A commitment is therefore not penalized for variation between samples that no commitment could remove.
 

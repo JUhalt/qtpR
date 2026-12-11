@@ -17,7 +17,7 @@ Hedges-Olkin fixed-effect reviews that print Q but no N or interval (Ouellette &
 
 - v = 1/(n-bar - 3); tau_z^2 = v (Q/df - 1); SE_z = sqrt(v Q/df / k) = sqrt((v + tau_z^2) / k)
 
-model = "random" for all eight rows: the se and tau are random-effects-equivalent values derived here, not SEs printed by the reviews (none of the eight prints an SE).
+model = "random" for seven rows: their se and tau are random-effects-equivalent values derived here. Notani (1998) is model = "fixed" with a blank tau, because nothing it prints measures the spread of its studies. None of the eight reviews prints an SE.
 
 ## Sheppard1988
 
@@ -103,18 +103,22 @@ The review is a fixed-effect (n - 3 weighted) z-average and prints neither N nor
 
 ## Notani1998
 
-reviews.csv: estimate 0.470000, se 0.022817, tau 0.126134, k 45, year 1998, cutoff_year 1995
+reviews.csv: estimate 0.470000, se 0.012926, tau blank, k 45, year 1998, cutoff_year 1995
 
 Inputs (Table 2, journal p. 259, BI-B): mean weighted z = .47 (Fisher z, inverse-variance weights), printed "95% confidence interval" .17-.77 on the z scale, k = 45 tests; mean observed r = .41 (weighting not stated); median sample size 136 (Table 5 note). N not printed; no heterogeneity statistic for BI-B.
 
-Reading of the interval: a sampling CI with k = 45 and n of about 136 would be about +/- .03 wide, not +/- .30. Every Table 2 interval is similarly wide, and the Discussion (journal p. 262) reads them as variation across studies. So the interval is taken as mean +/- 1.96 SD of the study z values (a credibility-type spread including sampling error).
+Reading of the interval: it equals .47 +/- 1.96/sqrt(k - 3) = .47 +/- 0.302. A re-extraction of the paper on 2026-12-11 found the same rule in 9 of the 10 relations of Table 2. The interval therefore depends on the number of tests alone. It is not a confidence interval of the mean (which would be about +/- .03 wide with k = 45 and n of about 136), and it does not measure the spread of the studies. It gives no SE and no tau.
 
-- SD_z = (.77 - .17)/3.92 = 0.153064
+The review is an inverse-variance weighted z-average, so the row is entered as a fixed-effect mean: model = "fixed", tau blank. qtp_reviews() then adds the heterogeneity it estimates from the samples to the commitment's uncertainty.
+
 - sampling variance at the median n: 1/(136 - 3) = 0.007519
-- tau_z = sqrt(SD_z^2 - 1/(n - 3)) = 0.126134
-- SE_z = SD_z / sqrt(45) = 0.022817
+- SE_z = sqrt(1/(n - 3) / 45) = 1/sqrt(45 x 133) = 0.012926
+- This value is approximate: N is not printed, and the median n stands in for all 45 tests. Sensitivity to the proxy:
+  - n = 100: SE 0.0151
+  - n = 200: SE 0.0106
+  - n = 300: SE 0.0086
 - estimate = .47 (already on the z scale; tanh(.47) = 0.438). The alternative printed mean observed r = .41 gives z = 0.4356.
-- If the interval were a true 95% CI, SE_z would be 0.1531; that reading is implausible.
+- Until 2026-12-11 this row read the interval as mean +/- 1.96 SD of the study z values and derived se 0.022817 and tau 0.126134 from it (model "random"). Because the interval is a function of k, those two values were functions of k and the median n, not of the studies.
 - k = 45 as printed (tests; 36 articles).
 - cutoff_year 1995: no search date; latest included study is Sahni (1995).
 

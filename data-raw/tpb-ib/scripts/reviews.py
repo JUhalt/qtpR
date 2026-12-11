@@ -212,24 +212,27 @@ nb_ac = fe_review('ArmitageConner2001', 0.47, 48, 396.0, 47, 2001, 1997,
 
 # Notani 1998 -----------------------------------------------------------------------------
 zbar, lo, hi, k, nmed = 0.47, 0.17, 0.77, 45, 136
-sd_z = (hi - lo) / 2 / 1.959964
 v_med = 1 / (nmed - 3)
-tau = math.sqrt(max(sd_z ** 2 - v_med, 0))
-se = sd_z / math.sqrt(k)
-reviews.append(OrderedDict(review_id='Notani1998', relation=REL, year=1998, cutoff_year=1995, estimate=zbar, se=se, tau=tau,
-                           k=45, model='random', kind='review', corrected='FALSE', metric='fisher_z',
+se = math.sqrt(v_med / k)          # fixed-effect SE at the median n (approximate); no tau is derivable
+sd_old = (hi - lo) / 2 / 1.959964  # the reading used until 2026-12-11, kept for the record below
+reviews.append(OrderedDict(review_id='Notani1998', relation=REL, year=1998, cutoff_year=1995, estimate=zbar, se=se, tau=None,
+                           k=45, model='fixed', kind='review', corrected='FALSE', metric='fisher_z',
                            label='Notani (1998) J Consumer Psychol 7:247-271, Table 2 p.259: inverse-variance weighted mean z=.47 for BI-B, "95% CI" .17-.77, k=45 tests (mean observed r .41); median n 136. '
-                                 'The interval is read as +/-1.96 SD of study z (it is far too wide for a CI with k=45); SE/tau derived. Membership paper level. No search date; cutoff = latest included study 1995.'))
+                                 'The printed interval equals z +/- 1.96/sqrt(k-3), which depends on k alone, so it gives neither an SE nor a tau. Entered as a fixed-effect mean: SE approximate, 1/sqrt(k(n-3)) at the median n (see derivations.md); tau blank. Membership paper level. No search date; cutoff = latest included study 1995.'))
 DER.append(('Notani1998', f"""Inputs (Table 2, journal p. 259, BI-B): mean weighted z = .47 (Fisher z, inverse-variance weights), printed "95% confidence interval" .17-.77 on the z scale, k = 45 tests; mean observed r = .41 (weighting not stated); median sample size 136 (Table 5 note). N not printed; no heterogeneity statistic for BI-B.
 
-Reading of the interval: a sampling CI with k = 45 and n of about 136 would be about +/- .03 wide, not +/- .30. Every Table 2 interval is similarly wide, and the Discussion (journal p. 262) reads them as variation across studies. So the interval is taken as mean +/- 1.96 SD of the study z values (a credibility-type spread including sampling error).
+Reading of the interval: it equals .47 +/- 1.96/sqrt(k - 3) = .47 +/- {1.959964 / math.sqrt(k - 3):.3f}. A re-extraction of the paper on 2026-12-11 found the same rule in 9 of the 10 relations of Table 2. The interval therefore depends on the number of tests alone. It is not a confidence interval of the mean (which would be about +/- .03 wide with k = 45 and n of about 136), and it does not measure the spread of the studies. It gives no SE and no tau.
 
-- SD_z = (.77 - .17)/3.92 = {sd_z:.6f}
+The review is an inverse-variance weighted z-average, so the row is entered as a fixed-effect mean: model = "fixed", tau blank. qtp_reviews() then adds the heterogeneity it estimates from the samples to the commitment's uncertainty.
+
 - sampling variance at the median n: 1/(136 - 3) = {v_med:.6f}
-- tau_z = sqrt(SD_z^2 - 1/(n - 3)) = {tau:.6f}
-- SE_z = SD_z / sqrt(45) = {se:.6f}
+- SE_z = sqrt(1/(n - 3) / 45) = 1/sqrt(45 x 133) = {se:.6f}
+- This value is approximate: N is not printed, and the median n stands in for all 45 tests. Sensitivity to the proxy:
+  - n = 100: SE {math.sqrt(1 / 97 / k):.4f}
+  - n = 200: SE {math.sqrt(1 / 197 / k):.4f}
+  - n = 300: SE {math.sqrt(1 / 297 / k):.4f}
 - estimate = .47 (already on the z scale; tanh(.47) = {math.tanh(zbar):.3f}). The alternative printed mean observed r = .41 gives z = {z(0.41):.4f}.
-- If the interval were a true 95% CI, SE_z would be {sd_z:.4f}; that reading is implausible.
+- Until 2026-12-11 this row read the interval as mean +/- 1.96 SD of the study z values and derived se {sd_old / math.sqrt(k):.6f} and tau {math.sqrt(max(sd_old ** 2 - v_med, 0)):.6f} from it (model "random"). Because the interval is a function of k, those two values were functions of k and the median n, not of the studies.
 - k = 45 as printed (tests; 36 articles).
 - cutoff_year 1995: no search date; latest included study is Sahni (1995).
 """))
@@ -274,7 +277,8 @@ DER.append(('McEachan2011', f"""Inputs: Table 1 (p. 11) prints only the artefact
 
 for rv in reviews:
     for c in ('estimate', 'se', 'tau'):
-        rv[c] = round(rv[c], 6)
+        if rv[c] is not None:          # Notani (1998) has no tau
+            rv[c] = round(rv[c], 6)
 
 # ------------------------------------------------------------------ domain reviews (not checkpoints)
 rows_all = load()
@@ -445,12 +449,12 @@ Hedges-Olkin fixed-effect reviews that print Q but no N or interval (Ouellette &
 
 - v = 1/(n-bar - 3); tau_z^2 = v (Q/df - 1); SE_z = sqrt(v Q/df / k) = sqrt((v + tau_z^2) / k)
 
-model = "random" for all eight rows: the se and tau are random-effects-equivalent values derived here, not SEs printed by the reviews (none of the eight prints an SE).
+model = "random" for seven rows: their se and tau are random-effects-equivalent values derived here. Notani (1998) is model = "fixed" with a blank tau, because nothing it prints measures the spread of its studies. None of the eight reviews prints an SE.
 
 """)
     for rid in order:
         rv = next(x for x in reviews if x['review_id'] == rid)
-        f.write(f"## {rid}\n\nreviews.csv: estimate {rv['estimate']:.6f}, se {rv['se']:.6f}, tau {rv['tau']:.6f}, k {rv['k']}, year {rv['year']}, cutoff_year {rv['cutoff_year']}\n\n")
+        f.write(f"## {rid}\n\nreviews.csv: estimate {rv['estimate']:.6f}, se {rv['se']:.6f}, tau {'blank' if rv['tau'] is None else format(rv['tau'], '.6f')}, k {rv['k']}, year {rv['year']}, cutoff_year {rv['cutoff_year']}\n\n")
         f.write(dd_[rid].strip() + '\n\n')
     f.write("""## Domain reviews (domain_reviews.csv; not checkpoints)
 

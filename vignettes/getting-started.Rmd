@@ -25,13 +25,16 @@ fit <- qtp(tpb, commitment = "provided")
 fit
 ```
 
-Of 494 rows, 355 count as tests of a commitment, and 322 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
+Of 494 rows, 357 count as tests of a commitment, and 324 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
 - **No commitment.** Four rows have a blank `delta` and are not scored.
 - **Retrodictions.** Rows published before their commitment can't test it.
+- **No score.** Some included rows lack an estimate or SE.
 - **Thin relations.** Many relations are scored on only one later source.
-- **Converted effects.** Nine of the scored effects were converted from Hedges' *g*. The warning asks you to confirm that their SEs were converted too.
 - **Repeated sources.** Some sources contribute several rows to one relation.
+- **Misleading Bayes factors.** A few scored rows favor the commitment although their estimate is closer to zero.
+
+Twelve rows were converted from Hedges' *g*. `qtp()` would ask you to confirm that their SEs were converted too. Those SEs have been checked, and the rows carry `se_checked = TRUE`, so the reminder does not appear here.
 
 `qtp_diagnostics()` gives the details per relation:
 

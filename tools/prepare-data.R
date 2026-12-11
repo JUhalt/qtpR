@@ -1,6 +1,8 @@
 # Run from the repository root with the manuscript Data directory as the argument.
-# Rebuilding tpb.csv undoes the accepted corrections of issue #8: afterwards, rerun
-# tools/apply-tpb-corrections.R.
+# Rebuilding tpb.csv undoes every accepted correction. Afterwards, rerun the five
+# steps listed at the top of tools/apply-tpb-corrections.R: the first round, the
+# second round, its removals, the third file (label merge) and the checked rows.
+# Run in that order they reproduce the shipped tpb.csv exactly (checked 2026-12-11).
 d <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(d) == 1L)
 out <- file.path("inst", "extdata")
