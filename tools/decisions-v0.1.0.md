@@ -14,6 +14,7 @@
 - **#8:** the corrections were checked a second time, independently, against the PDFs. All six groups were accepted on 2026-12-11 and applied (`tools/data-corrections-8.md`).
 - **Decided 2026-12-11:**
   - D1: the repository stays private until the project is accurate: the checks of the data against the original papers, the maintainer's own use of the package, and the simulation studies that show which criteria make sense.
+  - `AUDIT.md` was reread and revised (dated preamble, corrected-data figures, a status table, and a plainer description of the source materials). Before going public, note that earlier versions stay in the git history, which the frozen sim2 tags depend on, and check whether GitHub still shows the commit from before the 2026-12-05 history rewrite.
   - D11: no Zenodo. The maintainer's other packages do not use it; a tagged release and `citation("qtpR")` are enough.
   - D2: DESCRIPTION uses the same personal address as the maintainer's other packages.
 - **Waiting on the maintainer:**
