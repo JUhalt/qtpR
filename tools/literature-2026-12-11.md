@@ -1,5 +1,7 @@
 # Literature check (2026-12-11): classifying trajectories, novelty, founding estimates
 
+A later check, on a priori precision as a rule for when a benchmark is established, is in [literature-app-2026-12-11.md](literature-app-2026-12-11.md).
+
 Four questions came up while designing the establishment/evaluation split and the figures of trajectory types:
 
 1. Does Trafimow's work offer a way to classify research programs?
