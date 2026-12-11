@@ -30,7 +30,7 @@ checkpoint_values <- function(x, ids, label, positive = FALSE) {
 #' checkpoints and understates the precision of their difference. The
 #' formulas assume one independent estimate per sample ID and fixed weights.
 #'
-#' `qtp_checkpoint()` is the low-level calculator for two lists of sample
+#' `qtp_overlap()` is the low-level calculator for two lists of sample
 #' IDs. With a samples sheet and a reviews sheet, [qtp_reviews()] scores
 #' every review on the samples it did not pool, and [qtp_progress()]
 #' computes the same overlap counts and the covariance of each pair of
@@ -54,11 +54,11 @@ checkpoint_values <- function(x, ids, label, positive = FALSE) {
 #' @examples
 #' earlier <- paste0("s", 1:6)
 #' later <- paste0("s", c(1, 3, 4, 5, 7:10))
-#' qtp_checkpoint(earlier, later)$first_seen
+#' qtp_overlap(earlier, later)$first_seen
 #' v <- setNames(rep(.04, 10), paste0("s", 1:10))
-#' qtp_checkpoint(earlier, later, variances = v)$sampling
+#' qtp_overlap(earlier, later, variances = v)$sampling
 #' @export
-qtp_checkpoint <- function(previous, current, history = previous, effects = NULL,
+qtp_overlap <- function(previous, current, history = previous, effects = NULL,
                            variances = NULL, previous_weights = NULL, current_weights = NULL) {
   previous <- checkpoint_ids(previous, "previous")
   current <- checkpoint_ids(current, "current")
@@ -107,7 +107,7 @@ qtp_checkpoint <- function(previous, current, history = previous, effects = NULL
 #'
 #' Scores two fixed commitments on exactly the same observations, which
 #' should be samples collected after both commitments were fixed. Positive
-#' gains favour the revision. `log_score_gain` uses the predictive
+#' gains favor the revision. `log_score_gain` uses the predictive
 #' distributions of [qtp_accuracy()], including the commitments'
 #' uncertainty and between-study heterogeneity; with `tau = 0` and
 #' `delta_se = 0` it equals `log_lr_revised_vs_predecessor`. Summing gains
@@ -120,7 +120,7 @@ qtp_checkpoint <- function(previous, current, history = previous, effects = NULL
 #' such as meta-analyses. See [qtp_progress()] for unconditional tests of
 #' estimated checkpoints.
 #'
-#' @inheritParams qtp_score
+#' @inheritParams qtp_hq
 #' @param predecessor,revised The two commitments (scalars or aligned
 #'   vectors).
 #' @param predecessor_se,revised_se Their uncertainties (SDs).
@@ -142,8 +142,8 @@ qtp_checkpoint <- function(previous, current, history = previous, effects = NULL
 qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, revised_se = 0,
                         tau = 0, cluster = NULL) {
   if (!is.numeric(estimate) || !length(estimate)) stop("Supply numeric estimates", call. = FALSE)
-  old <- qtp_score(estimate, se, predecessor)
-  new <- qtp_score(estimate, se, revised)
+  old <- qtp_hq(estimate, se, predecessor)
+  new <- qtp_hq(estimate, se, revised)
   old_acc <- qtp_accuracy(estimate, se, predecessor, predecessor_se, tau)
   new_acc <- qtp_accuracy(estimate, se, revised, revised_se, tau)
   n <- length(estimate)

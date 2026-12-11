@@ -1,5 +1,5 @@
 test_that("the archived TPB calculation is reproduced under each holdout policy", {
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   policy <- subset(qtp_sensitivity(fit), alpha == .05 & beta == .05)
   expect_identical(policy$policy, c("none", "source", "later"))
   expect_identical(policy$signed_scored, c(478L, 341L, 339L))
@@ -15,92 +15,92 @@ test_that("the archived TPB calculation is reproduced under each holdout policy"
 
 test_that("founder must be chosen explicitly and earliest mode does not silently overwrite", {
   d <- small_program()
-  expect_error(qtp(d), "founder")
-  expect_warning(qtp(d, founder = "earliest"), "replaces the supplied delta")
+  expect_error(qtp(d), "commitment")
+  expect_warning(qtp(d, commitment = "earliest"), "replaces the supplied delta")
 })
 
 test_that("tied earliest estimates are pooled by default or dropped on request", {
   d <- data.frame(source_id = c("A", "B", "C", "D"), relation = "r", year = c(2000, 2000, 2001, 2002),
                   estimate = c(.2, .4, .3, .35), se = c(.05, .10, .05, .05))
-  pooled <- suppressWarnings(qtp(d, founder = "earliest"))
+  pooled <- suppressWarnings(qtp(d, commitment = "earliest"))
   w <- 1 / c(.05, .10)^2
   expect_equal(pooled$rows$delta[1], sum(w * c(.2, .4)) / sum(w))
   expect_identical(pooled$rows$included, c(FALSE, FALSE, TRUE, TRUE))
-  expect_error(suppressWarnings(qtp(d, founder = "earliest", ties = "drop")), "No observation")
+  expect_error(suppressWarnings(qtp(d, commitment = "earliest", ties = "drop")), "No observation")
   same <- d; same$source_id[2] <- "A"
-  expect_identical(suppressWarnings(qtp(same, founder = "earliest"))$rows$founder_status[1], "resolved")
+  expect_identical(suppressWarnings(qtp(same, commitment = "earliest"))$rows$founder_status[1], "resolved")
 })
 
 test_that("anchor identity is resolved, defaulted and checked", {
   d <- small_program()
   d$anchor_id <- NULL
   d$anchor_type <- "historical"
-  expect_error(qtp(d, founder = "provided"), "unknown anchor")
+  expect_error(qtp(d, commitment = "provided"), "unknown anchor")
   d$anchor_type <- "theory_derived"
-  expect_identical(qtp(d, founder = "provided")$rows$included, rep(TRUE, 4))
+  expect_identical(qtp(d, commitment = "provided")$rows$included, rep(TRUE, 4))
   d$anchor_type <- "historical"
   d$anchor_id <- "a"
-  expect_warning(qtp(d, founder = "provided"), "did you mean 'A'")
+  expect_warning(qtp(d, commitment = "provided"), "did you mean 'A'")
   d$anchor_id <- "A"
-  expect_identical(qtp(d, founder = "provided")$rows$included, c(FALSE, TRUE, TRUE, TRUE))
+  expect_identical(qtp(d, commitment = "provided")$rows$included, c(FALSE, TRUE, TRUE, TRUE))
 })
 
 test_that("retrodictions are excluded and later holdout drops same-year rows", {
   d <- small_program()
   d$anchor_year <- 2011
-  fit <- suppressWarnings(qtp(d, founder = "provided"))
+  fit <- suppressWarnings(qtp(d, commitment = "provided"))
   expect_identical(fit$rows$included, c(FALSE, TRUE, TRUE, TRUE))
-  later <- suppressWarnings(qtp(d, founder = "provided", holdout = "later"))
+  later <- suppressWarnings(qtp(d, commitment = "provided", holdout = "later"))
   expect_identical(later$rows$included, c(FALSE, FALSE, TRUE, TRUE))
-  all <- suppressWarnings(qtp(d, founder = "provided", holdout = "none"))
+  all <- suppressWarnings(qtp(d, commitment = "provided", holdout = "none"))
   expect_true(all(all$rows$included))
 })
 
 test_that("data columns named like arguments do not change the scores", {
   d <- small_program()
   masked <- d; masked$alpha <- .9; masked$beta <- .9; masked$a <- 1; masked$b <- 1
-  expect_identical(qtp(masked, founder = "provided")$rows$hq_signed,
-                   qtp(d, founder = "provided")$rows$hq_signed)
-  expect_identical(qtp_sensitivity(qtp(masked, founder = "provided"))$signed_total,
-                   qtp_sensitivity(qtp(d, founder = "provided"))$signed_total)
+  expect_identical(qtp(masked, commitment = "provided")$rows$hq_signed,
+                   qtp(d, commitment = "provided")$rows$hq_signed)
+  expect_identical(qtp_sensitivity(qtp(masked, commitment = "provided"))$signed_total,
+                   qtp_sensitivity(qtp(d, commitment = "provided"))$signed_total)
 })
 
 test_that("column names can be bare, quoted, or held in variables", {
   d <- small_program()
   names(d)[names(d) == "estimate"] <- "r"
   column <- "r"
-  wrapper <- function(data, effect_column) qtp(data, founder = "provided", effect = effect_column)
-  expect_identical(summary(qtp(d, founder = "provided", effect = r))$included, 4L)
-  expect_identical(summary(qtp(d, founder = "provided", effect = "r"))$included, 4L)
-  expect_identical(summary(qtp(d, founder = "provided", effect = column))$included, 4L)
+  wrapper <- function(data, effect_column) qtp(data, commitment = "provided", effect = effect_column)
+  expect_identical(summary(qtp(d, commitment = "provided", effect = r))$included, 4L)
+  expect_identical(summary(qtp(d, commitment = "provided", effect = "r"))$included, 4L)
+  expect_identical(summary(qtp(d, commitment = "provided", effect = column))$included, 4L)
   expect_identical(summary(wrapper(d, "r"))$included, 4L)
-  expect_error(qtp(d, founder = "provided"), "looked for 'estimate'")
-  expect_error(qtp(d, founder = "provided", effect = r, delta = .3), "column names, not values")
+  expect_error(qtp(d, commitment = "provided"), "looked for 'estimate'")
+  expect_error(qtp(d, commitment = "provided", effect = r, delta = .3), "column names, not values")
 })
 
 test_that("a variable naming a column wins over a column with the variable's name", {
   d <- small_program()
   d$se_adj <- .10
   d$delta_v2 <- .25
-  run <- function(data, se) qtp(data, founder = "provided", se = se, tau = 0)
+  run <- function(data, se) qtp(data, commitment = "provided", se = se, tau = 0)
   expect_equal(run(d, "se_adj")$rows$pred_sd, rep(sqrt(.10^2 + .02^2), 4))
   crps <- vapply(c(v1 = "delta", v2 = "delta_v2"), function(delta)
-    summary(qtp(d, founder = "provided", delta = delta, tau = 0))$mean_crps, numeric(1))
+    summary(qtp(d, commitment = "provided", delta = delta, tau = 0))$mean_crps, numeric(1))
   expect_false(crps[["v1"]] == crps[["v2"]])
   cols <- c(se = "se_adj")
-  expect_equal(qtp(d, founder = "provided", se = cols[["se"]], tau = 0)$rows$pred_sd[1], sqrt(.10^2 + .02^2))
+  expect_equal(qtp(d, commitment = "provided", se = cols[["se"]], tau = 0)$rows$pred_sd[1], sqrt(.10^2 + .02^2))
 })
 
 test_that("results do not depend on row order", {
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "earliest"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "earliest"))
   set.seed(1)
-  shuffled <- suppressWarnings(qtp(tpb_data()[sample(519), ], founder = "earliest"))
+  shuffled <- suppressWarnings(qtp(tpb_data()[sample(519), ], commitment = "earliest"))
   expect_equal(summary(shuffled), summary(fit))
   expect_equal(qtp_trajectory(shuffled), qtp_trajectory(fit))
 })
 
 test_that("cumulative trajectories survive unscorable years", {
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   evidence <- qtp_trajectory(fit, "signed_scaled")
   started <- cumsum(evidence$scored) > 0
   expect_true(all(is.na(evidence$cumulative[!started])))
@@ -114,7 +114,7 @@ test_that("cumulative trajectories survive unscorable years", {
 
 test_that("rows without earlier evidence are not counted as unscored skill rows", {
   set.seed(1)
-  fit <- qtp(qtp_simulate(), founder = "provided")
+  fit <- qtp(qtp_simulate(), commitment = "provided")
   skill <- qtp_trajectory(fit)
   expect_identical(skill$no_reference[1], 1L)
   expect_identical(sum(skill$unscored), 0L)
@@ -123,13 +123,13 @@ test_that("rows without earlier evidence are not counted as unscored skill rows"
 })
 
 test_that("skill scores require a reference forecaster", {
-  fit <- qtp(small_program(), founder = "provided", reference = "none", tau = .05)
+  fit <- qtp(small_program(), commitment = "provided", reference = "none", tau = .05)
   expect_error(qtp_trajectory(fit, "skill_log"), "reference = 'none'")
   expect_identical(attr(qtp_trajectory(fit), "score"), "crps")
 })
 
 test_that("aggregates by any column add up to the program", {
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   by_relation <- qtp_aggregate(fit, "relation")
   expect_equal(sum(by_relation$signed_total, na.rm = TRUE), summary(fit)$signed_total)
   expect_identical(sum(by_relation$included), summary(fit)$included)
@@ -140,34 +140,34 @@ test_that("aggregates by any column add up to the program", {
 })
 
 test_that("sensitivity rows equal refits under each holdout policy", {
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   s <- subset(qtp_sensitivity(fit), alpha == .05 & beta == .05)
   columns <- c("included", "accuracy_n", "mean_crps", "coverage_95", "mean_z2", "skill_log",
                "skill_crps", "signed_total", "bayes_total")
   for (policy in c("none", "source", "later")) {
-    direct <- summary(suppressWarnings(qtp(tpb_data(), founder = "provided", holdout = policy)))
+    direct <- summary(suppressWarnings(qtp(tpb_data(), commitment = "provided", holdout = policy)))
     expect_equal(unlist(s[s$policy == policy, columns]), unlist(direct[columns]))
   }
 })
 
 test_that("sensitivity re-scores every threshold-dependent column", {
-  fit <- qtp(small_program(), founder = "provided")
+  fit <- qtp(small_program(), commitment = "provided")
   s <- qtp_sensitivity(fit, thresholds = .01)
-  strict <- qtp_score(small_program()$estimate, .05, .30, .02, .01, .01)
+  strict <- qtp_hq(small_program()$estimate, .05, .30, .02, .01, .01)
   expect_equal(s$signed_total[s$alpha == .01 & s$policy == "source"], sum(strict$signed_scaled))
 })
 
 test_that("diagnostics report founder status and later sources honestly", {
   d <- data.frame(source_id = c("A", "B", "C", "D"), relation = "r", year = c(2000, 2000, 2001, 2002),
                   estimate = c(.2, .4, .3, .35), se = .05)
-  diag <- qtp_diagnostics(suppressWarnings(qtp(d, founder = "earliest")))
+  diag <- qtp_diagnostics(suppressWarnings(qtp(d, commitment = "earliest")))
   expect_identical(diag$founder_status, "pooled")
   expect_identical(diag$later_sources, 2L)
   expect_identical(diag$scored_sources, 2L)
 })
 
 test_that("printing a fit is short and separates included, scored and excluded rows", {
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   out <- capture.output(print(fit))
   expect_lt(length(out), 10L)
   expect_true(any(grepl("included: 369 rows (341 scored)", out, fixed = TRUE)))
@@ -175,17 +175,17 @@ test_that("printing a fit is short and separates included, scored and excluded r
   expect_output(print(summary(fit)), "341 scored rows from 51 sources")
   s <- summary(fit)
   expect_output(print(s[c("mean_crps", "skill_log")]), "mean_crps")
-  later <- capture.output(print(suppressWarnings(qtp(tpb_data(), founder = "provided", holdout = "later"))))
+  later <- capture.output(print(suppressWarnings(qtp(tpb_data(), commitment = "provided", holdout = "later"))))
   expect_true(any(grepl("2 not after the commitment year", later, fixed = TRUE)))
 })
 
 test_that("plots are built for programs with and without unscorable years", {
   skip_if_not_installed("ggplot2")
   set.seed(1)
-  fits <- list(suppressWarnings(qtp(tpb_data(), founder = "provided")),
-               qtp(qtp_simulate(), founder = "provided"),
+  fits <- list(suppressWarnings(qtp(tpb_data(), commitment = "provided")),
+               qtp(qtp_simulate(), commitment = "provided"),
                suppressWarnings(qtp(data.frame(source_id = LETTERS[1:4], relation = "r", year = 2000:2003,
-                                               estimate = c(.2, .4, .3, .35), se = .05), founder = "earliest")))
+                                               estimate = c(.2, .4, .3, .35), se = .05), commitment = "earliest")))
   for (fit in fits) for (type in c("accuracy", "calibration", "evidence", "trajectory"))
     expect_s3_class(ggplot2::ggplot_build(plot(fit, type = type)), "ggplot_built")
 })
@@ -193,13 +193,13 @@ test_that("plots are built for programs with and without unscorable years", {
 test_that("commitments copied from an estimate carry its share of tau", {
   two <- data.frame(source_id = c("A", "B"), relation = "r", year = c(2000, 2001),
                     estimate = c(.30, .50), se = .05)
-  row <- suppressWarnings(qtp(two, founder = "earliest", tau = .10))$rows[2, ]
+  row <- suppressWarnings(qtp(two, commitment = "earliest", tau = .10))$rows[2, ]
   expect_equal(row$commitment_sd, sqrt(.05^2 + .10^2))
   expect_equal(row$commitment_sd, row$ref_delta_se)
   expect_equal(row$skill_log, 0)
-  fit <- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   expect_true(all(fit$rows$anchor_tau_share[!is.na(fit$rows$delta)] == 1))
-  expect_identical(qtp(small_program(), founder = "provided")$rows$anchor_tau_share, rep(0, 4))
+  expect_identical(qtp(small_program(), commitment = "provided")$rows$anchor_tau_share, rep(0, 4))
   tied <- data.frame(source_id = c("A", "B", "C"), relation = "r", year = c(2000, 2000, 2001),
                      estimate = c(.2, .4, .3), se = c(.05, .10, .05))
   w <- 1 / c(.05, .10)^2
@@ -209,12 +209,12 @@ test_that("commitments copied from an estimate carry its share of tau", {
 test_that("prequential tau ignores later evidence", {
   d <- small_program()
   d <- rbind(d, transform(d[4, ], source_id = "E", year = 2014))
-  first <- suppressWarnings(qtp(d, founder = "provided", tau = "prequential"))
+  first <- suppressWarnings(qtp(d, commitment = "provided", tau = "prequential"))
   d$estimate[5] <- .9
-  second <- suppressWarnings(qtp(d, founder = "provided", tau = "prequential"))
+  second <- suppressWarnings(qtp(d, commitment = "provided", tau = "prequential"))
   expect_equal(second$rows$skill_log[1:4], first$rows$skill_log[1:4])
   expect_equal(second$rows$tau[1:4], first$rows$tau[1:4])
-  hindsight <- suppressWarnings(qtp(d, founder = "provided"))
+  hindsight <- suppressWarnings(qtp(d, commitment = "provided"))
   expect_false(isTRUE(all.equal(hindsight$rows$tau[1:4], first$rows$tau[1:4])))
 })
 
@@ -222,39 +222,39 @@ test_that("tau fallbacks, blank delta_se and missing commitments are reported", 
   d <- data.frame(source_id = paste0("S", 1:3), relation = paste0("rel", 1:3), year = 2015:2017,
                   estimate = c(.2, .3, .25), se = .03, delta = c(.2, .3, .25),
                   anchor_type = "theory_derived", anchor_year = 2014)
-  expect_warning(fit <- qtp(d, founder = "provided"), "set to 0")
+  expect_warning(fit <- qtp(d, commitment = "provided"), "set to 0")
   expect_match(fit$issues, "blank delta_se", all = FALSE)
   expect_identical(qtp_diagnostics(fit)$tau_fallback, rep(1L, 3))
   d$delta[2:3] <- NA
-  expect_warning(qtp(d, founder = "provided", tau = .05), "2 row\\(s\\) have no commitment")
+  expect_warning(qtp(d, commitment = "provided", tau = .05), "2 row\\(s\\) have no commitment")
 })
 
 test_that("supplied tau accepts tapply and qtp_tau output and names missing relations", {
   set.seed(1)
   sim <- qtp_simulate()
   taus <- tapply(rep(.05, nrow(sim)), sim$relation, mean)
-  expect_equal(qtp(sim, founder = "provided", tau = taus)$rows$tau, rep(.05, nrow(sim)))
-  expect_equal(qtp(sim, founder = "provided", tau = c(all = .07))$rows$tau, rep(.07, nrow(sim)))
-  expect_error(qtp(sim, founder = "provided", tau = c(simulated = NA_real_)), "missing for 1 relation")
+  expect_equal(qtp(sim, commitment = "provided", tau = taus)$rows$tau, rep(.05, nrow(sim)))
+  expect_equal(qtp(sim, commitment = "provided", tau = c(all = .07))$rows$tau, rep(.07, nrow(sim)))
+  expect_error(qtp(sim, commitment = "provided", tau = c(simulated = NA_real_)), "missing for 1 relation")
 })
 
 test_that("unscorable programs explain why, including holdout = 'later'", {
   d <- small_program()
   d$anchor_year <- NULL
-  expect_error(qtp(d, founder = "provided", holdout = "later"), "supply anchor_year")
+  expect_error(qtp(d, commitment = "provided", holdout = "later"), "supply anchor_year")
   only_founder <- small_program()
   only_founder$delta <- c(.30, NA, NA, NA)
   only_founder$anchor_type <- "historical"
   only_founder$anchor_id <- "A"
-  expect_error(qtp(only_founder, founder = "provided"), "3 no commitment")
+  expect_error(qtp(only_founder, commitment = "provided"), "3 no commitment")
 })
 
 test_that("the external marker and ';' in source IDs are handled", {
   d <- small_program()
   d$anchor_type <- "historical"
-  expect_silent(qtp(d, founder = "provided", tau = .05))
+  expect_silent(qtp(d, commitment = "provided", tau = .05))
   d$source_id[1] <- "Smith;Jones2000"
-  expect_error(qtp(d, founder = "provided"), "cannot contain ';'")
+  expect_error(qtp(d, commitment = "provided"), "cannot contain ';'")
 })
 
 test_that("observations stacked for two theory versions count once as evidence", {
@@ -263,54 +263,54 @@ test_that("observations stacked for two theory versions count once as evidence",
                      anchor_type = "theory_derived", anchor_year = 2013)
   stacked <- rbind(transform(post, theory_version = "v1", delta = .20),
                    transform(post, theory_version = "v2", delta = .30))
-  both <- suppressWarnings(qtp(stacked, founder = "provided"))
-  one <- qtp(transform(post, delta = .30), founder = "provided")
+  both <- suppressWarnings(qtp(stacked, commitment = "provided"))
+  one <- qtp(transform(post, delta = .30), commitment = "provided")
   expect_equal(both$rows$ref_delta_se[7:12], one$rows$ref_delta_se)
   expect_equal(both$rows$tau[7:12], one$rows$tau)
   # Stacking is not a repeated source; a second estimate from one source is.
   expect_false(qtp_diagnostics(both)$repeated_source)
   expect_false(any(grepl("repeated sources", both$issues)))
   again <- rbind(post, transform(post[1, ], year = 2020, estimate = .26))
-  expect_warning(repeated <- qtp(transform(again, delta = .30), founder = "provided"),
+  expect_warning(repeated <- qtp(transform(again, delta = .30), commitment = "provided"),
                  "repeated sources")
   expect_true(qtp_diagnostics(repeated)$repeated_source)
   # A row copied under the same commitment is a repeated source, stacked or not.
-  expect_warning(copied <- qtp(transform(rbind(post, post[1, ]), delta = .30), founder = "provided"),
+  expect_warning(copied <- qtp(transform(rbind(post, post[1, ]), delta = .30), commitment = "provided"),
                  "repeated sources")
   expect_true(qtp_diagnostics(copied)$repeated_source)
-  copied_stack <- suppressWarnings(qtp(rbind(stacked, stacked[1, ]), founder = "provided"))
+  copied_stack <- suppressWarnings(qtp(rbind(stacked, stacked[1, ]), commitment = "provided"))
   expect_true(qtp_diagnostics(copied_stack)$repeated_source)
 })
 
-test_that("copies labelled in another column are flagged with a hint naming the column", {
+test_that("copies labeled in another column are flagged with a hint naming the column", {
   post <- data.frame(source_id = LETTERS[1:6], relation = "r", year = 2014:2019,
                      estimate = c(.22, .28, .25, .31, .27, .30), se = .04, delta_se = 0,
                      anchor_type = "theory_derived", anchor_year = 2013)
   base <- "1 relation(s) contain repeated sources or shared primary studies; scores are not independent"
-  # Two versions making the same commitment, labelled in 'model' (issue #14).
+  # Two versions making the same commitment, labeled in 'model' (issue #14).
   model <- rbind(transform(post, model = "v1", delta = .30), transform(post, model = "v2", delta = .30))
-  expect_warning(fit <- qtp(model, founder = "provided"),
+  expect_warning(fit <- qtp(model, commitment = "provided"),
                  "differ in column 'model': if it labels theory versions", fixed = TRUE)
   expect_true(qtp_diagnostics(fit)$repeated_source)
   hint <- fit$issues[startsWith(fit$issues, base)]
   expect_length(hint, 1L)
   expect_match(hint, "in a column named theory_version so that each observation counts once",
                fixed = TRUE)
-  # The same stack labelled in theory_version is one observation per row.
+  # The same stack labeled in theory_version is one observation per row.
   tv <- rbind(transform(post, theory_version = "v1", delta = .30),
               transform(post, theory_version = "v2", delta = .30))
-  expect_silent(fit_tv <- qtp(tv, founder = "provided"))
+  expect_silent(fit_tv <- qtp(tv, commitment = "provided"))
   expect_false(qtp_diagnostics(fit_tv)$repeated_source)
   expect_identical(fit_tv$rows$crps, fit$rows$crps)
   # A true duplicate row, identical in every input column, keeps the plain message.
-  dup <- suppressWarnings(qtp(transform(rbind(post, post[1, ]), delta = .30), founder = "provided"))
+  dup <- suppressWarnings(qtp(transform(rbind(post, post[1, ]), delta = .30), commitment = "provided"))
   expect_true(base %in% dup$issues)
   expect_false(any(grepl("theory_version", dup$issues)))
-  dup_tv <- suppressWarnings(qtp(rbind(tv, tv[1, ]), founder = "provided"))
+  dup_tv <- suppressWarnings(qtp(rbind(tv, tv[1, ]), commitment = "provided"))
   expect_true(base %in% dup_tv$issues)
   # A second distinct estimate from one source is still flagged, without a hint.
   again <- rbind(post, transform(post[1, ], year = 2020, estimate = .26))
-  repeated <- suppressWarnings(qtp(transform(again, delta = .30), founder = "provided"))
+  repeated <- suppressWarnings(qtp(transform(again, delta = .30), commitment = "provided"))
   expect_true(qtp_diagnostics(repeated)$repeated_source)
   expect_true(base %in% repeated$issues)
   # Only input columns are named: copies that differ in anchor_year also differ
@@ -318,8 +318,8 @@ test_that("copies labelled in another column are flagged with a hint naming the 
   # fit's rows (with their computed columns) are scored again.
   mixed <- rbind(transform(post, model = "v1", delta = .30),
                  transform(post, model = "v2", delta = .30, anchor_year = NA))
-  for (data in list(mixed, suppressWarnings(qtp(mixed, founder = "provided"))$rows)) {
-    issues <- suppressWarnings(qtp(data, founder = "provided"))$issues
+  for (data in list(mixed, suppressWarnings(qtp(mixed, commitment = "provided"))$rows)) {
+    issues <- suppressWarnings(qtp(data, commitment = "provided"))$issues
     expect_match(issues, "differ in columns 'anchor_year', 'model': if one of them labels",
                  fixed = TRUE, all = FALSE)
     expect_false(any(grepl("later|before_anchor|crps", issues)))
@@ -328,12 +328,12 @@ test_that("copies labelled in another column are flagged with a hint naming the 
   # raw values are written differently: the commitment (0.1 + 0.2 and 0.3) or
   # an effect column mapped through qtp()'s column arguments ("0.22", "0.220").
   sums <- rbind(transform(post, model = "v1", delta = .1 + .2), transform(post, model = "v2", delta = .3))
-  expect_warning(qtp(sums, founder = "provided"), "differ in column 'model': if it labels", fixed = TRUE)
+  expect_warning(qtp(sums, commitment = "provided"), "differ in column 'model': if it labels", fixed = TRUE)
   text <- transform(post, r = as.character(estimate), delta = .30)
   text$estimate <- NULL
   text <- rbind(text, text[1, ])
   text$r[7] <- "0.220"
-  mapped <- suppressWarnings(qtp(text, founder = "provided", effect = "r"))
+  mapped <- suppressWarnings(qtp(text, commitment = "provided", effect = "r"))
   expect_true(base %in% mapped$issues)
   # Likely labels (few distinct values) are named before row IDs, and at most
   # five columns are named.
@@ -341,10 +341,10 @@ test_that("copies labelled in another column are flagged with a hint naming the 
   noisy <- rbind(transform(noise, model = "v1", delta = .30),
                  transform(noise, model = "v2", delta = .30, row_id = 7:12, coder = "y", note = "m",
                            batch = 2))
-  expect_warning(qtp(noisy, founder = "provided"),
+  expect_warning(qtp(noisy, commitment = "provided"),
                  "differ in columns 'coder', 'note', 'batch', 'model', 'row_id': if one", fixed = TRUE)
   noisy$site <- rep(c("a", "b"), each = 6)
-  expect_warning(qtp(noisy, founder = "provided"),
+  expect_warning(qtp(noisy, commitment = "provided"),
                  "differ in columns 'coder', 'note', 'batch', 'model', 'site' and 1 more: if one",
                  fixed = TRUE)
 })
@@ -370,7 +370,7 @@ test_that("every column qtp() adds is an input field or a computed column", {
               "anchor_id", "anchor_type", "anchor_year")
   d <- small_program()
   for (founder in c("provided", "earliest")) for (reference in c("cumulative", "none")) {
-    fit <- suppressWarnings(qtp(d, founder = founder, reference = reference, tau = .05))
+    fit <- suppressWarnings(qtp(d, commitment = founder, reference = reference, tau = .05))
     expect_identical(setdiff(names(fit$rows), c(names(d), fields, computed_columns())),
                      character(), label = paste(founder, reference))
   }
@@ -378,7 +378,7 @@ test_that("every column qtp() adds is an input field or a computed column", {
 })
 
 test_that("the deprecated exclude_founders argument still works", {
-  expect_warning(fit <- qtp(small_program(), founder = "provided", exclude_founders = FALSE),
+  expect_warning(fit <- qtp(small_program(), commitment = "provided", exclude_founders = FALSE),
                  "deprecated")
   expect_identical(fit$holdout, "none")
 })
@@ -386,21 +386,55 @@ test_that("the deprecated exclude_founders argument still works", {
 test_that("simulated programs with heterogeneity are scored", {
   set.seed(2)
   sim <- qtp_simulate(years = 2000:2019, tau = .05)
-  fit <- qtp(sim, founder = "provided")
+  fit <- qtp(sim, commitment = "provided")
   expect_true(all(fit$rows$included))
   expect_gt(fit$rows$tau[1], 0)
 })
 
 test_that("diagnostics and sensitivity are generics, and summaries guard other fit types", {
-  fit <- qtp(small_program(), founder = "provided")
+  fit <- qtp(small_program(), commitment = "provided")
   expect_error(qtp_diagnostics(list()), "Supply a fit returned by qtp()", fixed = TRUE)
   expect_error(qtp_sensitivity(data.frame()), "Supply a fit returned by qtp()", fixed = TRUE)
   expect_identical(qtp_sensitivity(fit, .05), qtp_sensitivity(fit, thresholds = .05))
   expect_identical(qtp_diagnostics(fit), qtp_diagnostics.qtp_fit(fit))
   other <- fit
-  other$framework <- "none"
+  other$evidence <- "none"
   other$reference <- "available"
   expect_false(any(c("signed_total", "bayes_total") %in% names(qtp_aggregate(other))))
   expect_false(any(c("signed_scaled", "bf_scaled") %in% score_choices(other)))
   expect_identical(default_score(other), "skill_crps")
+})
+
+test_that("evidence = 'signed' and 'bayes' keep only their own series", {
+  for (ev in c("signed", "bayes")) {
+    fit <- qtp(small_program(), commitment = "provided", evidence = ev)
+    expect_identical(fit$evidence, ev)
+    agg <- names(qtp_aggregate(fit))
+    choices <- score_choices(fit)
+    chk <- qtp_check(fit, checks = "hq", B = 0)
+    status <- stats::setNames(as.character(chk$flags$severity), chk$flags$check)
+    message <- stats::setNames(chk$flags$message, chk$flags$check)
+    if (ev == "signed") {
+      expect_true("signed_total" %in% agg)
+      expect_false("bayes_total" %in% agg)
+      expect_true("signed_scaled" %in% choices)
+      expect_false(any(c("bf_scaled", "log_bf") %in% choices))
+      expect_identical(default_evidence(fit), "signed_scaled")
+      expect_identical(status[["hq_bf_tau"]], "skipped")
+      expect_match(message[["hq_bf_tau"]], "evidence = 'signed'", fixed = TRUE)
+      expect_false(status[["hq_dead_zone"]] == "skipped")
+    } else {
+      expect_true("bayes_total" %in% agg)
+      expect_false("signed_total" %in% agg)
+      expect_true("bf_scaled" %in% choices)
+      expect_false(any(c("signed_scaled", "hq_signed", "positive_scaled", "hq_positive") %in% choices))
+      expect_identical(default_evidence(fit), "bf_scaled")
+      for (k in c("hq_dead_zone", "hq_tau_decisions", "hq_concentration", "hq_se_rounding")) {
+        expect_identical(status[[k]], "skipped")
+        expect_match(message[[k]], "evidence = 'bayes'", fixed = TRUE)
+      }
+      expect_false(status[["hq_bf_tau"]] == "skipped")
+    }
+  }
+  expect_error(qtp(small_program(), commitment = "provided", evidence = "frequentist"))
 })

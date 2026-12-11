@@ -1,7 +1,7 @@
 #' Compare theory versions on the union of their relations
 #'
 #' Scores the versions of a theory, stacked in one [qtp()] fit (one copy of
-#' the observations per version, labelled in a `theory_version` column), on
+#' the observations per version, labeled in a `theory_version` column), on
 #' the same observations: those of every relation that at least one of the
 #' compared versions commits to. A version that makes no commitment for a
 #' relation is *silent* there and is scored as the reference forecaster,
@@ -119,7 +119,7 @@
 #'                   anchor_year = 2001)
 #' a <- transform(obs, theory_version = "A", delta = ifelse(relation == "r1", .30, .40))
 #' b <- transform(obs, theory_version = "B", delta = ifelse(relation == "r1", .30, NA))
-#' fit <- suppressWarnings(qtp(rbind(a, b), founder = "provided"))
+#' fit <- suppressWarnings(qtp(rbind(a, b), commitment = "provided"))
 #' qtp_versions(fit)
 #' @export
 qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "skill_log"),

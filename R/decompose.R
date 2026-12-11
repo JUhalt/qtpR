@@ -1,7 +1,7 @@
 #' Why a review beat or trailed the running meta-analysis
 #'
 #' Splits each review's skill against the cumulative meta-analysis into
-#' three parts: how the review analysed its samples, which earlier samples
+#' three parts: how the review analyzed its samples, which earlier samples
 #' it selected, and what was published after its cutoff.
 #'
 #' For each scored sample \eqn{j} of a review, four forecasters are scored
@@ -23,7 +23,7 @@
 #'   (including samples published in the cutoff year).
 #'
 #' For the CRPS, \eqn{S} is minus the CRPS; for the log score, the log
-#' score. Positive values favour the first-named forecaster: the review
+#' score. Positive values favor the first-named forecaster: the review
 #' (total), its published over its recomputed value (analysis), its
 #' members over all available samples (selection), and the samples
 #' available at the cutoff over all earlier samples (recency). The total
@@ -145,7 +145,7 @@ print.qtp_decomposition <- function(x, digits = 5, ...) {
   cat("    selection = S(recomputed) - S(available)    which available samples were pooled\n")
   cat("    recency   = S(available)  - S(cumulative)   samples from the cutoff year on\n")
   cat("  S is minus the CRPS (crps columns) or the log score (log columns): positive values\n")
-  cat("  favour the first-named forecaster. expected_*: the value from precision alone if the\n")
+  cat("  favor the first-named forecaster. expected_*: the value from precision alone if the\n")
   cat("  effect were stable. SEs are clustered by paper.\n\n")
   scores <- intersect(c("crps", "crps_se", "expected_crps", "log", "log_se", "expected_log"),
                       names(table))

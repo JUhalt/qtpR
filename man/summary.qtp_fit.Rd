@@ -20,6 +20,6 @@ Program-level accuracy, skill and evidence-against-zero summaries; see
 }
 \examples{
 set.seed(1)
-fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 summary(fit)
 }

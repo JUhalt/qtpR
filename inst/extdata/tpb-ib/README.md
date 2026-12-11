@@ -1,8 +1,8 @@
-# TPB intention -> behaviour: a real checkpoint example for qtpR
+# TPB intention -> behavior: a real checkpoint example for qtpR
 
 > **In qtpR:** the package bundles `tpb-ib-samples.csv` (the first 14 columns only), `tpb-ib-reviews.csv` and `tpb-ib-membership.csv` in `inst/extdata/`, and these three notes. The other files and scripts listed below (audit columns, `domain_reviews.csv`, `unmatched_membership.csv`, `matching_log.csv`, `scripts/`, `work/`) are kept with the project materials, not in the package.
 
-This folder holds a study-level data set for the "reviews as checkpoints" design in the qtpR final specification (wf3/final-spec.md, sections 3.1-3.4). The relation is intention -> behaviour (`relation = Int_to_Beh`). This link is shared by the theory of reasoned action and the theory of planned behaviour, so the example tests that family, not the perceived-behavioural-control paths.
+This folder holds a study-level data set for the "reviews as checkpoints" design in the qtpR final specification (wf3/final-spec.md, sections 3.1-3.4). The relation is intention -> behavior (`relation = Int_to_Beh`). This link is shared by the theory of reasoned action and the theory of planned behavior, so the example tests that family, not the perceived-behavioral-control paths.
 
 Every sample value comes from a per-study table printed in a published review. No value is invented or simulated. The only quantities not printed by a source are listed in "What is derived rather than printed" below.
 
@@ -32,11 +32,11 @@ Checkpoints (rows of tpb-ib-reviews.csv):
 | Sheppard1988 | Sheppard, B. H., Hartwick, J., & Warshaw, P. R. (1988). The theory of reasoned action: A meta-analysis of past research with recommendations for modifications and future research. *Journal of Consumer Research, 15*(3), 325-343. | Table 1, I-B, 87 rows (samples, `pooled_in`); pooled r p. 336 | Table 1: journal pp. 332-333 (PDF 9-10); pooled values p. 336; references p. 343 |
 | KimHunter1993b | Kim, M.-S., & Hunter, J. E. (1993b). Relationships among attitudes, behavioral intentions, and behavior: A meta-analysis of past research, part 2. *Communication Research, 20*(3), 331-364. | Table 2, BI-B column, 47 rows with a value; Table 3 uncorrected ("sampling error only") BI-B | Table 2: journal pp. 343-345 (PDF 13-15); Table 3: p. 346; search statements pp. 338, 356 |
 | VanDenPutte1993 | Van den Putte, B. (1993). *On the theory of reasoned action* (Unpublished doctoral dissertation). University of Amsterdam, chapter 2. | Table 3 pooled values; asterisked references (113) for paper-level membership | Table 3: PDF p. 10 (book p. 18); references PDF pp. 15-22 (book pp. 117-131) |
-| RandallWolff1994 | Randall, D. M., & Wolff, J. A. (1994). The time interval in the intention-behaviour relationship: Meta-analysis. *British Journal of Social Psychology, 33*, 405-418. | Table 1, 98 rows (samples, `pooled_in`, intention type, behaviour type); Table 2 overall | Table 1: journal pp. 409-410 (PDF 5-6); Table 2: p. 412; search p. 407 |
-| OuelletteWood1998 | Ouellette, J. A., & Wood, W. (1998). Habit and intention in everyday life: The multiple processes by which past behavior predicts future behavior. *Psychological Bulletin, 124*(1), 54-74. | Table 1 intention -> future behaviour; 60 asterisked references | Table 1: p. 61; search p. 59; references pp. 71-74 |
+| RandallWolff1994 | Randall, D. M., & Wolff, J. A. (1994). The time interval in the intention-behaviour relationship: Meta-analysis. *British Journal of Social Psychology, 33*, 405-418. | Table 1, 98 rows (samples, `pooled_in`, intention type, behavior type); Table 2 overall | Table 1: journal pp. 409-410 (PDF 5-6); Table 2: p. 412; search p. 407 |
+| OuelletteWood1998 | Ouellette, J. A., & Wood, W. (1998). Habit and intention in everyday life: The multiple processes by which past behavior predicts future behavior. *Psychological Bulletin, 124*(1), 54-74. | Table 1 intention -> future behavior; 60 asterisked references | Table 1: p. 61; search p. 59; references pp. 71-74 |
 | Notani1998 | Notani, A. S. (1998). Moderators of perceived behavioral control's predictiveness in the theory of planned behavior: A meta-analysis. *Journal of Consumer Psychology, 7*(3), 247-271. | Table 2 BI-B; Table 1 study list (36 articles) | Table 1: journal pp. 251-253 (PDF 5-7); Table 2: p. 259 (PDF 13) |
-| ArmitageConner2001 | Armitage, C. J., & Conner, M. (2001). Efficacy of the theory of planned behaviour: A meta-analytic review. *British Journal of Social Psychology, 40*, 471-499. | Table 1 BI-behaviour; 160 asterisked references | Table 1: p. 481; search p. 479; references pp. 489-499 |
-| McEachan2011 | McEachan, R. R. C., Conner, M., Taylor, N. J., & Lawton, R. J. (2011). Prospective prediction of health-related behaviours with the theory of planned behaviour: A meta-analysis. *Health Psychology Review, 5*(2), 97-144 (pages here are those of the iFirst PDF, 1-48). | Table 2 behaviour-type r_c (uncorrected) to reconstruct the overall value; Table 1 SD_rho; 208 asterisked references | Search p. 6; Table 1 p. 11; Table 2 p. 13; references pp. 34-48 |
+| ArmitageConner2001 | Armitage, C. J., & Conner, M. (2001). Efficacy of the theory of planned behaviour: A meta-analytic review. *British Journal of Social Psychology, 40*, 471-499. | Table 1 BI-behavior; 160 asterisked references | Table 1: p. 481; search p. 479; references pp. 489-499 |
+| McEachan2011 | McEachan, R. R. C., Conner, M., Taylor, N. J., & Lawton, R. J. (2011). Prospective prediction of health-related behaviours with the theory of planned behaviour: A meta-analysis. *Health Psychology Review, 5*(2), 97-144 (pages here are those of the iFirst PDF, 1-48). | Table 2 behavior-type r_c (uncorrected) to reconstruct the overall value; Table 1 SD_rho; 208 asterisked references | Search p. 6; Table 1 p. 11; Table 2 p. 13; references pp. 34-48 |
 
 Domain reviews (samples only; pooled values in domain_reviews.csv):
 
@@ -50,10 +50,10 @@ Domain reviews (samples only; pooled values in domain_reviews.csv):
 ## How the register was built
 
 **Samples (step 1).**
-- Every intention-behaviour row of the seven per-study tables was read: Sheppard 87, Kim & Hunter 47, Randall & Wolff 98, Sheeran & Orbell 34, Cooke & French 19, Scalco 6, Sur 7 (298 rows).
-- Rows were matched across reviews by normalised first-author surname and year, then N (within +/-10), then activity text. Kim & Hunter's numbered sub-studies and truncated "et al." lists were mapped to the fuller author list.
+- Every intention-behavior row of the seven per-study tables was read: Sheppard 87, Kim & Hunter 47, Randall & Wolff 98, Sheeran & Orbell 34, Cooke & French 19, Scalco 6, Sur 7 (298 rows).
+- Rows were matched across reviews by normalized first-author surname and year, then N (within +/-10), then activity text. Kim & Hunter's numbered sub-studies and truncated "et al." lists were mapped to the fuller author list.
 - Two years were corrected, both logged. Sheppard row 38 prints Warshaw, Calantone & Joyce as 1968; its reference list, KH and RW give 1986. Cooke & French row 14 prints Sheeran, Conner & Norman as 2000; CF08's reference list and McE11 give 2001.
-- A sample is an independent group of participants. Rows from one sample (several activities, measures or time points) were averaged on the z scale, and the composite takes the sample's own N (the largest row N), not the sum. Exception (verification pass, see verification_fixes.csv): the six Sheeran & Orbell merged pairs use the N-weighted z average that SO98 states (p. 236; footnotes d, e). build.py still produces the equal-weight values for these six samples. Examples: Warshaw & Davis 1984 has 11 rows and n 83; Sejwacz et al. 1980 has 3 behaviours and n 88.
+- A sample is an independent group of participants. Rows from one sample (several activities, measures or time points) were averaged on the z scale, and the composite takes the sample's own N (the largest row N), not the sum. Exception (verification pass, see verification_fixes.csv): the six Sheeran & Orbell merged pairs use the N-weighted z average that SO98 states (p. 236; footnotes d, e). build.py still produces the equal-weight values for these six samples. Examples: Warshaw & Davis 1984 has 11 rows and n 83; Sejwacz et al. 1980 has 3 behaviors and n 88.
 - Independent subgroups got their own sample_id, for example `DavidsonMorrison1983_husbands` and `_wives`, or Sheeran & Orbell's sex and partner splits. In Sheeran & Orbell, rows the review marks as non-independent (footnotes d and e) were merged, which reproduces its k = 28 and N = 2,532.
 - **Warshaw & Davis 1985 is two samples**, a BI group (n 84, Sheppard rows 50-67) and a BE group (n 113, rows 68-85). Sheppard (journal p. 330) describes "another two samples", and RW's single row (N 197 = 84 + 113) equals the N-weighted average of the two. This departs from the synthesis note, which treated the 36 rows as one sample.
 - Rows that pool two of a paper's samples are attached to both samples for `pooled_in` only and do not enter either value. These are KH Davidson & Morrison (N 351), KH Oliver & Berger (N 792) and RW Warshaw & Davis 1985 (N 197).
@@ -67,7 +67,7 @@ Domain reviews (samples only; pooled values in domain_reviews.csv):
 - `year` is the publication year of the sample's first report. Three samples are unpublished (Morrison 1993 men and women; Rye 1995) and are flagged `published = FALSE`.
 - Moderators:
   - `intention_measure`: BI 43, BE 40, mixed 3, unknown 54. Sources are Sheppard's Measure column, RW's intention type and Sheeran & Orbell's intention vs expectation. KH, CF08, Scalco and Sur do not code it.
-  - `domain`: from RW's behaviour-type codes where available (1 food/beverage, 2 sexual/reproductive, 3 alcohol/drug, 4 political/voting, 5 leisure/exercise, 6 school/work/career, 7 other; several codes give "mixed"). Otherwise it was coded from the activity text or set from the domain review.
+  - `domain`: from RW's behavior-type codes where available (1 food/beverage, 2 sexual/reproductive, 3 alcohol/drug, 4 political/voting, 5 leisure/exercise, 6 school/work/career, 7 other; several codes give "mixed"). Otherwise it was coded from the activity text or set from the domain review.
   - `source_set`: broad_TRA, condom_use, screening, organic_food or PA_physical_disability.
 
 **Membership (step 2).**
@@ -123,7 +123,7 @@ Reference lists: VdP 113 entries, 35 matched; OW98 60, 12 matched; Notani 36 art
 
 - tpb-ib-reviews.csv `se` and `tau` (all eight rows). They come from printed SDs, variances, chi2/Q, credibility limits or intervals, using the Hunter-Schmidt and Hedges-Olkin relations in derivations.md.
 - OW98 and AC01 `se`/`tau` are approximate. Neither review prints N, so the mean N of the matched member samples is used as an equal-n proxy (219 and 174). derivations.md gives values for other proxies (n = 100 to 300: SE .055-.096 for OW98 and .024-.043 for AC01).
-- The McE11 `estimate` is reconstructed. Its overall uncorrected r is in a supplementary table that was not available. The N-weighted mean of the six Table 2 behaviour-type r_c values is .399; the same weighting of the type rho values reproduces the printed overall rho .43. tau scales the printed SD_rho .19 by r_c/rho.
+- The McE11 `estimate` is reconstructed. Its overall uncorrected r is in a supplementary table that was not available. The N-weighted mean of the six Table 2 behavior-type r_c values is .399; the same weighting of the type rho values reproduces the printed overall rho .43. tau scales the printed SD_rho .19 by r_c/rho.
 - Notani's interval .17-.77 is read as +/- 1.96 SD of study z, not as a confidence interval.
 - VdP's s.d. .214 and population variance .044 are read on the r scale. This gives tau_z .341 and SE_z .046. The synthesis table's ~.21/.029 are the same numbers before the z conversion.
 - Canonical r and N for 15 discrepant samples follow the rule above, not the primary papers.
@@ -132,7 +132,7 @@ Reference lists: VdP 113 entries, 35 matched; OW98 60, 12 matched; Notani 36 art
 ## Known problems and open issues
 
 1. **Estimand drift in the future sets.** Every sample after 1992 comes from a domain review: condom use (to 1996), screening (to 2006), organic food (2002-2016) and physical activity with disability (1986, 2004-2010). Randall & Wolff and every later checkpoint therefore have no broad-TRA samples to forecast. For Sheppard, KH and VdP only 12-15 broad-TRA samples (1987-1992) lie after the cutoff. A forecast test of the broad checkpoints is mostly scored on domain-specific samples. Use the `source_set` or `domain` moderators for `by =` strata, or restrict the data, and say so.
-2. **Sparse membership for list-only reviews.** The register contains only samples printed in the seven per-study tables. McE11, AC01, Notani and OW98 each list 36-208 references, but only 5-14 of their papers are in the register. Many register samples dated before their cutoffs are therefore status "missed" (e.g. 116 for McE11, 99 for AC01). Most fall outside those reviews' scope (health behaviours, prospective TPB tests, habit studies, PBC-measuring studies), so their missed counts reflect scope, not omission.
+2. **Sparse membership for list-only reviews.** The register contains only samples printed in the seven per-study tables. McE11, AC01, Notani and OW98 each list 36-208 references, but only 5-14 of their papers are in the register. Many register samples dated before their cutoffs are therefore status "missed" (e.g. 116 for McE11, 99 for AC01). Most fall outside those reviews' scope (health behaviors, prospective TPB tests, habit studies, PBC-measuring studies), so their missed counts reflect scope, not omission.
 3. **Derived SEs.** k counts rows, not independent samples, in Sheppard and RW. The SEs follow each review's own analysis (87 and 98 rows); with the register's 34 and 63 samples the Sheppard SE would rise from .031 to .049. OW98 and AC01 are approximate (item above). KH tau uses the printed SD .21; the chi2-derived SD gives tau .271 instead of .266.
 4. **Cutoffs inferred.**
    - Sheppard 1986 depends on the 1968 -> 1986 correction (otherwise 1985).
@@ -147,7 +147,7 @@ Reference lists: VdP 113 entries, 35 matched; OW98 60, 12 matched; Notani 36 art
    - Cooke & French's chi2 483.58 is not reproduced.
    - Scalco's CI is narrower than DerSimonian-Laird gives.
    - Sur's OSMASEM .39 is not reproducible from the univariate rows (.42).
-6. **Sample-definition judgements.**
+6. **Sample-definition judgments.**
    - Warshaw & Davis 1985 is split into two samples.
    - Albrecht & Carpenter's N 59 sample may be nested in its N 204 sample.
    - Armitage et al. 2002 and Conner et al. 2000 may share participants (both N 201, UK health-check attenders); CF08 treats them as independent.
@@ -157,8 +157,8 @@ Reference lists: VdP 113 entries, 35 matched; OW98 60, 12 matched; Notani 36 art
    - Drossaert et al. 2003 and Rutter 2000 are CF08 two-time-point averages with smaller N than CF08 Table 1.
    - All of these are in `notes`.
 7. **Same data in more than one article.** Bagozzi 1981a/1981b and Ajzen & Driver 1992a/1992b are treated as different articles; 1981b may reuse the 1981a blood-donation data. Only the article cited by a per-study review is in the register.
-8. **Artefact correction.** All checkpoint values are uncorrected (KH's .54/.82 and McE11's rho .43 are not used), so `corrected = FALSE` throughout.
-9. **Scale of the checkpoints differs.** VdP (.62) and OW98 (.54) pool more favourable subsets and use z-averaging, against .45-.53 for the HS reviews. This is a real difference between the commitments, not an extraction error.
+8. **Artifact correction.** All checkpoint values are uncorrected (KH's .54/.82 and McE11's rho .43 are not used), so `corrected = FALSE` throughout.
+9. **Scale of the checkpoints differs.** VdP (.62) and OW98 (.54) pool more favorable subsets and use z-averaging, against .45-.53 for the HS reviews. This is a real difference between the commitments, not an extraction error.
 
 ## Using it with qtpR (spec section 4)
 

@@ -8,7 +8,7 @@ check_tpb_fit <- local({
   function() {
     if (is.null(fit))
       fit <<- suppressWarnings(qtp(qtp_read(system.file("extdata", "tpb.csv", package = "qtpR")),
-                                   founder = "provided"))
+                                   commitment = "provided"))
     fit
   }
 })
@@ -33,7 +33,7 @@ check_e1_fit <- local({
       d <- data.frame(source_id = sprintf("S%02d", 1:60), relation = "x", year = rep(2001:2020, 3),
                       estimate = y, se = .05, delta = .45, delta_se = NA, anchor_type = "theory_derived",
                       anchor_id = "external", anchor_year = 2000)
-      fit <<- suppressWarnings(qtp(d, founder = "provided"))
+      fit <<- suppressWarnings(qtp(d, commitment = "provided"))
     }
     fit
   }
@@ -126,7 +126,7 @@ test_that("a k = 2 relation scored against its founder has |z| = 1", {
   d2 <- data.frame(source_id = c("A", "B"), relation = "x", year = c(2000, 2005), estimate = c(.3, .6),
                    se = .05, delta = .3, delta_se = .05, anchor_type = "historical", anchor_id = "A",
                    anchor_year = 2000)
-  f2 <- suppressWarnings(qtp(d2, founder = "provided", reference = "none"))
+  f2 <- suppressWarnings(qtp(d2, commitment = "provided", reference = "none"))
   expect_equal(f2$rows$z[2], 1, tolerance = 1e-6)
   expect_equal(f2$rows$pred_sd[2], .3, tolerance = 1e-6)
 })
@@ -140,7 +140,7 @@ test_that("score_rows() and tau_rows() reproduce the fit", {
   qt <- qtp_tau(d$estimate[ev], d$se[ev], d$relation[ev])
   expect_identical(tau_by_group(d$estimate[ev], d$se[ev], d$relation[ev])[names(qt)], qt)
   skip_on_cran()
-  pre <- check_tpb_variant(founder = "provided", tau = "prequential")
+  pre <- check_tpb_variant(commitment = "provided", tau = "prequential")
   ev <- evidence_rows(pre$rows)
   t <- tau_rows(pre$rows, ev, "prequential", "DL")
   expect_identical(t$tau, pre$rows$tau)
@@ -579,14 +579,14 @@ test_that("TPB HQ checks give the specified values", {
 test_that("other fit settings give the specified tau sensitivity", {
   skip_on_cran()
   sens <- function(...) qtp_check(check_tpb_variant(...), checks = "heterogeneity", B = 0)$tau_sensitivity
-  pre <- sens(founder = "provided", tau = "prequential")
+  pre <- sens(commitment = "provided", tau = "prequential")
   expect_rounds(pre$mean_z2[1], 3.46, 2)
   expect_rounds(pre$coverage_95[1], .865, 3)
   expect_rounds(pre$skill_log, c(.182, -.076, -.064, -.366), 3)
-  ear <- sens(founder = "earliest")
+  ear <- sens(commitment = "earliest")
   expect_rounds(ear$coverage_95[1:2], c(.973, .909), 3)
   expect_rounds(ear$skill_log[1:2], c(-.181, -.356), 3)
-  chk <- qtp_check(check_tpb_variant(founder = "provided", holdout = "none"), checks = "heterogeneity", B = 0)
+  chk <- qtp_check(check_tpb_variant(commitment = "provided", holdout = "none"), checks = "heterogeneity", B = 0)
   expect_identical(chk$settings$n_scored, 478L)
   expect_rounds(chk$tau_sensitivity$coverage_95, c(.931, .866, .872, .921), 3)
 })
@@ -609,7 +609,7 @@ test_that("edge cases: single-row sources, one relation, equal SEs, tiny p-value
   expect_equal(check_tpb()$calibration$ad_p[1], 5.212e-139, tolerance = 1e-3)
 
   # A relation with fewer than 5 scored rows gets no coverage verdict.
-  small <- suppressWarnings(qtp(small_program(), founder = "provided"))
+  small <- suppressWarnings(qtp(small_program(), commitment = "provided"))
   chk <- qtp_check(small, checks = "calibration", B = 0)
   expect_true(all(is.na(chk$coverage$verdict)))
   expect_false(any(chk$flags$check %in% c("coverage_narrow", "coverage_wide") & chk$flags$severity > "ok"))
@@ -876,7 +876,7 @@ check_shared_program <- function(seed, bias = 0, R = 6, k = 12) {
                   year = rep(2001:(2000 + k), R), estimate = y$est, se = .05,
                   delta = rep(y$delta, each = k), delta_se = .1, anchor_type = "theory_derived",
                   anchor_id = "external", anchor_year = 2000)
-  suppressWarnings(qtp(d, founder = "provided", tau = .1))
+  suppressWarnings(qtp(d, commitment = "provided", tau = .1))
 }
 
 test_that("the shared-error null has its known values", {
@@ -950,7 +950,7 @@ test_that("tau_influential_row picks the row that changes tau most by factor", {
                   estimate = c(.25, .18, .43, .29, .22), se = c(.095, .035, .09, .034, .031),
                   delta = .3, delta_se = NA, anchor_type = "theory_derived", anchor_id = "external",
                   anchor_year = 2000)
-  chk <- qtp_check(suppressWarnings(qtp(d, founder = "provided")), checks = "heterogeneity", B = 0)
+  chk <- qtp_check(suppressWarnings(qtp(d, commitment = "provided")), checks = "heterogeneity", B = 0)
   expect_identical(chk$tau$loo_row, "S3 2003")
   expect_rounds(chk$tau$loo_ratio, .644, 3)
   f <- chk$flags[chk$flags$check == "tau_influential_row", ]
@@ -967,7 +967,7 @@ test_that("founder_deviation judges each stacked theory version against its own 
   v2 <- mk("v2", .30, "B", 2000)
   v1 <- mk("v1", .80, "A", 2001)
   fd <- function(d) {
-    x <- qtp_check(suppressWarnings(qtp(d, founder = "provided")), checks = "comparability", B = 0)$founder
+    x <- qtp_check(suppressWarnings(qtp(d, commitment = "provided")), checks = "comparability", B = 0)$founder
     x <- x[order(x$anchor), c("anchor", "k_later", "dev_z")]
     rownames(x) <- NULL
     x
@@ -982,13 +982,13 @@ test_that("founder_deviation judges each stacked theory version against its own 
 
 test_that("tau_hindsight is skipped for prequential and supplied tau", {
   skip_on_cran()
-  pre <- qtp_check(check_tpb_variant(founder = "provided", tau = "prequential"), checks = "heterogeneity",
+  pre <- qtp_check(check_tpb_variant(commitment = "provided", tau = "prequential"), checks = "heterogeneity",
                    B = 0)
   f <- pre$flags[pre$flags$check == "tau_hindsight", ]
   expect_identical(as.character(f$severity), "skipped")
   expect_match(f$message, "never includes the scored row")
   expect_identical(pre$tau_sensitivity$model, c("fit", "PM", "REML", "LOO_DL"))
-  sup <- qtp_check(check_tpb_variant(founder = "provided", tau = .1), checks = "heterogeneity", B = 0)
+  sup <- qtp_check(check_tpb_variant(commitment = "provided", tau = .1), checks = "heterogeneity", B = 0)
   f <- sup$flags[sup$flags$check %in% c("tau_hindsight", "tau_fallback"), ]
   expect_identical(as.character(f$severity[f$check == "tau_hindsight"]), "skipped")
   expect_match(f$message[f$check == "tau_hindsight"], "supplied, so no row informs it")
@@ -996,7 +996,7 @@ test_that("tau_hindsight is skipped for prequential and supplied tau", {
 })
 
 test_that("influence checks without a reference say that there are no skill rows", {
-  fit <- suppressWarnings(qtp(small_program(), founder = "provided", reference = "none"))
+  fit <- suppressWarnings(qtp(small_program(), commitment = "provided", reference = "none"))
   chk <- qtp_check(fit, checks = "influence", B = 0)
   f <- chk$flags[chk$flags$check == "influence_row" & chk$flags$severity == "skipped", ]
   expect_identical(f$message, c("skill_crps: no rows with skill (no reference forecast).",

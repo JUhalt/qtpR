@@ -26,7 +26,7 @@ sources, \code{mean_absolute_error}, \code{mean_z} (bias in predictive-SD units)
 \code{coverage_95}, \code{mean_crps} (lower is better) and \code{mean_log_score}. Skill
 columns compare the commitments with the reference forecaster on the
 \code{skill_n} rows that have earlier evidence, from \code{skill_sources} sources:
-\code{skill_log} (mean log-score difference; positive favours the
+\code{skill_log} (mean log-score difference; positive favors the
 commitments) and \code{skill_crps} (mean CRPS reduction), each with a
 standard error clustered by source, which is unreliable with few
 sources. Evidence-against-zero columns: \code{signed_scored}, \code{signed_total}
@@ -36,7 +36,7 @@ Bayes factor).
 }
 \examples{
 set.seed(1)
-fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 qtp_aggregate(fit)
 qtp_aggregate(fit, by = "year")[1:3, c("group", "scored_sources", "mean_crps")]
 }

@@ -6,23 +6,24 @@ Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "
     comment = c(ORCID = "0000-0003-1455-8737"))
 Description: Scores the quantitative commitments of a research program
     against later evidence. Prediction accuracy is assessed with proper
-    scoring rules (CRPS, log score, interval coverage) whose predictive
-    distributions include sampling error, commitment uncertainty and
+    scoring rules (CRPS, log score) and interval coverage, using predictive
+    distributions that include sampling error, commitment uncertainty and
     between-study heterogeneity, and commitments are compared with a
     prequential cumulative meta-analysis and with their own revisions.
     Also computes, as legacy indices, the hypothesis-quality and
     theory-quality scores of Witte (2025) <doi:10.1027/2151-2604/a000606>,
     with and without his subtraction for refuted hypotheses, a
     variance-scaled form and an informed Bayes factor, which measure
-    support for a commitment over a zero effect, together with founder holdout rules, sample-overlap
-    checkpoints and diagnostics. With study-level data, each review
+    support for a commitment over a zero effect, together with holdout rules for founding sources,
+    sample-overlap checks and diagnostics. With study-level data, each review
     (meta-analysis) is scored as a forecast of the primary samples it did
     not pool, and successive reviews are tested for progress beyond their
     precision under a stable-effect null model.
 License: GPL-3
+Language: en-US
 URL: https://github.com/JUhalt/qtpR, https://juhalt.github.io/qtpR/
 BugReports: https://github.com/JUhalt/qtpR/issues
-Depends: R (>= 4.0.0)
+Depends: R (>= 4.1.0)
 Imports: stats, utils
 Suggests: ggplot2, knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr

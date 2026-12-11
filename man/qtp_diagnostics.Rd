@@ -49,7 +49,7 @@ known, scoring reviews against the samples they did not pool avoids the
 overlap altogether: see \code{\link[=qtp_reviews]{qtp_reviews()}} for study-level data.
 
 Only the \code{theory_version} column tells stacked versions apart. If the
-versions are labelled in another column, an observation for which two
+versions are labeled in another column, an observation for which two
 versions make the same commitment counts as a repeated source. The issue
 reported by \code{\link[=qtp]{qtp()}} then names the columns in which the copies differ
 (up to five, those with the fewest distinct values first).
@@ -61,7 +61,7 @@ is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}
 }
 \examples{
 set.seed(1)
-fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 qtp_diagnostics(fit)
 }
 \seealso{

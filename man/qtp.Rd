@@ -6,9 +6,9 @@
 \usage{
 qtp(
   data,
-  founder,
+  commitment,
   holdout = c("source", "later", "none"),
-  framework = c("both", "frequentist", "bayes"),
+  evidence = c("both", "signed", "bayes"),
   tau = "relation",
   reference = c("cumulative", "none"),
   ties = c("pool", "drop"),
@@ -28,7 +28,7 @@ qtp(
 \item{data}{An effect-level data frame; see \code{\link[=qtp_prepare]{qtp_prepare()}} and
 \code{\link[=qtp_template]{qtp_template()}}.}
 
-\item{founder}{Where commitments come from: \code{"provided"} (the \code{delta}
+\item{commitment}{Where commitments come from: \code{"provided"} (the \code{delta}
 column) or \code{"earliest"} (the first estimate of each relation). Required.}
 
 \item{holdout}{Which observations are scored. \code{"source"} (default)
@@ -39,8 +39,9 @@ commitment's \code{anchor_year}. \code{"none"} scores every row, including
 founding rows scored against themselves. Rows without a commitment are
 never scored.}
 
-\item{framework}{Which evidence-against-zero series appear in summaries:
-\code{"both"}, \code{"frequentist"} or \code{"bayes"}.}
+\item{evidence}{Which evidence-against-zero series appear in summaries:
+\code{"both"} (default), \code{"signed"} (Witte's HQ and its variance-scaled
+forms) or \code{"bayes"} (the informed Bayes factor).}
 
 \item{tau}{Between-study SD of true effects, used by the predictive
 distributions of both the commitments and the reference forecaster.
@@ -95,7 +96,7 @@ from a random-effects meta-analysis of the rows of its relation
 published in earlier years. Positive skill means the commitment
 predicted better than simply pooling the evidence available at the
 time.
-\item \strong{Evidence against zero} (\code{\link[=qtp_score]{qtp_score()}}): Witte's (2025)
+\item \strong{Evidence against zero} (\code{\link[=qtp_hq]{qtp_hq()}}): Witte's (2025)
 hypothesis-quality (HQ) scores (\code{hq_positive}, \code{hq_signed}), their
 variance-scaled forms from the original analysis scripts
 (\code{positive_scaled}, \code{signed_scaled}), which the TQ totals of
@@ -109,7 +110,7 @@ combines \code{delta_se} with the commitment's share of the between-study
 variance when it was copied from an estimate in the data (see
 \code{anchor_tau_share} in \code{\link[=qtp_founders]{qtp_founders()}}). The reference forecaster
 assigns the same variance to the same estimate, so neither forecaster
-is favoured by how heterogeneity is counted. A blank \code{delta_se} is
+is favored by how heterogeneity is counted. A blank \code{delta_se} is
 treated as 0 (an exact prediction) by the accuracy scores; the Bayes
 factor is then not computed.
 
@@ -121,7 +122,7 @@ review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{q
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 fit
 summary(fit)
 }

@@ -5,25 +5,25 @@ v <- stats::setNames(rep(.04, 10), ids)
 y <- stats::setNames(seq(.1, 1, .1), ids)
 
 test_that("checkpoint overlap and sampling covariance are correct", {
-  m <- qtp_checkpoint(a, b, effects = y, variances = v)
+  m <- qtp_overlap(a, b, effects = y, variances = v)
   expect_identical(m$jaccard, .4)
   expect_identical(m$reused_fraction, .5)
   expect_identical(m$first_seen, ids[7:10])
   expect_equal(unname(m$sampling["correlation"]), 4 / sqrt(48))
   expect_equal(unname(m$first_seen_summary["estimate"]), .85)
-  vary <- qtp_checkpoint(a, b, history = union(a, "s7"), variances = v,
+  vary <- qtp_overlap(a, b, history = union(a, "s7"), variances = v,
                          current_weights = stats::setNames(seq_along(b), b))
   expect_length(vary$first_seen, 3L)
-  same <- qtp_checkpoint(a, a, effects = y, variances = v)
+  same <- qtp_overlap(a, a, effects = y, variances = v)
   expect_identical(unname(same$sampling["change_se"]), 0)
-  expect_identical(unname(qtp_checkpoint(a, ids[7:10], variances = v)$sampling["covariance"]), 0)
-  expect_error(qtp_checkpoint(c(a, a), b), "distinct")
+  expect_identical(unname(qtp_overlap(a, ids[7:10], variances = v)$sampling["covariance"]), 0)
+  expect_error(qtp_overlap(c(a, a), b), "distinct")
 })
 
 test_that("checkpoint IDs and value names are matched after trimming", {
   padded <- stats::setNames(v, paste0(" ", names(v)))
-  expect_equal(qtp_checkpoint(factor(a), b, variances = padded)$sampling,
-               qtp_checkpoint(a, b, variances = v)$sampling)
+  expect_equal(qtp_overlap(factor(a), b, variances = padded)$sampling,
+               qtp_overlap(a, b, variances = v)$sampling)
 })
 
 test_that("revision comparisons agree with the likelihood ratio and summarize by cluster", {

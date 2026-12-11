@@ -32,7 +32,7 @@ fill in with a spreadsheet program and read back with \code{\link[=qtp_read]{qtp
 \code{source_id} (stable study or meta-analysis ID), \code{relation}, \code{year},
 \code{estimate} and its sampling \code{se} on one common effect scale; \code{delta}
 and \code{delta_se} (the commitment and its uncertainty, for
-\code{founder = "provided"}); \code{anchor_type}, \code{anchor_id} and \code{anchor_year}
+\code{commitment = "provided"}); \code{anchor_type}, \code{anchor_id} and \code{anchor_year}
 (where and when the commitment was fixed; see \code{\link[=qtp_founders]{qtp_founders()}});
 \code{theory_version} and \code{anchor_rationale} (documentation, and grouping in
 \code{\link[=qtp_aggregate]{qtp_aggregate()}}); \code{primary_studies} (semicolon-separated
@@ -52,7 +52,7 @@ searched; see the field guide in \code{\link[=qtp_reviews]{qtp_reviews()}}), \co
 \code{se} and \code{tau} (the published pooled estimate, its SE and the
 between-sample SD, on the samples' scale; see \code{\link[=qtp_se_from_ci]{qtp_se_from_ci()}}), \code{k}
 (samples pooled), \code{model} (\code{random}, \code{fixed} or \code{other}), \code{kind}
-(\code{review} or \code{theory}), \code{corrected} (TRUE for artefact-corrected
+(\code{review} or \code{theory}), \code{corrected} (TRUE for artifact-corrected
 estimates), \code{metric} and \code{label}.
 \item \code{"membership"} (optional alternative to \code{pooled_in}): one row per
 review and pooled sample. \code{review_id} and either \code{sample_id} or

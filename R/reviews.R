@@ -99,7 +99,7 @@
 #' | Hartung-Knapp-Sidik-Jonkman interval | as above | `qtp_se_from_ci(..., df = k - 1)` | reported tau | `other` |
 #' | Multilevel or robust-variance meta-analysis | as above | its SE | reported total tau | `other` |
 #' | Hunter-Schmidt bare-bones (r-bar, SD_r, SD_rho) | `atanh(r_bar)` | about `SD_r / (sqrt(k) * (1 - r_bar^2))` | about `SD_rho / (1 - r_bar^2)` | `random` |
-#' | Psychometric (artefact-corrected) estimate | prefer the bare-bones values; otherwise set `corrected = TRUE` | | | |
+#' | Psychometric (artifact-corrected) estimate | prefer the bare-bones values; otherwise set `corrected = TRUE` | | | |
 #' | Bayesian meta-analysis | posterior mean | posterior SD | posterior median tau | `other` |
 #' | PDG average with scale factor S | the average | the quoted error (already multiplied by S) | blank | `other` |
 #' | CODATA recommended value | the value | its standard uncertainty | blank | `other` |
@@ -205,7 +205,7 @@
 #' published before its cutoff year, leaving out every sample of \eqn{j}'s
 #' paper. Skill compares the review with the chosen reference
 #' (`skill_crps = ref_crps - crps`, `skill_log = log_score - ref_log_score`;
-#' positive favours the review) only where the reference is an equally or
+#' positive favors the review) only where the reference is an equally or
 #' better informed forecaster (`ref_status = "ok"`): for the cumulative
 #' reference, samples published after the cutoff year; for the available
 #' reference, every sample the review did not pool and that is not from a
@@ -306,8 +306,8 @@
 #'     `samples` is a table returned by [qtp_samples()].
 #'   * `linear`: internal quantities for [qtp_progress()].
 #'   * the settings `commitment`, `holdout`, `tau`, `reference`,
-#'     `paper_cor`, `effect_cor`, `moderators`, `framework` (`"none"`),
-#'     `founder` (`"reviews"`), and `issues`.
+#'     `paper_cor`, `effect_cor`, `moderators`, `evidence` (`"none"`), and
+#'     `issues`.
 #'
 #'   [qtp_aggregate()] and [qtp_trajectory()] work on the fit; their
 #'   program rows weight review-sample pairs. See also
@@ -520,7 +520,7 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
                         sheet = prepared$sheet, commitment = commitment, holdout = holdout,
                         tau = tau, reference = reference, paper_cor = paper_cor,
                         effect_cor = prepared$effect_cor, moderators = moderators,
-                        framework = "none", founder = "reviews"),
+                        evidence = "none"),
                    class = c("qtp_review_fit", "qtp_fit"))
   fit$issues <- c(prepared$issues, review_issues(fit, mem$issues, rv))
   if (length(fit$issues))
@@ -1355,7 +1355,7 @@ review_issues <- function(fit, membership_issues, rv) {
                                           info$estimate[off], info$rec_estimate[off])))))
   corrected <- review & info$corrected
   add(any(corrected), paste0(
-    sum(corrected), " review(s) report artefact-corrected estimates (corrected = TRUE), which ",
+    sum(corrected), " review(s) report artifact-corrected estimates (corrected = TRUE), which ",
     "forecast corrected rather than observed effects; prefer the bare-bones values or use ",
     "commitment = 'recomputed': ", list_items(label[corrected])))
   late <- d$status == "pooled" & d$kind == "review" & d$year > d$cutoff_year

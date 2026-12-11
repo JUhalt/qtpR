@@ -38,7 +38,7 @@ check_advice <- c(
   tau_fallback = "These rows borrowed tau from other relations or used 0: supply tau (tau = a named vector with one value per relation), or report their scores separately.",
   tau_sensitivity = "Conclusions change with the tau estimator: report both sets of results (x$tau_sensitivity) and avoid claims that depend on the choice.",
   tau_hindsight = "Scores change when a row is left out of its own tau, so hindsight tau is informing the score: report the leave-one-out results or refit with tau = \"prequential\".",
-  icc_z = "Rows from the same {cluster} are correlated: read mean z, coverage and the PIT tests on all rows as optimistic. Use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence, or analyse one row per {cluster}.",
+  icc_z = "Rows from the same {cluster} are correlated: read mean z, coverage and the PIT tests on all rows as optimistic. Use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence, or analyze one row per {cluster}.",
   icc_skill = "The skill SEs of summary(fit) are already clustered by {cluster}; report the effective sample size alongside n.",
   cluster_df = "Too few effective clusters for reliable cluster-robust tests: report skill descriptively, or add independent {clusters} before testing.",
   few_clusters_relation = "Results of single {groups} rest on few {clusters}: interpret the program-level aggregates (qtp_aggregate(fit, \"program\")) and treat {group} results as descriptive.",
@@ -47,16 +47,16 @@ check_advice <- c(
   pit_reference = "The model shared by both forecasters (normal errors, this tau) fits poorly: check outliers, tau and the SEs.",
   pit_interpretation = "Read the commitment calibration together with the reference result, as the message states.",
   tails = "Too many estimates fall in the tails of a forecaster's predictive distribution. When the commitments' misses fall in one tail, the commitments are biased in that direction (see founder_deviation and trend); when both forecasters miss, or many rows have |z| > 3, suspect the shared model (tau, SEs, normality) or outliers.",
-  coverage_narrow = "Commitment intervals are too narrow: the commitment is off-centre or overconfident. Compare with founder_deviation; if overconfidence is the issue, state a larger commitment SD.",
+  coverage_narrow = "Commitment intervals are too narrow: the commitment is off-center or overconfident. Compare with founder_deviation; if overconfidence is the issue, state a larger commitment SD.",
   coverage_wide = "Commitment intervals are too wide, so the scores are lenient: tau may be inflated (see the heterogeneity checks) or the commitment SD too large.",
   ref_coverage_narrow = "The reference forecaster is overconfident here, so tau is probably too small for this relation: check the tau estimator and dependence.",
   ref_coverage_wide = "The reference forecaster is too cautious here, so tau is probably inflated for this relation: check the heterogeneity flags and compare with PM tau.",
-  scale_bounds = "Predictive intervals extend past |r| = 1: analyse correlations on the Fisher z scale (convert estimates and SEs with qtp_fisher_z(r, n), and the commitments with atanh()); forecasts on z map back inside the bounds.",
+  scale_bounds = "Predictive intervals extend past |r| = 1: analyze correlations on the Fisher z scale (convert estimates and SEs with qtp_fisher_z(r, n), and the commitments with atanh()); forecasts on z map back inside the bounds.",
   effect_type = "Observed, corrected and partial effects are not comparable: convert them to one type, or score them as separate relations. Add an effect_type column if it is missing.",
   founder_deviation = "The commitment lies far from the later evidence. Check that it uses the same effect type and metric (for example a disattenuated founder); for an empirical benchmark, consider a later or theory-derived starting point.",
   trend = "Estimates drift over time: changes in measures, designs or populations may be confounded with theory change. Check moderators, and compare the scores across years (qtp_aggregate(fit, \"year\")) or refit within periods.",
   pet = "Descriptive only: a small-study pattern in study-level data suggests publication bias. Compare scores on large studies only.",
-  labels_case = "Harmonise relation labels: case variants split one relation into several.",
+  labels_case = "Harmonize relation labels: case variants split one relation into several.",
   labels_variants = "Labels with suffixes (for example _beta or _Z) are usually different effects; recode them as separate relations or merge them deliberately.",
   labels_single = "Single-row relations get no tau of their own (they borrow it or are excluded) and give no evidence about change over time; drop them, merge them with their base relation if they measure the same effect, or report them separately.",
   converted_rows = "Rows converted from d or odds ratios carry conversion assumptions: check them, or score them separately.",
@@ -67,7 +67,7 @@ check_advice <- c(
   hq_dead_zone = "Many Wald decisions are inconclusive: report HQ/TQ as legacy metrics alongside the accuracy scores.",
   hq_tau_decisions = "HQ ignores heterogeneity, and many decisions change once tau is included: do not base conclusions on HQ/TQ.",
   hq_concentration = "A few rows dominate TQ: report the top contributors, and lead with accuracy scores.",
-  hq_bf_tau = "Some Bayes factors favour the commitment although it is further from the estimate than zero: report the tau-aware Bayes factor (given in the message; per row hq_bayes(estimate, sqrt(se^2 + tau^2), delta, delta_se)) instead.",
+  hq_bf_tau = "Some Bayes factors favor the commitment although it is further from the estimate than zero: report the tau-aware Bayes factor (given in the message; per row hq_bayes(estimate, sqrt(se^2 + tau^2), delta, delta_se)) instead.",
   hq_se_rounding = "Rows with rounded SEs carry much of HQ: recompute their SEs from N before reporting HQ.")
 
 # Advice that depends on the fit: by check, one entry per variant, chosen by
@@ -77,7 +77,7 @@ check_advice_variants <- list(
     r = "Where the source gives N, recompute the SE of r as (1 - r^2)/sqrt(N - 1) instead of from a rounded interval, or move the whole analysis to Fisher z (qtp_fisher_z(r, n) converts estimates and SEs; convert the commitments too); treat log scores and HQ of these rows with caution.",
     fisher_z = "Where the source gives N, recompute the SE as 1/sqrt(N - 3) (qtp_fisher_z(r, n)$se) instead of from a rounded interval; treat log scores and HQ of these rows with caution."),
   pit_reference = c(
-    r = "The model shared by both forecasters (normal errors, this tau) fits poorly: check outliers, tau and the SEs, and consider analysing the correlations on the Fisher z scale (qtp_fisher_z())."),
+    r = "The model shared by both forecasters (normal errors, this tau) fits poorly: check outliers, tau and the SEs, and consider analyzing the correlations on the Fisher z scale (qtp_fisher_z())."),
   overlap = c(
     unknown = "Primary-study overlap is unknown: list each row's primary studies in a primary_studies column (semicolon-separated IDs), or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     partial = "Overlap is only partly known: list the primary studies of every scored row, or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
@@ -164,7 +164,7 @@ check_advice_for <- function(check, x = NULL) {
 #' @family program
 #' @examples
 #' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-#' fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+#' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 #' chk <- qtp_check(fit, checks = c("heterogeneity", "dependence"), B = 0)
 #' print(chk)
 #' print(chk, detail = TRUE)

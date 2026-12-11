@@ -6,13 +6,15 @@ authors:
   - family-names: Uhalt
     given-names: Joshua
     orcid: "https://orcid.org/0000-0003-1455-8737"
-license: GPL-3.0-only
+license:
+  - GPL-3.0-only
+  - CC-BY-4.0
 repository-code: "https://github.com/JUhalt/qtpR"
 url: "https://github.com/JUhalt/qtpR"
 abstract: >-
   qtpR scores the quantitative commitments of a research program against
   later evidence. Each commitment is treated as a forecast and scored with
-  proper scoring rules (CRPS, log score, interval coverage) against a
+  proper scoring rules (CRPS, log score) and interval coverage against a
   cumulative meta-analysis of the evidence available before it. With
   study-level data, each review is scored on the primary samples it did not
   pool, and successive reviews are tested for progress beyond their

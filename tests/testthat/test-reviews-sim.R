@@ -41,7 +41,7 @@ test_that("under a stable effect the tests hold their size and gains match preci
   expect_lte(rejection(x$pairs$p_stable_log), .15)
   expect_lte(rejection(x$reviews$p_stable_crps), .15)
   expect_lte(rejection(x$pairs$change_p), .15)
-  # The null draws are centred on the precision-only expectation
+  # The null draws are centered on the precision-only expectation
   expect_lt(abs(mean(x$pairs$null_mean_crps - x$pairs$expected_crps_gain)), 2e-4)
   expect_true(all(x$paper_cor == 0))
 })

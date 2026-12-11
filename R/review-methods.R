@@ -447,7 +447,7 @@ qtp_sensitivity.qtp_review_fit <- function(fit, ...) {
 #' review's year (or the last sample year), with a band of
 #' \eqn{\pm 1.96 \sqrt{u^2 + \tau^2}} (the commitment's uncertainty and the
 #' heterogeneity of true effects, the median over its rows) and a dashed
-#' line at its cutoff year. Theory values are drawn in a second colour.
+#' line at its cutoff year. Theory values are drawn in a second color.
 #'
 #' `type = "accuracy"` draws, for each review, the cumulative CRPS skill
 #' against the reference by sample year ([qtp_trajectory()] on the review's

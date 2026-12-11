@@ -212,7 +212,7 @@
 #' * `hq_concentration`: the share of TQ (or unscaled HQ) held by the 5
 #'   largest rows above `hq_top5_note` (note) or `hq_top5_warning`
 #'   (warning).
-#' * `hq_bf_tau`: Bayes factors favouring \eqn{\delta} although the
+#' * `hq_bf_tau`: Bayes factors favoring \eqn{\delta} although the
 #'   estimate is closer to zero; note.
 #' * `hq_se_rounding`: rows whose SE may be off by `se_rel_err` hold more
 #'   than `se_hq_share` of unscaled HQ; warning.
@@ -383,7 +383,7 @@
 #' @family program
 #' @examples
 #' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-#' fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+#' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 #' \donttest{
 #' # About 5 seconds: the bootstrap checks refit the program B times
 #' chk <- qtp_check(fit, B = 50, seed = 1)
@@ -636,7 +636,7 @@ check_frame_fit <- function(fit, opt) {
   }
   list(class = "qtp_fit", fit = fit, rows = d, ev = ev, evidence = d[ev, , drop = FALSE],
        scored = s, mode = mode, tau_method = fit$tau_method %||% "DL",
-       framework = fit$framework %||% "both", reference = fit$reference %||% "cumulative",
+       framework = fit$evidence %||% "both", reference = fit$reference %||% "cumulative",
        alpha = fit$alpha %||% .05, beta = fit$beta %||% .05,
        scale = check_scale(opt$scale, d, s), n_col = check_n_column(opt$n, d),
        words = list(cluster = "source", clusters = "sources", group = "relation",
@@ -1582,7 +1582,7 @@ check_run <- function(cf, opt) {
     }
     # The tables with CI bounds: the fit's rows, or for a review fit the
     # effect rows of the samples sheet (else the samples table) and the
-    # reviews. Rows of several tables are labelled with their table.
+    # reviews. Rows of several tables are labeled with their table.
     ci_tabs <- cf$ci_rows %||% list(rows = rows)
     ci_tabs <- ci_tabs[vapply(ci_tabs, function(t) all(opt$ci %in% names(t)), logical(1))]
     ci_cols <- length(ci_tabs) > 0L
@@ -2178,7 +2178,7 @@ check_run <- function(cf, opt) {
     } else {
       h <- hq$summary
       out$hq <- h
-      freq <- cf$framework %in% c("both", "frequentist")
+      freq <- cf$framework %in% c("both", "signed")
       if (freq) {
         flag(A, "hq_dead_zone", "program", NA, "dead_share", h$dead_share, sprintf("<= %s", th$hq_dead),
              if (h$dead_share > th$hq_dead) "note" else "ok",
@@ -2198,15 +2198,15 @@ check_run <- function(cf, opt) {
                      chk_pct(h$top5_share), h$tq_signed, chk_pct(h$hq_unscaled_top5_share)))
       } else {
         for (k in c("hq_dead_zone", "hq_tau_decisions", "hq_concentration"))
-          skip(A, k, "framework = 'bayes': the frequentist HQ/TQ scores are not reported.")
+          skip(A, k, "evidence = 'bayes': the HQ/TQ scores are not reported.")
       }
       if (cf$framework %in% c("both", "bayes")) {
         flag(A, "hq_bf_tau", "program", NA, "bf_misleading", h$bf_misleading, "0",
              if (h$bf_misleading > 0) "note" else "ok",
-             sprintf("%d Bayes factors favour delta although the estimate is closer to zero; with tau in both hypotheses, %d do (median log BF %.1f vs %.1f).",
+             sprintf("%d Bayes factors favor delta although the estimate is closer to zero; with tau in both hypotheses, %d do (median log BF %.1f vs %.1f).",
                      h$bf_misleading, h$bf_tau_misleading, h$median_log_bf, h$median_log_bf_tau))
       } else {
-        skip(A, "hq_bf_tau", "framework = 'frequentist': Bayes factors are not reported.")
+        skip(A, "hq_bf_tau", "evidence = 'signed': Bayes factors are not reported.")
       }
       if (freq) {
         hs <- se_round$hq_share
@@ -2215,7 +2215,7 @@ check_run <- function(cf, opt) {
              sprintf("Rows whose SE could be off by %s or more from CI rounding hold %s of unscaled HQ.",
                      chk_pct(th$se_rel_err, 0), if (is.na(hs)) "an unknown share" else chk_pct(hs)))
       } else {
-        skip(A, "hq_se_rounding", "framework = 'bayes': the frequentist HQ/TQ scores are not reported.")
+        skip(A, "hq_se_rounding", "evidence = 'bayes': the HQ/TQ scores are not reported.")
       }
     }
   }

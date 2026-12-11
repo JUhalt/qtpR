@@ -15,7 +15,7 @@
 #' mean near 0 (no bias) and mean square near 1 (honest uncertainty) when
 #' the commitments are calibrated; `covered_95` should then be near .95.
 #'
-#' @inheritParams qtp_score
+#' @inheritParams qtp_hq
 #' @param delta_se Uncertainty (SD) of each commitment. Missing values are
 #'   treated as 0, that is, as point predictions.
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
@@ -69,7 +69,7 @@ normal_crps <- function(y, mean, sd) {
 #' DerSimonian-Laird estimate of the between-study SD \eqn{\tau} of true
 #' effects, optionally within groups such as relations.
 #'
-#' @inheritParams qtp_score
+#' @inheritParams qtp_hq
 #' @param group Optional grouping vector; one estimate is returned per group.
 #' @return A named numeric vector of \eqn{\tau} estimates (`NA` for groups
 #'   with fewer than two usable observations).

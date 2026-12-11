@@ -6,7 +6,7 @@
 print_tpb_fit <- local({
   fit <- NULL
   function() {
-    if (is.null(fit)) fit <<- suppressWarnings(qtp(tpb_data(), founder = "provided"))
+    if (is.null(fit)) fit <<- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
     fit
   }
 })
@@ -19,7 +19,7 @@ print_overlap_check <- function(primary_studies) {
                   estimate = y, se = .05, delta = .3, delta_se = NA, anchor_type = "theory_derived",
                   anchor_id = "external", anchor_year = 2000)
   d$primary_studies <- primary_studies
-  qtp_check(suppressWarnings(qtp(d, founder = "provided")), checks = "dependence", B = 0)
+  qtp_check(suppressWarnings(qtp(d, commitment = "provided")), checks = "dependence", B = 0)
 }
 
 # The advice of one check in summary().
@@ -81,7 +81,7 @@ test_that("labels_single advice does not claim single-row relations cannot be sc
   d <- rbind(d, data.frame(source_id = "S99", relation = "y", year = 2010, estimate = .2, se = .05,
                            delta = .25, delta_se = .05, anchor_type = "theory_derived",
                            anchor_id = "theory", anchor_year = 2000))
-  fit <- suppressWarnings(qtp(d, founder = "provided"))
+  fit <- suppressWarnings(qtp(d, commitment = "provided"))
   expect_true(fit$rows$included[fit$rows$relation == "y"])
   chk <- qtp_check(fit, checks = "comparability", B = 0)
   expect_match(chk$flags$message[chk$flags$check == "labels_single"], "(1 of them scored)", fixed = TRUE)
@@ -162,7 +162,7 @@ test_that("every function and table named in the advice exists", {
 })
 
 test_that("the detail view lists checks that passed for some scores or forecasters", {
-  x <- qtp_check(suppressWarnings(qtp(tpb_data(), founder = "provided", reference = "none")),
+  x <- qtp_check(suppressWarnings(qtp(tpb_data(), commitment = "provided", reference = "none")),
                  checks = "influence", B = 0)
   s <- summary(x)
   expect_identical(s$verdict[s$check %in% c("influence_row", "influence_source")], c("PASS", "PASS"))

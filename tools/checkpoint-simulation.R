@@ -10,7 +10,7 @@ earlier <- 1:6
 later <- c(1,3,4,5,7:10)
 ids <- paste0("s",1:10)
 v <- stats::setNames(rep(sigma^2,10),ids)
-cp <- qtp_checkpoint(ids[earlier],ids[later],variances=v)
+cp <- qtp_overlap(ids[earlier],ids[later],variances=v)
 draws <- matrix(stats::rnorm(B*10,truth,sigma),nrow=B)
 y1 <- rowMeans(draws[,earlier])
 y2 <- rowMeans(draws[,later])

@@ -61,7 +61,7 @@ All values are on the Fisher z scale. Positive values mean that more threat goes
 
 - **Riek, Mania and Gaertner (2006)** pooled studies of every kind of outgroup: race, gender, sexual orientation, illness, national and laboratory groups, and migrants. It prints no SE, interval or tau. The SE and tau here were derived from its k, total N and Q, assuming equal sample sizes, so they are approximate and its tau (`r num(rv("Riek2006", RT, "tau"))` and `r num(rv("Riek2006", ST, "tau"))`) is a lower bound. Its cutoff (`r rv("Riek2006", RT, "cutoff_year")`) is inferred from its latest reference.
 - **Cowling, Anderson and Ferguson (2019)** covers refugees and asylum seekers only, and its threat estimates rest on k = `r rv("Cowling2019", RT, "k")` studies. Its estimates (z = `r num(rv("Cowling2019", RT, "estimate"), 2)` and `r num(rv("Cowling2019", ST, "estimate"), 2)`) lie far above those of the other two reviews (`r num(min(others), 2)` to `r num(max(others), 2)`). Its search ended in `r rv("Cowling2019", RT, "cutoff_year")`.
-- **Knez (2020)** is an unpublished honours thesis on immigrants and refugees. Its search ended in `r rv("Knez2020", RT, "cutoff_year")`, and its Table 2 prints one row per effect. `k` counts its independent samples, not its printed rows.
+- **Knez (2020)** is an unpublished honors thesis on immigrants and refugees. Its search ended in `r rv("Knez2020", RT, "cutoff_year")`, and its Table 2 prints one row per effect. `k` counts its independent samples, not its printed rows.
 
 ## The samples
 

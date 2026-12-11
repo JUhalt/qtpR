@@ -8,8 +8,6 @@ test_that("bundled data and template are read", {
   qtp_template(path)
   expect_error(qtp_template(path), "exists")
   unlink(path)
-  for (name in c("itt_meta.csv", "ch_meta.csv"))
-    expect_gt(nrow(utils::read.csv(system.file("extdata", name, package = "qtpR"))), 0L)
 })
 
 test_that("Excel's Windows-1252 CSVs keep every row and accent", {
@@ -36,7 +34,7 @@ test_that("semicolon CSVs, blank cells and missing optional columns are handled"
   unlink(path)
 })
 
-test_that("unlabelled columns, trailing separators and odd layouts are read", {
+test_that("unlabeled columns, trailing separators and odd layouts are read", {
   path <- tempfile(fileext = ".csv")
   writeLines(c("source_id,relation,year,estimate,se,", "A,r,2001,.30,.05,", "B,r,2003,.25,.04,checked"), path)
   x <- qtp_read(path)
@@ -56,7 +54,7 @@ test_that("unlabelled columns, trailing separators and odd layouts are read", {
 
 test_that("period plots and tables are produced", {
   x <- tpb_data()
-  p <- qtp_periods(x$year, qtp_score(x$estimate, x$se, x$delta, x$delta_se)$signed_scaled)
+  p <- qtp_periods(x$year, qtp_hq(x$estimate, x$se, x$delta, x$delta_se)$signed_scaled)
   expect_equal(round(sum(p$total, na.rm = TRUE), 5), 32.06845)
   expect_true(is.na(p$total[p$year == 1996]))
   expect_s3_class(qtp_table(p), "knitr_kable")

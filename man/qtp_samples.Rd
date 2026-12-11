@@ -103,11 +103,11 @@ Rothstein, H. R. (2009). \emph{Introduction to meta-analysis}. Wiley.
 Other checkpoints:
 \code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
 \code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
 \code{\link[=qtp_compare]{qtp_compare()}},
 \code{\link[=qtp_decompose]{qtp_decompose()}},
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
 \code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_overlap]{qtp_overlap()}},
 \code{\link[=qtp_progress]{qtp_progress()}},
 \code{\link[=qtp_reviews]{qtp_reviews()}},
 \code{\link[=qtp_sensitivity.qtp_review_fit]{qtp_sensitivity.qtp_review_fit()}},

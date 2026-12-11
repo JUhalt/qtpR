@@ -1,6 +1,6 @@
-# Derivation of reviews.csv (estimate, se, tau) for the TPB intention -> behaviour checkpoints
+# Derivation of reviews.csv (estimate, se, tau) for the TPB intention -> behavior checkpoints
 
-All values are on the Fisher z scale. estimate = atanh(printed uncorrected pooled r), except Notani (1998), which prints the mean z itself, and McEachan et al. (2011), which prints no uncorrected overall value (reconstructed below). None of the eight values is artefact-corrected (corrected = FALSE).
+All values are on the Fisher z scale. estimate = atanh(printed uncorrected pooled r), except Notani (1998), which prints the mean z itself, and McEachan et al. (2011), which prints no uncorrected overall value (reconstructed below). None of the eight values is artifact-corrected (corrected = FALSE).
 
 ## General formulas
 
@@ -38,7 +38,7 @@ Inputs (journal p. 336): r-bar = .53, k = 87 Table 1 rows, total N = 11,566, "on
 
 reviews.csv: estimate 0.497311, se 0.040682, tau 0.266362, k 42, year 1993, cutoff_year 1986
 
-Inputs (Table 3, journal p. 346, BI-B, column "sampling error only"): r-bar = .46, k = 47, N = 10,203, 95% CI .40-.53, corrected SD = .21, homogeneity chi2 = 793.67 (df 46). The artefact-corrected values (.54 and .82) are not used.
+Inputs (Table 3, journal p. 346, BI-B, column "sampling error only"): r-bar = .46, k = 47, N = 10,203, 95% CI .40-.53, corrected SD = .21, homogeneity chi2 = 793.67 (df 46). The artifact-corrected values (.54 and .82) are not used.
 
 - HS homogeneity statistic chi2 = N s2_r / (1 - r^2)^2, so s2_r = chi2 (1 - r^2)^2 / N = 0.048351 (SD_obs = 0.2199)
 - s2_e = (1 - r^2)^2 k / N = 0.002863; SD_res from chi2 = 0.2133 (printed .21)
@@ -46,7 +46,7 @@ Inputs (Table 3, journal p. 346, BI-B, column "sampling error only"): r-bar = .4
 - SE_z = (SD_obs / sqrt(47)) / (1 - r^2) = 0.040682  (check: the printed CI .40-.53 implies SE_r of about .033; SD_obs/sqrt(47) = 0.0321)
 - tau_z = printed SD .21 / (1 - r^2) = 0.266362  (from the chi2-derived SD_res: 0.270521)
 - k (reviews.csv) = 42: samples in this register with pooled_in KimHunter1993b. KH's combined rows for Davidson & Morrison (husbands + wives, N 351) and Oliver & Berger (N 792) are attached to both samples of each paper, so this count is 2 higher than KH's own count of these groups.
-- cutoff_year 1986: no search dates; text pp. 338 and 356 say "the latest article included was dated 1986". Table 2 row 85 (Shepherd 1987) is dated 1987 but has no BI-B value, so no pooled intention-behaviour sample lies after the cutoff.
+- cutoff_year 1986: no search dates; text pp. 338 and 356 say "the latest article included was dated 1986". Table 2 row 85 (Shepherd 1987) is dated 1987 but has no BI-B value, so no pooled intention-behavior sample lies after the cutoff.
 
 ## VanDenPutte1993
 
@@ -82,7 +82,7 @@ Inputs (Table 2, journal p. 412): r-bar = .45, k = 98 rows, N = 26,906 (the Meth
 
 reviews.csv: estimate 0.604156, se 0.064523, tau 0.272904, k 19, year 1998, cutoff_year 1994
 
-Inputs (Table 1, journal p. 61): r = .54 (intention -> future behaviour, bivariate), k = 19 "study outcomes", Q = 307.90 (df 18 assumed = k - 1), N not reported. Method: Fisher z with n - 3 weights, fixed effect.
+Inputs (Table 1, journal p. 61): r = .54 (intention -> future behavior, bivariate), k = 19 "study outcomes", Q = 307.90 (df 18 assumed = k - 1), N not reported. Method: Fisher z with n - 3 weights, fixed effect.
 
 The review is a fixed-effect (n - 3 weighted) z-average and prints neither N nor an interval, so a random-effects-equivalent SE and tau are approximated with an equal-n proxy: n-bar = mean N of the 12 register samples matched to this review's reference list (219.2; median 134; range 40-665).
 
@@ -122,7 +122,7 @@ Reading of the interval: a sampling CI with k = 45 and n of about 136 would be a
 
 reviews.csv: estimate 0.510070, se 0.032019, tau 0.208254, k 48, year 2001, cutoff_year 1997
 
-Inputs (Table 1, journal p. 481): r = .47 (BI-behaviour), k = 48 "N of tests" (independent tests), chi2 = 396 (df not printed; 47 assumed), N not reported. Method: Fisher z weighted by N - 3, fixed effect.
+Inputs (Table 1, journal p. 481): r = .47 (BI-behavior), k = 48 "N of tests" (independent tests), chi2 = 396 (df not printed; 47 assumed), N not reported. Method: Fisher z weighted by N - 3, fixed effect.
 
 The review is a fixed-effect (n - 3 weighted) z-average and prints neither N nor an interval, so a random-effects-equivalent SE and tau are approximated with an equal-n proxy: n-bar = mean N of the 14 register samples matched to this review's reference list (174.2; median 142; range 75-665).
 
@@ -145,7 +145,7 @@ The review is a fixed-effect (n - 3 weighted) z-average and prints neither N nor
 
 reviews.csv: estimate 0.422660, se 0.014275, tau 0.211933, k 237, year 2011, cutoff_year 2010
 
-Inputs: Table 1 (p. 11) prints only the artefact-corrected overall value for INT-BR (mean rho .43, SD_rho .19, k = 237 prospective tests, 6.77% of variance due to artefacts). The overall r_c (corrected for sampling error only) is said to be in Supplementary Table 2, which is not in the article. Table 2 (p. 13) prints r_c, rho, k and N for six behaviour types:
+Inputs: Table 1 (p. 11) prints only the artifact-corrected overall value for INT-BR (mean rho .43, SD_rho .19, k = 237 prospective tests, 6.77% of variance due to artifacts). The overall r_c (corrected for sampling error only) is said to be in Supplementary Table 2, which is not in the article. Table 2 (p. 13) prints r_c, rho, k and N for six behavior types:
 
 | type | r_c | rho | k | N |
 |---|---|---|---|---|
@@ -167,4 +167,4 @@ Inputs: Table 1 (p. 11) prints only the artefact-corrected overall value for INT
 
 ## Domain reviews (domain_reviews.csv; not checkpoints)
 
-Sheeran & Orbell (1998), Cooke & French (2008), Scalco et al. (2017) and Sur et al. (2022) supply later samples. Their pooled values are given in domain_reviews.csv in the reviews.csv layout plus extra columns (stated SE from the printed CI, fixed-effect SE from N, derivation text). They estimate domain-specific means (condom use, screening, organic food, physical activity with disability), not the broad intention-behaviour mean of the checkpoints, so they are not added to reviews.csv. Their samples carry the review name in samples.csv column in_domain_review, not in pooled_in, so that pooled_in names only reviews present in reviews.csv.
+Sheeran & Orbell (1998), Cooke & French (2008), Scalco et al. (2017) and Sur et al. (2022) supply later samples. Their pooled values are given in domain_reviews.csv in the reviews.csv layout plus extra columns (stated SE from the printed CI, fixed-effect SE from N, derivation text). They estimate domain-specific means (condom use, screening, organic food, physical activity with disability), not the broad intention-behavior mean of the checkpoints, so they are not added to reviews.csv. Their samples carry the review name in samples.csv column in_domain_review, not in pooled_in, so that pooled_in names only reviews present in reviews.csv.

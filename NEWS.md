@@ -1,9 +1,25 @@
 # qtpR 0.0.1.9006
 
+## Breaking changes before the first release
+
+These renames make the names say what the functions do. No computed value changes.
+
+* `qtp_score()` is now `qtp_hq()`. The new name shows that it computes Witte's HQ, a legacy index of evidence against zero.
+* `qtp_checkpoint()` is now `qtp_overlap()`, because "checkpoint" now means a review.
+* `qtp(founder = )` and `qtp_founders(founder = )` are now `commitment =`, matching `qtp_reviews(commitment = )`.
+* `qtp(framework = )` is now `evidence = c("both", "signed", "bayes")`. `"signed"` replaces `"frequentist"`.
+* Fits store these settings under the new names: `fit$commitment` instead of `fit$founder`, and `fit$evidence` instead of `fit$framework`. `qtp_reviews()` fits no longer carry `founder = "reviews"`, and their `framework` element (`"none"`) is now `evidence`. Code that reads the old names gets `NULL`.
+* `qtp_calibration()` is removed. It returned prediction errors, not calibration. `qtp_hq()` already returns `signed_error` and `absolute_error`, and `qtp_accuracy()` scores calibration.
+* The raw review-level extractions `ch_meta.csv` and `itt_meta.csv` moved from `inst/extdata` to `data-raw/review-level/`. They were not in qtpR's format, so they are no longer installed.
+* qtpR now requires R 4.1.0 or later.
+* The bundled effect-size extractions are licensed CC BY 4.0. The code stays GPL-3. See `LICENSE.note`.
+* The documentation, messages and data notes now use American English. Published titles keep their original spelling.
+* The scripts under `studies/` ran against earlier versions and keep the old names.
+
 ## Checked against Witte (2025)
 
 * The HQ and TQ formulas were checked line by line against Witte (2025) and the worked examples of Witte and Zenker (2017). They match: the likelihood ratio of the commitment against zero, the Wald criteria (1 − β)/α and (1 − α)/β, HQ equal to the likelihood ratio once it passes the criterion, and the default α = β. No computed value changed.
-* The documentation now says which parts are Witte's and which are qtpR's or the original analysis scripts'. `hq_signed()` implements Witte's own rule for subtracting refuted hypotheses; it is not a qtpR variant. The `s²`-scaled TQ that `summary()` reports, and the informed Bayes factor, come from the original analysis scripts. Witte's TQ, as qtpR reads it, is the unscaled sum (`qtp_trajectory(fit, "hq_signed")`). `?qtp_score` has a new section, "Correspondence with Witte (2025)". It covers the paper's two readings of the aggregate HQ*, the log base, and the five criteria.
+* The documentation now says which parts are Witte's and which are qtpR's or the original analysis scripts'. `hq_signed()` implements Witte's own rule for subtracting refuted hypotheses; it is not a qtpR variant. The `s²`-scaled TQ that `summary()` reports, and the informed Bayes factor, come from the original analysis scripts. Witte's TQ, as qtpR reads it, is the unscaled sum (`qtp_trajectory(fit, "hq_signed")`). `?qtp_hq` has a new section, "Correspondence with Witte (2025)". It covers the paper's two readings of the aggregate HQ*, the log base, and the five criteria.
 * `summary()` now prints "signed TQ, variance-scaled" and "Bayes factor sum, variance-scaled" under "legacy HQ/TQ".
 * The README reports the results of the validation simulation.
 
@@ -21,7 +37,7 @@
 ## Theory revisions and the procedure
 
 * New `qtp_versions()` scores theory versions on the union of the relations any of them commits to. A version that is silent on a relation is scored as the reference forecast there (skill 0), so, when the versions are scored on the same observations (`after = "latest"` or a year), dropping a relation changes a version's score only by what the dropped commitment did against the accumulated evidence, and that part is reported separately. Paired differences get clustered SEs and are split exactly into the parts from shared relations and from each version's own relations (`from_shared`, `from_a_only`, `from_b_only`). `after = "latest"` scores every version on observations published after the latest version was fixed; `after = "each"` gives descriptive differences only.
-* New vignette `vignette("procedure")`: nine steps (state the question, date the commitments, record membership and moderators, check assumptions, score, test change, sensitivity, theory revisions, report), each with what to decide, record, run and report, worked on the bundled TPB intention-behaviour reviews, with answers to common objections and a reporting checklist.
+* New vignette `vignette("procedure")`: nine steps (state the question, date the commitments, record membership and moderators, check assumptions, score, test change, sensitivity, theory revisions, report), each with what to decide, record, run and report, worked on the bundled TPB intention-behavior reviews, with answers to common objections and a reporting checklist.
 
 ## Fixes before the validation runs
 
@@ -42,10 +58,10 @@
 * New `qtp_simulate_reviews()` simulates primary samples and the reviews that pooled them, with a stable or drifting effect, a change in methods, or several samples per paper.
 * New `qtp_fisher_z()` and `qtp_se_from_ci()` convert correlations and confidence intervals to the analysis scale.
 * `qtp_read()` and `qtp_template()` gain `type = c("effects", "samples", "reviews", "membership")`. The `"effects"` layout reads and writes exactly as before. Templates for the new sheets and a hypothetical example (`checkpoint-example-samples.csv`, `checkpoint-example-reviews.csv`) are bundled.
-* `qtp_diagnostics()` and `qtp_sensitivity()` are now S3 generics. Their methods for `qtp()` fits keep the previous behaviour, and positional arguments still work.
+* `qtp_diagnostics()` and `qtp_sensitivity()` are now S3 generics. Their methods for `qtp()` fits keep the previous behavior, and positional arguments still work.
 * `qtp()` results are unchanged: a new regression test compares fits of the bundled TPB data, their summaries, aggregates, trajectories, diagnostics and sensitivity tables, and `qtp_read()` and `qtp_template()` output, with a snapshot taken before these changes (`tools/make-regression-snapshot.R`), to a relative tolerance of 1e-10; `qtp_read()` and `qtp_template()` output must be identical.
 * The help pages of `qtp()` and `qtp_compare()` now say that clustered standard errors are conditional on the commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses, with `qtp_progress()` for unconditional tests of estimated checkpoints. `?qtp_diagnostics` points from `known_overlap` to `qtp_reviews()`.
-* The README has a new section, "Reviews as checkpoints", and the vignette new sections 7 ("Reviews as checkpoints", replacing "Repeated samples") and 8 (a simulation of stable, drifting and changing programs). `qtp_checkpoint()` remains the low-level overlap calculator.
+* The README has a new section, "Reviews as checkpoints", and the vignette new sections 7 ("Reviews as checkpoints", replacing "Repeated samples") and 8 (a simulation of stable, drifting and changing programs). `qtp_overlap()` remains the low-level overlap calculator.
 
 ## Assumption checks
 
@@ -62,7 +78,7 @@
 
 ## Real worked example
 
-* `inst/extdata/tpb-ib-*.csv`: dual-coded study-level data for TPB intention -> behaviour (140 samples from 119 papers, 8 reviews 1988-2011), with provenance, derivations and validation notes in `inst/extdata/tpb-ib/`. The README uses it as a worked example, after a new section on the history of the approach.
+* `inst/extdata/tpb-ib-*.csv`: dual-coded study-level data for TPB intention -> behavior (140 samples from 119 papers, 8 reviews 1988-2011), with provenance, derivations and validation notes in `inst/extdata/tpb-ib/`. The README uses it as a worked example, after a new section on the history of the approach.
 
 # qtpR 0.0.1.9005
 
@@ -73,7 +89,7 @@
 * A commitment copied from an estimate in the data carries that estimate's share of between-study variance (`anchor_tau_share` from `qtp_founders()`, `commitment_sd` in fits), as the reference forecaster does for the same estimate. Without it, empirical benchmarks looked miscalibrated and lost skill because of how heterogeneity was counted.
 * `tau = "relation"` (default) estimates heterogeneity from all usable rows of each relation, whatever the holdout policy. `tau = "prequential"` uses only earlier rows. Fallbacks to other relations' median or to 0 are reported in `tau_source`, `qtp_diagnostics()` and the fit's issues. Supplied `tau` accepts `tapply()` and `qtp_tau()` output.
 * Repeated identical rows (for example, observations stacked once per theory version) count once in the reference forecaster and in `tau`.
-* `summary()` and `qtp_aggregate()` report mean CRPS, calibration and skill with source-clustered standard errors next to the evidence-against-zero (HQ/TQ) totals, which are now labelled as such.
+* `summary()` and `qtp_aggregate()` report mean CRPS, calibration and skill with source-clustered standard errors next to the evidence-against-zero (HQ/TQ) totals, which are now labeled as such.
 * `qtp_compare()` adds log-score and CRPS gains that allow for heterogeneity; its new `summary()` method averages gains with clustered standard errors.
 
 ## Breaking changes
@@ -97,12 +113,12 @@
 * Skill scores are unavailable, rather than 0, when `reference = "none"`.
 * Plots no longer fail when no year lacks a score.
 * `anchor_id = "external"` no longer triggers the unmatched-ID warning. A `source_id` containing `;` is an error, because `;` separates pooled anchor IDs.
-* `qtp_read()` keeps unlabelled columns (dropping them when empty), chooses the separator that finds the required columns, accepts old Mac line endings, and explains UTF-16 files without a byte-order mark.
+* `qtp_read()` keeps unlabeled columns (dropping them when empty), chooses the separator that finds the required columns, accepts old Mac line endings, and explains UTF-16 files without a byte-order mark.
 * Clustered standard errors ignore empty factor levels; `qtp_compare()` rejects missing cluster IDs.
 * Blank (logical `NA`) columns no longer make `qtp_score()` fail.
 * `qtp_sensitivity()` re-scores the positive-only HQ columns as well.
 * Diagnostics report `founder_status` and give `NA` rather than 0 later sources when the commitment year is unknown. Warnings are consolidated into one message and count only scored rows.
-* `qtp_score()` flags Bayes factors that favour a commitment although the observation is closer to zero (`bf_misleading`).
+* `qtp_score()` flags Bayes factors that favor a commitment although the observation is closer to zero (`bf_misleading`).
 * New `print()` method for fits, so printing no longer dumps every row.
 
 ## Other

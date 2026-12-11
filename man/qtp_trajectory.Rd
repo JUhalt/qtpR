@@ -39,10 +39,10 @@ observation far outside a narrow forecast can dominate it, and it is not
 a Bayes factor, because rows published in the same year are scored
 separately rather than jointly. The evidence-against-zero series are
 legacy indices. \code{"hq_signed"} and \code{"hq_positive"} give Witte's (2025)
-cumulative TQ as qtpR reads it (see \code{\link[=qtp_score]{qtp_score()}}), with and without
+cumulative TQ as qtpR reads it (see \code{\link[=qtp_hq]{qtp_hq()}}), with and without
 his subtraction for refuted hypotheses.
 \code{"signed_scaled"} (the default of \code{plot(fit, type = "evidence")}
-unless \code{framework = "bayes"}) and
+unless \code{evidence = "bayes"}) and
 \code{"bf_scaled"} are the variance-scaled forms of the original analysis
 scripts, not Witte's. All of them rise for almost any commitment of the
 right sign and cannot by themselves show that predictions are
@@ -50,7 +50,7 @@ improving.
 }
 \examples{
 set.seed(1)
-fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 # Cumulative CRPS skill against the running meta-analysis
 qtp_trajectory(fit)[c("year", "scored", "cumulative")]
 # Cumulative evidence against zero (legacy TQ)

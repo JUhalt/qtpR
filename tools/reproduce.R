@@ -2,7 +2,7 @@
 source("R/qtp.R")
 d <- commandArgs(trailingOnly = TRUE)[1]
 raw <- read.csv(file.path(d, "tpb_meta_processed_v5.csv"))
-s <- with(raw, qtp_score(effect_size, se, delta_theory, delta_se))
+s <- with(raw, qtp_hq(effect_size, se, delta_theory, delta_se))
 columns <- c(hq_positive="HQ_freq_original", hq_signed="HQ_freq_extended",
              positive_scaled="HQ_freq_orig_norm", signed_scaled="HQ_freq_ext_norm",
              log_bf="HQ_bayes", bf_scaled="HQ_bayes_norm")
@@ -37,7 +37,7 @@ valid <- ordered[complete.cases(raw[ordered, c("effect_size", "se")])]
 anchor <- valid[match(raw$relation, raw$relation[valid])]
 stopifnot(isTRUE(all.equal(raw$delta_theory, raw$effect_size[anchor])),
           isTRUE(all.equal(raw$delta_se, raw$se[anchor])))
-alt <- qtp_score(raw$effect_size, se2, raw$delta_theory, se2[anchor])
+alt <- qtp_hq(raw$effect_size, se2, raw$delta_theory, se2[anchor])
 print(c(ci_endpoint_signed=sum(alt$signed_scaled,na.rm=TRUE),
         ci_endpoint_bayes=sum(alt$bf_scaled,na.rm=TRUE)))
 cat("Rows from later independent publications require primary-study overlap checks.\n")

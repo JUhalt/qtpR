@@ -37,7 +37,7 @@ as a horizontal line at its commitment, from its year to the next
 review's year (or the last sample year), with a band of
 \eqn{\pm 1.96 \sqrt{u^2 + \tau^2}} (the commitment's uncertainty and the
 heterogeneity of true effects, the median over its rows) and a dashed
-line at its cutoff year. Theory values are drawn in a second colour.
+line at its cutoff year. Theory values are drawn in a second color.
 }
 \details{
 \code{type = "accuracy"} draws, for each review, the cumulative CRPS skill
@@ -57,11 +57,11 @@ if (requireNamespace("ggplot2", quietly = TRUE)) plot(fit)
 \seealso{
 Other checkpoints:
 \code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
 \code{\link[=qtp_compare]{qtp_compare()}},
 \code{\link[=qtp_decompose]{qtp_decompose()}},
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
 \code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_overlap]{qtp_overlap()}},
 \code{\link[=qtp_progress]{qtp_progress()}},
 \code{\link[=qtp_reviews]{qtp_reviews()}},
 \code{\link[=qtp_samples]{qtp_samples()}},

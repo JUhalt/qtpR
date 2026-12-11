@@ -53,7 +53,7 @@ An object of class \code{qtp_progress}, a list with:
 \code{review_b} (the earlier and later checkpoint; for \code{theory_vs_review},
 the review and the theory value), \code{year_a}, \code{year_b}, \code{cutoff_a},
 \code{cutoff_b}; \code{n} (common samples) from \code{clusters} papers; the overlap
-of their members from \code{\link[=qtp_checkpoint]{qtp_checkpoint()}}: \code{shared}, \code{added},
+of their members from \code{\link[=qtp_overlap]{qtp_overlap()}}: \code{shared}, \code{added},
 \code{dropped}, \code{first_seen} (members of \code{review_b} that no earlier review
 of the block pooled; reviews without a commitment do not count) and
 \code{jaccard} (\code{NA} unless both have members in
@@ -64,7 +64,7 @@ the data), \code{overlap_cor} and \code{overlap_known}; the gains \code{crps_gai
 \code{null_mean_log}; and the tests \code{p_stable_crps}, \code{p_stable_log},
 \code{change}, \code{change_se}, \code{change_z}, \code{change_p}, \code{change_se_min} and
 \code{change_p_max} (\code{NA} when the overlap is known). Positive gains
-favour \code{review_b}.
+favor \code{review_b}.
 \item \code{reviews}: one row per checkpoint (in the order of \code{fit$reviews})
 with its skill against the reference on its scored samples that have
 one (\code{ref_status == "ok"}): \code{relation}, \code{review_id}, \code{kind}, \code{n},
@@ -114,7 +114,7 @@ preceding date, \code{"first"} with every review of the earliest date, and
 \code{"all"} every ordered pair.
 \item \code{theory}: theory values against theory values, paired the same way.
 \item \code{theory_vs_review}: every review against every theory value, whatever
-their dates. Positive gains favour the theory value.
+their dates. Positive gains favor the theory value.
 }
 
 Theory values never break the chain of reviews, and only the \code{reviews}
@@ -373,11 +373,11 @@ West, K. D. (1996). Asymptotic inference about predictive ability.
 Other checkpoints:
 \code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
 \code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
 \code{\link[=qtp_compare]{qtp_compare()}},
 \code{\link[=qtp_decompose]{qtp_decompose()}},
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
 \code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_overlap]{qtp_overlap()}},
 \code{\link[=qtp_reviews]{qtp_reviews()}},
 \code{\link[=qtp_samples]{qtp_samples()}},
 \code{\link[=qtp_sensitivity.qtp_review_fit]{qtp_sensitivity.qtp_review_fit()}},

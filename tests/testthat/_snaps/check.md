@@ -143,7 +143,7 @@
                Try: Rows from the same source are correlated: read mean z, coverage
                     and the PIT tests on all rows as optimistic. Use the
                     cluster-robust (CR2) SEs and p-values for mean z and coverage in
-                    x$dependence, or analyse one row per source.
+                    x$dependence, or analyze one row per source.
         [NOTE] Skill differences are less clustered (ICC 0.044 for skill_crps, 0.090
                for skill_log; design effects 1.61, 2.25); summary() already clusters
                their SEs by source. [deff_max = 2.25; threshold: <= 2]
@@ -185,7 +185,7 @@
         [WARN] Att_to_Int: commitment intervals too narrow (n 48; 50% coverage 0.00,
                95% coverage 0.48). [cov95 = 0.479; threshold: one-sided p >= 0.025
                (50% and 95% intervals; shared forecast error included)]
-               Try: Commitment intervals are too narrow: the commitment is off-centre
+               Try: Commitment intervals are too narrow: the commitment is off-center
                     or overconfident. Compare with founder_deviation; if
                     overconfidence is the issue, state a larger commitment SD.
         [WARN] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
@@ -219,7 +219,7 @@
                scale (qtp_fisher_z()); skill_log changes with the scale.
                [share_mass_gt = 0.493; threshold: < 10% of rows with > 5% mass
                outside [-1, 1]]
-               Try: Predictive intervals extend past |r| = 1: analyse correlations on
+               Try: Predictive intervals extend past |r| = 1: analyze correlations on
                     the Fisher z scale (convert estimates and SEs with
                     qtp_fisher_z(r, n), and the commitments with atanh()); forecasts
                     on z map back inside the bounds.
@@ -243,7 +243,7 @@
                threshold: median p >= 0.05]
                Try: The model shared by both forecasters (normal errors, this tau)
                     fits poorly: check outliers, tau and the SEs, and consider
-                    analysing the correlations on the Fisher z scale
+                    analyzing the correlations on the Fisher z scale
                     (qtp_fisher_z()).
         [NOTE] Both fail: the shared predictive model (tau, normality, SEs,
                dependence) is suspect, so commitment calibration cannot be
@@ -286,7 +286,7 @@
                     (qtp_aggregate(fit, "year")) or refit within periods.
         [WARN] Labels differing only in case are scored as separate relations:
                PBC_to_Int vs PBC_to_int. [labels = 2; threshold: 0]
-               Try: Harmonise relation labels: case variants split one relation into
+               Try: Harmonize relation labels: case variants split one relation into
                     several.
         [WARN] 30 labels look like subgroup or moderator variants of another label
                (31 rows, 1 scored), e.g. AA_to_Int_TPB (of AA_to_Int), DN_to_Int_TPB
@@ -359,10 +359,10 @@
                0.5 note]
                Try: A few rows dominate TQ: report the top contributors, and lead
                     with accuracy scores.
-        [NOTE] 13 Bayes factors favour delta although the estimate is closer to zero;
+        [NOTE] 13 Bayes factors favor delta although the estimate is closer to zero;
                with tau in both hypotheses, 0 do (median log BF 58.7 vs 2.3).
                [bf_misleading = 13; threshold: 0]
-               Try: Some Bayes factors favour the commitment although it is further
+               Try: Some Bayes factors favor the commitment although it is further
                     from the estimate than zero: report the tau-aware Bayes factor
                     (given in the message; per row hq_bayes(estimate, sqrt(se^2 +
                     tau^2), delta, delta_se)) instead.

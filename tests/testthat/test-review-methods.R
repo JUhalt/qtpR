@@ -214,7 +214,7 @@ test_that("the skill against the running meta-analysis is decomposed (test 15)",
   expect_match(out[2], "total = analysis + selection + recency", fixed = TRUE)
   expect_match(out, "analysis  = S(published)  - S(recomputed)", fixed = TRUE, all = FALSE)
   expect_match(out, "positive values", all = FALSE)
-  expect_match(out, "favour the first-named forecaster", all = FALSE)
+  expect_match(out, "favor the first-named forecaster", all = FALSE)
 
   ex <- example_sheets()
   s <- ex$samples
@@ -269,7 +269,7 @@ test_that("the membership grid shows each sample's status for each review", {
   expect_identical(nrow(only), 5L)
   expect_error(qtp_membership(two, "att-beh"), "'att-beh' \\(did you mean 'att_beh'\\?\\)")
   expect_error(qtp_membership(two, 1), "relation must be NULL or a character vector")
-  expect_error(qtp_membership(suppressWarnings(qtp(small_program(), founder = "provided"))),
+  expect_error(qtp_membership(suppressWarnings(qtp(small_program(), commitment = "provided"))),
                "Supply a fit returned by qtp_reviews\\(\\)")
   # A review named like an identification column keeps the grid intact.
   rv <- example_sheets()$reviews
@@ -322,7 +322,7 @@ test_that("review diagnostics describe membership, commitments and scoring", {
   expect_identical(outside$no_reference, c(1L, 1L))
   # qtp() fits keep their own diagnostics.
   expect_true("founder_status" %in% names(qtp_diagnostics(suppressWarnings(
-    qtp(small_program(), founder = "provided")))))
+    qtp(small_program(), commitment = "provided")))))
 })
 
 test_that("review sensitivity re-flags rows without refitting (test 27)", {
@@ -369,7 +369,7 @@ test_that("the inherited fit functions work on review fits (test 27)", {
   expect_s3_class(qtp_membership(fit), "data.frame")
   expect_identical(nrow(qtp_diagnostics(fit)), 2L)
   expect_identical(nrow(qtp_sensitivity(fit)), 8L)
-  expect_error(summary.qtp_review_fit(suppressWarnings(qtp(small_program(), founder = "provided"))),
+  expect_error(summary.qtp_review_fit(suppressWarnings(qtp(small_program(), commitment = "provided"))),
                "qtp_reviews\\(\\)")
   expect_error(qtp_decompose(list()), "Supply a fit returned by qtp_reviews\\(\\)")
 })

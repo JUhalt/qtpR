@@ -6,7 +6,7 @@
 \usage{
 qtp_founders(
   data,
-  founder = c("provided", "earliest"),
+  commitment = c("provided", "earliest"),
   ties = c("pool", "drop")
 )
 }
@@ -14,10 +14,10 @@ qtp_founders(
 \item{data}{A data frame prepared by \code{\link[=qtp_prepare]{qtp_prepare()}} (or using its
 default column names).}
 
-\item{founder}{\code{"provided"} or \code{"earliest"}; see Details.}
+\item{commitment}{\code{"provided"} or \code{"earliest"}; see Details.}
 
 \item{ties}{How tied earliest estimates from different sources are
-handled when \code{founder = "earliest"}.}
+handled when \code{commitment = "earliest"}.}
 }
 \value{
 \code{data} with columns \code{delta}, \code{delta_se}, \code{anchor_id},
@@ -31,7 +31,7 @@ scored against, where that commitment came from (\code{anchor_id},
 the commitment.
 }
 \details{
-With \code{founder = "provided"} the commitments are read from the \code{delta}
+With \code{commitment = "provided"} the commitments are read from the \code{delta}
 and optional \code{delta_se} columns. Record \code{anchor_type} as
 \code{"theory_derived"} (a formal model implies the value),
 \code{"prospective_empirical"} (an empirical benchmark fixed before the
@@ -43,7 +43,7 @@ commitments without an \code{anchor_id} are treated as external. Author-year
 labels in \code{source}/\code{anchor_source} columns are matched when they identify
 a single source.
 
-With \code{founder = "earliest"} the first estimate of each relation in the
+With \code{commitment = "earliest"} the first estimate of each relation in the
 supplied data becomes its commitment. When several sources report the
 earliest year, \code{ties = "pool"} combines them by inverse-variance
 weighting (all of them become founding sources), while \code{ties = "drop"}
@@ -66,7 +66,7 @@ in \code{delta_se} (for a single study's estimate, include \eqn{\tau}).
 }
 \examples{
 set.seed(1)
-anchored <- qtp_founders(qtp_simulate(), founder = "provided")
+anchored <- qtp_founders(qtp_simulate(), commitment = "provided")
 head(anchored[c("year", "delta", "anchor_year", "founder_status", "later")])
 }
 \seealso{

@@ -18,7 +18,7 @@ qtp_simulate(years = 2000:2009, delta = 0.3, se = 0.08, drift = 0, tau = 0)
 \item{tau}{Between-study SD of true effects around the trend.}
 }
 \value{
-A data frame ready for \code{qtp(founder = "provided")}, including the
+A data frame ready for \code{qtp(commitment = "provided")}, including the
 generating \code{truth}.
 }
 \description{
@@ -29,7 +29,7 @@ commitment. Uses the current random-number state.
 \examples{
 set.seed(1)
 sim <- qtp_simulate(drift = .02, tau = .05)
-summary(qtp(sim, founder = "provided"))
+summary(qtp(sim, commitment = "provided"))
 }
 \seealso{
 Other program:

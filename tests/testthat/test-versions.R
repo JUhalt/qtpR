@@ -18,7 +18,7 @@ stack_versions <- function(obs, commitments, years = NULL) {
   }))
 }
 
-fit_versions <- function(...) suppressWarnings(qtp(stack_versions(...), founder = "provided"))
+fit_versions <- function(...) suppressWarnings(qtp(stack_versions(...), commitment = "provided"))
 
 abc <- list(A = c(r1 = .30, r2 = .40, r3 = NA), B = c(r1 = .30, r2 = NA, r3 = NA),
             C = c(r1 = .30, r2 = NA, r3 = .30))
@@ -61,7 +61,7 @@ test_that("silent relations score the same whether their rows are blank or absen
   blank <- qtp_versions(fit_versions(obs, abc[c("A", "B")]))
   rows <- stack_versions(obs, abc[c("A", "B")])
   absent <- suppressWarnings(qtp(rows[!(rows$theory_version == "B" & rows$relation != "r1"), ],
-                                 founder = "provided"))
+                                 commitment = "provided"))
   absent <- qtp_versions(absent)
   expect_equal(absent$versions, blank$versions)
   expect_equal(absent$pairs, blank$pairs)
@@ -120,7 +120,7 @@ test_that("an observation excluded for any committing version is dropped for all
   b <- rows$theory_version == "B"
   rows$anchor_type[b] <- "prospective_empirical"
   rows$anchor_id <- ifelse(b, "s5;external", "external")
-  fit <- suppressWarnings(qtp(rows, founder = "provided"))
+  fit <- suppressWarnings(qtp(rows, commitment = "provided"))
   expect_false(fit$rows$included[b & rows$source_id == "s5"])
   x <- qtp_versions(fit)
   expect_identical(x$counts[["excluded"]], 1L)
@@ -136,13 +136,13 @@ test_that("commitment dates fall back to founding rows, or must be supplied", {
   rows$anchor_year[b] <- NA
   rows$anchor_type[b] <- "historical"
   rows$anchor_id <- ifelse(b, "s3", "external")
-  x <- qtp_versions(suppressWarnings(qtp(rows, founder = "provided")))
+  x <- qtp_versions(suppressWarnings(qtp(rows, commitment = "provided")))
   expect_equal(x$versions$date[x$versions$version == "B"], 2003)
   expect_equal(x$settings$cutoff, 2003)
 
   undated <- stack_versions(obs, abc[c("A", "B")])
   undated$anchor_year[undated$theory_version == "B"] <- NA
-  fit <- suppressWarnings(qtp(undated, founder = "provided"))
+  fit <- suppressWarnings(qtp(undated, commitment = "provided"))
   expect_error(qtp_versions(fit), "commitment date of version\\(s\\) 'B' is unknown")
   y <- qtp_versions(fit, after = 2003)
   expect_true(is.na(y$versions$date[y$versions$version == "B"]))
@@ -202,7 +202,7 @@ test_that("the log score and version labels are validated", {
   expect_error(qtp_versions(fit, after = c(2001, 2002)), "single year")
   one <- fit_versions(obs, abc["A"])
   expect_error(qtp_versions(one), "found only 'A'")
-  none <- suppressWarnings(qtp(stack_versions(obs, abc[c("A", "B")]), founder = "provided",
+  none <- suppressWarnings(qtp(stack_versions(obs, abc[c("A", "B")]), commitment = "provided",
                                reference = "none"))
   expect_error(qtp_versions(none), "reference = 'none'")
   expect_error(qtp_versions(list()), "Supply a fit")
@@ -224,11 +224,11 @@ test_that("named versions, versions without commitments and missing clusters are
                qtp_versions(fit, versions = c("A", "C"))$pairs)
   num <- suppressWarnings(qtp(transform(stack_versions(obs, abc[c("A", "C")]),
                                         theory_version = ifelse(theory_version == "A", 1, 3)),
-                              founder = "provided"))
+                              commitment = "provided"))
   expect_identical(qtp_versions(num, versions = c(1, 3))$versions$version, c("1", "3"))
   expect_error(qtp_versions(fit, versions = list("A", "C")), "character vector of version labels")
   rows <- rbind(stack_versions(obs, abc[c("A", "B")]), transform(obs, theory_version = "D", delta = NA))
-  with_d <- suppressWarnings(qtp(rows, founder = "provided"))
+  with_d <- suppressWarnings(qtp(rows, commitment = "provided"))
   expect_error(qtp_versions(with_d, versions = c("A", "D")), "no commitment")
   expect_identical(qtp_versions(with_d)$versions$version, c("A", "B"))
   fit$rows$lab <- fit$rows$source_id
@@ -236,12 +236,12 @@ test_that("named versions, versions without commitments and missing clusters are
   expect_error(qtp_versions(fit, cluster = "lab"), "missing for 3 observation")
 })
 
-test_that("unlabelled rows may serve the reference forecaster but not carry commitments", {
+test_that("unlabeled rows may serve the reference forecaster but not carry commitments", {
   obs <- version_obs()
   early <- transform(obs[obs$relation == "r1", ], source_id = paste0("e", 1:6), year = 1990:1995,
                      theory_version = NA, delta = NA)
   rows <- rbind(early, stack_versions(obs, abc[c("A", "B")]))
-  fit <- suppressWarnings(qtp(rows, founder = "provided"))
+  fit <- suppressWarnings(qtp(rows, commitment = "provided"))
   x <- qtp_versions(fit)
   expect_identical(x$versions$version, c("A", "B"))
   # The 2001 rows of r1 now have earlier evidence and enter the union, but
@@ -249,7 +249,7 @@ test_that("unlabelled rows may serve the reference forecaster but not carry comm
   expect_identical(x$counts[["union"]], 16L)
   expect_identical(x$counts[["scored"]], 10L)
   rows$delta[1] <- .3
-  bad <- suppressWarnings(qtp(rows, founder = "provided"))
+  bad <- suppressWarnings(qtp(rows, commitment = "provided"))
   expect_error(qtp_versions(bad), "no theory_version label")
 })
 
@@ -267,7 +267,7 @@ test_that("a revision of integrated threat theory is scored on all four threats"
                                    v2 = c(realistic = .35, symbolic = .40, anxiety = NA,
                                           stereotypes = NA)),
                          years = list(v1 = 2000, v2 = 2002))
-  x <- qtp_versions(suppressWarnings(qtp(rows, founder = "provided")))
+  x <- qtp_versions(suppressWarnings(qtp(rows, commitment = "provided")))
   v <- x$versions
   expect_identical(v$relations_committed, c(4L, 2L))
   expect_identical(v$relations_silent, c(0L, 2L))
@@ -286,13 +286,13 @@ test_that("a revision of integrated threat theory is scored on all four threats"
   expect_true(all(r$mean[r$version == "v1"] < 0))
 })
 
-test_that("versions labelled in another column warn that qtp() counted repeated sources", {
+test_that("versions labeled in another column warn that qtp() counted repeated sources", {
   obs <- version_obs()
   rows <- stack_versions(obs, abc[c("A", "B")])
-  fit_tv <- suppressWarnings(qtp(rows, founder = "provided"))
+  fit_tv <- suppressWarnings(qtp(rows, commitment = "provided"))
   names(rows)[names(rows) == "theory_version"] <- "model"
   # A and B both commit r1 to .30, so qtp() counts its six scored rows twice.
-  expect_warning(fit <- qtp(rows, founder = "provided"), "differ in column 'model'")
+  expect_warning(fit <- qtp(rows, commitment = "provided"), "differ in column 'model'")
   expect_silent(by_tv <- qtp_versions(fit_tv))
   expect_warning(x <- qtp_versions(fit, by = "model"),
                  paste("flagged repeated sources in 1 relation(s): 6 observation(s) have copies",
@@ -303,7 +303,7 @@ test_that("versions labelled in another column warn that qtp() counted repeated 
   # Versions that never make the same commitment give no warning.
   ac <- stack_versions(obs, list(A = abc$A, B = c(r1 = .25, r2 = NA, r3 = NA)))
   names(ac)[names(ac) == "theory_version"] <- "model"
-  expect_silent(qtp_versions(suppressWarnings(qtp(ac, founder = "provided")), by = "model"))
+  expect_silent(qtp_versions(suppressWarnings(qtp(ac, commitment = "provided")), by = "model"))
 })
 
 test_that("print and as.data.frame describe the rule and return the tables", {

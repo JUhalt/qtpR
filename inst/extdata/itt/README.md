@@ -13,7 +13,7 @@ Three meta-analyses serve as checkpoints:
 |---|---|---|---|---|---|
 | Riek2006 | Riek, Mania & Gaertner, *PSPR* 10:336-353 | 2006 | 2005 (inferred) | all outgroups | none in the PDF (online appendix only) |
 | Cowling2019 | Cowling, Anderson & Ferguson, *J Refugee Studies* 32(3):502-524 | 2019 | 2017 (stated: April 2017) | refugees and asylum seekers | none (3 threat studies, identified indirectly) |
-| Knez2020 | Knez, unpublished honours thesis, Australian Catholic University | 2020 | 2020 (stated: 1 April 2020) | migrants (immigrants and refugees) | Table 2, one row per effect |
+| Knez2020 | Knez, unpublished honors thesis, Australian Catholic University | 2020 | 2020 (stated: 1 April 2020) | migrants (immigrants and refugees) | Table 2, one row per effect |
 
 **Status: an illustration, not a definitive test.** Only Knez prints per-study effects. Every sample comes from Knez's Table 2, and Riek and Cowling contribute pooled values and paper-level membership only. See "Caveats".
 
@@ -90,7 +90,7 @@ So positive values mean more threat goes with more negative attitudes in all thr
    - `year` is the year printed in Knez Table 2.
    - Exceptions and notes:
      - Awale et al.: Table 2 says 2018, the reference list says 2019.
-     - Berg 2010 analyses 1994 survey data.
+     - Berg 2010 analyzes 1994 survey data.
      - Mancini et al. 2018 is Cowling's "Mancini (2017), manuscript under review".
    - For the Knez-computed rows, `year` is the data-release year. `year_effect_first_reported` = 2020 gives the alternative.
 5. **Moderators and flags** (constant within sample):
@@ -105,7 +105,7 @@ So positive values mean more threat goes with more negative attitudes in all thr
 
 ## Membership (Riek2006, Cowling2019): rules and results
 
-- **Matching rule.** Normalise the first-author surname and year, then confirm with co-authors and title against Knez's reference list. N could not be checked for Riek because its per-study data are only in its online appendix. Every decision is in `matching_log.csv`.
+- **Matching rule.** Normalize the first-author surname and year, then confirm with co-authors and title against Knez's reference list. N could not be checked for Riek because its per-study data are only in its online appendix. Every decision is in `matching_log.csv`.
 - **Riek2006.** 4 of 76 asterisked papers match Knez RT/ST papers, giving 8 samples per relation:
   - Bizman & Yinon 2001
   - Spencer-Rodgers & McGovern 2002
@@ -184,10 +184,10 @@ The three reviews do not estimate the same quantity.
 - **Cowling2019: refugees and asylum seekers only.** k = 3, of which 2 were unpublished. Its estimates (z 1.11 and 0.98) are about twice Riek's and Knez's. Score it on refugee samples: there are 7 RT and 5 ST published refugee samples after its cutoff. Scoring it on immigrant samples mixes target populations, and Knez's own Table 4 finds refugee effects larger (RT .76 vs .52; ST .70 vs .52).
 - **Knez2020: immigrants and refugees.**
   - Refugee rows are 14/93 RT and 13/87 ST.
-  - The outcome is a broad "negative attitudes" construct: prejudice, policy endorsement, social distance, behavioural intentions.
+  - The outcome is a broad "negative attitudes" construct: prejudice, policy endorsement, social distance, behavioral intentions.
   - Knez re-coded threat measures into RT or ST (economic/jobs/safety → RT; culture/identity → ST) and excluded combined RT+ST measures and threat manipulations without a control.
   - Its pooled N is about 92% Knez-computed survey data (below).
-- **Shared people.** Knez's supervisor (named in the thesis acknowledgements) is a co-author of Cowling 2019. Two of Cowling's three threat studies are unpublished data sets that reappear in Knez, so the two checkpoints are not independent.
+- **Shared people.** Knez's supervisor (named in the thesis acknowledgments) is a co-author of Cowling 2019. Two of Cowling's three threat studies are unpublished data sets that reappear in Knez, so the two checkpoints are not independent.
 
 Practical consequences:
 
@@ -198,7 +198,7 @@ Practical consequences:
 
 - **Not peer reviewed.** Knez (2020) is an unpublished BPsychSc (Honours) thesis (Part A, about 4,800 words). It reports 83 records, 93 studies, 237 effects, N = 480,709.
   - The analysis used Comprehensive Meta-Analysis v3 (DL random effects).
-  - Knez's extraction sheet recorded correlation coefficients and standardised regression coefficients (pp.15-16), and Table 2 does not mark which was used. Some Z values may come from betas.
+  - Knez's extraction sheet recorded correlation coefficients and standardized regression coefficients (pp.15-16), and Table 2 does not mark which was used. Some Z values may come from betas.
   - Z is printed to 2 dp.
 - **Knez-computed public data.** 12 RT and 13 ST samples (ESS Rounds 1-9 and DPES 1994/1998/2010/2012) were computed by Knez from public raw data sets (p.17; [Data set] references). The items, weighting and country pooling are not described.
   - These samples carry 91.6% (RT) and 92.9% (ST) of the total N.
@@ -267,5 +267,5 @@ The call above raises five expected issues (checked with the qtpR source on 2026
 3. **Inclusion of the Knez-computed ESS/DPES rows** and the tau used for scoring. The DL and PM/published-only values differ by a factor of about 3 (point 3 in the Knez section).
 4. **Riek's membership** is incomplete and not relation-specific. Its tau and SE are approximations and its cutoff is inferred.
 5. **Cowling's year** (2019 vs 2018 advance access), and Mancini's year (2017 manuscript vs 2018 article).
-6. **Knez's possible inclusion of standardised betas**, and the Caricati, Pattison and ESS R7 anomalies. These need the primary papers or the thesis data file.
+6. **Knez's possible inclusion of standardized betas**, and the Caricati, Pattison and ESS R7 anomalies. These need the primary papers or the thesis data file.
 7. **Estimand drift.** Decide whether Riek (all outgroups) should be scored on migrant samples at all, or only reported as a transfer test.

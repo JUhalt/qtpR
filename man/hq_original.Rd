@@ -28,7 +28,7 @@ hq_bayes(estimate, se, delta, delta_se)
 A numeric vector.
 }
 \description{
-Convenience wrappers returning one column of \code{\link[=qtp_score]{qtp_score()}}: Witte's HQ
+Convenience wrappers returning one column of \code{\link[=qtp_hq]{qtp_hq()}}: Witte's HQ
 without (\code{hq_original()}) and with (\code{hq_signed()}) his subtraction for
 refuted hypotheses, and the informed log Bayes factor (\code{hq_bayes()}),
 which is not part of Witte (2025).
@@ -40,8 +40,7 @@ hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)
 \seealso{
 Other scoring:
 \code{\link[=qtp_accuracy]{qtp_accuracy()}},
-\code{\link[=qtp_calibration]{qtp_calibration()}},
-\code{\link[=qtp_score]{qtp_score()}},
+\code{\link[=qtp_hq]{qtp_hq()}},
 \code{\link[=qtp_tau]{qtp_tau()}}
 }
 \concept{scoring}

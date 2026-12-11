@@ -66,7 +66,7 @@ worst finding, and an assumption's verdict is that of its worst check.
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 chk <- qtp_check(fit, checks = c("heterogeneity", "dependence"), B = 0)
 print(chk)
 print(chk, detail = TRUE)

@@ -91,7 +91,7 @@ Use \code{as.data.frame(x, what = "versions")} (or \code{"pairs"}, \code{"relati
 }
 \description{
 Scores the versions of a theory, stacked in one \code{\link[=qtp]{qtp()}} fit (one copy of
-the observations per version, labelled in a \code{theory_version} column), on
+the observations per version, labeled in a \code{theory_version} column), on
 the same observations: those of every relation that at least one of the
 compared versions commits to. A version that makes no commitment for a
 relation is \emph{silent} there and is scored as the reference forecaster,
@@ -168,7 +168,7 @@ obs <- data.frame(source_id = paste0("s", 1:12), year = rep(2001:2006, 2),
                   anchor_year = 2001)
 a <- transform(obs, theory_version = "A", delta = ifelse(relation == "r1", .30, .40))
 b <- transform(obs, theory_version = "B", delta = ifelse(relation == "r1", .30, NA))
-fit <- suppressWarnings(qtp(rbind(a, b), founder = "provided"))
+fit <- suppressWarnings(qtp(rbind(a, b), commitment = "provided"))
 qtp_versions(fit)
 }
 \seealso{

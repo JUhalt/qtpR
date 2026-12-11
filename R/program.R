@@ -122,7 +122,7 @@ normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
 #' `anchor_year`, `anchor_type`) and whether the row shares its source with
 #' the commitment.
 #'
-#' With `founder = "provided"` the commitments are read from the `delta`
+#' With `commitment = "provided"` the commitments are read from the `delta`
 #' and optional `delta_se` columns. Record `anchor_type` as
 #' `"theory_derived"` (a formal model implies the value),
 #' `"prospective_empirical"` (an empirical benchmark fixed before the
@@ -134,7 +134,7 @@ normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
 #' labels in `source`/`anchor_source` columns are matched when they identify
 #' a single source.
 #'
-#' With `founder = "earliest"` the first estimate of each relation in the
+#' With `commitment = "earliest"` the first estimate of each relation in the
 #' supplied data becomes its commitment. When several sources report the
 #' earliest year, `ties = "pool"` combines them by inverse-variance
 #' weighting (all of them become founding sources), while `ties = "drop"`
@@ -157,20 +157,20 @@ normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
 #'
 #' @param data A data frame prepared by [qtp_prepare()] (or using its
 #'   default column names).
-#' @param founder `"provided"` or `"earliest"`; see Details.
+#' @param commitment `"provided"` or `"earliest"`; see Details.
 #' @param ties How tied earliest estimates from different sources are
-#'   handled when `founder = "earliest"`.
+#'   handled when `commitment = "earliest"`.
 #' @return `data` with columns `delta`, `delta_se`, `anchor_id`,
 #'   `anchor_year`, `anchor_type`, `anchor_tau_share`, `founder_status`,
 #'   `ambiguous_founder`, `same_source`, `before_anchor` and `later`.
 #' @family program
 #' @examples
 #' set.seed(1)
-#' anchored <- qtp_founders(qtp_simulate(), founder = "provided")
+#' anchored <- qtp_founders(qtp_simulate(), commitment = "provided")
 #' head(anchored[c("year", "delta", "anchor_year", "founder_status", "later")])
 #' @export
-qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("pool", "drop")) {
-  founder <- match.arg(founder)
+qtp_founders <- function(data, commitment = c("provided", "earliest"), ties = c("pool", "drop")) {
+  commitment <- match.arg(commitment)
   ties <- match.arg(ties)
   d <- qtp_prepare(data)
   if (any(grepl(";", d$source_id, fixed = TRUE)))
@@ -180,10 +180,10 @@ qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("po
   tied <- rep(FALSE, n)
   status <- rep(NA_character_, n)
   share <- rep(0, n)
-  if (founder == "earliest") {
+  if (commitment == "earliest") {
     if ("delta" %in% names(d) && any(!is.na(d$delta)))
-      warning("founder = 'earliest' replaces the supplied delta values with the earliest ",
-              "estimate of each relation; use founder = 'provided' to score the supplied ",
+      warning("commitment = 'earliest' replaces the supplied delta values with the earliest ",
+              "estimate of each relation; use commitment = 'provided' to score the supplied ",
               "commitments", call. = FALSE)
     d$anchor_type <- "historical"
     d$delta <- d$delta_se <- d$anchor_year <- rep(NA_real_, n)
@@ -209,7 +209,7 @@ qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("po
     }
   } else {
     if (!"delta" %in% names(d) || all(is.na(d$delta)))
-      stop("founder = 'provided' needs a delta column holding the commitments", call. = FALSE)
+      stop("commitment = 'provided' needs a delta column holding the commitments", call. = FALSE)
     if (!"delta_se" %in% names(d)) d$delta_se <- NA_real_
     d$anchor_type <- if ("anchor_type" %in% names(d)) blank_to_na(d$anchor_type) else NA_character_
     d$anchor_type[is.na(d$anchor_type)] <- "unspecified"
@@ -247,7 +247,7 @@ qtp_founders <- function(data, founder = c("provided", "earliest"), ties = c("po
   d$founder_status <- status
   d$ambiguous_founder <- tied
   d$same_source <- ifelse(is.na(anchor_id), NA, mapply(`%in%`, d$source_id, ids))
-  if (founder == "provided") d$same_source[is.na(anchor_id) & d$anchor_type == "theory_derived"] <- FALSE
+  if (commitment == "provided") d$same_source[is.na(anchor_id) & d$anchor_type == "theory_derived"] <- FALSE
   d$before_anchor <- d$year < d$anchor_year
   d$later <- d$year > d$anchor_year
   d
@@ -328,15 +328,15 @@ copy_key <- function(d) {
 
 # Columns of fit$rows that qtp() computes rather than reads from the data:
 # those qtp_founders() derives (it reads delta, delta_se, anchor_id,
-# anchor_type and anchor_year from the data with founder = "provided"), the
-# holdout flag, the qtp_score() and qtp_accuracy() columns, tau, the
+# anchor_type and anchor_year from the data with commitment = "provided"), the
+# holdout flag, the qtp_hq() and qtp_accuracy() columns, tau, the
 # reference forecast and the skill scores. A column the data supplies under
 # one of these names is overwritten, so it is not an input column either.
 # Copies of an observation differ in a computed column only when they differ
 # in an input column.
 computed_columns <- function() {
   c("anchor_tau_share", "founder_status", "ambiguous_founder", "same_source", "before_anchor",
-    "later", "included", names(qtp_score(0, 1, 0)), "tau", "tau_source", "commitment_sd",
+    "later", "included", names(qtp_hq(0, 1, 0)), "tau", "tau_source", "commitment_sd",
     names(qtp_accuracy(0, 1, 0)), "ref_delta", "ref_delta_se", "ref_log_score", "ref_crps",
     "skill_log", "skill_crps")
 }
@@ -398,7 +398,7 @@ stacking_hint <- function(d, mapped = character()) {
 #'   published in earlier years. Positive skill means the commitment
 #'   predicted better than simply pooling the evidence available at the
 #'   time.
-#' * **Evidence against zero** ([qtp_score()]): Witte's (2025)
+#' * **Evidence against zero** ([qtp_hq()]): Witte's (2025)
 #'   hypothesis-quality (HQ) scores (`hq_positive`, `hq_signed`), their
 #'   variance-scaled forms from the original analysis scripts
 #'   (`positive_scaled`, `signed_scaled`), which the TQ totals of
@@ -411,7 +411,7 @@ stacking_hint <- function(d, mapped = character()) {
 #' variance when it was copied from an estimate in the data (see
 #' `anchor_tau_share` in [qtp_founders()]). The reference forecaster
 #' assigns the same variance to the same estimate, so neither forecaster
-#' is favoured by how heterogeneity is counted. A blank `delta_se` is
+#' is favored by how heterogeneity is counted. A blank `delta_se` is
 #' treated as 0 (an exact prediction) by the accuracy scores; the Bayes
 #' factor is then not computed.
 #'
@@ -423,7 +423,7 @@ stacking_hint <- function(d, mapped = character()) {
 #'
 #' @param data An effect-level data frame; see [qtp_prepare()] and
 #'   [qtp_template()].
-#' @param founder Where commitments come from: `"provided"` (the `delta`
+#' @param commitment Where commitments come from: `"provided"` (the `delta`
 #'   column) or `"earliest"` (the first estimate of each relation). Required.
 #' @param holdout Which observations are scored. `"source"` (default)
 #'   excludes rows from the commitment's own source, rows whose source
@@ -432,8 +432,9 @@ stacking_hint <- function(d, mapped = character()) {
 #'   commitment's `anchor_year`. `"none"` scores every row, including
 #'   founding rows scored against themselves. Rows without a commitment are
 #'   never scored.
-#' @param framework Which evidence-against-zero series appear in summaries:
-#'   `"both"`, `"frequentist"` or `"bayes"`.
+#' @param evidence Which evidence-against-zero series appear in summaries:
+#'   `"both"` (default), `"signed"` (Witte's HQ and its variance-scaled
+#'   forms) or `"bayes"` (the informed Bayes factor).
 #' @param tau Between-study SD of true effects, used by the predictive
 #'   distributions of both the commitments and the reference forecaster.
 #'   `"relation"` (default) estimates one value per relation with
@@ -466,26 +467,26 @@ stacking_hint <- function(d, mapped = character()) {
 #' @family program
 #' @examples
 #' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-#' fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+#' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 #' fit
 #' summary(fit)
 #' @export
-qtp <- function(data, founder, holdout = c("source", "later", "none"),
-                framework = c("both", "frequentist", "bayes"), tau = "relation",
+qtp <- function(data, commitment, holdout = c("source", "later", "none"),
+                evidence = c("both", "signed", "bayes"), tau = "relation",
                 reference = c("cumulative", "none"), ties = c("pool", "drop"),
                 alpha = .05, beta = .05, relation = "relation", year = "year",
                 effect = "estimate", se = "se", source = "source_id", delta = "delta",
                 delta_se = "delta_se", exclude_founders = NULL) {
-  if (missing(founder))
-    stop("Choose founder = 'provided' to score the commitments in the delta column, ",
-         "or founder = 'earliest' to use the first estimate of each relation", call. = FALSE)
+  if (missing(commitment))
+    stop("Choose commitment = 'provided' to score the commitments in the delta column, ",
+         "or commitment = 'earliest' to use the first estimate of each relation", call. = FALSE)
   if (!is.data.frame(data)) stop("data must be a data frame", call. = FALSE)
   env <- parent.frame()
   columns <- list(relation = substitute(relation), year = substitute(year),
                   effect = substitute(effect), se = substitute(se), source = substitute(source),
                   delta = substitute(delta), delta_se = substitute(delta_se))
   columns <- Map(function(expr, label) column_arg(expr, env, data, label), columns, names(columns))
-  founder <- match.arg(founder, c("provided", "earliest"))
+  commitment <- match.arg(commitment, c("provided", "earliest"))
   holdout <- match.arg(holdout)
   if (!is.null(exclude_founders)) {
     if (!is.logical(exclude_founders) || length(exclude_founders) != 1L || is.na(exclude_founders))
@@ -494,12 +495,12 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
             if (exclude_founders) "source" else "none", "'", call. = FALSE)
     holdout <- if (exclude_founders) "source" else "none"
   }
-  framework <- match.arg(framework)
+  evidence <- match.arg(evidence)
   reference <- match.arg(reference)
   ties <- match.arg(ties)
   check_error_rates(alpha, beta)
   d <- do.call(qtp_prepare, c(list(data), columns))
-  d <- qtp_founders(d, founder, ties)
+  d <- qtp_founders(d, commitment, ties)
   for (key in intersect(c("metric", "se_metric"), names(d))) d[[key]] <- blank_to_na(d[[key]])
   if (all(c("metric", "se_metric") %in% names(d)) && any(d$metric != d$se_metric, na.rm = TRUE))
     stop("Effect and SE scales disagree; harmonize them before scoring", call. = FALSE)
@@ -509,10 +510,10 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
   d$included <- holdout_rows(d, holdout)
   if (!any(d$included & !is.na(d$estimate) & !is.na(d$se)))
     stop(no_rows_message(d, holdout), call. = FALSE)
-  s <- qtp_score(d$estimate, d$se, d$delta, d$delta_se, alpha, beta)
+  s <- qtp_hq(d$estimate, d$se, d$delta, d$delta_se, alpha, beta)
   d[names(s)] <- s
-  evidence <- evidence_rows(d)
-  tau_values <- resolve_tau(tau, d, evidence)
+  usable <- evidence_rows(d)
+  tau_values <- resolve_tau(tau, d, usable)
   d$tau <- tau_values$tau
   d$tau_source <- tau_values$source
   stated <- ifelse(is.na(d$delta_se), 0, d$delta_se)
@@ -521,7 +522,7 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
   d[names(a)] <- a
   d$ref_delta <- d$ref_delta_se <- d$ref_log_score <- d$ref_crps <- NA_real_
   if (reference == "cumulative") {
-    ref <- reference_forecast(d$year, d$estimate, d$se, d$relation, d$tau, evidence)
+    ref <- reference_forecast(d$year, d$estimate, d$se, d$relation, d$tau, usable)
     d[names(ref)] <- ref
     r <- qtp_accuracy(d$estimate, d$se, d$ref_delta, d$ref_delta_se, d$tau)
     d$ref_log_score <- r$log_score
@@ -529,7 +530,7 @@ qtp <- function(data, founder, holdout = c("source", "later", "none"),
   }
   d$skill_log <- d$log_score - d$ref_log_score
   d$skill_crps <- d$ref_crps - d$crps
-  fit <- structure(list(rows = d, founder = founder, holdout = holdout, framework = framework,
+  fit <- structure(list(rows = d, commitment = commitment, holdout = holdout, evidence = evidence,
                         tau = tau, reference = reference, ties = ties, alpha = alpha,
                         beta = beta), class = "qtp_fit")
   fit$issues <- fit_issues(fit, mapped = unlist(columns, use.names = FALSE))
@@ -544,7 +545,7 @@ no_rows_message <- function(d, holdout) {
   lacking <- sum(d$included & (is.na(d$estimate) | is.na(d$se)))
   advice <- c(
     if (ex[["no commitment"]] > 0L)
-      "fill in delta (founder = 'provided') or use founder = 'earliest'",
+      "fill in delta (commitment = 'provided') or use commitment = 'earliest'",
     if (ex[["unknown anchor"]] > 0L)
       paste("supply anchor_id (give commitments not taken from these data a distinct ID such as",
             "'external') or mark theory-derived commitments with anchor_type = 'theory_derived'"),
@@ -613,7 +614,7 @@ fit_issues <- function(fit, mapped = character()) {
                         "(use ties = 'pool' or supply commitments)"))
   untied <- sum(is.na(d$delta) & !d$ambiguous_founder)
   add(untied > 0L, paste0(untied, " row(s) have no commitment",
-                          if (fit$founder == "provided") " (blank delta)" else " (no scorable estimate in their relation)",
+                          if (fit$commitment == "provided") " (blank delta)" else " (no scorable estimate in their relation)",
                           " and were not scored"))
   add(ex[["unknown anchor"]] > 0L, paste0(ex[["unknown anchor"]], " row(s) whose commitment has no ",
       "known source (anchor_id) were excluded; see ?qtp_founders"))
@@ -643,20 +644,20 @@ fit_issues <- function(fit, mapped = character()) {
   blank <- sum(scored & is.na(d$delta_se))
   add(blank > 0L, paste0(blank, " scored row(s) have a blank delta_se: the accuracy scores treat their ",
       "commitments as exact and no Bayes factor was computed (enter delta_se = 0 for exact predictions)"))
-  if (fit$framework != "frequentist")
+  if (fit$evidence != "signed")
     add(any(inc & d$bf_misleading %in% TRUE), paste0(sum(inc & d$bf_misleading %in% TRUE),
-        " scored row(s) have a Bayes factor favouring delta although the estimate is closer to zero (column bf_misleading)"))
+        " scored row(s) have a Bayes factor favoring delta although the estimate is closer to zero (column bf_misleading)"))
   issues
 }
 
 #' Hypothesis-quality scores (wrappers)
 #'
-#' Convenience wrappers returning one column of [qtp_score()]: Witte's HQ
+#' Convenience wrappers returning one column of [qtp_hq()]: Witte's HQ
 #' without (`hq_original()`) and with (`hq_signed()`) his subtraction for
 #' refuted hypotheses, and the informed log Bayes factor (`hq_bayes()`),
 #' which is not part of Witte (2025).
 #'
-#' @inheritParams qtp_score
+#' @inheritParams qtp_hq
 #' @return A numeric vector.
 #' @family scoring
 #' @examples
@@ -664,40 +665,19 @@ fit_issues <- function(fit, mapped = character()) {
 #' hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)
 #' @export
 hq_original <- function(estimate, se, delta, alpha = .05, beta = .05) {
-  qtp_score(estimate, se, delta, alpha = alpha, beta = beta)$hq_positive
+  qtp_hq(estimate, se, delta, alpha = alpha, beta = beta)$hq_positive
 }
 
 #' @rdname hq_original
 #' @export
 hq_signed <- function(estimate, se, delta, alpha = .05, beta = .05) {
-  qtp_score(estimate, se, delta, alpha = alpha, beta = beta)$hq_signed
+  qtp_hq(estimate, se, delta, alpha = alpha, beta = beta)$hq_signed
 }
 
 #' @rdname hq_original
 #' @export
 hq_bayes <- function(estimate, se, delta, delta_se) {
-  qtp_score(estimate, se, delta, delta_se)$log_bf
-}
-
-#' Prediction errors
-#'
-#' Signed, absolute and squared differences between observed effects and
-#' commitments. See [qtp_accuracy()] for scores that also account for
-#' sampling error and heterogeneity.
-#'
-#' @inheritParams qtp_score
-#' @return A data frame with columns `signed_error`, `absolute_error` and
-#'   `squared_error`.
-#' @family scoring
-#' @examples
-#' qtp_calibration(c(.30, .60), .30)
-#' @export
-qtp_calibration <- function(estimate, delta) {
-  if (!is.numeric(estimate) || !is.numeric(delta) || !length(estimate) ||
-      !length(delta) %in% c(1L, length(estimate)) || any(is.infinite(c(estimate, delta))))
-    stop("Supply numeric estimates and aligned or scalar predictions", call. = FALSE)
-  error <- estimate - delta
-  data.frame(signed_error = error, absolute_error = abs(error), squared_error = error^2)
+  qtp_hq(estimate, se, delta, delta_se)$log_bf
 }
 
 #' Summarize a fit by program, relation, year or any column
@@ -711,7 +691,7 @@ qtp_calibration <- function(estimate, delta) {
 #' `coverage_95`, `mean_crps` (lower is better) and `mean_log_score`. Skill
 #' columns compare the commitments with the reference forecaster on the
 #' `skill_n` rows that have earlier evidence, from `skill_sources` sources:
-#' `skill_log` (mean log-score difference; positive favours the
+#' `skill_log` (mean log-score difference; positive favors the
 #' commitments) and `skill_crps` (mean CRPS reduction), each with a
 #' standard error clustered by source, which is unreliable with few
 #' sources. Evidence-against-zero columns: `signed_scored`, `signed_total`
@@ -727,7 +707,7 @@ qtp_calibration <- function(estimate, delta) {
 #' @family program
 #' @examples
 #' set.seed(1)
-#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #' qtp_aggregate(fit)
 #' qtp_aggregate(fit, by = "year")[1:3, c("group", "scored_sources", "mean_crps")]
 #' @export
@@ -762,11 +742,11 @@ qtp_aggregate <- function(fit, by = "program") {
                     skill_log_se = cluster_se(x$skill_log, x$source_id),
                     skill_crps = mean_or_na(x$skill_crps),
                     skill_crps_se = cluster_se(x$skill_crps, x$source_id))
-    if (fit$framework %in% c("both", "frequentist")) {
+    if (fit$evidence %in% c("both", "signed")) {
       z$signed_scored <- sum(!is.na(x$signed_scaled))
       z$signed_total <- sum_or_na(x$signed_scaled)
     }
-    if (fit$framework %in% c("both", "bayes")) {
+    if (fit$evidence %in% c("both", "bayes")) {
       z$bayes_scored <- sum(!is.na(x$bf_scaled))
       z$bayes_total <- sum_or_na(x$bf_scaled)
     }
@@ -785,9 +765,9 @@ skill_scores <- c("skill_log", "skill_crps")
 
 score_choices <- function(fit) {
   c(if (fit$reference != "none") skill_scores, "crps", "log_score", "absolute_error",
-    if (fit$framework %in% c("both", "frequentist"))
+    if (fit$evidence %in% c("both", "signed"))
       c("signed_scaled", "hq_signed", "positive_scaled", "hq_positive"),
-    if (fit$framework %in% c("both", "bayes")) c("bf_scaled", "log_bf"))
+    if (fit$evidence %in% c("both", "bayes")) c("bf_scaled", "log_bf"))
 }
 
 check_score <- function(fit, score) {
@@ -803,7 +783,7 @@ check_score <- function(fit, score) {
 
 default_score <- function(fit) if (fit$reference != "none") "skill_crps" else "crps"
 
-default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else "signed_scaled"
+default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else "signed_scaled"
 
 #' Scores of a fit over time
 #'
@@ -819,10 +799,10 @@ default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else
 #' a Bayes factor, because rows published in the same year are scored
 #' separately rather than jointly. The evidence-against-zero series are
 #' legacy indices. `"hq_signed"` and `"hq_positive"` give Witte's (2025)
-#' cumulative TQ as qtpR reads it (see [qtp_score()]), with and without
+#' cumulative TQ as qtpR reads it (see [qtp_hq()]), with and without
 #' his subtraction for refuted hypotheses.
 #' `"signed_scaled"` (the default of `plot(fit, type = "evidence")`
-#' unless `framework = "bayes"`) and
+#' unless `evidence = "bayes"`) and
 #' `"bf_scaled"` are the variance-scaled forms of the original analysis
 #' scripts, not Witte's. All of them rise for almost any commitment of the
 #' right sign and cannot by themselves show that predictions are
@@ -841,7 +821,7 @@ default_evidence <- function(fit) if (fit$framework == "bayes") "bf_scaled" else
 #' @family trajectories
 #' @examples
 #' set.seed(1)
-#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #' # Cumulative CRPS skill against the running meta-analysis
 #' qtp_trajectory(fit)[c("year", "scored", "cumulative")]
 #' # Cumulative evidence against zero (legacy TQ)
@@ -901,7 +881,7 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' overlap altogether: see [qtp_reviews()] for study-level data.
 #'
 #' Only the `theory_version` column tells stacked versions apart. If the
-#' versions are labelled in another column, an observation for which two
+#' versions are labeled in another column, an observation for which two
 #' versions make the same commitment counts as a repeated source. The issue
 #' reported by [qtp()] then names the columns in which the copies differ
 #' (up to five, those with the fewest distinct values first).
@@ -917,7 +897,7 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' @family program
 #' @examples
 #' set.seed(1)
-#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #' qtp_diagnostics(fit)
 #' @export
 qtp_diagnostics <- function(fit, ...) UseMethod("qtp_diagnostics")
@@ -1006,7 +986,7 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
 #' @family program
 #' @examples
 #' set.seed(1)
-#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #' qtp_sensitivity(fit)[c("policy", "alpha", "scored_sources", "skill_crps", "signed_total")]
 #' @export
 qtp_sensitivity <- function(fit, ...) UseMethod("qtp_sensitivity")
@@ -1027,7 +1007,7 @@ qtp_sensitivity.qtp_fit <- function(fit, thresholds = c(.01, .05, .10), ...) {
   for (k in seq_len(nrow(settings))) {
     a <- settings[k, 1L]
     b <- settings[k, 2L]
-    scores <- qtp_score(d$estimate, d$se, d$delta, d$delta_se, a, b)
+    scores <- qtp_hq(d$estimate, d$se, d$delta, d$delta_se, a, b)
     for (policy in c("none", "source", "later")) {
       f <- fit
       f$rows$included <- holdout_rows(d, policy)
@@ -1046,7 +1026,7 @@ print.qtp_fit <- function(x, ...) {
   d <- x$rows
   cat("<qtp_fit> ", nrow(d), " rows, ", length(unique(d$relation)), " relations, ",
       length(unique(d$source_id)), " sources\n", sep = "")
-  cat("  founder = '", x$founder, "', holdout = '", x$holdout, "', reference = '",
+  cat("  commitment = '", x$commitment, "', holdout = '", x$holdout, "', reference = '",
       x$reference, "', tau = ", tau_label(x$tau), "\n", sep = "")
   cat("  included: ", sum(d$included), " rows (", sum(d$included & !is.na(d$crps)),
       " scored); excluded: ", format_counts(exclusion_counts(d)), "\n", sep = "")
@@ -1065,12 +1045,12 @@ print.qtp_fit <- function(x, ...) {
 #' @return A one-row data frame of class `qtp_summary`.
 #' @examples
 #' set.seed(1)
-#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #' summary(fit)
 #' @export
 summary.qtp_fit <- function(object, ...) {
   out <- qtp_aggregate(object)
-  attr(out, "settings") <- object[c("founder", "holdout", "reference", "framework", "tau")]
+  attr(out, "settings") <- object[c("commitment", "holdout", "reference", "evidence", "tau")]
   class(out) <- c("qtp_summary", class(out))
   out
 }
@@ -1088,7 +1068,7 @@ print.qtp_summary <- function(x, digits = 3, ...) {
   if (nrow(x) != 1L || is.null(s) || !all(summary_columns %in% names(x)))
     return(print(structure(as.data.frame(x), settings = NULL), digits = digits, ...))
   f <- function(v) formatC(v, digits = digits, format = "f")
-  cat("Program summary (founder = '", s$founder, "', holdout = '", s$holdout, "', tau = ",
+  cat("Program summary (commitment = '", s$commitment, "', holdout = '", s$holdout, "', tau = ",
       tau_label(s$tau), ")\n", sep = "")
   cat(x$included, " rows included from ", x$sources, " sources; commitments: ", x$anchor_type,
       "\n\n", sep = "")
@@ -1098,7 +1078,7 @@ print.qtp_summary <- function(x, digits = 3, ...) {
   cat("  mean z ", f(x$mean_z), " (bias)   mean z^2 ", f(x$mean_z2), " (about 1 if calibrated)\n", sep = "")
   if (identical(s$reference, "cumulative")) {
     cat("  skill vs cumulative meta-analysis of earlier years (", x$skill_n, " rows from ",
-        x$skill_sources, " sources; positive favours the commitments):\n", sep = "")
+        x$skill_sources, " sources; positive favors the commitments):\n", sep = "")
     cat("    CRPS ", f(x$skill_crps), " (SE ", f(x$skill_crps_se), ")   log score ",
         f(x$skill_log), " (SE ", f(x$skill_log_se), ")\n", sep = "")
     if (x$skill_sources < 10L)
@@ -1120,7 +1100,7 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 #' effects against commitments for the scored rows. `"evidence"` shows the
 #' annual and cumulative values of a legacy evidence-against-zero index: by
 #' default the variance-scaled signed TQ (the variance-scaled Bayes factor
-#' sum when `framework = "bayes"`); choose another with `score` (see
+#' sum when `evidence = "bayes"`); choose another with `score` (see
 #' [qtp_trajectory()]). `"trajectory"` is an alias of `"evidence"`.
 #'
 #' @param x A `qtp_fit`.
@@ -1133,7 +1113,7 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 #' @examples
 #' if (requireNamespace("ggplot2", quietly = TRUE)) {
 #'   set.seed(1)
-#'   fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+#'   fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #'   plot(fit)
 #'   plot(fit, type = "calibration")
 #' }
@@ -1208,13 +1188,13 @@ score_label <- function(score) {
 #' @param se Sampling standard error of every observation.
 #' @param drift Change in the true effect per year.
 #' @param tau Between-study SD of true effects around the trend.
-#' @return A data frame ready for `qtp(founder = "provided")`, including the
+#' @return A data frame ready for `qtp(commitment = "provided")`, including the
 #'   generating `truth`.
 #' @family program
 #' @examples
 #' set.seed(1)
 #' sim <- qtp_simulate(drift = .02, tau = .05)
-#' summary(qtp(sim, founder = "provided"))
+#' summary(qtp(sim, commitment = "provided"))
 #' @export
 qtp_simulate <- function(years = 2000:2009, delta = .3, se = .08, drift = 0, tau = 0) {
   if (!is.numeric(years) || length(years) < 2L || any(!is.finite(years)) ||

@@ -214,7 +214,7 @@ constant within a sample, or pass the sheet itself to \code{qtp_reviews()}.
 
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
-fit <- suppressWarnings(qtp(tpb, founder = "provided"))
+fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 \donttest{
 # About 5 seconds: the bootstrap checks refit the program B times
 chk <- qtp_check(fit, B = 50, seed = 1)

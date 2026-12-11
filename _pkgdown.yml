@@ -27,7 +27,7 @@ reference:
       - qtp_fisher_z
       - qtp_se_from_ci
 
-  - title: Score a research programme
+  - title: Score a research program
     desc: Score dated commitments as forecasts of later evidence.
     contents:
       - qtp
@@ -52,7 +52,7 @@ reference:
       - qtp_progress
       - plot.qtp_progress
       - qtp_decompose
-      - qtp_checkpoint
+      - qtp_overlap
       - qtp_compare
 
   - title: Check assumptions
@@ -65,12 +65,11 @@ reference:
     contents:
       - qtp_accuracy
       - qtp_tau
-      - qtp_calibration
 
   - title: "Legacy: evidence against zero"
     desc: Witte's hypothesis-quality and theory-quality scores. They measure evidence against an effect of zero, not accuracy.
     contents:
-      - qtp_score
+      - qtp_hq
       - hq_original
       - qtp_periods
       - qtp_plot

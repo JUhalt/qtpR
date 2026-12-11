@@ -72,7 +72,7 @@ check_error_rates <- function(alpha, beta) {
 #'   Witte's likelihood ratio grows with it. Witte's TQ, as qtpR reads the
 #'   paper, is the unscaled sum: the `cumulative` column of
 #'   `qtp_trajectory(fit, "hq_signed")`, or of `"hq_positive"` without the
-#'   subtraction (not available when `framework = "bayes"`).
+#'   subtraction (not available when `evidence = "bayes"`).
 #' * Witte (2025) proposes five criteria. qtpR computes HQ (b), TQ (c) and
 #'   the TQ series for (d). The closeness of predicted to observed effects
 #'   (a) and the prediction of future events (e) are measured here by the
@@ -89,7 +89,7 @@ check_error_rates <- function(alpha, beta) {
 #'   `hq_positive`, `hq_signed`, `log_bf`, `positive_scaled`,
 #'   `signed_scaled`, `bf_scaled`, `signed_error` (`estimate - delta`),
 #'   `absolute_error`, and `bf_misleading` (`TRUE` when the Bayes factor
-#'   favours `delta` although the observation lies closer to zero than to
+#'   favors `delta` although the observation lies closer to zero than to
 #'   `delta`, which happens when the commitment's prior is wide).
 #' @references Witte, E. H. (2025). What is a well-developed empirical
 #'   research program in psychology and how to measure it. *Zeitschrift fuer
@@ -102,9 +102,9 @@ check_error_rates <- function(alpha, beta) {
 #' @family scoring
 #' @examples
 #' # A prediction of .30; observations at the prediction and at twice it
-#' qtp_score(estimate = c(.30, .60), se = .05, delta = .30)
+#' qtp_hq(estimate = c(.30, .60), se = .05, delta = .30)
 #' @export
-qtp_score <- function(estimate, se, delta, delta_se = NA_real_, alpha = .05, beta = .05) {
+qtp_hq <- function(estimate, se, delta, delta_se = NA_real_, alpha = .05, beta = .05) {
   if (is.logical(estimate) && all(is.na(estimate))) estimate <- as.numeric(estimate)
   n <- length(estimate)
   estimate <- as_score_input(estimate, "estimate", n)

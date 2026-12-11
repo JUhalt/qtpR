@@ -47,7 +47,7 @@ observation and columns \code{estimate}, \code{predecessor}, \code{revised},
 \description{
 Scores two fixed commitments on exactly the same observations, which
 should be samples collected after both commitments were fixed. Positive
-gains favour the revision. \code{log_score_gain} uses the predictive
+gains favor the revision. \code{log_score_gain} uses the predictive
 distributions of \code{\link[=qtp_accuracy]{qtp_accuracy()}}, including the commitments'
 uncertainty and between-study heterogeneity; with \code{tau = 0} and
 \code{delta_se = 0} it equals \code{log_lr_revised_vs_predecessor}. Summing gains
@@ -71,10 +71,10 @@ summary(x)
 Other checkpoints:
 \code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
 \code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
 \code{\link[=qtp_decompose]{qtp_decompose()}},
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
 \code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_overlap]{qtp_overlap()}},
 \code{\link[=qtp_progress]{qtp_progress()}},
 \code{\link[=qtp_reviews]{qtp_reviews()}},
 \code{\link[=qtp_samples]{qtp_samples()}},

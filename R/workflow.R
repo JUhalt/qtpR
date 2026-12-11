@@ -77,7 +77,7 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
 
 # Parses a CSV sheet into a data frame of text columns: detects the encoding
 # and the separator (the one that splits the header into the most `required`
-# names), names unlabelled columns, checks for repeated and missing column
+# names), names unlabeled columns, checks for repeated and missing column
 # names (`template` is the call suggested for the expected layout) and drops
 # empty rows. Returns the data and whether decimal commas are expected.
 read_sheet <- function(path, encoding, required, template = "qtp_template()") {
@@ -126,7 +126,7 @@ read_sheet <- function(path, encoding, required, template = "qtp_template()") {
   d[] <- lapply(d, blank_to_na)
   unnamed <- !nzchar(header)
   if (any(unnamed)) {
-    # Unlabelled columns (often from a trailing separator) are dropped when
+    # Unlabeled columns (often from a trailing separator) are dropped when
     # empty and otherwise kept under a placeholder name.
     blank <- vapply(d, function(x) all(is.na(x)), logical(1))
     header[unnamed] <- paste0("unnamed_", which(unnamed))
@@ -260,7 +260,7 @@ check_membership_sheet <- function(d) {
 #'   `source_id` (stable study or meta-analysis ID), `relation`, `year`,
 #'   `estimate` and its sampling `se` on one common effect scale; `delta`
 #'   and `delta_se` (the commitment and its uncertainty, for
-#'   `founder = "provided"`); `anchor_type`, `anchor_id` and `anchor_year`
+#'   `commitment = "provided"`); `anchor_type`, `anchor_id` and `anchor_year`
 #'   (where and when the commitment was fixed; see [qtp_founders()]);
 #'   `theory_version` and `anchor_rationale` (documentation, and grouping in
 #'   [qtp_aggregate()]); `primary_studies` (semicolon-separated
@@ -280,7 +280,7 @@ check_membership_sheet <- function(d) {
 #'   `se` and `tau` (the published pooled estimate, its SE and the
 #'   between-sample SD, on the samples' scale; see [qtp_se_from_ci()]), `k`
 #'   (samples pooled), `model` (`random`, `fixed` or `other`), `kind`
-#'   (`review` or `theory`), `corrected` (TRUE for artefact-corrected
+#'   (`review` or `theory`), `corrected` (TRUE for artifact-corrected
 #'   estimates), `metric` and `label`.
 #' * `"membership"` (optional alternative to `pooled_in`): one row per
 #'   review and pooled sample. `review_id` and either `sample_id` or

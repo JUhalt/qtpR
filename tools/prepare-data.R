@@ -1,4 +1,6 @@
 # Run from the repository root with the manuscript Data directory as the argument.
+# Rebuilding tpb.csv undoes the accepted corrections of issue #8: afterwards, rerun
+# tools/apply-tpb-corrections.R.
 d <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(d) == 1L)
 out <- file.path("inst", "extdata")
@@ -11,6 +13,6 @@ names(tpb) <- names(columns)
 tpb$anchor_type <- "historical"
 utils::write.csv(tpb, file.path(out, "tpb.csv"), row.names=FALSE, na="", fileEncoding="UTF-8")
 for (name in c("itt_meta.csv", "ch_meta.csv")) {
-  ok <- file.copy(file.path(d, name), file.path(out, name), overwrite = TRUE)
+  ok <- file.copy(file.path(d, name), file.path("data-raw", "review-level", name), overwrite = TRUE)
   if (!ok) stop("Could not copy ", name)
 }

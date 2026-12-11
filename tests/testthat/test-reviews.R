@@ -372,7 +372,7 @@ test_that("problems that do not stop the fit are collected as issues (test 20)",
     paste0("1 relation\\(s\\) of the reviews have no samples, so their reviews were not ",
            "scored: 'att-int' \\(did you mean 'att_int'\\?\\)"),
     "cutoff_year is blank for 1 review\\(s\\), so their publication year was used .*: 'R1'",
-    "review\\(s\\) report artefact-corrected estimates \\(corrected = TRUE\\).*'R1'",
+    "review\\(s\\) report artifact-corrected estimates \\(corrected = TRUE\\).*'R1'",
     paste0("1 review\\(s\\) have no published estimate or SE and were not scored; use ",
            "commitment = 'recomputed' to score the pool of their members: 'R4'"),
     paste0("1 group\\(s\\) of samples share relation, paper, year, estimate and se and may be ",
@@ -498,9 +498,9 @@ test_that("review fits work with the inherited fit functions", {
   expect_s3_class(fit, c("qtp_review_fit", "qtp_fit"), exact = TRUE)
   expect_identical(names(fit)[1:7], c("rows", "samples", "reviews", "membership", "linear",
                                       "paper_cor_used", "tau_gen"))
-  expect_identical(fit[c("commitment", "holdout", "reference", "framework", "founder")],
+  expect_identical(fit[c("commitment", "holdout", "reference", "evidence")],
                    list(commitment = "published", holdout = "after_cutoff",
-                        reference = "cumulative", framework = "none", founder = "reviews"))
+                        reference = "cumulative", evidence = "none"))
   expect_identical(names(fit$rows), qtpR:::review_row_columns)
   expect_identical(fit$rows$source_id, fit$rows$paper_id)
   agg <- qtp_aggregate(fit, "review_id")

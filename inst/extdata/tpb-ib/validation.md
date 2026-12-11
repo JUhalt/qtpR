@@ -1,4 +1,4 @@
-# Validation of the TPB intention -> behaviour register
+# Validation of the TPB intention -> behavior register
 
 Each per-study review was re-pooled from its printed rows as extracted (extract/<item>/final/table.csv), before any merging into samples, and compared with the pooled values the review prints. r_N = N-weighted mean r (Hunter-Schmidt); r_zFE = back-transformed fixed-effect mean of Fisher z with n - 3 weights (Hedges-Olkin); r_zRE = DerSimonian-Laird random-effects mean of z. var_obs = N-weighted variance of r; var_e = (1 - r_N^2)^2 k / N; Q uses n - 3 weights on the z scale. Script: scripts/reviews.py (pool()) and scripts/validation.py.
 
@@ -30,13 +30,13 @@ Each per-study review was re-pooled from its printed rows as extracted (extract/
 
 2.7 **Sur et al. 2022.** The pooled .39 comes from a one-stage MASEM (OSMASEM) that estimates the whole correlation matrix jointly on the r scale from 8 matrices, some with missing cells, so a univariate re-pool of the 7 IN-PA values (r_N 0.424, DL 0.424) need not match. N and k are not printed for the cell; 7 matrices with N 1,225 is a count from Table 2.
 
-2.8 **List-only reviews (Van den Putte 1993, Ouellette & Wood 1998, Notani 1998, Armitage & Conner 2001, McEachan et al. 2011)** print no per-study effects and cannot be re-pooled. Checks done instead: VdP's printed s.d. .214 and population variance .044 are mutually consistent on the r scale for mean n = 168 (derivations.md); Notani's weighted z .47 (r .438) vs printed mean observed r .41 is consistent with a mean of unweighted r below the weighted z mean, as in the other reviews; McEachan's six behaviour-type rho values, N-weighted, reproduce the printed overall rho .43 (.426), which supports the reconstructed uncorrected .399.
+2.8 **List-only reviews (Van den Putte 1993, Ouellette & Wood 1998, Notani 1998, Armitage & Conner 2001, McEachan et al. 2011)** print no per-study effects and cannot be re-pooled. Checks done instead: VdP's printed s.d. .214 and population variance .044 are mutually consistent on the r scale for mean n = 168 (derivations.md); Notani's weighted z .47 (r .438) vs printed mean observed r .41 is consistent with a mean of unweighted r below the weighted z mean, as in the other reviews; McEachan's six behavior-type rho values, N-weighted, reproduce the printed overall rho .43 (.426), which supports the reconstructed uncorrected .399.
 
 ## 3. Register checks
 
 - samples.csv: 140 samples, 119 papers. estimate = atanh(r) for every row: yes; se = 1/sqrt(N - 3) for every row: yes.
 - sample_id unique: yes; no ";" in sample_id: yes; one year per paper_id: yes.
-- Printed rows mapped to a sample (row_to_sample log entries): cf08 19, kh 45, rw 80, scalco17 6, shep 87, so98 34, sur22 7. Every intention-behaviour row of the seven per-study tables is assigned (Sheppard 87, KH 47, RW 98, SO98 34, CF08 19, Scalco 6, Sur 7); rows that report one sample combined with another (KH Davidson & Morrison, KH Oliver & Berger, RW Warshaw & Davis 1985) are attached to both samples for pooled_in only (row_attached_combined in matching_log.csv) and do not enter the value of either.
+- Printed rows mapped to a sample (row_to_sample log entries): cf08 19, kh 45, rw 80, scalco17 6, shep 87, so98 34, sur22 7. Every intention-behavior row of the seven per-study tables is assigned (Sheppard 87, KH 47, RW 98, SO98 34, CF08 19, Scalco 6, Sur 7); rows that report one sample combined with another (KH Davidson & Morrison, KH Oliver & Berger, RW Warshaw & Davis 1985) are attached to both samples for pooled_in only (row_attached_combined in matching_log.csv) and do not enter the value of either.
 - Samples printed by two or more reviews: 38. Of these, 15 disagree on r by more than .005 and 9 disagree on N; each is resolved by the canonical-value rule (r_rule and N_rule columns; matching_log.csv kinds canonical_r and canonical_N).
 
 | sample | per-review composite r | canonical r | rule |

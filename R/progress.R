@@ -26,7 +26,7 @@
 #'   `"all"` every ordered pair.
 #' * `theory`: theory values against theory values, paired the same way.
 #' * `theory_vs_review`: every review against every theory value, whatever
-#'   their dates. Positive gains favour the theory value.
+#'   their dates. Positive gains favor the theory value.
 #'
 #' Theory values never break the chain of reviews, and only the `reviews`
 #' block enters the pooled test of each relation. Checkpoints without a
@@ -241,7 +241,7 @@
 #'     `review_b` (the earlier and later checkpoint; for `theory_vs_review`,
 #'     the review and the theory value), `year_a`, `year_b`, `cutoff_a`,
 #'     `cutoff_b`; `n` (common samples) from `clusters` papers; the overlap
-#'     of their members from [qtp_checkpoint()]: `shared`, `added`,
+#'     of their members from [qtp_overlap()]: `shared`, `added`,
 #'     `dropped`, `first_seen` (members of `review_b` that no earlier review
 #'     of the block pooled; reviews without a commitment do not count) and
 #'     `jaccard` (`NA` unless both have members in
@@ -252,7 +252,7 @@
 #'     `null_mean_log`; and the tests `p_stable_crps`, `p_stable_log`,
 #'     `change`, `change_se`, `change_z`, `change_p`, `change_se_min` and
 #'     `change_p_max` (`NA` when the overlap is known). Positive gains
-#'     favour `review_b`.
+#'     favor `review_b`.
 #'   * `reviews`: one row per checkpoint (in the order of `fit$reviews`)
 #'     with its skill against the reference on its scored samples that have
 #'     one (`ref_status == "ok"`): `relation`, `review_id`, `kind`, `n`,
@@ -542,7 +542,7 @@ progress_pair <- function(x, d, block, a, b, by) {
                         (r$cutoff < rb$cutoff || (r$cutoff == rb$cutoff && r$year < rb$year)),
                       logical(1))
     history <- unique(c(ra$members, unlist(lapply(reviews[earlier], `[[`, "members"))))
-    overlap <- qtp_checkpoint(l$sample_id[ra$members], l$sample_id[rb$members],
+    overlap <- qtp_overlap(l$sample_id[ra$members], l$sample_id[rb$members],
                               history = l$sample_id[history])
     row[c("shared", "added", "dropped", "first_seen")] <-
       as.list(lengths(overlap[c("shared", "added", "dropped", "first_seen")]))
@@ -1196,7 +1196,7 @@ plot.qtp_progress <- function(x, y, measure = c("crps", "log"), ...) {
     ggplot2::scale_colour_manual(values = colours, name = NULL) +
     ggplot2::facet_wrap(~relation, scales = "free_y") +
     ggplot2::labs(x = paste(if (measure == "crps") "CRPS" else "Log-score",
-                            "gain (positive favours the second checkpoint)"),
+                            "gain (positive favors the second checkpoint)"),
                   y = NULL,
                   caption = paste0("Bars: conditional 95% t-intervals. Ticks: gain expected ",
                                    "from precision alone.\nStable-effect test: ", draws, ".")) +

@@ -39,7 +39,7 @@ is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}
 }
 \examples{
 set.seed(1)
-fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 qtp_sensitivity(fit)[c("policy", "alpha", "scored_sources", "skill_crps", "signed_total")]
 }
 \seealso{

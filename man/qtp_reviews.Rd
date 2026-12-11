@@ -120,8 +120,8 @@ and effect types there, so they need not be moderators. \code{NULL} when
 \code{samples} is a table returned by \code{\link[=qtp_samples]{qtp_samples()}}.
 \item \code{linear}: internal quantities for \code{\link[=qtp_progress]{qtp_progress()}}.
 \item the settings \code{commitment}, \code{holdout}, \code{tau}, \code{reference},
-\code{paper_cor}, \code{effect_cor}, \code{moderators}, \code{framework} (\code{"none"}),
-\code{founder} (\code{"reviews"}), and \code{issues}.
+\code{paper_cor}, \code{effect_cor}, \code{moderators}, \code{evidence} (\code{"none"}), and
+\code{issues}.
 }
 
 \code{\link[=qtp_aggregate]{qtp_aggregate()}} and \code{\link[=qtp_trajectory]{qtp_trajectory()}} work on the fit; their
@@ -170,7 +170,7 @@ What to enter for common kinds of review:\tabular{lllll}{
    Hartung-Knapp-Sidik-Jonkman interval \tab as above \tab \code{qtp_se_from_ci(..., df = k - 1)} \tab reported tau \tab \code{other} \cr
    Multilevel or robust-variance meta-analysis \tab as above \tab its SE \tab reported total tau \tab \code{other} \cr
    Hunter-Schmidt bare-bones (r-bar, SD_r, SD_rho) \tab \code{atanh(r_bar)} \tab about \code{SD_r / (sqrt(k) * (1 - r_bar^2))} \tab about \code{SD_rho / (1 - r_bar^2)} \tab \code{random} \cr
-   Psychometric (artefact-corrected) estimate \tab prefer the bare-bones values; otherwise set \code{corrected = TRUE} \tab  \tab  \tab  \cr
+   Psychometric (artifact-corrected) estimate \tab prefer the bare-bones values; otherwise set \code{corrected = TRUE} \tab  \tab  \tab  \cr
    Bayesian meta-analysis \tab posterior mean \tab posterior SD \tab posterior median tau \tab \code{other} \cr
    PDG average with scale factor S \tab the average \tab the quoted error (already multiplied by S) \tab blank \tab \code{other} \cr
    CODATA recommended value \tab the value \tab its standard uncertainty \tab blank \tab \code{other} \cr
@@ -286,7 +286,7 @@ have pooled: its members and the samples it did not pool that were
 published before its cutoff year, leaving out every sample of \eqn{j}'s
 paper. Skill compares the review with the chosen reference
 (\code{skill_crps = ref_crps - crps}, \code{skill_log = log_score - ref_log_score};
-positive favours the review) only where the reference is an equally or
+positive favors the review) only where the reference is an equally or
 better informed forecaster (\code{ref_status = "ok"}): for the cumulative
 reference, samples published after the cutoff year; for the available
 reference, every sample the review did not pool and that is not from a
@@ -339,11 +339,11 @@ estimation in three-level meta-analysis. \emph{Research Synthesis Methods,
 Other checkpoints:
 \code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
 \code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
 \code{\link[=qtp_compare]{qtp_compare()}},
 \code{\link[=qtp_decompose]{qtp_decompose()}},
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
 \code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_overlap]{qtp_overlap()}},
 \code{\link[=qtp_progress]{qtp_progress()}},
 \code{\link[=qtp_samples]{qtp_samples()}},
 \code{\link[=qtp_sensitivity.qtp_review_fit]{qtp_sensitivity.qtp_review_fit()}},

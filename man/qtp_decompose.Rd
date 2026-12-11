@@ -32,7 +32,7 @@ columns \code{group}, \code{component}, \code{n} (review-sample pairs), \code{cl
 }
 \description{
 Splits each review's skill against the cumulative meta-analysis into
-three parts: how the review analysed its samples, which earlier samples
+three parts: how the review analyzed its samples, which earlier samples
 it selected, and what was published after its cutoff.
 }
 \details{
@@ -57,7 +57,7 @@ before the cutoff;
 }
 
 For the CRPS, \eqn{S} is minus the CRPS; for the log score, the log
-score. Positive values favour the first-named forecaster: the review
+score. Positive values favor the first-named forecaster: the review
 (total), its published over its recomputed value (analysis), its
 members over all available samples (selection), and the samples
 available at the cutoff over all earlier samples (recency). The total
@@ -91,10 +91,10 @@ qtp_decompose(fit, "program")
 Other checkpoints:
 \code{\link[=plot.qtp_progress]{plot.qtp_progress()}},
 \code{\link[=plot.qtp_review_fit]{plot.qtp_review_fit()}},
-\code{\link[=qtp_checkpoint]{qtp_checkpoint()}},
 \code{\link[=qtp_compare]{qtp_compare()}},
 \code{\link[=qtp_diagnostics.qtp_review_fit]{qtp_diagnostics.qtp_review_fit()}},
 \code{\link[=qtp_membership]{qtp_membership()}},
+\code{\link[=qtp_overlap]{qtp_overlap()}},
 \code{\link[=qtp_progress]{qtp_progress()}},
 \code{\link[=qtp_reviews]{qtp_reviews()}},
 \code{\link[=qtp_samples]{qtp_samples()}},

@@ -161,7 +161,7 @@ test_that("recomputed commitments use the overlap of proposal 3 (test 22)", {
   p <- qtp_progress(fit, draws = 0)$pairs
   l <- fit$linear$att_int
   v <- stats::setNames(l$se^2 + .05^2, l$sample_id)
-  rho <- qtp_checkpoint(l$sample_id[l$reviews$R1$members], l$sample_id[l$reviews$R2$members],
+  rho <- qtp_overlap(l$sample_id[l$reviews$R1$members], l$sample_id[l$reviews$R2$members],
                         variances = v)$sampling[["correlation"]]
   expect_equal(p$overlap_cor, .5775006, tolerance = 1e-6)
   expect_equal(p$overlap_cor, rho, tolerance = 1e-10)
@@ -491,7 +491,7 @@ test_that("progress methods and errors work on review fits (test 27)", {
   expect_identical(g$sample_id, c("s11", "s12"))
   expect_equal(summary(g)$mean[summary(g)$measure == "crps_gain"], x$pairs$crps_gain)
 
-  expect_error(qtp_progress(suppressWarnings(qtp(small_program(), founder = "provided"))),
+  expect_error(qtp_progress(suppressWarnings(qtp(small_program(), commitment = "provided"))),
                "Supply a fit returned by qtp_reviews\\(\\)")
   expect_error(qtp_progress(list()), "qtp_reviews\\(\\)")
   expect_error(qtp_progress(fit, by = "paper"), "Column 'paper' not found in fit\\$rows")

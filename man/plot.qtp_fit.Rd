@@ -34,13 +34,13 @@ year when no reference was fitted). \code{"calibration"} plots observed
 effects against commitments for the scored rows. \code{"evidence"} shows the
 annual and cumulative values of a legacy evidence-against-zero index: by
 default the variance-scaled signed TQ (the variance-scaled Bayes factor
-sum when \code{framework = "bayes"}); choose another with \code{score} (see
+sum when \code{evidence = "bayes"}); choose another with \code{score} (see
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}). \code{"trajectory"} is an alias of \code{"evidence"}.
 }
 \examples{
 if (requireNamespace("ggplot2", quietly = TRUE)) {
   set.seed(1)
-  fit <- qtp(qtp_simulate(drift = .02, tau = .05), founder = "provided")
+  fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
   plot(fit)
   plot(fit, type = "calibration")
 }

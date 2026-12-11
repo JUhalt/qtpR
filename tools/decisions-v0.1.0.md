@@ -1,16 +1,34 @@
 # Decisions that block v0.1.0 (status 2026-12-10)
 
+**Decided 2026-12-10:** all recommendations accepted, except D4, which is American English (`Language: en-US`) instead of British. D9 is tested by an explicit R 4.1 CI job rather than `oldrel`, because `oldrel-1` is R 4.5 and would not test the declared minimum.
+
+- **Done:**
+  - D3: the data license is stated in the README, in `data-raw/README.md` and in `?qtpR`.
+  - D4: the documentation and messages are converted to American spelling.
+  - D5: review mode is included.
+  - D6: renames (a)–(e).
+  - D7: the legacy functions are kept.
+  - D8: the raw files moved to `data-raw/review-level/`.
+  - D9: `R (>= 4.1.0)`, with an R 4.1 CI job.
+  - D12: no logo.
+- **#8:** the corrections were checked a second time, independently, against the PDFs. They are ready for row-by-row approval in `tools/data-corrections-8.md`.
+- **Waiting on the maintainer:**
+  - D1: merge PR #1 and make the repository public.
+  - D2: confirm which address CRAN has. Only CRAN needs it.
+  - D11: switch on Zenodo, which needs the maintainer's sign-in.
+  - D10: the coverage gate is added with the workflows, once the repository is public.
+
 The package works. R CMD check --as-cran gives 0 errors and 0 warnings, and the preregistered validation simulation passes every decision rule. Most of what is left for v0.1.0 needs the maintainer to decide; the code then takes about a session. Each item gives a recommendation. Reply with the item's number and "yes", or with a change.
 
 | # | Decision | Recommendation | Blocks v0.1.0? |
 |---|---|---|---|
 | D1 | Make `JUhalt/qtpR` public | Yes, when PR #1 is merged. First reread `AUDIT.md`, which mentions submitted drafts and a review (no names). R-universe, GitHub Pages, free CI, and the links in DESCRIPTION and CITATION all need a public repository. | Yes |
 | D2 | Maintainer email | Use the address CRAN already has for your other packages. It avoids a new-maintainer confirmation and survives a job change. | Only for CRAN |
-| D3 | Licence | Keep GPL-3 for the code. State CC BY 4.0 for the bundled effect-size extractions. | No |
+| D3 | License | Keep GPL-3 for the code. State CC BY 4.0 for the bundled effect-size extractions. | No |
 | D4 | Documentation language | Set `Language: en-GB`. The text is consistently British: favour, behaviour, programme, labelled, artefact. The spell check found no real typos. | No |
 | D5 | Scope | Include the review mode (`qtp_reviews()`, `qtp_progress()`): the supplementary simulation validated it (R0–R5 pass). Document that the conditional gain test on review pairs over-rejects under a stable effect (.19 at a nominal .05), so `p_stable_crps` is the test to use. | Yes |
 | D6 | API names. Renames are free before the first release and need a deprecation cycle after it. | (a) `qtp_score()` → `qtp_hq()`, which makes the legacy status visible. (b) Drop `qtp_calibration()`, which returns errors, not calibration, and duplicates `qtp_score()` columns. (c) `qtp_checkpoint()` → `qtp_overlap()`, since "checkpoint" now means a review. (d) `qtp(framework = )` → `evidence = c("both", "signed", "bayes")`. (e) `qtp(founder = )` → `commitment =`, to match `qtp_reviews(commitment = )`. | Yes |
-| D7 | Legacy HQ/TQ functions | Keep them exported, labelled superseded, in their own reference section (already set up in `_pkgdown.yml`). | No |
+| D7 | Legacy HQ/TQ functions | Keep them exported, labeled superseded, in their own reference section (already set up in `_pkgdown.yml`). | No |
 | D8 | Bundled data | Keep TPB and the new ITT study-level example. Move `ch_meta.csv` and `itt_meta.csv` (raw layout, undocumented, known CI problems) to `data-raw/`. | Yes |
 | D9 | Minimum R version | `R (>= 4.1.0)`, which ggplot2 needs, tested by an `oldrel` CI job. | No |
 | D10 | Coverage target | Report coverage at 0.1.0 and fail CI below 85%. Aim for full line coverage at 1.0. | No |
@@ -21,7 +39,7 @@ The package works. R CMD check --as-cran gives 0 errors and 0 warnings, and the 
 
 One decision covers all of them: approve that the corrections are prepared on a branch. Each changed row would show the old value, the new value, the source and the page. You then approve or reject each row. The original values stay reproducible from the tagged original analysis. The items:
 
-- **McEachan et al. (2011):** in all six behaviour domains, the rows repeat across relations (Att_to_Beh = SN_to_Int, PBC_to_Beh = Att_to_Int; 44 rows). Re-extract them from the paper's tables.
+- **McEachan et al. (2011):** in all six behavior domains, the rows repeat across relations (Att_to_Beh = SN_to_Int, PBC_to_Beh = Att_to_Int; 44 rows). Re-extract them from the paper's tables.
 - **27 estimates lie outside their own CI.** Check each against its source, then correct either the CI or the estimate.
 - **TopaMoriano2010:** negative PBC correlations with an SE of .005. Check the source for reverse coding and for the right SE.
 - **Kim & Hunter (1993):** the founders are disattenuated correlations, while the later rows are observed ones. Either flag them in a column, or replace them with the observed values where the paper reports those.

@@ -32,8 +32,8 @@ tpb <- qtp_read(path)
 snapshot <- list(
   read = tpb,
   template = qtp_template(),
-  provided = snapshot_fit(suppressWarnings(qtp(tpb, founder = "provided"))),
-  earliest = snapshot_fit(suppressWarnings(qtp(tpb, founder = "earliest")))
+  provided = snapshot_fit(suppressWarnings(qtp(tpb, commitment = "provided"))),
+  earliest = snapshot_fit(suppressWarnings(qtp(tpb, commitment = "earliest")))
 )
 
 dir.create(file.path("tests", "testthat", "fixtures"), showWarnings = FALSE, recursive = TRUE)

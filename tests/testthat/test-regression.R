@@ -20,13 +20,31 @@ recompute_fit <- function(fit) {
   )
 }
 
+# The snapshot predates the 0.1.0 renames of two settings (founder ->
+# commitment, framework -> evidence) and the switch to American spelling in
+# the messages. Only names and wording changed.
+renamed_settings <- function(x) {
+  map <- c(founder = "commitment", framework = "evidence")
+  hit <- names(x) %in% names(map)
+  names(x)[hit] <- map[names(x)[hit]]
+  x
+}
+rename_snapshot <- function(part) {
+  part$fit <- renamed_settings(unclass(part$fit))
+  part$fit$issues <- gsub("favouring", "favoring", part$fit$issues, fixed = TRUE)
+  class(part$fit) <- "qtp_fit"
+  attr(part$summary, "settings") <- renamed_settings(attr(part$summary, "settings"))
+  part
+}
+
 test_that("qtp() results on the TPB data match the saved snapshot exactly", {
   old <- readRDS(snapshot_path)
+  old[c("provided", "earliest")] <- lapply(old[c("provided", "earliest")], rename_snapshot)
   tpb <- tpb_data()
   expect_identical(tpb, old$read)
   expect_identical(qtp_template(), old$template)
   for (founder in c("provided", "earliest")) {
-    new <- recompute_fit(suppressWarnings(qtp(tpb, founder = founder)))
+    new <- recompute_fit(suppressWarnings(qtp(tpb, commitment = founder)))
     for (part in names(old[[founder]]))
       expect_equal(new[[part]], old[[founder]][[part]], tolerance = 1e-10,
                    label = paste(founder, part))
@@ -36,7 +54,7 @@ test_that("qtp() results on the TPB data match the saved snapshot exactly", {
 test_that("headline TPB totals are unchanged", {
   tpb <- tpb_data()
   totals <- vapply(c("none", "source", "later"), function(h) {
-    a <- qtp_aggregate(suppressWarnings(qtp(tpb, founder = "provided", holdout = h)))
+    a <- qtp_aggregate(suppressWarnings(qtp(tpb, commitment = "provided", holdout = h)))
     c(a$signed_total, a$bayes_total)
   }, numeric(2))
   expect_equal(unname(totals[1, ]), c(32.06845, 20.11276, 19.91345), tolerance = 1e-6)
