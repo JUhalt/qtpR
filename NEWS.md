@@ -26,9 +26,29 @@ The flagged rows of the TPB example (`tpb.csv`) were checked against the source 
 * Trafimow et al. (2002) and Sandberg and Conner (2008): 22 printed "95% CIs" are r ± 1.96 × the between-study SD, not confidence intervals of the mean. The SEs now come from the printed chi-square, N and k.
 * Schlaegel and Koenig (2013): "PD" is perceived desirability there and perceived difficulty in Trafimow et al. (2002). Five rows are relabeled from `PD` to `PDes` (`PDes_to_Int` and four `*_to_PDes` rows), and the desirability–intention row is now its own founder instead of being scored against Trafimow's difficulty value.
 * A commitment copied from a corrected founding estimate (`delta`, `delta_se`) changed with it, in 195 rows besides the corrected founding rows themselves. 158 of them were not otherwise corrected, so 243 rows changed in all.
-* The other rows were not re-extracted. Descriptive norms still appear under two labels (`DescNorm_*` and `DescriptiveNorm_*`), which splits their relations to intention and to behavior; that is left for a later decision.
+* The other rows were not re-extracted in this round (the second round, below, did that). Descriptive norms still appear under two labels (`DescNorm_*` and `DescriptiveNorm_*`), which splits their relations to intention and to behavior; that is left for a later decision.
 
 The TPB results change accordingly: 340 scored rows instead of 341, mean CRPS .097 instead of .136, 95% coverage .971 instead of .903, mean z −.23 instead of −.38, CRPS skill −.024 instead of −.051, and variance-scaled signed TQ 23.93 instead of 20.11. The benchmarks still forecast later evidence worse than the running meta-analysis. `qtp_check()` no longer gives a FAIL on the TPB fit: the repeated-value and founder-deviation checks, which pointed to the McEachan and Kim and Hunter errors, now give a note and a warning. The README and the regression fixture were regenerated. The tests that reproduce the archived analysis, or check the values the `qtp_check()` specification derived, now read a copy of the data before correction (`tests/testthat/fixtures/tpb-original.csv`), so they still test what they were written for. `tools/prepare-data.R` rebuilds `tpb.csv` from the original analysis table, so rerun `tools/apply-tpb-corrections.R apply` after it.
+
+## Second round of TPB data corrections
+
+The 417 rows that the first round did not check were re-extracted from their source PDFs. Two coders read each paper, one of them without seeing the stored values; a third reader reconciled them against the page images; and two more tried to refute each proposed change. The maintainer accepted every group on 2026-12-11. `tools/data-corrections-2.md` is the review, and `tools/data-corrections-2-details.md` gives the reasoning per group.
+
+* 187 values in 104 rows were corrected (`data-raw/tpb-corrections-2.csv`):
+  * 46 rows held a correlation corrected for attenuation although the paper prints the uncorrected one.
+  * 19 rows took their SE from N although the paper prints a 95% confidence interval of the mean.
+  * 12 rows held a mean Fisher z as if it were a correlation.
+  * 8 rows had swapped subgroups or wrong labels.
+  * The five Notani (1998) rows matched nothing printed. They now hold the back-transformed weighted mean z and no SE, so they are no longer scored.
+  * 4 rows had the wrong sign for the paper's declared coding direction.
+  * Smaller groups concern Van den Putte (1993), Hagger and Hamilton (2024) and Sheeran and Taylor (1999).
+* 25 rows were removed, because their statistic does not fit the dataset and the source prints no replacement: all rows of Guo et al. (2016) and Zhuang et al. (2021), which print only correlations corrected for unreliability; three vote-count estimates from Ouellette and Wood (1998); and one row of Leong et al. (2023). `data-raw/tpb-removals-2.csv` keeps every removed row's values, and the new `remove` step of `tools/apply-tpb-corrections.R` drops them after checking those values. Ten more such rows (Geiger et al., 2019; Rich et al., 2015) stay, with the caveat recorded in that file.
+* A commitment copied from a corrected founding estimate changed with it, in 58 rows besides the corrected ones.
+* `tpb.csv` now has 494 rows from 58 sources, instead of 519 from 60.
+
+The TPB results change again: 322 scored rows instead of 340, mean CRPS .095 instead of .097, 95% coverage .966 instead of .971, mean z −.22 instead of −.23, mean z² .85 instead of .89, CRPS skill −.026 instead of −.024, log-score skill −.32 instead of −.26, and variance-scaled signed TQ 21.91 instead of 23.93. The reading does not change: the benchmarks overpredict later effects and forecast them worse than the running meta-analysis. `qtp_check()` still gives no FAIL on the TPB fit. The README numbers, its two TPB figures, the text of the getting-started vignette and the regression fixture were regenerated. `tools/prepare-data.R` still rebuilds `tpb.csv` from the original analysis table, so after it the rounds must be rerun in order: the first round, the second, then the second round's removals.
+
+Not done: the 102 rows from the ten papers of the first round were not re-extracted in full, and `tools/benchmark-figure.R` was written against the data before this round and must be revised before it runs again.
 
 ## Checked against Witte (2025)
 

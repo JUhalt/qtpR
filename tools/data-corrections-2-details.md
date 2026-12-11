@@ -1,6 +1,6 @@
 # TPB data corrections, round 2: details by group (2026-12-11)
 
-This page holds the full reasoning for each group of [the round-2 proposal](data-corrections-2.md). Each section was drafted from the verified re-extraction, checked twice (once by code against `tpb.csv`, once against the evidence), and revised. Nothing here has been applied.
+This page holds the full reasoning for each group of [the round-2 proposal](data-corrections-2.md). Each section was drafted from the verified re-extraction, checked twice (once by code against `tpb.csv`, once against the evidence), and revised. The maintainer accepted every group on 2026-12-11, and the changes have been applied; the decisions are on the proposal page. The text below is the proposal as it was decided, so "current" in it means the data before this round.
 
 Script and file names such as `build.py`, `groups.json` or `with-status.json` refer to the working files of the re-extraction, which are kept outside the repository. Every verified proposal, including those that change no cell of `tpb.csv`, is in [`data-raw/tpb-reextraction-2026-12-11.csv`](../data-raw/tpb-reextraction-2026-12-11.csv).
 

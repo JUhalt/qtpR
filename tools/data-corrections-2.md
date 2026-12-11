@@ -1,6 +1,14 @@
 # TPB data corrections, round 2 (2026-12-11)
 
-**Status: proposed, not applied.** Nothing in `inst/extdata/tpb.csv` has changed. Each group below needs the maintainer's decision.
+**Status: decided and applied on 2026-12-11.** The maintainer accepted every group as proposed, and the recommendations for group K. `inst/extdata/tpb.csv` now holds the corrected values. The rest of this page is the proposal as it was decided; "current" in it means the data before this round.
+
+## Decisions and what was applied
+
+- **Groups A to I: all accepted.** 187 cells in 104 rows. Group I uses the SEs derived from the printed chi-square, which were the values in the file. Group B includes the seven estimate cells that only add decimal places.
+- **Group K.** Removed: Zhuang et al. (2021), rows 509–519; Guo et al. (2016), rows 100–109; Ouellette & Wood (1998), rows 273–275; Leong et al. (2023), row 127. Kept with a caveat: Geiger et al. (2019), rows 88–93, and Rich et al. (2015), rows 282–285. All 35 rows are in [`data-raw/tpb-removals-2.csv`](../data-raw/tpb-removals-2.csv) with their stored values, the reason and the decision, so a removed row can be put back. Row numbers here and in that file are those of the 519-row sheet before removal.
+- **Result.** 494 rows from 58 sources, 322 of them scored. The summary equals the last row of the effect table below.
+- **Checks on the applied file.** Each of the 187 cells holds its new value. Another 180 commitment cells (`delta`, `delta_se`) in 93 rows changed because their founding row was corrected, and each equals that row's corrected value; 58 of those rows were not otherwise corrected. No remaining row takes its commitment from a removed row. The README numbers, its two TPB figures, the regression fixture and the tests of the bundled data were regenerated, and the test suite passes.
+- **Opened by these decisions.** The note on Notani (1998) below was wrong and is corrected there; it leaves a question about the study-level intention–behavior example. [`tools/benchmark-figure.R`](benchmark-figure.R) describes the data before this round and must be revised before it runs again.
 
 ## What was done
 
@@ -49,7 +57,7 @@ No value is proposed for these 35 rows, so they are not in the CSV. The options 
 | Geiger et al. (2019) | 88–93 | The statistic is right, but the outcome pools intention with behavior. | Keep, with the caveat recorded. |
 | Rich et al. (2015) | 282–285 | The statistic is right. The CIs are in Table 1 of the version of record, and the file on hand is the accepted manuscript. | Keep. The SEs can be added once the published version (doi:10.1007/s10865-015-9644-3) is on hand. |
 
-`tools/apply-tpb-corrections.R` cannot remove rows, so a removal step will be added if you choose removal.
+`tools/apply-tpb-corrections.R` could not remove rows when this was proposed. A `remove` step was added for the decision above; it reads `data-raw/tpb-removals-2.csv` and checks every stored value of a row before dropping it.
 
 ## Effect on the TPB summary
 
@@ -78,7 +86,7 @@ The largest single effects are on mean z²: it rises from .892 to .991 under gro
 
 - **Sheeran (2002), row 374** (intention → behavior, .53). Kept by the maintainer's decision of 2026-12-11. Caveat: the pooled value includes Kim and Hunter's attenuation-corrected .82; with their uncorrected .46, the recomputed pool is about .49 to .50.
 - **Xiao & Wong (2020)**, rows 497, 499, 501. The paper's "norm" combines descriptive and injunctive norm measures. No change proposed.
-- **Notani (1998) and the intention–behavior files.** `data-raw/tpb-ib/derivations.md` reads Notani's printed interval as a confidence interval. Group D's finding says it is not one. That file should be rechecked if group D is accepted.
+- **Notani (1998) and the intention–behavior files.** *Corrected on applying group D.* This note first said that `data-raw/tpb-ib/derivations.md` reads Notani's printed interval as a confidence interval. It does not. It uses the same weighted mean z as group D (.47, r = .438), so the two datasets agree on the estimate. It then reads the interval as ±1.96 SD of the study values and derives an SE (.0228) and a τ (.126) from it. Group D found that the interval equals z ± 1.96/√(k − 3), which depends on k alone, so that SE and τ do not measure the spread of the studies. What should replace them in `inst/extdata/tpb-ib-reviews.csv` is an open question for the maintainer; the options are set out in the group D section of the details page. Nothing in the study-level files has been changed.
 - **Items the checkers refuted** (34) are not proposed: 15 for Schlaegel & Koenig (2013), 7 for Manning (2009), 5 each for Hagger & Hamilton (2024) and Notani (1998), 2 for Geiger et al. (2019). They are in the full list with status `refuted`.
 
 ## Limits
@@ -88,18 +96,13 @@ The largest single effects are on mean z²: it rises from .892 to .991 under gro
 - The 102 rows from the ten round-1 papers were corrected where flagged but were not re-extracted in full.
 - Primary-study overlap between the meta-analyses has not been mapped yet. It affects how independent the scored rows are, not the values here.
 
-## How to decide
+## How it was applied
 
-Reply group by group ("accept all", "accept all except A and G", "D: keep", "K: remove Zhuang, keep Guo", and so on), or fill the `decision` column of the CSV with `accept` or `reject`. All changes to one data row must get the same decision. Then:
+The `decision` column of the CSV was filled with `accept`, and the removals file was written from the corrected sheet. Then, in this order:
 
 ```
 Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-2.csv
+Rscript tools/apply-tpb-corrections.R remove --file=data-raw/tpb-removals-2.csv
 ```
 
-applies the accepted rows after checking that each cell still holds the old value. To see one group's effect without writing anything:
-
-```
-Rscript tools/apply-tpb-corrections.R preview F --file=data-raw/tpb-corrections-2.csv
-```
-
-Applying changes the TPB numbers, so the same change must regenerate the README numbers and figures and the regression fixture.
+The first checks that each cell still holds the old value before changing it. The second checks every stored value of each listed row before dropping the rows marked `remove`. Neither runs twice on the same data: on the corrected sheet they stop at the first cell that no longer holds its old value. `tools/prepare-data.R` rebuilds the sheet from the original analysis table, so after it both rounds must be rerun in order.

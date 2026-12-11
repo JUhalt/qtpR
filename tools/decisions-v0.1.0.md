@@ -12,6 +12,7 @@
   - D9: `R (>= 4.1.0)`, with an R 4.1 CI job.
   - D12: no logo.
 - **#8:** the corrections were checked a second time, independently, against the PDFs. All six groups were accepted on 2026-12-11 and applied (`tools/data-corrections-8.md`).
+- **Second round of TPB corrections:** the 417 rows that #8 did not check were re-extracted. All nine groups of changes and the recommendations on the rows without a printed replacement were accepted on 2026-12-11 and applied: 187 values corrected in 104 rows, 25 rows removed, 10 kept with a caveat (`tools/data-corrections-2.md`).
 - **Decided 2026-12-11:**
   - D1: the repository stays private until the project is accurate: the checks of the data against the original papers, the maintainer's own use of the package, and the simulation studies that show which criteria make sense.
   - `AUDIT.md` was reread and revised (dated preamble, corrected-data figures, a status table, and a plainer description of the source materials). Before going public, note that earlier versions stay in the git history, which the frozen sim2 tags depend on, and check whether GitHub still shows the commit from before the 2026-12-05 history rewrite.

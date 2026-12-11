@@ -1,8 +1,11 @@
 # Draws the benchmark design on the TPB data: tpb-benchmark.png
 #
-# The figure is not in the README or in man/figures yet. A second round of proposed
-# corrections to tpb.csv (tools/data-corrections-2.md) is undecided, and it changes
-# several plotted rows. Run this script again once those corrections are decided.
+# NEEDS REVISION BEFORE USE. This script was written against tpb.csv as it was before
+# the second round of corrections (tools/data-corrections-2.md), which was applied on
+# 2026-12-11 and changed several plotted rows. Its checks of the caption's claims
+# (stopifnot) describe the earlier data, so the script now stops at the first of them,
+# and the caption's sentence about proposed corrections is out of date. The figure
+# is not in the README or in man/figures.
 #
 # For each relation the founding meta-analysis sets the commitment delta, which
 # then stays fixed. Under qtp()'s default holdout = "source" the founding source
