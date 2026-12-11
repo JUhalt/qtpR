@@ -1,16 +1,24 @@
-# Apply the approved corrections in data-raw/tpb-corrections.csv to
-# inst/extdata/tpb.csv (issue #8). Run from the repository root.
+# Apply the approved corrections in a corrections file to
+# inst/extdata/tpb.csv. Run from the repository root.
 #
 #   Rscript tools/apply-tpb-corrections.R apply       apply rows marked "accept"
 #   Rscript tools/apply-tpb-corrections.R preview     compare the summary with
 #                                                     every proposal accepted
 #   Rscript tools/apply-tpb-corrections.R preview C   the same for one group
-#                                                     (A, A2, B, C, D or E)
+#                                                     (the letter before the
+#                                                     group name's first ".")
+#
+# The file is data-raw/tpb-corrections.csv (the first round, issue #8) unless
+# --file= names another, such as data-raw/tpb-corrections-2.csv (the second
+# round, from the re-extraction of 2026-12-11):
+#
+#   Rscript tools/apply-tpb-corrections.R preview --file=data-raw/tpb-corrections-2.csv
 #
 # Preview writes nothing and scores with the working tree (pkgload).
-# Both modes check each old value, so they run only on data before correction,
-# such as tools/prepare-data.R writes; on the corrected tpb.csv they stop at
-# the first changed cell.
+# Both modes check each old value, so a round runs only on the data it was
+# written against: the first round on data before any correction (such as
+# tools/prepare-data.R writes), the second on data after the first round.
+# On other data they stop at the first changed cell.
 #
 # Every row of the corrections file must be marked "accept" or "reject"
 # before anything is applied, and all changes to one data row must get the
@@ -28,13 +36,19 @@
 #   or the qtp_check() specification read tests/testthat/fixtures/
 #   tpb-original.csv, the data before any correction, and need no change;
 # * note that tools/prepare-data.R rebuilds tpb.csv from the original
-#   analysis table and so undoes the corrections: rerun this script after it.
+#   analysis table and so undoes the corrections: rerun this script after it,
+#   once per round and in order.
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
 # byte for byte (the file quotes every field).
 tpb <- utils::read.csv(path, colClasses = "character", na.strings = "", encoding = "UTF-8")
-cx <- utils::read.csv(file.path("data-raw", "tpb-corrections.csv"), na.strings = "",
+args <- commandArgs(trailingOnly = TRUE)
+file_arg <- grep("^--file=", args, value = TRUE)
+corrections_path <- if (length(file_arg)) sub("^--file=", "", file_arg[1]) else
+  file.path("data-raw", "tpb-corrections.csv")
+args <- setdiff(args, file_arg)
+cx <- utils::read.csv(corrections_path, na.strings = "",
                       encoding = "UTF-8", colClasses = c(row = "integer", old = "character",
                                                          new = "character"))
 numeric_columns <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
@@ -80,9 +94,8 @@ headline <- function(d) {
           skill_log = s$skill_log, signed_total = s$signed_total), 3)
 }
 
-args <- commandArgs(trailingOnly = TRUE)
 if (!length(args) || !args[1] %in% c("preview", "apply"))
-  stop("Use 'apply', or 'preview' with an optional group (A, A2, B, C, D or E)", call. = FALSE)
+  stop("Use 'apply', or 'preview' with an optional group letter, and optionally --file=", call. = FALSE)
 if (args[1] == "preview") {
   suppressMessages(pkgload::load_all(".", quiet = TRUE))
   if (length(args) > 1L) cx <- cx[startsWith(cx$group, paste0(args[2], ".")), , drop = FALSE]
@@ -93,7 +106,7 @@ if (args[1] == "preview") {
   print(rbind(current = headline(tpb), proposed = headline(new)))
 } else {
   if (anyNA(cx$decision) || !all(cx$decision %in% c("accept", "reject")))
-    stop("Mark every row of data-raw/tpb-corrections.csv 'accept' or 'reject' first", call. = FALSE)
+    stop("Mark every row of ", corrections_path, " 'accept' or 'reject' first", call. = FALSE)
   mixed <- tapply(cx$decision, cx$row, function(d) length(unique(d)) > 1L)
   if (any(mixed))
     stop("Accept or reject all changes to a data row together; mixed decisions for row(s) ",
