@@ -4,7 +4,9 @@ These papers have no verified free copy. Every DOI was checked through Crossref,
 
 ## Status (2026-12-10)
 
-The maintainer has a local copy of 18 of the 19 articles. Every copy was checked against the citation: authors, title, journal, volume(issue), pages, and whether the text is complete. The PDFs stay outside the repository.
+**Update, later on 2026-12-10: all 19 articles are now in hand.** Uanhoro (2023) is the accepted manuscript, 31 pages, complete. For Borenstein et al. (2009), what came instead is Borenstein's chapter "Effect-size estimation" (ch. 6, pp. 129–146) in the *APA Handbook of Research Methods in Psychology* (2nd ed., Vol. 3, 2023). That chapter gives the Fisher z conversion and its variance. It does not give the composite-effect variance that `samples.R` cites from the book's chapter 24. That formula is the variance of a mean of correlated estimates. The code (`R/samples.R:182-192`) matches it exactly, so the book is not needed.
+
+The earlier status follows. The maintainer had a local copy of 18 of the 19 articles. Every copy was checked against the citation: authors, title, journal, volume(issue), pages, and whether the text is complete. The PDFs stay outside the repository.
 
 - **Version of record (13):** Aloe & Becker; Cheung & Chan; Coburn & Vevea; Dawid (1984); Dawid & Sebastiani; DerSimonian & Laird; Gneiting, Balabdaoui & Raftery; Gneiting & Raftery; Olkin & Finn; Rücker et al.; Vevea & Hedges; West; Witte (2025).
 - **Earlier version of the same paper (5).** These are fine for the content. Take page numbers and quotations from the published version.
@@ -13,7 +15,7 @@ The maintainer has a local copy of 18 of the 19 articles. Every copy was checked
   - Roth et al.: in-press accepted manuscript, from SSRN (abstract 3075432).
   - Konstantopoulos: IZA Discussion Paper 5678 (April 2011).
   - Stanley & Doucouliagos: a 2011 working paper, the earliest of the five versions. Get the 2014 version of record if its equations are used.
-- **Still needed (1): Uanhoro (2023).** The copy obtained is a different paper by the same author: Uanhoro, J. O. (2024). Modeling misspecification as a parameter in Bayesian structural equation models. *Educational and Psychological Measurement, 84*(2), 245–270. https://doi.org/10.1177/00131644231165306. This is low priority. The author's code (bayesianmasem) is free.
+- **Still needed (1), now obtained: Uanhoro (2023).** The copy obtained is a different paper by the same author: Uanhoro, J. O. (2024). Modeling misspecification as a parameter in Bayesian structural equation models. *Educational and Psychological Measurement, 84*(2), 245–270. https://doi.org/10.1177/00131644231165306. This is low priority. The author's code (bayesianmasem) is free.
 - **Borenstein et al. (2009):** optional; not obtained.
 
 ## For issue #10 (partial-effect and multivariate commitments)
