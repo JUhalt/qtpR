@@ -1,14 +1,16 @@
 # Tests of qtp_check(): the synthetic known answers and the TPB values of the
 # specification (sections 5 and 7), the random-number rule, the methods of
-# the result and argument validation.
+# the result and argument validation. The specification derived its TPB values
+# from the data as originally analyzed, so these tests use that version
+# (tpb_original(), before the corrections of issue #8). One test checks the
+# corrected bundled data (tpb_data()).
 
 # The default TPB fit and its check with B = 0, computed once.
 check_tpb_fit <- local({
   fit <- NULL
   function() {
     if (is.null(fit))
-      fit <<- suppressWarnings(qtp(qtp_read(system.file("extdata", "tpb.csv", package = "qtpR")),
-                                   commitment = "provided"))
+      fit <<- suppressWarnings(qtp(tpb_original(), commitment = "provided"))
     fit
   }
 })
@@ -18,7 +20,7 @@ check_tpb_variant <- local({
   fits <- list()
   function(...) {
     key <- paste(names(list(...)), unlist(list(...)), collapse = ";")
-    if (is.null(fits[[key]])) fits[[key]] <<- suppressWarnings(qtp(tpb_data(), ...))
+    if (is.null(fits[[key]])) fits[[key]] <<- suppressWarnings(qtp(tpb_original(), ...))
     fits[[key]]
   }
 })
@@ -572,6 +574,20 @@ test_that("TPB HQ checks give the specified values", {
                                         "hq_se_rounding")],
                    c(hq_dead_zone = "ok", hq_tau_decisions = "warning", hq_concentration = "note",
                      hq_bf_tau = "note", hq_se_rounding = "ok"))
+})
+
+test_that("the corrected bundled TPB data no longer fail the checks that found the errors of issue #8", {
+  chk <- qtp_check(suppressWarnings(qtp(tpb_data(), commitment = "provided")), B = 0)
+  s <- summary(chk)
+  verdict <- stats::setNames(s$verdict, s$check)
+  # On the original data duplicate_values (McEachan 2011) and founder_deviation
+  # (Kim & Hunter 1993) give FAIL.
+  expect_identical(unname(verdict[c("duplicate_values", "founder_deviation")]), c("NOTE", "WARN"))
+  expect_false(any(chk$flags$check == "duplicate_values" & chk$flags$severity == "serious"))
+  kim <- chk$founder[chk$founder$anchor %in% c("Kim1993a", "Kim1993b"), ]
+  expect_identical(sort(kim$relation), c("Att_to_Beh", "Att_to_Int"))
+  expect_true(all(abs(kim$dev_z) <= 2))
+  expect_false("FAIL" %in% s$verdict)
 })
 
 # ------------------------------------------------------------- other settings

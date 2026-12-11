@@ -1,4 +1,6 @@
-# TPB data corrections for review (issue #8, 2026-12-10)
+# TPB data corrections (issue #8, 2026-12-10)
+
+**Status, 2026-12-11:** all six groups were accepted and applied to `inst/extdata/tpb.csv`. The README and the regression fixture were regenerated in the same change. Tests that reproduce the archived analysis or the `qtp_check()` specification now read a copy of the data before correction (`tests/testthat/fixtures/tpb-original.csv`). The rest of this page is the review as it was put up for decision.
 
 Every flagged row of `inst/extdata/tpb.csv` was checked against its source PDF, with the printed tables read from page images. A second, independent pass then re-derived every proposed value from the PDFs, and two more reviewers tried to refute each disagreement. That pass removed five proposals and added one group. A third review checked the result. In all there are 113 proposed cell changes to 85 rows, in six groups. Each is in [`data-raw/tpb-corrections.csv`](../data-raw/tpb-corrections.csv), with the old value, the new value, the reason, and the table, page and printed numbers it rests on.
 

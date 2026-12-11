@@ -8,6 +8,9 @@
 #                                                     (A, A2, B, C, D or E)
 #
 # Preview writes nothing and scores with the working tree (pkgload).
+# Both modes check each old value, so they run only on data before correction,
+# such as tools/prepare-data.R writes; on the corrected tpb.csv they stop at
+# the first changed cell.
 #
 # Every row of the corrections file must be marked "accept" or "reject"
 # before anything is applied, and all changes to one data row must get the
@@ -20,9 +23,10 @@
 # After applying, in the same change:
 # * regenerate the README numbers and figures (tools/readme-figures.R) and
 #   the regression fixture (tools/make-regression-snapshot.R);
-# * update the hard-coded TPB values in tests/testthat/test-check.R (for
-#   example the Kim & Hunter founder deviations) and re-accept
-#   tests/testthat/_snaps/check.md after reviewing it;
+# * update the tests of the bundled data (for example the printed counts in
+#   tests/testthat/test-program.R). Tests that reproduce the archived analysis
+#   or the qtp_check() specification read tests/testthat/fixtures/
+#   tpb-original.csv, the data before any correction, and need no change;
 # * note that tools/prepare-data.R rebuilds tpb.csv from the original
 #   analysis table and so undoes the corrections: rerun this script after it.
 

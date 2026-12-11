@@ -25,12 +25,12 @@ fit <- qtp(tpb, commitment = "provided")
 fit
 ```
 
-Of 519 rows, 369 count as tests of a commitment, and 341 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
+Of 519 rows, 368 count as tests of a commitment, and 340 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
 - **No commitment.** Seven rows have a blank `delta` and are not scored.
 - **Retrodictions.** Rows published before their commitment can't test it.
 - **Thin relations.** Many relations are scored on only one later source.
-- **Unchecked conversions.** Some effects were converted from Hedges' *g* and their SEs need checking.
+- **Converted effects.** Nine of the scored effects were converted from Hedges' *g*. The warning asks you to confirm that their SEs were converted too.
 - **Repeated sources.** Some sources contribute several rows to one relation.
 
 `qtp_diagnostics()` gives the details per relation:
@@ -76,7 +76,7 @@ s[s$alpha == .05, c("policy", "included", "mean_crps", "coverage_95", "skill_crp
                     "signed_total", "bayes_total")]
 ```
 
-Scoring the founding estimates against themselves (`policy = "none"`) inflates TQ by more than half and makes the commitments look better calibrated. Skill does not change, because founding rows have no earlier evidence to compare with.
+Scoring the founding estimates against themselves (`policy = "none"`) inflates TQ by half and makes the commitments look more accurate (lower mean CRPS). Skill does not change, because founding rows have no earlier evidence to compare with.
 
 ## 5. Your own data
 

@@ -53,7 +53,7 @@ test_that("unlabeled columns, trailing separators and odd layouts are read", {
 })
 
 test_that("period plots and tables are produced", {
-  x <- tpb_data()
+  x <- tpb_original()   # the archived total is for the data before issue #8
   p <- qtp_periods(x$year, qtp_hq(x$estimate, x$se, x$delta, x$delta_se)$signed_scaled)
   expect_equal(round(sum(p$total, na.rm = TRUE), 5), 32.06845)
   expect_true(is.na(p$total[p$year == 1996]))

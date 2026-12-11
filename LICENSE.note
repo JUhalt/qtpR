@@ -5,4 +5,5 @@ The effect-size extractions in inst/extdata/ (the TPB scoring sheet and the
 study-level TPB and integrated threat examples) and in data-raw/ are licensed
 under the Creative Commons Attribution 4.0 International license (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/). When you use them, cite qtpR
-and the original meta-analyses.
+and the original meta-analyses. The copies of these data used as test
+fixtures (tests/testthat/fixtures/) are under the same license.

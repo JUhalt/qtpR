@@ -1,4 +1,4 @@
-# Decisions that block v0.1.0 (status 2026-12-10)
+# Decisions that block v0.1.0 (status 2026-12-11)
 
 **Decided 2026-12-10:** all recommendations accepted, except D4, which is American English (`Language: en-US`) instead of British. D9 is tested by an explicit R 4.1 CI job rather than `oldrel`, because `oldrel-1` is R 4.5 and would not test the declared minimum.
 
@@ -11,7 +11,7 @@
   - D8: the raw files moved to `data-raw/review-level/`.
   - D9: `R (>= 4.1.0)`, with an R 4.1 CI job.
   - D12: no logo.
-- **#8:** the corrections were checked a second time, independently, against the PDFs. They are ready for row-by-row approval in `tools/data-corrections-8.md`.
+- **#8:** the corrections were checked a second time, independently, against the PDFs. All six groups were accepted on 2026-12-11 and applied (`tools/data-corrections-8.md`).
 - **Waiting on the maintainer:**
   - D1: merge PR #1 and make the repository public.
   - D2: confirm which address CRAN has. Only CRAN needs it.
@@ -37,7 +37,9 @@ The package works. R CMD check --as-cran gives 0 errors and 0 warnings, and the 
 
 ## Data corrections (issue #8)
 
-One decision covers all of them: approve that the corrections are prepared on a branch. Each changed row would show the old value, the new value, the source and the page. You then approve or reject each row. The original values stay reproducible from the tagged original analysis. The items:
+*Decided 2026-12-11: all six groups accepted and applied; see `tools/data-corrections-8.md`.*
+
+One decision covers all of them: approve that the corrections are prepared on a branch. Each changed row would show the old value, the new value, the source and the page. You then approve or reject each row. The original values stay reproducible (`tests/testthat/fixtures/tpb-original.csv`). The items:
 
 - **McEachan et al. (2011):** in all six behavior domains, the rows repeat across relations (Att_to_Beh = SN_to_Int, PBC_to_Beh = Att_to_Int; 44 rows). Re-extract them from the paper's tables.
 - **27 estimates lie outside their own CI.** Check each against its source, then correct either the CI or the estimate.

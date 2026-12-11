@@ -16,6 +16,20 @@ These renames make the names say what the functions do. No computed value change
 * The documentation, messages and data notes now use American English. Published titles keep their original spelling.
 * The scripts under `studies/` ran against earlier versions and keep the old names.
 
+## Corrected TPB data
+
+The flagged rows of the TPB example (`tpb.csv`) were checked against the source PDFs, and 113 values in 85 rows were corrected (issue #8). `data-raw/tpb-corrections.csv` lists every correction with the table, page and printed numbers it rests on, and `tools/data-corrections-8.md` explains each group.
+
+* McEachan et al. (2011): 22 rows held another relation's values, because one page of Table 2 was never transcribed. Another 26 SEs were on the scale of the disattenuated correlation instead of the estimate.
+* Hausenblas et al. (1997): seven estimates converted from Hedges' *g* kept SEs from the *g* scale.
+* Kim and Hunter (1993a, b): three rows, two of them founders, held correlations corrected for attenuation. They now hold the observed correlations the papers print.
+* Trafimow et al. (2002) and Sandberg and Conner (2008): 22 printed "95% CIs" are r ± 1.96 × the between-study SD, not confidence intervals of the mean. The SEs now come from the printed chi-square, N and k.
+* Schlaegel and Koenig (2013): "PD" is perceived desirability there and perceived difficulty in Trafimow et al. (2002). Five rows are relabeled from `PD` to `PDes` (`PDes_to_Int` and four `*_to_PDes` rows), and the desirability–intention row is now its own founder instead of being scored against Trafimow's difficulty value.
+* A commitment copied from a corrected founding estimate (`delta`, `delta_se`) changed with it, in 195 rows besides the corrected founding rows themselves. 158 of them were not otherwise corrected, so 243 rows changed in all.
+* The other rows were not re-extracted. Descriptive norms still appear under two labels (`DescNorm_*` and `DescriptiveNorm_*`), which splits their relations to intention and to behavior; that is left for a later decision.
+
+The TPB results change accordingly: 340 scored rows instead of 341, mean CRPS .097 instead of .136, 95% coverage .971 instead of .903, mean z −.23 instead of −.38, CRPS skill −.024 instead of −.051, and variance-scaled signed TQ 23.93 instead of 20.11. The benchmarks still forecast later evidence worse than the running meta-analysis. `qtp_check()` no longer gives a FAIL on the TPB fit: the repeated-value and founder-deviation checks, which pointed to the McEachan and Kim and Hunter errors, now give a note and a warning. The README and the regression fixture were regenerated. The tests that reproduce the archived analysis, or check the values the `qtp_check()` specification derived, now read a copy of the data before correction (`tests/testthat/fixtures/tpb-original.csv`), so they still test what they were written for. `tools/prepare-data.R` rebuilds `tpb.csv` from the original analysis table, so rerun `tools/apply-tpb-corrections.R apply` after it.
+
 ## Checked against Witte (2025)
 
 * The HQ and TQ formulas were checked line by line against Witte (2025) and the worked examples of Witte and Zenker (2017). They match: the likelihood ratio of the commitment against zero, the Wald criteria (1 − β)/α and (1 − α)/β, HQ equal to the likelihood ratio once it passes the criterion, and the default α = β. No computed value changed.

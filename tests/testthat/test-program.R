@@ -1,5 +1,6 @@
 test_that("the archived TPB calculation is reproduced under each holdout policy", {
-  fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
+  # The archived calculation used the data before the corrections of issue #8.
+  fit <- suppressWarnings(qtp(tpb_original(), commitment = "provided"))
   policy <- subset(qtp_sensitivity(fit), alpha == .05 & beta == .05)
   expect_identical(policy$policy, c("none", "source", "later"))
   expect_identical(policy$signed_scored, c(478L, 341L, 339L))
@@ -170,9 +171,9 @@ test_that("printing a fit is short and separates included, scored and excluded r
   fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   out <- capture.output(print(fit))
   expect_lt(length(out), 10L)
-  expect_true(any(grepl("included: 369 rows (341 scored)", out, fixed = TRUE)))
-  expect_true(any(grepl("7 no commitment, 137 founding source, 6 retrodiction", out, fixed = TRUE)))
-  expect_output(print(summary(fit)), "341 scored rows from 51 sources")
+  expect_true(any(grepl("included: 368 rows (340 scored)", out, fixed = TRUE)))
+  expect_true(any(grepl("7 no commitment, 138 founding source, 6 retrodiction", out, fixed = TRUE)))
+  expect_output(print(summary(fit)), "340 scored rows from 51 sources")
   s <- summary(fit)
   expect_output(print(s[c("mean_crps", "skill_log")]), "mean_crps")
   later <- capture.output(print(suppressWarnings(qtp(tpb_data(), commitment = "provided", holdout = "later"))))

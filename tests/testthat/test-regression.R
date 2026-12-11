@@ -1,7 +1,8 @@
 # qtp() results must not change when new features are added. The snapshot was
-# saved by tools/make-regression-snapshot.R before the study-level checkpoint
-# functions existed. Every value and attribute must match to 1e-10 (relative):
-# the snapshot was made on Windows, and other platforms' maths libraries differ
+# saved by tools/make-regression-snapshot.R, first before the study-level
+# checkpoint functions existed and again on 2026-12-11 on the data corrected in
+# issue #8. Every value and attribute must match to 1e-10 (relative):
+# the snapshot was made on Windows, and other platforms' math libraries differ
 # in the last binary digits of the CRPS, but any real change is far larger.
 
 snapshot_path <- test_path("fixtures", "tpb-snapshot.rds")
@@ -20,26 +21,8 @@ recompute_fit <- function(fit) {
   )
 }
 
-# The snapshot predates the 0.1.0 renames of two settings (founder ->
-# commitment, framework -> evidence) and the switch to American spelling in
-# the messages. Only names and wording changed.
-renamed_settings <- function(x) {
-  map <- c(founder = "commitment", framework = "evidence")
-  hit <- names(x) %in% names(map)
-  names(x)[hit] <- map[names(x)[hit]]
-  x
-}
-rename_snapshot <- function(part) {
-  part$fit <- renamed_settings(unclass(part$fit))
-  part$fit$issues <- gsub("favouring", "favoring", part$fit$issues, fixed = TRUE)
-  class(part$fit) <- "qtp_fit"
-  attr(part$summary, "settings") <- renamed_settings(attr(part$summary, "settings"))
-  part
-}
-
 test_that("qtp() results on the TPB data match the saved snapshot exactly", {
   old <- readRDS(snapshot_path)
-  old[c("provided", "earliest")] <- lapply(old[c("provided", "earliest")], rename_snapshot)
   tpb <- tpb_data()
   expect_identical(tpb, old$read)
   expect_identical(qtp_template(), old$template)
@@ -51,8 +34,9 @@ test_that("qtp() results on the TPB data match the saved snapshot exactly", {
   }
 })
 
-test_that("headline TPB totals are unchanged", {
-  tpb <- tpb_data()
+test_that("headline TPB totals of the archived analysis are unchanged", {
+  # The archived analysis used the data before the corrections of issue #8.
+  tpb <- tpb_original()
   totals <- vapply(c("none", "source", "later"), function(h) {
     a <- qtp_aggregate(suppressWarnings(qtp(tpb, commitment = "provided", holdout = h)))
     c(a$signed_total, a$bayes_total)

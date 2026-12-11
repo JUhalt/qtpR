@@ -2,11 +2,12 @@
 # (R/check-print.R): advice that fits the result, and the [PASS] line of the
 # detailed view.
 
-# The default TPB fit, computed once.
+# The default TPB fit, computed once, on the data as originally analyzed
+# (the cases below were chosen on that version).
 print_tpb_fit <- local({
   fit <- NULL
   function() {
-    if (is.null(fit)) fit <<- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
+    if (is.null(fit)) fit <<- suppressWarnings(qtp(tpb_original(), commitment = "provided"))
     fit
   }
 })
@@ -162,7 +163,7 @@ test_that("every function and table named in the advice exists", {
 })
 
 test_that("the detail view lists checks that passed for some scores or forecasters", {
-  x <- qtp_check(suppressWarnings(qtp(tpb_data(), commitment = "provided", reference = "none")),
+  x <- qtp_check(suppressWarnings(qtp(tpb_original(), commitment = "provided", reference = "none")),
                  checks = "influence", B = 0)
   s <- summary(x)
   expect_identical(s$verdict[s$check %in% c("influence_row", "influence_source")], c("PASS", "PASS"))

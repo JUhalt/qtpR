@@ -38,22 +38,22 @@ summary(fit)
 
 ```text
 Program summary (commitment = 'provided', holdout = 'source', tau = 'relation')
-369 rows included from 56 sources; commitments: historical
+368 rows included from 56 sources; commitments: historical
 
-Prediction accuracy (341 scored rows from 51 sources)
-  mean absolute error 0.184   mean CRPS 0.136   95% coverage 0.903
-  mean z -0.377 (bias)   mean z^2 1.248 (about 1 if calibrated)
-  skill vs cumulative meta-analysis of earlier years (339 rows from 51 sources; positive favors the commitments):
-    CRPS -0.051 (SE 0.003)   log score -0.423 (SE 0.047)
+Prediction accuracy (340 scored rows from 51 sources)
+  mean absolute error 0.131   mean CRPS 0.097   95% coverage 0.971
+  mean z -0.229 (bias)   mean z^2 0.892 (about 1 if calibrated)
+  skill vs cumulative meta-analysis of earlier years (338 rows from 51 sources; positive favors the commitments):
+    CRPS -0.024 (SE 0.003)   log score -0.257 (SE 0.048)
 
 Evidence against zero (legacy HQ/TQ; not a measure of accuracy)
-  signed TQ, variance-scaled 20.113 over 341 rows
-  Bayes factor sum, variance-scaled 23.828 over 341 rows
+  signed TQ, variance-scaled 23.925 over 340 rows
+  Bayes factor sum, variance-scaled 25.946 over 340 rows
 ```
 
-A row counts as a test of its commitment only if it comes from another source and was not published before the commitment. Here 150 of 519 rows are held out: 137 from the founding meta-analyses themselves, 6 retrodictions and 7 without a commitment. Of the 369 included rows, 341 have the estimate and SE needed for a score.
+A row counts as a test of its commitment only if it comes from another source and was not published before the commitment. Here 151 of 519 rows are held out: 138 from the founding meta-analyses themselves, 6 retrodictions and 7 without a commitment. Of the 368 included rows, 340 have the estimate and SE needed for a score.
 
-Allowing for between-study heterogeneity, including that of the founding estimate itself, 90% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right (mean z² = 1.25). They do overpredict later effects (mean z = −0.38). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .051 CRPS per observation (SE .003, clustered by source). Meanwhile their evidence-against-zero TQ keeps rising:
+Allowing for between-study heterogeneity, including that of the founding estimate itself, 97% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.89). They do overpredict later effects (mean z = −0.23). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .024 CRPS per observation (SE .003, clustered by source). Meanwhile their evidence-against-zero TQ keeps rising:
 
 ```r
 plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis
@@ -68,11 +68,11 @@ plot(fit, type = "evidence")   # cumulative variance-scaled signed TQ (legacy)
 
 | Holdout policy | Included | Scored | Signed TQ, variance-scaled | Bayes factor sum, variance-scaled | Mean CRPS | 95% coverage |
 |---|---:|---:|---:|---:|---:|---:|
-| `"none"` (founders scored against themselves) | 512 | 478 | 32.068 | 35.897 | .107 | .93 |
-| `"source"` (default) | 369 | 341 | 20.113 | 23.828 | .136 | .90 |
-| `"later"` (published after the commitment's year) | 367 | 339 | 19.913 | 23.596 | .136 | .90 |
+| `"none"` (founders scored against themselves) | 512 | 478 | 35.819 | 37.857 | .079 | .98 |
+| `"source"` (default) | 368 | 340 | 23.925 | 25.946 | .097 | .97 |
+| `"later"` (published after the commitment's year) | 366 | 338 | 23.691 | 25.712 | .097 | .97 |
 
-The first row reproduces the TQ of the original manuscript analysis. More than a third of that TQ (11.96 of 32.07) comes from founding estimates scored against themselves. Skill is the same under every policy (CRPS −.051), because the founding rows have no earlier evidence to compare with.
+The first row scores the data the way the original manuscript analysis did. On the data before the corrections described under [Status](#status-and-validation), it reproduces that analysis's TQ (32.07). A third of the TQ (11.89 of 35.82) comes from founding estimates scored against themselves. Skill is the same under every policy (CRPS −.024), because the founding rows have no earlier evidence to compare with.
 
 ## A short history
 
@@ -112,7 +112,7 @@ qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)[c("z", "c
 | .30 | .045 | .00 | .026 | yes |
 | .60 | .135 | .30 | .237 | no |
 
-Summed over a literature, TQ also grows with the number of studies, and it does not reliably tell a program whose predictions improve from one whose predictions deteriorate. It never falls while estimates stay closer to δ than to zero, whether they overshoot the commitment or fall short of it. It rises with each such estimate precise enough to pass the criterion; for precise studies, that is any estimate beyond about δ/2. The signed form falls only for estimates closer to zero than to δ, and only once they pass the refutation criterion. It does not reward theory-specific content either. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns a higher variance-scaled signed TQ than the real benchmarks (22.75 vs 20.11), and a higher unscaled one (144,119 vs 126,970). The accuracy scores rank the two about equal on CRPS (.134 vs .136) and favor the benchmarks on log-score skill (−.42 vs −.79). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment added anything to the evidence already available.
+Summed over a literature, TQ also grows with the number of studies, and it does not reliably tell a program whose predictions improve from one whose predictions deteriorate. It never falls while estimates stay closer to δ than to zero, whether they overshoot the commitment or fall short of it. It rises with each such estimate precise enough to pass the criterion; for precise studies, that is any estimate beyond about δ/2. The signed form falls only for estimates closer to zero than to δ, and only once they pass the refutation criterion. It also rewards theory-specific content only weakly. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns 92% of the real benchmarks' variance-scaled signed TQ (22.09 vs 23.93) and 90% of their unscaled TQ (145,410 vs 161,557). The accuracy scores separate the two more clearly: the benchmarks have the lower mean CRPS (.097 vs .125) and much better log-score skill (−.26 vs −.82). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment added anything to the evidence already available.
 
 ## Scoring formulas
 
@@ -148,7 +148,7 @@ How this follows Witte (2025):
 - `L` is the natural log of his likelihood ratio. Witte and Zenker (2017) print decimal logs, which equal `L / 2.303`. Witte writes the hypotheses for *d*, and on another scale, such as Fisher's z, the values differ.
 - `hq_original()` is his HQ on the natural-log scale: `L` once the likelihood ratio passes the criterion, otherwise zero. `hq_signed()` adds his rule that a refuted hypothesis is subtracted. qtpR applies it to each observation, subtracting the observed log inverse ratio once that passes (1 − α)/β. Subtracting the criterion itself is another reading.
 - The paper prints the aggregate over studies as HQ* = log Σ LR, but it justifies it by noting that likelihood ratios multiply and add only as logs. qtpR follows the justification and sums log ratios. It applies the criterion to each observation before summing. Witte and Zenker (2017) apply it to the accumulated evidence.
-- The headline TQ in `summary()` sums `s²`-scaled scores, as the original analysis scripts did. The scaling is not in Witte (2025). It removes each study's precision from the size of its score, though precision still decides whether the score passes the criterion, whereas his likelihood ratio grows with precision. Witte's TQ, as qtpR reads the paper, is the unscaled sum: the last `cumulative` value of `qtp_trajectory(fit, "hq_signed")` (not available when `evidence = "bayes"`). On the TPB rows it is 126,970, against 20.11 scaled, because a few very precise rows dominate it. The Bayes factor is also an addition of those scripts, and its scaled sum is a descriptive index, not a Bayes factor.
+- The headline TQ in `summary()` sums `s²`-scaled scores, as the original analysis scripts did. The scaling is not in Witte (2025). It removes each study's precision from the size of its score, though precision still decides whether the score passes the criterion, whereas his likelihood ratio grows with precision. Witte's TQ, as qtpR reads the paper, is the unscaled sum: the last `cumulative` value of `qtp_trajectory(fit, "hq_signed")` (not available when `evidence = "bayes"`). On the TPB rows it is 161,557, against 23.93 scaled, because a few very precise rows dominate it. The Bayes factor is also an addition of those scripts, and its scaled sum is a descriptive index, not a Bayes factor.
 - Witte asks for α = β, which is the default.
 
 ## Commitments and holdout
@@ -584,7 +584,7 @@ Commitments to zero-order effects cannot show a revision that changes only uniqu
     - The stable-effect test for review sequences (`p_stable_crps`) has a false-positive rate of .048, and it detects all four non-null scenarios (rejection rates .13–.46).
     - The conditional gain test for fixed theory values has a false-positive rate of .050 and power .888.
     - A descriptive check found that the conditional gain test over-rejects on review pairs under a stable effect (.19). For successive reviews, use `p_stable_crps`.
-- **Data.** The [TPB scoring sheet](inst/extdata/tpb.csv) has known transcription and scale problems: seven effects converted from Hedges' *g* keep interval widths from the original scale, and some rows carry another relation's values or a corrected correlation. Corrections checked against the source PDFs await approval ([review of the corrections](tools/data-corrections-8.md); see also the [methods audit](AUDIT.md)). The TPB numbers in this README use the data as originally analyzed. The review-level extractions for [integrated threat](data-raw/review-level/itt_meta.csv) and [intergroup contact](data-raw/review-level/ch_meta.csv) are kept in `data-raw/` for provenance. They are in their original layouts, are not in qtpR's format, and are not installed with the package. The study-level integrated threat example (`inst/extdata/itt-*.csv`, `vignette("itt")`) is in qtpR's format.
+- **Data.** The rows of the [TPB scoring sheet](inst/extdata/tpb.csv) that the data checks and the audit flagged were checked against the source PDFs, and 113 values in 85 rows were corrected: standard errors on the wrong scale, rows holding another relation's values or a corrected correlation, printed intervals that were not confidence intervals, and one label shared by two constructs. Every correction is listed with its evidence in [`data-raw/tpb-corrections.csv`](data-raw/tpb-corrections.csv) and explained in the [review of the corrections](tools/data-corrections-8.md). Commitments copied from a corrected founding estimate changed with it; [`tools/apply-tpb-corrections.R`](tools/apply-tpb-corrections.R) makes those changes, so they are not listed one by one. The other rows have not been re-extracted from their sources, and descriptive norms still appear under two labels (`DescNorm_*` and `DescriptiveNorm_*`), which splits their relations to intention and to behavior. The TPB numbers in this README use the corrected data; the original manuscript analysis used the data before correction (see the [methods audit](AUDIT.md)). The review-level extractions for [integrated threat](data-raw/review-level/itt_meta.csv) and [intergroup contact](data-raw/review-level/ch_meta.csv) are kept in `data-raw/` for provenance. They are in their original layouts, are not in qtpR's format, and are not installed with the package. The study-level integrated threat example (`inst/extdata/itt-*.csv`, `vignette("itt")`) is in qtpR's format.
 - **Real study-level example.** The TPB intention–behavior files were transcribed by two independent coders. A 25-sample audit against the page images found no transcription errors, and re-pooling each review's printed rows reproduces its published estimate (`inst/extdata/tpb-ib/validation.md`). For the integrated threat example, re-pooling Knez's (2020) printed rows reproduces its pooled estimates (`inst/extdata/itt/validation.md`).
 - **Sources.** Lakatos (1970), *Criticism and the Growth of Knowledge*, 91–196 · Meehl (1990), *Psychological Inquiry*, 1, 108–141 · Dawid (1984), *JRSS A*, 147, 278–292 · [Witte (2025)](https://doi.org/10.1027/2151-2604/a000606) · [Witte & Zenker (2017)](https://doi.org/10.3389/fpsyg.2017.01847) · [Gneiting & Raftery (2007) on proper scoring rules](https://doi.org/10.1198/016214506000001437) · [Project materials on OSF](https://osf.io/ks8wp/)
 
