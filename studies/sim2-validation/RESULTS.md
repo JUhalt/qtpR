@@ -5,7 +5,7 @@ These are the confirmatory results of Studies 2a, 2b, 2bh and 2c, reported in th
 ## The run
 
 - **Build.** The frozen commit 359dedd, named by the tags `sim2-validation-2026-12-05` and `sim2-reviews-2026-12-05`. Both tags were pushed before any confirmatory run.
-  - The build was pinned; its installed code equalled its sources (all 263 objects identical). Code fingerprint aaf15703….
+  - The build was pinned; its installed code equaled its sources (all 263 objects identical). Code fingerprint aaf15703….
   - The dev stage (check and smoke configurations) passed at the same commit: 22 of 22 checks.
 - **Full configuration**, run on 2026-12-05 from 13:42 to 19:02 (5.3 h on 9 workers, including 22 minutes for `report.R`). Every cell finished, and `report.R` raised no problem.
 
@@ -18,13 +18,13 @@ These are the confirmatory results of Studies 2a, 2b, 2bh and 2c, reported in th
 
 - **How this report was made.** `report.R` wrote the tables (`results/full/tables`). Then `results/first-report.R` extracted the first report into `results/first-report-core.md`.
   - The extraction rules were fixed on 2026-12-05, before any confirmatory result existed. Before that, the script was only dry-run on development tables, without printing any numbers.
-  - Every number below comes from `first-report-core.md`, apart from the corrected metadata-silent table (see "Deviations").
+  - Every number below comes from `first-report-core.md`, apart from the corrected metadata-silent table (see "Deviations") and the values listed under "Corrections (2026-12-11)".
 
 ## Software validation (sections 5.4 and 8)
 
 - **The fast path equals `qtp()` exactly** in every program checked on both paths: 7,200 (2a), 24,000 (2b) and 1,920 (2bh). The largest absolute difference is 0, and the missing-value patterns are identical.
 - **Every warning falls in an expected category.** `report.R` refused nothing.
-- **Scope (section 8).** Covered: `founder = "provided"` (plus `"earliest"` on benchmark-only data), `tau = "relation"` and `reference = "cumulative"`. Other options of `qtp()`, the plotting and reporting functions, and `qtp_reviews()` / `qtp_progress()` are covered only by the reviews arm.
+- **Scope (section 8).** Covered: `founder = "provided"` (plus `"earliest"` on benchmark-only data), `tau = "relation"` and `reference = "cumulative"`. Not checked: other options of `qtp()` and the plotting and reporting functions. `qtp_reviews()` / `qtp_progress()` are checked only by the reviews arm.
 
 ## 2a. Constant accuracy: does per-test HQ decline anyway?
 
@@ -37,25 +37,25 @@ These are the confirmatory results of Studies 2a, 2b, 2bh and 2c, reported in th
 | study level (first seen) | .848 | .847 | .820 |
 
 - **Excess over the coin-flip null of .5:** +.32 to +.49.
-- **Artefact-free cells as reference** (constant truth, precise founder, core scope, constant precision, no overlap): .56 (holdout none) and .51 (source, later, study level).
-- **No holdout removes the decline.** Holdouts `source` and `later` reduce it only for inflated founders (.99 → .89).
+- **Artifact-free cells as reference** (constant truth, precise founder, core scope, constant precision, no overlap): .56 (holdout none) and .51 (source, later, study level).
+- **No holdout removes the decline.** Holdouts `source` and `later` reduce it mainly for inflated founders (.99 → .89), and only slightly for precise (.86 → .84) and imprecise founders (.87 → .84).
 - **Within relations, the decline shrinks but stays** (relation fixed effects, so changes in composition cannot cause it): .68–.74 for precise and imprecise founders, .98 for inflated founders at holdout none, .78 under source and later. Composition explains part of the decline, not all of it.
-- **V12's "maturing" label under constant accuracy:** .036–.064 for precise and imprecise founders, and .058–.117 for inflated ones. The artefact-free reference is .12–.13.
-- **Founder share of TQ under constant accuracy:** .159 overall (.139 precise, .142 imprecise, .195 inflated).
+- **V12's "maturing" label under constant accuracy:** .036–.064 for precise and imprecise founders, and .058–.117 for inflated ones. The artifact-free reference is .12–.13.
+- **Founder share of TQ under constant accuracy:** .158 overall (.139 precise, .142 imprecise, .195 inflated).
 - **The precision manipulation worked.**
-  - The checkpoint SE stays near .038 when precision is constant, and rises from .045 to .160 by period 6 when it declines.
+  - The checkpoint SE is .045 in period 1 on both precision paths. From period 2 it stays near .038 when precision is constant, and it rises to .160 by period 6 when precision declines.
   - The Wald-zone share reaches .47 at meta level and .74 at study level by period 6.
 
 Which mechanisms produce the decline, factor by factor, is in the full factor table (`results/full/tables/2a-decline.csv`). The first report gives founder and holdout only.
 
 ## 2b. Recovering the generative classes
 
-**Main set** (`2b-recall.csv`; 384,000 evaluation programs). BA's MCSE is ≤ .0005 for every rule. Chance BA is .25 for four classes and .333 collapsed.
+**Main set** (`2b-recall.csv`; 384,000 evaluation programs). BA's MCSE is ≤ .0006 for every rule. Chance BA is .25 for four classes and .333 collapsed.
 
 | Rule | Progressive | Maturing | Stagnant | Degenerative | BA | Macro-F1 | Collapsed BA |
 |---|---|---|---|---|---|---|---|
-| Legacy (cumulative TQ ≥ .90) | .956 | 0 | 0 | 0 | .239 | .117 | .319 |
-| V12 Table 1 | .500 | .041 | .076 | .010 | .157 | .190 | .197 |
+| Legacy (≥ .90 of cumulative-TQ transitions nondecreasing) | .956 | 0 | 0 | 0 | .239 | .117 | .319 |
+| V12 Table 1 | .500 | .041 | .076 | .009 | .156 | .190 | .197 |
 | Fresh-sample MAE comparator | .230 | .057 | .709 | .944 | .485 | .428 | .664 |
 | Metadata-only baseline | 1 | 1 | 0 | .333 | .583 | .482 | .694 |
 | Accuracy core, no metadata | 0 | .820 | .680 | .633 | .533 | .493 | .497 |
@@ -70,9 +70,9 @@ What this shows:
 - **The primary accuracy-core rule recovers the classes well (BA .849).**
   - **Its progressive recall depends on provenance metadata.** Without metadata the decision list cannot label a program progressive, by construction.
   - **Its maturing and stagnant recall come from accuracy alone:** they are the same with and without metadata.
-  - **Its main confusions:** 20% of stagnant programs are labelled maturing, and 9% of maturing programs degenerative.
+  - **Its main confusions:** 20% of stagnant programs are labeled maturing, and 9% of maturing programs degenerative.
 
-**Held-out scenarios** (2bh: P4, S3, D4, M2; 76,800 programs; never seen during development):
+**Held-out scenarios** (2bh: P4, S3, D4, M2; 76,800 programs; no rule result for them was seen before the confirmatory run):
 - **Accuracy core, a priori:** BA .886 (bias variant) and .953 (meta variant).
 - **Tuned best case:** .892.
 - **Other rules:** legacy .213, V12 .438, comparator .664, metadata-only .500.
@@ -91,7 +91,7 @@ What this shows:
 | Meta-level HQ | .999 | .961 |
 | Study-level HQ | .987 | .882 |
 | Study-level CRPS | .014 | .010 |
-| Study-level CRPS skill | .018 | .049 |
+| Study-level CRPS skill | .018 | .048 |
 
 **HQ ranks programs by effect magnitude, not by accuracy. CRPS and skill do not.** All MCSEs are ≤ .001, over 48 matched sets.
 
@@ -128,6 +128,23 @@ All three were found on 2026-12-05 by reading the frozen `report.R`, while the f
      - labels outside the three classes counted as errors.
 2. **`2b-crps-scale.csv` has no measure column.** Each scenario × τ × precision group has four rows, always in this order: `study_crps_mean`, `study_mean_z2`, `study_skill_crps`, `study_hq_mean`.
 3. **In `2c-rejection.csv`, `mean_gain` is the mean CRPS gain on every row**, including the log-score and squared-error rows. The rejection rates are correct.
+
+## Corrections (2026-12-11)
+
+A check of every number against the full-precision tables in `results/full/tables` found the following. No table, script or conclusion changed. Four British spellings were also made American.
+- **Rounded twice.** `first-report-core.md` prints four decimals, and these values were rounded again from them. Rounded once from the tables:
+  - founder share of TQ: .158, not .159 (`2a-decline.csv`);
+  - V12 Table 1: BA .156, not .157, and degenerative recall .009, not .010 (`2b-recall.csv`);
+  - study-level CRPS skill, degenerative above progressive: .048, not .049 (`2b-magnitude-rank-reversal.csv`);
+  - BA's MCSE: up to .00052 (accuracy core, a priori), so the bound is .0006, not .0005.
+- **Wording.**
+  - The legacy rule's label now says what it does: the share of nondecreasing cumulative-TQ transitions is at least .90.
+  - The `source` and `later` holdouts also reduce the decline slightly for precise and imprecise founders, not only for inflated ones.
+  - The checkpoint SE is .045 in period 1 on both precision paths; "stays near .038" holds from period 2.
+  - Scope: other options of `qtp()` and the plotting and reporting functions were not checked at all; the reviews arm checks only `qtp_reviews()` and `qtp_progress()` (amendment, section 8).
+  - The held-out scenarios existed during development as code checks; what was not seen before the confirmatory run is any rule result for them (amendment, section 6).
+
+The rerun of [deviations/metadata-silent-2026-12-05.R](deviations/metadata-silent-2026-12-05.R) on the frozen run gives a file byte-identical to `results/2b-metadata-silent-corrected.csv`.
 
 ## Limits (amendment, section 9)
 
