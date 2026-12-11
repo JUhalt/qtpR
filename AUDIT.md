@@ -51,7 +51,7 @@ The findings and plans above are kept as written. This table says where each rec
 
 | Recommendation | Status | Where |
 |---|---|---|
-| Re-extract the data from the meta-analyses | Mostly done | The rows that the data checks and this audit flagged were checked against the PDFs and corrected (issue #8, `data-raw/tpb-corrections.csv`). The other 417 rows were re-extracted on 2026-12-11, and the resulting corrections and removals were applied (`tools/data-corrections-2.md`). The 102 rows from the ten papers of the first round were corrected where flagged but not re-extracted in full. |
+| Re-extract the data from the meta-analyses | Mostly done | The rows that the data checks and this audit flagged were checked against the PDFs and corrected (issue #8, `data-raw/tpb-corrections.csv`). The other 417 rows were re-extracted on 2026-12-11, and the resulting corrections and removals were applied (`tools/data-corrections-2.md`). The 102 rows that the first round examined (in ten papers) were corrected where flagged but not re-extracted in full. |
 | Archived row checks | Done | `tools/reproduce.R` still matches the six archived score columns to 1e-10. The tests check the archived totals on `tests/testthat/fixtures/tpb-original.csv`. |
 | Show missing years and both denominators (item 2) | Done | `qtp_periods()` and `qtp_trajectory()` give `rows`, `scored` and `unscored` per year; `missing = "propagate"`. |
 | Fix the SEs of converted rows (item 3) | Done | Issue #8 corrected the seven Hausenblas et al. (1997) rows. |

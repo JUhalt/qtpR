@@ -1,5 +1,7 @@
 # Decision register (2026-12-11)
 
+*Note, 2026-12-11:* counts quoted from the TPB data in this register (for example 340 scored rows) were computed before the second round of data corrections; the sheet now has 322 scored rows.
+
 The rule for this project: no default, threshold or method choice counts as settled unless it is documented in the literature or tested by our own simulation. This register lists every such choice in the package code and says what each one currently rests on.
 
 **How it was built.** Eight readers went through `R/` and listed each default argument, numeric threshold, fixed rule and design choice (414 in all). For each, a researcher looked for a warrant and proposed a test where one was missing. Two independent checkers then tried to refute every warrant. A completeness pass found 30 more choices, mostly design choices that are not a single line of code; these are listed at the end and have not been researched yet.

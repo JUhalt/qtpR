@@ -1,6 +1,6 @@
 # Audit of the review-level integrated threat table (2026-12-11)
 
-**Status: findings for the maintainer's decision. Nothing has been changed in `data-raw/review-level/itt_meta.csv`.**
+**Status: the maintainer retired the table on 2026-12-11 (option 1 below). The file is kept unchanged as a record, with this audit, and must not be used for analysis.**
 
 ## Summary
 
@@ -8,7 +8,7 @@
 
 The table is not usable as it stands. Of 55 discrepancies, the checkers upheld 51, split on 1 and refuted 3. They fall into four kinds:
 
-1. **Values that are not in the cited source.** The intervals stored for Riek et al. (2006), the estimates stored for Aberson (2019), Cowling et al. (2019) and Weber et al. (2025), and the intervals stored for Knez (2020) do not appear in those papers and cannot be derived from what they print.
+1. **Values that are not in the cited source.** The intervals stored for Riek et al. (2006), the estimates stored for Aberson (2019), Cowling et al. (2019), Van Assche et al. (2023) and Weber et al. (2025), and the intervals stored for Knez (2020) do not appear in those papers and cannot be derived from what they print.
 2. **Rows that are not threat–attitude correlations.** Aberson (2019) pools indirect effects of contact through threat. Weber et al. (2025) pool the effects of migrant attributes in survey experiments. Van Assche et al. (2023) report a partial regression coefficient.
 3. **A column shift.** In seven rows the interval sits one column to the right (lower bound in `CI_upper`, upper bound in `SE`), as the first data review had already noted.
 4. **Missing or wrong k and N.**
@@ -29,17 +29,17 @@ Every finding, with the printed evidence and the checkers' votes, is in [`data-r
 | Van Assche et al. (2023) | 14 | beta = .31, no CI | beta = −.34 [−.37, −.30], k = 190: threat net of contact and their interaction. No .31 is printed. | No: a partial coefficient. |
 | Weber et al. (2025) | 15 | "composite" r = .47 [.41, .53] | **No correlation and no threat measure.** The paper pools standardized marginal means from 118 survey experiments on migrant attributes. The stored values appear nowhere in it. | No. |
 
-The checkers refuted three proposals, all about labels or notes (for example whether row 14 needs a `_beta` suffix), and split on whether the N that Van Assche et al. print (163,658, summed over dependent effects) belongs in a column for an effective N.
+The checkers refuted three proposals: one about a note, one about a label (whether row 14 needs a `_beta` suffix) and one about row 14's core-relation flag, and split on whether the N that Van Assche et al. print (163,658, summed over dependent effects) belongs in a column for an effective N.
 
 ## What this means
 
-- **Do not use `itt_meta.csv` for analysis.** Only five of its fifteen rows are pooled threat–attitude correlations whose estimates match their sources (Riek rows 1–4 and the Knez estimate), and none of the five has a correct interval.
+- **Do not use `itt_meta.csv` for analysis.** Only six of its fifteen rows hold a pooled threat–attitude correlation that matches its source (Riek rows 1–4, and the Knez estimate, which is stored twice, as r and as z), and none of them has a correct interval.
 - **Any result computed from this table should be recomputed from the study-level files.** The original analysis used this table. The study-level files (`inst/extdata/itt-samples.csv`, `itt-reviews.csv`, `itt-membership.csv`; `vignette("itt")`) were double-coded and audited, and they cover realistic and symbolic threat from Riek et al. (2006), Cowling et al. (2019) and Knez (2020).
-- **`ch_meta.csv` (intergroup contact) has the same origin and has not been audited.** Treat it with the same caution until it is.
+- **`ch_meta.csv` (intergroup contact) has the same origin.** The maintainer retired it on 2026-12-11 without an audit. Do not use it either.
 
 ## Options for the maintainer
 
-1. **Retire the table** (recommended): keep the file and this audit for provenance, and say in `data-raw/README.md` that it must not be used. This is already nearly the case, since the file is not installed.
+1. **Retire the table** (recommended; chosen by the maintainer on 2026-12-11): keep the file and this audit for provenance, and say in `data-raw/README.md` that it must not be used. This is already nearly the case, since the file is not installed.
 2. **Correct the table** from the audit: blank the intervals that have no source, fix the shift, add k and N, split the Cowling row in two, and remove the Aberson and Weber rows. This gives a small valid table (Riek, Cowling, Knez), which the study-level files already cover better.
 3. **Leave it as it is**, with the warning.
 

@@ -26,11 +26,11 @@
 # no remaining row takes its commitment from a removed one.
 #
 # Preview writes nothing and scores with the working tree (pkgload).
-# Both modes check each old value, so a round runs only on the data it was
-# written against: the first round on data before any correction (such as
-# tools/prepare-data.R writes), the second on data after the first round,
-# and the second round's removals on data after its corrections.
-# On other data they stop at the first changed cell.
+# Preview and apply check each old value, and remove checks every stored
+# value of each listed row. So no step runs twice on the same data, and the
+# second round's removals stop unless both rounds of corrections have been
+# applied. The order of the two correction rounds is not enforced: applied
+# in either order they give the same sheet (checked on 2026-12-11).
 #
 # Every row of the corrections file must be marked "accept" or "reject"
 # before anything is applied, and all changes to one data row must get the
@@ -64,6 +64,10 @@ args <- setdiff(args, file_arg)
 numeric_columns <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
 
 remove_rows <- function(tpb, rx) {
+  lacking <- setdiff(c("id", "row", "decision", names(tpb)), names(rx))
+  if (length(lacking))
+    stop("The removals file lacks the column(s) ", paste(lacking, collapse = ", "), call. = FALSE)
+  if (anyNA(rx$row)) stop("The removals file has a line without a row number", call. = FALSE)
   if (anyNA(rx$decision) || !all(rx$decision %in% c("remove", "keep")))
     stop("Mark every row of the removals file 'remove' or 'keep' first", call. = FALSE)
   if (anyDuplicated(rx$row) || any(rx$row < 1L | rx$row > nrow(tpb)))

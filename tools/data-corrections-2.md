@@ -7,7 +7,7 @@
 - **Groups A to I: all accepted.** 187 cells in 104 rows. Group I uses the SEs derived from the printed chi-square, which were the values in the file. Group B includes the seven estimate cells that only add decimal places.
 - **Group K.** Removed: Zhuang et al. (2021), rows 509–519; Guo et al. (2016), rows 100–109; Ouellette & Wood (1998), rows 273–275; Leong et al. (2023), row 127. Kept with a caveat: Geiger et al. (2019), rows 88–93, and Rich et al. (2015), rows 282–285. All 35 rows are in [`data-raw/tpb-removals-2.csv`](../data-raw/tpb-removals-2.csv) with their stored values, the reason and the decision, so a removed row can be put back. Row numbers here and in that file are those of the 519-row sheet before removal.
 - **Result.** 494 rows from 58 sources, 322 of them scored. The summary equals the last row of the effect table below.
-- **Checks on the applied file.** Each of the 187 cells holds its new value. Another 180 commitment cells (`delta`, `delta_se`) in 93 rows changed because their founding row was corrected, and each equals that row's corrected value; 58 of those rows were not otherwise corrected. No remaining row takes its commitment from a removed row. The README numbers, its two TPB figures, the regression fixture and the tests of the bundled data were regenerated, and the test suite passes.
+- **Checks on the applied file.** Each of the 187 cells holds its new value. Another 180 commitment cells (`delta`, `delta_se`) in 93 rows changed because their founding row was corrected, and each equals that row's corrected value; 58 of those rows were not otherwise corrected. These counts are for the 519-row sheet before the removals; 176 cells in 91 rows, 56 of them not otherwise corrected, are in the sheet now. An independent reconciliation, written from scratch, found every changed cell explained by a listed correction or by this carry rule. No remaining row takes its commitment from a removed row. The README numbers, its two TPB figures, the regression fixture and the tests of the bundled data were regenerated, and the test suite passes.
 - **Opened by these decisions.** The note on Notani (1998) below was wrong and is corrected there; it leaves a question about the study-level intention–behavior example. [`tools/benchmark-figure.R`](benchmark-figure.R) describes the data before this round and must be revised before it runs again.
 
 ## What was done
@@ -93,7 +93,7 @@ The largest single effects are on mean z²: it rises from .892 to .991 under gro
 
 - Each group's draft was checked twice, once by code and once against the evidence. The revisions that followed changed wording only: no cell value changed after the checks. The merged file was then checked by code (every old value against `tpb.csv`, one group per data row, values in range, and a preview run of each group).
 - The re-extraction read the PDFs on file. For Rich et al. (2015) that is not the version of record.
-- The 102 rows from the ten round-1 papers were corrected where flagged but were not re-extracted in full.
+- The 102 rows that round 1 examined (in ten papers) were corrected where flagged but were not re-extracted in full.
 - Primary-study overlap between the meta-analyses has not been mapped yet. It affects how independent the scored rows are, not the values here.
 
 ## How it was applied
@@ -105,4 +105,4 @@ Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-2.cs
 Rscript tools/apply-tpb-corrections.R remove --file=data-raw/tpb-removals-2.csv
 ```
 
-The first checks that each cell still holds the old value before changing it. The second checks every stored value of each listed row before dropping the rows marked `remove`. Neither runs twice on the same data: on the corrected sheet they stop at the first cell that no longer holds its old value. `tools/prepare-data.R` rebuilds the sheet from the original analysis table, so after it both rounds must be rerun in order.
+The first checks that each cell still holds the old value before changing it. The second checks every stored value of each listed row before dropping the rows marked `remove`. Neither runs twice on the same data: each stops when a row or a cell is no longer what its file records. The removals also stop unless both rounds of corrections have been applied. `tools/prepare-data.R` rebuilds the sheet from the original analysis table, so after it both rounds must be rerun, and then the removals.

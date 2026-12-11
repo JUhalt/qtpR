@@ -10,8 +10,8 @@ These renames make the names say what the functions do. No computed value change
 * `qtp(framework = )` is now `evidence = c("both", "signed", "bayes")`. `"signed"` replaces `"frequentist"`.
 * Fits store these settings under the new names: `fit$commitment` instead of `fit$founder`, and `fit$evidence` instead of `fit$framework`. `qtp_reviews()` fits no longer carry `founder = "reviews"`, and their `framework` element (`"none"`) is now `evidence`. Code that reads the old names gets `NULL`.
 * `qtp_calibration()` is removed. It returned prediction errors, not calibration. `qtp_hq()` already returns `signed_error` and `absolute_error`, and `qtp_accuracy()` scores calibration.
-* The raw review-level extractions `ch_meta.csv` and `itt_meta.csv` moved from `inst/extdata` to `data-raw/review-level/`. They were not in qtpR's format, so they are no longer installed.
-* qtpR now requires R 4.1.0 or later.
+* The raw review-level extractions `ch_meta.csv` and `itt_meta.csv` moved from `inst/extdata` to `data-raw/review-level/`. They were not in qtpR's format, so they are no longer installed. Both are retired and must not be used for analysis: an audit against the source PDFs found the integrated threat table unusable (`tools/data-audit-itt.md`), and the intergroup contact table has the same origin.
+* qtpR now requires R 4.2.0 or later.
 * The bundled effect-size extractions are licensed CC BY 4.0. The code stays GPL-3. See `LICENSE.note`.
 * The documentation, messages and data notes now use American English. Published titles keep their original spelling.
 * The scripts under `studies/` ran against earlier versions and keep the old names.
@@ -39,16 +39,16 @@ The 417 rows that the first round did not check were re-extracted from their sou
   * 19 rows took their SE from N although the paper prints a 95% confidence interval of the mean.
   * 12 rows held a mean Fisher z as if it were a correlation.
   * 8 rows had swapped subgroups or wrong labels.
-  * The five Notani (1998) rows matched nothing printed. They now hold the back-transformed weighted mean z and no SE, so they are no longer scored.
+  * The five Notani (1998) rows did not hold the paper's pooled correlations (one held a mean Fisher z left on the z scale). They now hold the back-transformed weighted mean z and no SE, so they are no longer scored.
   * 4 rows had the wrong sign for the paper's declared coding direction.
   * Smaller groups concern Van den Putte (1993), Hagger and Hamilton (2024) and Sheeran and Taylor (1999).
-* 25 rows were removed, because their statistic does not fit the dataset and the source prints no replacement: all rows of Guo et al. (2016) and Zhuang et al. (2021), which print only correlations corrected for unreliability; three vote-count estimates from Ouellette and Wood (1998); and one row of Leong et al. (2023). `data-raw/tpb-removals-2.csv` keeps every removed row's values, and the new `remove` step of `tools/apply-tpb-corrections.R` drops them after checking those values. Ten more such rows (Geiger et al., 2019; Rich et al., 2015) stay, with the caveat recorded in that file.
-* A commitment copied from a corrected founding estimate changed with it, in 58 rows besides the corrected ones.
+* 25 rows were removed, because their statistic does not fit the dataset and the source prints no replacement: all rows of Guo et al. (2016) and Zhuang et al. (2021), which print only correlations corrected for unreliability; three vote-count estimates from Ouellette and Wood (1998); and one row of Leong et al. (2023). `data-raw/tpb-removals-2.csv` keeps every removed row's values, and the new `remove` step of `tools/apply-tpb-corrections.R` drops them after checking those values. Ten more rows that were questioned (Geiger et al., 2019; Rich et al., 2015) stay: their statistic fits, and the caveat on each is recorded in that file.
+* A commitment copied from a corrected founding estimate changed with it, in 58 rows besides the corrected ones (56 after the removals).
 * `tpb.csv` now has 494 rows from 58 sources, instead of 519 from 60.
 
-The TPB results change again: 322 scored rows instead of 340, mean CRPS .095 instead of .097, 95% coverage .966 instead of .971, mean z −.22 instead of −.23, mean z² .85 instead of .89, CRPS skill −.026 instead of −.024, log-score skill −.32 instead of −.26, and variance-scaled signed TQ 21.91 instead of 23.93. The reading does not change: the benchmarks overpredict later effects and forecast them worse than the running meta-analysis. `qtp_check()` still gives no FAIL on the TPB fit. The README numbers, its two TPB figures, the text of the getting-started vignette and the regression fixture were regenerated. `tools/prepare-data.R` still rebuilds `tpb.csv` from the original analysis table, so after it the rounds must be rerun in order: the first round, the second, then the second round's removals.
+The TPB results change again: 322 scored rows instead of 340, mean CRPS .095 instead of .097, 95% coverage .966 instead of .971, mean z −.22 instead of −.23, mean z² .85 instead of .89, CRPS skill −.026 instead of −.024, log-score skill −.32 instead of −.26, and variance-scaled signed TQ 21.91 instead of 23.93. The reading does not change: the benchmarks overpredict later effects and forecast them worse than the running meta-analysis. `qtp_check()` still gives no FAIL on the TPB fit. The README numbers, its two TPB figures, the text of the getting-started vignette and the regression fixture were regenerated. `tools/prepare-data.R` still rebuilds `tpb.csv` from the original analysis table, so after it the two rounds must be rerun, and then the second round's removals. No step runs twice on the same data, and the removals stop unless both rounds have been applied.
 
-Not done: the 102 rows from the ten papers of the first round were not re-extracted in full, and `tools/benchmark-figure.R` was written against the data before this round and must be revised before it runs again.
+Not done: the 102 rows that the first round examined (in ten papers) were not re-extracted in full, and `tools/benchmark-figure.R` was written against the data before this round and must be revised before it runs again.
 
 ## Checked against Witte (2025)
 
