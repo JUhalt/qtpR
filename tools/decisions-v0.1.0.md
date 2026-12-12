@@ -20,11 +20,11 @@
   - D2: DESCRIPTION uses the same personal address as the maintainer's other packages.
 - **Decided 2026-12-11, after the second round:**
   - Both review-level tables (`itt_meta.csv`, `ch_meta.csv`) are retired.
-  - The two labels for descriptive norms are merged, the converted SEs that were checked are marked as checked, and Notani's SE in the intention–behavior example is replaced by a flagged approximation.
+  - Two spellings of the descriptive-norm label (`DescriptiveNorm_*`, `DescNorm_*`) are merged, the converted SEs that were checked are marked as checked, and Notani's SE in the intention–behavior example is replaced by a flagged approximation.
   - The release waits for simulation verdicts on the six high-priority defaults that have no warrant yet (`tools/decision-register.md`).
   - The 102 TPB rows that the first round examined are to be re-read in full before the repository goes public. The map of shared primary studies is not required for the package.
   - A precision-based start rule is approved for testing by simulation (`tools/literature-app-2026-12-11.md`) and is aimed at v1.0, if the simulation supports it.
-  - The benchmark figure is to be revised for the corrected data and added for v0.1.0.
+  - The benchmark figure is to be revised for the corrected data and added for v0.1.0 (done the same day).
 - **Waiting on the maintainer:**
   - D1: merge PR #1.
   - D10: the coverage gate is added with the workflows, once the repository is public.

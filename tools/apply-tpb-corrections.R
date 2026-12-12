@@ -31,8 +31,10 @@
 #
 # The converted rows whose SE conversion has been checked are listed in
 # data-raw/tpb-se-checked.csv. This step marks them in a `se_checked` column,
-# which stops qtp()'s reminder to check them. It is the last step, because
-# the earlier files describe the sheet without that column:
+# which stops qtp()'s reminder to check them. It rewrites the whole column
+# from the file, so the file must list every checked row. By convention it is
+# the last step (the removals file describes the sheet without that column,
+# and would stop on a sheet that has it):
 #
 #   Rscript tools/apply-tpb-corrections.R checked --file=data-raw/tpb-se-checked.csv
 #
@@ -108,7 +110,11 @@ remove_rows <- function(tpb, rx) {
 if (length(args) && args[1] == "checked") {
   if (!length(file_arg)) stop("Name the file of checked rows with --file=", call. = FALSE)
   ck <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
-  ck$row <- as.integer(ck$row)
+  lacking <- setdiff(c("row", "source_id", "relation", "estimate", "se"), names(ck))
+  if (length(lacking))
+    stop("The file of checked rows lacks the column(s) ", paste(lacking, collapse = ", "), call. = FALSE)
+  if (!nrow(ck)) stop("The file of checked rows lists no rows; nothing was changed", call. = FALSE)
+  ck$row <- suppressWarnings(as.integer(ck$row))
   if (anyNA(ck$row) || anyDuplicated(ck$row) || any(ck$row < 1L | ck$row > nrow(tpb)))
     stop("The file of checked rows lists a row twice or a row the data do not have", call. = FALSE)
   for (i in seq_len(nrow(ck))) {

@@ -51,6 +51,6 @@ Group C drives most of the change, because commitments on the observed scale for
   - Trafimow's attitude–intention upper bound of 1.07 is not centered on .53.
   - Sandberg's Att–AR and SN–AR print the same interval.
 - **Not proposed, for a later decision:**
-  - Descriptive norms appear under two labels (`DescriptiveNorm_*` and `DescNorm_*`), which splits one relation in two.
+  - Descriptive norms appear under two labels (`DescriptiveNorm_*` and `DescNorm_*`), which splits one relation in two. *Later, 2026-12-11:* these two spellings were merged (`data-raw/tpb-corrections-3.csv`); a third label, `DN_*`, remains.
   - Trafimow (2002) and Sandberg & Conner (2008) report relations that `tpb.csv` does not carry.
 - **`itt_meta.csv`.** Its CI shift and its Riek CIs no longer matter, because the file moved to `data-raw/` (D8).

@@ -1,9 +1,12 @@
 # Draws the benchmark design on the TPB data: tpb-benchmark.png
 #
-# Written for tpb.csv as corrected on 2026-12-11 (NEWS.md). The caption makes
-# claims about particular rows; each is checked below with stopifnot(), so the
-# script stops instead of drawing a caption that the data no longer support.
-# After a change to tpb.csv, read the failing check and revise the caption.
+# Written for tpb.csv as corrected on 2026-12-11 (NEWS.md). The caption's
+# numbers are computed from the data. Its claims about particular rows are
+# checked below with stopifnot(), so the script stops instead of drawing a
+# caption that the data no longer support. After a change to tpb.csv, read the
+# failing check and revise the caption. Two phrases are plain text that the
+# script cannot check: the date in the data line, and the subtitle's remark
+# that sources may share primary studies (the overlap has not been mapped).
 #
 # For each relation the founding meta-analysis sets the commitment delta, which
 # then stays fixed. Under qtp()'s default holdout = "source" the founding source
@@ -179,7 +182,12 @@ stopifnot(any(sg$source_id == "TopaMoriano2010" & sg$relation == "PBC_to_Int" & 
 topa_att <- d[d$source_id == "TopaMoriano2010" & d$relation == "Att_to_Int", ]
 topa_pbc <- d[d$source_id == "TopaMoriano2010" & d$relation == "PBC_to_Int", ]
 stopifnot(nrow(topa_att) == 1L, nrow(topa_pbc) == 1L, topa_pbc$estimate < 0,
-          topa_att$role == roles[["outside"]], topa_pbc$role == roles[["inside"]])
+          topa_att$role == roles[["outside"]], topa_pbc$role == roles[["inside"]],
+          # "both with very small SEs": among the five smallest SEs of their panel
+          rank(d$se[d$relation == "Att_to_Int"])[d$source_id[d$relation == "Att_to_Int"] == "TopaMoriano2010"] <= 5,
+          rank(d$se[d$relation == "PBC_to_Int"])[d$source_id[d$relation == "PBC_to_Int"] == "TopaMoriano2010"] <= 5,
+          # the caption says qtp_check() flags scale_bounds
+          any(ck$flags$check == "scale_bounds" & ck$flags$severity != "ok"))
 
 x_lim <- c(1984, 2027)
 y_lim <- c(-1.1, 1.62)
@@ -191,8 +199,8 @@ notes <- data.frame(
   x = c(topa_att$x, topa_pbc$x - .3),
   y = c(topa_att$estimate - .2, topa_pbc$estimate - .13),
   hjust = c(.5, 0), vjust = c(1, 1),
-  label = c(sprintf("%s:\nsets most of this panel's \u03c4", topa_att$source),
-            sprintf("%s:\nsign flagged; sets most\nof this panel's \u03c4", topa_pbc$source)))
+  label = c(sprintf("%s:\nmost of this panel's\nheterogeneity (Q)", topa_att$source),
+            sprintf("%s:\nsign flagged; most of this\npanel's heterogeneity (Q)", topa_pbc$source)))
 leaders <- data.frame(
   panel = factor(panels[c("Att_to_Int", "PBC_to_Int")], levels = panels),
   x    = c(topa_att$x, topa_pbc$x),
@@ -253,7 +261,9 @@ dl_where <- if (length(dl_outside) == length(panels)) "in all four relations" el
 converted <- d$original_metric %in% c("g", "d")
 stopifnot(sum(converted) == 8L, all(tapply(converted, d$relation, sum) == 2L),
           all(d$original_metric[converted] == "g"),
-          any(converted & d$role == roles[["founding"]] & d$relation == "PBC_to_Int"))
+          any(converted & d$role == roles[["founding"]] & d$relation == "PBC_to_Int"),
+          # "the conversion of their SEs has been checked"
+          all(d$se_checked[converted] %in% c(TRUE, "TRUE")))
 number_words <- c("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine")
 count_word <- function(n) if (n == 0L) "None" else if (n <= length(number_words)) number_words[n] else as.character(n)
 ix <- function(rel) match(rel, names(panels))
@@ -297,7 +307,7 @@ caption_paragraphs <- c(
                    "[-1,\u00a01] (up to %.0f%% for a row), which qtp_check() flags as scale_bounds (R/check.R)."),
             in_order(of(per_relation$cross_1, per_relation$scored)), 100 * max(per_relation$max_mass_outside)),
     sprintf(paste0("Shown: the four relations with the most scored estimates (%d to %d, from %d to %d sources). ",
-                   "Across all %d scored relations, %s (%s) are ",
+                   "Across all %d scored relation labels (some are variants of one relation), %s (%s) are ",
                    "inside, or %s (%s) with prequential \u03c4; the lowest is %s, %s."),
             min(per_relation$scored), max(per_relation$scored), min(per_relation$sources), max(per_relation$sources),
             nrow(ranking), of(sum(ranking$inside), sum(ranking$scored)), pct(sum(ranking$inside), sum(ranking$scored)),
@@ -352,7 +362,7 @@ p <- ggplot(d) +
   labs(x = "Publication year", y = "Correlation (r; some converted from Hedges' g)",
        title = "Benchmark establishment and evaluation in the theory of planned behavior",
        subtitle = paste0("A founding meta-analysis sets \u03b4, which then stays fixed. Estimates from other sources ",
-                         "published in or after\nthe founding year (many share primary studies) are scored against ",
+                         "published in or after\nthe founding year (they may share primary studies) are scored against ",
                          "\u03b4's 95% predictive interval."),
        caption = caption) +
   theme_minimal(base_size = 11) +

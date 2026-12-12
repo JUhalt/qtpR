@@ -1,6 +1,6 @@
 # Decision register (2026-12-11)
 
-*Note, 2026-12-11:* counts quoted from the TPB data in this register (for example 340 scored rows) were computed before the second round of data corrections; the sheet now has 322 scored rows.
+*Note, 2026-12-11:* counts quoted from the TPB data in this register (for example 340 scored rows) were computed before the second round of data corrections; the sheet now has 324 scored rows.
 
 The rule for this project: no default, threshold or method choice counts as settled unless it is documented in the literature or tested by our own simulation. This register lists every such choice in the package code and says what each one currently rests on.
 
