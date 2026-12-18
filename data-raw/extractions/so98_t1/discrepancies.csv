@@ -1,0 +1,14 @@
+row,column,coderA_value,coderB_value,final_value,reason
+10,study_footnote,c,,c,"Not a reading difference: footnote c is printed once, on the study name in row 9; the author cell spans rows 9-14 and both coders carried study_as_printed down. Final carries the footnote down with the study name (consistent with both coders carrying intention_footnote a down on row 4) and records it in filled_down. A matches final."
+11,study_footnote,c,,c,"Same as row 10 (footnote c printed once on row 9, carried down). A matches final."
+12,study_footnote,c,,c,"Same as row 10 (footnote c printed once on row 9, carried down). A matches final."
+13,study_footnote,c,,c,"Same as row 10 (footnote c printed once on row 9, carried down). A matches final."
+14,study_footnote,c,,c,"Same as row 10 (footnote c printed once on row 9, carried down). A matches final."
+15,type_of_partner_footnote (uncertain flag),e (flagged uncertain: e or c),e,e,"Checked on the 300-dpi scan, rotated and enlarged. The superscript after 'Regular' partners has a closed upper bowl with a crossbar (italic e), unlike the open c after Fisher, Fisher & Rye (1995) on row 9. The PDF text layer's 'c' is an OCR error. Footnote e (casual and steady samples not independent) fits the row. Both coders agree; flag cleared."
+4,filled_down / carried_down,includes intention_footnote,omits intention_footnote (but B's row 4 value is a),includes intention_footnote,"Bookkeeping only. Superscript a is printed once on row 3 ('Intention^a'), and both coders filled 'a' into row 4. A's fill log is complete; B's is not."
+10-14,filled_down / carried_down,includes study_footnote,omits study_footnote,includes study_footnote,Follows the carry-down decision for study_footnote above.
+all,filled_down / carried_down,full column names,short names (study; sample; intention),full column names,"Vocabulary only. After mapping names, both logs list the same cells, except rows 4 and 10-14 as noted."
+all,time_interval_unit,weeks,(column absent),weeks,"A-only column. The header reads 'Time interval (weeks)' on every table page."
+all,notes,(column absent),present,merged,B-only column. Kept and extended in final.
+pooled:2,row present in A only,Overall (abstract) .44 k=28 N=2532 p.1/231,(no row; mentioned in notes of overall row),kept,"Checked against p. 231: the abstract restates r+ = .44, 28 hypotheses, total sample 2532. Kept as a row marked as a restatement, not an extra analysis."
+pooled:all,"wording of relation, metric, interval_type, heterogeneity, method, subgroup labels",varied,varied,harmonized,"All numeric fields agree on all 25 shared rows (estimate, k, N, CI bounds, page, journal page, chi-square values). Text harmonized, and B's extra notes merged."

@@ -1,0 +1,15 @@
+row,column,coder_A_value,coder_B_value,final_value,reason
+1-37 (36 named rows),authors_as_printed,"Study cell incl. year, e.g. ""Ajzen & Driver (1992a)""","names only, e.g. ""Ajzen & Driver""",incl. year as printed (coder A form),Convention difference only; the printed Study cell contains the year in parentheses (checked pp. 251-253 images). Names identical in all 37 rows.
+1-37,page,journal page (251-253) in page; PDF page in pdf_page,PDF page (5-7) in page; journal page in journal_page,page = PDF page; journal_page = journal page,Convention difference only; values agree in all rows.
+1-2,year,1992 + year_suffix a/b,1992a / 1992b,year 1992 + year_suffix a/b,Convention difference only; same printed value.
+9,authors_as_printed (uncertain flag),DeVellis (flagged: DeVellis vs De Vellis),DeVellis (no flag),DeVellis,"1200 dpi crop: e-V gap is kerning, narrower than word space; reference list prints ""DeVellis"". Flag dropped."
+14,authors_as_printed (uncertain flag),Desharnais (flagged rn/m),Desharnais (flagged rn/m),Desharnais,Both agree; scan merges rn/m so print cannot be separated; author spelling and body-text OCR support Desharnais. Minor flag kept.
+16,note,(none),printed Kimiciek; likely Kimiecik,Kimiciek as printed; note kept,"900-2400 dpi crop: clearly printed ""Kimiciek"". Same value both coders; B's note retained."
+17,authors_as_printed (uncertain flag),Lay & Burns (1991) (flagged rn/m),Lay & Burns (no flag),Lay & Burns (1991),"2400 dpi crop: rn/m merged in scan (same artifact as rows 14, 31); author spelling is Burns. Minor flag kept (A right to flag)."
+20,first_author_surname/year (uncertain flag),McCaul 1993 (flagged inferred),"McCaul 1993 (noted, not flagged)",McCaul 1993; authors_as_printed blank,p. 252 image: second context line with own codes (Belief/Internal/Student/Mix) and blank Study cell directly under McCaul et al. (1993). Inference flag kept.
+31,authors_as_printed (uncertain flag),D'Avernas (flagged rn/m),D'Avernas (flagged rn/m),D'Avernas,Both agree; rn/m merge in scan; author spelling D'Avernas. Minor flag kept.
+pooled 1-11,page,journal page in page; PDF page in pdf_page,PDF page in page; journal page in journal_page,page = PDF page; journal_page added,"Convention difference only; values agree (Table 2 p.13/259, Table 5 p.15/261, Table 6 p.16/262)."
+pooled 2,sig_marker_as_printed,a (on column header),a,a,"Same value; footnote a sits on the ""M Weighted z"" column header (p. 259 image)."
+pooled 3-11,subgroup,Global / Belief / Internal / ...,Global (PBC measure) / ...,printed column header; moderator in separate column,Label convention only.
+pooled 3-11,heterogeneity_as_printed,not reported (fit indices in notes),not applicable (model fit: ...),not reported; fit indices moved to model_fit_as_printed,"Fit indices identical in both coders and match Tables 5-6 images; they are model fit, not heterogeneity."
+pooled 3-11,N,"136,143,102,144,134,116,142,143,128",same,N blank; values kept in n_median_as_printed,"Both coders agree on the printed n, but p. 260 says n is the median study sample size used as LISREL N, not a pooled total N; moved to avoid misuse as total N."

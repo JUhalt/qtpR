@@ -1,0 +1,10 @@
+row,column,coderA_value,coderB_value,final_value,reason
+23,marker,"(empty; noted in notes: CI printed without closing bracket: [0.62, 0.64)",CI printed without closing bracket,CI printed without closing bracket,"Both coders recorded the missing bracket (A in notes, B in marker); confirmed at 300 dpi; placed in marker, ci_as_printed keeps ""[0.62, 0.64"""
+75,migrant_type,Immigrant,,,"Migrant type cell is blank on the bold subtotal row (p.27); label ""Immigrant"" is in the Study column. B matches print"
+75,row_type,pooled_subgroup,subgroup_summary (bold),pooled_subgroup,Naming convention only; same meaning
+75,marker,bold; shaded summary row,,bold; shaded summary row,"Row is bold and grey-shaded in the image; A complete, B recorded bold only inside row_type"
+89,migrant_type,Refugee,,,"Migrant type cell is blank on the bold subtotal row (p.27); label ""Refugee"" is in the Study column. B matches print"
+89,row_type,pooled_subgroup,subgroup_summary (bold),pooled_subgroup,Naming convention only; same meaning
+89,marker,bold; shaded summary row,,bold; shaded summary row,Row is bold and grey-shaded in the image; A complete
+90,row_type,pooled_overall,overall_summary (bold),pooled_overall,Naming convention only; same meaning
+90,marker,bold; shaded summary row,,bold; shaded summary row,Row is bold and grey-shaded in the image; A complete

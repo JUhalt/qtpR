@@ -20,6 +20,6 @@ For researchers following a theory across successive meta-analyses, a checkpoint
 
 ## Reproduction
 
-From the qtpR repository root, run `Rscript --vanilla studies/sim1-trajectory-labels/run.R`. Base R suffices. An optional final argument selects a new output directory. Input pilot files are preserved in `original/`. Running the original Python file writes beside that file, so copy it to a separate directory before running it. Tables and Monte Carlo standard errors are in `outputs/`. Design, seeds and decision rules are in PROTOCOL.md. The repository contains the simulation summarized above. External validation, more general dependence structures, and threshold evaluation on additional designs remain open.
+From the qtpR repository root, run `Rscript --vanilla studies/sim1-trajectory-labels/run.R`. Base R suffices. An optional final argument selects a new output directory. Input pilot files are kept in `original/`. Only the first line of `pilot.py`'s docstring was reworded, on 2026-12-05; its code and `pilot_results.csv` are unchanged. Running the original Python file writes beside that file, so copy it to a separate directory before running it. Tables and Monte Carlo standard errors are in `outputs/`. Design, seeds and decision rules are in PROTOCOL.md. The repository contains the simulation summarized above. External validation, more general dependence structures, and threshold evaluation on additional designs remain open.
 
 Run `Rscript --vanilla studies/sim1-trajectory-labels/report.R` to regenerate the factor contrasts and classification figure.

@@ -1,0 +1,341 @@
+# Printing and tables of qtp_check objects.
+
+check_collapse_labels <- function(x) {
+  st <- x$settings
+  method <- st$tau_method %||% "DL"
+  c(tau_dl_outside_ci = sprintf("%s tau lies outside its Q-profile %d%% CI", method, round(100 * st$level)),
+    tau_estimator_ratio = sprintf("PM tau differs from DL tau by more than a factor of %.2f",
+                                  st$thresholds$tau_ratio[2L]),
+    tau_influential_row = sprintf("one estimate moves %s tau by more than a factor of %.2f", method,
+                                  st$thresholds$tau_ratio[2L]),
+    coverage_narrow = "Commitment intervals too narrow", coverage_wide = "Commitment intervals too wide",
+    ref_coverage_narrow = "Reference intervals too narrow (model check)",
+    ref_coverage_wide = "Reference intervals too wide (model check)",
+    founder_deviation = "Commitment far from its later evidence", trend = "Estimates drift over time",
+    effect_type = "Effect types differ", published_vs_recomputed = "Published estimate differs from its members")
+}
+
+# Verdict labels for severities, used by print() and summary().
+check_verdict_labels <- c(skipped = "N/A", ok = "PASS", note = "NOTE", warning = "WARN", serious = "FAIL")
+
+# What to do or try next when a check does not pass, by check. "{cluster}",
+# "{clusters}", "{group}" and "{groups}" are filled with the fit's words
+# (x$settings$words: source or paper, relation or review x relation group).
+# Where the right advice depends on the fit, check_advice_variants below
+# replaces the entry.
+check_advice <- c(
+  duplicate_values = "Re-read the source table: values repeated across relations usually mean a copied or shifted block. Correct or drop the block before reading any score; as.data.frame(x, what = \"duplicate_pairs\") lists the pairs.",
+  ci_consistency = "Compare the estimate, CI and SE columns with the source; an estimate outside its own interval or a missing bound usually means a column shift. Recompute SEs from intervals with qtp_se_from_ci().",
+  sign_suspect = "Check the primary study for a reverse-coded scale or a lost minus sign, and correct it from the source. If it is genuine, report results with and without the row.",
+  outliers = "Inspect the listed rows in the source; if they are genuine, report the scores with and without them (see the influence checks).",
+  se_rounding = "Where the source gives the sample sizes, recompute the SE from them instead of from a rounded interval; treat log scores and HQ of these rows with caution.",
+  implied_n = "An SE implying implausibly few participants (or far more than reported) is usually an extraction error or a different metric: check the source and recompute the SE.",
+  within_relation_duplicates = "Remove exact duplicates from the input unless they are genuinely distinct samples.",
+  tau_dl_outside_ci = "DL tau is unreliable in these relations (often one row with a tiny SE dominates). Compare it with PM and REML tau in x$tau and with the scores under them in x$tau_sensitivity, and check the most influential row.",
+  tau_estimator_ratio = "The tau estimators disagree: report results under both DL and PM (x$tau_sensitivity) and avoid conclusions that depend on the choice.",
+  tau_influential_row = "One estimate drives tau: check that row (data integrity), and report results with it removed.",
+  tau_k_small = "With few estimates tau is barely identified, and when a relation has only two and the commitment is one of them, its coverage is 100% by construction. Report these relations as descriptive, or supply tau (tau = a number, or a named vector with one value per relation).",
+  tau_fallback = "These rows borrowed tau from other relations or used 0: supply tau (tau = a named vector with one value per relation), or report their scores separately.",
+  tau_sensitivity = "Conclusions change with the tau estimator: report both sets of results (x$tau_sensitivity) and avoid claims that depend on the choice.",
+  tau_hindsight = "Scores change when a row is left out of its own tau, so hindsight tau is informing the score: report the leave-one-out results or refit with tau = \"prequential\".",
+  icc_z = "Rows from the same {cluster} are correlated: read mean z, coverage and the PIT tests on all rows as optimistic. Use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence, or analyze one row per {cluster}.",
+  icc_skill = "The skill SEs of summary(fit) are already clustered by {cluster}; report the effective sample size alongside n.",
+  cluster_df = "Too few effective clusters for reliable cluster-robust tests: report skill descriptively, or add independent {clusters} before testing.",
+  few_clusters_relation = "Results of single {groups} rest on few {clusters}: interpret the program-level aggregates (qtp_aggregate(fit, \"program\")) and treat {group} results as descriptive.",
+  overlap = "If primary-study overlap is unknown or partly known, list each row's primary studies in a primary_studies column (semicolon-separated IDs). Where sources share primary studies, their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources.",
+  pit_commitment = "The commitments' predictive distributions do not fit the later evidence. Use the coverage, tails and founder checks to tell bias (location) from overconfidence (spread); this is a finding about the commitments, not a reason to drop rows.",
+  pit_reference = "The model shared by both forecasters (normal errors, this tau) fits poorly: check outliers, tau and the SEs.",
+  pit_interpretation = "Read the commitment calibration together with the reference result, as the message states.",
+  tails = "Too many estimates fall in the tails of a forecaster's predictive distribution. When the commitments' misses fall in one tail, the commitments are biased in that direction (see founder_deviation and trend); when both forecasters miss, or many rows have |z| > 3, suspect the shared model (tau, SEs, normality) or outliers.",
+  coverage_narrow = "Commitment intervals are too narrow: the commitment is off-center or overconfident. Compare with founder_deviation; if overconfidence is the issue, state a larger commitment SD.",
+  coverage_wide = "Commitment intervals are too wide, so the scores are lenient: tau may be inflated (see the heterogeneity checks) or the commitment SD too large.",
+  ref_coverage_narrow = "The reference forecaster is overconfident here, so tau is probably too small for this relation: check the tau estimator and dependence.",
+  ref_coverage_wide = "The reference forecaster is too cautious here, so tau is probably inflated for this relation: check the heterogeneity flags and compare with PM tau.",
+  scale_bounds = "Predictive intervals extend past |r| = 1: analyze correlations on the Fisher z scale (convert estimates and SEs with qtp_fisher_z(r, n), and the commitments with atanh()); forecasts on z map back inside the bounds.",
+  effect_type = "Observed, corrected and partial effects are not comparable: convert them to one type, or score them as separate relations. Add an effect_type column if it is missing.",
+  founder_deviation = "The commitment lies far from the later evidence. Check that it uses the same effect type and metric (for example a disattenuated founder); for an empirical benchmark, consider a later or theory-derived starting point.",
+  trend = "Estimates drift over time: changes in measures, designs or populations may be confounded with theory change. Check moderators, and compare the scores across years (qtp_aggregate(fit, \"year\")) or refit within periods.",
+  pet = "Descriptive only: a small-study pattern in study-level data suggests publication bias. Compare scores on large studies only.",
+  labels_case = "Harmonize relation labels: case variants split one relation into several.",
+  labels_variants = "Labels with suffixes (for example _beta or _Z) are usually different effects; recode them as separate relations or merge them deliberately.",
+  labels_single = "Single-row relations get no tau of their own (they borrow it or are excluded) and give no evidence about change over time; drop them, merge them with their base relation if they measure the same effect, or report them separately.",
+  converted_rows = "Rows converted from d or odds ratios carry conversion assumptions: check them, or score them separately.",
+  published_vs_recomputed = "The review's published estimate differs from the pool of its members: check membership, the metric (r or z; observed or corrected) and double-counted dependent rows.",
+  influence = "The result depends on one unit: report it with and without that unit, and check that unit's data (see data integrity).",
+  skill_log_tails = "Log skill is driven by a few extreme rows: lead with CRPS skill, which is robust, and report the median log skill.",
+  hq = "HQ/TQ measure evidence against zero, not accuracy: report them only as legacy metrics.",
+  hq_dead_zone = "Many Wald decisions are inconclusive: report HQ/TQ as legacy metrics alongside the accuracy scores.",
+  hq_tau_decisions = "HQ ignores heterogeneity, and many decisions change once tau is included: do not base conclusions on HQ/TQ.",
+  hq_concentration = "A few rows dominate TQ: report the top contributors, and lead with accuracy scores.",
+  hq_bf_tau = "Some Bayes factors favor the commitment although it is further from the estimate than zero: report the tau-aware Bayes factor (given in the message; per row hq_bayes(estimate, sqrt(se^2 + tau^2), delta, delta_se)) instead.",
+  hq_se_rounding = "Rows with rounded SEs carry much of HQ: recompute their SEs from N before reporting HQ.")
+
+# Advice that depends on the fit: by check, one entry per variant, chosen by
+# check_advice_variant().
+check_advice_variants <- list(
+  se_rounding = c(
+    r = "Where the source gives N, recompute the SE of r as (1 - r^2)/sqrt(N - 1) instead of from a rounded interval, or move the whole analysis to Fisher z (qtp_fisher_z(r, n) converts estimates and SEs; convert the commitments too); treat log scores and HQ of these rows with caution.",
+    fisher_z = "Where the source gives N, recompute the SE as 1/sqrt(N - 3) (qtp_fisher_z(r, n)$se) instead of from a rounded interval; treat log scores and HQ of these rows with caution."),
+  pit_reference = c(
+    r = "The model shared by both forecasters (normal errors, this tau) fits poorly: check outliers, tau and the SEs, and consider analyzing the correlations on the Fisher z scale (qtp_fisher_z())."),
+  overlap = c(
+    unknown = "Primary-study overlap is unknown: list each row's primary studies in a primary_studies column (semicolon-separated IDs), or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
+    partial = "Overlap is only partly known: list the primary studies of every scored row, or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
+    known_shared = "Sources share primary studies, so their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources and report results both ways."),
+  tau_dl_outside_ci = c(
+    no_sensitivity = "DL tau is unreliable in these relations (often one row with a tiny SE dominates). Compare it with PM and REML tau in x$tau, and check the most influential row; to see the scores under another tau, refit with tau set to those values (a named vector with one value per relation)."),
+  tau_estimator_ratio = c(
+    no_sensitivity = "The tau estimators disagree (DL and PM tau in x$tau): refit with tau set to the PM values (a named vector with one value per relation), report results under both, and avoid conclusions that depend on the choice."))
+
+# The variant of a check's advice that fits the check object x, or NA for
+# the entry of check_advice.
+check_advice_variant <- function(key, x) {
+  if (is.null(x)) return(NA_character_)
+  scale <- x$settings$scale %||% NA_character_
+  switch(key,
+         se_rounding = , pit_reference = scale,
+         overlap = x$overlap$state %||% NA_character_,
+         tau_dl_outside_ci = , tau_estimator_ratio =
+           if (is.null(x$tau_sensitivity)) "no_sensitivity" else NA_character_,
+         NA_character_)
+}
+
+# Advice for check names (influence checks share one entry), fitted to the
+# check object x when it is given: its scale, overlap state, tables and
+# words.
+check_advice_for <- function(check, x = NULL) {
+  key <- ifelse(startsWith(check, "influence_"), "influence", check)
+  out <- unname(check_advice[key])
+  for (i in seq_along(key)) {
+    v <- check_advice_variant(key[i], x)
+    alt <- check_advice_variants[[key[i]]]
+    if (!is.na(v) && v %in% names(alt)) out[i] <- alt[[v]]
+  }
+  out[is.na(out)] <- ""
+  w <- if (is.null(x)) NULL else x$settings$words
+  words <- c(cluster = w$cluster %||% "source", clusters = w$clusters %||% "sources",
+             group = w$group %||% "relation", groups = w$groups %||% "relations")
+  for (k in names(words)) out <- gsub(paste0("{", k, "}"), words[[k]], out, fixed = TRUE)
+  out
+}
+
+#' Print, summarize and tabulate assumption checks
+#'
+#' `print()` gives an overview: one line per assumption with a verdict, and
+#' the names of the checks that did not pass. `print(x, detail = TRUE)` gives
+#' the detailed view: every test's result in plain language with its
+#' statistic and pass rule, grouped by assumption and sorted from FAIL to
+#' NOTE, each followed by a recommendation of what to do or try next. When
+#' one check flags more than 3 relations with the same verdict they are
+#' collapsed into one line. A last `[PASS]` line per assumption names the
+#' checks that passed; a check that also has findings with another verdict
+#' is listed with the scores or forecasters that passed, for example
+#' `influence_row (z)` or `tails (reference)`. `summary()` returns one row
+#' per check with its verdict and advice, and `as.data.frame()` returns the
+#' findings or any other table of the result.
+#'
+#' The advice fits the result where the right step depends on it: the
+#' effect scale (for example how to recompute a rounded SE), the state of
+#' the primary-study overlap (unknown, partly known or shared), whether the
+#' fit has the tau-sensitivity table, and the clustering unit (source or
+#' paper).
+#'
+#' Verdicts map the severities of the findings: FAIL (serious; the
+#' assumption is likely violated), WARN (warning; a possible problem), NOTE
+#' (note; passed, with a caveat to read), PASS (ok) and N/A (skipped; the
+#' check could not be run on this fit). A check's verdict is that of its
+#' worst finding, and an assumption's verdict is that of its worst check.
+#'
+#' @param x,object A `qtp_check` object.
+#' @param detail Print the detailed view (test results and advice) instead
+#'   of the overview.
+#' @param all Print every finding of the detailed view, including those
+#'   that passed, without collapsing. Implies `detail = TRUE`.
+#' @param width Line width for wrapping.
+#' @param row.names,optional Passed to [as.data.frame()].
+#' @param what `"flags"` (default; one row per finding), `"checks"` (one row
+#'   per check with its verdict, worst severity, number of findings and advice), the name of
+#'   any table of the result (for example `"tau"`, `"coverage"` or
+#'   `"founder"`), `"duplicates"` (the links between relations) or
+#'   `"duplicate_pairs"` (the repeated values).
+#' @param ... Unused.
+#' @return `print()` returns `x` invisibly; `summary()` and
+#'   `as.data.frame()` return data frames.
+#' @family program
+#' @examples
+#' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
+#' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
+#' chk <- qtp_check(fit, checks = c("heterogeneity", "dependence"), B = 0)
+#' print(chk)
+#' print(chk, detail = TRUE)
+#' summary(chk)
+#' as.data.frame(chk, what = "dependence")
+#' @name print.qtp_check
+#' @export
+print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("width"), ...) {
+  st <- x$settings
+  f <- x$flags
+  w <- st$words
+  width <- max(40L, width)
+  line <- function(txt) cat(strwrap(txt, width = width, exdent = 2L), sep = "\n")
+  line(sprintf("Assumption checks for a %s: %d %s (%d with skill) from %d %s in %d %s", st$fit_class,
+               st$n_scored, w$rows, st$n_skill, st$clusters, w$clusters, st$relations, w$groups))
+  tau <- if (st$tau == "supplied") "tau = supplied" else sprintf("tau = '%s' (%s)", st$tau, st$tau_method)
+  draws <- if (!"calibration" %in% st$checks) "not run" else if (st$B > 0L)
+    sprintf("%d draws, seed %d", st$B, st$seed) else "none (B = 0)"
+  line(sprintf("%s; auxiliary tau for checks: %s; resampling: %s", tau, st$aux_tau, draws))
+  worst <- check_worst(f, x)
+  tab <- table(factor(as.character(worst$severity), check_severity_levels))
+  line(sprintf("%d checks: %d FAIL, %d WARN, %d NOTE, %d PASS, %d N/A (%d findings in x$flags)",
+               nrow(worst), tab[["serious"]], tab[["warning"]], tab[["note"]], tab[["ok"]], tab[["skipped"]],
+               nrow(f)))
+  vl <- check_verdict_labels
+  if (!detail && !all) {
+    cat("\n")
+    for (a in names(check_assumption_labels)) {
+      g <- worst[as.character(worst$assumption) == a, , drop = FALSE]
+      if (!nrow(g)) next
+      sev <- check_severity_levels[max(as.integer(g$severity))]
+      head <- sprintf("  %-4s  %d. %s (%d %s)", vl[[sev]], match(a, names(check_assumption_labels)),
+                      check_assumption_labels[[a]], nrow(g), if (nrow(g) == 1L) "check" else "checks")
+      cat(head, "\n", sep = "")
+      bad <- g[g$severity >= "note", , drop = FALSE]
+      bad <- bad[order(-as.integer(bad$severity)), , drop = FALSE]
+      if (nrow(bad)) {
+        parts <- vapply(split(bad$check, factor(as.character(bad$severity), rev(check_severity_levels)),
+                              drop = TRUE),
+                        function(v) paste(unique(v), collapse = ", "), character(1))
+        txt <- paste0(tolower(vl[names(parts)]), ": ", parts, collapse = "; ")
+        cat(strwrap(txt, width = width, indent = 8L, exdent = 10L), sep = "\n")
+      }
+    }
+    cat("\n")
+    line("FAIL = assumption likely violated; WARN = possible problem; NOTE = passed, with a caveat to read; PASS = no problem found; N/A = could not be tested.")
+    line("print(x, detail = TRUE) shows each test's result and what to try next; summary(x) gives one row per check with its verdict and advice.")
+    return(invisible(x))
+  }
+  tag <- c(serious = "[FAIL]", warning = "[WARN]", note = "[NOTE]", ok = "[PASS]", skipped = "[N/A] ")
+  emit <- function(sev, txt) {
+    lines <- strwrap(txt, width = width, indent = 9L, exdent = 9L)
+    lines[1L] <- paste0("  ", tag[[sev]], " ", substring(lines[1L], 10L))
+    cat(lines, sep = "\n")
+  }
+  try_line <- function(txt) if (nzchar(txt))
+    cat(strwrap(paste("Try:", txt), width = width, indent = 9L, exdent = 14L), sep = "\n")
+  labels <- check_collapse_labels(x)
+  for (a in names(check_assumption_labels)) {
+    g <- f[as.character(f$assumption) == a, , drop = FALSE]
+    if (!nrow(g)) next
+    gw <- worst[as.character(worst$assumption) == a, , drop = FALSE]
+    sev_a <- check_severity_levels[max(as.integer(gw$severity))]
+    cat("\n", match(a, names(check_assumption_labels)), ". ", check_assumption_labels[[a]], ": ",
+        vl[[sev_a]], "\n", sep = "")
+    gw <- gw[order(-as.integer(gw$severity)), , drop = FALSE]
+    for (ck in gw$check) {
+      gc <- g[g$check == ck, , drop = FALSE]
+      gc <- gc[order(-as.integer(gc$severity)), , drop = FALSE]
+      show <- if (all) gc else gc[gc$severity >= "note", , drop = FALSE]
+      if (!nrow(show)) next
+      done <- character()
+      for (i in seq_len(nrow(show))) {
+        r <- show[i, ]
+        sev <- as.character(r$severity)
+        same <- show[show$severity == r$severity & show$scope %in% c("relation", "review"), , drop = FALSE]
+        if (!all && r$scope %in% c("relation", "review") && nrow(same) > 3L) {
+          if (sev %in% done) next
+          done <- c(done, sev)
+          lab <- if (ck %in% names(labels)) labels[[ck]] else ck
+          emit(sev, sprintf("%s in %d %s: %s.", lab, nrow(same),
+                            if (r$scope == "relation") "relations" else "groups",
+                            chk_list(sprintf("%s (%s %s)", same$id, same$statistic,
+                                             formatC(same$value, digits = 2, format = "f")), 6L)))
+        } else {
+          emit(sev, if (sev %in% c("ok", "skipped") || is.na(r$statistic)) r$message else
+            sprintf("%s [%s = %s; threshold: %s]", r$message, r$statistic,
+                    formatC(r$value, digits = 3, format = "g"), r$threshold))
+        }
+      }
+      if (any(show$severity >= "note")) try_line(check_advice_for(ck, x))
+    }
+    if (!all) {
+      okc <- check_pass_names(g)
+      if (length(okc)) emit("ok", paste(okc, collapse = ", "))
+      skc <- g[g$severity == "skipped", , drop = FALSE]
+      if (nrow(skc)) emit("skipped", paste(unique(skc$message), collapse = " "))
+    }
+  }
+  tables <- c("tau", "tau_sensitivity", "dependence", "calibration", "coverage", "scale", "influence",
+              "founder", "trend", "labels", "duplicates", "ci", "sign", "hq")
+  tables <- tables[!vapply(x[tables], function(t) is.null(t) || (is.list(t) && !is.data.frame(t) &&
+                                                                   all(vapply(t, is.null, logical(1)))),
+                           logical(1))]
+  if (length(tables)) {
+    cat("\n")
+    line(paste0("Tables: ", paste0("x$", tables, collapse = ", "), "; summary(x) gives one row per check."))
+  }
+  invisible(x)
+}
+
+# Names for the [PASS] line of the findings g of one assumption: every check
+# with an ok finding, in order of appearance. A check that also has findings
+# with another verdict (skipped included) is qualified by the scores
+# (influence checks) or forecasters (tails) whose findings passed.
+check_pass_names <- function(g) {
+  ok <- g[g$severity == "ok", , drop = FALSE]
+  if (!nrow(ok)) return(character())
+  stat <- ifelse(is.na(ok$statistic), "", ok$statistic)
+  qual <- ifelse(startsWith(stat, "shift_se_"), sub("^shift_se_", "", stat),
+                 ifelse(ok$id %in% c("commitment", "reference"), ok$id, NA_character_))
+  vapply(unique(ok$check), function(ck) {
+    if (!any(g$check == ck & g$severity != "ok")) return(ck)
+    q <- unique(qual[ok$check == ck & !is.na(qual)])
+    if (length(q)) sprintf("%s (%s)", ck, paste(q, collapse = ", ")) else ck
+  }, character(1), USE.NAMES = FALSE)
+}
+
+# Worst severity and number of findings per (assumption, check), with the
+# advice for checks that did not pass, fitted to the check object x.
+check_worst <- function(f, x = NULL) {
+  if (!nrow(f)) return(data.frame(assumption = factor(character(), names(check_assumption_labels)),
+                                  check = character(), severity = factor(character(), check_severity_levels,
+                                                                         ordered = TRUE),
+                                  findings = integer(), verdict = character(), advice = character(),
+                                  stringsAsFactors = FALSE)[c("assumption", "check", "verdict", "severity",
+                                                              "findings", "advice")])
+  key <- paste(f$assumption, f$check, sep = "\r")
+  first <- !duplicated(key)
+  groups <- split(seq_len(nrow(f)), factor(key, levels = unique(key)))
+  out <- data.frame(assumption = f$assumption[first], check = f$check[first],
+                    severity = factor(check_severity_levels[vapply(groups, function(i) max(as.integer(f$severity[i])),
+                                                                   integer(1))],
+                                      check_severity_levels, ordered = TRUE),
+                    findings = lengths(groups, use.names = FALSE), stringsAsFactors = FALSE)
+  out$verdict <- unname(check_verdict_labels[as.character(out$severity)])
+  out$advice <- ifelse(out$severity >= "note", check_advice_for(out$check, x), "")
+  out <- out[c("assumption", "check", "verdict", "severity", "findings", "advice")]
+  out <- out[order(as.integer(out$assumption)), , drop = FALSE]
+  rownames(out) <- NULL
+  out
+}
+
+#' @rdname print.qtp_check
+#' @export
+summary.qtp_check <- function(object, ...) as.data.frame(object, what = "checks")
+
+#' @rdname print.qtp_check
+#' @export
+as.data.frame.qtp_check <- function(x, row.names = NULL, optional = FALSE, what = "flags", ...) {
+  tables <- setdiff(names(x), c("settings", "duplicates", "overlap"))
+  valid <- c("checks", tables, "duplicates", "duplicate_pairs", "overlap")
+  if (!is.character(what) || length(what) != 1L || !what %in% valid)
+    stop("what must be one of ", paste0("'", valid, "'", collapse = ", "), call. = FALSE)
+  tab <- switch(what,
+                checks = check_worst(x$flags, x),
+                duplicates = x$duplicates$links,
+                duplicate_pairs = x$duplicates$pairs,
+                overlap = if (is.null(x$overlap)) NULL else as.data.frame(x$overlap, stringsAsFactors = FALSE),
+                x[[what]])
+  if (is.null(tab))
+    stop("x$", what, " is empty: its check was skipped or not run (see x$flags)", call. = FALSE)
+  as.data.frame(tab, row.names = row.names, optional = optional)
+}

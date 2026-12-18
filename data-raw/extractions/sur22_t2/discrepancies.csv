@@ -1,0 +1,41 @@
+row,column,coder_A_value,coder_B_value,final_value,reason
+table header,cols 11-15,"AT-SN, AT-PBC, AT-PA, SN-PBC, SN-PA","r_att_sn, r_att_pbc, r_att_beh, r_sn_pbc, r_sn_beh","r_att_sn, r_att_pbc, r_att_beh, r_sn_pbc, r_sn_beh",Header naming only; values identical. Used names consistent with requested r_* columns (PA = beh).
+table rows 1 and 7,NA cells (8 cells),NA,NA,-,"Not a coder disagreement: both kept printed ""NA""; task convention is ""-"" where absent. Printed NA documented in notes column."
+pooled 1,k / N,NR,not printed,NR,Format only: Table 3 prints no k or N per cell; coder count of non-missing matrices added to notes.
+pooled 1,heterogeneity_as_printed / interval_type / p_as_printed,tau2 = .012; 95% CI; quoted note,.012 (tau2...); 95% CI (per p.2 text); p < .001,"tau2 = .012; 95% CI (unlabelled in table, per p. 2 text); p < .001",Wording only; same printed values (verified on 600-dpi crop of Table 3).
+pooled 2,k / N,NR,not printed,NR,Format only: Table 3 prints no k or N per cell; coder count of non-missing matrices added to notes.
+pooled 2,heterogeneity_as_printed / interval_type / p_as_printed,tau2 = .014; 95% CI; quoted note,.014 (tau2...); 95% CI (per p.2 text); p < .001,"tau2 = .014; 95% CI (unlabelled in table, per p. 2 text); p < .001",Wording only; same printed values (verified on 600-dpi crop of Table 3).
+pooled 3,k / N,NR,not printed,NR,Format only: Table 3 prints no k or N per cell; coder count of non-missing matrices added to notes.
+pooled 3,heterogeneity_as_printed / interval_type / p_as_printed,tau2 = .014; 95% CI; quoted note,.014 (tau2...); 95% CI (per p.2 text); p < .001,"tau2 = .014; 95% CI (unlabelled in table, per p. 2 text); p < .001",Wording only; same printed values (verified on 600-dpi crop of Table 3).
+pooled 4,k / N,NR,not printed,NR,Format only: Table 3 prints no k or N per cell; coder count of non-missing matrices added to notes.
+pooled 4,heterogeneity_as_printed / interval_type / p_as_printed,tau2 = .031; 95% CI; quoted note,.031 (tau2...); 95% CI (per p.2 text); p < .001,"tau2 = .031; 95% CI (unlabelled in table, per p. 2 text); p < .001",Wording only; same printed values (verified on 600-dpi crop of Table 3).
+pooled 5,k / N,NR,not printed,NR,Format only: Table 3 prints no k or N per cell; coder count of non-missing matrices added to notes.
+pooled 5,heterogeneity_as_printed / interval_type / p_as_printed,tau2 = 0; 95% CI; quoted note,0 (tau2...); 95% CI (per p.2 text); p < .001,"tau2 = 0; 95% CI (unlabelled in table, per p. 2 text); p < .001",Wording only; same printed values (verified on 600-dpi crop of Table 3).
+pooled 6,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 6,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 7,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 7,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 8,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 8,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 9,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 9,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 10,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 10,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 11,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 11,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 12,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 12,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 13,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 13,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 14,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 14,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 15,k,8 correlation matrices from 7 studies,not printed,8 correlation matrices from 7 studies (p. 5),"p. 5 states ""A total of 8 correlation matrices were gathered from the 7 studies"" for the OSMASEM model; A right."
+pooled 15,ci / heterogeneity / N,NR,not printed,NR,Format only; no CI or heterogeneity printed for path coefficients.
+pooled 6,page,5 (also Fig. 2a p. 4; abstract p. 1),5,5,Same primary page; secondary locations kept in table column.
+pooled 7,page,5 (also Fig. 2a p. 4; abstract p. 1),5,5,Same primary page; secondary locations kept in table column.
+pooled 8,page,5 (also Fig. 2a p. 4; abstract p. 1),5,5,Same primary page; secondary locations kept in table column.
+pooled 9,page,5 (also Fig. 2a p. 4; abstract p. 1),5,5,Same primary page; secondary locations kept in table column.
+pooled 10,page,5 (also Fig. 2a p. 4; abstract p. 1),5,5,Same primary page; secondary locations kept in table column.
+pooled 13-15,p_as_printed,* = significant (figure note prints p < .5 / p < 0.5),*,* (with note on p < .5 typo),Wording only.
+pooled 16,heterogeneity_as_printed,NR (omnibus test in notes of row 11),omnibus moderator test on paths: chi2(5) = 16.113 p = .007,"NR (omnibus moderator test on all paths: chi2(5) = 16.113, p = .007)","Same fact, placement differs; omnibus test is not a heterogeneity statistic, kept as parenthetical. Verified p. 5."
+pooled 16,page,5 (also Fig. 2b p. 4; abstract p. 1),5,5,Same.

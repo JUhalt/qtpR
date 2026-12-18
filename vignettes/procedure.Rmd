@@ -1,0 +1,568 @@
+---
+title: "A procedure for evaluating a research program"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A procedure for evaluating a research program}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+has_ggplot2 <- requireNamespace("ggplot2", quietly = TRUE)
+# Inline number formats: .051, -.051 (with a minus sign), +.051
+num <- function(x, d = 3) {
+  s <- formatC(x, digits = d, format = "f")
+  s <- sub("^(-?)0\\.", "\\1.", s)
+  sub("^-", intToUtf8(8722), s)
+}
+sgn <- function(x, d = 3) paste0(if (x > 0) "+" else "", num(x, d))
+pv <- function(p) {
+  if (is.na(p)) return("NA")
+  if (p < .001) "< .001" else paste("=", num(p, if (p < .0095) 3 else 2))
+}
+# Whole numbers up to ten as words; cap = TRUE for the start of a sentence
+words <- c("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten")
+nw <- function(n, cap = FALSE) {
+  w <- if (n >= 0 && n <= 10) words[n + 1] else as.character(n)
+  if (cap) paste0(toupper(substring(w, 1, 1)), substring(w, 2)) else w
+}
+```
+
+```{=html}
+<style>
+.concern { border-left: 4px solid #4f7cac; background: #f2f6fa; padding: .5em 1em; margin: 1.2em 0; }
+.formula { border-left: 4px solid #a6a6a6; background: #f6f6f6; padding: .5em 1em; margin: 1.2em 0; font-size: .95em; }
+</style>
+```
+
+A research program commits to numbers: attitudes should correlate about .45 with intentions, a treatment should halve a risk, a constant should take a particular value. This vignette turns qtpR into a procedure for asking whether those commitments improve. It has nine steps. Each says what to decide, what to record, which qtpR call does the work and what to report. Along the way it answers seven questions that readers and reviewers have raised about the approach, each in a box next to the step that answers it.
+
+The running example is real: eight meta-analyses of the link between intention and behavior in the theories of reasoned action and planned behavior (TRA/TPB), published between 1988 and 2011, and the primary samples they pooled. The theories state no number for this link, so the example tests **knowledge progress** (did successive summaries of the evidence learn?), not **theory progress** (did the theory's own numbers improve?). Step 8 shows how a theory's own numbers would be scored.
+
+## The idea in plain language
+
+Write down a number before the data arrive, then see how close later data come. A program progresses when its later commitments forecast new evidence better than its earlier ones did. Three rules keep this fair:
+
+1. **Score only data the commitment could not have used.** A review cannot be tested on the samples it pooled.
+2. **Compare with an honest rival.** The rival is a running meta-analysis of every sample published before each new sample. A commitment that cannot beat simply pooling the evidence added nothing to it.
+3. **Allow for precision.** A review that pools more samples is expected to forecast slightly better even if nobody learned anything new. Only a gain beyond that counts.
+
+| Step | Question | qtpR |
+|---|---|---|
+| 1. State the question | Knowledge or theory progress? Which numbers are commitments? | `qtp_reviews()`, `qtp()`, `qtp_compare()` |
+| 2. Date the commitments | When was each number fixed, and how uncertain was it? | reviews sheet |
+| 3. Assemble the data | Which samples exist, and which did each review pool? | `qtp_template()`, `qtp_reviews()` |
+| 4. Check assumptions | Which warnings threaten the claim? | `qtp_check()` |
+| 5. Score | How accurate was each commitment? | `summary()` |
+| 6. Test progress | Did later commitments forecast better, beyond their precision? | `qtp_progress()` |
+| 7. Rule out rivals | Could measures, samples or methods explain it instead? | `by =`, `qtp_decompose()`, refits |
+| 8. Revisions | Did a revised value improve on its predecessor? | `qtp_compare()`, `qtp_versions()` |
+| 9. Report | What must a reader see? | checklist |
+
+| Concern | Answered in |
+|---|---|
+| 1. The framework is inaccessible or too statistical | this section, and every step |
+| 2. The premise is not justified | Step 1 |
+| 3. Changes in estimates may reflect measurement, methods or publication | Steps 4 and 7 |
+| 4. Successive meta-analyses share primary studies | Steps 3 and 6 |
+| 5. What counts as a starting point, and when it starts | Step 2 |
+| 6. Does it apply beyond psychology? | Step 1 |
+| 7. Has it been validated? | Step 6 |
+
+::: {.concern}
+**Concern 1. The framework is inaccessible and too statistical.**
+
+**Answer.** The procedure asks nine plain questions in order. Each step names one decision, one record to keep and one function call, and the core idea needs no formula: fix a number, wait, and compare it with what was learned meanwhile. Formulas appear only in gray notes like the one in Step 1, which can be skipped. The derivations are in the help pages (`?qtp_reviews`, `?qtp_progress`, `?qtp_check`).
+:::
+
+## Step 1. State the question and the commitment type
+
+- **Decide:** the relation (one quantity, in one population and design family), the question (knowledge or theory progress) and which numbers count as commitments.
+- **Record:** a definition of the relation, its analysis scale, and the claim each commitment type can support.
+- **Run:** `qtp_reviews()` for primary samples and reviews (this vignette); `qtp()` for effect-level rows with a commitment per row (`vignette("getting-started", package = "qtpR")`); `qtp_compare()` for a revision against its predecessor.
+- **Report:** the question in one sentence, and which commitments were scored.
+
+The type of commitment decides what a good score means:
+
+| Commitment | Example | A good score supports the claim that |
+|---|---|---|
+| Theory-derived value | a model implies r = .30 | the theory specified the magnitude |
+| Historical benchmark | the first meta-analysis of the relation | the early estimate generalized to later samples |
+| Review checkpoint | each meta-analysis, at its date | the evidence summarized at that date anticipated later samples |
+| Dated revision | a value revised in a later publication | the revision improved on its predecessor |
+
+**Example.** Relation: the correlation between a measure of intention (behavioral intention or expectation) and later behavior, analyzed on the Fisher z scale. Question: did successive meta-analyses forecast later primary samples better than earlier ones did, and better than pooling every earlier sample? The commitments are review checkpoints, so the claim is about knowledge progress.
+
+::: {.concern}
+**Concern 2. The premise is not justified. Why should the accuracy of dated quantitative commitments measure progress, and why not the strength of evidence against an effect of zero?**
+
+**Answer.** Lakatos called a program progressive when its predictions of new facts are later borne out, and Meehl argued that a theory earns credit only for risky predictions: numbers that would be embarrassing if wrong. Scoring a dated number on data it could not have used measures exactly that. Evidence against zero does not. Witte (2025) himself counts rising TQ as only one of five criteria, next to how close predicted effects come to observed ones. On its own, it grows for almost any commitment of the right sign, grows with the number of studies published, and gives more credit to an observation that overshoots the commitment than to one that hits it (below). In the simulation study in `studies/sim1-trajectory-labels` (256,000 simulated programs), a rule based on cumulative evidence against zero labeled 61% of programs whose predictions worsened "consistently progressive", while a rule based on prediction error in fresh samples recognized 82% of them.
+:::
+
+A commitment of .30 meets one observation of .30 and one of .60:
+
+```{r premise}
+library(qtpR)
+qtp_hq(estimate = c(.30, .60), se = .05, delta = .30)[c("signed_scaled", "absolute_error")]
+qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)[c("z", "crps", "covered_95")]
+```
+
+```{r premise-numbers, include = FALSE}
+hq <- qtp_hq(estimate = c(.30, .60), se = .05, delta = .30)$signed_scaled
+crps <- qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)$crps
+```
+
+Evidence against zero (`signed_scaled`, the variance-scaled signed HQ) is `r nw(round(hq[2] / hq[1]))` times larger for the miss than for the hit. The accuracy scores rank them the right way round: the continuous ranked probability score (CRPS, lower is better) is `r num(crps[1])` for the hit and `r num(crps[2])` for the miss, and only the hit lies inside the 95% predictive interval.
+
+::: {.formula}
+**Formula.** Outside its inconclusive zone, the variance-scaled evidence against zero of an observation y for a commitment δ is y²/2 − (y − δ)²/2: half the reduction in squared error relative to a forecaster that always says zero. It is skill against a forecaster nobody would use.
+:::
+
+::: {.concern}
+**Concern 6. Does this only work in psychology?**
+
+**Answer.** No. The procedure needs a quantity stated as a number, dated estimates of it with standard errors, and a scale on which errors are roughly normal (Fisher z for correlations, logs for ratios and risks). Effect sizes, rates, risks, elasticities and physical constants all qualify. The field guide in `?qtp_reviews` says what to enter for random-effects, Hunter–Schmidt and Bayesian meta-analyses, Particle Data Group averages and CODATA recommended values.
+:::
+
+## Step 2. Date each commitment and record its uncertainty
+
+- **Decide:** when each number was fixed, and how uncertain it was when stated.
+- **Record:** for each review, its publication year (`year`), the last year it searched (`cutoff_year`), and its pooled estimate, standard error (`se`) and between-sample standard deviation (`tau`) on the analysis scale; for a theory value, the year it was first stated and its stated uncertainty (0 for an exact value). Note where each date and value comes from.
+- **Run:** nothing yet; this is the reviews sheet (`qtp_template(type = "reviews")`).
+- **Report:** the table of commitments with their dates, values, uncertainties and sources.
+
+The dating rule: **a commitment may only be tested on data it could not have used.** For a review that means samples published after its cutoff year that it did not pool, and not other samples from the papers it pooled.
+
+```{r reviews}
+ex <- function(f) system.file("extdata", f, package = "qtpR")
+reviews <- read.csv(ex("tpb-ib-reviews.csv"))
+cbind(reviews[c("review_id", "year", "cutoff_year", "estimate", "se", "tau", "k")],
+      r = round(tanh(reviews$estimate), 2))
+```
+
+```{r reviews-numbers, include = FALSE}
+r_range <- round(tanh(range(reviews$estimate)), 2)
+```
+
+The estimates are on the Fisher z scale; `tanh()` turns them back into correlations of `r num(r_range[1], 2)` to `r num(r_range[2], 2)`. None of the eight reviews prints a standard error. The SEs and taus here were derived from what each review does print, and three of the SEs are approximate. One review (Notani, 1998) is entered as a fixed-effect mean with a blank tau, because it prints nothing that measures the spread of its studies (`derivations.md` in `system.file("extdata", "tpb-ib", package = "qtpR")`, which also documents the sources, coding rules and known problems of the example). Four reviews state when their search ended; for the other four the cutoff is the year of the latest included study.
+
+When a commitment forecasts a new sample, qtpR adds the sample's own sampling error and the heterogeneity between samples to the commitment's stated uncertainty. A commitment is therefore not penalized for variation between samples that no commitment could remove.
+
+::: {.formula}
+**Formula.** A commitment δ with uncertainty u forecasts a new sample with standard error s as a normal distribution with mean δ and variance s² + u² + τ², where τ is the between-sample standard deviation. For a published review, u also carries the heterogeneity its own weights hold (`?qtp_reviews`, section Commitments).
+:::
+
+::: {.concern}
+**Concern 5. What counts as a starting point, and when does a commitment start?**
+
+**Answer.** Any number fixed at a known date. A theory-derived value tests the theory. The first meta-analysis of a relation is a historical benchmark: it tests how well the early estimate generalized, not what the theory predicted. Each later review is a checkpoint of what the evidence said at its date, and a dated revision is compared with its predecessor. Each supports a different claim (Step 1), so name the one you make. The dating rule is the same for all: a commitment is scored only on samples published after it was fixed, never on the samples it pooled or on other samples from their papers. Samples a review missed before its cutoff are not tests either, because leaving them out may have depended on their results.
+:::
+
+## Step 3. Assemble the samples and reviews
+
+- **Decide:** what counts as a sample (an independent group of participants), which relation each effect belongs to, which samples each review pooled, and which features of the samples could change over time (measures, designs, populations, publication status).
+- **Record:** three sheets. Samples: one row per sample, with its paper, the year of its first report, its estimate and SE on the analysis scale, the reviews that pooled it (`pooled_in`) and the features as moderator columns. Reviews: from Step 2. Membership: one row per review and sample or paper, coded from each review's table of included studies, where `pooled_in` is not enough.
+- **Run:** `qtp_template(type = "samples")`, `qtp_template(type = "reviews")` and `qtp_template(type = "membership")` give blank sheets; `qtp_reviews()` fits.
+- **Report:** the numbers of samples, papers and years, how they were coded, the source and coverage of each review's membership, and the issues the fit raised.
+
+```{r templates}
+names(qtp_template(type = "samples"))
+names(qtp_template(type = "membership"))
+```
+
+Give a path, as in `qtp_template("samples.csv", type = "samples")`, to write a sheet to fill in; read it back with `qtp_read(path, type = "samples")`. `qtp_fisher_z()` converts correlations and `qtp_se_from_ci()` turns confidence intervals into SEs.
+
+In the example, two coders transcribed the per-study tables of seven reviews independently. Three of the eight checkpoints print per-study tables, so their membership is in `pooled_in`. The other five print only reference lists, so their membership is coded by paper in the membership sheet. Two moderators are added: `sample_set` separates samples from the broad TRA/TPB reviews from those of four domain-specific reviews (condom use, screening, organic food, physical activity with disability), and `measure` records whether intention was measured as a behavioral intention (BI) or a behavioral expectation (BE); samples whose reviews did not code the measure, or that mixed both, form a third stratum, `other`.
+
+```{r samples}
+samples <- read.csv(ex("tpb-ib-samples.csv"))
+members <- read.csv(ex("tpb-ib-membership.csv"))
+samples$sample_set <- ifelse(grepl("broad_TRA", samples$source_set), "broad", "domain")
+samples$measure <- ifelse(samples$intention_measure %in% c("BI", "BE"),
+                          samples$intention_measure, "other")
+head(samples[c("sample_id", "paper_id", "year", "estimate", "se", "pooled_in", "sample_set",
+               "measure")], 4)
+head(members[c("review_id", "sample_id", "paper_id")], 3)
+```
+
+```{r fit}
+fit <- suppressWarnings(qtp_reviews(samples, reviews, membership = members,
+                                    moderators = c("sample_set", "measure")))
+fit
+```
+
+```{r fit-numbers, include = FALSE}
+n_samples <- nrow(samples)
+n_papers <- length(unique(samples$paper_id))
+yrs <- range(samples$year)
+n_scored <- sum(fit$rows$included)
+n_scored_papers <- length(unique(fit$rows$paper_id[fit$rows$included]))
+n_scored_samples <- length(unique(fit$rows$sample_id[fit$rows$included]))
+shared_sk <- with(fit$membership, length(intersect(sample_id[review_id == "Sheppard1988"],
+                                                    sample_id[review_id == "KimHunter1993b"])))
+```
+
+The data hold `r n_samples` samples from `r n_papers` papers (`r yrs[1]`–`r yrs[2]`). Each review is scored on the samples published after its cutoff year that it did not pool: `r n_scored` review–sample pairs, made up of `r n_scored_samples` samples from `r n_scored_papers` papers. The fit is wrapped in `suppressWarnings()` here only to keep the page short. In your own analysis, read the warning; `fit$issues` keeps it:
+
+```{r issues}
+writeLines(strwrap(fit$issues, width = 90, exdent = 2))
+```
+
+Each issue needs a decision, and the decision belongs in the report:
+
+- **Paper-level membership.** A review that lists a paper is taken to have pooled every sample of that paper. That is the conservative choice: none of them can be scored as a forecast of that review.
+- **Partial coverage.** Five reviews have only some of their members in the data, because only samples printed in the seven per-study tables were transcribed. The members in the data stand in for all of them, and most of the "missed" samples lie outside those reviews' scope.
+- **Published against recomputed.** Three reviews' published values lie far from a random-effects pool of their members. They pooled observed correlations weighted by sample size (Hunter–Schmidt), which gives small samples with high correlations less weight than a random-effects pool on the z scale. Step 7 measures what this choice did to their forecasts.
+
+`qtp_diagnostics()` shows each review's coverage and how its samples were classified:
+
+```{r membership, R.options = list(width = 100)}
+diag <- qtp_diagnostics(fit)
+diag[c("review_id", "k", "members_in_data", "n_pooled", "n_missed", "n_after_cutoff",
+       "n_after_review", "scored")]
+```
+
+`qtp_membership(fit)` gives the same classification sample by sample: pooled (`P`), same paper as a member (`S`), missed (`M`), cutoff year (`C`), after the cutoff (`A`) or after the review (`R`), with `*` marking the scored samples.
+
+::: {.concern}
+**Concern 4. Successive meta-analyses pool many of the same primary studies. Comparing their pooled estimates counts those studies again and again.**
+
+**Answer.** The procedure works with the primary samples, not the pooled estimates. Every sample enters once, whichever reviews pooled it; a review is scored only on samples it did not pool; heterogeneity is estimated from the samples, not from the spread of the reviews; and standard errors are clustered by paper. When two reviews' estimates are compared directly (Step 6, answer 4), the test allows for the samples they share. Here Sheppard et al. (1988) and Kim and Hunter (1993) share `r shared_sk` samples.
+:::
+
+If you have only the reviews' pooled estimates, `qtp()` can score them as effect-level rows (`vignette("getting-started", package = "qtpR")`), but overlap then cannot be handled.
+
+## Step 4. Check the assumptions
+
+- **Decide:** before looking at the scores, which findings would stop the analysis (errors in the data) and which are findings in their own right (for example, poorly calibrated commitments).
+- **Record:** the verdict for each assumption, and what you did about each FAIL and WARN.
+- **Run:** `qtp_check(fit)`; `print(chk, detail = TRUE)` for each test and its advice; `summary(chk)` for one row per check.
+- **Report:** the overview, and for each FAIL and WARN the action taken or the reason it does not matter.
+
+```{r check}
+chk <- qtp_check(fit, B = 100, seed = 1)
+chk
+```
+
+`B = 100` keeps this page fast; use the default `B = 1000` for a report. The verdicts mean, and ask for, the following:
+
+| Verdict | Meaning | What to do |
+|---|---|---|
+| FAIL | An assumption is likely violated in a way that changes a headline number or its meaning | Fix the data or the model before reporting. If the check is about the commitments themselves (their calibration), it is a result: report it, and do not drop rows to make it pass |
+| WARN | A possible problem that affects a reported number or its uncertainty | Report a sensitivity analysis (Step 7), or say why it does not matter |
+| NOTE | Passed, with a caveat | Read the caveat; mention it if it bears on the claim |
+| PASS | No problem found | Report that the check was run |
+| N/A | The check could not be run on this fit | Say which checks were not run, and why |
+
+The checks that did not pass, with the advice for each:
+
+```{r check-todo}
+todo <- summary(chk)
+todo <- todo[todo$verdict %in% c("FAIL", "WARN"), c("assumption", "check", "verdict", "advice")]
+knitr::kable(todo, row.names = FALSE)
+```
+
+`print(chk, detail = TRUE)` shows the test behind every verdict, with a line starting `Try:` that says what to do next:
+
+```{r check-detail, eval = FALSE}
+print(chk, detail = TRUE)
+```
+
+Its section on calibration reads:
+
+```{r check-detail-calibration, echo = FALSE, R.options = list(width = 90)}
+detail <- capture.output(print(chk, detail = TRUE))
+from <- grep("^4\\. ", detail)[1]
+to <- grep("^5\\. ", detail)[1] - 1L
+if (is.na(from) || is.na(to) || to < from) {
+  from <- 1L
+  to <- length(detail)
+}
+writeLines(detail[from:to])
+```
+
+```{r check-numbers, include = FALSE}
+sm <- summary(chk)
+verdict <- function(check) sm$verdict[sm$check == check][1]
+cal <- chk$calibration
+p_pit <- cal$src_ad_p_median[cal$forecaster == "commitment"]
+p_ref <- cal$src_ad_p_median[cal$forecaster == "reference"]
+z_pit <- cal$mean_z[cal$forecaster == "commitment"]
+narrow <- chk$coverage[chk$coverage$forecaster == "commitment" &
+                         chk$coverage$verdict == "too narrow", ]
+dep <- chk$dependence[chk$dependence$score == "z", ]
+tr <- chk$trend
+th <- qtp_check_thresholds()
+```
+
+How to read the example:
+
+- **Calibration (`pit_commitment`: `r verdict("pit_commitment")`).** With one sample per paper, the median Anderson–Darling p-value is `r num(p_pit)`; the thresholds are `r num(th$pit_warning, 2)` for WARN and `r num(th$pit_serious, 2)` for FAIL. Later samples fall below the reviews' forecasts more often than chance allows (mean z `r num(z_pit, 2)`), and for `r nw(nrow(narrow))` reviews the central 50% interval holds only `r num(min(narrow$cov50), 2)`–`r num(max(narrow$cov50), 2)` of the later samples, where half should fall. The running meta-analysis fits worse still (median p `r pv(p_ref)`; its check is a model check, so its verdict stops at WARN), so part of the problem is the model both forecasters share: normal errors with one tau. Whatever the verdict, this is a finding about the commitments, not a data error, so no rows are dropped. Report it; lead with skill, a difference between two forecasters scored under the same model, which the shared misfit affects less; and check in Step 7 that the conclusions survive another tau. `r if (p_pit > th$pit_serious / 3 && p_pit < th$pit_serious * 3) "The p-value lies near the boundary between WARN and FAIL, and with \x60B = 100\x60 it is itself noisy." else "With \x60B = 100\x60 the p-value is itself noisy."`
+- **Dependence (`icc_z`: `r verdict("icc_z")`).** Samples from one paper are strongly correlated (design effect `r num(dep$deff, 1)` for z), so the `r dep$n` scored pairs carry the information of about `r round(dep$n_eff)` independent rows. Mean z and coverage over all rows are optimistic; the cluster-robust SEs in `chk$dependence`, and the tests of Step 6, which simulate paper effects, allow for this.
+- **Comparability (`trend`: `r verdict("trend")`).** The sample estimates fall by `r num(-tr$trend_per_decade)` (z) per decade (p `r pv(tr$trend_p)`), and both forecasters assume a stable target. This is the first sign of the rival explanations of Step 7. The small-study check (`pet`: `r verdict("pet")`) finds no relation between estimates and their SEs (p `r pv(tr$pet_p)`). The effect-type check gives a NOTE because the data have no `effect_type` column: every value here is an observed (uncorrected) correlation, and the reviews' artifact-corrected values were not used.
+
+## Step 5. Score each commitment
+
+- **Decide:** nothing new; the scoring follows from Steps 1–3.
+- **Record:** the scores per review, and over all reviews.
+- **Run:** `summary(fit)`; `plot(fit)` shows the samples, the reviews and their cutoffs.
+- **Report:** per review, the number of later samples and papers, the CRPS, the 95% coverage, the mean z, and the skill with its SE and its precision-only expectation.
+
+```{r score, R.options = list(width = 120)}
+s <- summary(fit)
+s
+```
+
+```{r score-numbers, include = FALSE}
+s_all <- s[is.na(s$review_id), ]
+rs <- function(id, col) s[which(s$review_id == id), col]
+```
+
+The columns, in plain words:
+
+- **CRPS:** the average distance between the forecast distribution and the observed sample, in units of the effect (here z). Lower is better; for a forecast with no uncertainty it equals the absolute error.
+- **log:** the log score. Higher is better; it punishes confident misses more than the CRPS does.
+- **cover95:** the share of later samples inside the 95% predictive interval; about .95 if the stated uncertainty is right.
+- **mean_z:** the average standardized error. Negative means the forecasts were too high.
+- **skill CRPS (SE):** how much better the review forecast than the running meta-analysis of all samples published before each new sample. Positive favors the review. The SE is clustered by paper and takes the published values as fixed.
+- **expected:** the skill the difference in precision alone would give if the effect were stable.
+
+Over all `r s_all$skill_n` review–sample pairs, the reviews forecast new samples about as well as pooling everything available (skill `r sgn(s_all$skill_crps)`, SE `r num(s_all$skill_crps_se)`; expected `r sgn(s_all$expected_skill_crps)`). Their 95% intervals held `r num(s_all$coverage_95, 2)` of later samples, but their forecasts were too high on average (mean z `r num(s_all$mean_z, 2)`). The spread between reviews is large: Kim and Hunter (1993) beat the running meta-analysis by `r num(rs("KimHunter1993b", "skill_crps"))` per sample, and Van den Putte (1993), whose estimate was the highest, trailed it by `r num(-rs("VanDenPutte1993", "skill_crps"))`. McEachan et al. (2011) has only `r rs("McEachan2011", "accuracy_n")` later samples from `r rs("McEachan2011", "scored_sources")` papers, too few to judge.
+
+```{r score-plot, eval = has_ggplot2, fig.width = 7, fig.height = 4.5, fig.alt = "Intention-behavior sample estimates on the Fisher z scale by year, with each review's pooled value drawn from its publication year on and dashed lines at the cutoff years."}
+plot(fit)
+```
+
+## Step 6. Test for progress
+
+- **Decide:** which reviews to pair (by default each with its immediate predecessor), and how many simulation draws to use (the default 2,000 for a report).
+- **Record:** the seed and the number of draws, so the result can be reproduced.
+- **Run:** `qtp_progress(fit)`; `plot()` on its result.
+- **Report:** for each pair, the common samples and papers and the four answers; the test pooled over pairs; each review against the running meta-analysis.
+
+For each pair of successive reviews, `qtp_progress()` takes the samples that neither could have pooled and answers four questions:
+
+1. **Did the later review forecast these samples better, taking both published values as given?** This is about these two numbers and these samples only.
+2. **How much better should it be from its greater precision alone?** A review that pools more samples is expected to win slightly even if nothing was learned.
+3. **Is the gain larger than precision explains?** This is the test of learning, the stable-effect test. It simulates the whole program many times in a world where the effect never changed: every sample is drawn again, every review is pooled again from its simulated members (so the samples that reviews share stay shared), and the running meta-analysis is recomputed. The p-value says how often a gain as far from the expected one arises in that world.
+4. **Did the pooled estimate itself move?** This compares the two estimates and allows for the samples they share.
+
+```{r progress}
+progress <- qtp_progress(fit, draws = 200, seed = 1)
+progress
+```
+
+```{r progress-numbers, include = FALSE}
+pp <- function(a, col) progress$pairs[which(progress$pairs$review_a == a), col]
+rel <- progress$relations
+n_stable <- sum(progress$reviews$p_stable_crps < .05, na.rm = TRUE)
+```
+
+This page uses 200 draws to stay fast, so the smallest possible p-value is 2/201 ≈ .01 and each p-value carries a Monte Carlo SE (printed); use the default `draws = 2000` for a report. What the example shows:
+
+- **One review overshot, and the next corrected it.** On the `r pp("KimHunter1993b", "n")` samples that neither could have pooled, Van den Putte (1993) forecast worse than Kim and Hunter (1993) by `r num(-pp("KimHunter1993b", "crps_gain"))` CRPS per sample, far beyond precision (stable-effect p `r pv(pp("KimHunter1993b", "p_stable_crps"))`). Its estimate was `r num(pp("KimHunter1993b", "change"), 2)` higher on the z scale (z = `r num(pp("KimHunter1993b", "change_z"), 2)`, allowing for an overlap correlation of `r num(pp("KimHunter1993b", "overlap_cor"), 2)`). Randall and Wolff (1994) moved back and gained `r num(pp("VanDenPutte1993", "crps_gain"))`.
+- **No net learning about the magnitude.** Pooled over the `r nw(rel$pairs)` pairs, the later review gained `r sgn(rel$crps_gain, 4)` CRPS per sample (SE `r num(rel$crps_gain_se, 4)`), against `r sgn(rel$expected_crps_gain, 4)` expected from precision (stable-effect p `r pv(rel$p_stable_crps)`). Successive reviews did not forecast new samples better than their predecessors.
+- **Individual reviews do not behave like estimates of a stable effect.** `r nw(n_stable, cap = TRUE)` of the `r nw(nrow(progress$reviews))` reviews beat or trail the running meta-analysis by more than precision explains (stable-effect p < .05), in both directions. The stable-effect model does not describe the individual reviews well, in line with the downward trend found in Step 4 and the differences in how reviews pooled (Step 7).
+
+```{r progress-plot, eval = has_ggplot2, fig.width = 7, fig.height = 4, fig.alt = "Gain of the later review in each pair of successive intention-behavior reviews, with conditional intervals and the gains expected from precision alone."}
+plot(progress)
+```
+
+::: {.formula}
+**Formula.** With predictive variances P_a and P_b of the two reviews for a sample (s² + u² + τ², Step 2), the gain expected from precision alone is the mean over the common samples of (√P_a − √P_b)/√π, which is what two calibrated forecasters of a stable effect would show. The stable-effect p-value is two-sided, min(1, 2 min((1 + #{T\* ≥ T})/(D + 1), (1 + #{T\* ≤ T})/(D + 1))) for D draws, so it is at least 2/(D + 1). The change test divides the change by √(U_a + U_b − 2C_ab), where C_ab is the covariance the shared samples create. Details: `?qtp_progress`.
+:::
+
+::: {.concern}
+**Concern 7. Has the procedure been validated?**
+
+**Answer.** At three levels, with code in the source repository (<https://github.com/JUhalt/qtpR>):
+
+- **Arithmetic.** The scores are standard proper scoring rules, and the unit tests check them against closed forms and numerical integration. The legacy evidence-against-zero scores reproduce the original analysis scripts to 1e-10.
+- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect.
+- **The premise.** `studies/sim1-trajectory-labels` simulated 256,000 programs in 256 conditions and showed that cumulative evidence against zero cannot tell improving from worsening programs, while prediction error in fresh samples can (Step 1). `studies/sim2-validation` (Studies 2a–2c, with a dated protocol amendment) asks which mechanisms make evidence against zero "mature" while accuracy stays constant, which rules recover generatively defined classes of programs, and what the error rates of revision tests are when checkpoints share samples. Its README gives the status of the confirmatory run.
+:::
+
+## Step 7. Rule out rival explanations
+
+- **Decide:** what other than learning could produce a gain or a loss: a change in the samples (populations, domains, measures, designs), in how reviews pooled (estimator, corrections, metric), in which samples they selected, in publication practice, or in this evaluation's own choices (holdout, tau, dates).
+- **Record:** the moderators (Step 3), and each sensitivity analysis you ran, including those that change the conclusion.
+- **Run:** `qtp_progress(fit, by = )` for strata; `qtp_decompose()`; refits with other settings; the trend, effect-type and small-study checks of `qtp_check()` (Step 4).
+- **Report:** the strata, the decomposition, and a table of sensitivity analyses.
+
+::: {.concern}
+**Concern 3. A change in meta-analytic estimates may reflect changes in measurement, methods or publication rather than in theory or knowledge.**
+
+**Answer.** The procedure separates these explanations instead of assuming them away. Features that could change are recorded as moderators (Step 3). `qtp_check()` tests for trends over time, mixed effect types (observed, corrected, partial) and small-study patterns (Step 4). Strata show whether a gain appears in every kind of sample, which points to the reviews or the effect, or only in new kinds of samples, which points to composition. `qtp_decompose()` splits each review's skill into how it pooled (analysis), which samples it included (selection) and what was published after it (recency). Refits show whether the conclusions depend on the evaluation's own choices. What survives all of these is a statement about forecasting; it still says nothing about why the reviews' values changed.
+:::
+
+**Strata.** Every sample after 1992 comes from a domain-specific review, so the later reviews are scored on a narrower set of behaviors than the early ones. Only the first two pairs are scored on both sample sets; the first five pairs are scored in all three measure strata (BI, BE, and `other`, which holds the uncoded and mixed samples); the later pairs have one stratum each and are not shown:
+
+```{r strata, R.options = list(width = 100)}
+cols <- c("review_a", "review_b", "stratum", "n", "clusters", "crps_gain", "crps_gain_se",
+          "expected_crps_gain")
+by_set <- qtp_progress(fit, by = "sample_set", draws = 0)$strata
+by_measure <- qtp_progress(fit, by = "measure", draws = 0)$strata
+print(by_set[by_set$review_a %in% c("Sheppard1988", "KimHunter1993b"), cols], digits = 3)
+several <- ave(seq_len(nrow(by_measure)), by_measure$review_a, by_measure$review_b,
+                 FUN = length) > 1
+print(by_measure[several, cols], digits = 3)
+```
+
+```{r strata-numbers, include = FALSE}
+g <- function(tab, a, st, col = "crps_gain") tab[[col]][tab$review_a == a & tab$stratum == st]
+n_be5 <- g(by_measure, "OuelletteWood1998", "BE", "n")
+n_bi5 <- g(by_measure, "OuelletteWood1998", "BI", "n")
+```
+
+In the first four pairs the gains have the same sign in every stratum, and in the first three a similar size: Van den Putte's loss is `r num(-g(by_set, "KimHunter1993b", "broad"))` in broad samples and `r num(-g(by_set, "KimHunter1993b", "domain"))` in domain samples, and `r num(-g(by_measure, "KimHunter1993b", "BI"))` and `r num(-g(by_measure, "KimHunter1993b", "BE"))` for intention and expectation measures. In these pairs the swings come from the reviews' values, not from a change in the kind of samples or measures. In the fifth pair (Ouellette & Wood to Notani) the signs differ across measures (`r sgn(g(by_measure, "OuelletteWood1998", "BE"))` for expectations, `r sgn(g(by_measure, "OuelletteWood1998", "BI"))` for intentions), but those strata hold only `r n_be5` and `r n_bi5` samples, too few to point either way. Gains confined to a new kind of sample would have pointed to composition instead. Strata are descriptive: they have no stable-effect test, and with few papers per stratum their SEs are rough.
+
+**Decomposition.** `qtp_decompose()` splits the skill of each review against the running meta-analysis into three parts that add up exactly:
+
+```{r decompose, R.options = list(width = 100)}
+dec <- qtp_decompose(fit, "program")
+dec
+```
+
+```{r decompose-numbers, include = FALSE}
+dc <- function(comp, col = "crps") dec[dec$component == comp, col]
+per_review <- qtp_decompose(fit)
+hs <- per_review$crps[per_review$component == "analysis" &
+                        per_review$group %in% c("Sheppard1988", "KimHunter1993b",
+                                                "RandallWolff1994")]
+```
+
+- **Analysis** (`r sgn(dc("analysis"))`, SE `r num(dc("analysis", "crps_se"))`): the published values forecast better than random-effects pools of the same members. It comes from the three reviews with per-study tables (`r sgn(min(hs))` to `r sgn(max(hs))` each): this is the method difference flagged in Step 3, where pooling observed correlations by sample size gave better forecasts than a random-effects pool of the same samples on the z scale. For the other five reviews, this part also carries the members missing from the data.
+- **Selection** (`r sgn(dc("selection"))`, SE `r num(dc("selection", "crps_se"))`): which of the available samples the reviews included made little difference.
+- **Recency** (`r sgn(dc("recency"))`, SE `r num(dc("recency", "crps_se"))`): samples published from the reviews' cutoff years on carried information the reviews lacked, in line with the downward trend of Step 4.
+
+`qtp_decompose(fit)` gives the same split per review, and `qtp_decompose(fit, "sample_set")` per stratum.
+
+**Publication.** Only `r sum(!samples$published)` of the `r n_samples` samples are unpublished, too few for a stratum; the small-study check of Step 4 is the available evidence here.
+
+**Sensitivity.** Each refit changes one choice of the evaluation:
+
+```{r sensitivity}
+refit <- function(..., rv = reviews, sm = samples) {
+  suppressWarnings(qtp_reviews(sm, rv, membership = members, ...))
+}
+shift <- function(years) {
+  rv <- reviews
+  rv$cutoff_year <- pmin(rv$cutoff_year + years, rv$year)
+  rv
+}
+settings <- list(
+  "default" = fit,
+  "score after the review only" = refit(holdout = "after_review"),
+  "prequential tau" = refit(tau = "prequential"),
+  "paper_cor = 0" = refit(paper_cor = 0),
+  "paper_cor = 1" = refit(paper_cor = 1),
+  "recomputed commitments" = refit(commitment = "recomputed"),
+  "cutoffs one year earlier" = refit(rv = shift(-1)),
+  "cutoffs one year later" = refit(rv = shift(1)),
+  "broad samples only" = refit(sm = samples[samples$sample_set == "broad", ])
+)
+sens <- do.call(rbind, lapply(settings, function(f) {
+  a <- qtp_aggregate(f, by = "program")
+  pr <- qtp_progress(f, draws = 200, seed = 1)
+  p <- pr$relations
+  data.frame(scored = a$skill_n, skill = a$skill_crps, skill_se = a$skill_crps_se,
+             pairs = sum(pr$pairs$block == "reviews" & pr$pairs$n > 0),
+             pooled_gain = p$crps_gain, gain_se = p$crps_gain_se, p_stable = p$p_stable_crps)
+}))
+print(sens, digits = 2)
+```
+
+```{r sensitivity-numbers, include = FALSE}
+others <- sens[!rownames(sens) %in% c("recomputed commitments", "broad samples only"), ]
+learned <- any(others$pooled_gain > 0 & others$p_stable < .05)
+rec <- sens["recomputed commitments", ]
+broad <- sens["broad samples only", ]
+fb <- settings[["broad samples only"]]
+broad_years <- range(fb$rows$year[fb$rows$included])
+broad_reviews <- unique(fb$rows$review_id[fb$rows$included])
+```
+
+Under every choice of holdout, tau, within-paper correlation and cutoff year, the answer stays the same: mean skill lies between `r sgn(min(others$skill))` and `r sgn(max(others$skill))`, and `r if (learned) "at least one setting shows successive reviews gaining beyond precision (see the table)" else "no setting shows successive reviews gaining beyond precision"`. Two rows ask a different question and give a different answer. Both belong in the report, with their reason:
+
+- **Recomputed commitments** score a random-effects pool of each review's members in the data instead of its published value. These pools forecast worse (skill `r sgn(rec$skill)`), as the analysis part above implies. They also start further from the later samples and move towards them, so successive pools gain beyond precision (`r sgn(rec$pooled_gain)`, stable-effect p `r pv(rec$p_stable)`). For five reviews they rest on a fraction of the members (Step 3), so they say how the reviews' selections moved, not how their published values did.
+- **Broad samples only** leaves `r broad$scored` scored pairs, published `r broad_years[1]`–`r broad_years[2]` and scored against only the `r nw(length(broad_reviews))` earliest reviews. Its pooled gain (`r sgn(broad$pooled_gain)`, p `r pv(broad$p_stable)`) is negative because one of its `r nw(broad$pairs)` pairs is Van den Putte's overshoot.
+
+## Step 8. Score theory revisions
+
+- **Decide:** which values the theory, or each version of it, committed to, and when.
+- **Record:** each value with its date, its stated uncertainty and its source; for theory versions, a `theory_version` column.
+- **Run:** a `kind = "theory"` row in the reviews sheet, then `qtp_progress()`; `qtp_compare()` for two fixed values on any set of observations; `qtp_versions()` for whole theory versions.
+- **Report:** both values and their dates, the common samples published after both, the gain, its SE and the gain expected from precision.
+
+A revision earns credit only on samples published after it. A revision that moves its value to where earlier data already lie has accommodated them; in Lakatos's terms that is not progress until new data bear it out.
+
+The TPB states no number for intention → behavior, so this step uses **two invented values** to show the mechanics. `Hypo1990` says r = .50, and `Hypo2000` revises it to r = .40, each with an uncertainty of .05 on the z scale. They are not claims about the TPB.
+
+```{r theory}
+theory <- data.frame(review_id = c("Hypo1990", "Hypo2000"), relation = "Int_to_Beh",
+                     year = c(1990, 2000), cutoff_year = c(1990, 2000),
+                     estimate = atanh(c(.50, .40)), se = .05, kind = "theory")
+fit_t <- suppressWarnings(qtp_reviews(samples, merge(reviews, theory, all = TRUE),
+                                      membership = members))
+prog_t <- qtp_progress(fit_t, draws = 200, seed = 1)
+prog_t$pairs[prog_t$pairs$block == "theory",
+             c("review_a", "review_b", "n", "clusters", "crps_gain", "crps_gain_se",
+               "expected_crps_gain", "p_stable_crps")]
+```
+
+Theory values form their own block, so they never break the chain of reviews. Each theory value is also paired with every review (block `theory_vs_review`, positive gains favoring the theory value). `qtp_compare()` scores two fixed values on any observations; here, the samples published after 2000, with the relation's tau:
+
+```{r compare}
+later <- samples[samples$year > 2000, ]
+cmp <- qtp_compare(estimate = later$estimate, se = later$se,
+                   predecessor = atanh(.50), revised = atanh(.40),
+                   predecessor_se = .05, revised_se = .05,
+                   tau = fit$tau_gen[["Int_to_Beh"]], cluster = later$paper_id)
+summary(cmp)
+```
+
+```{r compare-numbers, include = FALSE}
+cs <- summary(cmp)
+cg <- cs[cs$measure == "crps_gain", ]
+```
+
+The revision gains `r sgn(cg$mean)` CRPS per sample (SE `r num(cg$se)`, clustered by paper) on `r cg$n` samples from `r cg$clusters` papers: no evidence either way. These SEs are conditional on the two values, which is right for fixed theory values; for estimated benchmarks such as meta-analyses, use the stable-effect test of `qtp_progress()`.
+
+Theory versions often commit to different relations: the theory of reasoned action states nothing about perceived behavioral control, and the theory of planned behavior does. Averaging each version over its own relations would reward dropping the relations it predicted badly. `qtp_versions()` therefore scores every version on the union of the relations the versions commit to, by default on the observations published after the latest of their commitments. Where a version makes no commitment it is scored as the running meta-analysis (skill 0), so on the same observations (the default) dropping a relation changes a version's score by exactly what the old commitment did against the accumulated evidence, and the columns `from_a_only` and `from_b_only` show how much of a difference comes from dropped or added relations. With effect-level rows stacked once per version, each carrying that version's commitment and its `theory_version`:
+
+```{r versions, eval = FALSE}
+fit_v <- qtp(effects, commitment = "provided")
+qtp_versions(fit_v, by = "theory_version")
+```
+
+Its `pairs` table splits each paired difference into what came from relations both versions commit to and what came from relations only one of them does, which shows whether a revision gained by predicting better or by withdrawing commitments. `?qtp_versions` has a worked example.
+
+## Step 9. Report
+
+A reader should be able to repeat the analysis and to see which claim it supports. The checklist:
+
+| | Report | From |
+|---|---|---|
+| 1 | The question, and the claim the commitment type supports (knowledge progress, theory progress or a historical benchmark) | Step 1 |
+| 2 | Each commitment: value and scale, stated uncertainty, publication year, cutoff and how it was dated, source and page | reviews sheet (Step 2) |
+| 3 | The samples: definition of a sample, numbers of samples and papers, years, coding procedure and agreement, moderators | samples sheet, `print(fit)` |
+| 4 | Membership: where it came from (per-study table or reference list), coverage per review, the issues raised and how each was resolved | `qtp_diagnostics(fit)`, `fit$issues` |
+| 5 | The scoring settings: holdout, reference, tau (method and value), within-paper correlation | `print(fit)`, `fit$tau_gen`, `fit$paper_cor_used` |
+| 6 | The assumption checks: the verdict per assumption, and for each FAIL and WARN what was done | `qtp_check()` |
+| 7 | Accuracy and skill per commitment, with the expected skill and conditional SEs | `summary(fit)` |
+| 8 | Progress: the four answers per pair, the pooled test, the number of draws, the seed and the Monte Carlo SEs | `qtp_progress()` |
+| 9 | Rival explanations: strata, decomposition and every sensitivity analysis, including those that change the conclusion | Step 7 |
+| 10 | Revisions: both values and dates, the common samples, the gain and its SE | `qtp_compare()`, `qtp_progress()` |
+| 11 | Software and data: qtpR and R versions, data files and analysis code | `packageVersion("qtpR")`, `sessionInfo()` |
+| 12 | Limits: what the data cannot show, and which claim is not made | Steps 1, 4 and 7 |
+
+For the example, the results paragraph could read:
+
+> Eight meta-analyses of the intention–behavior correlation (1988–2011) were scored as forecasts of the later primary samples they had not pooled (`r n_scored` review–sample pairs; `r n_scored_samples` samples from `r n_scored_papers` papers), against a running random-effects meta-analysis of all earlier samples. Taken together, the reviews forecast new samples about as well as the running meta-analysis (CRPS skill `r sgn(s_all$skill_crps)`, SE `r num(s_all$skill_crps_se)`), and successive reviews did not improve on their predecessors beyond what their precision explains (pooled gain `r sgn(rel$crps_gain, 4)`, stable-effect p `r pv(rel$p_stable_crps)` from `r progress$settings$draws` draws). Van den Putte's (1993) estimate overshot later samples and the next review corrected it. The reviews' forecasts were too high on average (mean z `r num(s_all$mean_z, 2)`) and sample estimates declined by `r num(-tr$trend_per_decade)` z per decade. In the first four pairs of successive reviews the gains had the same sign across sample sets and intention measures (in the fifth they differed, in strata of `r n_be5` and `r n_bi5` samples), and the conclusions held under alternative holdouts, heterogeneity estimates, within-paper correlations and cutoff years. Scoring random-effects pools of the reviews' members instead of their published values, or broad samples only, changes the question and the answer (sensitivity table). Membership is incomplete for five reviews, and all samples after 1992 come from domain-specific reviews. Because the theories state no value for this link, these results concern knowledge progress, not theory progress.
+
+The p-value in that paragraph comes from 200 draws on this page; a report would use the default 2,000 and give its Monte Carlo SE.
+
+```{r session}
+packageVersion("qtpR")
+```

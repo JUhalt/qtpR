@@ -1,0 +1,130 @@
+#' Score the accuracy of quantitative commitments
+#'
+#' Treats each commitment as a forecast of the next observed effect and
+#' scores it with proper scoring rules. The forecast for an observation with
+#' sampling standard error \eqn{s} is the normal predictive distribution
+#' \eqn{N(\delta, s^2 + u^2 + \tau^2)}, where \eqn{u} is the uncertainty of
+#' the commitment (`delta_se`) and \eqn{\tau} is the between-study standard
+#' deviation of true effects. Ignoring \eqn{\tau} makes almost any commitment
+#' look miscalibrated in heterogeneous literatures.
+#'
+#' The continuous ranked probability score (CRPS) is in effect-size units,
+#' lower is better, and reduces to the absolute error when the predictive
+#' spread is zero. The log score is the log predictive density, higher is
+#' better. The standardized error \eqn{z = (y - \delta) / \sigma} should have
+#' mean near 0 (no bias) and mean square near 1 (honest uncertainty) when
+#' the commitments are calibrated; `covered_95` should then be near .95.
+#'
+#' @inheritParams qtp_hq
+#' @param delta_se Uncertainty (SD) of each commitment. Missing values are
+#'   treated as 0, that is, as point predictions.
+#' @param tau Between-study SD of true effects: a nonnegative scalar or a
+#'   vector aligned with `estimate`. See [qtp_tau()].
+#' @param levels Central predictive-interval levels whose coverage is
+#'   reported.
+#' @return A data frame with columns `pred_sd`, `z`, `pit` (probability
+#'   integral transform), `log_score`, `crps`, and one `covered_<level>`
+#'   indicator per level (for example `covered_95`).
+#' @references Gneiting, T., & Raftery, A. E. (2007). Strictly proper
+#'   scoring rules, prediction, and estimation. *Journal of the American
+#'   Statistical Association, 102*(477), 359-378.
+#'   \doi{10.1198/016214506000001437}
+#' @family scoring
+#' @examples
+#' # The same .30 commitment scored against .30 and .60
+#' qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)
+#' @export
+qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
+                         levels = c(.50, .80, .95)) {
+  if (is.logical(estimate) && all(is.na(estimate))) estimate <- as.numeric(estimate)
+  n <- length(estimate)
+  estimate <- as_score_input(estimate, "estimate", n)
+  se <- as_score_input(se, "se", n)
+  delta <- as_score_input(delta, "delta", n)
+  delta_se <- as_score_input(delta_se, "delta_se", n)
+  tau <- as_score_input(tau, "tau", n)
+  if (any(se <= 0, na.rm = TRUE) || any(delta_se < 0, na.rm = TRUE) || any(tau < 0, na.rm = TRUE))
+    stop("se must be positive; delta_se and tau nonnegative", call. = FALSE)
+  if (!is.numeric(levels) || !length(levels) || any(!is.finite(levels)) ||
+      any(levels <= 0 | levels >= 1)) stop("levels must lie strictly between 0 and 1", call. = FALSE)
+  delta_se <- ifelse(is.na(delta_se), 0, delta_se)
+  sd <- sqrt(se^2 + delta_se^2 + tau^2)
+  z <- (estimate - delta) / sd
+  out <- data.frame(pred_sd = rep_len(sd, n), z = z, pit = stats::pnorm(z),
+                    log_score = stats::dnorm(estimate, delta, sd, log = TRUE),
+                    crps = normal_crps(estimate, delta, sd))
+  for (level in levels) {
+    out[[paste0("covered_", round(100 * level))]] <- abs(z) <= stats::qnorm(.5 + level / 2)
+  }
+  out
+}
+
+normal_crps <- function(y, mean, sd) {
+  z <- (y - mean) / sd
+  sd * (z * (2 * stats::pnorm(z) - 1) + 2 * stats::dnorm(z) - 1 / sqrt(pi))
+}
+
+#' Estimate between-study heterogeneity
+#'
+#' DerSimonian-Laird estimate of the between-study SD \eqn{\tau} of true
+#' effects, optionally within groups such as relations.
+#'
+#' @inheritParams qtp_hq
+#' @param group Optional grouping vector; one estimate is returned per group.
+#' @return A named numeric vector of \eqn{\tau} estimates (`NA` for groups
+#'   with fewer than two usable observations).
+#' @references DerSimonian, R., & Laird, N. (1986). Meta-analysis in
+#'   clinical trials. *Controlled Clinical Trials, 7*(3), 177-188.
+#'   \doi{10.1016/0197-2456(86)90046-2}
+#' @family scoring
+#' @examples
+#' qtp_tau(c(.2, .35, .5, .3), se = .05)
+#' @export
+qtp_tau <- function(estimate, se, group = NULL) {
+  if (is.null(group)) group <- rep("all", length(estimate))
+  if (length(se) == 1L) se <- rep(se, length(estimate))
+  if (length(se) != length(estimate) || length(group) != length(estimate))
+    stop("estimate, se and group must be aligned", call. = FALSE)
+  sapply(split(seq_along(estimate), as.character(group)), function(i) {
+    ok <- i[!is.na(estimate[i]) & !is.na(se[i]) & se[i] > 0]
+    if (length(ok) < 2L) return(NA_real_)
+    w <- 1 / se[ok]^2
+    mu <- sum(w * estimate[ok]) / sum(w)
+    q <- sum(w * (estimate[ok] - mu)^2)
+    denominator <- sum(w) - sum(w^2) / sum(w)
+    sqrt(max(0, (q - (length(ok) - 1)) / denominator))
+  })
+}
+
+# Reference forecast: for every row, a random-effects pooled estimate of the
+# rows of the same group from strictly earlier years (those flagged in `use`),
+# weighted with the row's own tau.
+reference_forecast <- function(year, estimate, se, group, tau, use = NULL) {
+  n <- length(year)
+  mean <- se_mean <- rep(NA_real_, n)
+  usable <- !is.na(estimate) & !is.na(se)
+  if (!is.null(use)) usable <- usable & use
+  for (idx in split(seq_len(n), as.character(group))) {
+    for (i in idx) {
+      prior <- idx[usable[idx] & year[idx] < year[i]]
+      if (!length(prior) || is.na(tau[i])) next
+      w <- 1 / (se[prior]^2 + tau[i]^2)
+      mean[i] <- sum(w * estimate[prior]) / sum(w)
+      se_mean[i] <- sqrt(1 / sum(w))
+    }
+  }
+  data.frame(ref_delta = mean, ref_delta_se = se_mean)
+}
+
+# Cluster-robust standard error of a mean; clusters are typically sources.
+# Rows with a missing cluster ID are dropped.
+cluster_se <- function(x, cluster) {
+  cluster <- as.character(cluster)
+  keep <- !is.na(x) & !is.na(cluster)
+  x <- x[keep]
+  cluster <- cluster[keep]
+  g <- length(unique(cluster))
+  if (g < 2L) return(NA_real_)
+  deviations <- rowsum(x - mean(x), cluster)
+  sqrt(g / (g - 1) * sum(deviations^2)) / length(x)
+}

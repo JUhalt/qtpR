@@ -1,0 +1,14 @@
+"study","category","count","expected"
+"2a","* N relation(s) are scored on fewer than two independent sources",474,TRUE
+"2b","* N relation(s) are scored on fewer than two independent sources",88,TRUE
+"2a","* N row(s) are scored against their own founding source",7344,TRUE
+"2b","* N row(s) are scored against their own founding source",19584,TRUE
+"2bh","* N row(s) are scored against their own founding source",576,TRUE
+"2a","* N row(s) not published after their commitment's anchor_year (or with none) were excluded by holdout = 'later'",1748,TRUE
+"2b","* N row(s) not published after their commitment's anchor_year (or with none) were excluded by holdout = 'later'",1195,TRUE
+"2a","* N row(s) published before their commitment were excluded as retrodictions",7200,TRUE
+"2b","* N row(s) published before their commitment were excluded as retrodictions",19200,TRUE
+"2bh","* N row(s) published before their commitment were excluded as retrodictions",480,TRUE
+"2a","* N scored row(s) have a Bayes factor favouring delta although the estimate is closer to zero (column bf_misleading)",7252,TRUE
+"2b","* N scored row(s) have a Bayes factor favouring delta although the estimate is closer to zero (column bf_misleading)",32438,TRUE
+"2bh","* N scored row(s) have a Bayes factor favouring delta although the estimate is closer to zero (column bf_misleading)",3255,TRUE

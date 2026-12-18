@@ -1,0 +1,20 @@
+knez_rows_rt_DL                                         k=93.0000 est=0.5529 se=0.0125 lo=0.5284 hi=0.5774 tau=0.1033 Q=4418.1319 I2=97.9177
+knez_rows_rt_PM                                         est=0.5635 se=0.0293 tau=0.2744
+knez_rows_published_rt_DL                               k=81.0000 est=0.5732 se=0.0333 lo=0.5078 hi=0.6385 tau=0.2908 Q=3452.9183 I2=97.6831
+knez_rows_published_rt_PM                               est=0.5732 se=0.0333 tau=0.2910
+knez_rows_st_DL                                         k=87.0000 est=0.5422 se=0.0109 lo=0.5207 hi=0.5636 tau=0.0815 Q=2770.8800 I2=96.8963
+knez_rows_st_PM                                         est=0.5379 se=0.0255 tau=0.2277
+knez_rows_published_st_DL                               k=74.0000 est=0.5309 se=0.0279 lo=0.4762 hi=0.5856 tau=0.2279 Q=1689.8624 I2=95.6801
+knez_rows_published_st_PM                               est=0.5308 se=0.0299 tau=0.2461
+samples_RealisticThreat_to_Attitudes_DL                 k=81.0000 est=0.5798 se=0.0127 lo=0.5549 hi=0.6047 tau=0.0967 Q=3822.2953 I2=97.9070
+samples_RealisticThreat_to_Attitudes_PM                 est=0.5914 se=0.0310 tau=0.2705
+samples_published_RealisticThreat_to_Attitudes_DL       k=69.0000 est=0.6079 se=0.0357 lo=0.5379 hi=0.6778 tau=0.2870 Q=2937.3445 I2=97.6850
+samples_published_RealisticThreat_to_Attitudes_PM       est=0.6079 se=0.0358 tau=0.2880
+samples_published_refugee_RealisticThreat_to_Attitudes_DL k=11.0000 est=0.8777 se=0.0956 lo=0.6904 hi=1.0650 tau=0.3098 Q=287.1136 I2=96.5171
+cowling_members_RealisticThreat_to_Attitudes_DL         k=3.0000 est=1.1142 se=0.2558 lo=0.6127 hi=1.6156 tau=0.4376 Q=80.8280 I2=97.5256
+samples_SymbolicThreat_to_Attitudes_DL                  k=78.0000 est=0.5540 se=0.0113 lo=0.5318 hi=0.5762 tau=0.0800 Q=2651.1334 I2=97.0956
+samples_SymbolicThreat_to_Attitudes_PM                  est=0.5499 se=0.0274 tau=0.2320
+samples_published_SymbolicThreat_to_Attitudes_DL        k=65.0000 est=0.5446 se=0.0302 lo=0.4854 hi=0.6038 tau=0.2312 Q=1619.1394 I2=96.0473
+samples_published_SymbolicThreat_to_Attitudes_PM        est=0.5444 se=0.0329 tau=0.2536
+samples_published_refugee_SymbolicThreat_to_Attitudes_DL k=9.0000 est=0.8047 se=0.0860 lo=0.6362 hi=0.9733 tau=0.2498 Q=158.6947 I2=94.9589
+cowling_members_SymbolicThreat_to_Attitudes_DL          k=3.0000 est=0.9757 se=0.1069 lo=0.7661 hi=1.1853 tau=0.1715 Q=14.1093 I2=85.8250

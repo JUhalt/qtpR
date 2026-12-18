@@ -1,0 +1,9 @@
+row,page,study_as_printed,year,N,r_att_int,r_sn_int,r_pbc_int,r_int_beh,r_pbc_beh,r_att_sn,r_att_pbc,r_att_beh,r_sn_pbc,r_sn_beh,uncertain,notes
+1,5,Godin (1986),1986,57,0.24,0.1,-,0.48,-,0.11,-,0.26,-,0.05,,"Printed NA (cells coded ""-""): AT-PBC, SN-PBC, PBC-IN, PBC-PA. N = 57 here but Godin et al. (1986) N = 62 in Table 1 (p. 4)."
+2,5,"Latimer (2004), Paraplegia",2004,54,0.27,0.2,0.29,-0.01,0.12,0.55,0.29,0.09,0.14,0.05,,"IN-PA printed with typographic minus (U+2212), transcribed as ASCII ""-0.01"". Latimer (2004) subsample; 54 + 70 = 124 = Table 1 N."
+3,5,"Latimer (2004), Tetraplegia",2004,70,0.34,0.36,0.66,0.28,0.36,0.54,0.3,0.26,0.3,0.17,,Latimer (2004) subsample; 54 + 70 = 124 = Table 1 N.
+4,5,Latimer (2005),2005,104,0.58,0.48,0.66,0.42,0.26,0.31,0.33,0.34,0.25,0.25,,
+5,5,Kosma (2007),2007,143,0.74,0.58,0.64,0.37,0.35,0.63,0.62,0.35,0.49,0.2,,
+6,5,Ellis (2009),2009,223,0.48,0.23,0.46,0.81,0.44,0.49,0.57,0.37,0.47,0.17,,
+7,5,"Kosma, PA hr/day (2009)",2009,141,-,-,-,-,0.33,0.65,0.62,0.3,0.51,0.22,,"Printed NA (cells coded ""-""): AT-IN, SN-IN, PBC-IN, IN-PA (no intention correlations)."
+8,5,Arbour-Nicitopoulos (2010),2010,574,0.58,0.47,0.71,0.34,0.26,0.6,0.58,0.15,0.4,0.08,,

@@ -1,0 +1,72 @@
+
+######## Rscript run.R --config full --lib "C:\qtpR-sim\lib-reviews" --pkg-src "C:\qtpR-sim\src-reviews" --reviews "yes" --study "rv2b,rv2c" --out "C:\qtpR-sim\out-reviews/full" 
+Validation simulation | config full | studies rv2b,rv2c 
+output: C:/qtpR-sim/out-reviews/full 
+qtpR 0.0.1.9006 from C:/qtpR-sim/lib-reviews
+  code fingerprint aaf157037668bb7675a2d58583591104
+  source C:/qtpR-sim/src-reviews, commit 359deddda3e1a10e2cb5fd4599b3735180d8e102, uncommitted R changes: FALSE
+  installed code equals source: TRUE (all 263 objects identical)
+reviews arm: on (supplementary; studies rv2b, rv2c) 
+
+== pre-dispatch check (one program per study, both engines)
+  rv2b invariants hold: cell 145 (M_scope): 531 shared rows, 0 theory, 13 reviews-only; max diff 3e-15; cell 193 (P1): 360 shared rows, 360 theory, 0 reviews-only; max diff 4e-15; cell 769 (D2): 300 shared rows, 0 theory, 0 reviews-only; max diff 1e-15 
+  rv2c cell 54: qtp_progress() ran; conditional test = direct recomputation (max diff 0) 
+
+== 1014 cells to run (15000 programs or replicates) with 9 workers
+19:18:54 started; each finished cell is logged in C:/qtpR-sim/out-reviews/full/progress.log 
+
+1014 of 1014 cells finished in 127.4 min; 24353 warnings counted (see the cell files); max |package - fast| = 0
+done: C:/qtpR-sim/out-reviews/full 
+
+######## Rscript report.R --out "C:\qtpR-sim\out-reviews/full" 
+report for C:/qtpR-sim/out-reviews/full | config full | seed offset 0 
+provenance: qtpR 0.0.1.9006 | commit 359deddda3e1a10e2cb5fd4599b3735180d8e102 | pinned TRUE | code fingerprint aaf157037668bb7675a2d58583591104 
+
+== reviews arm rv2b (supplementary)
+programs 9600; rows compared with the fallback 3282132 (max diff 2e-14); brute-force reference rows 16771478 (max diff 2e-14); theory rows 1272364 (max diff 0); reviews-only rows 7318; failed invariants 0; qtp_progress errors 0
+           scenario          test   rate     mcse size_under_null  tests units
+                 D1 p_stable_crps 0.3004 0.003650          0.0498  39370   960
+                 D1      change_p 0.0416 0.000971          0.0500  46080   960
+                 D2 p_stable_crps 0.4603 0.005241          0.0498  75592   960
+                 D2      change_p 0.1576 0.003160          0.0500  85436   960
+                 D3 p_stable_crps 0.0464 0.001048          0.0498  59766   960
+                 D3      change_p 0.0467 0.000848          0.0500  73169   960
+                  M p_stable_crps 0.0504 0.001281          0.0498  39400   960
+                  M      change_p 0.0478 0.001084          0.0500  46080   960
+            M_scope p_stable_crps 0.0468 0.001094          0.0498  59321   960
+            M_scope      change_p 0.0476 0.000813          0.0500  72656   960
+                 P1 p_stable_crps 0.0488 0.001357          0.0498  39391   960
+                 P1      change_p 0.0485 0.001078          0.0500  46080   960
+                 P2 p_stable_crps 0.0478 0.001080          0.0498  59555   960
+                 P2      change_p 0.0478 0.000873          0.0500  72930   960
+                 P3 p_stable_crps 0.3005 0.003573          0.0498  39393   960
+                 P3      change_p 0.0428 0.001023          0.0500  46080   960
+                 S1 p_stable_crps 0.1292 0.002621          0.0498  39431   960
+                 S1      change_p 0.0878 0.001599          0.0500  46080   960
+                 S2 p_stable_crps 0.0500 0.001360          0.0498  39398   960
+                 S2      change_p 0.0485 0.001069          0.0500  46080   960
+ all null scenarios p_stable_crps 0.0481 0.000483          0.0498 296831  5760
+ all null scenarios      change_p 0.0477 0.000384          0.0500 356995  5760
+
+== reviews arm rv2c (supplementary)
+replicates 5400; max |qtp_progress - direct recomputation| 0; qtp_progress errors 0
+         role  revision overlap relations mas          test   rate    mcse
+        power improving     all       all all   crps_gain_p 0.8879 0.00329
+        power improving     all       all all    log_gain_p 0.8949 0.00322
+        power improving     all       all all p_stable_crps     NA      NA
+ type I error   lateral     all       all all   crps_gain_p 0.0496 0.00135
+ type I error   lateral     all       all all    log_gain_p 0.0500 0.00137
+ type I error   lateral     all       all all p_stable_crps     NA      NA
+ size_under_null tests units
+          0.0500 25200  2700
+          0.0500 25200  2700
+          0.0498     0     0
+          0.0500 25200  2700
+          0.0500 25200  2700
+          0.0498     0     0
+
+projected supplementary reviews run (config/full.R sizes) on 10 workers: 1.89 h (rv2b 1.69 h, rv2c 0.20 h); draws scale the qtp_progress() share
+
+report finished in 1.1 min: tables in C:/qtpR-sim/out-reviews/full/tables, figures in C:/qtpR-sim/out-reviews/full/figures
+
+all steps finished; outputs in C:\qtpR-sim\out-reviews 

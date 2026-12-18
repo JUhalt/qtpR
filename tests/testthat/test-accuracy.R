@@ -1,0 +1,51 @@
+test_that("CRPS matches numerical integration and reduces to absolute error", {
+  a <- qtp_accuracy(.45, se = .1, delta = .3, delta_se = .05, tau = .08)
+  sd <- sqrt(.1^2 + .05^2 + .08^2)
+  integrand <- function(x) (pnorm(x, .3, sd) - (x >= .45))^2
+  numeric_crps <- integrate(integrand, -3, .45)$value + integrate(integrand, .45, 4)$value
+  expect_equal(a$crps, numeric_crps, tolerance = 1e-6)
+  expect_equal(a$pred_sd, sd)
+  expect_equal(a$z, .15 / sd)
+  expect_equal(a$log_score, dnorm(.45, .3, sd, log = TRUE))
+  tiny <- qtp_accuracy(c(.2, .5), se = 1e-8, delta = .3)
+  expect_equal(tiny$crps, c(.1, .2), tolerance = 1e-6)
+})
+
+test_that("coverage indicators follow the predictive interval", {
+  a <- qtp_accuracy(c(.3, .3 + 1.9 * .1, .3 + 2 * .1), se = .1, delta = .3)
+  expect_identical(a$covered_95, c(TRUE, TRUE, FALSE))
+  expect_true(all(c("covered_50", "covered_80") %in% names(a)))
+})
+
+test_that("missing commitment uncertainty is a point prediction", {
+  expect_equal(qtp_accuracy(.4, .1, .3, NA)$crps, qtp_accuracy(.4, .1, .3, 0)$crps)
+})
+
+test_that("DerSimonian-Laird tau matches a hand calculation", {
+  y <- c(.2, .35, .5, .3); s <- c(.05, .06, .04, .05)
+  w <- 1 / s^2; mu <- sum(w * y) / sum(w); q <- sum(w * (y - mu)^2)
+  expected <- sqrt(max(0, (q - 3) / (sum(w) - sum(w^2) / sum(w))))
+  expect_equal(unname(qtp_tau(y, s)), expected)
+  by <- qtp_tau(c(y, .1), c(s, .05), c(rep("a", 4), "b"))
+  expect_equal(unname(by["a"]), expected)
+  expect_true(is.na(by["b"]))
+})
+
+test_that("the reference forecaster only uses strictly earlier years", {
+  year <- c(2001, 2001, 2002, 2003); y <- c(.2, .4, .3, .9); s <- rep(.05, 4)
+  ref <- qtpR:::reference_forecast(year, y, s, rep("r", 4), rep(0, 4))
+  expect_true(all(is.na(ref$ref_delta[1:2])))
+  expect_equal(ref$ref_delta[3], .3)
+  changed <- qtpR:::reference_forecast(year, replace(y, 4, -5), s, rep("r", 4), rep(0, 4))
+  expect_equal(changed$ref_delta[1:4], ref$ref_delta[1:4])
+})
+
+test_that("cluster-robust SE treats rows from one cluster as one unit", {
+  x <- c(1, 1, 1, -1)
+  expect_true(is.na(qtpR:::cluster_se(x, rep("a", 4))))
+  g <- c("a", "a", "b", "c")
+  d <- tapply(x - mean(x), g, sum)
+  expect_equal(qtpR:::cluster_se(x, g), sqrt(3 / 2 * sum(d^2)) / 4)
+  expect_equal(qtpR:::cluster_se(x, factor(g, levels = c("a", "b", "c", "d"))), qtpR:::cluster_se(x, g))
+  expect_equal(qtpR:::cluster_se(c(x, 9), c(g, NA)), qtpR:::cluster_se(x, g))
+})

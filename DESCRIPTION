@@ -1,13 +1,33 @@
 Package: qtpR
 Type: Package
-Title: Evaluate Quantitative Commitments Across a Research Program
-Version: 0.0.1.9004
-Authors@R: person("Joshua", "Uhalt", email = "JUhalt@eou.edu", role = c("aut", "cre"))
-Description: Computes the point-prediction likelihood scores, normal prior
-    predictive Bayes factors, and period contributions used in the Quantifying
-    Theoretical Progress analysis. Supports explicit commitment and uncertainty
-    inputs and reports both raw and variance-scaled evidence scores.
+Title: Evaluate the Quantitative Commitments of Research Programs
+Version: 0.0.1.9006
+Authors@R: person("Joshua", "Uhalt", email = "Josh.Uhalt@gmail.com", role = c("aut", "cre"),
+    comment = c(ORCID = "0000-0003-1455-8737"))
+Description: Scores the quantitative commitments of a research program
+    against later evidence. Prediction accuracy is assessed with proper
+    scoring rules (CRPS, log score) and interval coverage, using predictive
+    distributions that include sampling error, commitment uncertainty and
+    between-study heterogeneity, and commitments are compared with a
+    prequential cumulative meta-analysis and with their own revisions.
+    Also computes, as legacy indices, the hypothesis-quality and
+    theory-quality scores of Witte (2025) <doi:10.1027/2151-2604/a000606>,
+    with and without his subtraction for refuted hypotheses, a
+    variance-scaled form and an informed Bayes factor, which measure
+    support for a commitment over a zero effect, together with holdout rules for founding sources,
+    sample-overlap checks and diagnostics. With study-level data, each review
+    (meta-analysis) is scored as a forecast of the primary samples it did
+    not pool, and successive reviews are tested for progress beyond their
+    precision under a stable-effect null model.
 License: GPL-3
-Suggests: ggplot2, knitr, rmarkdown
+Language: en-US
+URL: https://github.com/JUhalt/qtpR, https://juhalt.github.io/qtpR/
+BugReports: https://github.com/JUhalt/qtpR/issues
+Depends: R (>= 4.2.0)
+Imports: stats, utils
+Suggests: ggplot2, knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
+Config/testthat/edition: 3
 Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

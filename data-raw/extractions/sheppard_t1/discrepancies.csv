@@ -1,0 +1,8 @@
+row,column,coder_A_value,coder_B_value,final_value,reason
+all (1-87),study_as_printed,"full printed cell incl. year, e.g. ""Ajzen (1971)""","authors only, e.g. ""Ajzen""","study_as_printed = full printed cell; authors-only form kept in column ""authors""","Convention difference, not a transcription disagreement; both forms carried into final table."
+all (1-87),study_cell_printed_on_row,yes / no (blank continuation cell; study filled down),yes / no (continuation; study carried down),yes / no (blank in print; carried down),Wording only; the yes/no pattern is identical in all 87 rows.
+pooled: Measure: Estimate,k,,44,44,k = 44 printed on p. 336 (count of I-B studies using an estimation measure) and equals the basis of the 0.57 estimate (Table 1: 44 Estimate rows give 0.568). Coder B right.
+pooled: Activity type: Goals,k,,21,,"The 21 printed goal studies include 7 Not-specified rows; text says the goal/behavior means are derived from Table 3 (Intention + Estimate only, k = 14). Printed 21 is not the k of the 0.45 estimate. Coder A right; counts kept in notes."
+pooled: Choice: Choice,k,,18,,The 18 printed choice studies include 4 Not-specified rows; 0.77 is reproduced only from Intention + Estimate rows (k = 14; all 18 rows give 0.73). Coder A right; counts kept in notes.
+pooled: Activity type: Behaviors,page,13,13-14,13,0.58 is printed at the foot of p. 336 (PDF 13); only the 12.3 percent statement runs onto p. 337. Coder A more precise.
+pooled: Activity type: Goals,page,14,13-14,14,0.45 is printed at the top of p. 337 (PDF 14). Coder A more precise.

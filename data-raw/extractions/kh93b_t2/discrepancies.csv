@@ -1,0 +1,2 @@
+row,column,coder_A_value,coder_B_value,final_value,reason
+"pooled.csv: intention-behaviour (BI-B), overall (text restatement), p.354",(entire row),row present: .46 uncorrected; .54 dichotomization-corrected; .82 fully corrected,row absent (mentioned only in notes of A-BI restatement row),row included (.46 / .54 / .82),"Checked PDF p.24 (printed p.354): text states BI-B uncorrected .46, dichotomization-corrected .54, fully corrected .82. It is a pooled result reported in the text, so it is kept; consistent with Table 3."
