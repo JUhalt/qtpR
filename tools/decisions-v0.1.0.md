@@ -25,6 +25,11 @@
   - The 102 TPB rows that the first round examined are to be re-read in full before the repository goes public. The map of shared primary studies is not required for the package.
   - A precision-based start rule is approved for testing by simulation (`tools/literature-app-2026-12-11.md`) and is aimed at v1.0, if the simulation supports it.
   - The benchmark figure is to be revised for the corrected data and added for v0.1.0 (done the same day).
+- **Decided 2026-12-18, after the label audit** (`tools/data-labels-19.md`; all through `data-raw/tpb-corrections-4.csv`):
+  - The eighteen merges that both readers support (L1) and the move of one row to the self-efficacy label (L3) are applied.
+  - The merge of injunctive norm into subjective norm (L2) was accepted at first and is held back until the subjective-norm labels have been audited, which is the condition the second reader set.
+  - The seven rows of Geiger et al. (2019), whose outcome pools intention with behavior, are set apart under labels ending in `_PooledOutcome`. Both readers asked for this. It replaces the decision of 2026-12-11 to keep six of them with a caveat (five were scored as tests).
+  - The cases the papers do not settle (L4) stay apart.
 - **Waiting on the maintainer:**
   - D1: merge PR #1.
   - D10: the coverage gate is added with the workflows, once the repository is public.

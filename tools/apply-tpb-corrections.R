@@ -16,7 +16,9 @@
 #
 # data-raw/tpb-corrections-3.csv (the merge of two labels, 2026-12-11) is
 # applied the same way, after the second round's removals: its row numbers
-# are those of the sheet at that point.
+# are those of the sheet at that point. data-raw/tpb-corrections-4.csv (the
+# label audit of 2026-12-18, tools/data-labels-19.md) follows it, also by row
+# number, and comes before the checked rows.
 #
 # A round can also remove rows whose statistic does not fit the dataset and
 # for which the source prints no replacement. Those are listed, with every
@@ -64,7 +66,8 @@
 # * note that tools/prepare-data.R rebuilds tpb.csv from the original
 #   analysis table and so undoes the corrections: rerun this script after it,
 #   once per round (apply the first round and the second, then the second
-#   round's removals, then the third round, then the checked rows).
+#   round's removals, then the third round, then the fourth, then the
+#   checked rows).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
@@ -161,7 +164,8 @@ apply_corrections <- function(tpb, cx) {
         !identical(original_relation[r], cx$relation[i]))
       stop(cx$id[i], ": row ", r, " is not ", cx$source_id[i], " ", cx$relation[i], call. = FALSE)
     current <- tpb[[column]][r]
-    same <- if (column %in% numeric_columns)
+    # A blank cell (a row that had no commitment) matches a blank old value.
+    same <- if (is.na(current) && is.na(cx$old[i])) TRUE else if (column %in% numeric_columns)
       isTRUE(abs(as.numeric(current) - as.numeric(cx$old[i])) <= 1e-5) else
       identical(current, cx$old[i])
     if (!same)
