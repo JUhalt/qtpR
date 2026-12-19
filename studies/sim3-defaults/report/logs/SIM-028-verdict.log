@@ -1,0 +1,104 @@
+SIM-028. Simulated review sheets are complete and error-free
+Decision rule of protocol.md, section 7, applied to C:/qtpR-sim/out-sim3/SIM-028/cells.csv
+Made by run.R md5 bb391e0473d87a91589d3a96d9a83f9b and verdict.R md5 62f982c076446050f2f0ab9b55fcd2d3 (the files beside this one: C:/qtpR-sim/work/2026-12-11/defaults/SIM-028/run.R, C:/qtpR-sim/work/2026-12-11/defaults/SIM-028/verdict.R); base seed 20261211; package code md5 40bf29354f6e570879d7b34a1ee43fe0.
+
+Stage 1 is valid: V1 (168 cells; 2200, 400 and 400 programs), V2 (no failed program; two tests per program; truth,
+manipulation and row checks pass), V4 (the two identities hold within 1e-06).
+V3 at stage 1: holds in every null cell.
+
+Null rejection rates at alpha = .05, the two successive pairs pooled, with MC SE (clustered by program).
+Band [.025, .075]. Stage 1 decides only beyond 3 MC SEs at the band's edge; stage 2 (6000 programs per cell) decides by the rate.
+Paths marked 'as path N' are the same procedure as path N and are judged together on the pooled programs.
+Attainable size of the stable-effect test: .04995.
+
+ path name                      set      unit       programs stable_test     status             change_test     status             verdict     decided         
+  1   pub-full-e000             register            6600     0.0488 (0.0020) FIT                0.0504 (0.0019) FIT                FIT FOR USE stage 1         
+  2   pub-rem10-e000            register            2200     0.0389 (0.0031) FIT                0.0275 (0.0025) UNDECIDED          UNDECIDED   stage 2 required
+  3   pub-rem25-e000            register            2200     0.0273 (0.0027) UNDECIDED          0.0125 (0.0017) LIMIT conservative LIMIT       stage 1         
+  4   pub-add10-e000            register            2200     0.0482 (0.0035) FIT                0.0482 (0.0032) FIT                FIT FOR USE stage 1         
+  5   pub-add25-e000            register            2200     0.0536 (0.0037) FIT                0.0482 (0.0033) FIT                FIT FOR USE stage 1         
+  6   drop50-full-e000          register as path 1  6600     0.0488 (0.0020) FIT                0.0504 (0.0019) FIT                FIT FOR USE stage 1         
+  7   drop50-rem10-e000         register            2200     0.0345 (0.0030) FIT                0.0264 (0.0025) UNDECIDED          UNDECIDED   stage 2 required
+  8   drop50-rem25-e000         register            2200     0.0268 (0.0027) UNDECIDED          0.0145 (0.0018) LIMIT conservative LIMIT       stage 1         
+  9   drop50-add10-e000         register            2200     0.0507 (0.0036) FIT                0.0493 (0.0033) FIT                FIT FOR USE stage 1         
+ 10   drop50-add25-e000         register            2200     0.0543 (0.0038) FIT                0.0505 (0.0034) FIT                FIT FOR USE stage 1         
+ 11   drop100-full-e000         register as path 1  6600     0.0488 (0.0020) FIT                0.0504 (0.0019) FIT                FIT FOR USE stage 1         
+ 12   drop100-rem10-e000        register            2200     0.0350 (0.0030) FIT                0.0248 (0.0024) UNDECIDED          UNDECIDED   stage 2 required
+ 13   drop100-rem25-e000        register            2200     0.0305 (0.0028) UNDECIDED          0.0114 (0.0016) LIMIT conservative LIMIT       stage 1         
+ 14   drop100-add10-e000        register            2200     0.0475 (0.0035) FIT                0.0502 (0.0033) FIT                FIT FOR USE stage 1         
+ 15   drop100-add25-e000        register            2200     0.0486 (0.0036) FIT                0.0475 (0.0033) FIT                FIT FOR USE stage 1         
+ 16   fixed-full-e000           register            2200     0.0491 (0.0036) FIT                0.0448 (0.0032) FIT                FIT FOR USE stage 1         
+ 17   fixed-rem10-e000          register            2200     0.0377 (0.0031) FIT                0.0264 (0.0025) UNDECIDED          UNDECIDED   stage 2 required
+ 18   fixed-rem25-e000          register            2200     0.0266 (0.0025) UNDECIDED          0.0091 (0.0014) LIMIT conservative LIMIT       stage 1         
+ 19   fixed-add10-e000          register            2200     0.0489 (0.0034) FIT                0.0532 (0.0034) FIT                FIT FOR USE stage 1         
+ 20   fixed-add25-e000          register            2200     0.0477 (0.0035) FIT                0.0489 (0.0033) FIT                FIT FOR USE stage 1         
+ 21   pub-full-e050             register            1200     0.0867 (0.0065) UNDECIDED          0.1263 (0.0070) LIMIT liberal      LIMIT       stage 1         
+ 22   pub-rem10-e050            register             400     0.1000 (0.0123) UNDECIDED          0.0737 (0.0097) UNDECIDED          UNDECIDED   stage 2 required
+ 23   pub-rem25-e050            register             400     0.0712 (0.0107) UNDECIDED          0.0462 (0.0075) FIT                UNDECIDED   stage 2 required
+ 24   pub-add10-e050            register             400     0.0862 (0.0107) UNDECIDED          0.1275 (0.0128) LIMIT liberal      LIMIT       stage 1         
+ 25   pub-add25-e050            register             400     0.0988 (0.0116) UNDECIDED          0.1450 (0.0131) LIMIT liberal      LIMIT       stage 1         
+ 26   drop50-full-e050          register as path 21 1200     0.0867 (0.0065) UNDECIDED          0.1263 (0.0070) LIMIT liberal      LIMIT       stage 1         
+ 27   drop50-rem10-e050         register             400     0.0762 (0.0100) UNDECIDED          0.0938 (0.0102) UNDECIDED          UNDECIDED   stage 2 required
+ 28   drop50-rem25-e050         register             400     0.0625 (0.0098) UNDECIDED          0.0587 (0.0088) UNDECIDED          UNDECIDED   stage 2 required
+ 29   drop50-add10-e050         register             400     0.0900 (0.0110) UNDECIDED          0.1050 (0.0116) LIMIT liberal      LIMIT       stage 1         
+ 30   drop50-add25-e050         register             400     0.0925 (0.0111) UNDECIDED          0.1212 (0.0125) LIMIT liberal      LIMIT       stage 1         
+ 31   drop100-full-e050         register as path 21 1200     0.0867 (0.0065) UNDECIDED          0.1263 (0.0070) LIMIT liberal      LIMIT       stage 1         
+ 32   drop100-rem10-e050        register             400     0.0638 (0.0101) UNDECIDED          0.0688 (0.0091) UNDECIDED          UNDECIDED   stage 2 required
+ 33   drop100-rem25-e050        register             400     0.0675 (0.0102) UNDECIDED          0.0425 (0.0072) FIT                UNDECIDED   stage 2 required
+ 34   drop100-add10-e050        register             400     0.0950 (0.0114) UNDECIDED          0.1462 (0.0124) LIMIT liberal      LIMIT       stage 1         
+ 35   drop100-add25-e050        register             400     0.0963 (0.0116) UNDECIDED          0.1237 (0.0118) LIMIT liberal      LIMIT       stage 1         
+ 36   fixed-full-e050           register             400     0.0950 (0.0116) UNDECIDED          0.0875 (0.0100) UNDECIDED          UNDECIDED   stage 2 required
+ 37   fixed-rem10-e050          register             400     0.0413 (0.0071) UNDECIDED          0.0413 (0.0071) UNDECIDED          UNDECIDED   stage 2 required
+ 38   fixed-rem25-e050          register             400     0.0437 (0.0081) UNDECIDED          0.0213 (0.0054) UNDECIDED          UNDECIDED   stage 2 required
+ 39   fixed-add10-e050          register             400     0.0737 (0.0103) UNDECIDED          0.0625 (0.0090) UNDECIDED          UNDECIDED   stage 2 required
+ 40   fixed-add25-e050          register             400     0.0650 (0.0098) UNDECIDED          0.0712 (0.0093) UNDECIDED          UNDECIDED   stage 2 required
+ 41   pub-full-e100             register            1200     0.2104 (0.0091) LIMIT liberal      0.2917 (0.0095) LIMIT liberal      LIMIT       stage 1         
+ 42   pub-rem10-e100            register             400     0.1450 (0.0131) LIMIT liberal      0.2338 (0.0154) LIMIT liberal      LIMIT       stage 1         
+ 43   pub-rem25-e100            register             400     0.1550 (0.0142) LIMIT liberal      0.1775 (0.0144) LIMIT liberal      LIMIT       stage 1         
+ 44   pub-add10-e100            register             400     0.2188 (0.0158) LIMIT liberal      0.2938 (0.0174) LIMIT liberal      LIMIT       stage 1         
+ 45   pub-add25-e100            register             400     0.2075 (0.0151) LIMIT liberal      0.3075 (0.0167) LIMIT liberal      LIMIT       stage 1         
+ 46   drop50-full-e100          register as path 41 1200     0.2104 (0.0091) LIMIT liberal      0.2917 (0.0095) LIMIT liberal      LIMIT       stage 1         
+ 47   drop50-rem10-e100         register             400     0.1762 (0.0146) LIMIT liberal      0.2412 (0.0164) LIMIT liberal      LIMIT       stage 1         
+ 48   drop50-rem25-e100         register             400     0.1412 (0.0144) LIMIT liberal      0.1650 (0.0144) LIMIT liberal      LIMIT       stage 1         
+ 49   drop50-add10-e100         register             400     0.2238 (0.0165) LIMIT liberal      0.3038 (0.0165) LIMIT liberal      LIMIT       stage 1         
+ 50   drop50-add25-e100         register             400     0.2100 (0.0165) LIMIT liberal      0.3000 (0.0175) LIMIT liberal      LIMIT       stage 1         
+ 51   drop100-full-e100         register as path 41 1200     0.2104 (0.0091) LIMIT liberal      0.2917 (0.0095) LIMIT liberal      LIMIT       stage 1         
+ 52   drop100-rem10-e100        register             400     0.1300 (0.0128) LIMIT liberal      0.2125 (0.0151) LIMIT liberal      LIMIT       stage 1         
+ 53   drop100-rem25-e100        register             400     0.1450 (0.0142) LIMIT liberal      0.1688 (0.0148) LIMIT liberal      LIMIT       stage 1         
+ 54   drop100-add10-e100        register             400     0.1862 (0.0155) LIMIT liberal      0.3162 (0.0174) LIMIT liberal      LIMIT       stage 1         
+ 55   drop100-add25-e100        register             400     0.1925 (0.0158) LIMIT liberal      0.2650 (0.0169) LIMIT liberal      LIMIT       stage 1         
+ 56   fixed-full-e100           register             400     0.1225 (0.0130) LIMIT liberal      0.1363 (0.0125) LIMIT liberal      LIMIT       stage 1         
+ 57   fixed-rem10-e100          register             400     0.0988 (0.0117) UNDECIDED          0.1013 (0.0110) UNDECIDED          UNDECIDED   stage 2 required
+ 58   fixed-rem25-e100          register             400     0.0775 (0.0100) UNDECIDED          0.0537 (0.0087) UNDECIDED          UNDECIDED   stage 2 required
+ 59   fixed-add10-e100          register             400     0.0988 (0.0116) UNDECIDED          0.1425 (0.0133) LIMIT liberal      LIMIT       stage 1         
+ 60   fixed-add25-e100          register             400     0.0938 (0.0113) UNDECIDED          0.1487 (0.0130) LIMIT liberal      LIMIT       stage 1         
+ 61   fixed50-full-e000         added               2200     0.0482 (0.0035) FIT                0.0511 (0.0033) FIT                FIT FOR USE stage 1         
+ 62   dlother-full-e000         added               2200     0.0552 (0.0037) FIT                0.0509 (0.0034) FIT                FIT FOR USE stage 1         
+ 63   dlother-rem25-e000        added               2200     0.0416 (0.0032) FIT                0.0232 (0.0023) UNDECIDED          UNDECIDED   stage 2 required
+ 64   pub-rem75-e000            added               2200     0.0145 (0.0019) LIMIT conservative 0.0023 (0.0007) LIMIT conservative LIMIT       stage 1         
+ 65   drop100-rem75-e000        added               2200     0.0173 (0.0021) LIMIT conservative 0.0034 (0.0009) LIMIT conservative LIMIT       stage 1         
+ 66   fixed-rem75-e000          added               2200     0.0193 (0.0022) UNDECIDED          0.0025 (0.0008) LIMIT conservative LIMIT       stage 1         
+ 67   pub-rem100-e000           added               2200     0.0168 (0.0021) LIMIT conservative 0.0030 (0.0008) LIMIT conservative LIMIT       stage 1         
+ 68   drop100-rem100-e000       added               4400     0.0206 (0.0016) UNDECIDED          0.0043 (0.0007) LIMIT conservative LIMIT       stage 1         
+ 69   pub-rem25-e000-kblank     added               2200     0.0359 (0.0030) FIT                0.0241 (0.0024) UNDECIDED          UNDECIDED   stage 2 required
+ 70   drop100-rem25-e000-kblank added               2200     0.0207 (0.0024) UNDECIDED          0.0095 (0.0015) LIMIT conservative LIMIT       stage 1         
+ 71   ferand-full-e000          added               2200     0.0730 (0.0042) UNDECIDED          0.0795 (0.0040) UNDECIDED          UNDECIDED   stage 2 required
+ 72   ferand-rem25-e000         added               2200     0.0457 (0.0035) FIT                0.0250 (0.0024) UNDECIDED          UNDECIDED   stage 2 required
+ 73   hkother-full-e000         added               2200     0.0532 (0.0037) FIT                0.0489 (0.0032) FIT                FIT FOR USE stage 1         
+ 74   hkother-rem25-e000        added               2200     0.0352 (0.0030) FIT                0.0207 (0.0022) UNDECIDED          UNDECIDED   stage 2 required
+ 75   pub-rem100-e000-kblank    added    as path 68 4400     0.0206 (0.0016) UNDECIDED          0.0043 (0.0007) LIMIT conservative LIMIT       stage 1         
+ 76   fixed-rem100-e000-kblank  added               2200     0.1039 (0.0049) LIMIT liberal      0.0770 (0.0042) UNDECIDED          LIMIT       stage 1         
+ 77   B.pub-full-e000           pointB              2200     0.0573 (0.0038) FIT                0.0534 (0.0034) FIT                FIT FOR USE stage 1         
+ 78   B.pub-rem25-e000          pointB              2200     0.0400 (0.0030) FIT                0.0245 (0.0023) UNDECIDED          UNDECIDED   stage 2 required
+ 79   B.pub-rem75-e000          pointB              2200     0.0520 (0.0037) FIT                0.0189 (0.0021) UNDECIDED          UNDECIDED   stage 2 required
+ 80   B.drop100-rem25-e000      pointB              2200     0.0386 (0.0031) FIT                0.0193 (0.0021) UNDECIDED          UNDECIDED   stage 2 required
+ 81   B.fixed-full-e000         pointB              2200     0.0495 (0.0035) FIT                0.0470 (0.0032) FIT                FIT FOR USE stage 1         
+ 82   B.fixed-rem75-e000        pointB              2200     0.0395 (0.0031) FIT                0.0141 (0.0018) LIMIT conservative LIMIT       stage 1         
+ 83   B.ferand-full-e000        pointB              2200     0.0677 (0.0042) UNDECIDED          0.0736 (0.0040) UNDECIDED          UNDECIDED   stage 2 required
+ 84   B.hkother-full-e000       pointB              2200     0.1393 (0.0057) LIMIT liberal      0.1609 (0.0057) LIMIT liberal      LIMIT       stage 1         
+
+STAGE 2 REQUIRED. Stage 1 leaves 26 unit(s) undecided (path(s) 2, 7, 12, 17, 22, 23, 27, 28, 32, 33, 36, 37, 38, 39, 40, 57, 58, 63, 69, 71, 72, 74, 78, 79, 80, 83) and 0 null cell(s) beyond 4 MC SEs in V3.
+Null cells to extend to 6000 programs: 2, 7, 12, 17, 22, 23, 27, 28, 32, 33, 36, 37, 38, 39, 40, 57, 58, 63, 69, 71, 72, 74, 78, 79, 80, 83 (26 cells).
+Run, with the same --repo and --out as stage 1 and the same run.R and verdict.R:
+  Rscript run.R --repo=<repo> --out=<out> --mode=full --stage=2 --cores=10
+then this script again. The verdicts above that are not UNDECIDED are final.

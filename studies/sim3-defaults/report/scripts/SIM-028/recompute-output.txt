@@ -1,0 +1,155 @@
+md5 cells.csv         b56edb07192dd114fa50b89ade3a0de5 
+md5 cells-stage2.csv  a2833e253416b0a92cc44c11e4e3ea37 
+rows: stage 1 168  stage 2 26 
+identity columns, stage 1: bb391e0473d87a91589d3a96d9a83f9b 62f982c076446050f2f0ab9b55fcd2d3 40bf29354f6e570879d7b34a1ee43fe0 20261211 
+identity columns, stage 2: bb391e0473d87a91589d3a96d9a83f9b 62f982c076446050f2f0ab9b55fcd2d3 40bf29354f6e570879d7b34a1ee43fe0 20261211 
+programs: stage 1 146400  stage-2 rows 156000  added at stage 2 122200  total 268600 
+failed programs: stage 1 0  stage 2 0 
+truth_ok, manip_ok, rows_ok all 1: stage 1 TRUE  stage 2 TRUE 
+V3 failures: stage 1 0  stage 2 0 ; largest |bias|/MC SE stage 1 3.01  stage 2 3.08 
+
+Units sent to stage 2 by the stage-1 rule: 2, 7, 12, 17, 22, 23, 27, 28, 32, 33, 36, 37, 38, 39, 40, 57, 58, 63, 69, 71, 72, 74, 78, 79, 80, 83 ( 26 )
+Stage-2 rows present for cells: 2, 7, 12, 17, 22, 23, 27, 28, 32, 33, 36, 37, 38, 39, 40, 57, 58, 63, 69, 71, 72, 74, 78, 79, 80, 83 
+
+ unit    paths stage   stab stab_mcse stab_D            stab_s1           stab_fin stab_near change change_mcse change_D          change_s1         change_fin change_near     verdict record
+    1   1,6,11     1 0.0488    0.0020   1.17                FIT                FIT     FALSE 0.0504      0.0019     1.02                FIT                FIT       FALSE FIT FOR USE      W
+    2        2     2 0.0361    0.0018   1.14                FIT                FIT     FALSE 0.0266      0.0015     1.02          UNDECIDED                FIT        TRUE FIT FOR USE      U
+    3        3     1 0.0273    0.0027   1.20          UNDECIDED          UNDECIDED     FALSE 0.0125      0.0017     1.02 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+    4        4     1 0.0482    0.0035   1.21                FIT                FIT     FALSE 0.0482      0.0032     1.00                FIT                FIT       FALSE FIT FOR USE      W
+    5        5     1 0.0536    0.0037   1.21                FIT                FIT     FALSE 0.0482      0.0033     1.05                FIT                FIT       FALSE FIT FOR USE      W
+    7        7     2 0.0341    0.0018   1.16                FIT                FIT     FALSE 0.0264      0.0015     1.04          UNDECIDED                FIT        TRUE FIT FOR USE      U
+    8        8     1 0.0268    0.0027   1.20          UNDECIDED          UNDECIDED     FALSE 0.0145      0.0018     1.02 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+    9        9     1 0.0507    0.0036   1.19                FIT                FIT     FALSE 0.0493      0.0033     1.00                FIT                FIT       FALSE FIT FOR USE      W
+   10       10     1 0.0543    0.0038   1.23                FIT                FIT     FALSE 0.0505      0.0034     1.03                FIT                FIT       FALSE FIT FOR USE      W
+   12       12     2 0.0353    0.0018   1.16                FIT                FIT     FALSE 0.0254      0.0014     1.01          UNDECIDED                FIT        TRUE FIT FOR USE      U
+   13       13     1 0.0305    0.0028   1.18          UNDECIDED          UNDECIDED     FALSE 0.0114      0.0016     1.03 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   14       14     1 0.0475    0.0035   1.17                FIT                FIT     FALSE 0.0502      0.0033     1.02                FIT                FIT       FALSE FIT FOR USE      W
+   15       15     1 0.0486    0.0036   1.21                FIT                FIT     FALSE 0.0475      0.0033     1.03                FIT                FIT       FALSE FIT FOR USE      W
+   16       16     1 0.0491    0.0036   1.20                FIT                FIT     FALSE 0.0448      0.0032     1.05                FIT                FIT       FALSE FIT FOR USE      W
+   17       17     2 0.0374    0.0019   1.16                FIT                FIT     FALSE 0.0264      0.0015     1.03          UNDECIDED                FIT        TRUE FIT FOR USE      U
+   18       18     1 0.0266    0.0025   1.08          UNDECIDED          UNDECIDED     FALSE 0.0091      0.0014     1.00 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   19       19     1 0.0489    0.0034   1.13                FIT                FIT     FALSE 0.0532      0.0034     1.03                FIT                FIT       FALSE FIT FOR USE      W
+   20       20     1 0.0477    0.0035   1.18                FIT                FIT     FALSE 0.0489      0.0033     1.02                FIT                FIT       FALSE FIT FOR USE      W
+   21 21,26,31     1 0.0867    0.0065   1.26          UNDECIDED          UNDECIDED     FALSE 0.1263      0.0070     1.07      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   22       22     2 0.0762    0.0027   1.23          UNDECIDED      LIMIT liberal      TRUE 0.0841      0.0027     1.10          UNDECIDED      LIMIT liberal       FALSE       LIMIT      U
+   23       23     2 0.0588    0.0024   1.20          UNDECIDED                FIT     FALSE 0.0484      0.0020     1.07                FIT                FIT       FALSE FIT FOR USE      W
+   24       24     1 0.0862    0.0107   1.16          UNDECIDED          UNDECIDED     FALSE 0.1275      0.0128     1.17      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   25       25     1 0.0988    0.0116   1.20          UNDECIDED          UNDECIDED     FALSE 0.1450      0.0131     1.12      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   27       27     2 0.0705    0.0026   1.22          UNDECIDED                FIT      TRUE 0.0805      0.0025     1.05          UNDECIDED      LIMIT liberal        TRUE       LIMIT      U
+   28       28     2 0.0617    0.0024   1.20          UNDECIDED                FIT     FALSE 0.0488      0.0020     1.06          UNDECIDED                FIT       FALSE FIT FOR USE      W
+   29       29     1 0.0900    0.0110   1.18          UNDECIDED          UNDECIDED     FALSE 0.1050      0.0116     1.15      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   30       30     1 0.0925    0.0111   1.17          UNDECIDED          UNDECIDED     FALSE 0.1212      0.0125     1.17      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   32       32     2 0.0740    0.0027   1.27          UNDECIDED                FIT      TRUE 0.0799      0.0026     1.07          UNDECIDED      LIMIT liberal        TRUE       LIMIT      U
+   33       33     2 0.0571    0.0023   1.22          UNDECIDED                FIT     FALSE 0.0477      0.0020     1.06                FIT                FIT       FALSE FIT FOR USE      W
+   34       34     1 0.0950    0.0114   1.22          UNDECIDED          UNDECIDED     FALSE 0.1462      0.0124     1.00      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   35       35     1 0.0963    0.0116   1.24          UNDECIDED          UNDECIDED     FALSE 0.1237      0.0118     1.02      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   36       36     2 0.0674    0.0025   1.24          UNDECIDED                FIT      TRUE 0.0812      0.0025     1.03          UNDECIDED      LIMIT liberal        TRUE       LIMIT      U
+   37       37     2 0.0520    0.0022   1.21          UNDECIDED                FIT     FALSE 0.0444      0.0019     1.04          UNDECIDED                FIT       FALSE FIT FOR USE      W
+   38       38     2 0.0372    0.0019   1.18          UNDECIDED                FIT     FALSE 0.0247      0.0015     1.05          UNDECIDED LIMIT conservative        TRUE       LIMIT      U
+   39       39     2 0.0654    0.0025   1.23          UNDECIDED                FIT     FALSE 0.0770      0.0025     1.05          UNDECIDED      LIMIT liberal        TRUE       LIMIT      U
+   40       40     2 0.0698    0.0025   1.19          UNDECIDED                FIT      TRUE 0.0766      0.0025     1.04          UNDECIDED      LIMIT liberal        TRUE       LIMIT      U
+   41 41,46,51     1 0.2104    0.0091   1.19      LIMIT liberal      LIMIT liberal     FALSE 0.2917      0.0095     1.06      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   42       42     1 0.1450    0.0131   1.12      LIMIT liberal      LIMIT liberal     FALSE 0.2338      0.0154     1.06      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   43       43     1 0.1550    0.0142   1.24      LIMIT liberal      LIMIT liberal     FALSE 0.1775      0.0144     1.13      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   44       44     1 0.2188    0.0158   1.16      LIMIT liberal      LIMIT liberal     FALSE 0.2938      0.0174     1.17      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   45       45     1 0.2075    0.0151   1.11      LIMIT liberal      LIMIT liberal     FALSE 0.3075      0.0167     1.05      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   47       47     1 0.1762    0.0146   1.17      LIMIT liberal      LIMIT liberal     FALSE 0.2412      0.0164     1.18      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   48       48     1 0.1412    0.0144   1.37      LIMIT liberal      LIMIT liberal     FALSE 0.1650      0.0144     1.20      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   49       49     1 0.2238    0.0165   1.25      LIMIT liberal      LIMIT liberal     FALSE 0.3038      0.0165     1.03      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   50       50     1 0.2100    0.0165   1.31      LIMIT liberal      LIMIT liberal     FALSE 0.3000      0.0175     1.17      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   52       52     1 0.1300    0.0128   1.16      LIMIT liberal      LIMIT liberal     FALSE 0.2125      0.0151     1.09      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   53       53     1 0.1450    0.0142   1.30      LIMIT liberal      LIMIT liberal     FALSE 0.1688      0.0148     1.25      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   54       54     1 0.1862    0.0155   1.27      LIMIT liberal      LIMIT liberal     FALSE 0.3162      0.0174     1.12      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   55       55     1 0.1925    0.0158   1.28      LIMIT liberal      LIMIT liberal     FALSE 0.2650      0.0169     1.17      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   56       56     1 0.1225    0.0130   1.26      LIMIT liberal      LIMIT liberal     FALSE 0.1363      0.0125     1.06      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   57       57     2 0.0901    0.0029   1.21          UNDECIDED      LIMIT liberal     FALSE 0.1062      0.0029     1.06          UNDECIDED      LIMIT liberal       FALSE       LIMIT      C
+   58       58     2 0.0691    0.0025   1.19          UNDECIDED                FIT      TRUE 0.0670      0.0024     1.06          UNDECIDED                FIT       FALSE FIT FOR USE      U
+   59       59     1 0.0988    0.0116   1.20          UNDECIDED          UNDECIDED     FALSE 0.1425      0.0133     1.16      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   60       60     1 0.0938    0.0113   1.19          UNDECIDED          UNDECIDED     FALSE 0.1487      0.0130     1.06      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+   61       61     1 0.0482    0.0035   1.15                FIT                FIT     FALSE 0.0511      0.0033     1.00                FIT                FIT       FALSE FIT FOR USE      W
+   62       62     1 0.0552    0.0037   1.16                FIT                FIT     FALSE 0.0509      0.0034     1.03                FIT                FIT       FALSE FIT FOR USE      W
+   63       63     2 0.0352    0.0018   1.14                FIT                FIT     FALSE 0.0218      0.0013     1.00          UNDECIDED LIMIT conservative        TRUE       LIMIT      U
+   64       64     1 0.0145    0.0019   1.08 LIMIT conservative LIMIT conservative     FALSE 0.0023      0.0007     1.00 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   65       65     1 0.0173    0.0021   1.09 LIMIT conservative LIMIT conservative     FALSE 0.0034      0.0009     1.13 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   66       66     1 0.0193    0.0022   1.08          UNDECIDED          UNDECIDED     FALSE 0.0025      0.0008     1.00 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   67       67     1 0.0168    0.0021   1.12 LIMIT conservative LIMIT conservative     FALSE 0.0030      0.0008     1.00 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   68    68,75     1 0.0206    0.0016   1.13          UNDECIDED          UNDECIDED     FALSE 0.0043      0.0007     1.05 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   69       69     2 0.0336    0.0018   1.17                FIT                FIT     FALSE 0.0232      0.0014     1.01          UNDECIDED LIMIT conservative        TRUE       LIMIT      U
+   70       70     1 0.0207    0.0024   1.23          UNDECIDED          UNDECIDED     FALSE 0.0095      0.0015     1.04 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   71       71     2 0.0732    0.0026   1.19          UNDECIDED                FIT      TRUE 0.0744      0.0024     1.01          UNDECIDED                FIT        TRUE FIT FOR USE      U
+   72       72     2 0.0433    0.0020   1.18                FIT                FIT     FALSE 0.0278      0.0015     1.05          UNDECIDED                FIT        TRUE FIT FOR USE      U
+   73       73     1 0.0532    0.0037   1.19                FIT                FIT     FALSE 0.0489      0.0032     1.00                FIT                FIT       FALSE FIT FOR USE      W
+   74       74     2 0.0361    0.0018   1.17                FIT                FIT     FALSE 0.0205      0.0013     1.00          UNDECIDED LIMIT conservative       FALSE       LIMIT      C
+   76       76     1 0.1039    0.0049   1.15      LIMIT liberal      LIMIT liberal     FALSE 0.0770      0.0042     1.07          UNDECIDED          UNDECIDED       FALSE       LIMIT      C
+   77       77     1 0.0573    0.0038   1.19                FIT                FIT     FALSE 0.0534      0.0034     1.02                FIT                FIT       FALSE FIT FOR USE      W
+   78       78     2 0.0380    0.0019   1.13                FIT                FIT     FALSE 0.0237      0.0014     1.02          UNDECIDED LIMIT conservative        TRUE       LIMIT      U
+   79       79     2 0.0472    0.0021   1.18                FIT                FIT     FALSE 0.0184      0.0012     1.01          UNDECIDED LIMIT conservative       FALSE       LIMIT      C
+   80       80     2 0.0366    0.0018   1.14                FIT                FIT     FALSE 0.0208      0.0013     1.02          UNDECIDED LIMIT conservative        TRUE       LIMIT      U
+   81       81     1 0.0495    0.0035   1.11                FIT                FIT     FALSE 0.0470      0.0032     1.00                FIT                FIT       FALSE FIT FOR USE      W
+   82       82     1 0.0395    0.0031   1.10                FIT                FIT     FALSE 0.0141      0.0018     1.05 LIMIT conservative LIMIT conservative       FALSE       LIMIT      C
+   83       83     2 0.0672    0.0025   1.16          UNDECIDED                FIT     FALSE 0.0747      0.0024     1.02          UNDECIDED                FIT        TRUE FIT FOR USE      U
+   84       84     1 0.1393    0.0057   1.21      LIMIT liberal      LIMIT liberal     FALSE 0.1609      0.0057     1.05      LIMIT liberal      LIMIT liberal       FALSE       LIMIT      C
+
+Control (unit 1): stab 0.0488 (0.0020)  change 0.0504 (0.0019) FIT FOR USE 
+
+Stage-2 units: distance of each rate from the nearer edge in edge SEs (3 = the near-edge guard)
+ unit   stab stab_edgeSEs change change_edgeSEs     verdict record
+    2 0.0361        +7.27 0.0266          +1.10 FIT FOR USE      U
+    7 0.0341        +5.92 0.0264          +0.97 FIT FOR USE      U
+   12 0.0353        +6.73 0.0254          +0.29 FIT FOR USE      U
+   17 0.0374        +8.09 0.0264          +0.98 FIT FOR USE      U
+   22 0.0762        -0.47 0.0841          -3.60       LIMIT      U
+   23 0.0588        +6.14 0.0484         +10.69 FIT FOR USE      W
+   27 0.0705        +1.70 0.0805          -2.23       LIMIT      U
+   28 0.0617        +5.06 0.0488         +10.60 FIT FOR USE      W
+   32 0.0740        +0.37 0.0799          -1.98       LIMIT      U
+   33 0.0571        +6.76 0.0477         +11.02 FIT FOR USE      W
+   36 0.0674        +2.84 0.0812          -2.53       LIMIT      U
+   37 0.0520        +8.71 0.0444         +12.47 FIT FOR USE      W
+   38 0.0372        +7.86 0.0247          -0.23       LIMIT      U
+   39 0.0654        +3.59 0.0770          -0.81       LIMIT      U
+   40 0.0698        +1.97 0.0766          -0.64       LIMIT      U
+   57 0.0901        -5.70 0.1062         -12.65       LIMIT      C
+   58 0.0691        +2.26 0.0670          +3.23 FIT FOR USE      U
+   63 0.0352        +6.68 0.0218          -2.22       LIMIT      U
+   69 0.0336        +5.58 0.0232          -1.28       LIMIT      U
+   71 0.0732        +0.67 0.0744          +0.24 FIT FOR USE      U
+   72 0.0433       +11.82 0.0278          +1.94 FIT FOR USE      U
+   74 0.0361        +7.18 0.0205          -3.15       LIMIT      C
+   78 0.0380        +8.58 0.0237          -0.93       LIMIT      U
+   79 0.0472       +10.62 0.0184          -4.60       LIMIT      C
+   80 0.0366        +7.61 0.0208          -2.95       LIMIT      U
+   83 0.0672        +3.03 0.0747          +0.14 FIT FOR USE      U
+(positive = inside the band, negative = outside; |value| < 3 sets the near-edge flag)
+
+Paths by set, verdict and record (PROTOCOL.md section 5 mapping):
+          verdict
+set        FIT FOR USE LIMIT
+  register          21    39
+  added              5    11
+  pointB             3     5
+          record
+set         C  U  W
+  register 32 12 16
+  added     9  4  3
+  pointB    3  3  2
+  register W: 1, 4, 5, 6, 9, 10, 11, 14, 15, 16, 19, 20, 23, 28, 33, 37
+  register C: 3, 8, 13, 18, 21, 24, 25, 26, 29, 30, 31, 34, 35, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60
+  register U: 2, 7, 12, 17, 22, 27, 32, 36, 38, 39, 40, 58
+  added    W: 61, 62, 73
+  added    C: 64, 65, 66, 67, 68, 70, 74, 75, 76
+  added    U: 63, 69, 71, 72
+  pointB   W: 77, 81
+  pointB   C: 79, 82, 84
+  pointB   U: 78, 80, 83
+
+Units: 77 ; unit records: C 39  U 19  W 19 
+
+LIMIT units flagged near edge where one test is a LIMIT without the flag (ambiguous for the mapping):
+ unit      stab_fin stab_near    change_fin change_near
+   22 LIMIT liberal      TRUE LIMIT liberal       FALSE
+
+Timing (timing.csv, timing-stage2.csv): sum of cell wall seconds 7233 and 7715.4 
+warnings of kind 'other': stage 1 0  stage 2 0 
+
+W units inside the band by 3 of their own MC SEs (both rates): 19 of 19 

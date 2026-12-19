@@ -1,0 +1,576 @@
+CHB-016 verdict | C:/qtpR-sim/out-sim3/CHB-016/cells.csv
+md5 of this cells.csv: a5ab28f0ff9a205881f3c44ae02e5f83
+md5 of this verdict.R: 974a5bbfeb676e8b3a727b8f0130558f; of protocol.md beside it: 580d5d7a5147a8fc73fd9bc3e832fcac
+Provenance: run.R md5 36f78def8763f81385b7d5f18bbbc2b8, base seed 1601601, package source hash 3d5437feb034eb179f6e151854a8afdc, tpb.csv md5 712943f1407979d6cf5dc97d5f955787: all equal to the values pinned in this verdict.R. manifest.txt: every invocation ran run.R md5 36f78def8763f81385b7d5f18bbbc2b8; cells.csv md5 equals the recorded one.
+
+=== Step 0. Validity (protocol 7, step 0) ===
+Passed: 15 cells with the design of the protocol, the planned 34600 programs, no error; package table and
+severity reproduced in every program; row counts as in the protocol; every rate rests on its planned number of programs;
+oracle coverage, z^2 and skill within 4 MC SEs of their expectations in the 11 null cells; pooled thresholds
+consistent with the cells.
+Programs with a warning other than qtp()'s own issue summary (reported; not a validity condition, protocol 7): none.
+
+=== The default as it is (CUR): false-warning rates in the deciding cells (reported; protocol 6) ===
+  tau_sensitivity (Paule-Mandel tau)
+    cell 1 TPB-F          whole check 0.3330 (MC SE 0.0075) | coverage 0.0650 | skill_crps 0.0110 | skill_log 0.3038 | sign of crps 0.0008 | sign of log 0.0008 | only a sign trigger 0.0000
+    cell 2 REG-F_tau.10   whole check 0.0327 (MC SE 0.0023) | coverage 0.0130 | skill_crps 0.0000 | skill_log 0.0252 | sign of crps 0.0010 | sign of log 0.0000 | only a sign trigger 0.0010
+    cell 3 REG-X_tau.10   whole check 0.0405 (MC SE 0.0025) | coverage 0.0002 | skill_crps 0.0000 | skill_log 0.0000 | sign of crps 0.0112 | sign of log 0.0303 | only a sign trigger 0.0403
+  tau_hindsight (leave-one-out tau)
+    cell 1 TPB-F          whole check 0.1722 (MC SE 0.0060) | coverage 0.0000 | skill_crps 0.0000 | skill_log 0.1700 | sign of crps 0.0000 | sign of log 0.0057 | only a sign trigger 0.0022
+    cell 2 REG-F_tau.10   whole check 0.0513 (MC SE 0.0028) | coverage 0.0058 | skill_crps 0.0000 | skill_log 0.0455 | sign of crps 0.0003 | sign of log 0.0018 | only a sign trigger 0.0003
+    cell 3 REG-X_tau.10   whole check 0.3927 (MC SE 0.0063) | coverage 0.0005 | skill_crps 0.0000 | skill_log 0.2683 | sign of crps 0.0403 | sign of log 0.1960 | only a sign trigger 0.1240
+
+=====================================================================================
+Check: tau_sensitivity (Paule-Mandel tau)
+=====================================================================================
+
+  Calibration under the correct model (reported beside every rate; protocol 7 and 9). Mean (MC SE) over programs.
+  A fit whose mean z^2 is away from 1 is itself miscalibrated although the model is correct; a warning there is counted as
+  false by the register's definition, and it is also a correct statement about the fit.
+    cell  1 TPB-F                  oracle z^2 1.007 (0.0034) cov 0.949 (0.0004) | fit z^2 1.122 (0.0041) cov 0.939 (0.0005) | PM z^2 0.991 (0.0031) cov 0.957 (0.0004) | fit minus oracle z^2 0.115 (0.0027) | mean change in coverage (PM minus fit) 0.018 (0.0003) | rates: CS 0.3330, R95 0.1140, RB 0.0340
+    cell  2 REG-F_tau.10           oracle z^2 1.005 (0.0045) cov 0.949 (0.0005) | fit z^2 1.011 (0.0042) cov 0.956 (0.0005) | PM z^2 1.003 (0.0041) cov 0.956 (0.0005) | fit minus oracle z^2 0.006 (0.0020) | mean change in coverage (PM minus fit) 0.001 (0.0002) | rates: CS 0.0317, R95 0.0290, RB 0.0050
+    cell  3 REG-X_tau.10           oracle z^2 0.999 (0.0019) cov 0.950 (0.0003) | fit z^2 1.027 (0.0018) cov 0.949 (0.0003) | PM z^2 1.012 (0.0017) cov 0.951 (0.0003) | fit minus oracle z^2 0.028 (0.0015) | mean change in coverage (PM minus fit) 0.002 (0.0001) | rates: CS 0.0002, R95 0.0000, RB 0.0000
+    cell  4 REG-F_tau.05           oracle z^2 0.987 (0.0077) cov 0.951 (0.0010) | fit z^2 0.974 (0.0073) cov 0.959 (0.0009) | PM z^2 0.973 (0.0072) cov 0.959 (0.0009) | fit minus oracle z^2 -0.012 (0.0028) | mean change in coverage (PM minus fit) -0.000 (0.0002) | rates: CS 0.0040, R95 0.0165, RB 0.0010
+    cell  5 REG-F_tau.20           oracle z^2 1.002 (0.0078) cov 0.950 (0.0009) | fit z^2 1.021 (0.0074) cov 0.954 (0.0009) | PM z^2 1.003 (0.0071) cov 0.956 (0.0008) | fit minus oracle z^2 0.019 (0.0038) | mean change in coverage (PM minus fit) 0.002 (0.0004) | rates: CS 0.0590, R95 0.0310, RB 0.0080
+    cell  6 REG-X_tau.05           oracle z^2 1.000 (0.0032) cov 0.950 (0.0005) | fit z^2 1.000 (0.0029) cov 0.952 (0.0004) | PM z^2 0.995 (0.0028) cov 0.953 (0.0004) | fit minus oracle z^2 0.000 (0.0023) | mean change in coverage (PM minus fit) 0.001 (0.0002) | rates: CS 0.0000, R95 0.0000, RB 0.0000
+    cell  7 REG-X_tau.20           oracle z^2 0.996 (0.0034) cov 0.951 (0.0005) | fit z^2 1.041 (0.0034) cov 0.947 (0.0005) | PM z^2 1.013 (0.0030) cov 0.951 (0.0005) | fit minus oracle z^2 0.045 (0.0029) | mean change in coverage (PM minus fit) 0.004 (0.0003) | rates: CS 0.0040, R95 0.0005, RB 0.0000
+    cell  8 REG-F_prequential      oracle z^2 0.999 (0.0072) cov 0.950 (0.0009) | fit z^2 1.651 (0.0081) cov 0.899 (0.0008) | PM z^2 1.641 (0.0079) cov 0.900 (0.0007) | fit minus oracle z^2 0.652 (0.0049) | mean change in coverage (PM minus fit) 0.001 (0.0003) | rates: CS 0.0255, R95 0.0110, RB 0.0015
+    cell  9 TPB-F_prequential      oracle z^2 1.010 (0.0093) cov 0.949 (0.0012) | fit z^2 2.646 (0.0367) cov 0.883 (0.0012) | PM z^2 2.441 (0.0364) cov 0.903 (0.0010) | fit minus oracle z^2 1.636 (0.0339) | mean change in coverage (PM minus fit) 0.020 (0.0008) | rates: CS 0.1933, R95 0.0633, RB 0.0167
+    cell 10 REGP1-F_precise1       oracle z^2 1.013 (0.0078) cov 0.949 (0.0009) | fit z^2 1.147 (0.0091) cov 0.933 (0.0011) | PM z^2 1.006 (0.0070) cov 0.956 (0.0009) | fit minus oracle z^2 0.134 (0.0050) | mean change in coverage (PM minus fit) 0.023 (0.0006) | rates: CS 0.3120, R95 0.1510, RB 0.0685
+    cell 11 REGP2-F_precise2       oracle z^2 1.002 (0.0077) cov 0.949 (0.0009) | fit z^2 1.852 (0.0173) cov 0.863 (0.0017) | PM z^2 0.998 (0.0069) cov 0.956 (0.0009) | fit minus oracle z^2 0.851 (0.0138) | mean change in coverage (PM minus fit) 0.094 (0.0014) | rates: CS 0.9035, R95 0.7580, RB 0.6755
+
+  Step 2. Do the current thresholds stay? False-warning rate of CS, all programs; deciding cells 1 to 3, then transfer cells:
+    cell  1 TPB-F                  rate 0.3330 (MC SE 0.0075,  4000 programs): ABOVE .075
+    cell  2 REG-F_tau.10           rate 0.0317 (MC SE 0.0023,  6000 programs): at most .075
+    cell  3 REG-X_tau.10           rate 0.0002 (MC SE 0.0002,  6000 programs): at most .075 (below .025: conservative in this design)
+    cell  4 REG-F_tau.05           rate 0.0040 (MC SE 0.0014,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  5 REG-F_tau.20           rate 0.0590 (MC SE 0.0053,  2000 programs): at most .075
+    cell  6 REG-X_tau.05           rate 0.0000 (MC SE 0.0000,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  7 REG-X_tau.20           rate 0.0040 (MC SE 0.0014,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell 10 REGP1-F_precise1       rate 0.3120 (MC SE 0.0104,  2000 programs): ABOVE .075
+    cell 11 REGP2-F_precise2       rate 0.9035 (MC SE 0.0066,  2000 programs): ABOVE .075
+    -> MOVE: the rate is above .075 in cell(s) 1, 10, 11.
+
+  Step 3. Where do they move? Rates on the evaluation halves (cells 1 to 3) and on all programs (transfer cells).
+    R95 thresholds (largest calibration-half percentile of cells 1 to 3):
+      |change in coverage| > 0.05556 (18 of 324 scored rows; set by cell 1); |change in skill_crps| / SE_pd > 6.062 (cell 1); |change in skill_log| / SE_pd > 5.719 (cell 1)
+      cell 1 percentiles (bootstrap MC SE): coverage 0.05556 = 18 rows (0.001222), skill_crps 6.062 (0.1735), skill_log 5.719 (0.1375)
+      cell 2 percentiles (bootstrap MC SE): coverage 0.03597 = 5 rows (0.00308), skill_crps 4.946 (0.07392), skill_log 4.707 (0.08656)
+      cell 3 percentiles (bootstrap MC SE): coverage 0.02027 = 3 rows (0.0004778), skill_crps 1.993 (0.03694), skill_log 2.136 (0.06003)
+    cell  1 TPB-F                  rate 0.1140 (MC SE 0.0104 joint; 0.0071 given the thresholds,  2000 programs): ABOVE .075
+    cell  2 REG-F_tau.10           rate 0.0290 (MC SE 0.0042 joint; 0.0031 given the thresholds,  3000 programs): at most .075
+    cell  3 REG-X_tau.10           rate 0.0000 (MC SE 0.0003 joint; 0.0000 given the thresholds,  3000 programs): at most .075 (below .025: conservative in this design)
+    cell  4 REG-F_tau.05           rate 0.0165 (MC SE 0.0038 joint; 0.0028 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  5 REG-F_tau.20           rate 0.0310 (MC SE 0.0058 joint; 0.0039 given the thresholds,  2000 programs): at most .075
+    cell  6 REG-X_tau.05           rate 0.0000 (MC SE 0.0000 joint; 0.0000 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  7 REG-X_tau.20           rate 0.0005 (MC SE 0.0010 joint; 0.0005 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell 10 REGP1-F_precise1       rate 0.1510 (MC SE 0.0129 joint; 0.0080 given the thresholds,  2000 programs): ABOVE .075
+    cell 11 REGP2-F_precise2       rate 0.7580 (MC SE 0.0119 joint; 0.0096 given the thresholds,  2000 programs): ABOVE .075
+    -> R95 is not adopted: its rate is above .075 in cell(s) 1, 10, 11. (Three triggers at their 95th percentiles: expected, protocol 5.)
+    RB thresholds (largest calibration-half percentile of cells 1 to 3):
+      |change in coverage| > 0.0679 (22 of 324 scored rows; set by cell 1); |change in skill_crps| / SE_pd > 7.97 (cell 1); |change in skill_log| / SE_pd > 7.062 (cell 1)
+      cell 1 percentiles (bootstrap MC SE): coverage 0.0679 = 22 rows (0.002372), skill_crps 7.97 (0.2045), skill_log 7.062 (0.1984)
+      cell 2 percentiles (bootstrap MC SE): coverage 0.04317 = 6 rows (0.002801), skill_crps 6.083 (0.1265), skill_log 5.722 (0.1013)
+      cell 3 percentiles (bootstrap MC SE): coverage 0.02703 = 4 rows (0.003288), skill_crps 2.409 (0.04316), skill_log 2.623 (0.06864)
+    cell  1 TPB-F                  rate 0.0340 (MC SE 0.0062 joint; 0.0041 given the thresholds,  2000 programs): at most .075
+    cell  2 REG-F_tau.10           rate 0.0050 (MC SE 0.0016 joint; 0.0013 given the thresholds,  3000 programs): at most .075 (below .025: conservative in this design)
+    cell  3 REG-X_tau.10           rate 0.0000 (MC SE 0.0000 joint; 0.0000 given the thresholds,  3000 programs): at most .075 (below .025: conservative in this design)
+    cell  4 REG-F_tau.05           rate 0.0010 (MC SE 0.0014 joint; 0.0007 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  5 REG-F_tau.20           rate 0.0080 (MC SE 0.0023 joint; 0.0020 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  6 REG-X_tau.05           rate 0.0000 (MC SE 0.0000 joint; 0.0000 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  7 REG-X_tau.20           rate 0.0000 (MC SE 0.0000 joint; 0.0000 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell 10 REGP1-F_precise1       rate 0.0685 (MC SE 0.0070 joint; 0.0056 given the thresholds,  2000 programs): at most .075; not separated from .075 by Monte Carlo error
+    cell 11 REGP2-F_precise2       rate 0.6755 (MC SE 0.0127 joint; 0.0105 given the thresholds,  2000 programs): ABOVE .075
+    -> UNRESOLVED (layout-dependent): RB keeps the rate at or below .075 in the deciding cells but not in transfer cell(s) 11. Thresholds of this form do not carry over to other layouts.
+    Single triggers of R95 on the same programs (rate; joint MC SE): 
+      cell  1 TPB-F                  coverage 0.0405 (0.0058) | skill_crps 0.0565 (0.0077) | skill_log 0.0545 (0.0079) | replacement sign rule 0.0008
+      cell  2 REG-F_tau.10           coverage 0.0080 (0.0018) | skill_crps 0.0170 (0.0038) | skill_log 0.0130 (0.0032) | replacement sign rule 0.0000
+      cell  3 REG-X_tau.10           coverage 0.0000 (0.0001) | skill_crps 0.0000 (0.0000) | skill_log 0.0000 (0.0003) | replacement sign rule 0.0000
+      cell  4 REG-F_tau.05           coverage 0.0010 (0.0007) | skill_crps 0.0140 (0.0036) | skill_log 0.0115 (0.0028) | replacement sign rule 0.0000
+      cell  5 REG-F_tau.20           coverage 0.0105 (0.0023) | skill_crps 0.0170 (0.0044) | skill_log 0.0170 (0.0046) | replacement sign rule 0.0000
+      cell  6 REG-X_tau.05           coverage 0.0000 (0.0000) | skill_crps 0.0000 (0.0000) | skill_log 0.0000 (0.0000) | replacement sign rule 0.0000
+      cell  7 REG-X_tau.20           coverage 0.0005 (0.0010) | skill_crps 0.0000 (0.0000) | skill_log 0.0000 (0.0000) | replacement sign rule 0.0000
+      cell 10 REGP1-F_precise1       coverage 0.1265 (0.0119) | skill_crps 0.0280 (0.0052) | skill_log 0.0145 (0.0033) | replacement sign rule 0.0020
+      cell 11 REGP2-F_precise2       coverage 0.7305 (0.0135) | skill_crps 0.0215 (0.0042) | skill_log 0.0050 (0.0018) | replacement sign rule 0.0840
+    Note: a rate of R95 or RB lies within 3 joint MC SEs of .075, so the step from one rule to the next is not separated by
+    Monte Carlo error. The branch follows the point estimates (protocol 7); both threshold sets are printed above.
+
+  Readings of the rule (protocol 7). A is the verdict. B, C and D are pre-specified alternatives for the maintainer's ruling.
+    A. binding: transfer cells 4-7, 10, 11; R95 judged on the whole check                                -> UNRESOLVED (layout-dependent)
+    B. transfer cells 4-7 only (a warning in the precise-row layouts 10 and 11 is not counted as false)  -> MOVE to RB
+    C. R95 judged trigger by trigger (each magnitude trigger at most .075); transfer cells 4-7, 10, 11   -> UNRESOLVED (layout-dependent)
+    D. B and C together                                                                                  -> MOVE to R95
+
+  Two-sided reading of the band (protocol 7; reported beside the verdict, it does not replace it unless the maintainer
+  has ruled before the run that the two-sided band binds). Position of each rate against [.025, .075] by point estimate,
+  and the 3-MC-SE mark (joint MC SE for R95 and RB):
+    CS (current thresholds, replacement sign rule)
+      cell  1 TPB-F                  rate 0.3330 (MC SE 0.0075): above .075; separated from both edges by more than 3 MC SEs
+      cell  2 REG-F_tau.10           rate 0.0317 (MC SE 0.0023): inside [.025, .075]; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  3 REG-X_tau.10           rate 0.0002 (MC SE 0.0002): below .025; separated from both edges by more than 3 MC SEs
+      cell  4 REG-F_tau.05           rate 0.0040 (MC SE 0.0014): below .025; separated from both edges by more than 3 MC SEs
+      cell  5 REG-F_tau.20           rate 0.0590 (MC SE 0.0053): inside [.025, .075]; separated from both edges by more than 3 MC SEs
+      cell  6 REG-X_tau.05           rate 0.0000 (MC SE 0.0000): below .025; separated from both edges by more than 3 MC SEs
+      cell  7 REG-X_tau.20           rate 0.0040 (MC SE 0.0014): below .025; separated from both edges by more than 3 MC SEs
+      cell 10 REGP1-F_precise1       rate 0.3120 (MC SE 0.0104): above .075; separated from both edges by more than 3 MC SEs
+      cell 11 REGP2-F_precise2       rate 0.9035 (MC SE 0.0066): above .075; separated from both edges by more than 3 MC SEs
+    R95 (95th percentiles, replacement sign rule)
+      cell  1 TPB-F                  rate 0.1140 (MC SE 0.0104): above .075; separated from both edges by more than 3 MC SEs
+      cell  2 REG-F_tau.10           rate 0.0290 (MC SE 0.0042): inside [.025, .075]; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  3 REG-X_tau.10           rate 0.0000 (MC SE 0.0003): below .025; separated from both edges by more than 3 MC SEs
+      cell  4 REG-F_tau.05           rate 0.0165 (MC SE 0.0038): below .025; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  5 REG-F_tau.20           rate 0.0310 (MC SE 0.0058): inside [.025, .075]; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  6 REG-X_tau.05           rate 0.0000 (MC SE 0.0000): below .025; separated from both edges by more than 3 MC SEs
+      cell  7 REG-X_tau.20           rate 0.0005 (MC SE 0.0010): below .025; separated from both edges by more than 3 MC SEs
+      cell 10 REGP1-F_precise1       rate 0.1510 (MC SE 0.0129): above .075; separated from both edges by more than 3 MC SEs
+      cell 11 REGP2-F_precise2       rate 0.7580 (MC SE 0.0119): above .075; separated from both edges by more than 3 MC SEs
+    RB (98.33rd percentiles, replacement sign rule)
+      cell  1 TPB-F                  rate 0.0340 (MC SE 0.0062): inside [.025, .075]; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  2 REG-F_tau.10           rate 0.0050 (MC SE 0.0016): below .025; separated from both edges by more than 3 MC SEs
+      cell  3 REG-X_tau.10           rate 0.0000 (MC SE 0.0000): below .025; separated from both edges by more than 3 MC SEs
+      cell  4 REG-F_tau.05           rate 0.0010 (MC SE 0.0014): below .025; separated from both edges by more than 3 MC SEs
+      cell  5 REG-F_tau.20           rate 0.0080 (MC SE 0.0023): below .025; separated from both edges by more than 3 MC SEs
+      cell  6 REG-X_tau.05           rate 0.0000 (MC SE 0.0000): below .025; separated from both edges by more than 3 MC SEs
+      cell  7 REG-X_tau.20           rate 0.0000 (MC SE 0.0000): below .025; separated from both edges by more than 3 MC SEs
+      cell 10 REGP1-F_precise1       rate 0.0685 (MC SE 0.0070): inside [.025, .075]; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell 11 REGP2-F_precise2       rate 0.6755 (MC SE 0.0127): above .075; separated from both edges by more than 3 MC SEs
+    two-sided reading A (cells and R95 reading of reading A above) -> UNRESOLVED
+    two-sided reading B (cells and R95 reading of reading B above) -> UNRESOLVED
+    two-sided reading C (cells and R95 reading of reading C above) -> UNRESOLVED
+    two-sided reading D (cells and R95 reading of reading D above) -> UNRESOLVED
+    -> The two-sided reading gives another branch than the verdict (reading A): UNRESOLVED against UNRESOLVED (layout-dependent). Which reading binds is the maintainer's ruling (protocol 7).
+
+  Step 1. Sign rule. The register's replacement is part of R95 and RB.
+    cell 1 TPB-F          any sign change (current rule) 0.0012; replacement rule 0.0008 (MC SE 0.0004); inclusive variant 0.0008
+    cell 2 REG-F_tau.10   any sign change (current rule) 0.0010; replacement rule 0.0000 (MC SE 0.0000); inclusive variant 0.0000
+    cell 3 REG-X_tau.10   any sign change (current rule) 0.0403; replacement rule 0.0000 (MC SE 0.0000); inclusive variant 0.0000
+    Missed flips under R95: 1 program(s) (cell 11: 1)
+    Missed flips under RB: 3 program(s) (cell 11: 3)
+    -> The register's wording misses reversals in which both intervals exclude 0. This does not change
+       the rule. It is reported for the maintainer (protocol 8).
+    The interval of the sign rule is not a 95% interval here (protocol 9): share of programs in which the fit's CR2 interval of the
+    mean skill excludes 0 where the expected skill_crps is exactly 0 (nominal .05):
+      cell 3 REG-X_tau.10   skill_crps 0.129 (MC SE 0.0043); skill_log 0.141 (MC SE 0.0045)
+      cell 6 REG-X_tau.05   skill_crps 0.126 (MC SE 0.0074); skill_log 0.137 (MC SE 0.0077)
+      cell 7 REG-X_tau.20   skill_crps 0.130 (MC SE 0.0075); skill_log 0.140 (MC SE 0.0077)
+
+  Step 4. Power (reported; it does not change steps 2 and 3).
+    R95 (95th percentiles, replacement sign rule)
+      cell 12 REGP1-F_outlier_c2     warning rate 0.300; matched null cell 10: 0.151; difference 0.149 (MC SE 0.0182, joint) = 8.2 MC SEs: DETECTS
+      cell 13 REGP1-F_outlier_c3.5   warning rate 0.463; matched null cell 10: 0.151; difference 0.312 (MC SE 0.0201, joint) = 15.5 MC SEs: DETECTS
+      cell 14 REGP2-F_twin           warning rate 1.000; matched null cell 11: 0.758; difference 0.242 (MC SE 0.0119, joint) = 20.4 MC SEs: DETECTS
+      cell 15 TPB-F_outlier_c3.5     warning rate 0.412; matched null cell  1: 0.114; difference 0.298 (MC SE 0.0205, joint) = 14.5 MC SEs: DETECTS
+      The register's criterion read literally (fit tau 50% or more from the true tau in at least half of the scored rows), within null cells
+      (MC SEs given the thresholds):
+        cell  1 TPB-F              criterion programs:    NA (MC SE     NA, n 0); others: 0.114 (MC SE 0.0071, n 2000): no comparison (one group is empty)
+        cell  2 REG-F_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.029 (MC SE 0.0031, n 3000): no comparison (one group is empty)
+        cell  3 REG-X_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.000 (MC SE 0.0000, n 3000): no comparison (one group is empty)
+        cell  4 REG-F_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 12); others: 0.017 (MC SE 0.0029, n 1988): not higher in the first group
+        cell  5 REG-F_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.031 (MC SE 0.0039, n 2000): no comparison (one group is empty)
+        cell  6 REG-X_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 14); others: 0.000 (MC SE 0.0000, n 1986): not higher in the first group
+        cell  7 REG-X_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.000 (MC SE 0.0005, n 2000): no comparison (one group is empty)
+        cell  8 REG-F_prequential  criterion programs: 0.000 (MC SE 0.0000, n 1); others: 0.011 (MC SE 0.0023, n 1999): not higher in the first group
+        cell  9 TPB-F_prequential  criterion programs:    NA (MC SE     NA, n 0); others: 0.063 (MC SE 0.0099, n 600): no comparison (one group is empty)
+        cell 10 REGP1-F_precise1   criterion programs: 0.308 (MC SE 0.0905, n 26); others: 0.149 (MC SE 0.0080, n 1974): not higher in the first group
+        cell 11 REGP2-F_precise2   criterion programs: 0.811 (MC SE 0.0154, n 646); others: 0.733 (MC SE 0.0120, n 1354): HIGHER in the first group
+      The same without a fixed share: the tenth of the programs with the largest share of such rows against the rest, within null cells:
+        cell  1 TPB-F              top decile (share of rows off >= 0.1821; 0.103 of the programs): 0.113 (MC SE 0.0222, n 203); others: 0.114 (MC SE 0.0075, n 1797): not higher in the first group
+        cell  2 REG-F_tau.10       top decile (share of rows off >= 0.1223; 0.107 of the programs): 0.030 (MC SE 0.0095, n 329); others: 0.029 (MC SE 0.0032, n 2671): not higher in the first group
+        cell  3 REG-X_tau.10       top decile (share of rows off >= 0.1351; 0.102 of the programs): 0.000 (MC SE 0.0000, n 293); others: 0.000 (MC SE 0.0000, n 2707): not higher in the first group
+        cell  4 REG-F_tau.05       top decile (share of rows off >= 0.2662; 0.103 of the programs): 0.015 (MC SE 0.0083, n 206); others: 0.017 (MC SE 0.0030, n 1794): not higher in the first group
+        cell  5 REG-F_tau.20       top decile (share of rows off >= 0.09353; 0.101 of the programs): 0.030 (MC SE 0.0119, n 202); others: 0.031 (MC SE 0.0041, n 1798): not higher in the first group
+        cell  6 REG-X_tau.05       top decile (share of rows off >= 0.277; 0.101 of the programs): 0.000 (MC SE 0.0000, n 201); others: 0.000 (MC SE 0.0000, n 1799): not higher in the first group
+        cell  7 REG-X_tau.20       top decile (share of rows off >= 0.1014; 0.107 of the programs): 0.000 (MC SE 0.0000, n 214); others: 0.001 (MC SE 0.0006, n 1786): not higher in the first group
+        cell  8 REG-F_prequential  top decile (share of rows off >= 0.3022; 0.116 of the programs): 0.030 (MC SE 0.0112, n 232); others: 0.008 (MC SE 0.0022, n 1768): not higher in the first group
+        cell  9 TPB-F_prequential  top decile (share of rows off >= 0.2963; 0.102 of the programs): 0.082 (MC SE 0.0351, n 61); others: 0.061 (MC SE 0.0103, n 539): not higher in the first group
+        cell 10 REGP1-F_precise1   top decile (share of rows off >= 0.2446; 0.104 of the programs): 0.124 (MC SE 0.0228, n 209); others: 0.154 (MC SE 0.0085, n 1791): not higher in the first group
+        cell 11 REGP2-F_precise2   top decile (share of rows off >= 0.7122; 0.103 of the programs): 0.835 (MC SE 0.0259, n 206); others: 0.749 (MC SE 0.0102, n 1794): HIGHER in the first group
+    RB (98.33rd percentiles, replacement sign rule)
+      cell 12 REGP1-F_outlier_c2     warning rate 0.152; matched null cell 10: 0.068; difference 0.084 (MC SE 0.0144, joint) = 5.8 MC SEs: DETECTS
+      cell 13 REGP1-F_outlier_c3.5   warning rate 0.263; matched null cell 10: 0.068; difference 0.195 (MC SE 0.0200, joint) = 9.7 MC SEs: DETECTS
+      cell 14 REGP2-F_twin           warning rate 1.000; matched null cell 11: 0.675; difference 0.325 (MC SE 0.0127, joint) = 25.5 MC SEs: DETECTS
+      cell 15 TPB-F_outlier_c3.5     warning rate 0.211; matched null cell  1: 0.034; difference 0.177 (MC SE 0.0208, joint) = 8.5 MC SEs: DETECTS
+      The register's criterion read literally (fit tau 50% or more from the true tau in at least half of the scored rows), within null cells
+      (MC SEs given the thresholds):
+        cell  1 TPB-F              criterion programs:    NA (MC SE     NA, n 0); others: 0.034 (MC SE 0.0041, n 2000): no comparison (one group is empty)
+        cell  2 REG-F_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.005 (MC SE 0.0013, n 3000): no comparison (one group is empty)
+        cell  3 REG-X_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.000 (MC SE 0.0000, n 3000): no comparison (one group is empty)
+        cell  4 REG-F_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 12); others: 0.001 (MC SE 0.0007, n 1988): not higher in the first group
+        cell  5 REG-F_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.008 (MC SE 0.0020, n 2000): no comparison (one group is empty)
+        cell  6 REG-X_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 14); others: 0.000 (MC SE 0.0000, n 1986): not higher in the first group
+        cell  7 REG-X_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.000 (MC SE 0.0000, n 2000): no comparison (one group is empty)
+        cell  8 REG-F_prequential  criterion programs: 0.000 (MC SE 0.0000, n 1); others: 0.002 (MC SE 0.0009, n 1999): not higher in the first group
+        cell  9 TPB-F_prequential  criterion programs:    NA (MC SE     NA, n 0); others: 0.017 (MC SE 0.0052, n 600): no comparison (one group is empty)
+        cell 10 REGP1-F_precise1   criterion programs: 0.077 (MC SE 0.0523, n 26); others: 0.068 (MC SE 0.0057, n 1974): not higher in the first group
+        cell 11 REGP2-F_precise2   criterion programs: 0.745 (MC SE 0.0172, n 646); others: 0.643 (MC SE 0.0130, n 1354): HIGHER in the first group
+      The same without a fixed share: the tenth of the programs with the largest share of such rows against the rest, within null cells:
+        cell  1 TPB-F              top decile (share of rows off >= 0.1821; 0.103 of the programs): 0.039 (MC SE 0.0137, n 203); others: 0.033 (MC SE 0.0042, n 1797): not higher in the first group
+        cell  2 REG-F_tau.10       top decile (share of rows off >= 0.1223; 0.107 of the programs): 0.003 (MC SE 0.0030, n 329); others: 0.005 (MC SE 0.0014, n 2671): not higher in the first group
+        cell  3 REG-X_tau.10       top decile (share of rows off >= 0.1351; 0.102 of the programs): 0.000 (MC SE 0.0000, n 293); others: 0.000 (MC SE 0.0000, n 2707): not higher in the first group
+        cell  4 REG-F_tau.05       top decile (share of rows off >= 0.2662; 0.103 of the programs): 0.000 (MC SE 0.0000, n 206); others: 0.001 (MC SE 0.0008, n 1794): not higher in the first group
+        cell  5 REG-F_tau.20       top decile (share of rows off >= 0.09353; 0.101 of the programs): 0.005 (MC SE 0.0049, n 202); others: 0.008 (MC SE 0.0021, n 1798): not higher in the first group
+        cell  6 REG-X_tau.05       top decile (share of rows off >= 0.277; 0.101 of the programs): 0.000 (MC SE 0.0000, n 201); others: 0.000 (MC SE 0.0000, n 1799): not higher in the first group
+        cell  7 REG-X_tau.20       top decile (share of rows off >= 0.1014; 0.107 of the programs): 0.000 (MC SE 0.0000, n 214); others: 0.000 (MC SE 0.0000, n 1786): not higher in the first group
+        cell  8 REG-F_prequential  top decile (share of rows off >= 0.3022; 0.116 of the programs): 0.009 (MC SE 0.0061, n 232); others: 0.001 (MC SE 0.0006, n 1768): not higher in the first group
+        cell  9 TPB-F_prequential  top decile (share of rows off >= 0.2963; 0.102 of the programs): 0.033 (MC SE 0.0228, n 61); others: 0.015 (MC SE 0.0052, n 539): not higher in the first group
+        cell 10 REGP1-F_precise1   top decile (share of rows off >= 0.2446; 0.104 of the programs): 0.033 (MC SE 0.0124, n 209); others: 0.073 (MC SE 0.0061, n 1791): not higher in the first group
+        cell 11 REGP2-F_precise2   top decile (share of rows off >= 0.7122; 0.103 of the programs): 0.786 (MC SE 0.0286, n 206); others: 0.663 (MC SE 0.0112, n 1794): HIGHER in the first group
+    CUR (the default)
+      cell 12 REGP1-F_outlier_c2     warning rate 0.732; matched null cell 10: 0.312; difference 0.419 (MC SE 0.0174) = 24.1 MC SEs: DETECTS
+      cell 13 REGP1-F_outlier_c3.5   warning rate 0.932; matched null cell 10: 0.312; difference 0.620 (MC SE 0.0131) = 47.4 MC SEs: DETECTS
+      cell 14 REGP2-F_twin           warning rate 1.000; matched null cell 11: 0.903; difference 0.096 (MC SE 0.0066) = 14.6 MC SEs: DETECTS
+      cell 15 TPB-F_outlier_c3.5     warning rate 0.881; matched null cell  1: 0.333; difference 0.548 (MC SE 0.0127) = 43.3 MC SEs: DETECTS
+      The register's criterion read literally (fit tau 50% or more from the true tau in at least half of the scored rows), within null cells
+      (MC SEs given the thresholds):
+        cell  1 TPB-F              criterion programs:    NA (MC SE     NA, n 0); others: 0.333 (MC SE 0.0075, n 4000): no comparison (one group is empty)
+        cell  2 REG-F_tau.10       criterion programs: 0.000 (MC SE 0.0000, n 2); others: 0.033 (MC SE 0.0023, n 5998): not higher in the first group
+        cell  3 REG-X_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.040 (MC SE 0.0025, n 6000): no comparison (one group is empty)
+        cell  4 REG-F_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 12); others: 0.004 (MC SE 0.0014, n 1988): not higher in the first group
+        cell  5 REG-F_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.060 (MC SE 0.0053, n 2000): no comparison (one group is empty)
+        cell  6 REG-X_tau.05       criterion programs: 0.071 (MC SE 0.0688, n 14); others: 0.033 (MC SE 0.0040, n 1986): not higher in the first group
+        cell  7 REG-X_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.061 (MC SE 0.0054, n 2000): no comparison (one group is empty)
+        cell  8 REG-F_prequential  criterion programs: 1.000 (MC SE 0.0000, n 1); others: 0.046 (MC SE 0.0047, n 1999): HIGHER in the first group
+        cell  9 TPB-F_prequential  criterion programs:    NA (MC SE     NA, n 0); others: 0.228 (MC SE 0.0171, n 600): no comparison (one group is empty)
+        cell 10 REGP1-F_precise1   criterion programs: 0.577 (MC SE 0.0969, n 26); others: 0.309 (MC SE 0.0104, n 1974): not higher in the first group
+        cell 11 REGP2-F_precise2   criterion programs: 0.954 (MC SE 0.0083, n 646); others: 0.880 (MC SE 0.0088, n 1354): HIGHER in the first group
+      The same without a fixed share: the tenth of the programs with the largest share of such rows against the rest, within null cells:
+        cell  1 TPB-F              top decile (share of rows off >= 0.1821; 0.103 of the programs): 0.360 (MC SE 0.0236, n 414); others: 0.330 (MC SE 0.0079, n 3586): not higher in the first group
+        cell  2 REG-F_tau.10       top decile (share of rows off >= 0.1223; 0.107 of the programs): 0.031 (MC SE 0.0068, n 645); others: 0.033 (MC SE 0.0024, n 5355): not higher in the first group
+        cell  3 REG-X_tau.10       top decile (share of rows off >= 0.1351; 0.102 of the programs): 0.049 (MC SE 0.0088, n 610); others: 0.040 (MC SE 0.0027, n 5390): not higher in the first group
+        cell  4 REG-F_tau.05       top decile (share of rows off >= 0.2662; 0.103 of the programs): 0.000 (MC SE 0.0000, n 206); others: 0.004 (MC SE 0.0016, n 1794): not higher in the first group
+        cell  5 REG-F_tau.20       top decile (share of rows off >= 0.09353; 0.101 of the programs): 0.069 (MC SE 0.0179, n 202); others: 0.059 (MC SE 0.0056, n 1798): not higher in the first group
+        cell  6 REG-X_tau.05       top decile (share of rows off >= 0.277; 0.101 of the programs): 0.035 (MC SE 0.0129, n 201); others: 0.033 (MC SE 0.0042, n 1799): not higher in the first group
+        cell  7 REG-X_tau.20       top decile (share of rows off >= 0.1014; 0.107 of the programs): 0.070 (MC SE 0.0175, n 214); others: 0.060 (MC SE 0.0056, n 1786): not higher in the first group
+        cell  8 REG-F_prequential  top decile (share of rows off >= 0.3022; 0.116 of the programs): 0.112 (MC SE 0.0207, n 232); others: 0.038 (MC SE 0.0045, n 1768): HIGHER in the first group
+        cell  9 TPB-F_prequential  top decile (share of rows off >= 0.2963; 0.102 of the programs): 0.344 (MC SE 0.0608, n 61); others: 0.215 (MC SE 0.0177, n 539): not higher in the first group
+        cell 10 REGP1-F_precise1   top decile (share of rows off >= 0.2446; 0.104 of the programs): 0.373 (MC SE 0.0335, n 209); others: 0.305 (MC SE 0.0109, n 1791): not higher in the first group
+        cell 11 REGP2-F_precise2   top decile (share of rows off >= 0.7122; 0.103 of the programs): 0.976 (MC SE 0.0107, n 206); others: 0.895 (MC SE 0.0072, n 1794): HIGHER in the first group
+
+  Step 5. Null cells that are neither deciding nor transfer cells (prequential fits; reported).
+    R95 (95th percentiles, replacement sign rule)
+      cell  8 REG-F_prequential      warns in 0.0110 (MC SE 0.0026) of correct-model programs: at most .075 (below .025: conservative in this design). In this layout the fit's mean z^2 is 1.651 and PM's is 1.641.
+      cell  9 TPB-F_prequential      warns in 0.0633 (MC SE 0.0109) of correct-model programs: at most .075; not separated from .075 by Monte Carlo error. In this layout the fit's mean z^2 is 2.646 and PM's is 2.441.
+    RB (98.33rd percentiles, replacement sign rule)
+      cell  8 REG-F_prequential      warns in 0.0015 (MC SE 0.0010) of correct-model programs: at most .075 (below .025: conservative in this design). In this layout the fit's mean z^2 is 1.651 and PM's is 1.641.
+      cell  9 TPB-F_prequential      warns in 0.0167 (MC SE 0.0051) of correct-model programs: at most .075 (below .025: conservative in this design). In this layout the fit's mean z^2 is 2.646 and PM's is 2.441.
+
+  Secondary rules (reported only; protocol 5). Whole-check false-warning rate (joint MC SE) in the deciding and transfer cells.
+    R95 with the proposed defaults: thresholds rounded up to two digits, one skill threshold [coverage > 0.056; skill > 6.1]
+      cell 1: 0.1005 (0.0102) | cell 2: 0.0243 (0.0044) | cell 3: 0.0000 (0.0001) | cell 4: 0.0135 (0.0038) | cell 5: 0.0265 (0.0046) | cell 6: 0.0000 (0.0000) | cell 7: 0.0005 (0.0010) | cell 10: 0.1490 (0.0128) | cell 11: 0.7570 (0.0119)
+    RB with the proposed defaults [coverage > 0.068; skill > 8]
+      cell 1: 0.0310 (0.0051) | cell 2: 0.0047 (0.0013) | cell 3: 0.0000 (0.0000) | cell 4: 0.0005 (0.0006) | cell 5: 0.0065 (0.0021) | cell 6: 0.0000 (0.0000) | cell 7: 0.0000 (0.0000) | cell 10: 0.0670 (0.0069) | cell 11: 0.6755 (0.0127)
+    S95: coverage change divided by its paired SE, 95th percentiles [coverage > 4.57; skill_crps > 6.062; skill_log > 5.719]
+      cell 1: 0.1165 (0.0104) | cell 2: 0.0220 (0.0038) | cell 3: 0.0000 (0.0003) | cell 4: 0.0165 (0.0038) | cell 5: 0.0235 (0.0055) | cell 6: 0.0000 (0.0000) | cell 7: 0.0000 (0.0000) | cell 10: 0.0350 (0.0050) | cell 11: 0.3050 (0.0182)
+    SB: the same, 98.33rd percentiles [coverage > 5.344; skill_crps > 7.97; skill_log > 7.062]
+      cell 1: 0.0370 (0.0066) | cell 2: 0.0023 (0.0012) | cell 3: 0.0000 (0.0000) | cell 4: 0.0005 (0.0013) | cell 5: 0.0030 (0.0019) | cell 6: 0.0000 (0.0000) | cell 7: 0.0000 (0.0000) | cell 10: 0.0085 (0.0023) | cell 11: 0.1975 (0.0192)
+    G95: all three changes divided by paired SEs clustered by relation, 95th percentiles [coverage > 2.49; skill_crps > 2.297; skill_log > 2.453]
+      cell 1: 0.1110 (0.0111) | cell 2: 0.0830 (0.0069) | cell 3: 0.0617 (0.0062) | cell 4: 0.0780 (0.0078) | cell 5: 0.0940 (0.0086) | cell 6: 0.0725 (0.0073) | cell 7: 0.0675 (0.0076) | cell 10: 0.1655 (0.0105) | cell 11: 0.3100 (0.0141)
+    GB: the same, 98.33rd percentiles [coverage > 2.93; skill_crps > 3.103; skill_log > 3.215]
+      cell 1: 0.0360 (0.0076) | cell 2: 0.0327 (0.0040) | cell 3: 0.0193 (0.0033) | cell 4: 0.0265 (0.0059) | cell 5: 0.0400 (0.0059) | cell 6: 0.0180 (0.0045) | cell 7: 0.0225 (0.0043) | cell 10: 0.0775 (0.0085) | cell 11: 0.2045 (0.0138)
+    R95 with thresholds from cells 2 and 3 only (without cell 1) [coverage > 0.03597; skill_crps > 4.946; skill_log > 4.707]
+      cell 1: 0.2955 (0.0363) | cell 2: 0.0873 (0.0113) | cell 3: 0.0050 (0.0049) | cell 4: 0.0515 (0.0076) | cell 5: 0.1000 (0.0145) | cell 6: 0.0005 (0.0011) | cell 7: 0.0120 (0.0085) | cell 10: 0.2950 (0.0424) | cell 11: 0.8530 (0.0155)
+    RB without cell 1 [coverage > 0.04317; skill_crps > 6.083; skill_log > 5.722]
+      cell 1: 0.1845 (0.0220) | cell 2: 0.0313 (0.0044) | cell 3: 0.0007 (0.0006) | cell 4: 0.0170 (0.0036) | cell 5: 0.0370 (0.0062) | cell 6: 0.0000 (0.0000) | cell 7: 0.0050 (0.0018) | cell 10: 0.1990 (0.0198) | cell 11: 0.8025 (0.0189)
+    R95 without cell 2 [coverage > 0.05556; skill_crps > 6.062; skill_log > 5.719]
+      cell 1: 0.1140 (0.0104) | cell 2: 0.0290 (0.0042) | cell 3: 0.0000 (0.0003) | cell 4: 0.0165 (0.0038) | cell 5: 0.0310 (0.0058) | cell 6: 0.0000 (0.0000) | cell 7: 0.0005 (0.0010) | cell 10: 0.1510 (0.0129) | cell 11: 0.7580 (0.0119)
+    RB without cell 2 [coverage > 0.0679; skill_crps > 7.97; skill_log > 7.062]
+      cell 1: 0.0340 (0.0062) | cell 2: 0.0050 (0.0016) | cell 3: 0.0000 (0.0000) | cell 4: 0.0010 (0.0014) | cell 5: 0.0080 (0.0023) | cell 6: 0.0000 (0.0000) | cell 7: 0.0000 (0.0000) | cell 10: 0.0685 (0.0070) | cell 11: 0.6755 (0.0127)
+    R95 without cell 3 [coverage > 0.05556; skill_crps > 6.062; skill_log > 5.719]
+      cell 1: 0.1140 (0.0104) | cell 2: 0.0290 (0.0042) | cell 3: 0.0000 (0.0003) | cell 4: 0.0165 (0.0038) | cell 5: 0.0310 (0.0058) | cell 6: 0.0000 (0.0000) | cell 7: 0.0005 (0.0010) | cell 10: 0.1510 (0.0129) | cell 11: 0.7580 (0.0119)
+    RB without cell 3 [coverage > 0.0679; skill_crps > 7.97; skill_log > 7.062]
+      cell 1: 0.0340 (0.0062) | cell 2: 0.0050 (0.0016) | cell 3: 0.0000 (0.0000) | cell 4: 0.0010 (0.0014) | cell 5: 0.0080 (0.0023) | cell 6: 0.0000 (0.0000) | cell 7: 0.0000 (0.0000) | cell 10: 0.0685 (0.0070) | cell 11: 0.6755 (0.0127)
+
+  The register's entry CHA-063 has its own criterion: "check that 1 lies at or above" the 95th null percentile of
+  |change in skill| / SE of the fit's mean (the current yardstick). All programs of each deciding cell:
+    cell 1 TPB-F          skill_crps: 95th percentile 0.6953 (MC SE 0.01391): 1 is at or above | skill_log: 2.121 (MC SE 0.03989): 1 is BELOW
+    cell 2 REG-F_tau.10   skill_crps: 95th percentile 0.2672 (MC SE 0.004137): 1 is at or above | skill_log: 0.8222 (MC SE 0.01303): 1 is at or above
+    cell 3 REG-X_tau.10   skill_crps: 95th percentile 0.1128 (MC SE 0.001682): 1 is at or above | skill_log: 0.3292 (MC SE 0.004806): 1 is at or above
+
+=====================================================================================
+Check: tau_hindsight (leave-one-out tau)
+=====================================================================================
+
+  Calibration under the correct model (reported beside every rate; protocol 7 and 9). Mean (MC SE) over programs.
+  A fit whose mean z^2 is away from 1 is itself miscalibrated although the model is correct; a warning there is counted as
+  false by the register's definition, and it is also a correct statement about the fit.
+    cell  1 TPB-F                  oracle z^2 1.007 (0.0034) cov 0.949 (0.0004) | fit z^2 1.122 (0.0041) cov 0.939 (0.0005) | LOO z^2 1.375 (0.0058) cov 0.918 (0.0005) | fit minus oracle z^2 0.115 (0.0027) | mean change in coverage (LOO minus fit) -0.020 (0.0001) | rates: CS 0.1700, R95 0.0575, RB 0.0155
+    cell  2 REG-F_tau.10           oracle z^2 1.005 (0.0045) cov 0.949 (0.0005) | fit z^2 1.011 (0.0042) cov 0.956 (0.0005) | LOO z^2 1.134 (0.0043) cov 0.936 (0.0005) | fit minus oracle z^2 0.006 (0.0020) | mean change in coverage (LOO minus fit) -0.019 (0.0001) | rates: CS 0.0510, R95 0.0797, RB 0.0237
+    cell  3 REG-X_tau.10           oracle z^2 0.999 (0.0019) cov 0.950 (0.0003) | fit z^2 1.027 (0.0018) cov 0.949 (0.0003) | LOO z^2 1.133 (0.0019) cov 0.934 (0.0003) | fit minus oracle z^2 0.028 (0.0015) | mean change in coverage (LOO minus fit) -0.015 (0.0001) | rates: CS 0.2687, R95 0.0817, RB 0.0270
+    cell  4 REG-F_tau.05           oracle z^2 0.987 (0.0077) cov 0.951 (0.0010) | fit z^2 0.974 (0.0073) cov 0.959 (0.0009) | LOO z^2 1.057 (0.0073) cov 0.944 (0.0009) | fit minus oracle z^2 -0.012 (0.0028) | mean change in coverage (LOO minus fit) -0.015 (0.0002) | rates: CS 0.0465, R95 0.0690, RB 0.0205
+    cell  5 REG-F_tau.20           oracle z^2 1.002 (0.0078) cov 0.950 (0.0009) | fit z^2 1.021 (0.0074) cov 0.954 (0.0009) | LOO z^2 1.183 (0.0077) cov 0.934 (0.0009) | fit minus oracle z^2 0.019 (0.0038) | mean change in coverage (LOO minus fit) -0.020 (0.0002) | rates: CS 0.1045, R95 0.0740, RB 0.0220
+    cell  6 REG-X_tau.05           oracle z^2 1.000 (0.0032) cov 0.950 (0.0005) | fit z^2 1.000 (0.0029) cov 0.952 (0.0004) | LOO z^2 1.083 (0.0030) cov 0.939 (0.0004) | fit minus oracle z^2 0.000 (0.0023) | mean change in coverage (LOO minus fit) -0.013 (0.0002) | rates: CS 0.1105, R95 0.0695, RB 0.0215
+    cell  7 REG-X_tau.20           oracle z^2 0.996 (0.0034) cov 0.951 (0.0005) | fit z^2 1.041 (0.0034) cov 0.947 (0.0005) | LOO z^2 1.159 (0.0036) cov 0.932 (0.0005) | fit minus oracle z^2 0.045 (0.0029) | mean change in coverage (LOO minus fit) -0.016 (0.0002) | rates: CS 0.3895, R95 0.0910, RB 0.0365
+    cell  8 REG-F_prequential      oracle z^2 0.999 (0.0072) cov 0.950 (0.0009) | fit z^2 1.651 (0.0081) cov 0.899 (0.0008) | LOO: not scored (tau_hindsight is skipped for a prequential fit)
+    cell  9 TPB-F_prequential      oracle z^2 1.010 (0.0093) cov 0.949 (0.0012) | fit z^2 2.646 (0.0367) cov 0.883 (0.0012) | LOO: not scored (tau_hindsight is skipped for a prequential fit)
+    cell 10 REGP1-F_precise1       oracle z^2 1.013 (0.0078) cov 0.949 (0.0009) | fit z^2 1.147 (0.0091) cov 0.933 (0.0011) | LOO z^2 1.278 (0.0094) cov 0.919 (0.0011) | fit minus oracle z^2 0.134 (0.0050) | mean change in coverage (LOO minus fit) -0.013 (0.0002) | rates: CS 0.2465, R95 0.0765, RB 0.0490
+    cell 11 REGP2-F_precise2       oracle z^2 1.002 (0.0077) cov 0.949 (0.0009) | fit z^2 1.852 (0.0173) cov 0.863 (0.0017) | LOO z^2 1.808 (0.0160) cov 0.869 (0.0016) | fit minus oracle z^2 0.851 (0.0138) | mean change in coverage (LOO minus fit) 0.007 (0.0004) | rates: CS 0.4430, R95 0.1385, RB 0.1090
+
+  Step 2. Do the current thresholds stay? False-warning rate of CS, all programs; deciding cells 1 to 3, then transfer cells:
+    cell  1 TPB-F                  rate 0.1700 (MC SE 0.0059,  4000 programs): ABOVE .075
+    cell  2 REG-F_tau.10           rate 0.0510 (MC SE 0.0028,  6000 programs): at most .075
+    cell  3 REG-X_tau.10           rate 0.2687 (MC SE 0.0057,  6000 programs): ABOVE .075
+    cell  4 REG-F_tau.05           rate 0.0465 (MC SE 0.0047,  2000 programs): at most .075
+    cell  5 REG-F_tau.20           rate 0.1045 (MC SE 0.0068,  2000 programs): ABOVE .075
+    cell  6 REG-X_tau.05           rate 0.1105 (MC SE 0.0070,  2000 programs): ABOVE .075
+    cell  7 REG-X_tau.20           rate 0.3895 (MC SE 0.0109,  2000 programs): ABOVE .075
+    cell 10 REGP1-F_precise1       rate 0.2465 (MC SE 0.0096,  2000 programs): ABOVE .075
+    cell 11 REGP2-F_precise2       rate 0.4430 (MC SE 0.0111,  2000 programs): ABOVE .075
+    -> MOVE: the rate is above .075 in cell(s) 1, 3, 5, 6, 7, 10, 11.
+
+  Step 3. Where do they move? Rates on the evaluation halves (cells 1 to 3) and on all programs (transfer cells).
+    R95 thresholds (largest calibration-half percentile of cells 1 to 3):
+      |change in coverage| > 0.03597 (5 of 139 scored rows; set by cell 2); |change in skill_crps| / SE_pd > 3.841 (cell 3); |change in skill_log| / SE_pd > 3.099 (cell 2)
+      cell 1 percentiles (bootstrap MC SE): coverage 0.03086 = 10 rows (0.001506), skill_crps 2.742 (0.03176), skill_log 3.032 (0.03311)
+      cell 2 percentiles (bootstrap MC SE): coverage 0.03597 = 5 rows (0), skill_crps 2.862 (0.02856), skill_log 3.099 (0.03417)
+      cell 3 percentiles (bootstrap MC SE): coverage 0.03378 = 5 rows (0), skill_crps 3.841 (0.03542), skill_log 2.926 (0.01878)
+    cell  1 TPB-F                  rate 0.0575 (MC SE 0.0071 joint; 0.0052 given the thresholds,  2000 programs): at most .075; not separated from .075 by Monte Carlo error
+    cell  2 REG-F_tau.10           rate 0.0797 (MC SE 0.0065 joint; 0.0049 given the thresholds,  3000 programs): ABOVE .075; not separated from .075 by Monte Carlo error
+    cell  3 REG-X_tau.10           rate 0.0817 (MC SE 0.0072 joint; 0.0050 given the thresholds,  3000 programs): ABOVE .075; not separated from .075 by Monte Carlo error
+    cell  4 REG-F_tau.05           rate 0.0690 (MC SE 0.0065 joint; 0.0057 given the thresholds,  2000 programs): at most .075; not separated from .075 by Monte Carlo error
+    cell  5 REG-F_tau.20           rate 0.0740 (MC SE 0.0070 joint; 0.0059 given the thresholds,  2000 programs): at most .075; not separated from .075 by Monte Carlo error
+    cell  6 REG-X_tau.05           rate 0.0695 (MC SE 0.0080 joint; 0.0057 given the thresholds,  2000 programs): at most .075; not separated from .075 by Monte Carlo error
+    cell  7 REG-X_tau.20           rate 0.0910 (MC SE 0.0072 joint; 0.0064 given the thresholds,  2000 programs): ABOVE .075; not separated from .075 by Monte Carlo error
+    cell 10 REGP1-F_precise1       rate 0.0765 (MC SE 0.0066 joint; 0.0059 given the thresholds,  2000 programs): ABOVE .075; not separated from .075 by Monte Carlo error
+    cell 11 REGP2-F_precise2       rate 0.1385 (MC SE 0.0077 joint; 0.0077 given the thresholds,  2000 programs): ABOVE .075
+    -> R95 is not adopted: its rate is above .075 in cell(s) 2, 3, 7, 10, 11. (Three triggers at their 95th percentiles: expected, protocol 5.)
+    RB thresholds (largest calibration-half percentile of cells 1 to 3):
+      |change in coverage| > 0.04317 (6 of 139 scored rows; set by cell 2); |change in skill_crps| / SE_pd > 4.206 (cell 3); |change in skill_log| / SE_pd > 3.43 (cell 2)
+      cell 1 percentiles (bootstrap MC SE): coverage 0.03395 = 11 rows (0.001547), skill_crps 2.998 (0.03864), skill_log 3.31 (0.02498)
+      cell 2 percentiles (bootstrap MC SE): coverage 0.04317 = 6 rows (0), skill_crps 3.352 (0.05352), skill_log 3.43 (0.0354)
+      cell 3 percentiles (bootstrap MC SE): coverage 0.03378 = 5 rows (0.003241), skill_crps 4.206 (0.04814), skill_log 3.21 (0.04032)
+    cell  1 TPB-F                  rate 0.0155 (MC SE 0.0034 joint; 0.0028 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  2 REG-F_tau.10           rate 0.0237 (MC SE 0.0035 joint; 0.0028 given the thresholds,  3000 programs): at most .075 (below .025: conservative in this design)
+    cell  3 REG-X_tau.10           rate 0.0270 (MC SE 0.0037 joint; 0.0030 given the thresholds,  3000 programs): at most .075
+    cell  4 REG-F_tau.05           rate 0.0205 (MC SE 0.0037 joint; 0.0032 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  5 REG-F_tau.20           rate 0.0220 (MC SE 0.0033 joint; 0.0033 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  6 REG-X_tau.05           rate 0.0215 (MC SE 0.0039 joint; 0.0032 given the thresholds,  2000 programs): at most .075 (below .025: conservative in this design)
+    cell  7 REG-X_tau.20           rate 0.0365 (MC SE 0.0045 joint; 0.0042 given the thresholds,  2000 programs): at most .075
+    cell 10 REGP1-F_precise1       rate 0.0490 (MC SE 0.0052 joint; 0.0048 given the thresholds,  2000 programs): at most .075
+    cell 11 REGP2-F_precise2       rate 0.1090 (MC SE 0.0070 joint; 0.0070 given the thresholds,  2000 programs): ABOVE .075
+    -> UNRESOLVED (layout-dependent): RB keeps the rate at or below .075 in the deciding cells but not in transfer cell(s) 11. Thresholds of this form do not carry over to other layouts.
+    Single triggers of R95 on the same programs (rate; joint MC SE): 
+      cell  1 TPB-F                  coverage 0.0170 (0.0029) | skill_crps 0.0010 (0.0008) | skill_log 0.0400 (0.0062) | replacement sign rule 0.0010
+      cell  2 REG-F_tau.10           coverage 0.0247 (0.0030) | skill_crps 0.0053 (0.0015) | skill_log 0.0507 (0.0058) | replacement sign rule 0.0000
+      cell  3 REG-X_tau.10           coverage 0.0137 (0.0020) | skill_crps 0.0483 (0.0067) | skill_log 0.0270 (0.0042) | replacement sign rule 0.0008
+      cell  4 REG-F_tau.05           coverage 0.0130 (0.0026) | skill_crps 0.0085 (0.0022) | skill_log 0.0495 (0.0059) | replacement sign rule 0.0005
+      cell  5 REG-F_tau.20           coverage 0.0345 (0.0040) | skill_crps 0.0030 (0.0013) | skill_log 0.0360 (0.0060) | replacement sign rule 0.0005
+      cell  6 REG-X_tau.05           coverage 0.0110 (0.0024) | skill_crps 0.0270 (0.0050) | skill_log 0.0405 (0.0065) | replacement sign rule 0.0000
+      cell  7 REG-X_tau.20           coverage 0.0200 (0.0031) | skill_crps 0.0530 (0.0061) | skill_log 0.0210 (0.0038) | replacement sign rule 0.0045
+      cell 10 REGP1-F_precise1       coverage 0.0095 (0.0021) | skill_crps 0.0015 (0.0008) | skill_log 0.0400 (0.0051) | replacement sign rule 0.0280
+      cell 11 REGP2-F_precise2       coverage 0.0470 (0.0045) | skill_crps 0.0000 (0.0000) | skill_log 0.0040 (0.0020) | replacement sign rule 0.0900
+    Note: a rate of R95 or RB lies within 3 joint MC SEs of .075, so the step from one rule to the next is not separated by
+    Monte Carlo error. The branch follows the point estimates (protocol 7); both threshold sets are printed above.
+
+  Readings of the rule (protocol 7). A is the verdict. B, C and D are pre-specified alternatives for the maintainer's ruling.
+    A. binding: transfer cells 4-7, 10, 11; R95 judged on the whole check                                -> UNRESOLVED (layout-dependent)
+    B. transfer cells 4-7 only (a warning in the precise-row layouts 10 and 11 is not counted as false)  -> MOVE to RB
+    C. R95 judged trigger by trigger (each magnitude trigger at most .075); transfer cells 4-7, 10, 11   -> MOVE to R95
+    D. B and C together                                                                                  -> MOVE to R95
+
+  Two-sided reading of the band (protocol 7; reported beside the verdict, it does not replace it unless the maintainer
+  has ruled before the run that the two-sided band binds). Position of each rate against [.025, .075] by point estimate,
+  and the 3-MC-SE mark (joint MC SE for R95 and RB):
+    CS (current thresholds, replacement sign rule)
+      cell  1 TPB-F                  rate 0.1700 (MC SE 0.0059): above .075; separated from both edges by more than 3 MC SEs
+      cell  2 REG-F_tau.10           rate 0.0510 (MC SE 0.0028): inside [.025, .075]; separated from both edges by more than 3 MC SEs
+      cell  3 REG-X_tau.10           rate 0.2687 (MC SE 0.0057): above .075; separated from both edges by more than 3 MC SEs
+      cell  4 REG-F_tau.05           rate 0.0465 (MC SE 0.0047): inside [.025, .075]; separated from both edges by more than 3 MC SEs
+      cell  5 REG-F_tau.20           rate 0.1045 (MC SE 0.0068): above .075; separated from both edges by more than 3 MC SEs
+      cell  6 REG-X_tau.05           rate 0.1105 (MC SE 0.0070): above .075; separated from both edges by more than 3 MC SEs
+      cell  7 REG-X_tau.20           rate 0.3895 (MC SE 0.0109): above .075; separated from both edges by more than 3 MC SEs
+      cell 10 REGP1-F_precise1       rate 0.2465 (MC SE 0.0096): above .075; separated from both edges by more than 3 MC SEs
+      cell 11 REGP2-F_precise2       rate 0.4430 (MC SE 0.0111): above .075; separated from both edges by more than 3 MC SEs
+    R95 (95th percentiles, replacement sign rule)
+      cell  1 TPB-F                  rate 0.0575 (MC SE 0.0071): inside [.025, .075]; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell  2 REG-F_tau.10           rate 0.0797 (MC SE 0.0065): above .075; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell  3 REG-X_tau.10           rate 0.0817 (MC SE 0.0072): above .075; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell  4 REG-F_tau.05           rate 0.0690 (MC SE 0.0065): inside [.025, .075]; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell  5 REG-F_tau.20           rate 0.0740 (MC SE 0.0070): inside [.025, .075]; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell  6 REG-X_tau.05           rate 0.0695 (MC SE 0.0080): inside [.025, .075]; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell  7 REG-X_tau.20           rate 0.0910 (MC SE 0.0072): above .075; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell 10 REGP1-F_precise1       rate 0.0765 (MC SE 0.0066): above .075; not separated from .075 by Monte Carlo error (within 3 MC SEs)
+      cell 11 REGP2-F_precise2       rate 0.1385 (MC SE 0.0077): above .075; separated from both edges by more than 3 MC SEs
+    RB (98.33rd percentiles, replacement sign rule)
+      cell  1 TPB-F                  rate 0.0155 (MC SE 0.0034): below .025; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  2 REG-F_tau.10           rate 0.0237 (MC SE 0.0035): below .025; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  3 REG-X_tau.10           rate 0.0270 (MC SE 0.0037): inside [.025, .075]; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  4 REG-F_tau.05           rate 0.0205 (MC SE 0.0037): below .025; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  5 REG-F_tau.20           rate 0.0220 (MC SE 0.0033): below .025; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  6 REG-X_tau.05           rate 0.0215 (MC SE 0.0039): below .025; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell  7 REG-X_tau.20           rate 0.0365 (MC SE 0.0045): inside [.025, .075]; not separated from .025 by Monte Carlo error (within 3 MC SEs)
+      cell 10 REGP1-F_precise1       rate 0.0490 (MC SE 0.0052): inside [.025, .075]; separated from both edges by more than 3 MC SEs
+      cell 11 REGP2-F_precise2       rate 0.1090 (MC SE 0.0070): above .075; separated from both edges by more than 3 MC SEs
+    two-sided reading A (cells and R95 reading of reading A above) -> UNRESOLVED
+    two-sided reading B (cells and R95 reading of reading B above) -> UNRESOLVED
+    two-sided reading C (cells and R95 reading of reading C above) -> UNRESOLVED
+    two-sided reading D (cells and R95 reading of reading D above) -> UNRESOLVED
+    -> The two-sided reading gives another branch than the verdict (reading A): UNRESOLVED against UNRESOLVED (layout-dependent). Which reading binds is the maintainer's ruling (protocol 7).
+
+  Step 1. Sign rule. The register's replacement is part of R95 and RB.
+    cell 1 TPB-F          any sign change (current rule) 0.0057; replacement rule 0.0010 (MC SE 0.0005); inclusive variant 0.0010
+    cell 2 REG-F_tau.10   any sign change (current rule) 0.0020; replacement rule 0.0000 (MC SE 0.0000); inclusive variant 0.0000
+    cell 3 REG-X_tau.10   any sign change (current rule) 0.2095; replacement rule 0.0008 (MC SE 0.0004); inclusive variant 0.0008
+    Missed flips under R95: 0 program(s) in every cell
+    Missed flips under RB: 0 program(s) in every cell
+
+  Step 4. Power (reported; it does not change steps 2 and 3).
+    R95 (95th percentiles, replacement sign rule)
+      cell 12 REGP1-F_outlier_c2     warning rate 0.194; matched null cell 10: 0.076; difference 0.117 (MC SE 0.0133, joint) = 8.8 MC SEs: DETECTS
+      cell 13 REGP1-F_outlier_c3.5   warning rate 0.876; matched null cell 10: 0.076; difference 0.799 (MC SE 0.0118, joint) = 67.5 MC SEs: DETECTS
+      cell 14 REGP2-F_twin           warning rate 0.856; matched null cell 11: 0.139; difference 0.718 (MC SE 0.0142, joint) = 50.6 MC SEs: DETECTS
+      cell 15 TPB-F_outlier_c3.5     warning rate 0.339; matched null cell  1: 0.058; difference 0.281 (MC SE 0.0163, joint) = 17.3 MC SEs: DETECTS
+      The register's criterion read literally (fit tau 50% or more from the true tau in at least half of the scored rows), within null cells
+      (MC SEs given the thresholds):
+        cell  1 TPB-F              criterion programs:    NA (MC SE     NA, n 0); others: 0.058 (MC SE 0.0052, n 2000): no comparison (one group is empty)
+        cell  2 REG-F_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.080 (MC SE 0.0049, n 3000): no comparison (one group is empty)
+        cell  3 REG-X_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.082 (MC SE 0.0050, n 3000): no comparison (one group is empty)
+        cell  4 REG-F_tau.05       criterion programs: 0.083 (MC SE 0.0798, n 12); others: 0.069 (MC SE 0.0057, n 1988): not higher in the first group
+        cell  5 REG-F_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.074 (MC SE 0.0059, n 2000): no comparison (one group is empty)
+        cell  6 REG-X_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 14); others: 0.070 (MC SE 0.0057, n 1986): not higher in the first group
+        cell  7 REG-X_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.091 (MC SE 0.0064, n 2000): no comparison (one group is empty)
+        cell 10 REGP1-F_precise1   criterion programs: 0.000 (MC SE 0.0000, n 26); others: 0.078 (MC SE 0.0060, n 1974): not higher in the first group
+        cell 11 REGP2-F_precise2   criterion programs: 0.141 (MC SE 0.0137, n 646); others: 0.137 (MC SE 0.0094, n 1354): not higher in the first group
+      The same without a fixed share: the tenth of the programs with the largest share of such rows against the rest, within null cells:
+        cell  1 TPB-F              top decile (share of rows off >= 0.1821; 0.103 of the programs): 0.015 (MC SE 0.0085, n 203); others: 0.062 (MC SE 0.0057, n 1797): not higher in the first group
+        cell  2 REG-F_tau.10       top decile (share of rows off >= 0.1223; 0.107 of the programs): 0.073 (MC SE 0.0143, n 329); others: 0.080 (MC SE 0.0053, n 2671): not higher in the first group
+        cell  3 REG-X_tau.10       top decile (share of rows off >= 0.1351; 0.102 of the programs): 0.102 (MC SE 0.0177, n 293); others: 0.079 (MC SE 0.0052, n 2707): not higher in the first group
+        cell  4 REG-F_tau.05       top decile (share of rows off >= 0.2662; 0.103 of the programs): 0.068 (MC SE 0.0175, n 206); others: 0.069 (MC SE 0.0060, n 1794): not higher in the first group
+        cell  5 REG-F_tau.20       top decile (share of rows off >= 0.09353; 0.101 of the programs): 0.054 (MC SE 0.0160, n 202); others: 0.076 (MC SE 0.0063, n 1798): not higher in the first group
+        cell  6 REG-X_tau.05       top decile (share of rows off >= 0.277; 0.101 of the programs): 0.055 (MC SE 0.0160, n 201); others: 0.071 (MC SE 0.0061, n 1799): not higher in the first group
+        cell  7 REG-X_tau.20       top decile (share of rows off >= 0.1014; 0.107 of the programs): 0.089 (MC SE 0.0194, n 214); others: 0.091 (MC SE 0.0068, n 1786): not higher in the first group
+        cell 10 REGP1-F_precise1   top decile (share of rows off >= 0.2446; 0.104 of the programs): 0.086 (MC SE 0.0194, n 209); others: 0.075 (MC SE 0.0062, n 1791): not higher in the first group
+        cell 11 REGP2-F_precise2   top decile (share of rows off >= 0.7122; 0.103 of the programs): 0.141 (MC SE 0.0242, n 206); others: 0.138 (MC SE 0.0081, n 1794): not higher in the first group
+    RB (98.33rd percentiles, replacement sign rule)
+      cell 12 REGP1-F_outlier_c2     warning rate 0.145; matched null cell 10: 0.049; difference 0.096 (MC SE 0.0126, joint) = 7.6 MC SEs: DETECTS
+      cell 13 REGP1-F_outlier_c3.5   warning rate 0.758; matched null cell 10: 0.049; difference 0.709 (MC SE 0.0158, joint) = 44.8 MC SEs: DETECTS
+      cell 14 REGP2-F_twin           warning rate 0.739; matched null cell 11: 0.109; difference 0.630 (MC SE 0.0163, joint) = 38.7 MC SEs: DETECTS
+      cell 15 TPB-F_outlier_c3.5     warning rate 0.095; matched null cell  1: 0.015; difference 0.080 (MC SE 0.0099, joint) = 8.0 MC SEs: DETECTS
+      The register's criterion read literally (fit tau 50% or more from the true tau in at least half of the scored rows), within null cells
+      (MC SEs given the thresholds):
+        cell  1 TPB-F              criterion programs:    NA (MC SE     NA, n 0); others: 0.015 (MC SE 0.0028, n 2000): no comparison (one group is empty)
+        cell  2 REG-F_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.024 (MC SE 0.0028, n 3000): no comparison (one group is empty)
+        cell  3 REG-X_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.027 (MC SE 0.0030, n 3000): no comparison (one group is empty)
+        cell  4 REG-F_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 12); others: 0.021 (MC SE 0.0032, n 1988): not higher in the first group
+        cell  5 REG-F_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.022 (MC SE 0.0033, n 2000): no comparison (one group is empty)
+        cell  6 REG-X_tau.05       criterion programs: 0.000 (MC SE 0.0000, n 14); others: 0.022 (MC SE 0.0033, n 1986): not higher in the first group
+        cell  7 REG-X_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.036 (MC SE 0.0042, n 2000): no comparison (one group is empty)
+        cell 10 REGP1-F_precise1   criterion programs: 0.000 (MC SE 0.0000, n 26); others: 0.050 (MC SE 0.0049, n 1974): not higher in the first group
+        cell 11 REGP2-F_precise2   criterion programs: 0.108 (MC SE 0.0122, n 646); others: 0.109 (MC SE 0.0085, n 1354): not higher in the first group
+      The same without a fixed share: the tenth of the programs with the largest share of such rows against the rest, within null cells:
+        cell  1 TPB-F              top decile (share of rows off >= 0.1821; 0.103 of the programs): 0.005 (MC SE 0.0049, n 203); others: 0.017 (MC SE 0.0030, n 1797): not higher in the first group
+        cell  2 REG-F_tau.10       top decile (share of rows off >= 0.1223; 0.107 of the programs): 0.021 (MC SE 0.0080, n 329); others: 0.024 (MC SE 0.0030, n 2671): not higher in the first group
+        cell  3 REG-X_tau.10       top decile (share of rows off >= 0.1351; 0.102 of the programs): 0.034 (MC SE 0.0106, n 293); others: 0.026 (MC SE 0.0031, n 2707): not higher in the first group
+        cell  4 REG-F_tau.05       top decile (share of rows off >= 0.2662; 0.103 of the programs): 0.015 (MC SE 0.0083, n 206); others: 0.021 (MC SE 0.0034, n 1794): not higher in the first group
+        cell  5 REG-F_tau.20       top decile (share of rows off >= 0.09353; 0.101 of the programs): 0.015 (MC SE 0.0085, n 202); others: 0.023 (MC SE 0.0035, n 1798): not higher in the first group
+        cell  6 REG-X_tau.05       top decile (share of rows off >= 0.277; 0.101 of the programs): 0.020 (MC SE 0.0099, n 201); others: 0.022 (MC SE 0.0034, n 1799): not higher in the first group
+        cell  7 REG-X_tau.20       top decile (share of rows off >= 0.1014; 0.107 of the programs): 0.047 (MC SE 0.0144, n 214); others: 0.035 (MC SE 0.0044, n 1786): not higher in the first group
+        cell 10 REGP1-F_precise1   top decile (share of rows off >= 0.2446; 0.104 of the programs): 0.053 (MC SE 0.0154, n 209); others: 0.049 (MC SE 0.0051, n 1791): not higher in the first group
+        cell 11 REGP2-F_precise2   top decile (share of rows off >= 0.7122; 0.103 of the programs): 0.092 (MC SE 0.0202, n 206); others: 0.111 (MC SE 0.0074, n 1794): not higher in the first group
+    CUR (the default)
+      cell 12 REGP1-F_outlier_c2     warning rate 0.846; matched null cell 10: 0.254; difference 0.593 (MC SE 0.0150) = 39.5 MC SEs: DETECTS
+      cell 13 REGP1-F_outlier_c3.5   warning rate 1.000; matched null cell 10: 0.254; difference 0.747 (MC SE 0.0097) = 76.7 MC SEs: DETECTS
+      cell 14 REGP2-F_twin           warning rate 0.814; matched null cell 11: 0.475; difference 0.339 (MC SE 0.0166) = 20.4 MC SEs: DETECTS
+      cell 15 TPB-F_outlier_c3.5     warning rate 0.996; matched null cell  1: 0.172; difference 0.824 (MC SE 0.0063) = 130.9 MC SEs: DETECTS
+      The register's criterion read literally (fit tau 50% or more from the true tau in at least half of the scored rows), within null cells
+      (MC SEs given the thresholds):
+        cell  1 TPB-F              criterion programs:    NA (MC SE     NA, n 0); others: 0.172 (MC SE 0.0060, n 4000): no comparison (one group is empty)
+        cell  2 REG-F_tau.10       criterion programs: 0.000 (MC SE 0.0000, n 2); others: 0.051 (MC SE 0.0028, n 5998): not higher in the first group
+        cell  3 REG-X_tau.10       criterion programs:    NA (MC SE     NA, n 0); others: 0.393 (MC SE 0.0063, n 6000): no comparison (one group is empty)
+        cell  4 REG-F_tau.05       criterion programs: 0.083 (MC SE 0.0798, n 12); others: 0.047 (MC SE 0.0048, n 1988): not higher in the first group
+        cell  5 REG-F_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.105 (MC SE 0.0069, n 2000): no comparison (one group is empty)
+        cell  6 REG-X_tau.05       criterion programs: 0.357 (MC SE 0.1281, n 14); others: 0.237 (MC SE 0.0095, n 1986): not higher in the first group
+        cell  7 REG-X_tau.20       criterion programs:    NA (MC SE     NA, n 0); others: 0.495 (MC SE 0.0112, n 2000): no comparison (one group is empty)
+        cell 10 REGP1-F_precise1   criterion programs: 0.423 (MC SE 0.0969, n 26); others: 0.251 (MC SE 0.0098, n 1974): not higher in the first group
+        cell 11 REGP2-F_precise2   criterion programs: 0.488 (MC SE 0.0197, n 646); others: 0.470 (MC SE 0.0136, n 1354): not higher in the first group
+      The same without a fixed share: the tenth of the programs with the largest share of such rows against the rest, within null cells:
+        cell  1 TPB-F              top decile (share of rows off >= 0.1821; 0.103 of the programs): 0.198 (MC SE 0.0196, n 414); others: 0.169 (MC SE 0.0063, n 3586): not higher in the first group
+        cell  2 REG-F_tau.10       top decile (share of rows off >= 0.1223; 0.107 of the programs): 0.054 (MC SE 0.0089, n 645); others: 0.051 (MC SE 0.0030, n 5355): not higher in the first group
+        cell  3 REG-X_tau.10       top decile (share of rows off >= 0.1351; 0.102 of the programs): 0.384 (MC SE 0.0197, n 610); others: 0.394 (MC SE 0.0067, n 5390): not higher in the first group
+        cell  4 REG-F_tau.05       top decile (share of rows off >= 0.2662; 0.103 of the programs): 0.044 (MC SE 0.0142, n 206); others: 0.048 (MC SE 0.0050, n 1794): not higher in the first group
+        cell  5 REG-F_tau.20       top decile (share of rows off >= 0.09353; 0.101 of the programs): 0.109 (MC SE 0.0219, n 202); others: 0.105 (MC SE 0.0072, n 1798): not higher in the first group
+        cell  6 REG-X_tau.05       top decile (share of rows off >= 0.277; 0.101 of the programs): 0.229 (MC SE 0.0296, n 201); others: 0.239 (MC SE 0.0101, n 1799): not higher in the first group
+        cell  7 REG-X_tau.20       top decile (share of rows off >= 0.1014; 0.107 of the programs): 0.383 (MC SE 0.0332, n 214); others: 0.508 (MC SE 0.0118, n 1786): not higher in the first group
+        cell 10 REGP1-F_precise1   top decile (share of rows off >= 0.2446; 0.104 of the programs): 0.354 (MC SE 0.0331, n 209); others: 0.242 (MC SE 0.0101, n 1791): HIGHER in the first group
+        cell 11 REGP2-F_precise2   top decile (share of rows off >= 0.7122; 0.103 of the programs): 0.437 (MC SE 0.0346, n 206); others: 0.480 (MC SE 0.0118, n 1794): not higher in the first group
+
+  Step 5. Null cells that are neither deciding nor transfer cells (prequential fits; reported).
+    R95 (95th percentiles, replacement sign rule)
+      cell  8 REG-F_prequential      not evaluated: tau_hindsight is skipped for a prequential fit
+      cell  9 TPB-F_prequential      not evaluated: tau_hindsight is skipped for a prequential fit
+    RB (98.33rd percentiles, replacement sign rule)
+      cell  8 REG-F_prequential      not evaluated: tau_hindsight is skipped for a prequential fit
+      cell  9 TPB-F_prequential      not evaluated: tau_hindsight is skipped for a prequential fit
+
+  Secondary rules (reported only; protocol 5). Whole-check false-warning rate (joint MC SE) in the deciding and transfer cells.
+    R95 with the proposed defaults: thresholds rounded up to two digits, one skill threshold [coverage > 0.036; skill > 3.9]
+      cell 1: 0.0210 (0.0033) | cell 2: 0.0320 (0.0034) | cell 3: 0.0530 (0.0061) | cell 4: 0.0230 (0.0034) | cell 5: 0.0390 (0.0041) | cell 6: 0.0315 (0.0054) | cell 7: 0.0695 (0.0066) | cell 10: 0.0420 (0.0047) | cell 11: 0.1355 (0.0075)
+    RB with the proposed defaults [coverage > 0.044; skill > 4.3]
+      cell 1: 0.0020 (0.0014) | cell 2: 0.0070 (0.0016) | cell 3: 0.0167 (0.0036) | cell 4: 0.0040 (0.0015) | cell 5: 0.0100 (0.0020) | cell 6: 0.0075 (0.0023) | cell 7: 0.0290 (0.0046) | cell 10: 0.0305 (0.0040) | cell 11: 0.1090 (0.0069)
+    S95: coverage change divided by its paired SE, 95th percentiles [coverage > 3.167; skill_crps > 3.841; skill_log > 3.099]
+      cell 1: 0.0880 (0.0091) | cell 2: 0.0550 (0.0060) | cell 3: 0.0687 (0.0070) | cell 4: 0.0560 (0.0061) | cell 5: 0.0395 (0.0062) | cell 6: 0.0595 (0.0075) | cell 7: 0.0720 (0.0068) | cell 10: 0.0685 (0.0063) | cell 11: 0.0955 (0.0066)
+    SB: the same, 98.33rd percentiles [coverage > 3.38; skill_crps > 4.206; skill_log > 3.43]
+      cell 1: 0.0345 (0.0051) | cell 2: 0.0177 (0.0032) | cell 3: 0.0233 (0.0037) | cell 4: 0.0190 (0.0036) | cell 5: 0.0130 (0.0027) | cell 6: 0.0190 (0.0037) | cell 7: 0.0305 (0.0042) | cell 10: 0.0475 (0.0051) | cell 11: 0.0905 (0.0064)
+    G95: all three changes divided by paired SEs clustered by relation, 95th percentiles [coverage > 2.897; skill_crps > 2.658; skill_log > 3.747]
+      cell 1: 0.1320 (0.0097) | cell 2: 0.1063 (0.0066) | cell 3: 0.0437 (0.0050) | cell 4: 0.1165 (0.0088) | cell 5: 0.0690 (0.0061) | cell 6: 0.0635 (0.0061) | cell 7: 0.0395 (0.0044) | cell 10: 0.0795 (0.0064) | cell 11: 0.1095 (0.0075)
+    GB: the same, 98.33rd percentiles [coverage > 3.18; skill_crps > 3.198; skill_log > 4.759]
+      cell 1: 0.0345 (0.0061) | cell 2: 0.0430 (0.0054) | cell 3: 0.0157 (0.0028) | cell 4: 0.0410 (0.0055) | cell 5: 0.0240 (0.0039) | cell 6: 0.0180 (0.0039) | cell 7: 0.0190 (0.0036) | cell 10: 0.0480 (0.0050) | cell 11: 0.0975 (0.0069)
+    R95 with thresholds from cells 2 and 3 only (without cell 1) [coverage > 0.03597; skill_crps > 3.841; skill_log > 3.099]
+      cell 1: 0.0575 (0.0071) | cell 2: 0.0797 (0.0066) | cell 3: 0.0817 (0.0072) | cell 4: 0.0690 (0.0066) | cell 5: 0.0740 (0.0071) | cell 6: 0.0695 (0.0081) | cell 7: 0.0910 (0.0072) | cell 10: 0.0765 (0.0067) | cell 11: 0.1385 (0.0077)
+    RB without cell 1 [coverage > 0.04317; skill_crps > 4.206; skill_log > 3.43]
+      cell 1: 0.0155 (0.0034) | cell 2: 0.0237 (0.0036) | cell 3: 0.0270 (0.0037) | cell 4: 0.0205 (0.0037) | cell 5: 0.0220 (0.0033) | cell 6: 0.0215 (0.0039) | cell 7: 0.0365 (0.0046) | cell 10: 0.0490 (0.0052) | cell 11: 0.1090 (0.0070)
+    R95 without cell 2 [coverage > 0.03378; skill_crps > 3.841; skill_log > 3.032]
+      cell 1: 0.0885 (0.0123) | cell 2: 0.1613 (0.0080) | cell 3: 0.0887 (0.0082) | cell 4: 0.1220 (0.0090) | cell 5: 0.1570 (0.0096) | cell 6: 0.0795 (0.0087) | cell 7: 0.0970 (0.0075) | cell 10: 0.1095 (0.0080) | cell 11: 0.1830 (0.0090)
+    RB without cell 2 [coverage > 0.03395; skill_crps > 4.206; skill_log > 3.31]
+      cell 1: 0.0375 (0.0075) | cell 2: 0.1253 (0.0355) | cell 3: 0.0413 (0.0059) | cell 4: 0.0870 (0.0217) | cell 5: 0.1265 (0.0355) | cell 6: 0.0350 (0.0057) | cell 7: 0.0545 (0.0079) | cell 10: 0.0865 (0.0134) | cell 11: 0.1785 (0.0219)
+    R95 without cell 3 [coverage > 0.03597; skill_crps > 2.862; skill_log > 3.099]
+      cell 1: 0.0805 (0.0090) | cell 2: 0.1277 (0.0076) | cell 3: 0.3773 (0.0171) | cell 4: 0.1270 (0.0086) | cell 5: 0.1090 (0.0076) | cell 6: 0.2745 (0.0157) | cell 7: 0.3900 (0.0204) | cell 10: 0.1130 (0.0079) | cell 11: 0.1480 (0.0082)
+    RB without cell 3 [coverage > 0.04317; skill_crps > 3.352; skill_log > 3.43]
+      cell 1: 0.0185 (0.0040) | cell 2: 0.0433 (0.0046) | cell 3: 0.1657 (0.0157) | cell 4: 0.0455 (0.0051) | cell 5: 0.0330 (0.0046) | cell 6: 0.1020 (0.0115) | cell 7: 0.1715 (0.0161) | cell 10: 0.0565 (0.0058) | cell 11: 0.1090 (0.0070)
+
+  The register's entry CHA-063 has its own criterion: "check that 1 lies at or above" the 95th null percentile of
+  |change in skill| / SE of the fit's mean (the current yardstick). All programs of each deciding cell:
+    cell 1 TPB-F          skill_crps: 95th percentile 0.1529 (MC SE 0.002406): 1 is at or above | skill_log: 1.573 (MC SE 0.0412): 1 is BELOW
+    cell 2 REG-F_tau.10   skill_crps: 95th percentile 0.08111 (MC SE 0.0007127): 1 is at or above | skill_log: 0.9764 (MC SE 0.01338): 1 is at or above
+    cell 3 REG-X_tau.10   skill_crps: 95th percentile 0.255 (MC SE 0.002884): 1 is at or above | skill_log: 2.059 (MC SE 0.04924): 1 is BELOW
+
+=====================================================================================
+VERDICT (protocol 7)
+=====================================================================================
+
+tau_sensitivity (Paule-Mandel tau): UNRESOLVED (layout-dependent)
+  Rule: none. RB keeps the false-warning rate at or below .075 in the deciding cells, but not in every transfer cell.
+  Sign rule: the register's replacement ('the sign changes and the CR2 interval of the skill excludes 0 under one model but not the other').
+  R95: missed flips: 1. Power cells in which the contamination is detected: 12, 13, 14, 15; not detected: none. Transfer or prequential null cells above .075: 10, 11.
+  RB: missed flips: 3. Power cells in which the contamination is detected: 12, 13, 14, 15; not detected: none. Transfer or prequential null cells above .075: 11.
+  The alternative readings B, C, D do not all give this branch (see 'Readings of the rule' above): A UNRESOLVED (layout-dependent); B MOVE to RB; C UNRESOLVED (layout-dependent); D MOVE to R95. The maintainer's ruling is needed (protocol 9).
+  two-sided reading: UNRESOLVED (two-sided B: UNRESOLVED; C: UNRESOLVED; D: UNRESOLVED). Not the verdict unless the maintainer ruled before the run that the two-sided band binds (protocol 7).
+
+tau_hindsight (leave-one-out tau): UNRESOLVED (layout-dependent)
+  Rule: none. RB keeps the false-warning rate at or below .075 in the deciding cells, but not in every transfer cell.
+  Sign rule: the register's replacement ('the sign changes and the CR2 interval of the skill excludes 0 under one model but not the other').
+  R95: missed flips: 0. Power cells in which the contamination is detected: 12, 13, 14, 15; not detected: none. Transfer or prequential null cells above .075: 7, 10, 11.
+  RB: missed flips: 0. Power cells in which the contamination is detected: 12, 13, 14, 15; not detected: none. Transfer or prequential null cells above .075: 11.
+  The alternative readings B, C, D do not all give this branch (see 'Readings of the rule' above): A UNRESOLVED (layout-dependent); B MOVE to RB; C MOVE to R95; D MOVE to R95. The maintainer's ruling is needed (protocol 9).
+  two-sided reading: UNRESOLVED (two-sided B: UNRESOLVED; C: UNRESOLVED; D: UNRESOLVED). Not the verdict unless the maintainer ruled before the run that the two-sided band binds (protocol 7).
+
+What the rule says to do next (protocol 8; proposals, the maintainer decides):
+  - In every valid outcome: replace the two sign triggers (R/check.R, line 1767) by the register's replacement sign rule;
+    state the measured false-warning rates and power in the help text (R/check.R, lines 86-94); record this test as the
+    warrant of CHB-016. For CHA-063 record only the line 'CHA-063 has its own criterion' above. CHA-062 is not tested here.
+  - tau_sensitivity: UNRESOLVED (layout-dependent). The check reports its numbers as a note, not a warning, until another statistic is tested
+    (the secondary rules S and G above; CHA-062 names a paired cluster bootstrap test of the change).
+    Missed flips occurred. The maintainer may consider the inclusive wording ('excludes 0 under at least one model').
+    That is outside the register's rule; its false-warning rate is the adopted rule's rate plus the missed flips.
+    The help text should say for the layouts of cell(s) 10, 11: R95 warns in more than .075 of correct-model programs there; the lines above give the rate and the mean z^2 of the fit and of the rescored model.
+    Missed flips occurred. The maintainer may consider the inclusive wording ('excludes 0 under at least one model').
+    That is outside the register's rule; its false-warning rate is the adopted rule's rate plus the missed flips.
+    The help text should say for the layouts of cell(s) 11: RB warns in more than .075 of correct-model programs there; the lines above give the rate and the mean z^2 of the fit and of the rescored model.
+  - tau_hindsight: UNRESOLVED (layout-dependent). The check reports its numbers as a note, not a warning, until another statistic is tested
+    (the secondary rules S and G above; CHA-062 names a paired cluster bootstrap test of the change).
+    The help text should say for the layouts of cell(s) 7, 10, 11: R95 warns in more than .075 of correct-model programs there; the lines above give the rate and the mean z^2 of the fit and of the rescored model.
+    The help text should say for the layouts of cell(s) 11: RB warns in more than .075 of correct-model programs there; the lines above give the rate and the mean z^2 of the fit and of the rescored model.
+
+Secondary metrics (mean changes, the rate at which either check warns, rates by direction of the tau error) are in
+cells.csv; they do not enter the rule.
+
+Verdict record written: C:/qtpR-sim/out-sim3/CHB-016/verdict.csv (md5 7785059592ecd8565df579131b464eae)

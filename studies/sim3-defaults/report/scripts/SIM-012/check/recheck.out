@@ -1,0 +1,49 @@
+rows 14 programs 10000 failed 0 warned 0,0,0,0,4,1,0,0,0,0,0,0,0,105 sum 110 kinds max 2 
+fingerprint e1aaef2710d7cae1fd12c9c11de36fae run_md5 ba5e981c039ee762a279d3fde419fd61 version 0.0.1.9006 
+min _n 10000 
+control stab_pairs 0.04790 0.00164 att z -1.25 edge dist 13.93 
+control stab_reviews 0.04650 0.00130 att z -2.66 edge dist 16.55 
+control stab_relation 0.04940 0.00217 att z -0.25 edge dist 11.26 
+cell 1 stab_pairs 0.04790 -16.49 | stab_reviews 0.04650 -21.94 | stab_relation 0.04940 -11.81 max+3se 0.05590 
+cell 2 stab_pairs 0.05100 -14.00 | stab_reviews 0.04540 -23.17 | stab_relation 0.04760 -12.87 max+3se 0.05614 
+cell 3 stab_pairs 0.04820 -16.15 | stab_reviews 0.04600 -22.41 | stab_relation 0.04920 -11.93 max+3se 0.05569 
+cell 4 stab_pairs 0.05735 -9.77 | stab_reviews 0.05297 -15.88 | stab_relation 0.05240 -10.14 max+3se 0.06277 
+cell 5 stab_pairs 0.05465 -11.63 | stab_reviews 0.05153 -17.17 | stab_relation 0.05460 -8.98 max+3se 0.06142 
+cell 6 stab_pairs 0.08465 4.43 | stab_reviews 0.07310 -1.16 | stab_relation 0.08470 3.48 max+3se 0.09305 
+cell 7 stab_pairs 0.05075 -14.31 | stab_reviews 0.05137 -17.66 | stab_relation 0.05190 -10.41 max+3se 0.05856 
+cell 8 stab_pairs 0.05630 -10.56 | stab_reviews 0.05420 -14.89 | stab_relation 0.06040 -6.13 max+3se 0.06755 
+cell 9 stab_pairs 0.05230 -13.25 | stab_reviews 0.06540 -6.16 | stab_relation 0.05720 -7.66 max+3se 0.07008 
+cell 10 stab_pairs 0.06060 -7.74 | stab_reviews 0.05527 -13.91 | stab_relation 0.05950 -6.55 max+3se 0.06660 
+cell 11 stab_pairs 0.05060 -14.52 | stab_reviews 0.04777 -21.14 | stab_relation 0.04940 -11.81 max+3se 0.05590 
+cell 12 stab_pairs 0.05275 -12.74 | stab_reviews 0.04947 -19.30 | stab_relation 0.05020 -11.36 max+3se 0.05799 
+cell 13 stab_pairs 0.06540 -5.02 | stab_reviews 0.05893 -11.04 | stab_relation 0.06070 -5.99 max+3se 0.07113 
+cell 14 stab_pairs 0.06340 -6.10 | stab_reviews 0.07537 0.22 | stab_relation 0.06570 -3.75 max+3se 0.08044 
+rates below .025 in test cells: 0 
+cells 3-10 all <= .075: FALSE 
+cells 7-10 any > .075: FALSE 
+single above .075: cell 6 stab12 0.08210 0.00275 
+single above .075: cell 6 stab23 0.08720 0.00282 
+single above .075: cell 6 rev2 0.07620 0.00265 
+single above .075: cell 6 rev3 0.07930 0.00270 
+single above .075: cell 9 rev1 0.07660 0.00266 
+single above .075: cell 14 rev1 0.07950 0.00271 
+single above .075: cell 14 rev2 0.08060 0.00272 
+cell 6 minus 1 stab_pairs 0.03675 0.00273 
+cell 6 minus 1 stab_reviews 0.02660 0.00209 
+cell 6 minus 1 stab_relation 0.03530 0.00353 
+cell 6 minus 2 stab_pairs 0.03365 0.00277 
+cell 6 minus 2 stab_reviews 0.02770 0.00208 
+cell 6 minus 2 stab_relation 0.03710 0.00351 
+cell 6 minus 5 stab_pairs 0.03000 0.00280 
+cell 6 minus 5 stab_reviews 0.02157 0.00214 
+cell 6 minus 5 stab_relation 0.03010 0.00359 
+cell 4 pooled fall 0.0242 theta 2000 0.3127 theta 2030 0.3069 pubtheta_change -0.0043 0.0003 rel_excess 0.00012 0.00003 SE 2000 0.072 0.216 SE 2030 0.035 0.104 cor_y_n -0.091 
+cell 6 pooled fall 0.0467 theta 2000 0.3245 theta 2030 0.3114 pubtheta_change -0.0101 0.0003 rel_excess 0.00065 0.00004 SE 2000 0.072 0.216 SE 2030 0.035 0.104 cor_y_n -0.190 
+cell 12 pooled fall 0.0158 theta 2000 0.3107 theta 2030 0.3036 pubtheta_change -0.0051 0.0003 rel_excess 0.00003 0.00002 SE 2000 0.050 0.150 SE 2030 0.024 0.072 cor_y_n -0.057 
+cell 13 pooled fall 0.0276 theta 2000 0.3187 theta 2030 0.3058 pubtheta_change -0.0102 0.0003 rel_excess 0.00023 0.00003 SE 2000 0.050 0.150 SE 2030 0.024 0.072 cor_y_n -0.109 
+cor_y_n all cells: 1:-0.000 2:-0.001 3:-0.088 4:-0.091 5:-0.183 6:-0.190 7:-0.012 8:-0.013 9:-0.092 10:-0.096 11:0.001 12:-0.057 13:-0.109 14:-0.344 
+cell 1 bx12_low -0.00002 0.00005; bx12_mid -0.00002 0.00005; bx12_high -0.00005 0.00005; bx23_low 0.00003 0.00004; bx23_mid -0.00003 0.00004; bx23_high 0.00001 0.00004 
+cell 2 bx12_low -0.00010 0.00006; bx12_mid 0.00004 0.00006; bx12_high -0.00005 0.00005; bx23_low 0.00011 0.00005; bx23_mid -0.00002 0.00004; bx23_high 0.00002 0.00004 
+cell 5 bx12_low 0.00004 0.00005; bx12_mid 0.00017 0.00004; bx12_high 0.00020 0.00005; bx23_low -0.00001 0.00004; bx23_mid -0.00000 0.00003; bx23_high 0.00001 0.00004 
+cell 6 bx12_low 0.00125 0.00008; bx12_mid 0.00081 0.00007; bx12_high 0.00003 0.00005; bx23_low 0.00107 0.00006; bx23_mid 0.00069 0.00005; bx23_high 0.00011 0.00004 
+timing sum 7398.6 h 2.055 min 484.7 max 592.5 

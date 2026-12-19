@@ -1,0 +1,89 @@
+SIM-012 verdict (protocol.md, section 7)
+Input:  C:/qtpR-sim/out-sim3/SIM-012/cells.csv
+        md5 fd86bb7936f7600046e0d10b2dc75aeb; sha256 5192941649b31809d894eab8bbb40025f528428983b40dd838c2474e20e39be4
+Stage 2: not needed (no cell of the register's design and no control rate is within 3 MC SEs of its limit)
+Full run: 14 cells x 10000 programs; failed programs: 0 in all; programs with a warning: 110 (most kinds in one cell: 2)
+
+Step 1. Control (cell 1: no selection, constant n; stage 1, 10000 programs). Band [.02500, .07500]; attainable size .04995
+  review pairs           .04790 (MC SE .00164; -1.2 MC SEs from the attainable size)  inside the band
+  reviews vs reference   .04650 (MC SE .00130; -2.7 MC SEs from the attainable size)  inside the band
+  relation level         .04940 (MC SE .00217; -0.3 MC SEs from the attainable size)  inside the band
+
+Step 2. Test cells: rejection rates of p_stable_crps < .05, read against .07500
+  (rate, MC SE; * above the threshold by more than 3 MC SEs; ~ within 3 MC SEs of it;
+   + differs from the control by more than 3 combined MC SEs)
+  cell  2 growth              mu 0.30 w 1.00 g 0.05 a2015 | pairs .05100 (.00171)    | reviews .04540 (.00128)    | relation .04760 (.00213)    | does not exceed
+  cell  3 sel50               mu 0.30 w 0.50 g 0.00       | pairs .04820 (.00166)    | reviews .04600 (.00129)    | relation .04920 (.00216)    | does not exceed
+  cell  4 sel50_growth        mu 0.30 w 0.50 g 0.05 a2015 | pairs .05735 (.00181)+   | reviews .05297 (.00139)+   | relation .05240 (.00223)    | does not exceed
+  cell  5 sel20               mu 0.30 w 0.20 g 0.00       | pairs .05465 (.00175)    | reviews .05153 (.00137)    | relation .05460 (.00227)    | does not exceed
+  cell  6 sel20_growth        mu 0.30 w 0.20 g 0.05 a2015 | pairs .08465 (.00218)*+  | reviews .07310 (.00164)~+  | relation .08470 (.00278)*+  | EXCEEDS
+  cell  7 low_sel50           mu 0.10 w 0.50 g 0.00       | pairs .05075 (.00169)    | reviews .05137 (.00134)    | relation .05190 (.00222)    | does not exceed
+  cell  8 low_sel50_growth    mu 0.10 w 0.50 g 0.05 a2015 | pairs .05630 (.00177)+   | reviews .05420 (.00140)+   | relation .06040 (.00238)+   | does not exceed
+  cell  9 low_sel20           mu 0.10 w 0.20 g 0.00       | pairs .05230 (.00171)    | reviews .06540 (.00156)+   | relation .05720 (.00232)    | does not exceed
+  cell 10 low_sel20_growth    mu 0.10 w 0.20 g 0.05 a2015 | pairs .06060 (.00186)+   | reviews .05527 (.00142)+   | relation .05950 (.00237)+   | does not exceed
+  cell 11 growth_a2000        mu 0.30 w 1.00 g 0.05 a2000 | pairs .05060 (.00168)    | reviews .04777 (.00129)    | relation .04940 (.00217)    | does not exceed
+  cell 12 sel50_growth_a2000  mu 0.30 w 0.50 g 0.05 a2000 | pairs .05275 (.00175)    | reviews .04947 (.00132)    | relation .05020 (.00218)    | does not exceed
+  cell 13 sel20_growth_a2000  mu 0.30 w 0.20 g 0.05 a2000 | pairs .06540 (.00191)+   | reviews .05893 (.00146)+   | relation .06070 (.00239)+   | does not exceed
+  cell 14 harsh_sel05         mu 0.20 w 0.05 g 0.00       | pairs .06340 (.00190)+   | reviews .07537 (.00169)~+  | relation .06570 (.00248)+   | NOT SETTLED
+  INDETERMINATE: still within 3 MC SEs of the threshold after stage 2 (50000 programs).
+  NOT SETTLED: within 3 MC SEs after stage 1; cells outside the register's design have no stage 2.
+
+  Single tests with an estimate above .07500 in cells that do not exceed. The rule reads the rates
+  pooled over the two pairs and over the three reviews (protocol.md, section 7, step 2); the pooled
+  rate hides these:
+  - cell 9 (low_sel20), review R2008: .07660 (MC SE .00266)
+  - cell 14 (harsh_sel05), review R2008: .07950 (MC SE .00271)
+  - cell 14 (harsh_sel05), review R2015: .08060 (MC SE .00272)
+
+  Secondary rates (reported only): log-score versions and the change test
+  cell  1 control             | stablog_pairs .0485 (.0016) | stablog_reviews .0395 (.0012) | stablog_relation .0458 (.0021) | change_pairs .0493 (.0015)
+  cell  2 growth              | stablog_pairs .0497 (.0017) | stablog_reviews .0372 (.0012) | stablog_relation .0458 (.0021) | change_pairs .0479 (.0015)
+  cell  3 sel50               | stablog_pairs .0478 (.0016) | stablog_reviews .0391 (.0012) | stablog_relation .0488 (.0022) | change_pairs .0507 (.0016)
+  cell  4 sel50_growth        | stablog_pairs .0580 (.0018) | stablog_reviews .0450 (.0013) | stablog_relation .0520 (.0022) | change_pairs .0462 (.0015)
+  cell  5 sel20               | stablog_pairs .0530 (.0017) | stablog_reviews .0459 (.0013) | stablog_relation .0546 (.0023) | change_pairs .0526 (.0016)
+  cell  6 sel20_growth        | stablog_pairs .0890 (.0022) | stablog_reviews .0735 (.0017) | stablog_relation .0870 (.0028) | change_pairs .0566 (.0016)
+  cell  7 low_sel50           | stablog_pairs .0486 (.0016) | stablog_reviews .0401 (.0012) | stablog_relation .0481 (.0021) | change_pairs .0512 (.0016)
+  cell  8 low_sel50_growth    | stablog_pairs .0554 (.0018) | stablog_reviews .0412 (.0012) | stablog_relation .0560 (.0023) | change_pairs .0551 (.0016)
+  cell  9 low_sel20           | stablog_pairs .0466 (.0016) | stablog_reviews .0398 (.0012) | stablog_relation .0461 (.0021) | change_pairs .0467 (.0015)
+  cell 10 low_sel20_growth    | stablog_pairs .0676 (.0020) | stablog_reviews .0495 (.0014) | stablog_relation .0636 (.0024) | change_pairs .0604 (.0017)
+  cell 11 growth_a2000        | stablog_pairs .0494 (.0017) | stablog_reviews .0404 (.0012) | stablog_relation .0472 (.0021) | change_pairs .0490 (.0016)
+  cell 12 sel50_growth_a2000  | stablog_pairs .0512 (.0017) | stablog_reviews .0409 (.0012) | stablog_relation .0472 (.0021) | change_pairs .0464 (.0015)
+  cell 13 sel20_growth_a2000  | stablog_pairs .0622 (.0019) | stablog_reviews .0496 (.0013) | stablog_relation .0563 (.0023) | change_pairs .0502 (.0016)
+  cell 14 harsh_sel05         | stablog_pairs .0578 (.0018) | stablog_reviews .0548 (.0014) | stablog_relation .0585 (.0023) | change_pairs .0603 (.0017)
+
+Step 3. Branches of the register's design
+  B  selection and growing n (cells 4, 6, 12, 13): HOLDS; exceeding: 6 (sel20_growth); indeterminate: none
+  C  selection, constant n (cells 3, 5):           does not hold; exceeding: none; indeterminate: none
+  D  growing n, no selection (cells 2, 11):        does not hold; exceeding: none; indeterminate: none
+
+Step 4. Verdict
+VERDICT (the register's rule; cells 3, 4, 5, 6, 12, 13): RULE FIRES.
+Branch D (growing n without selection; cells 2, 11; its own action): does not hold.
+Extension (mu = .10; cells 7 to 10; reported beside the verdict): does not exceed; exceeding: none; not settled: none.
+Reported only (cell 14, mu = .20, weight .05): NOT SETTLED.
+
+Detail of the exceeding cells (reported; it does not decide)
+  cell 6 (sel20_growth): above .07500 in: review pairs, relation level
+    against the control: review pairs +.03675 (.00273)+; relation level +.03530 (.00353)+
+    premise of the register's sentence: the pooled published mean falls by .0467 by design (material from .01): yes;
+    excess gain at relation level +.00065 (MC SE .00004; pairs +.00068 and +.00059): positive by more than 3 MC SEs -> premise MET
+    minus cell 5 (sel20; does not exceed): review pairs +.03000 (.00280)+; reviews vs reference +.02157 (.00214)+; relation level +.03010 (.00359)+
+    minus cell 2 (growth; does not exceed): review pairs +.03365 (.00277)+; reviews vs reference +.02770 (.00208)+; relation level +.03710 (.00351)+
+
+What the rule says to do next (register, SIM-012)
+  The register's action applies. Document, with the rates above:
+    - cell 6 (sel20_growth; mu 0.30, publication weight 0.20, SEs from U(0.072, 0.216) in 2000 to
+      U(0.035, 0.104) in 2030): the stable-effect test detects change in the published literature
+      rather than in the true effect.
+  Prioritise bias-adjusted references (issue #12).
+  Note: in no exceeding cell of the register's design is the rate of the reviews against the
+    reference above the threshold. A reference enters only that test, so a bias-adjusted reference
+    cannot change the rates that exceed. The consequence of this run is the documentation; it gives
+    no evidence that issue #12 would remove the rejections.
+
+Branch D (protocol.md, section 8)
+  Branch D does not hold: with growing n and no selection no rate is within 3 MC SEs of .07500 or above it.
+
+Extension and reported cells (protocol.md, section 8; they do not fire the register's rule)
+  The extension does not exceed.
+  Cell 14 (reported only): NOT SETTLED.

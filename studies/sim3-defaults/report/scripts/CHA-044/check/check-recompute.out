@@ -1,0 +1,67 @@
+md5 8e58a1e29076584a4a68d617481308e5 rows 3044 cols 285 
+stamps 1 modes full 
+exact 2400 sim 644 reps 50000 seed 4404401 
+max num_err 5.118517e-12 max marg_err 7.682743e-14 
+verdict pairs 5674051 direct 64400 mismatch 0 
+tpb cells 14 identity TRUE 14 
+step1 cells 482 
+D narrow max 0.0448839 single n=83 r2=0 above 316 ; wide max 0.0249967 tpb_commitment above 0
+B narrow max 0.0235384 single n=39 r2=0 above 0 ; wide max 0.0249967 tpb_commitment above 0
+J narrow max 0.0249906 single n=91 r2=0.8 above 0 ; wide max 0.0249967 tpb_commitment above 0
+S narrow max 0.0249982 tpb_commitment n=NA r2=NA above 0 ; wide max 0.0249967 tpb_commitment above 0
+D n=20 r2=0: 0.035349
+either verdict (narrow + wide), exact null, largest by loading:
+D 0.0686 0.0590 0.0557 0.0547 0.0490 | overall 0.0686 at r2=0 n=83 
+B 0.0439 0.0405 0.0400 0.0390 0.0370 | overall 0.0439 at r2=0 n=58 
+J 0.0489 0.0485 0.0494 0.0492 0.0490 | overall 0.0494 at r2=0.5 n=56 
+S 0.0492 0.0492 0.0497 0.0496 0.0495 | overall 0.0497 at r2=0.5 n=56 
+power cells 960 0.2914 0.2196 0.2665 0.2877 J-B 0.0468 
+cells r2<=.5 576 J-B 0.0473 
+null 92 null+mixed 276 
+B W 0.7155 above 77 U 0.02385 blind n 14 w 12 either 22 both 4
+   layout   n  G loading   nar   wid
+    equal  10 50    0.00 FALSE  TRUE
+    equal  10 20    0.25 FALSE  TRUE
+    equal  10 50    0.25 FALSE  TRUE
+    equal  10  5    0.50 FALSE  TRUE
+    equal  10 20    0.50 FALSE  TRUE
+    equal  10 50    0.50 FALSE  TRUE
+    equal  10  5    0.64 FALSE  TRUE
+    equal  10 20    0.64  TRUE  TRUE
+    equal  10 50    0.64  TRUE  TRUE
+    equal  20 50    0.64  TRUE FALSE
+    equal  10  5    0.80  TRUE FALSE
+    equal  10 20    0.80  TRUE FALSE
+    equal  10 50    0.80  TRUE FALSE
+    equal  20  5    0.80 FALSE  TRUE
+    equal  20 20    0.80  TRUE  TRUE
+    equal  20 50    0.80  TRUE  TRUE
+    equal  50 20    0.80  TRUE FALSE
+    equal  50 50    0.80  TRUE FALSE
+    equal 100 20    0.80  TRUE FALSE
+    equal 100 50    0.80  TRUE FALSE
+ tpbsizes  NA 20    0.80  TRUE FALSE
+ tpbsizes  NA 50    0.80  TRUE FALSE
+J W 0.7162 above 77 U 0.02467 blind n 9 w 12 either 18 both 3
+   layout   n  G loading   nar   wid
+    equal  10 50    0.00 FALSE  TRUE
+    equal  10 20    0.25 FALSE  TRUE
+    equal  10 50    0.25 FALSE  TRUE
+    equal  10  5    0.50 FALSE  TRUE
+    equal  10 20    0.50 FALSE  TRUE
+    equal  10 50    0.50 FALSE  TRUE
+    equal  10  5    0.64 FALSE  TRUE
+    equal  10 20    0.64 FALSE  TRUE
+    equal  10 50    0.64  TRUE  TRUE
+    equal  10 20    0.80  TRUE FALSE
+    equal  10 50    0.80  TRUE FALSE
+    equal  20  5    0.80 FALSE  TRUE
+    equal  20 20    0.80  TRUE  TRUE
+    equal  20 50    0.80  TRUE  TRUE
+    equal  50 50    0.80  TRUE FALSE
+    equal 100 50    0.80  TRUE FALSE
+ tpbsizes  NA 20    0.80  TRUE FALSE
+ tpbsizes  NA 50    0.80  TRUE FALSE
+timing rows 3044 sum secs_total 32248.13 tables rows 500 
+[1] "mode"   "key"    "n"      "loaded" "blocks" "secs"  
+500 2203.8 

@@ -1,0 +1,35 @@
+rows 3840 looks 1 n 50 
+modes full seeds 4160160 
+r_md5 87068dff677c124b48f2df42c2307fe0 script_md5 b8e77f78fba21363d135cd8fdb5aea7e 
+design SCO-016 protocol 2026-12-11, repaired after review 2026-12-18 
+null_maxdiff max 0 non-NA cells 960 
+path_maxdiff max 2.797e-16 min path_programs 1 
+direct_maxdiff max 0 share0 range 1 1 warned_blank range 1 1 
+family values benchmark_only,theory_only,mixed 
+u=0.05 A cells=960 change_zero     0.060903 0.001105 above (q-h)/m=37.0
+u=0.05 A cells=960 flip_log_zero   0.007250 0.000383 below (q-h)/m=-111.6
+u=0.05 A cells=960 flip_crps_zero  0.002667 0.000235 below (q-h)/m=-201.5
+u=0.05 B cells=480 change_zero     0.080556 0.001790 above (q-h)/m=33.8
+u=0.05 B cells=480 flip_log_zero   0.009708 0.000626 below (q-h)/m=-64.3
+u=0.05 B cells=480 flip_crps_zero  0.003417 0.000376 below (q-h)/m=-123.9
+u=0.10 A cells=960 change_zero     0.221493 0.001747 above (q-h)/m=115.3
+u=0.10 A cells=960 flip_log_zero   0.008958 0.000418 below (q-h)/m=-98.2
+u=0.10 A cells=960 flip_crps_zero  0.002563 0.000230 below (q-h)/m=-206.4
+u=0.10 B cells=480 change_zero     0.278646 0.002795 above (q-h)/m=92.5
+u=0.10 B cells=480 flip_log_zero   0.007125 0.000539 below (q-h)/m=-79.6
+u=0.10 B cells=480 flip_crps_zero  0.002875 0.000344 below (q-h)/m=-136.9
+u=0.20 A cells=960 change_zero     0.420339 0.001928 above (q-h)/m=207.6
+u=0.20 A cells=960 flip_log_zero   0.002229 0.000212 below (q-h)/m=-225.2
+u=0.20 A cells=960 flip_crps_zero  0.001375 0.000168 below (q-h)/m=-288.9
+u=0.20 B cells=480 change_zero     0.523646 0.002977 above (q-h)/m=169.2
+u=0.20 B cells=480 flip_log_zero   0.001875 0.000278 below (q-h)/m=-173.1
+u=0.20 B cells=480 flip_crps_zero  0.001417 0.000242 below (q-h)/m=-200.8
+  scenario    u   cov_ref  cov_zero
+1        M 0.00 0.9521236 0.9521236
+2  M_scope 0.00 0.9524489 0.9524489
+3        M 0.05 0.9513991 0.9283401
+4  M_scope 0.05 0.9517251 0.9284719
+5        M 0.10 0.9506632 0.8665021
+6  M_scope 0.10 0.9512685 0.8675719
+7        M 0.20 0.9501414 0.7154472
+8  M_scope 0.20 0.9507659 0.7164318

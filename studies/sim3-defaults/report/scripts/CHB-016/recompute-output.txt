@@ -1,0 +1,125 @@
+cells.csv md5: a5ab28f0ff9a205881f3c44ae02e5f83 
+verdict.csv md5: 7785059592ecd8565df579131b464eae 
+rows (cells): 15 ; programs planned: 34600 ; done: 34600 ; failed: 0 ; other warnings: 0 
+pkg_diff_max (largest): 0 ; verdict disagreements: 0 
+pins in cells.csv: 36f78def8763f81385b7d5f18bbbc2b8 1601601 3d5437feb034eb179f6e151854a8afdc 712943f1407979d6cf5dc97d5f955787 9b86cefdab077b394a3e3cce5064be4e 
+
+ cell                label           role n_reps n_cal n_eval n_scored_min
+    1                TPB-F  null_deciding   4000  2000   2000          324
+    2         REG-F_tau.10  null_deciding   6000  3000   3000          139
+    3         REG-X_tau.10  null_deciding   6000  3000   3000          148
+    4         REG-F_tau.05 null_secondary   2000  2000   2000          139
+    5         REG-F_tau.20 null_secondary   2000  2000   2000          139
+    6         REG-X_tau.05 null_secondary   2000  2000   2000          148
+    7         REG-X_tau.20 null_secondary   2000  2000   2000          148
+    8    REG-F_prequential null_secondary   2000  2000   2000          139
+    9    TPB-F_prequential null_secondary    600   600    600          324
+   10     REGP1-F_precise1 null_secondary   2000  2000   2000          139
+   11     REGP2-F_precise2 null_secondary   2000  2000   2000          139
+   12   REGP1-F_outlier_c2          power   1000  1000   1000          139
+   13 REGP1-F_outlier_c3.5          power   1000  1000   1000          139
+   14         REGP2-F_twin          power   1000  1000   1000          139
+   15   TPB-F_outlier_c3.5          power   1000  1000   1000          324
+ n_scored_max n_skill_min n_skill_max
+          324         322         322
+          139         139         139
+          148         139         139
+          139         139         139
+          139         139         139
+          148         139         139
+          148         139         139
+          139         139         139
+          324         322         322
+          139         139         139
+          139         139         139
+          139         139         139
+          139         139         139
+          139         139         139
+          324         322         322
+
+================ check: pm ================
+ cell    CUR     CS  CS_se    R95 R95_sej R95_n     RB RB_sej  t_cov t_crps
+    1 0.3330 0.3330 0.0075 0.1140  0.0104  2000 0.0340 0.0062 0.0405 0.0565
+    2 0.0327 0.0317 0.0023 0.0290  0.0042  3000 0.0050 0.0016 0.0080 0.0170
+    3 0.0405 0.0002 0.0002 0.0000  0.0003  3000 0.0000 0.0000 0.0000 0.0000
+    4 0.0040 0.0040 0.0014 0.0165  0.0038  2000 0.0010 0.0014 0.0010 0.0140
+    5 0.0600 0.0590 0.0053 0.0310  0.0058  2000 0.0080 0.0023 0.0105 0.0170
+    6 0.0335 0.0000 0.0000 0.0000  0.0000  2000 0.0000 0.0000 0.0000 0.0000
+    7 0.0615 0.0040 0.0014 0.0005  0.0010  2000 0.0000 0.0000 0.0005 0.0000
+   10 0.3125 0.3120 0.0104 0.1510  0.0129  2000 0.0685 0.0070 0.1265 0.0280
+   11 0.9035 0.9035 0.0066 0.7580  0.0119  2000 0.6755 0.0127 0.7305 0.0215
+  t_log
+ 0.0545
+ 0.0130
+ 0.0000
+ 0.0115
+ 0.0170
+ 0.0000
+ 0.0000
+ 0.0145
+ 0.0050
+Step 2 CS holds in all deciding+transfer cells: FALSE ; CS cells above .075: 1, 10, 11 
+R95 cells above .075: 1, 10, 11 ; RB cells above .075: 11 
+RB holds in deciding cells 1-3: TRUE 
+Reading A: UNRESOLVED (layout-dependent) 
+Reading B: MOVE to RB 
+Reading C: UNRESOLVED (layout-dependent) 
+Reading D: MOVE to R95 
+R95 rates within 3 joint MC SEs of .075 (not separated), cells:  
+RB rates within 3 joint MC SEs of .075 (not separated), cells: 10 
+Two-sided: R95 all in [.025,.075]: FALSE ; RB all in [.025,.075]: FALSE ; RB cells below .025: 2, 3, 4, 5, 6, 7 
+Pooled thresholds (value; cell that set it):
+                cov     crps      log
+r95      0.05555556 6.061632 5.719057
+r95_cell 1.00000000 1.000000 1.000000
+rB       0.06790123 7.969754 7.061782
+rB_cell  1.00000000 1.000000 1.000000
+Coverage thresholds in rows: R95 18 of 324 ; RB 22 of 324 
+verdict.csv CS rates vs cells.csv: largest difference 0 
+verdict.csv R95 rates vs cells.csv: largest difference 0 
+verdict.csv RB rates vs cells.csv: largest difference 0 
+
+================ check: loo ================
+ cell    CUR     CS  CS_se    R95 R95_sej R95_n     RB RB_sej  t_cov t_crps
+    1 0.1722 0.1700 0.0059 0.0575  0.0071  2000 0.0155 0.0034 0.0170 0.0010
+    2 0.0513 0.0510 0.0028 0.0797  0.0065  3000 0.0237 0.0035 0.0247 0.0053
+    3 0.3927 0.2687 0.0057 0.0817  0.0072  3000 0.0270 0.0037 0.0137 0.0483
+    4 0.0475 0.0465 0.0047 0.0690  0.0065  2000 0.0205 0.0037 0.0130 0.0085
+    5 0.1050 0.1045 0.0068 0.0740  0.0070  2000 0.0220 0.0033 0.0345 0.0030
+    6 0.2380 0.1105 0.0070 0.0695  0.0080  2000 0.0215 0.0039 0.0110 0.0270
+    7 0.4950 0.3895 0.0109 0.0910  0.0072  2000 0.0365 0.0045 0.0200 0.0530
+   10 0.2535 0.2465 0.0096 0.0765  0.0066  2000 0.0490 0.0052 0.0095 0.0015
+   11 0.4755 0.4430 0.0111 0.1385  0.0077  2000 0.1090 0.0070 0.0470 0.0000
+  t_log
+ 0.0400
+ 0.0507
+ 0.0270
+ 0.0495
+ 0.0360
+ 0.0405
+ 0.0210
+ 0.0400
+ 0.0040
+Step 2 CS holds in all deciding+transfer cells: FALSE ; CS cells above .075: 1, 3, 5, 6, 7, 10, 11 
+R95 cells above .075: 2, 3, 7, 10, 11 ; RB cells above .075: 11 
+RB holds in deciding cells 1-3: TRUE 
+Reading A: UNRESOLVED (layout-dependent) 
+Reading B: MOVE to RB 
+Reading C: MOVE to R95 
+Reading D: MOVE to R95 
+R95 rates within 3 joint MC SEs of .075 (not separated), cells: 1, 2, 3, 4, 5, 6, 7, 10 
+RB rates within 3 joint MC SEs of .075 (not separated), cells:  
+Two-sided: R95 all in [.025,.075]: FALSE ; RB all in [.025,.075]: FALSE ; RB cells below .025: 1, 2, 4, 5, 6 
+Pooled thresholds (value; cell that set it):
+                cov     crps      log
+r95      0.03597122 3.841051 3.099065
+r95_cell 2.00000000 3.000000 2.000000
+rB       0.04316547 4.205680 3.429939
+rB_cell  2.00000000 3.000000 2.000000
+Coverage thresholds in rows: R95 5 of 139 ; RB 6 of 139 
+verdict.csv CS rates vs cells.csv: largest difference 0 
+verdict.csv R95 rates vs cells.csv: largest difference 0 
+verdict.csv RB rates vs cells.csv: largest difference 0 
+
+Oracle validity (null cells): |oracle_cov - .95|/se, |oracle_z2 - 1|/se, |oracle_skc - exp|/se, max over cells 1-11:
+1.6 1.91 1.75 

@@ -1,0 +1,71 @@
+rows: 14  cells: 1,2,3,4,5,6,7,8,9,10,11,12,13,14 
+mode: full  stage: 1  programs: 10000  draws: 1000  alpha: 0.05  base_seed: 512000000 
+package: 0.0.1.9006  fingerprint: e1aaef2710d7cae1fd12c9c11de36fae  run_md5: ba5e981c039ee762a279d3fde419fd61 
+failed per cell: 0,0,0,0,0,0,0,0,0,0,0,0,0,0 ; warned: 0,0,0,0,4,1,0,0,0,0,0,0,0,105  (sum 110 )
+smallest _n of primary and single rates: 10000 
+
+Step 1. Control (cell 1): band [.025, .075], attainable size 50/1001 = 0.04995 
+  stab_pairs     0.04790 (MC SE 0.00164); inside band TRUE; (rate - .04995)/SE = -1.25; dist. to nearest edge in SEs = 13.93
+  stab_reviews   0.04650 (MC SE 0.00130); inside band TRUE; (rate - .04995)/SE = -2.66; dist. to nearest edge in SEs = 16.55
+  stab_relation  0.04940 (MC SE 0.00217); inside band TRUE; (rate - .04995)/SE = -0.25; dist. to nearest edge in SEs = 11.26
+
+Step 2. Test cells: (rate - .075) / MC SE and class; '+' = differs from control by > 3 combined SEs
+  cell  2 growth              mu 0.30 w 1.00 g 0.05 | pairs 0.05100 z=-14.00 below | reviews 0.04540 z=-23.17 below | relation 0.04760 z=-12.87 below | does not exceed
+  cell  3 sel50               mu 0.30 w 0.50 g 0.00 | pairs 0.04820 z=-16.15 below | reviews 0.04600 z=-22.41 below | relation 0.04920 z=-11.93 below | does not exceed
+  cell  4 sel50_growth        mu 0.30 w 0.50 g 0.05 | pairs 0.05735 z=-9.77 below+ | reviews 0.05297 z=-15.88 below+ | relation 0.05240 z=-10.14 below | does not exceed
+  cell  5 sel20               mu 0.30 w 0.20 g 0.00 | pairs 0.05465 z=-11.63 below | reviews 0.05153 z=-17.17 below | relation 0.05460 z=-8.98 below | does not exceed
+  cell  6 sel20_growth        mu 0.30 w 0.20 g 0.05 | pairs 0.08465 z=+4.43 above+ | reviews 0.07310 z=-1.16 near+ | relation 0.08470 z=+3.48 above+ | EXCEEDS
+  cell  7 low_sel50           mu 0.10 w 0.50 g 0.00 | pairs 0.05075 z=-14.31 below | reviews 0.05137 z=-17.66 below | relation 0.05190 z=-10.41 below | does not exceed
+  cell  8 low_sel50_growth    mu 0.10 w 0.50 g 0.05 | pairs 0.05630 z=-10.56 below+ | reviews 0.05420 z=-14.89 below+ | relation 0.06040 z=-6.13 below+ | does not exceed
+  cell  9 low_sel20           mu 0.10 w 0.20 g 0.00 | pairs 0.05230 z=-13.25 below | reviews 0.06540 z=-6.16 below+ | relation 0.05720 z=-7.66 below | does not exceed
+  cell 10 low_sel20_growth    mu 0.10 w 0.20 g 0.05 | pairs 0.06060 z=-7.74 below+ | reviews 0.05527 z=-13.91 below+ | relation 0.05950 z=-6.55 below+ | does not exceed
+  cell 11 growth_a2000        mu 0.30 w 1.00 g 0.05 | pairs 0.05060 z=-14.52 below | reviews 0.04777 z=-21.14 below | relation 0.04940 z=-11.81 below | does not exceed
+  cell 12 sel50_growth_a2000  mu 0.30 w 0.50 g 0.05 | pairs 0.05275 z=-12.74 below | reviews 0.04947 z=-19.30 below | relation 0.05020 z=-11.36 below | does not exceed
+  cell 13 sel20_growth_a2000  mu 0.30 w 0.20 g 0.05 | pairs 0.06540 z=-5.02 below+ | reviews 0.05893 z=-11.04 below+ | relation 0.06070 z=-5.99 below+ | does not exceed
+  cell 14 harsh_sel05         mu 0.20 w 0.05 g 0.00 | pairs 0.06340 z=-6.10 below+ | reviews 0.07537 z=+0.22 near+ | relation 0.06570 z=-3.75 below+ | near (stage 2 / not settled)
+
+Point-estimate reading (first design): primary stage-1 rates above .075 by estimate
+  cell  6 sel20_growth        stab_pairs 0.08465
+  cell  6 sel20_growth        stab_relation 0.08470
+  cell 14 harsh_sel05         stab_reviews 0.07537
+  cells 3-10, all primary rates <= .075 by estimate: FALSE 
+
+Single tests above .075 by estimate
+  cell  6 sel20_growth        stab12 0.08210 (MC SE 0.00275)
+  cell  6 sel20_growth        stab23 0.08720 (MC SE 0.00282)
+  cell  6 sel20_growth        rev2 0.07620 (MC SE 0.00265)
+  cell  6 sel20_growth        rev3 0.07930 (MC SE 0.00270)
+  cell  9 low_sel20           rev1 0.07660 (MC SE 0.00266)
+  cell 14 harsh_sel05         rev1 0.07950 (MC SE 0.00271)
+  cell 14 harsh_sel05         rev2 0.08060 (MC SE 0.00272)
+
+Cell 6 detail
+  cell 6 minus cell 1, stab_pairs     +0.03675 (0.00273) ratio 13.5
+  cell 6 minus cell 1, stab_reviews   +0.02660 (0.00209) ratio 12.7
+  cell 6 minus cell 1, stab_relation  +0.03530 (0.00353) ratio 10.0
+  cell 6 minus cell 5, stab_pairs     +0.03000 (0.00280) ratio 10.7
+  cell 6 minus cell 5, stab_reviews   +0.02157 (0.00214) ratio 10.1
+  cell 6 minus cell 5, stab_relation  +0.03010 (0.00359) ratio 8.4
+  cell 6 minus cell 2, stab_pairs     +0.03365 (0.00277) ratio 12.1
+  cell 6 minus cell 2, stab_reviews   +0.02770 (0.00208) ratio 13.3
+  cell 6 minus cell 2, stab_relation  +0.03710 (0.00351) ratio 10.6
+  design fall of pooled published mean 2000->2030: 0.0467
+  rel_excess 0.00065 (MC SE 0.00004), ratio 18.2
+  SE range 2000: U(0.072, 0.216); 2030: U(0.035, 0.104)
+
+Branch D (cells 2, 11): largest of (rate + 3 SE)
+  cell 2: 0.05614
+  cell 11: 0.05590
+
+Rates below .025 in test cells: 0 
+
+Timing: sum of cell seconds 7398.6 s = 2.055 h; first start 2026-12-19 00:08:22 ; last finish 2026-12-19 02:11:52 
+
+Reported only (not deciding): excess gain by base-SE tercile (bx*), cells 1, 2, 5, 6, 13
+  cell  1 control             bx12_low -0.00002 (0.00005); bx12_mid -0.00002 (0.00005); bx12_high -0.00005 (0.00005); bx23_low 0.00003 (0.00004); bx23_mid -0.00003 (0.00004); bx23_high 0.00001 (0.00004)
+  cell  2 growth              bx12_low -0.00010 (0.00006); bx12_mid 0.00004 (0.00006); bx12_high -0.00005 (0.00005); bx23_low 0.00011 (0.00005); bx23_mid -0.00002 (0.00004); bx23_high 0.00002 (0.00004)
+  cell  5 sel20               bx12_low 0.00004 (0.00005); bx12_mid 0.00017 (0.00004); bx12_high 0.00020 (0.00005); bx23_low -0.00001 (0.00004); bx23_mid -0.00000 (0.00003); bx23_high 0.00001 (0.00004)
+  cell  6 sel20_growth        bx12_low 0.00125 (0.00008); bx12_mid 0.00081 (0.00007); bx12_high 0.00003 (0.00005); bx23_low 0.00107 (0.00006); bx23_mid 0.00069 (0.00005); bx23_high 0.00011 (0.00004)
+  cell 13 sel20_growth_a2000  bx12_low 0.00035 (0.00005); bx12_mid 0.00026 (0.00005); bx12_high 0.00008 (0.00004); bx23_low 0.00035 (0.00004); bx23_mid 0.00026 (0.00004); bx23_high 0.00012 (0.00003)
+
+Reported only: log-score pair and relation rates, cell 6: 0.08900 0.08700 
