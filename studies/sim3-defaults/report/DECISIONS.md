@@ -25,7 +25,7 @@ The implementation choices that the recommendations left open are listed in the 
 | 2. Replacement sign rule, with rates and power in the help | Not implemented: with an always-note check it would decide nothing (a choice to confirm) | Whether to add it if a tested statistic later makes the check a warning again |
 | 3. Note, not a warning, until another statistic is tested | Yes (recommendation 1) | A test of another statistic (secondary rules S and G, CHA-062's paired cluster bootstrap), each with its own pre-specified test |
 | 4. Readings B, C, D | Already ruled before the run (RULINGS.md B2, B3); no change | |
-| 5. Help text for layouts where a candidate warns often | Not needed: no candidate rule was adopted | |
+| 5. Help text for layouts where a candidate warns often | Not needed: no candidate rule was adopted (an implementation reading, to confirm) | |
 | 6. Inclusive sign wording | Not decided | Yes |
 | 7. CHA-063: record only the printed line | No warrant for CHA-062 or CHA-063 follows (register row) | Their own tests |
 | 8. The rule-5 rerun | Ruling on N1 (recommendation 8; X-2 below) | The rerun itself, when the data are final |
@@ -48,7 +48,7 @@ The implementation choices that the recommendations left open are listed in the 
 | 2. `tau = NULL`: one DL estimate from all rows | Not chosen (486 shortfalls) | |
 | 3. `tau = NULL` with a relation argument | Not chosen (122 shortfalls) | |
 | 4. What the help can promise for a tau fixed in advance | The help gives the 329 shortfalls and says that the run warrants no value or method for tau | |
-| 5. Help, unit test, NEWS, register row | Done | `summary()`'s cluster default at J > 1, outside the row |
+| 5. Help, unit test, NEWS, register row | Done as part of recommendation 3 (an implementation reading, to confirm) | `summary()`'s cluster default at J > 1, outside the row |
 
 The standard of the section-8 proposal (one shortfall decides) and counting by direction or by J (X-5) were not put to the maintainer on their own; accepting recommendation 3 applies the proposal as the report gives it.
 
@@ -67,8 +67,8 @@ The standard of the section-8 proposal (one shortfall decides) and counting by d
 | Option | Decided 2026-12-19 | Open |
 |---|---|---|
 | 1. Error (a) or dedicated warning (b) in `qtp()` | The error (recommendation 5) | |
-| 2. `qtp_accuracy()`: NA scores or a warning | The same error for a missing value on a scored element (a choice to confirm) | |
-| 3. Same policy in `score_rows()`, the founder table and `qtp_compare()` | Yes | |
+| 2. `qtp_accuracy()`: NA scores or a warning | NA scores for a missing value on a scored element (a choice to confirm) | |
+| 3. Same policy in `score_rows()`, the founder table and `qtp_compare()` | `score_rows()` and the founder table stop as `qtp()` does; `qtp_compare()` gives NA gains as `qtp_accuracy()` does (a choice to confirm) | |
 | 4. Register: whether this run can be cited as the warrant of the changed behavior | No: it is cited as evidence for the record (recommendation 7) | A test of the new behavior, if a warrant is wanted |
 | 5. Theory-derived commitments | They stay as they are (recommendation 5) | Whether to extend the requirement |
 | 6. Imputation | Not adopted | |

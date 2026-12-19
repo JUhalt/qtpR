@@ -375,8 +375,8 @@
 #'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
 #'   of the four coverage checks is its own family, so the probability of
 #'   any false coverage warning in a program is bounded by 4 x `cov_p`, not
-#'   `cov_p`. Notes are not controlled. Groups larger than 100 rows,
-#'   miscalibration other than a misstated SD, and a Holm family of the
+#'   `cov_p` (derived from Holm's bound; the run did not compute it).
+#'   Notes are not controlled. Groups larger than 100 rows, miscalibration other than a misstated SD, and a Holm family of the
 #'   groups with `cov_warn_n` or more rows were not computed.
 #'
 #' @section Reproducibility:
@@ -1217,8 +1217,9 @@ chk_count_dist <- function(q, r, g) {
 # P[a + 1, b + 1] = P(X50 = a, X95 = b), zero for a > b. Given its forecast's
 # shared error c, each row falls inside the 50% interval, between the two
 # limits, or outside the 95% interval; within a forecast group the cell counts
-# are built row by row on the 281 nodes of chk_count_dist() and integrated
-# over c, and groups are convolved. Rows with loading 0 are trinomial. This is
+# are built row by row on the 281 nodes of chk_count_dist() (in closed form
+# when the group's loadings are equal) and integrated over c, and groups are
+# convolved. Rows with loading 0 are trinomial. This is
 # the distribution of the joint test that the frozen test CHA-044 measured
 # (studies/sim3-defaults/CHA-044/run.R, joint_pmf(), on the package's nodes).
 chk_joint_dist <- function(r, g) {
@@ -1239,6 +1240,10 @@ chk_joint_dist <- function(r, g) {
   # 50% interval, m between the limits.
   block <- function(rr) {
     m <- length(rr)
+    # Equal loadings: the closed-form trinomial mixture of run.R's
+    # block_homog(), which gives the same values in time and memory of
+    # order m^2 rather than m^3.
+    if (all(rr == rr[1L])) return(chk_joint_block_equal(m, rr[1L], q50, q95, node, w))
     A <- array(0, c(length(node), m + 1L, m + 1L))
     A[, 1L, 1L] <- 1
     for (j in seq_len(m)) {
@@ -1274,6 +1279,36 @@ chk_joint_dist <- function(r, g) {
   mm <- sequence((n + 1L):1L) - 1L
   P <- matrix(0, n + 1L, n + 1L)
   P[cbind(a + 1L, a + mm + 1L)] <- out[cbind(a + 1L, mm + 1L)]
+  P
+}
+
+# One forecast group of m rows with the same loading r, in (a, m)
+# coordinates: given the shared error c the cell counts are trinomial, and
+# the trinomial probabilities are integrated over c on the nodes. This is
+# block_homog() of studies/sim3-defaults/CHA-044/run.R.
+chk_joint_block_equal <- function(m, r, q50, q95, node, w) {
+  if (r == 0) {
+    node <- 0
+    w <- 1
+  }
+  own <- max(sqrt(1 - r^2), 1e-12)
+  u <- r * node
+  p1 <- stats::pnorm((q50 + u) / own) - stats::pnorm((-q50 + u) / own)
+  p2 <- (stats::pnorm((q95 + u) / own) - stats::pnorm((q50 + u) / own)) +
+    (stats::pnorm((-q50 + u) / own) - stats::pnorm((-q95 + u) / own))
+  p3 <- stats::pnorm((-q95 + u) / own) + stats::pnorm(-(q95 + u) / own)
+  a <- rep.int(0:m, (m + 1L):1L)
+  mm <- sequence((m + 1L):1L) - 1L
+  o <- m - a - mm
+  lc <- lgamma(m + 1) - lgamma(a + 1) - lgamma(mm + 1) - lgamma(o + 1)
+  l1 <- log(pmax(p1, 1e-300))
+  l2 <- log(pmax(p2, 1e-300))
+  l3 <- log(pmax(p3, 1e-300))
+  out <- numeric(length(a))
+  for (ch in split(seq_along(node), ceiling(seq_along(node) / 128)))
+    out <- out + as.vector(exp(lc + outer(a, l1[ch]) + outer(mm, l2[ch]) + outer(o, l3[ch])) %*% w[ch])
+  P <- matrix(0, m + 1L, m + 1L)
+  P[cbind(a + 1L, mm + 1L)] <- out
   P
 }
 

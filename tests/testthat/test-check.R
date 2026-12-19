@@ -975,6 +975,13 @@ test_that("the joint coverage test and the Holm cap follow the CHA-044 rules on 
   expect_equal(colSums(P), chk_count_dist(stats::qnorm(.975), r, g), tolerance = 1e-12)
   cv <- chk_coverage(c(0, 1, 5, 0, 5, 1), rep("g", 6), "c", rep(1, 6), r, paste0("b", g))
   expect_gte(cv$p_narrow, min(cv$p_narrow50, cv$p_narrow95))
+  # A group with equal loadings uses the closed form of run.R's
+  # block_homog(); it equals the row-by-row build (forced here by a loading
+  # that differs by 1e-12), also with a loading of 0 in a mixed program.
+  eq <- chk_joint_dist(c(rep(.6, 8), 0, 0), c(rep(1, 8), 2, 2))
+  dp <- chk_joint_dist(c(rep(.6, 7), .6 + 1e-12, 0, 1e-12), c(rep(1, 8), 2, 2))
+  expect_equal(eq, dp, tolerance = 1e-9)
+  expect_equal(sum(eq), 1, tolerance = 1e-12)
 
   # The verdict: "too narrow" when p_narrow < cov_p, else "too wide" when
   # p_wide50 < cov_p. The two single narrow tests no longer decide.

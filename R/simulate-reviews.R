@@ -59,7 +59,9 @@
 #' * **21 were shown fit for use** at their design point (both rates inside
 #'   the band by more than 3 standard errors at the band's edges): at A
 #'   without a published-value error, the generator's sheets with `tau`
-#'   reported, blank in about half the reviews or in all (paths 1, 6, 11),
+#'   reported, blank in about half the reviews or in all (paths 1, 6, 11;
+#'   with every member listed, a blank `tau` gives the same computation as
+#'   path 1, so paths 6 and 11 do not test the back-solve of `tau`),
 #'   10% or 25% of members added (4, 5, 9, 10, 14, 15, 19, 20), fixed-effect
 #'   reviews (16) or about half of them (61), and a DerSimonian-Laird or a
 #'   Hartung-Knapp result entered as `"other"` (62, 73); at A with an error
@@ -67,7 +69,7 @@
 #'   with 10% removed (37); at B, the generator's sheets (77) and
 #'   fixed-effect reviews (81).
 #' * **44 are limits.** The two main ones: a published value off by .5 or
-#'   1 SE makes the tests reject too often. With every member listed, the
+#'   1 SE makes the change test reject too often. With every member listed, the
 #'   change test rejected in .126 (Monte Carlo SE .007) and .292 (.010) of pairs,
 #'   and every path with a 1 SE error but one (path 58) is a limit
 #'   (change-test rates .106 to .316). With 25% of members removed at random from `pooled_in`

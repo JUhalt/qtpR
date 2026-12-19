@@ -57,12 +57,17 @@ test_that("qtp_compare() requires tau and accepts a stated tau = 0", {
                    qtp_compare(c(.32, .20), .05, .20, .30, predecessor_se = .02, revised_se = .04, tau = .05))
 })
 
-test_that("qtp_compare() stops on a missing commitment SD of a scored observation", {
-  expect_error(qtp_compare(c(.32, .20, .28), .05, .20, .30, predecessor_se = c(.02, NA, NA), tau = .05),
-               "predecessor_se is missing for 2 scored observation\\(s\\): 2, 3")
-  expect_error(qtp_compare(c(.32, .20), .05, .20, .30, revised_se = NA, tau = .05),
-               "revised_se is missing for 2 scored observation\\(s\\): 1, 2")
-  expect_error(qtp_compare(c(.32, .20), .05, .20, .30, revised_se = NA, tau = .05), "revised_se = 0", fixed = TRUE)
+test_that("qtp_compare() gives NA gains for a missing commitment SD of a scored observation", {
+  z <- qtp_compare(c(.32, .20, .28), .05, .20, .30, predecessor_se = c(.02, NA, NA), tau = .05)
+  expect_true(all(is.na(z$log_score_gain[2:3])))
+  expect_true(all(is.na(z$crps_gain[2:3])))
+  expect_false(anyNA(z$log_score_gain[1]))
+  expect_identical(z[1, c("log_score_gain", "crps_gain")],
+                   qtp_compare(.32, .05, .20, .30, predecessor_se = .02, tau = .05)[1, c("log_score_gain", "crps_gain")])
+  # The gains that do not use the SDs are unchanged, and summary() counts only scored gains.
+  expect_equal(z$squared_error_gain, qtp_compare(c(.32, .20, .28), .05, .20, .30, tau = .05)$squared_error_gain)
+  s <- summary(qtp_compare(c(.32, .20), .05, .20, .30, revised_se = NA, tau = .05))
+  expect_identical(s$n[s$measure %in% c("log_score_gain", "crps_gain")], c(0L, 0L))
   # An observation without an estimate is not scored, so its SD may be missing.
   ok <- qtp_compare(c(.32, NA), .05, .20, .30, predecessor_se = c(0, NA), tau = .05)
   expect_true(is.na(ok$log_score_gain[2]))

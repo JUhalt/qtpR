@@ -181,11 +181,14 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' @param predecessor,revised The two commitments (scalars or aligned
 #'   vectors).
 #' @param predecessor_se,revised_se Their uncertainties (SDs). Use 0 for an
-#'   exact value. A missing value on an observation that is scored is an
-#'   error, as in [qtp_accuracy()].
+#'   exact value. A missing value on an observation that is scored gives
+#'   `NA` for `log_score_gain` and `crps_gain` of that observation, as in
+#'   [qtp_accuracy()]; [summary()][summary.qtp_comparison] leaves those
+#'   observations out of the two measures (its column `n`).
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
 #'   vector aligned with `estimate`. Required: there is no default. Estimate
-#'   it with [qtp_tau()], or state `tau = 0` to assume no heterogeneity. See
+#'   it with [qtp_tau()], or state `tau = 0` to assume no heterogeneity. A
+#'   missing value (`NA`) gives `NA` for the two gains that depend on it. See
 #'   "Choosing tau" below.
 #' @param cluster Optional IDs (for example sources or samples) used for
 #'   clustered standard errors in the summary.
@@ -211,8 +214,6 @@ qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, 
          "from other evidence, or state tau = 0 to assume no heterogeneity (see ?qtp_compare).",
          call. = FALSE)
   if (!is.numeric(estimate) || !length(estimate)) stop("Supply numeric estimates", call. = FALSE)
-  compare_blank_se(estimate, se, predecessor, predecessor_se, "predecessor_se")
-  compare_blank_se(estimate, se, revised, revised_se, "revised_se")
   old <- qtp_hq(estimate, se, predecessor)
   new <- qtp_hq(estimate, se, revised)
   old_acc <- qtp_accuracy(estimate, se, predecessor, predecessor_se, tau)
@@ -230,21 +231,6 @@ qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, 
                     crps_gain = old_acc$crps - new_acc$crps, cluster = cluster)
   class(out) <- c("qtp_comparison", "data.frame")
   out
-}
-
-# A missing commitment SD on a scored observation is an error, as in
-# qtp_accuracy() (test SCO-016 of studies/sim3-defaults), named by argument.
-compare_blank_se <- function(estimate, se, delta, delta_se, name) {
-  n <- length(estimate)
-  if (!length(delta_se) || !length(delta) || !length(se) || !all(c(length(delta_se), length(delta), length(se)) %in% c(1L, n)))
-    return(invisible())
-  blank <- which(is.na(rep_len(delta_se, n)) & !is.na(estimate) & !is.na(rep_len(se, n)) &
-                   !is.na(rep_len(delta, n)))
-  if (length(blank))
-    stop(name, " is missing for ", length(blank), " scored observation(s): ", list_items(blank, 20L),
-         ". A missing value is not read as an exact value. Supply the commitment's uncertainty ",
-         "(SD), or ", name, " = 0 to assert an exact value.", call. = FALSE)
-  invisible()
 }
 
 #' @rdname qtp_compare

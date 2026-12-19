@@ -17,11 +17,13 @@ test_that("coverage indicators follow the predictive interval", {
   expect_true(all(c("covered_50", "covered_80") %in% names(a)))
 })
 
-test_that("a missing commitment uncertainty is an error; a stated 0 is a point prediction", {
-  expect_error(qtp_accuracy(.4, .1, .3, NA), "delta_se is missing for 1 scored element\\(s\\): 1")
-  expect_error(qtp_accuracy(c(.4, .2, .3), .1, .3, c(.05, NA, NA)),
-               "missing for 2 scored element\\(s\\): 2, 3")
-  expect_error(qtp_accuracy(.4, .1, .3, NA), "delta_se = 0 to assert an exact value", fixed = TRUE)
+test_that("a missing commitment uncertainty gives NA scores; a stated 0 is a point prediction", {
+  one <- qtp_accuracy(.4, .1, .3, NA)
+  expect_true(all(is.na(unlist(one))))
+  x3 <- qtp_accuracy(c(.4, .2, .3), .1, .3, c(.05, NA, NA), tau = .05)
+  expect_true(all(is.na(unlist(x3[2:3, ]))))
+  expect_equal(x3[1, ], qtp_accuracy(.4, .1, .3, .05, tau = .05))
+  expect_false(isTRUE(all.equal(qtp_accuracy(.4, .1, .3, NA)$crps, qtp_accuracy(.4, .1, .3, 0)$crps)))
   point <- qtp_accuracy(.4, .1, .3, 0)
   expect_equal(point$pred_sd, .1)
   expect_equal(point$crps, normal_crps(.4, .3, .1))

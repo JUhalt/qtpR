@@ -279,6 +279,9 @@ test_that("theory-derived and copied commitments with a blank delta_se are score
   s <- fit$rows[fit$rows$included, ]
   expect_equal(s$anchor_tau_share, rep(1, 4))
   expect_equal(s$commitment_sd, rep(.05, 4))
+  # The issue line describes both readings, not only "exact".
+  expect_match(fit$issues, "copied from an estimate in the data keeps its share of tau", all = FALSE)
+  expect_false(any(grepl("treat their commitments as exact", fit$issues, fixed = TRUE)))
 })
 
 test_that("the rescoring and the founder table of qtp_check() follow the same rule", {

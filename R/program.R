@@ -709,8 +709,10 @@ fit_issues <- function(fit, mapped = character()) {
   add(any(inc & d$delta %in% 0), paste0(sum(inc & d$delta %in% 0),
       " scored row(s) have delta = 0, so their evidence-against-zero scores are 0 by construction"))
   blank <- sum(scored & is.na(d$delta_se))
-  add(blank > 0L, paste0(blank, " scored row(s) have a blank delta_se: the accuracy scores treat their ",
-      "commitments as exact and no Bayes factor was computed (enter delta_se = 0 for exact predictions)"))
+  add(blank > 0L, paste0(blank, " scored row(s) have a blank delta_se: the accuracy scores read the ",
+      "stated SE as 0 (a theory-derived commitment is scored as exact; one copied from an estimate ",
+      "in the data keeps its share of tau^2) and no Bayes factor was computed (enter delta_se = 0 ",
+      "for exact predictions)"))
   if (fit$evidence != "signed")
     add(any(inc & d$bf_misleading %in% TRUE), paste0(sum(inc & d$bf_misleading %in% TRUE),
         " scored row(s) have a Bayes factor favoring delta although the estimate is closer to zero (column bf_misleading)"))

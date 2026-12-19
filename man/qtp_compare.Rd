@@ -27,12 +27,15 @@ qtp_compare(
 vectors).}
 
 \item{predecessor_se, revised_se}{Their uncertainties (SDs). Use 0 for an
-exact value. A missing value on an observation that is scored is an
-error, as in \code{\link[=qtp_accuracy]{qtp_accuracy()}}.}
+exact value. A missing value on an observation that is scored gives
+\code{NA} for \code{log_score_gain} and \code{crps_gain} of that observation, as in
+\code{\link[=qtp_accuracy]{qtp_accuracy()}}; \link[=summary.qtp_comparison]{summary()} leaves those
+observations out of the two measures (its column \code{n}).}
 
 \item{tau}{Between-study SD of true effects: a nonnegative scalar or a
 vector aligned with \code{estimate}. Required: there is no default. Estimate
-it with \code{\link[=qtp_tau]{qtp_tau()}}, or state \code{tau = 0} to assume no heterogeneity. See
+it with \code{\link[=qtp_tau]{qtp_tau()}}, or state \code{tau = 0} to assume no heterogeneity. A
+missing value (\code{NA}) gives \code{NA} for the two gains that depend on it. See
 "Choosing tau" below.}
 
 \item{cluster}{Optional IDs (for example sources or samples) used for

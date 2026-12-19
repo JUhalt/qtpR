@@ -288,8 +288,8 @@ Groups are independent in the computation (Holm's bound does not need
 it); groups of a \code{qtp_reviews()} fit that share studies are not. Each
 of the four coverage checks is its own family, so the probability of
 any false coverage warning in a program is bounded by 4 x \code{cov_p}, not
-\code{cov_p}. Notes are not controlled. Groups larger than 100 rows,
-miscalibration other than a misstated SD, and a Holm family of the
+\code{cov_p} (derived from Holm's bound; the run did not compute it).
+Notes are not controlled. Groups larger than 100 rows, miscalibration other than a misstated SD, and a Holm family of the
 groups with \code{cov_warn_n} or more rows were not computed.
 }
 }
