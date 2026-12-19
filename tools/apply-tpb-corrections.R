@@ -60,17 +60,31 @@
 # accepted, and lists the existing rows that would be re-anchored.
 # data-raw/tpb-additions-22.csv (issue 22, the earlier estimates of groups C,
 # D and E, decided on 2026-12-19) is applied after the sixth file and before
-# the checked rows; the additions step does not need the `se_checked` column,
-# so either order with the checked step gives the same sheet.
+# the checked rows; the additions step does not need the `se_checked` or the
+# `moderator_level` column, so either order with the checked step gives the
+# same sheet.
 #
 # The converted rows whose SE conversion has been checked are listed in
 # data-raw/tpb-se-checked.csv. This step marks them in a `se_checked` column,
 # which stops qtp()'s reminder to check them. It rewrites the whole column
-# from the file, so the file must list every checked row. By convention it is
-# the last step (the removals file describes the sheet without that column,
-# and would stop on a sheet that has it):
+# from the file, so the file must list every checked row. By convention it
+# comes after every step that changes rows, and only the moderator levels
+# follow it (the removals file describes the sheet without that column, and
+# would stop on a sheet that has it):
 #
 #   Rscript tools/apply-tpb-corrections.R checked --file=data-raw/tpb-se-checked.csv
+#
+# The rows that are levels of a moderator (an estimate over the studies in one
+# category of a moderator, printed beside an estimate over all of a review's
+# studies) are listed in data-raw/tpb-moderator-levels.csv (issue 22, item 5,
+# decided on 2026-12-19). This step writes the kind of each listed row into a
+# `moderator_level` column and leaves the column blank for every other row.
+# Like the checked step it rewrites the whole column from the file, and it
+# stops unless each listed row holds the source, relation, estimate and SE
+# recorded. The column changes no score: qtp() does not read it. It runs after
+# the checked rows, as the last step, so the column is the last of the sheet:
+#
+#   Rscript tools/apply-tpb-corrections.R levels --file=data-raw/tpb-moderator-levels.csv
 #
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
@@ -99,7 +113,8 @@
 #   analysis table and so undoes the corrections: rerun this script after it,
 #   once per round (apply the first round and the second, then the second
 #   round's removals, then the third round, then the fourth, the fifth and
-#   the sixth, then the additions of issue 22, then the checked rows).
+#   the sixth, then the additions of issue 22, then the checked rows, then
+#   the moderator levels).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
@@ -112,6 +127,10 @@ corrections_path <- if (length(file_arg)) sub("^--file=", "", file_arg[1]) else
 args <- setdiff(args, file_arg)
 numeric_columns <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
 anchor_columns <- c("delta", "delta_se", "anchor_source", "anchor_year")
+# Columns that a step rewrites as a whole from a file of its own (the checked
+# rows; the moderator levels). An additions file need not have them, and an
+# added row is blank in them until its file lists it.
+marking_columns <- c("se_checked", "moderator_level")
 
 # TRUE when a stored cell equals a recorded value: both blank, the same number
 # (numeric columns) or the same text.
@@ -182,7 +201,7 @@ headline <- function(d) {
 
 add_rows <- function(tpb, ax, check_decisions = TRUE) {
   documentation <- c("group", "where_in_paper", "statistic", "reason", "decision")
-  lacking <- setdiff(c(setdiff(names(tpb), "se_checked"), "decision"), names(ax))
+  lacking <- setdiff(c(setdiff(names(tpb), marking_columns), "decision"), names(ax))
   if (length(lacking))
     stop("The additions file lacks the column(s) ", paste(lacking, collapse = ", "), call. = FALSE)
   if (check_decisions) {
@@ -259,6 +278,32 @@ if (length(args) && args[1] == "checked") {
   quit(save = "no", status = 0)
 }
 
+if (length(args) && args[1] == "levels") {
+  if (!length(file_arg)) stop("Name the file of moderator levels with --file=", call. = FALSE)
+  lv <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
+  lacking <- setdiff(c("row", "source_id", "relation", "estimate", "se", "moderator_level"), names(lv))
+  if (length(lacking))
+    stop("The file of moderator levels lacks the column(s) ", paste(lacking, collapse = ", "), call. = FALSE)
+  if (!nrow(lv)) stop("The file of moderator levels lists no rows; nothing was changed", call. = FALSE)
+  lv$row <- suppressWarnings(as.integer(lv$row))
+  if (anyNA(lv$row) || anyDuplicated(lv$row) || any(lv$row < 1L | lv$row > nrow(tpb)))
+    stop("The file of moderator levels lists a row twice or a row the data do not have", call. = FALSE)
+  if (anyNA(lv$moderator_level))
+    stop("Every line of the file of moderator levels needs a moderator_level", call. = FALSE)
+  for (i in seq_len(nrow(lv))) {
+    r <- lv$row[i]
+    same <- identical(tpb$source_id[r], lv$source_id[i]) && identical(tpb$relation[r], lv$relation[i]) &&
+      same_value(tpb$estimate[r], lv$estimate[i], "estimate") && same_value(tpb$se[r], lv$se[i], "se")
+    if (!same) stop("Row ", r, " is not the ", lv$source_id[i], " ", lv$relation[i],
+                    " row with the estimate and SE that the file records", call. = FALSE)
+  }
+  tpb$moderator_level <- NA_character_
+  tpb$moderator_level[lv$row] <- lv$moderator_level
+  utils::write.csv(tpb, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  cat("Marked", nrow(lv), "rows in the moderator_level column of", path, "\n")
+  quit(save = "no", status = 0)
+}
+
 if (length(args) && args[1] %in% c("add", "add-preview")) {
   if (!length(file_arg)) stop("Name the additions file with --file=", call. = FALSE)
   ax <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
@@ -332,7 +377,7 @@ apply_corrections <- function(tpb, cx) {
 }
 
 if (!length(args) || !args[1] %in% c("preview", "apply"))
-  stop("Use 'apply', 'remove', 'checked', 'add', or 'preview' or 'add-preview' with an optional group letter, and optionally --file=", call. = FALSE)
+  stop("Use 'apply', 'remove', 'checked', 'levels', 'add', or 'preview' or 'add-preview' with an optional group letter, and optionally --file=", call. = FALSE)
 if (args[1] == "preview") {
   suppressMessages(pkgload::load_all(".", quiet = TRUE))
   if (length(args) > 1L) cx <- cx[startsWith(cx$group, paste0(args[2], ".")), , drop = FALSE]

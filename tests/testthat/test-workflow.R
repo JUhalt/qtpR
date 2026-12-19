@@ -10,6 +10,21 @@ test_that("bundled data and template are read", {
   unlink(path)
 })
 
+test_that("the moderator_level column of the bundled sheet changes no score", {
+  x <- tpb_data()
+  marked <- !is.na(x$moderator_level)
+  expect_identical(sum(marked), 93L)
+  expect_setequal(unique(x$moderator_level[marked]), c("moderator level", "category pool, no overall printed",
+                                                         "sub-block of a category, no pool printed"))
+  expect_true(!any(marked[495:501]))
+  with <- suppressWarnings(qtp(x, commitment = "provided"))
+  x$moderator_level <- NULL
+  without <- suppressWarnings(qtp(x, commitment = "provided"))
+  expect_identical(with$rows$z, without$rows$z)
+  expect_identical(with$rows$crps, without$rows$crps)
+  expect_identical(summary(with)$signed_total, summary(without)$signed_total)
+})
+
 test_that("Excel's Windows-1252 CSVs keep every row and accent", {
   path <- tempfile(fileext = ".csv")
   text <- "source_id,relation,year,estimate,se\nM\u00fcller2001,r,2001,.3,.05\nG\u00f6tz2002,r,2002,.31,.05\nB2003,r,2003,.29,.05\n"
