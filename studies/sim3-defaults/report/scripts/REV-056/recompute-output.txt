@@ -1,0 +1,86 @@
+cells.csv md5: 6fe576cfd6d933c5677bfa119886a3e9 
+rows: 2484  cells 1..2484: TRUE 
+reps all 4000: TRUE  seed_base all 5602026: TRUE  pkg_reps all 5: TRUE 
+distinct run_hash: 1 sha256:6745a1772bd6119a4b6c4e227406e61b74315002151e184832dfc82df786c2c3 
+distinct pkg_hash: 1 sha256:f072ffbe0eee72242905851b6a0b3acfaf8e1e6dc408f72939566f7cd1864c35 
+max pkg_maxdiff: 2.87e-15  sum n_bad_t: 0  sum n_warnings: 0 
+cells with true tau > 0: 1656 
+
+Comparisons with true tau > 0: 3312  S: 2736  R: 576 
+Gate 3 (tau = 0 cells: tau0 identical to true): TRUE 
+
+Per criterion and score (true tau > 0):
+  S log  n=1368 | fail tau0  660 dl  607 true  660 | trig  299 conf  298 unconf 1 | both  361 | only dl  246 | conf&oracle ok  261 | clear  257
+  S crps n=1368 | fail tau0  609 dl  586 true  599 | trig  175 conf  175 unconf 0 | both  434 | only dl  152 | conf&oracle ok  163 | clear  147
+  R log  n= 288 | fail tau0  237 dl   50 true   50 | trig  189 conf  189 unconf 0 | both   48 | only dl    2 | conf&oracle ok  175 | clear  172
+  R crps n= 288 | fail tau0  212 dl   33 true    8 | trig  179 conf  179 unconf 0 | both   33 | only dl    0 | conf&oracle ok  176 | clear  154
+
+Totals: triggers (point estimates) 842; confirmed 841 (S 473, R 368); unconfirmed 1
+Confirmed with oracle passing: 775 (S 424, R 351); clear with oracle passing: 730 (S 404, R 326)
+Equal SDs: 504 comparisons, 4 confirmed, 0 clear. Unequal: 2808 comparisons, 837 confirmed, 730 clear
+Size of confirmed differences: min 0.0118 median 0.9445 max 1.0000
+Confirmed by J:
+  1   8 
+308 533 
+Confirmed by score:
+crps  log 
+ 354  487 
+
+The unconfirmed trigger(s):
+ cell score crit J  K tau u_a u_b b_a  b_b   tau0  tau0_se     dl    dl_se
+ 1933   log    S 8 30 0.2   0   0   0 0.05 0.9475 0.003526 0.9533 0.003338
+  true d_dl_tau0 d_dl_tau0_se ratio
+ 0.959   0.00575      0.00303 1.898
+
+The confirmed triggers with equal stated SDs:
+ cell score crit J  K tau u_a u_b  b_a   b_b   tau0  tau0_se     dl    dl_se
+  297  crps    S 1 10 0.2   0   0 0.15  0.10 0.9487 0.003487 0.9650 0.002906
+ 1933  crps    S 8 30 0.2   0   0 0.00  0.05 0.9425 0.003681 0.9543 0.003304
+ 1939  crps    S 8 30 0.2   0   0 0.05  0.00 0.9453 0.003597 0.9580 0.003172
+ 1944  crps    S 8 30 0.2   0   0 0.10 -0.05 0.9485 0.003495 0.9605 0.003080
+   true d_dl_tau0 d_dl_tau0_se clear
+ 0.9637   0.01625     0.002423 FALSE
+ 0.9567   0.01175     0.002481 FALSE
+ 0.9597   0.01275     0.002429 FALSE
+ 0.9605   0.01200     0.002256 FALSE
+
+Key rates, true tau > 0 (S: sign agreement; R: rejection rate of the primary test), by stated SDs:
+  S log  (0, 0)       n=216 | median tau0 0.9988 dl 0.9988 true 0.9992 | min tau0 0.6230 | max tau0 1.0000 | fail tau0  55 dl  58 true  54 | confirmed   0
+  S log  (0, 0.1)     n=384 | median tau0 0.9728 dl 0.9663 true 0.9309 | min tau0 0.0000 | max tau0 1.0000 | fail tau0 187 dl 185 true 203 | confirmed  90
+  S log  (0.1, 0)     n=384 | median tau0 0.9744 dl 0.9600 true 0.9294 | min tau0 0.0000 | max tau0 1.0000 | fail tau0 187 dl 185 true 201 | confirmed  89
+  S log  (0.05, 0.15) n=384 | median tau0 0.3329 dl 0.9672 true 0.9406 | min tau0 0.0000 | max tau0 1.0000 | fail tau0 231 dl 179 true 202 | confirmed 119
+  S crps (0, 0)       n=216 | median tau0 0.9982 dl 0.9990 true 0.9990 | min tau0 0.6170 | max tau0 1.0000 | fail tau0  58 dl  54 true  54 | confirmed   4
+  S crps (0, 0.1)     n=384 | median tau0 0.9619 dl 0.9685 true 0.9632 | min tau0 0.0000 | max tau0 1.0000 | fail tau0 184 dl 176 true 180 | confirmed  55
+  S crps (0.1, 0)     n=384 | median tau0 0.9646 dl 0.9681 true 0.9641 | min tau0 0.0000 | max tau0 1.0000 | fail tau0 186 dl 177 true 180 | confirmed  55
+  S crps (0.05, 0.15) n=384 | median tau0 0.9671 dl 0.9695 true 0.9619 | min tau0 0.0000 | max tau0 1.0000 | fail tau0 181 dl 179 true 185 | confirmed  61
+  R log  (0, 0)       n= 36 | median tau0 0.0495 dl 0.0490 true 0.0495 | min tau0 0.0405 | max tau0 0.0563 | fail tau0   0 dl   0 true   0 | confirmed   0
+  R log  (0, 0.1)     n= 84 | median tau0 0.9929 dl 0.0489 true 0.0571 | min tau0 0.0545 | max tau0 1.0000 | fail tau0  80 dl  18 true  17 | confirmed  62
+  R log  (0.1, 0)     n= 84 | median tau0 0.9943 dl 0.0475 true 0.0548 | min tau0 0.0515 | max tau0 1.0000 | fail tau0  79 dl  19 true  17 | confirmed  61
+  R log  (0.05, 0.15) n= 84 | median tau0 0.9517 dl 0.0488 true 0.0563 | min tau0 0.0522 | max tau0 1.0000 | fail tau0  78 dl  13 true  16 | confirmed  66
+  R crps (0, 0)       n= 36 | median tau0 0.0508 dl 0.0511 true 0.0512 | min tau0 0.0450 | max tau0 0.0573 | fail tau0   0 dl   0 true   0 | confirmed   0
+  R crps (0, 0.1)     n= 84 | median tau0 0.5799 dl 0.0483 true 0.0522 | min tau0 0.0537 | max tau0 1.0000 | fail tau0  70 dl  13 true   3 | confirmed  57
+  R crps (0.1, 0)     n= 84 | median tau0 0.5869 dl 0.0481 true 0.0516 | min tau0 0.0515 | max tau0 1.0000 | fail tau0  70 dl  12 true   2 | confirmed  58
+  R crps (0.05, 0.15) n= 84 | median tau0 0.4115 dl 0.0488 true 0.0525 | min tau0 0.0485 | max tau0 1.0000 | fail tau0  72 dl   8 true   3 | confirmed  64
+
+Wrong expected sign under tau = 0 (S comparisons, true tau > 0): sign agreement of each procedure
+  log  n=552 | tau0: median 0.0000 max 0.5182 | dl: median 0.9425 min 0.4487 | true: median 0.9044 min 0.5028 | confirmed 273
+  crps n=252 | tau0: median 0.0439 max 0.5115 | dl: median 0.8356 min 0.4068 | true: median 0.7524 min 0.5028 | confirmed 90
+
+Section 8 shortfalls, all 2,484 cells, both scores (S, R high, R low, clear S+R high):
+  dlp  S  177  R high  309  R low   46  clear  431  | S+R high by J: J1 23 J8 463 | by true tau: 0 229, .1 168, .2 89
+  dl   S   24  R high   98  R low   46  clear   89  | S+R high by J: J1 23 J8 99 | by true tau: 0 107, .1 13, .2 2
+  dle  S  122  R high  207  R low    0  clear  187  | S+R high by J: J1 183 J8 146 | by true tau: 0 147, .1 93, .2 89
+
+Sample-clustered test at J = 8: 444 triggers, 443 confirmed (R: 158 and 158)
+Only dl fails: 400 (oracle fails too: 396); of sign agreement 398, median |eg0/eg| 25.3
+Both fail: 876 (oracle fails too: 818)
+Wrong expected sign (exact): log 552, crps 252 of 1368
+
+Mirror check: 6318 comparisons, unmatched 0, largest 3.68 combined MC SEs, above 3: 5
+timing.csv: 2484 cells, sum of seconds 75778.4 (= 21.05 core-hours)
+dl_tau_mean by true tau (mean over cells):
+         0        0.1        0.2 
+0.01358483 0.09670945 0.19633756 
+dlp_tau_mean by true tau, J = 8 (mean over cells):
+         0        0.1        0.2 
+0.07949902 0.12820071 0.21536103 

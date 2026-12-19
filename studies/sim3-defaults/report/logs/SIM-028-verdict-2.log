@@ -1,0 +1,504 @@
+SIM-028. Simulated review sheets are complete and error-free
+Decision rule of protocol.md, section 7, applied to C:/qtpR-sim/out-sim3/SIM-028/cells.csv
+Made by run.R md5 bb391e0473d87a91589d3a96d9a83f9b and verdict.R md5 62f982c076446050f2f0ab9b55fcd2d3 (the files beside this one: C:/qtpR-sim/work/2026-12-11/defaults/SIM-028/run.R, C:/qtpR-sim/work/2026-12-11/defaults/SIM-028/verdict.R); base seed 20261211; package code md5 40bf29354f6e570879d7b34a1ee43fe0.
+
+Stage 1 is valid: V1 (168 cells; 2200, 400 and 400 programs), V2 (no failed program; two tests per program; truth,
+manipulation and row checks pass), V4 (the two identities hold within 1e-06).
+Stage 2 is valid: 26 extended null cell(s) with 6000 programs each; V3 holds in the cell(s) extended for it.
+Samples (reported only): largest |mean(estimate - truth)| / MC SE = 2.68 (cell 4); largest |slope - drift| / MC SE = 3.42 (cell 106).
+
+Control: the generator's own sheets are FIT FOR USE: stable-effect test 0.0488 (0.0020) FIT; change test 0.0504 (0.0019) FIT; 6600 programs (paths 1, 6, 11).
+
+Null rejection rates at alpha = .05, the two successive pairs pooled, with MC SE (clustered by program).
+Band [.025, .075]. Stage 1 decides only beyond 3 MC SEs at the band's edge; stage 2 (6000 programs per cell) decides by the rate.
+Paths marked 'as path N' are the same procedure as path N and are judged together on the pooled programs.
+Attainable size of the stable-effect test: .04995.
+
+ path name                      set      unit       programs stable_test     status                   change_test     status                        verdict     decided
+  1   pub-full-e000             register            6600     0.0488 (0.0020) FIT                      0.0504 (0.0019) FIT                           FIT FOR USE stage 1
+  2   pub-rem10-e000            register            6000     0.0361 (0.0018) FIT                      0.0266 (0.0015) FIT, near edge                FIT FOR USE stage 2
+  3   pub-rem25-e000            register            2200     0.0273 (0.0027) UNDECIDED                0.0125 (0.0017) LIMIT conservative            LIMIT       stage 1
+  4   pub-add10-e000            register            2200     0.0482 (0.0035) FIT                      0.0482 (0.0032) FIT                           FIT FOR USE stage 1
+  5   pub-add25-e000            register            2200     0.0536 (0.0037) FIT                      0.0482 (0.0033) FIT                           FIT FOR USE stage 1
+  6   drop50-full-e000          register as path 1  6600     0.0488 (0.0020) FIT                      0.0504 (0.0019) FIT                           FIT FOR USE stage 1
+  7   drop50-rem10-e000         register            6000     0.0341 (0.0018) FIT                      0.0264 (0.0015) FIT, near edge                FIT FOR USE stage 2
+  8   drop50-rem25-e000         register            2200     0.0268 (0.0027) UNDECIDED                0.0145 (0.0018) LIMIT conservative            LIMIT       stage 1
+  9   drop50-add10-e000         register            2200     0.0507 (0.0036) FIT                      0.0493 (0.0033) FIT                           FIT FOR USE stage 1
+ 10   drop50-add25-e000         register            2200     0.0543 (0.0038) FIT                      0.0505 (0.0034) FIT                           FIT FOR USE stage 1
+ 11   drop100-full-e000         register as path 1  6600     0.0488 (0.0020) FIT                      0.0504 (0.0019) FIT                           FIT FOR USE stage 1
+ 12   drop100-rem10-e000        register            6000     0.0353 (0.0018) FIT                      0.0254 (0.0014) FIT, near edge                FIT FOR USE stage 2
+ 13   drop100-rem25-e000        register            2200     0.0305 (0.0028) UNDECIDED                0.0114 (0.0016) LIMIT conservative            LIMIT       stage 1
+ 14   drop100-add10-e000        register            2200     0.0475 (0.0035) FIT                      0.0502 (0.0033) FIT                           FIT FOR USE stage 1
+ 15   drop100-add25-e000        register            2200     0.0486 (0.0036) FIT                      0.0475 (0.0033) FIT                           FIT FOR USE stage 1
+ 16   fixed-full-e000           register            2200     0.0491 (0.0036) FIT                      0.0448 (0.0032) FIT                           FIT FOR USE stage 1
+ 17   fixed-rem10-e000          register            6000     0.0374 (0.0019) FIT                      0.0264 (0.0015) FIT, near edge                FIT FOR USE stage 2
+ 18   fixed-rem25-e000          register            2200     0.0266 (0.0025) UNDECIDED                0.0091 (0.0014) LIMIT conservative            LIMIT       stage 1
+ 19   fixed-add10-e000          register            2200     0.0489 (0.0034) FIT                      0.0532 (0.0034) FIT                           FIT FOR USE stage 1
+ 20   fixed-add25-e000          register            2200     0.0477 (0.0035) FIT                      0.0489 (0.0033) FIT                           FIT FOR USE stage 1
+ 21   pub-full-e050             register            1200     0.0867 (0.0065) UNDECIDED                0.1263 (0.0070) LIMIT liberal                 LIMIT       stage 1
+ 22   pub-rem10-e050            register            6000     0.0762 (0.0027) LIMIT liberal, near edge 0.0841 (0.0027) LIMIT liberal                 LIMIT       stage 2
+ 23   pub-rem25-e050            register            6000     0.0588 (0.0024) FIT                      0.0484 (0.0020) FIT                           FIT FOR USE stage 2
+ 24   pub-add10-e050            register             400     0.0862 (0.0107) UNDECIDED                0.1275 (0.0128) LIMIT liberal                 LIMIT       stage 1
+ 25   pub-add25-e050            register             400     0.0988 (0.0116) UNDECIDED                0.1450 (0.0131) LIMIT liberal                 LIMIT       stage 1
+ 26   drop50-full-e050          register as path 21 1200     0.0867 (0.0065) UNDECIDED                0.1263 (0.0070) LIMIT liberal                 LIMIT       stage 1
+ 27   drop50-rem10-e050         register            6000     0.0705 (0.0026) FIT, near edge           0.0805 (0.0025) LIMIT liberal, near edge      LIMIT       stage 2
+ 28   drop50-rem25-e050         register            6000     0.0617 (0.0024) FIT                      0.0488 (0.0020) FIT                           FIT FOR USE stage 2
+ 29   drop50-add10-e050         register             400     0.0900 (0.0110) UNDECIDED                0.1050 (0.0116) LIMIT liberal                 LIMIT       stage 1
+ 30   drop50-add25-e050         register             400     0.0925 (0.0111) UNDECIDED                0.1212 (0.0125) LIMIT liberal                 LIMIT       stage 1
+ 31   drop100-full-e050         register as path 21 1200     0.0867 (0.0065) UNDECIDED                0.1263 (0.0070) LIMIT liberal                 LIMIT       stage 1
+ 32   drop100-rem10-e050        register            6000     0.0740 (0.0027) FIT, near edge           0.0799 (0.0026) LIMIT liberal, near edge      LIMIT       stage 2
+ 33   drop100-rem25-e050        register            6000     0.0571 (0.0023) FIT                      0.0477 (0.0020) FIT                           FIT FOR USE stage 2
+ 34   drop100-add10-e050        register             400     0.0950 (0.0114) UNDECIDED                0.1462 (0.0124) LIMIT liberal                 LIMIT       stage 1
+ 35   drop100-add25-e050        register             400     0.0963 (0.0116) UNDECIDED                0.1237 (0.0118) LIMIT liberal                 LIMIT       stage 1
+ 36   fixed-full-e050           register            6000     0.0674 (0.0025) FIT, near edge           0.0812 (0.0025) LIMIT liberal, near edge      LIMIT       stage 2
+ 37   fixed-rem10-e050          register            6000     0.0520 (0.0022) FIT                      0.0444 (0.0019) FIT                           FIT FOR USE stage 2
+ 38   fixed-rem25-e050          register            6000     0.0372 (0.0019) FIT                      0.0247 (0.0015) LIMIT conservative, near edge LIMIT       stage 2
+ 39   fixed-add10-e050          register            6000     0.0654 (0.0025) FIT                      0.0770 (0.0025) LIMIT liberal, near edge      LIMIT       stage 2
+ 40   fixed-add25-e050          register            6000     0.0698 (0.0025) FIT, near edge           0.0766 (0.0025) LIMIT liberal, near edge      LIMIT       stage 2
+ 41   pub-full-e100             register            1200     0.2104 (0.0091) LIMIT liberal            0.2917 (0.0095) LIMIT liberal                 LIMIT       stage 1
+ 42   pub-rem10-e100            register             400     0.1450 (0.0131) LIMIT liberal            0.2338 (0.0154) LIMIT liberal                 LIMIT       stage 1
+ 43   pub-rem25-e100            register             400     0.1550 (0.0142) LIMIT liberal            0.1775 (0.0144) LIMIT liberal                 LIMIT       stage 1
+ 44   pub-add10-e100            register             400     0.2188 (0.0158) LIMIT liberal            0.2938 (0.0174) LIMIT liberal                 LIMIT       stage 1
+ 45   pub-add25-e100            register             400     0.2075 (0.0151) LIMIT liberal            0.3075 (0.0167) LIMIT liberal                 LIMIT       stage 1
+ 46   drop50-full-e100          register as path 41 1200     0.2104 (0.0091) LIMIT liberal            0.2917 (0.0095) LIMIT liberal                 LIMIT       stage 1
+ 47   drop50-rem10-e100         register             400     0.1762 (0.0146) LIMIT liberal            0.2412 (0.0164) LIMIT liberal                 LIMIT       stage 1
+ 48   drop50-rem25-e100         register             400     0.1412 (0.0144) LIMIT liberal            0.1650 (0.0144) LIMIT liberal                 LIMIT       stage 1
+ 49   drop50-add10-e100         register             400     0.2238 (0.0165) LIMIT liberal            0.3038 (0.0165) LIMIT liberal                 LIMIT       stage 1
+ 50   drop50-add25-e100         register             400     0.2100 (0.0165) LIMIT liberal            0.3000 (0.0175) LIMIT liberal                 LIMIT       stage 1
+ 51   drop100-full-e100         register as path 41 1200     0.2104 (0.0091) LIMIT liberal            0.2917 (0.0095) LIMIT liberal                 LIMIT       stage 1
+ 52   drop100-rem10-e100        register             400     0.1300 (0.0128) LIMIT liberal            0.2125 (0.0151) LIMIT liberal                 LIMIT       stage 1
+ 53   drop100-rem25-e100        register             400     0.1450 (0.0142) LIMIT liberal            0.1688 (0.0148) LIMIT liberal                 LIMIT       stage 1
+ 54   drop100-add10-e100        register             400     0.1862 (0.0155) LIMIT liberal            0.3162 (0.0174) LIMIT liberal                 LIMIT       stage 1
+ 55   drop100-add25-e100        register             400     0.1925 (0.0158) LIMIT liberal            0.2650 (0.0169) LIMIT liberal                 LIMIT       stage 1
+ 56   fixed-full-e100           register             400     0.1225 (0.0130) LIMIT liberal            0.1363 (0.0125) LIMIT liberal                 LIMIT       stage 1
+ 57   fixed-rem10-e100          register            6000     0.0901 (0.0029) LIMIT liberal            0.1062 (0.0029) LIMIT liberal                 LIMIT       stage 2
+ 58   fixed-rem25-e100          register            6000     0.0691 (0.0025) FIT, near edge           0.0670 (0.0024) FIT                           FIT FOR USE stage 2
+ 59   fixed-add10-e100          register             400     0.0988 (0.0116) UNDECIDED                0.1425 (0.0133) LIMIT liberal                 LIMIT       stage 1
+ 60   fixed-add25-e100          register             400     0.0938 (0.0113) UNDECIDED                0.1487 (0.0130) LIMIT liberal                 LIMIT       stage 1
+ 61   fixed50-full-e000         added               2200     0.0482 (0.0035) FIT                      0.0511 (0.0033) FIT                           FIT FOR USE stage 1
+ 62   dlother-full-e000         added               2200     0.0552 (0.0037) FIT                      0.0509 (0.0034) FIT                           FIT FOR USE stage 1
+ 63   dlother-rem25-e000        added               6000     0.0352 (0.0018) FIT                      0.0218 (0.0013) LIMIT conservative, near edge LIMIT       stage 2
+ 64   pub-rem75-e000            added               2200     0.0145 (0.0019) LIMIT conservative       0.0023 (0.0007) LIMIT conservative            LIMIT       stage 1
+ 65   drop100-rem75-e000        added               2200     0.0173 (0.0021) LIMIT conservative       0.0034 (0.0009) LIMIT conservative            LIMIT       stage 1
+ 66   fixed-rem75-e000          added               2200     0.0193 (0.0022) UNDECIDED                0.0025 (0.0008) LIMIT conservative            LIMIT       stage 1
+ 67   pub-rem100-e000           added               2200     0.0168 (0.0021) LIMIT conservative       0.0030 (0.0008) LIMIT conservative            LIMIT       stage 1
+ 68   drop100-rem100-e000       added               4400     0.0206 (0.0016) UNDECIDED                0.0043 (0.0007) LIMIT conservative            LIMIT       stage 1
+ 69   pub-rem25-e000-kblank     added               6000     0.0336 (0.0018) FIT                      0.0232 (0.0014) LIMIT conservative, near edge LIMIT       stage 2
+ 70   drop100-rem25-e000-kblank added               2200     0.0207 (0.0024) UNDECIDED                0.0095 (0.0015) LIMIT conservative            LIMIT       stage 1
+ 71   ferand-full-e000          added               6000     0.0732 (0.0026) FIT, near edge           0.0744 (0.0024) FIT, near edge                FIT FOR USE stage 2
+ 72   ferand-rem25-e000         added               6000     0.0433 (0.0020) FIT                      0.0278 (0.0015) FIT, near edge                FIT FOR USE stage 2
+ 73   hkother-full-e000         added               2200     0.0532 (0.0037) FIT                      0.0489 (0.0032) FIT                           FIT FOR USE stage 1
+ 74   hkother-rem25-e000        added               6000     0.0361 (0.0018) FIT                      0.0205 (0.0013) LIMIT conservative            LIMIT       stage 2
+ 75   pub-rem100-e000-kblank    added    as path 68 4400     0.0206 (0.0016) UNDECIDED                0.0043 (0.0007) LIMIT conservative            LIMIT       stage 1
+ 76   fixed-rem100-e000-kblank  added               2200     0.1039 (0.0049) LIMIT liberal            0.0770 (0.0042) UNDECIDED                     LIMIT       stage 1
+ 77   B.pub-full-e000           pointB              2200     0.0573 (0.0038) FIT                      0.0534 (0.0034) FIT                           FIT FOR USE stage 1
+ 78   B.pub-rem25-e000          pointB              6000     0.0380 (0.0019) FIT                      0.0237 (0.0014) LIMIT conservative, near edge LIMIT       stage 2
+ 79   B.pub-rem75-e000          pointB              6000     0.0472 (0.0021) FIT                      0.0184 (0.0012) LIMIT conservative            LIMIT       stage 2
+ 80   B.drop100-rem25-e000      pointB              6000     0.0366 (0.0018) FIT                      0.0208 (0.0013) LIMIT conservative, near edge LIMIT       stage 2
+ 81   B.fixed-full-e000         pointB              2200     0.0495 (0.0035) FIT                      0.0470 (0.0032) FIT                           FIT FOR USE stage 1
+ 82   B.fixed-rem75-e000        pointB              2200     0.0395 (0.0031) FIT                      0.0141 (0.0018) LIMIT conservative            LIMIT       stage 1
+ 83   B.ferand-full-e000        pointB              6000     0.0672 (0.0025) FIT                      0.0747 (0.0024) FIT, near edge                FIT FOR USE stage 2
+ 84   B.hkother-full-e000       pointB              2200     0.1393 (0.0057) LIMIT liberal            0.1609 (0.0057) LIMIT liberal                 LIMIT       stage 1
+
+Paths by verdict:
+  register FIT FOR USE 21 of 60: pub-full-e000, pub-rem10-e000, pub-add10-e000, pub-add25-e000, drop50-full-e000, drop50-rem10-e000, drop50-add10-e000, drop50-add25-e000, drop100-full-e000, drop100-rem10-e000, drop100-add10-e000, drop100-add25-e000, fixed-full-e000, fixed-rem10-e000, fixed-add10-e000, fixed-add25-e000, pub-rem25-e050, drop50-rem25-e050, drop100-rem25-e050, fixed-rem10-e050, fixed-rem25-e100
+  register LIMIT       39 of 60: pub-rem25-e000, drop50-rem25-e000, drop100-rem25-e000, fixed-rem25-e000, pub-full-e050, pub-rem10-e050, pub-add10-e050, pub-add25-e050, drop50-full-e050, drop50-rem10-e050, drop50-add10-e050, drop50-add25-e050, drop100-full-e050, drop100-rem10-e050, drop100-add10-e050, drop100-add25-e050, fixed-full-e050, fixed-rem25-e050, fixed-add10-e050, fixed-add25-e050, pub-full-e100, pub-rem10-e100, pub-rem25-e100, pub-add10-e100, pub-add25-e100, drop50-full-e100, drop50-rem10-e100, drop50-rem25-e100, drop50-add10-e100, drop50-add25-e100, drop100-full-e100, drop100-rem10-e100, drop100-rem25-e100, drop100-add10-e100, drop100-add25-e100, fixed-full-e100, fixed-rem10-e100, fixed-add10-e100, fixed-add25-e100
+  added    FIT FOR USE  5 of 16: fixed50-full-e000, dlother-full-e000, ferand-full-e000, ferand-rem25-e000, hkother-full-e000
+  added    LIMIT       11 of 16: dlother-rem25-e000, pub-rem75-e000, drop100-rem75-e000, fixed-rem75-e000, pub-rem100-e000, drop100-rem100-e000, pub-rem25-e000-kblank, drop100-rem25-e000-kblank, hkother-rem25-e000, pub-rem100-e000-kblank, fixed-rem100-e000-kblank
+  pointB   FIT FOR USE  3 of  8: B.pub-full-e000, B.fixed-full-e000, B.ferand-full-e000
+  pointB   LIMIT        5 of  8: B.pub-rem25-e000, B.pub-rem75-e000, B.drop100-rem25-e000, B.fixed-rem75-e000, B.hkother-full-e000
+
+What the rule says to do next (protocol.md, sections 7 and 8):
+  * Unconditional: say on the help page of qtp_simulate_reviews() that the sheets are idealized,
+    and that the analysis component is about 0 only because the published value is the DL pool
+    of the listed members and the review's tau is close to the relation's.
+  * Register entry SIM-028: 'own simulation' for the 84 paths, each with its verdict, for the levels as constructed (section 3).
+  * path 3 pub-rem25-e000 (register set): LIMIT. Document it: stable-effect test 0.0273, MC SE 0.0027: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0125, MC SE 0.0017. Membership error here is random and among samples published up to the cutoff year only.
+  * path 8 drop50-rem25-e000 (register set): LIMIT. Document it: stable-effect test 0.0268, MC SE 0.0027: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0145, MC SE 0.0018. Membership error here is random and among samples published up to the cutoff year only.
+  * path 13 drop100-rem25-e000 (register set): LIMIT. Document it: stable-effect test 0.0305, MC SE 0.0028: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0114, MC SE 0.0016. Membership error here is random and among samples published up to the cutoff year only.
+  * path 18 fixed-rem25-e000 (register set): LIMIT. Document it: stable-effect test 0.0266, MC SE 0.0025: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0091, MC SE 0.0014. Membership error here is random and among samples published up to the cutoff year only.
+  * path 21 pub-full-e050 (register set): LIMIT. Document it: stable-effect test 0.0867, MC SE 0.0065: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1263, MC SE 0.0070.
+  * path 22 pub-rem10-e050 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.0762, MC SE 0.0027 (within 3 MC SEs of the edge); change test rejects too often: 0.0841, MC SE 0.0027. Membership error here is random and among samples published up to the cutoff year only.
+  * path 24 pub-add10-e050 (register set): LIMIT. Document it: stable-effect test 0.0862, MC SE 0.0107: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1275, MC SE 0.0128. Membership error here is random and among samples published up to the cutoff year only.
+  * path 25 pub-add25-e050 (register set): LIMIT. Document it: stable-effect test 0.0988, MC SE 0.0116: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1450, MC SE 0.0131. Membership error here is random and among samples published up to the cutoff year only.
+  * path 26 drop50-full-e050 (register set): LIMIT. Document it: stable-effect test 0.0867, MC SE 0.0065: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1263, MC SE 0.0070.
+  * path 27 drop50-rem10-e050 (register set): LIMIT. Document it: change test rejects too often: 0.0805, MC SE 0.0025 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 29 drop50-add10-e050 (register set): LIMIT. Document it: stable-effect test 0.0900, MC SE 0.0110: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1050, MC SE 0.0116. Membership error here is random and among samples published up to the cutoff year only.
+  * path 30 drop50-add25-e050 (register set): LIMIT. Document it: stable-effect test 0.0925, MC SE 0.0111: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1212, MC SE 0.0125. Membership error here is random and among samples published up to the cutoff year only.
+  * path 31 drop100-full-e050 (register set): LIMIT. Document it: stable-effect test 0.0867, MC SE 0.0065: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1263, MC SE 0.0070.
+  * path 32 drop100-rem10-e050 (register set): LIMIT. Document it: change test rejects too often: 0.0799, MC SE 0.0026 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 34 drop100-add10-e050 (register set): LIMIT. Document it: stable-effect test 0.0950, MC SE 0.0114: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1462, MC SE 0.0124. Membership error here is random and among samples published up to the cutoff year only.
+  * path 35 drop100-add25-e050 (register set): LIMIT. Document it: stable-effect test 0.0963, MC SE 0.0116: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1237, MC SE 0.0118. Membership error here is random and among samples published up to the cutoff year only.
+  * path 36 fixed-full-e050 (register set): LIMIT. Document it: change test rejects too often: 0.0812, MC SE 0.0025 (within 3 MC SEs of the edge).
+  * path 38 fixed-rem25-e050 (register set): LIMIT. Document it: change test rejects too rarely: 0.0247, MC SE 0.0015 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 39 fixed-add10-e050 (register set): LIMIT. Document it: change test rejects too often: 0.0770, MC SE 0.0025 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 40 fixed-add25-e050 (register set): LIMIT. Document it: change test rejects too often: 0.0766, MC SE 0.0025 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 41 pub-full-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2104, MC SE 0.0091; change test rejects too often: 0.2917, MC SE 0.0095.
+  * path 42 pub-rem10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1450, MC SE 0.0131; change test rejects too often: 0.2338, MC SE 0.0154. Membership error here is random and among samples published up to the cutoff year only.
+  * path 43 pub-rem25-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1550, MC SE 0.0142; change test rejects too often: 0.1775, MC SE 0.0144. Membership error here is random and among samples published up to the cutoff year only.
+  * path 44 pub-add10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2188, MC SE 0.0158; change test rejects too often: 0.2938, MC SE 0.0174. Membership error here is random and among samples published up to the cutoff year only.
+  * path 45 pub-add25-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2075, MC SE 0.0151; change test rejects too often: 0.3075, MC SE 0.0167. Membership error here is random and among samples published up to the cutoff year only.
+  * path 46 drop50-full-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2104, MC SE 0.0091; change test rejects too often: 0.2917, MC SE 0.0095.
+  * path 47 drop50-rem10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1762, MC SE 0.0146; change test rejects too often: 0.2412, MC SE 0.0164. Membership error here is random and among samples published up to the cutoff year only.
+  * path 48 drop50-rem25-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1412, MC SE 0.0144; change test rejects too often: 0.1650, MC SE 0.0144. Membership error here is random and among samples published up to the cutoff year only.
+  * path 49 drop50-add10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2238, MC SE 0.0165; change test rejects too often: 0.3038, MC SE 0.0165. Membership error here is random and among samples published up to the cutoff year only.
+  * path 50 drop50-add25-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2100, MC SE 0.0165; change test rejects too often: 0.3000, MC SE 0.0175. Membership error here is random and among samples published up to the cutoff year only.
+  * path 51 drop100-full-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.2104, MC SE 0.0091; change test rejects too often: 0.2917, MC SE 0.0095.
+  * path 52 drop100-rem10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1300, MC SE 0.0128; change test rejects too often: 0.2125, MC SE 0.0151. Membership error here is random and among samples published up to the cutoff year only.
+  * path 53 drop100-rem25-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1450, MC SE 0.0142; change test rejects too often: 0.1688, MC SE 0.0148. Membership error here is random and among samples published up to the cutoff year only.
+  * path 54 drop100-add10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1862, MC SE 0.0155; change test rejects too often: 0.3162, MC SE 0.0174. Membership error here is random and among samples published up to the cutoff year only.
+  * path 55 drop100-add25-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1925, MC SE 0.0158; change test rejects too often: 0.2650, MC SE 0.0169. Membership error here is random and among samples published up to the cutoff year only.
+  * path 56 fixed-full-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.1225, MC SE 0.0130; change test rejects too often: 0.1363, MC SE 0.0125.
+  * path 57 fixed-rem10-e100 (register set): LIMIT. Document it: stable-effect test rejects too often: 0.0901, MC SE 0.0029; change test rejects too often: 0.1062, MC SE 0.0029. Membership error here is random and among samples published up to the cutoff year only.
+  * path 59 fixed-add10-e100 (register set): LIMIT. Document it: stable-effect test 0.0988, MC SE 0.0116: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1425, MC SE 0.0133. Membership error here is random and among samples published up to the cutoff year only.
+  * path 60 fixed-add25-e100 (register set): LIMIT. Document it: stable-effect test 0.0938, MC SE 0.0113: within 3 MC SEs of an edge, not resolved; change test rejects too often: 0.1487, MC SE 0.0130. Membership error here is random and among samples published up to the cutoff year only.
+  * path 63 dlother-rem25-e000 (added set): LIMIT. Document it: change test rejects too rarely: 0.0218, MC SE 0.0013 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 64 pub-rem75-e000 (added set): LIMIT. Document it: stable-effect test rejects too rarely: 0.0145, MC SE 0.0019; change test rejects too rarely: 0.0023, MC SE 0.0007. Membership error here is random and among samples published up to the cutoff year only.
+  * path 65 drop100-rem75-e000 (added set): LIMIT. Document it: stable-effect test rejects too rarely: 0.0173, MC SE 0.0021; change test rejects too rarely: 0.0034, MC SE 0.0009. Membership error here is random and among samples published up to the cutoff year only.
+  * path 66 fixed-rem75-e000 (added set): LIMIT. Document it: stable-effect test 0.0193, MC SE 0.0022: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0025, MC SE 0.0008. Membership error here is random and among samples published up to the cutoff year only.
+  * path 67 pub-rem100-e000 (added set): LIMIT. Document it: stable-effect test rejects too rarely: 0.0168, MC SE 0.0021; change test rejects too rarely: 0.0030, MC SE 0.0008. Membership error here is random and among samples published up to the cutoff year only.
+  * path 68 drop100-rem100-e000 (added set): LIMIT. Document it: stable-effect test 0.0206, MC SE 0.0016: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0043, MC SE 0.0007. Membership error here is random and among samples published up to the cutoff year only.
+  * path 69 pub-rem25-e000-kblank (added set): LIMIT. Document it: change test rejects too rarely: 0.0232, MC SE 0.0014 (within 3 MC SEs of the edge). Membership error here is random and among samples published up to the cutoff year only.
+  * path 70 drop100-rem25-e000-kblank (added set): LIMIT. Document it: stable-effect test 0.0207, MC SE 0.0024: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0095, MC SE 0.0015. Membership error here is random and among samples published up to the cutoff year only.
+  * path 74 hkother-rem25-e000 (added set): LIMIT. Document it: change test rejects too rarely: 0.0205, MC SE 0.0013. Membership error here is random and among samples published up to the cutoff year only.
+  * path 75 pub-rem100-e000-kblank (added set): LIMIT. Document it: stable-effect test 0.0206, MC SE 0.0016: within 3 MC SEs of an edge, not resolved; change test rejects too rarely: 0.0043, MC SE 0.0007. Membership error here is random and among samples published up to the cutoff year only.
+  * path 76 fixed-rem100-e000-kblank (added set): LIMIT. Document it: stable-effect test rejects too often: 0.1039, MC SE 0.0049; change test 0.0770, MC SE 0.0042: within 3 MC SEs of an edge, not resolved. Membership error here is random and among samples published up to the cutoff year only.
+  * path 78 B.pub-rem25-e000 (pointB set): LIMIT. Document it: change test rejects too rarely: 0.0237, MC SE 0.0014 (within 3 MC SEs of the edge). Design point B (3 samples per paper, tau = .30). Membership error here is random and among samples published up to the cutoff year only.
+  * path 79 B.pub-rem75-e000 (pointB set): LIMIT. Document it: change test rejects too rarely: 0.0184, MC SE 0.0012. Design point B (3 samples per paper, tau = .30). Membership error here is random and among samples published up to the cutoff year only.
+  * path 80 B.drop100-rem25-e000 (pointB set): LIMIT. Document it: change test rejects too rarely: 0.0208, MC SE 0.0013 (within 3 MC SEs of the edge). Design point B (3 samples per paper, tau = .30). Membership error here is random and among samples published up to the cutoff year only.
+  * path 82 B.fixed-rem75-e000 (pointB set): LIMIT. Document it: change test rejects too rarely: 0.0141, MC SE 0.0018. Design point B (3 samples per paper, tau = .30). Membership error here is random and among samples published up to the cutoff year only.
+  * path 84 B.hkother-full-e000 (pointB set): LIMIT. Document it: stable-effect test rejects too often: 0.1393, MC SE 0.0057; change test rejects too often: 0.1609, MC SE 0.0057. Design point B (3 samples per paper, tau = .30).
+  * path 2 pub-rem10-e000 (register set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 4 pub-add10-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 5 pub-add25-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 6 drop50-full-e000 (register set): FIT FOR USE. The same procedure as path 1; it is not a separate test.
+  * path 7 drop50-rem10-e000 (register set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 9 drop50-add10-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 10 drop50-add25-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 11 drop100-full-e000 (register set): FIT FOR USE. The same procedure as path 1; it is not a separate test.
+  * path 12 drop100-rem10-e000 (register set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 14 drop100-add10-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 15 drop100-add25-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 17 fixed-rem10-e000 (register set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 19 fixed-add10-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 20 fixed-add25-e000 (register set): FIT FOR USE. Membership error here is random and among samples published up to the cutoff year only.
+  * path 23 pub-rem25-e050 (register set): FIT FOR USE. In the band although a single-factor component is a LIMIT (pub-rem25-e000, pub-full-e050): say so where that limit is documented. Membership error here is random and among samples published up to the cutoff year only.
+  * path 28 drop50-rem25-e050 (register set): FIT FOR USE. In the band although a single-factor component is a LIMIT (pub-rem25-e000, pub-full-e050): say so where that limit is documented. Membership error here is random and among samples published up to the cutoff year only.
+  * path 33 drop100-rem25-e050 (register set): FIT FOR USE. In the band although a single-factor component is a LIMIT (pub-rem25-e000, pub-full-e050): say so where that limit is documented. Membership error here is random and among samples published up to the cutoff year only.
+  * path 37 fixed-rem10-e050 (register set): FIT FOR USE. In the band although a single-factor component is a LIMIT (pub-full-e050): say so where that limit is documented. Membership error here is random and among samples published up to the cutoff year only.
+  * path 58 fixed-rem25-e100 (register set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. In the band although a single-factor component is a LIMIT (pub-rem25-e000, pub-full-e100): say so where that limit is documented. Membership error here is random and among samples published up to the cutoff year only.
+  * path 71 ferand-full-e000 (added set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE.
+  * path 72 ferand-rem25-e000 (added set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. In the band although a single-factor component is a LIMIT (pub-rem25-e000): say so where that limit is documented. Membership error here is random and among samples published up to the cutoff year only.
+  * path 83 B.ferand-full-e000 (pointB set): FIT FOR USE. Decided at stage 2 within 3 MC SEs of an edge: quote the rate and its MC SE. Design point B (3 samples per paper, tau = .30).
+
+Per-pair null rates of each path's own cell (pair 12 = R2008 to R2015, 23 = R2015 to R2022).
+'in' and 'OUT': beyond 3 binomial SEs at the edge; 'edge': within them. Reported; a pair's rate changes no verdict.
+
+ path name                      programs stab12      stab23      change12    change23   
+  1   pub-full-e000             2200     0.0495 in   0.0423 in   0.0486 in   0.0518 in  
+  2   pub-rem10-e000            6000     0.0367 in   0.0355 in   0.0305 edge 0.0227 edge
+  3   pub-rem25-e000            2200     0.0255 edge 0.0291 edge 0.0145 OUT  0.0105 OUT 
+  4   pub-add10-e000            2200     0.0450 in   0.0514 in   0.0445 in   0.0518 in  
+  5   pub-add25-e000            2200     0.0555 in   0.0518 in   0.0427 in   0.0536 in  
+  6   drop50-full-e000          2200     0.0564 in   0.0559 in   0.0486 in   0.0591 edge
+  7   drop50-rem10-e000         6000     0.0350 in   0.0332 in   0.0295 edge 0.0233 edge
+  8   drop50-rem25-e000         2200     0.0305 edge 0.0232 edge 0.0195 edge 0.0095 OUT 
+  9   drop50-add10-e000         2200     0.0482 in   0.0532 in   0.0486 in   0.0500 in  
+ 10   drop50-add25-e000         2200     0.0536 in   0.0550 in   0.0532 in   0.0477 in  
+ 11   drop100-full-e000         2200     0.0495 in   0.0391 in   0.0455 in   0.0486 in  
+ 12   drop100-rem10-e000        6000     0.0387 in   0.0320 in   0.0295 edge 0.0213 edge
+ 13   drop100-rem25-e000        2200     0.0382 in   0.0227 edge 0.0141 OUT  0.0086 OUT 
+ 14   drop100-add10-e000        2200     0.0414 in   0.0536 in   0.0468 in   0.0536 in  
+ 15   drop100-add25-e000        2200     0.0459 in   0.0514 in   0.0391 in   0.0559 in  
+ 16   fixed-full-e000           2200     0.0555 in   0.0427 in   0.0432 in   0.0464 in  
+ 17   fixed-rem10-e000          6000     0.0397 in   0.0352 in   0.0302 edge 0.0227 edge
+ 18   fixed-rem25-e000          2200     0.0295 edge 0.0236 edge 0.0145 OUT  0.0036 OUT 
+ 19   fixed-add10-e000          2200     0.0495 in   0.0482 in   0.0545 in   0.0518 in  
+ 20   fixed-add25-e000          2200     0.0495 in   0.0459 in   0.0532 in   0.0445 in  
+ 21   pub-full-e050              400     0.0625 edge 0.0825 edge 0.1075 edge 0.1500 OUT 
+ 22   pub-rem10-e050            6000     0.0800 edge 0.0725 edge 0.0827 edge 0.0855 OUT 
+ 23   pub-rem25-e050            6000     0.0615 in   0.0562 in   0.0515 in   0.0453 in  
+ 24   pub-add10-e050             400     0.0725 edge 0.1000 edge 0.1400 OUT  0.1150 OUT 
+ 25   pub-add25-e050             400     0.0975 edge 0.1000 edge 0.1500 OUT  0.1400 OUT 
+ 26   drop50-full-e050           400     0.1050 edge 0.0925 edge 0.1200 OUT  0.1250 OUT 
+ 27   drop50-rem10-e050         6000     0.0697 edge 0.0713 edge 0.0795 edge 0.0815 edge
+ 28   drop50-rem25-e050         6000     0.0632 in   0.0602 in   0.0515 in   0.0460 in  
+ 29   drop50-add10-e050          400     0.0825 edge 0.0975 edge 0.0925 edge 0.1175 OUT 
+ 30   drop50-add25-e050          400     0.0750 edge 0.1100 edge 0.0975 edge 0.1450 OUT 
+ 31   drop100-full-e050          400     0.0825 edge 0.0950 edge 0.1100 edge 0.1450 OUT 
+ 32   drop100-rem10-e050        6000     0.0778 edge 0.0702 edge 0.0823 edge 0.0775 edge
+ 33   drop100-rem25-e050        6000     0.0620 in   0.0522 in   0.0513 in   0.0440 in  
+ 34   drop100-add10-e050         400     0.0850 edge 0.1050 edge 0.1175 OUT  0.1750 OUT 
+ 35   drop100-add25-e050         400     0.0875 edge 0.1050 edge 0.1300 OUT  0.1175 OUT 
+ 36   fixed-full-e050           6000     0.0627 in   0.0722 edge 0.0725 edge 0.0898 OUT 
+ 37   fixed-rem10-e050          6000     0.0570 in   0.0470 in   0.0468 in   0.0420 in  
+ 38   fixed-rem25-e050          6000     0.0407 in   0.0337 in   0.0267 edge 0.0227 edge
+ 39   fixed-add10-e050          6000     0.0668 edge 0.0640 in   0.0727 edge 0.0813 edge
+ 40   fixed-add25-e050          6000     0.0673 edge 0.0723 edge 0.0725 edge 0.0807 edge
+ 41   pub-full-e100              400     0.1825 OUT  0.1900 OUT  0.2575 OUT  0.2875 OUT 
+ 42   pub-rem10-e100             400     0.1400 OUT  0.1500 OUT  0.2450 OUT  0.2225 OUT 
+ 43   pub-rem25-e100             400     0.1825 OUT  0.1275 OUT  0.1875 OUT  0.1675 OUT 
+ 44   pub-add10-e100             400     0.2275 OUT  0.2100 OUT  0.2875 OUT  0.3000 OUT 
+ 45   pub-add25-e100             400     0.1900 OUT  0.2250 OUT  0.2575 OUT  0.3575 OUT 
+ 46   drop50-full-e100           400     0.2300 OUT  0.2250 OUT  0.3025 OUT  0.3175 OUT 
+ 47   drop50-rem10-e100          400     0.1900 OUT  0.1625 OUT  0.2475 OUT  0.2350 OUT 
+ 48   drop50-rem25-e100          400     0.1475 OUT  0.1350 OUT  0.1675 OUT  0.1625 OUT 
+ 49   drop50-add10-e100          400     0.2225 OUT  0.2250 OUT  0.2625 OUT  0.3450 OUT 
+ 50   drop50-add25-e100          400     0.2125 OUT  0.2075 OUT  0.3000 OUT  0.3000 OUT 
+ 51   drop100-full-e100          400     0.1975 OUT  0.2375 OUT  0.2675 OUT  0.3175 OUT 
+ 52   drop100-rem10-e100         400     0.1350 OUT  0.1250 OUT  0.2250 OUT  0.2000 OUT 
+ 53   drop100-rem25-e100         400     0.1600 OUT  0.1300 OUT  0.1650 OUT  0.1725 OUT 
+ 54   drop100-add10-e100         400     0.1725 OUT  0.2000 OUT  0.3075 OUT  0.3250 OUT 
+ 55   drop100-add25-e100         400     0.1775 OUT  0.2075 OUT  0.2300 OUT  0.3000 OUT 
+ 56   fixed-full-e100            400     0.1150 OUT  0.1300 OUT  0.1250 OUT  0.1475 OUT 
+ 57   fixed-rem10-e100          6000     0.0918 OUT  0.0883 OUT  0.1023 OUT  0.1102 OUT 
+ 58   fixed-rem25-e100          6000     0.0752 edge 0.0630 in   0.0712 edge 0.0628 in  
+ 59   fixed-add10-e100           400     0.0950 edge 0.1025 edge 0.1475 OUT  0.1375 OUT 
+ 60   fixed-add25-e100           400     0.0925 edge 0.0950 edge 0.1350 OUT  0.1625 OUT 
+ 61   fixed50-full-e000         2200     0.0482 in   0.0482 in   0.0532 in   0.0491 in  
+ 62   dlother-full-e000         2200     0.0573 in   0.0532 in   0.0550 in   0.0468 in  
+ 63   dlother-rem25-e000        6000     0.0412 in   0.0292 edge 0.0278 edge 0.0158 OUT 
+ 64   pub-rem75-e000            2200     0.0214 edge 0.0077 OUT  0.0032 OUT  0.0014 OUT 
+ 65   drop100-rem75-e000        2200     0.0223 edge 0.0123 OUT  0.0059 OUT  0.0009 OUT 
+ 66   fixed-rem75-e000          2200     0.0241 edge 0.0145 OUT  0.0027 OUT  0.0023 OUT 
+ 67   pub-rem100-e000           2200     0.0218 edge 0.0118 OUT  0.0032 OUT  0.0027 OUT 
+ 68   drop100-rem100-e000       2200     0.0286 edge 0.0095 OUT  0.0082 OUT  0.0014 OUT 
+ 69   pub-rem25-e000-kblank     6000     0.0390 in   0.0282 edge 0.0270 edge 0.0193 edge
+ 70   drop100-rem25-e000-kblank 2200     0.0195 edge 0.0218 edge 0.0123 OUT  0.0068 OUT 
+ 71   ferand-full-e000          6000     0.0737 edge 0.0728 edge 0.0712 edge 0.0777 edge
+ 72   ferand-rem25-e000         6000     0.0495 in   0.0372 in   0.0338 in   0.0218 edge
+ 73   hkother-full-e000         2200     0.0568 in   0.0495 in   0.0532 in   0.0445 in  
+ 74   hkother-rem25-e000        6000     0.0440 in   0.0282 edge 0.0285 edge 0.0125 OUT 
+ 75   pub-rem100-e000-kblank    2200     0.0264 edge 0.0177 edge 0.0055 OUT  0.0023 OUT 
+ 76   fixed-rem100-e000-kblank  2200     0.1273 OUT  0.0805 edge 0.0900 edge 0.0641 edge
+ 77   B.pub-full-e000           2200     0.0573 in   0.0573 in   0.0541 in   0.0527 in  
+ 78   B.pub-rem25-e000          6000     0.0462 in   0.0298 edge 0.0297 edge 0.0177 OUT 
+ 79   B.pub-rem75-e000          6000     0.0595 in   0.0350 in   0.0243 edge 0.0125 OUT 
+ 80   B.drop100-rem25-e000      6000     0.0422 in   0.0310 edge 0.0267 edge 0.0148 OUT 
+ 81   B.fixed-full-e000         2200     0.0450 in   0.0541 in   0.0427 in   0.0514 in  
+ 82   B.fixed-rem75-e000        2200     0.0523 in   0.0268 edge 0.0195 edge 0.0086 OUT 
+ 83   B.ferand-full-e000        6000     0.0697 edge 0.0647 in   0.0737 edge 0.0757 edge
+ 84   B.hkother-full-e000       2200     0.1536 OUT  0.1250 OUT  0.1636 OUT  0.1582 OUT 
+
+Power under drift -0.01 a year (400 programs per cell; rates with MC SE). 'detects': the drift rate exceeds the path's
+null rate by more than 3 combined MC SEs. 'vs baseline': difference from the power of the baseline of the same design
+point (path 1 or 77), in combined MC SEs.
+
+ path name                      stable_test     drift   vs_baseline change_test     drift           vs_baseline
+  1   pub-full-e000             0.8000 (0.0136) detects +0.0        0.2437 (0.0135) detects         +0.0       
+  2   pub-rem10-e000            0.7963 (0.0137) detects -0.2        0.1600 (0.0121) detects         -4.6       
+  3   pub-rem25-e000            0.7250 (0.0153) detects -3.7        0.0825 (0.0095) detects         -9.8       
+  4   pub-add10-e000            0.8100 (0.0135) detects +0.5        0.2412 (0.0139) detects         -0.1       
+  5   pub-add25-e000            0.8000 (0.0132) detects +0.0        0.2437 (0.0140) detects         +0.0       
+  6   drop50-full-e000          0.8125 (0.0133) detects +0.7        0.2500 (0.0137) detects         +0.3       
+  7   drop50-rem10-e000         0.7850 (0.0137) detects -0.8        0.1625 (0.0120) detects         -4.5       
+  8   drop50-rem25-e000         0.7212 (0.0155) detects -3.8        0.0912 (0.0098) detects         -9.1       
+  9   drop50-add10-e000         0.8137 (0.0136) detects +0.7        0.2575 (0.0140) detects         +0.7       
+ 10   drop50-add25-e000         0.7887 (0.0136) detects -0.6        0.2350 (0.0138) detects         -0.5       
+ 11   drop100-full-e000         0.7863 (0.0135) detects -0.7        0.2637 (0.0138) detects         +1.0       
+ 12   drop100-rem10-e000        0.7950 (0.0140) detects -0.3        0.1688 (0.0126) detects         -4.1       
+ 13   drop100-rem25-e000        0.7400 (0.0140) detects -3.1        0.0988 (0.0100) detects         -8.7       
+ 14   drop100-add10-e000        0.7775 (0.0142) detects -1.1        0.2362 (0.0144) detects         -0.4       
+ 15   drop100-add25-e000        0.7837 (0.0136) detects -0.8        0.2487 (0.0146) detects         +0.3       
+ 16   fixed-full-e000           0.7388 (0.0155) detects -3.0        0.2037 (0.0134) detects         -2.1       
+ 17   fixed-rem10-e000          0.7238 (0.0150) detects -3.8        0.1187 (0.0111) detects         -7.2       
+ 18   fixed-rem25-e000          0.7100 (0.0153) detects -4.4        0.0612 (0.0084) detects         -11.5      
+ 19   fixed-add10-e000          0.7762 (0.0142) detects -1.2        0.2263 (0.0143) detects         -0.9       
+ 20   fixed-add25-e000          0.7562 (0.0145) detects -2.2        0.1925 (0.0130) detects         -2.7       
+ 21   pub-full-e050             0.8025 (0.0135) detects +0.1        0.3150 (0.0149) detects         +3.5       
+ 22   pub-rem10-e050            0.7525 (0.0145) detects -2.4        0.2288 (0.0132) detects         -0.8       
+ 23   pub-rem25-e050            0.7388 (0.0149) detects -3.0        0.1400 (0.0115) detects         -5.9       
+ 24   pub-add10-e050            0.7512 (0.0149) detects -2.4        0.3075 (0.0143) detects         +3.2       
+ 25   pub-add25-e050            0.7937 (0.0134) detects -0.3        0.2925 (0.0144) detects         +2.5       
+ 26   drop50-full-e050          0.7712 (0.0143) detects -1.5        0.2812 (0.0144) detects         +1.9       
+ 27   drop50-rem10-e050         0.7588 (0.0144) detects -2.1        0.2325 (0.0136) detects         -0.6       
+ 28   drop50-rem25-e050         0.7350 (0.0148) detects -3.2        0.1412 (0.0114) detects         -5.8       
+ 29   drop50-add10-e050         0.7900 (0.0136) detects -0.5        0.3013 (0.0149) detects         +2.9       
+ 30   drop50-add25-e050         0.7812 (0.0137) detects -1.0        0.3050 (0.0142) detects         +3.1       
+ 31   drop100-full-e050         0.7987 (0.0135) detects -0.1        0.3113 (0.0144) detects         +3.4       
+ 32   drop100-rem10-e050        0.7262 (0.0152) detects -3.6        0.2087 (0.0140) detects         -1.8       
+ 33   drop100-rem25-e050        0.7512 (0.0144) detects -2.5        0.1537 (0.0120) detects         -5.0       
+ 34   drop100-add10-e050        0.7775 (0.0143) detects -1.1        0.3063 (0.0144) detects         +3.2       
+ 35   drop100-add25-e050        0.7850 (0.0139) detects -0.8        0.2825 (0.0143) detects         +2.0       
+ 36   fixed-full-e050           0.7612 (0.0139) detects -2.0        0.2675 (0.0140) detects         +1.2       
+ 37   fixed-rem10-e050          0.7150 (0.0155) detects -4.1        0.1537 (0.0118) detects         -5.0       
+ 38   fixed-rem25-e050          0.7025 (0.0153) detects -4.8        0.0725 (0.0090) detects         -10.6      
+ 39   fixed-add10-e050          0.7588 (0.0150) detects -2.0        0.2150 (0.0134) detects         -1.5       
+ 40   fixed-add25-e050          0.7500 (0.0149) detects -2.5        0.2200 (0.0139) detects         -1.2       
+ 41   pub-full-e100             0.7738 (0.0143) detects -1.3        0.3825 (0.0157) detects         +6.7       
+ 42   pub-rem10-e100            0.7675 (0.0144) detects -1.6        0.2963 (0.0147) does not detect +2.6       
+ 43   pub-rem25-e100            0.7600 (0.0145) detects -2.0        0.2100 (0.0137) does not detect -1.8       
+ 44   pub-add10-e100            0.8025 (0.0140) detects +0.1        0.3525 (0.0157) does not detect +5.3       
+ 45   pub-add25-e100            0.8125 (0.0143) detects +0.6        0.3588 (0.0160) does not detect +5.5       
+ 46   drop50-full-e100          0.8050 (0.0139) detects +0.3        0.3875 (0.0163) detects         +6.8       
+ 47   drop50-rem10-e100         0.7562 (0.0150) detects -2.2        0.2838 (0.0147) does not detect +2.0       
+ 48   drop50-rem25-e100         0.7512 (0.0152) detects -2.4        0.2150 (0.0130) does not detect -1.5       
+ 49   drop50-add10-e100         0.7913 (0.0150) detects -0.4        0.3625 (0.0155) does not detect +5.8       
+ 50   drop50-add25-e100         0.7825 (0.0138) detects -0.9        0.3625 (0.0149) does not detect +5.9       
+ 51   drop100-full-e100         0.7875 (0.0136) detects -0.7        0.3613 (0.0157) detects         +5.7       
+ 52   drop100-rem10-e100        0.7700 (0.0149) detects -1.5        0.3050 (0.0150) detects         +3.0       
+ 53   drop100-rem25-e100        0.7450 (0.0148) detects -2.7        0.2225 (0.0133) does not detect -1.1       
+ 54   drop100-add10-e100        0.7837 (0.0149) detects -0.8        0.4012 (0.0157) detects         +7.6       
+ 55   drop100-add25-e100        0.8163 (0.0133) detects +0.9        0.3950 (0.0160) detects         +7.2       
+ 56   fixed-full-e100           0.7212 (0.0145) detects -4.0        0.2550 (0.0142) detects         +0.6       
+ 57   fixed-rem10-e100          0.7262 (0.0154) detects -3.6        0.2062 (0.0134) detects         -2.0       
+ 58   fixed-rem25-e100          0.6737 (0.0152) detects -6.2        0.1163 (0.0109) detects         -7.4       
+ 59   fixed-add10-e100          0.7338 (0.0149) detects -3.3        0.2775 (0.0140) detects         +1.7       
+ 60   fixed-add25-e100          0.7588 (0.0143) detects -2.1        0.2687 (0.0134) detects         +1.3       
+ 61   fixed50-full-e000         0.7650 (0.0144) detects -1.8        0.2325 (0.0138) detects         -0.6       
+ 62   dlother-full-e000         0.8175 (0.0129) detects +0.9        0.3688 (0.0159) detects         +6.0       
+ 63   dlother-rem25-e000        0.8125 (0.0133) detects +0.7        0.2300 (0.0141) detects         -0.7       
+ 64   pub-rem75-e000            0.7262 (0.0154) detects -3.6        0.0225 (0.0052) detects         -15.3      
+ 65   drop100-rem75-e000        0.7113 (0.0156) detects -4.3        0.0163 (0.0044) does not detect -16.0      
+ 66   fixed-rem75-e000          0.6763 (0.0152) detects -6.1        0.0312 (0.0061) detects         -14.4      
+ 67   pub-rem100-e000           0.6800 (0.0156) detects -5.8        0.0238 (0.0053) detects         -15.2      
+ 68   drop100-rem100-e000       0.7700 (0.0145) detects -1.5        0.0575 (0.0080) detects         -11.9      
+ 69   pub-rem25-e000-kblank     0.7588 (0.0144) detects -2.1        0.1138 (0.0105) detects         -7.6       
+ 70   drop100-rem25-e000-kblank 0.6825 (0.0151) detects -5.8        0.0675 (0.0089) detects         -10.9      
+ 71   ferand-full-e000          0.7950 (0.0135) detects -0.3        0.2712 (0.0142) detects         +1.4       
+ 72   ferand-rem25-e000         0.7400 (0.0146) detects -3.0        0.1475 (0.0114) detects         -5.4       
+ 73   hkother-full-e000         0.8625 (0.0124) detects +3.4        0.3625 (0.0152) detects         +5.8       
+ 74   hkother-rem25-e000        0.8213 (0.0134) detects +1.1        0.2587 (0.0154) detects         +0.7       
+ 75   pub-rem100-e000-kblank    0.7800 (0.0147) detects -1.0        0.0762 (0.0092) detects         -10.3      
+ 76   fixed-rem100-e000-kblank  0.8975 (0.0106) detects +5.7        0.3762 (0.0161) detects         +6.3       
+ 77   B.pub-full-e000           0.1775 (0.0147) detects +0.0        0.0638 (0.0085) does not detect +0.0       
+ 78   B.pub-rem25-e000          0.1512 (0.0137) detects -1.3        0.0250 (0.0055) does not detect -3.8       
+ 79   B.pub-rem75-e000          0.2037 (0.0152) detects +1.2        0.0325 (0.0062) does not detect -3.0       
+ 80   B.drop100-rem25-e000      0.1750 (0.0155) detects -0.1        0.0312 (0.0061) does not detect -3.1       
+ 81   B.fixed-full-e000         0.1812 (0.0143) detects +0.2        0.0575 (0.0084) does not detect -0.5       
+ 82   B.fixed-rem75-e000        0.2075 (0.0149) detects +1.4        0.0262 (0.0056) does not detect -3.7       
+ 83   B.ferand-full-e000        0.2162 (0.0156) detects +1.8        0.0712 (0.0089) does not detect +0.6       
+ 84   B.hkother-full-e000       0.3850 (0.0187) detects +8.7        0.2238 (0.0150) detects         +9.3       
+
+tau_star of reviews whose blank tau was back-solved (null cells): error against the review's
+own DL tau, with MC SE; share of back-solves without a root. With every member listed the
+error is 0 by algebra (V4); the back-solve is informative under a membership error only.
+
+ path name                      bias             rmse            no_root mean_tau_star mean_DL_tau
+  6   drop50-full-e000          0.0000 (0.0000)  0.0000 (0.0000) 0.009   0.0964        0.0964     
+  7   drop50-rem10-e000         0.0000 (0.0000)  0.0021 (0.0001) 0.005   0.0967        0.0967     
+  8   drop50-rem25-e000         0.0001 (0.0001)  0.0035 (0.0001) 0.005   0.0973        0.0972     
+  9   drop50-add10-e000         0.0001 (0.0000)  0.0021 (0.0001) 0.006   0.0955        0.0955     
+ 10   drop50-add25-e000         0.0001 (0.0000)  0.0025 (0.0001) 0.005   0.0965        0.0965     
+ 11   drop100-full-e000         0.0000 (0.0000)  0.0000 (0.0000) 0.007   0.0961        0.0961     
+ 12   drop100-rem10-e000        0.0000 (0.0000)  0.0022 (0.0000) 0.005   0.0964        0.0964     
+ 13   drop100-rem25-e000        -0.0001 (0.0000) 0.0035 (0.0001) 0.007   0.0956        0.0957     
+ 14   drop100-add10-e000        0.0001 (0.0000)  0.0020 (0.0001) 0.005   0.0959        0.0959     
+ 15   drop100-add25-e000        0.0001 (0.0000)  0.0026 (0.0001) 0.006   0.0970        0.0969     
+ 26   drop50-full-e050          0.0000 (0.0000)  0.0000 (0.0000) 0.005   0.0968        0.0968     
+ 27   drop50-rem10-e050         0.0001 (0.0000)  0.0022 (0.0001) 0.006   0.0969        0.0968     
+ 28   drop50-rem25-e050         -0.0001 (0.0000) 0.0036 (0.0001) 0.007   0.0965        0.0965     
+ 29   drop50-add10-e050         0.0001 (0.0001)  0.0021 (0.0002) 0.010   0.0942        0.0942     
+ 30   drop50-add25-e050         0.0001 (0.0001)  0.0022 (0.0002) 0.002   0.0966        0.0965     
+ 31   drop100-full-e050         0.0000 (0.0000)  0.0000 (0.0000) 0.006   0.0986        0.0986     
+ 32   drop100-rem10-e050        0.0000 (0.0000)  0.0021 (0.0000) 0.005   0.0964        0.0964     
+ 33   drop100-rem25-e050        -0.0001 (0.0000) 0.0035 (0.0001) 0.006   0.0966        0.0966     
+ 34   drop100-add10-e050        0.0001 (0.0001)  0.0018 (0.0001) 0.007   0.0961        0.0960     
+ 35   drop100-add25-e050        0.0000 (0.0001)  0.0024 (0.0001) 0.007   0.0957        0.0956     
+ 46   drop50-full-e100          0.0000 (0.0000)  0.0000 (0.0000) 0.003   0.0947        0.0947     
+ 47   drop50-rem10-e100         -0.0000 (0.0001) 0.0019 (0.0002) 0.005   0.0972        0.0972     
+ 48   drop50-rem25-e100         -0.0002 (0.0002) 0.0041 (0.0006) 0.011   0.0963        0.0964     
+ 49   drop50-add10-e100         0.0001 (0.0001)  0.0024 (0.0004) 0.010   0.0972        0.0972     
+ 50   drop50-add25-e100         -0.0001 (0.0001) 0.0021 (0.0001) 0.008   0.0964        0.0964     
+ 51   drop100-full-e100         0.0000 (0.0000)  0.0000 (0.0000) 0.007   0.0989        0.0989     
+ 52   drop100-rem10-e100        -0.0000 (0.0001) 0.0022 (0.0002) 0.005   0.0937        0.0937     
+ 53   drop100-rem25-e100        -0.0003 (0.0001) 0.0035 (0.0002) 0.003   0.0966        0.0968     
+ 54   drop100-add10-e100        0.0000 (0.0001)  0.0023 (0.0003) 0.002   0.0964        0.0964     
+ 55   drop100-add25-e100        0.0003 (0.0001)  0.0032 (0.0003) 0.005   0.0958        0.0955     
+ 65   drop100-rem75-e000        -0.0012 (0.0001) 0.0111 (0.0002) 0.017   0.0955        0.0967     
+ 70   drop100-rem25-e000-kblank -0.0264 (0.0001) 0.0271 (0.0001) 0.038   0.0705        0.0969     
+ 80   B.drop100-rem25-e000      0.0000 (0.0000)  0.0012 (0.0000) 0.000   0.2895        0.2895     
+
+Analysis component of qtp_decompose(fit, "program") (null cells; CRPS units): mean with MC SE,
+its precision-only expectation, mean z, share with |z| > 1.96, share of programs that can be
+decomposed. Then: members listed / k; the stated SE and the published-value error in units of the
+null SD of the checkpoint (se_u, err_u); mean squared standardized error of the checkpoint and of
+the change; the paper correlation used. For the unconditional help-page text and the limits.
+
+ path name                      analysis           expected mean_z share_sig decomposed coverage se_u err_u theta_z2 change_z2 paper_cor
+  1   pub-full-e000             -0.00001 (0.00000) -0.00001 -0.10  0.329     1.00       1.00     0.99 0.00  1.04     1.01      0.00     
+  2   pub-rem10-e000            +0.00015 (0.00001) +0.00016 +0.36  0.322     1.00       0.90     0.99 0.00  1.01     0.79      0.00     
+  3   pub-rem25-e000            +0.00049 (0.00003) +0.00049 +0.72  0.339     1.00       0.75     0.99 0.00  1.01     0.62      0.00     
+  4   pub-add10-e000            -0.00013 (0.00002) -0.00015 -0.38  0.311     1.00       1.10     0.99 0.00  1.04     0.99      0.00     
+  5   pub-add25-e000            -0.00030 (0.00002) -0.00027 -0.59  0.295     1.00       1.22     0.99 0.00  1.03     1.02      0.00     
+  6   drop50-full-e000          -0.00001 (0.00000) -0.00001 -0.10  0.322     1.00       1.00     0.99 0.00  1.03     1.04      0.00     
+  7   drop50-rem10-e000         +0.00017 (0.00001) +0.00016 +0.41  0.317     1.00       0.90     0.99 0.00  1.00     0.78      0.00     
+  8   drop50-rem25-e000         +0.00046 (0.00003) +0.00048 +0.65  0.333     1.00       0.75     0.99 0.00  0.98     0.62      0.00     
+  9   drop50-add10-e000         -0.00016 (0.00002) -0.00015 -0.41  0.281     1.00       1.10     0.99 0.00  1.04     1.00      0.00     
+ 10   drop50-add25-e000         -0.00027 (0.00002) -0.00027 -0.52  0.288     1.00       1.22     0.99 0.00  1.05     1.02      0.00     
+ 11   drop100-full-e000         -0.00002 (0.00000) -0.00001 -0.09  0.304     1.00       1.00     0.99 0.00  1.07     1.00      0.00     
+ 12   drop100-rem10-e000        +0.00014 (0.00001) +0.00016 +0.34  0.322     1.00       0.90     0.99 0.00  1.00     0.77      0.00     
+ 13   drop100-rem25-e000        +0.00048 (0.00003) +0.00048 +0.70  0.341     1.00       0.75     0.99 0.00  1.05     0.61      0.00     
+ 14   drop100-add10-e000        -0.00016 (0.00002) -0.00015 -0.43  0.293     1.00       1.10     0.99 0.00  1.05     0.99      0.00     
+ 15   drop100-add25-e000        -0.00027 (0.00002) -0.00027 -0.52  0.287     1.00       1.22     0.99 0.00  0.98     0.98      0.00     
+ 16   fixed-full-e000           -0.00015 (0.00002) -0.00019 -0.31  0.263     1.00       1.00     0.59 0.00  0.98     0.97      0.00     
+ 17   fixed-rem10-e000          -0.00001 (0.00002) -0.00001 +0.04  0.304     1.00       0.90     0.60 0.00  1.02     0.79      0.00     
+ 18   fixed-rem25-e000          +0.00031 (0.00004) +0.00032 +0.44  0.326     1.00       0.75     0.60 0.00  1.02     0.59      0.00     
+ 19   fixed-add10-e000          -0.00031 (0.00003) -0.00033 -0.47  0.285     1.00       1.10     0.59 0.00  1.00     1.01      0.00     
+ 20   fixed-add25-e000          -0.00047 (0.00003) -0.00045 -0.61  0.284     1.00       1.22     0.60 0.00  1.03     1.00      0.00     
+ 21   pub-full-e050             -0.00038 (0.00006) -0.00001 -0.55  0.318     1.00       1.00     0.99 0.49  1.20     1.67      0.00     
+ 22   pub-rem10-e050            -0.00022 (0.00002) +0.00016 -0.30  0.342     1.00       0.90     0.99 0.49  1.26     1.29      0.00     
+ 23   pub-rem25-e050            +0.00012 (0.00003) +0.00049 +0.16  0.338     1.00       0.75     0.99 0.50  1.25     0.99      0.00     
+ 24   pub-add10-e050            -0.00060 (0.00007) -0.00015 -0.84  0.345     1.00       1.10     0.99 0.49  1.23     1.59      0.00     
+ 25   pub-add25-e050            -0.00080 (0.00009) -0.00027 -0.96  0.360     1.00       1.22     1.00 0.50  1.32     1.87      0.00     
+ 26   drop50-full-e050          -0.00037 (0.00006) -0.00001 -0.71  0.330     1.00       1.00     0.99 0.50  1.37     1.63      0.00     
+ 27   drop50-rem10-e050         -0.00020 (0.00002) +0.00016 -0.26  0.314     1.00       0.90     0.99 0.50  1.26     1.24      0.00     
+ 28   drop50-rem25-e050         +0.00008 (0.00003) +0.00048 +0.10  0.344     1.00       0.75     0.99 0.49  1.27     1.00      0.00     
+ 29   drop50-add10-e050         -0.00033 (0.00007) -0.00015 -0.57  0.285     1.00       1.10     0.98 0.49  1.22     1.48      0.00     
+ 30   drop50-add25-e050         -0.00063 (0.00008) -0.00026 -0.79  0.297     1.00       1.21     0.99 0.50  1.18     1.56      0.00     
+ 31   drop100-full-e050         -0.00046 (0.00007) -0.00001 -0.72  0.357     1.00       1.00     1.00 0.50  1.32     1.70      0.00     
+ 32   drop100-rem10-e050        -0.00020 (0.00002) +0.00016 -0.30  0.343     1.00       0.90     0.99 0.49  1.27     1.26      0.00     
+ 33   drop100-rem25-e050        +0.00014 (0.00003) +0.00048 +0.17  0.330     1.00       0.75     0.99 0.49  1.26     0.96      0.00     
+ 34   drop100-add10-e050        -0.00045 (0.00007) -0.00014 -0.68  0.292     1.00       1.10     1.00 0.50  1.24     1.71      0.00     
+ 35   drop100-add25-e050        -0.00061 (0.00008) -0.00026 -0.74  0.312     1.00       1.21     0.99 0.49  1.31     1.63      0.00     
+ 36   fixed-full-e050           -0.00033 (0.00002) -0.00019 -0.49  0.307     1.00       1.00     0.60 0.30  1.08     1.27      0.00     
+ 37   fixed-rem10-e050          -0.00019 (0.00002) -0.00002 -0.20  0.299     1.00       0.90     0.60 0.30  1.08     0.94      0.00     
+ 38   fixed-rem25-e050          +0.00017 (0.00003) +0.00032 +0.21  0.331     1.00       0.75     0.60 0.30  1.10     0.75      0.00     
+ 39   fixed-add10-e050          -0.00046 (0.00002) -0.00032 -0.61  0.306     1.00       1.10     0.60 0.30  1.11     1.22      0.00     
+ 40   fixed-add25-e050          -0.00058 (0.00002) -0.00045 -0.69  0.306     1.00       1.22     0.60 0.30  1.09     1.22      0.00     
+ 41   pub-full-e100             -0.00137 (0.00014) -0.00001 -1.10  0.390     1.00       1.00     0.99 0.99  2.15     3.23      0.00     
+ 42   pub-rem10-e100            -0.00150 (0.00016) +0.00016 -1.19  0.417     1.00       0.90     0.99 0.99  1.96     2.59      0.00     
+ 43   pub-rem25-e100            -0.00098 (0.00017) +0.00048 -0.64  0.370     1.00       0.75     1.00 1.00  2.09     2.11      0.00     
+ 44   pub-add10-e100            -0.00150 (0.00016) -0.00015 -1.19  0.415     1.00       1.10     0.99 0.99  2.00     3.44      0.00     
+ 45   pub-add25-e100            -0.00165 (0.00015) -0.00026 -1.32  0.400     1.00       1.21     0.98 0.98  2.03     3.63      0.00     
+ 46   drop50-full-e100          -0.00160 (0.00014) -0.00001 -1.31  0.420     1.00       1.00     0.99 0.99  2.19     3.84      0.00     
+ 47   drop50-rem10-e100         -0.00127 (0.00015) +0.00016 -0.92  0.365     1.00       0.90     0.99 0.99  1.96     2.79      0.00     
+ 48   drop50-rem25-e100         -0.00086 (0.00015) +0.00048 -0.56  0.323     1.00       0.75     0.99 0.99  1.84     2.06      0.00     
+ 49   drop50-add10-e100         -0.00153 (0.00015) -0.00015 -1.25  0.380     1.00       1.10     1.00 1.00  2.10     3.61      0.00     
+ 50   drop50-add25-e100         -0.00202 (0.00019) -0.00027 -1.63  0.412     1.00       1.22     0.99 0.99  2.12     3.91      0.00     
+ 51   drop100-full-e100         -0.00138 (0.00013) -0.00001 -1.28  0.390     1.00       1.00     0.99 0.99  2.08     3.49      0.00     
+ 52   drop100-rem10-e100        -0.00115 (0.00015) +0.00016 -0.85  0.370     1.00       0.90     0.98 0.98  1.97     2.44      0.00     
+ 53   drop100-rem25-e100        -0.00078 (0.00015) +0.00049 -0.65  0.378     1.00       0.75     0.99 0.99  1.85     2.06      0.00     
+ 54   drop100-add10-e100        -0.00175 (0.00014) -0.00015 -1.40  0.393     1.00       1.10     0.98 0.98  2.02     3.71      0.00     
+ 55   drop100-add25-e100        -0.00156 (0.00014) -0.00028 -1.18  0.350     1.00       1.22     0.98 0.98  1.91     3.20      0.00     
+ 56   fixed-full-e100           -0.00068 (0.00009) -0.00018 -0.71  0.370     1.00       1.00     0.60 0.60  1.37     1.85      0.00     
+ 57   fixed-rem10-e100          -0.00059 (0.00003) -0.00002 -0.59  0.348     1.00       0.90     0.60 0.60  1.36     1.47      0.00     
+ 58   fixed-rem25-e100          -0.00027 (0.00003) +0.00032 -0.20  0.343     1.00       0.75     0.60 0.60  1.36     1.14      0.00     
+ 59   fixed-add10-e100          -0.00070 (0.00010) -0.00032 -0.78  0.335     1.00       1.10     0.60 0.60  1.32     1.88      0.00     
+ 60   fixed-add25-e100          -0.00093 (0.00012) -0.00044 -1.01  0.343     1.00       1.22     0.60 0.60  1.32     1.82      0.00     
+ 61   fixed50-full-e000         -0.00015 (0.00002) -0.00010 -0.34  0.295     1.00       1.00     0.80 0.00  1.00     1.03      0.00     
+ 62   dlother-full-e000         -0.00003 (0.00000) +0.00001 -0.29  0.272     1.00       1.00     1.00 0.00  1.08     0.99      0.00     
+ 63   dlother-rem25-e000        +0.00050 (0.00002) +0.00051 +0.70  0.340     1.00       0.75     1.00 0.00  1.11     0.67      0.00     
+ 64   pub-rem75-e000            +0.00426 (0.00013) +0.00439 +2.12  0.507     1.00       0.25     0.99 0.00  1.01     0.39      0.00     
+ 65   drop100-rem75-e000        +0.00423 (0.00012) +0.00436 +2.20  0.524     1.00       0.25     0.99 0.00  1.03     0.41      0.00     
+ 66   fixed-rem75-e000          +0.00420 (0.00013) +0.00426 +2.02  0.494     1.00       0.25     0.61 0.00  1.04     0.42      0.00     
+ 67   pub-rem100-e000           NA (NA)            NA       NA     NA        0.00       0.00     0.99 0.00  1.05     0.41      0.00     
+ 68   drop100-rem100-e000       NA (NA)            NA       NA     NA        0.00       0.00     1.00 0.00  1.12     0.43      0.00     
+ 69   pub-rem25-e000-kblank     +0.00046 (0.00002) +0.00048 +0.69  0.351     1.00       0.75     0.99 0.00  1.01     0.74      0.00     
+ 70   drop100-rem25-e000-kblank +0.00050 (0.00003) -0.00003 +0.74  0.359     1.00       0.75     0.85 0.00  0.76     0.53      0.00     
+ 71   ferand-full-e000          -0.00019 (0.00001) +0.00010 -0.31  0.286     1.00       1.00     0.97 0.00  1.23     1.22      0.00     
+ 72   ferand-rem25-e000         +0.00027 (0.00002) +0.00060 +0.41  0.324     1.00       0.75     0.97 0.00  1.26     0.77      0.00     
+ 73   hkother-full-e000         -0.00002 (0.00000) +0.00002 -0.22  0.279     1.00       1.00     1.00 0.00  1.07     0.97      0.00     
+ 74   hkother-rem25-e000        +0.00051 (0.00002) +0.00050 +0.73  0.351     1.00       0.75     1.00 0.00  1.11     0.67      0.00     
+ 75   pub-rem100-e000-kblank    NA (NA)            NA       NA     NA        0.00       0.00     1.00 0.00  1.08     0.43      0.00     
+ 76   fixed-rem100-e000-kblank  NA (NA)            NA       NA     NA        0.00       0.00     1.00 0.00  2.84     1.21      0.00     
+ 77   B.pub-full-e000           -0.00002 (0.00000) -0.00000 -0.16  0.316     1.00       1.00     0.73 0.00  1.06     1.07      0.48     
+ 78   B.pub-rem25-e000          +0.00106 (0.00006) +0.00186 +0.56  0.347     1.00       0.75     0.77 0.00  1.25     0.75      0.48     
+ 79   B.pub-rem75-e000          +0.00959 (0.00020) +0.01194 +1.69  0.447     1.00       0.24     0.90 0.00  1.64     0.70      0.48     
+ 80   B.drop100-rem25-e000      +0.00098 (0.00006) +0.00186 +0.53  0.340     1.00       0.75     0.77 0.00  1.20     0.74      0.48     
+ 81   B.fixed-full-e000         -0.00098 (0.00011) -0.00107 -0.42  0.291     1.00       1.00     0.19 0.00  1.04     0.99      0.49     
+ 82   B.fixed-rem75-e000        +0.00875 (0.00036) +0.01116 +1.43  0.439     1.00       0.24     0.23 0.00  1.59     0.64      0.48     
+ 83   B.ferand-full-e000        -0.00101 (0.00007) +0.00009 -0.36  0.306     1.00       1.00     0.70 0.00  1.26     1.20      0.48     
+ 84   B.hkother-full-e000       -0.00006 (0.00001) +0.00305 -0.20  0.091     1.00       1.00     1.00 0.00  2.12     1.99      0.48     
+
+The other secondary metrics of protocol.md, section 6, are columns of cells.csv.

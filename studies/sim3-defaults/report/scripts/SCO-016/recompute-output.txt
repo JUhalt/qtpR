@@ -1,0 +1,65 @@
+rows: 3840  looks: 1  cells: 3840 
+mode: full  base_seed: 4160160 
+n per cell: min 50 max 50 
+design: SCO-016 protocol 2026-12-11, repaired after review 2026-12-18 
+r_md5: 87068dff677c124b48f2df42c2307fe0  script_md5: b8e77f78fba21363d135cd8fdb5aea7e 
+null check: largest null_maxdiff over u = 0 cells: 0  (missing: 0 )
+full-package check: largest path_maxdiff: 2.797242e-16  min path_programs: 1 
+direct check: largest direct_maxdiff: 0  min share0: 1 
+warned_blank: min 1  warn_other: max 0 
+cells per u: 0=960 0.05=960 0.1=960 0.2=960 
+
+Deciding quantities, look 1 (z_from_threshold = (value - threshold) / MCSE):
+    u set cells classes  quantity  value    mcse threshold z_from_threshold
+ 0.05   A   960       4         L 0.0609 0.00110      0.02             37.0
+ 0.05   A   960       4  flip_log 0.0073 0.00038      0.05           -111.6
+ 0.05   A   960       4 flip_crps 0.0027 0.00023      0.05           -201.5
+ 0.05   B   480       3         L 0.0806 0.00179      0.02             33.8
+ 0.05   B   480       3  flip_log 0.0097 0.00063      0.05            -64.3
+ 0.05   B   480       3 flip_crps 0.0034 0.00038      0.05           -123.9
+ 0.10   A   960       4         L 0.2215 0.00175      0.02            115.3
+ 0.10   A   960       4  flip_log 0.0090 0.00042      0.05            -98.2
+ 0.10   A   960       4 flip_crps 0.0026 0.00023      0.05           -206.4
+ 0.10   B   480       3         L 0.2786 0.00279      0.02             92.5
+ 0.10   B   480       3  flip_log 0.0071 0.00054      0.05            -79.6
+ 0.10   B   480       3 flip_crps 0.0029 0.00034      0.05           -136.9
+ 0.20   A   960       4         L 0.4203 0.00193      0.02            207.6
+ 0.20   A   960       4  flip_log 0.0022 0.00021      0.05           -225.2
+ 0.20   A   960       4 flip_crps 0.0014 0.00017      0.05           -288.9
+ 0.20   B   480       3         L 0.5236 0.00298      0.02            169.2
+ 0.20   B   480       3  flip_log 0.0019 0.00028      0.05           -173.1
+ 0.20   B   480       3 flip_crps 0.0014 0.00024      0.05           -200.8
+ status   literal
+  above     above
+  below not above
+  below not above
+  above     above
+  below not above
+  below not above
+  above     above
+  below not above
+  below not above
+  above     above
+  below not above
+  below not above
+  above     above
+  below not above
+  below not above
+  above     above
+  below not above
+  below not above
+
+above: 6  below: 12  unresolved: 0 
+verdict by the rule: TRIGGERED 
+literal reading: triggered 
+
+Paired change in mean skill (zero minus ref) and stop shares, equal cell weights:
+u=0.00 A dskill_log +0.0000 (0.0000) dskill_crps +0.00000 | B dskill_log +0.0000 (0.0000) | stop_nontheory 0.7000 stopped_affected 0.0000 passed_affected 0.0000
+u=0.05 A dskill_log -0.0742 (0.0003) dskill_crps -0.00072 | B dskill_log -0.0485 (0.0002) | stop_nontheory 0.7000 stopped_affected 0.0475 passed_affected 0.0134
+u=0.10 A dskill_log -0.2438 (0.0009) dskill_crps -0.00269 | B dskill_log -0.1904 (0.0012) | stop_nontheory 0.7000 stopped_affected 0.1419 passed_affected 0.0619
+u=0.20 A dskill_log -0.9535 (0.0036) dskill_crps -0.01026 | B dskill_log -0.8250 (0.0052) | stop_nontheory 0.7000 stopped_affected 0.2553 passed_affected 0.1263
+
+Signed change in BA against the scenario classes (class-weighted), set A and B:
+u=0.05 A -0.0066 (0.0011)  B -0.0022 (0.0018)
+u=0.10 A -0.0252 (0.0017)  B -0.0153 (0.0028)
+u=0.20 A -0.0504 (0.0018)  B -0.0227 (0.0029)

@@ -1,0 +1,115 @@
+REV-056. qtp_compare() scores with tau = 0 by default
+Decision rule of protocol.md, section 7, applied to C:/qtpR-sim/out-sim3/REV-056/cells.csv 
+  cells.csv md5 6fe576cfd6d933c5677bfa119886a3e9
+  run.R sha256:6745a1772bd6119a4b6c4e227406e61b74315002151e184832dfc82df786c2c3 (C:/qtpR-sim/work/2026-12-11/defaults/REV-056/run.R)
+  verdict.R sha256:2693de02ee6f58c47853f0af1073f8e46c0c5c10bf4f22fc3e12889a8dd3b108
+  package source sha256:f072ffbe0eee72242905851b6a0b3acfaf8e1e6dc408f72939566f7cd1864c35
+
+Gates passed (protocol.md, section 7.6):
+  1. full run: 2484 cells x 4000 replications, base seed 5602026; factor levels and cell counts of section 4;
+     every cell from the run.R and the package source named above; no t statistic that is not finite; no warning
+  2. fast path = package path on 5 replications of every cell (max difference 2.9e-15)
+  3. default = oracle at true tau = 0
+  4. 6318 mirror comparisons, largest difference 3.68 combined MC SEs (limit 5)
+  5. independent cross-check passed for cells 185 and 1427 on this cells.csv
+
+Comparisons with true tau > 0: 3312 (2736 of sign agreement, 576 of rejection under equal expected loss).
+  sign agreement < .95         , log  gain: 1368 comparisons | fail: tau0  660, dl  607, true  660 | tau0 fails and dl does not:  299 (confirmed 298, unconfirmed 1) | both fail:  361 | only dl fails:  246
+  sign agreement < .95         , crps gain: 1368 comparisons | fail: tau0  609, dl  586, true  599 | tau0 fails and dl does not:  175 (confirmed 175, unconfirmed 0) | both fail:  434 | only dl fails:  152
+  rejection outside [.025,.075], log  gain:  288 comparisons | fail: tau0  237, dl   50, true   50 | tau0 fails and dl does not:  189 (confirmed 189, unconfirmed 0) | both fail:   48 | only dl fails:    2
+  rejection outside [.025,.075], crps gain:  288 comparisons | fail: tau0  212, dl   33, true    8 | tau0 fails and dl does not:  179 (confirmed 179, unconfirmed 0) | both fail:   33 | only dl fails:    0
+The same comparisons, split by whether the oracle (true tau) passes the criterion. Where it fails, the criterion
+cannot be met even with the correct tau (sign agreement: the true gain is too small for the sample; rejection: the
+reference test does not hold its level), so the comparison says nothing about tau (protocol.md, sections 7.7 and 9).
+  sign agreement < .95         , log  gain, oracle passes:  708 comparisons | confirmed triggers  261, unconfirmed   1 | both fail    2 | only dl fails    4
+  sign agreement < .95         , log  gain, oracle fails :  660 comparisons | confirmed triggers   37, unconfirmed   0 | both fail  359 | only dl fails  242
+  sign agreement < .95         , crps gain, oracle passes:  769 comparisons | confirmed triggers  163, unconfirmed   0 | both fail    4 | only dl fails    0
+  sign agreement < .95         , crps gain, oracle fails :  599 comparisons | confirmed triggers   12, unconfirmed   0 | both fail  430 | only dl fails  152
+  rejection outside [.025,.075], log  gain, oracle passes:  238 comparisons | confirmed triggers  175, unconfirmed   0 | both fail   21 | only dl fails    0
+  rejection outside [.025,.075], log  gain, oracle fails :   50 comparisons | confirmed triggers   14, unconfirmed   0 | both fail   27 | only dl fails    2
+  rejection outside [.025,.075], crps gain, oracle passes:  280 comparisons | confirmed triggers  176, unconfirmed   0 | both fail   31 | only dl fails    0
+  rejection outside [.025,.075], crps gain, oracle fails :    8 comparisons | confirmed triggers    3, unconfirmed   0 | both fail    2 | only dl fails    0
+
+==================================================================================
+VERDICT: outcome A. THE RULE FIRES.
+  841 confirmed trigger(s): tau = 0 fails, DL does not, and they differ by more than 3 paired MC SEs.
+  A further 1 trigger(s) are unconfirmed (listed below).
+  The register's rule: "require tau (pointing to qtp_tau()) or default to a DL estimate with a message."
+==================================================================================
+
+Support for the verdict (reported; it does not change the outcome):
+  Confirmed triggers: 841 (sign agreement 473, rejection 368).
+  of which the oracle passes the same criterion: 775 (sign agreement 424, rejection 351).
+  of which clear (tau0 beyond its threshold by more than 3 of its own MC SEs, and dl inside by more than 3 of its own): 730 (sign agreement 404, rejection 326).
+  Equal stated SDs: 4 confirmed, 0 clear with the oracle passing, of 504 comparisons. Unequal stated SDs: 837 confirmed, 730 clear with the oracle passing, of 2808.
+
+Confirmed triggers (largest differences first; diff = dl - tau0 on the metric, mcse = its paired MC SE):
+ cell score crit J   K tau  u_a  u_b   b_a   b_b   tau0     dl   true   diff   mcse
+  729   log    S 1  30 0.2 0.00 0.10 0.100 0.150 0.0000 1.0000 0.9970 1.0000 0.0000
+  988   log    S 1 100 0.1 0.00 0.10 0.000 0.000 0.0000 1.0000 0.9630 1.0000 0.0000
+ 1005   log    S 1 100 0.1 0.00 0.10 0.100 0.150 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1027   log    S 1 100 0.1 0.10 0.00 0.000 0.000 0.0000 1.0000 0.9643 1.0000 0.0000
+ 1050   log    S 1 100 0.1 0.10 0.00 0.150 0.100 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1129   log    S 1 100 0.2 0.00 0.10 0.000 0.150 0.0000 1.0000 0.9998 1.0000 0.0000
+ 1135   log    S 1 100 0.2 0.00 0.10 0.050 0.100 0.0000 1.0000 0.9998 1.0000 0.0000
+ 1136   log    S 1 100 0.2 0.00 0.10 0.050 0.150 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1143   log    S 1 100 0.2 0.00 0.10 0.100 0.150 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1180   log    S 1 100 0.2 0.10 0.00 0.100 0.050 0.0000 1.0000 0.9998 1.0000 0.0000
+ 1186   log    S 1 100 0.2 0.10 0.00 0.150 0.000 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1187   log    S 1 100 0.2 0.10 0.00 0.150 0.050 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1188   log    S 1 100 0.2 0.10 0.00 0.150 0.100 0.0000 1.0000 1.0000 1.0000 0.0000
+ 1204   log    S 1 100 0.2 0.05 0.15 0.000 0.000 0.0000 1.0000 0.9557 1.0000 0.0000
+ 1207   log    S 1 100 0.2 0.05 0.15 0.000 0.150 0.0000 1.0000 1.0000 1.0000 0.0000
+  ... and 826 more (use --table to write all comparisons)
+  Counts of confirmed triggers:
+    by score:      crps: 354; log: 487
+    by criterion:  R: 368; S: 473
+    by true tau:   0.1: 421; 0.2: 420
+    by K:          10: 215; 30: 290; 100: 336
+    by J:          1: 308; 8: 533
+    by stated SDs: (0, 0): 4; (0, 0.1): 264; (0.05, 0.15): 310; (0.1, 0): 263
+  Size of the confirmed differences: min 0.0118, median 0.9445, max 1.0000.
+
+Unconfirmed triggers:
+ cell score crit J  K tau u_a u_b   b_a   b_b   tau0     dl   true   diff   mcse
+ 1933   log    S 8 30 0.2   0   0 0.000 0.050 0.9475 0.9533 0.9590 0.0057 0.0030
+
+Proposal under outcome A (protocol.md, section 8; the maintainer decides):
+  Shortfall of an arm: it fails a criterion that the oracle passes, and the two differ by more than 3 paired MC SEs.
+  All 2,484 cells and both scores are examined. Counted for the proposal: sign agreement (S) and rejection above .075 (R high).
+  Reported only: rejection below .025 (R low), which is a conservative test, not a misleading one.
+    arm  stands for                                                              S  R high  R low clear S+R high
+    dlp  a DL default as qtp_compare() is now (one estimate from all rows)     177     309     46            431
+    dl   a DL estimate per relation from the scored samples                     24      98     46             89
+    dle  tau fixed in advance: DL from K earlier samples per relation          122     207      0            187
+  Proposed: tau has no default; a call without it stops and points to qtp_tau(); tau = 0 must be stated to assume no heterogeneity.
+  Where dlp falls short (S and R high):
+    by score:      crps: 191; log: 295
+    by criterion:  R: 309; S: 177
+    by true tau:   0: 229; 0.1: 168; 0.2: 89
+    by K:          10: 140; 30: 159; 100: 187
+    by J:          1: 23; 8: 463
+    by stated SDs: (0, 0): 0; (0, 0.1): 167; (0.05, 0.15): 152; (0.1, 0): 167
+  Where dl falls short (S and R high):
+    by score:      crps: 41; log: 81
+    by criterion:  R: 98; S: 24
+    by true tau:   0: 107; 0.1: 13; 0.2: 2
+    by K:          10: 50; 30: 35; 100: 37
+    by J:          1: 23; 8: 99
+    by stated SDs: (0, 0): 4; (0, 0.1): 45; (0.05, 0.15): 26; (0.1, 0): 47
+  Where dle falls short (S and R high):
+    by score:      crps: 122; log: 207
+    by criterion:  R: 207; S: 122
+    by true tau:   0: 147; 0.1: 93; 0.2: 89
+    by K:          10: 112; 30: 98; 100: 119
+    by J:          1: 183; 8: 146
+    by stated SDs: (0, 0): 5; (0, 0.1): 116; (0.05, 0.15): 90; (0.1, 0): 118
+
+Sensitivity (does not change the verdict):
+  Sample-clustered test at J = 8 (what summary() gives when no cluster is named): 444 trigger(s), 443 confirmed (rejection criterion: 158 and 158).
+  Point estimates alone (primary test): 842 trigger(s) of 3312 comparisons.
+  Comparisons in which dl fails and tau0 does not: 400. In 396 of them the oracle fails too.
+    Of these, 398 are of sign agreement; the median of |expected gain under tau = 0 / true expected gain| in them is 25.3:
+    the default passes there because its inflated gain happens to point the right way, not because it is scored correctly.
+  Comparisons in which both tau0 and dl fail: 876. In 818 of them the oracle fails too.
+  Cells with true tau > 0 whose expected gain under tau = 0 has the wrong sign (exact, from eg0 and eg): log 552, CRPS 252 of 1368.

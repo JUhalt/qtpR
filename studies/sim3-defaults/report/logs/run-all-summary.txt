@@ -1,0 +1,8 @@
+Summary 2026-12-19 05:43:56  (exit statuses; read each verdict log, not the status: 2 and 3 mean different things per test)
+test     run.R      verdict.R                wall time (run to verdict)
+CHB-016  0          0                        1:04:31
+CHA-044  0          0                        0:58:47
+REV-056  0          0                        2:08:23
+SIM-012  0          0                        2:05:02
+SCO-016  0          0                        1:30:22
+SIM-028  0          2                        2:01:07

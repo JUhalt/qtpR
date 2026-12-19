@@ -1,0 +1,106 @@
+md5 6fe576cfd6d933c5677bfa119886a3e9 rows 2484 
+unique run_hash 1 pkg_hash sha256:f072ffbe0eee72242905851b6a0b3acfaf8e1e6dc408f72939566f7cd1864c35 
+max pkg_maxdiff 2.867929e-15 n_bad_t 0 n_warn 0 reps 4000 pkg_reps 5 seed 5602026 
+
+by crit x score: n, trig, conf, unconf, conf&oracle ok, clear, both, onlydl
+S log 1368 299 298 1 261 257 361 246 
+S crps 1368 175 175 0 163 147 434 152 
+R log 288 189 189 0 175 172 48 2 
+R crps 288 179 179 0 176 154 33 0 
+total trig 842 conf 841 clear 730 
+
+confirmed, equal SDs:
+ cell   sc cr J  K tau   ba    bb    tau0     tau0.se      dl       dl.se
+  297 crps  S 1 10 0.2 0.15  0.10 0.94875 0.003486525 0.96500 0.002905813
+ 1933 crps  S 8 30 0.2 0.00  0.05 0.94250 0.003680820 0.95425 0.003303670
+ 1939 crps  S 8 30 0.2 0.05  0.00 0.94525 0.003596958 0.95800 0.003171593
+ 1944 crps  S 8 30 0.2 0.10 -0.05 0.94850 0.003494558 0.96050 0.003079763
+    true clear
+ 0.96375 FALSE
+ 0.95675 FALSE
+ 0.95975 FALSE
+ 0.96050 FALSE
+
+unconfirmed:
+ cell  sc cr J  K tau ua ub ba   bb   tau0      dl  true dl_tau0 dl_tau0.se
+ 1933 log  S 8 30 0.2  0  0  0 0.05 0.9475 0.95325 0.959 0.00575  0.0030301
+ratio 1.897625 
+
+confirmed R triggers with oracle failing, by J x K:
+   K
+J   10 30
+  1 10  7
+ cell   sc J  K tau    tau0      dl    true
+  190  log 1 10 0.1 0.19025 0.06200 0.12825
+  229  log 1 10 0.1 0.18450 0.05875 0.13900
+  268  log 1 10 0.1 0.09875 0.06150 0.12775
+  323  log 1 10 0.2 0.27825 0.02850 0.12175
+  401  log 1 10 0.2 0.17875 0.06575 0.11400
+  403  log 1 10 0.2 0.13400 0.06950 0.08475
+  406  log 1 10 0.2 0.30900 0.02525 0.13600
+  599  log 1 30 0.1 0.47050 0.02825 0.08125
+  604  log 1 30 0.1 0.92325 0.05025 0.08500
+  638  log 1 30 0.1 0.48650 0.02725 0.07875
+  643  log 1 30 0.1 0.91950 0.04850 0.08425
+  678  log 1 30 0.1 0.31125 0.03075 0.08300
+  680  log 1 30 0.1 0.46500 0.02925 0.07925
+  682  log 1 30 0.1 0.65350 0.04050 0.08075
+  330 crps 1 10 0.2 0.38575 0.04275 0.07675
+  369 crps 1 10 0.2 0.39600 0.05000 0.08525
+  408 crps 1 10 0.2 0.16050 0.05675 0.07950
+
+confirmed S triggers with oracle failing, by J x K:
+   K
+J   10 30 100
+  1 10 11  10
+  8  6  6   6
+
+medians by crit, score, SD pair (true tau > 0): n, tau0, dl, true, confirmed
+S log  (0,0)       n=216 0.9988 0.9988 0.9992 conf=0
+S log  (0,0.1)     n=384 0.9728 0.9663 0.9309 conf=90
+S log  (0.05,0.15) n=384 0.3329 0.9672 0.9406 conf=119
+S log  (0.1,0)     n=384 0.9744 0.9600 0.9294 conf=89
+S crps (0,0)       n=216 0.9982 0.9990 0.9990 conf=4
+S crps (0,0.1)     n=384 0.9619 0.9685 0.9632 conf=55
+S crps (0.05,0.15) n=384 0.9671 0.9695 0.9619 conf=61
+S crps (0.1,0)     n=384 0.9646 0.9681 0.9641 conf=55
+R log  (0,0)       n= 36 0.0495 0.0490 0.0495 conf=0
+R log  (0,0.1)     n= 84 0.9929 0.0489 0.0571 conf=62
+R log  (0.05,0.15) n= 84 0.9517 0.0488 0.0563 conf=66
+R log  (0.1,0)     n= 84 0.9943 0.0475 0.0548 conf=61
+R crps (0,0)       n= 36 0.0508 0.0511 0.0512 conf=0
+R crps (0,0.1)     n= 84 0.5799 0.0483 0.0522 conf=57
+R crps (0.05,0.15) n= 84 0.4115 0.0488 0.0525 conf=64
+R crps (0.1,0)     n= 84 0.5869 0.0481 0.0516 conf=58
+
+wrong expected sign, S comparisons, tau > 0: medians tau0 dl true
+log 552 0.0000 0.9425 0.9044 
+crps 252 0.0439 0.8356 0.7524 
+
+shortfalls (all cells): arm S Rhigh Rlow clear; J1 J8; tau 0 .1 .2
+dlp 177 309 46 431 ; 23 463 ; 229 168 89 
+dl 24 98 46 89 ; 23 99 ; 107 13 2 
+dle 122 207 0 187 ; 183 146 ; 147 93 89 
+
+mean DL estimates over cells, by J and true tau
+dl_tau_mean 
+   tau
+J        0    0.1    0.2
+  1 0.0136 0.0967 0.1963
+  8 0.0136 0.0967 0.1963
+dlp_tau_mean 
+   tau
+J        0    0.1    0.2
+  1 0.0136 0.0967 0.1963
+  8 0.0795 0.1282 0.2154
+dle_tau_mean 
+   tau
+J        0    0.1    0.2
+  1 0.0136 0.0967 0.1963
+  8 0.0136 0.0967 0.1963
+dl_tau_mean over all cells by tau:     0    0.1    0.2 
+0.0136 0.0967 0.1963 
+
+mirror pairs 702 unmatched 0 
+mirror comparisons 6318 max 3.68 above 3: 5 
+timing rows 2484 sum seconds 75778.44 core-hours 21.05 score 59327.6 
