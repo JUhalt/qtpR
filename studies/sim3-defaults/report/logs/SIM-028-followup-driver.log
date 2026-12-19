@@ -1,0 +1,5 @@
+== SIM-028 stage 2   2026-12-19 05:52:40
+  hashes match FREEZE.md (test files and package)
+  run.R --stage=2 exit status 0   2026-12-19 07:32:51
+  hashes match FREEZE.md before the verdict
+  verdict.R exit status 0   2026-12-19 07:33:06

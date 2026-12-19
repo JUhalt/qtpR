@@ -1,0 +1,2 @@
+Freeze commit: 0c991dc0fdb2dcc715eef5dcb2d5cb52f9218466 (branch sim3-freeze, committed 2026-12-18T19:53:48-05:00, pushed before the first full run)
+Driver: C:/qtpR-sim/work/2026-12-18/defaults/sim3-staging/run-all.sh (md5 fc9e47cd78b6c248e1aa23cdae52c1ce; same file as studies/sim3-defaults/run-all.sh in the commit)

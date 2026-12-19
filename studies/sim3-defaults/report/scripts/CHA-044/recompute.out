@@ -1,0 +1,82 @@
+file: C:/qtpR-sim/out-sim3/CHA-044/cells.csv 
+md5: 8e58a1e29076584a4a68d617481308e5 
+rows: 3044  columns: 285 
+arms:
+
+exact   sim 
+ 2400   644 
+modes:
+
+full 
+3044 
+stamps:
+
+run:f8fb704194160d4891e28ef806397e58 pkg:a5c0bfccb4679c5994df2e8ec30d7f81 
+                                                                     3044 
+seed bases:
+
+4404401    <NA> 
+    644    2400 
+reps in sim cells:
+
+50000 
+  644 
+
+Step 1 cells: 482 
+  D narrow: max 0.0448839 (layout single, n 83, r2 0); cells above .025+1e-6: 316
+  D wide:   max 0.0249967 (layout tpb_commitment); cells above: 0
+  B narrow: max 0.0235384 (layout single, n 39, r2 0); cells above .025+1e-6: 0
+  B wide:   max 0.0249967 (layout tpb_commitment); cells above: 0
+  J narrow: max 0.0249906 (layout single, n 91, r2 0.8); cells above .025+1e-6: 0
+  J wide:   max 0.0249967 (layout tpb_commitment); cells above: 0
+  S narrow: max 0.0249982 (layout tpb_commitment, n NA, r2 NA); cells above .025+1e-6: 0
+  S wide:   max 0.0249967 (layout tpb_commitment); cells above: 0
+  D narrow at n = 20, r2 = 0 (register's .0353): 0.035349
+
+Power cells: 960  mean power: D 0.2914 B 0.2196 J 0.2665 S 0.2877  J-B: 0.0468 
+
+Step 2: null cells 92 ; null and mixed cells 276 
+  B: W = 0.7155 (equal n 50 G 50 r2 0.64); W above cov_p in 77 of 92; U = 0.02385 (equal n 100 G 5 r2 0 mixed_narrow); blind narrow 14, wide 12, either 22
+    blind layouts with n >= 20 or TPB-size: 
+   layout   n  G loading
+    equal  20 50    0.64
+    equal  20  5    0.80
+    equal  20 20    0.80
+    equal  50 20    0.80
+    equal 100 20    0.80
+    equal  20 50    0.80
+    equal  50 50    0.80
+    equal 100 50    0.80
+ tpbsizes  NA 20    0.80
+ tpbsizes  NA 50    0.80
+    TPB layouts blind? commitment/reference: FALSE 
+  J: W = 0.7162 (equal n 100 G 50 r2 0.8); W above cov_p in 77 of 92; U = 0.02467 (equal n 100 G 5 r2 0.64 mixed_narrow); blind narrow 9, wide 12, either 18
+    blind layouts with n >= 20 or TPB-size: 
+   layout   n  G loading
+    equal  20  5     0.8
+    equal  20 20     0.8
+    equal  20 50     0.8
+    equal  50 50     0.8
+    equal 100 50     0.8
+ tpbsizes  NA 20     0.8
+ tpbsizes  NA 50     0.8
+    TPB layouts blind? commitment/reference: FALSE 
+  D: W = 0.8346 (equal n 20 G 50 r2 0); W above cov_p in 77 of 92; U = 0.04389 (equal n 100 G 50 r2 0 null); blind narrow 9, wide 12, either 18
+
+Gates: max num_err 5.118517e-12  max marg_err 7.682743e-14 
+  count pairs 5674051  direct verdicts 64400  mismatches 0  tpb_identity TRUE in 14 of 14 
+
+TPB null, largest per-group narrow rate:
+         layout ex_null_narrow_max_D ex_null_narrow_max_B ex_null_narrow_max_J
+ tpb_commitment              0.03302              0.01631              0.02485
+  tpb_reference              0.04450              0.01701              0.02293
+
+TPB mixed_narrow correct warning per group:
+         layout g_alt_warn_B_none g_alt_warn_B_H1 g_alt_warn_J_none
+ tpb_commitment            0.1356         0.02707            0.1947
+  tpb_reference            0.6803         0.51272            0.6994
+ g_alt_warn_J_H1 g_alt_warn_B_none_mcse g_alt_warn_J_none_mcse
+         0.04307               0.001080               0.001249
+         0.57318               0.001434               0.001413
+
+sum of cell secs_total: 32248.13  tables secs: 2203.8 

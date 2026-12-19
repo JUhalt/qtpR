@@ -1,0 +1,56 @@
+REV-056 cross-check, mode = full, cells 185 and 1427 of C:/qtpR-sim/out-sim3/REV-056/cells.csv (md5 6fe576cfd6d933c5677bfa119886a3e9)
+0. CRPS formula against numerical integration on 200 rows: max difference 2.55e-15
+
+Cell 185: J = 1, K = 10, true tau = 0.1, stated SDs (0, 0.1), biases (0.040804, 0.000000), null_log, 4000 replications
+1. expected log  gain scored with true tau: run.R (exact)  0.000000; Monte Carlo -0.000122 (MC SE 0.000307); z = -0.40
+1. expected crps gain scored with true tau: run.R (exact)  0.002526; Monte Carlo  0.002516 (MC SE 0.000017); z = -0.60
+1. expected log  gain scored with tau = 0 : run.R (exact)  0.756364; Monte Carlo  0.755247 (MC SE 0.001521); z = -0.73
+1. expected crps gain scored with tau = 0 : run.R (exact)  0.008729; Monte Carlo  0.008709 (MC SE 0.000022); z = -0.89
+2. mean log gain, tau0                    independent 0.746015131293; cells.csv 0.746015131293; equal
+2. rejection (sample clusters), log, tau0 independent 0.054500000000; cells.csv 0.054500000000; equal
+2. mean crps gain, tau0                   independent 0.008368134795; cells.csv 0.008368134795; equal
+2. sign agreement, crps, tau0             independent 0.800500000000; cells.csv 0.800500000000; equal
+2. mean log gain, dl                      independent -0.003911464860; cells.csv -0.003911464860; equal
+2. rejection (sample clusters), log, dl   independent 0.059750000000; cells.csv 0.059750000000; equal
+2. mean crps gain, dl                     independent 0.002448762391; cells.csv 0.002448762391; equal
+2. sign agreement, crps, dl               independent 0.594500000000; cells.csv 0.594500000000; equal
+2. mean log gain, true                    independent -0.003925279244; cells.csv -0.003925279244; equal
+2. rejection (sample clusters), log, true independent 0.127750000000; cells.csv 0.127750000000; equal
+2. mean crps gain, true                   independent 0.002200047326; cells.csv 0.002200047326; equal
+2. sign agreement, crps, true             independent 0.599250000000; cells.csv 0.599250000000; equal
+2. mean log gain, dle                     independent 0.089091690508; cells.csv 0.089091690508; equal
+2. rejection (sample clusters), log, dle  independent 0.126500000000; cells.csv 0.126500000000; equal
+2. mean crps gain, dle                    independent 0.002964173976; cells.csv 0.002964173976; equal
+2. sign agreement, crps, dle              independent 0.617000000000; cells.csv 0.617000000000; equal
+2. mean log gain, dlp                     independent -0.003911464860; cells.csv -0.003911464860; equal
+2. rejection (sample clusters), log, dlp  independent 0.059750000000; cells.csv 0.059750000000; equal
+2. mean crps gain, dlp                    independent 0.002448762391; cells.csv 0.002448762391; equal
+2. sign agreement, crps, dlp              independent 0.594500000000; cells.csv 0.594500000000; equal
+
+Cell 1427: J = 8, K = 10, true tau = 0.1, stated SDs (0, 0.1), biases (0.040804, 0.000000), null_log, 4000 replications
+1. expected log  gain scored with true tau: run.R (exact)  0.000000; Monte Carlo  0.000038 (MC SE 0.000307); z =  0.12
+1. expected crps gain scored with true tau: run.R (exact)  0.002526; Monte Carlo  0.002535 (MC SE 0.000017); z =  0.52
+1. expected log  gain scored with tau = 0 : run.R (exact)  0.756364; Monte Carlo  0.756128 (MC SE 0.001520); z = -0.16
+1. expected crps gain scored with tau = 0 : run.R (exact)  0.008729; Monte Carlo  0.008743 (MC SE 0.000022); z =  0.63
+2. mean log gain, tau0                    independent 0.750816368047; cells.csv 0.750816368047; equal
+2. rejection (relation clusters), log, tau0 independent 0.862250000000; cells.csv 0.862250000000; equal
+2. mean crps gain, tau0                   independent 0.008680049814; cells.csv 0.008680049814; equal
+2. sign agreement, crps, tau0             independent 0.995250000000; cells.csv 0.995250000000; equal
+2. mean log gain, dl                      independent 0.001294565363; cells.csv 0.001294565363; equal
+2. rejection (relation clusters), log, dl independent 0.057750000000; cells.csv 0.057750000000; equal
+2. mean crps gain, dl                     independent 0.002766152400; cells.csv 0.002766152400; equal
+2. sign agreement, crps, dl               independent 0.843500000000; cells.csv 0.843500000000; equal
+2. mean log gain, true                    independent -0.001282408263; cells.csv -0.001282408263; equal
+2. rejection (relation clusters), log, true independent 0.058250000000; cells.csv 0.058250000000; equal
+2. mean crps gain, true                   independent 0.002483499265; cells.csv 0.002483499265; equal
+2. sign agreement, crps, true             independent 0.826000000000; cells.csv 0.826000000000; equal
+2. mean log gain, dle                     independent 0.087434212573; cells.csv 0.087434212573; equal
+2. rejection (relation clusters), log, dle independent 0.039750000000; cells.csv 0.039750000000; equal
+2. mean crps gain, dle                    independent 0.003251534133; cells.csv 0.003251534133; equal
+2. sign agreement, crps, dle              independent 0.877500000000; cells.csv 0.877500000000; equal
+2. mean log gain, dlp                     independent -0.040017182095; cells.csv -0.040017182095; equal
+2. rejection (relation clusters), log, dlp independent 0.254500000000; cells.csv 0.254500000000; equal
+2. mean crps gain, dlp                    independent 0.001265772174; cells.csv 0.001265772174; equal
+2. sign agreement, crps, dlp              independent 0.692000000000; cells.csv 0.692000000000; equal
+
+All checks passed. Result written to C:/qtpR-sim/out-sim3/REV-056/crosscheck.txt 
