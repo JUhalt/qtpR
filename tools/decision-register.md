@@ -2,7 +2,7 @@
 
 *Note, 2026-12-19:* the six high-priority rows CHB-016, CHA-044, REV-056, SIM-012, SCO-016 and SIM-028 were tested by the frozen simulations of `studies/sim3-defaults/`. Each row now gives its record under PROTOCOL.md, section 5 (W: warrant; C: the default is to change; U: unresolved, no warrant), the behavior after the changes accepted on 2026-12-19, the evidence, the scope and what stays untested. The run is cited as evidence for the record, not as a warrant: the warrant type of the six rows stays "none", so the counts below are unchanged. SIM-028 has records per path and no combined warrant. The decisions are in `tools/decisions-v0.1.0.md` and `studies/sim3-defaults/report/DECISIONS.md`.
 
-*Note, 2026-12-11:* counts quoted from the TPB data in this register (for example 340 scored rows) were computed before the second round of data corrections; the sheet now has 338 scored rows (324 before the label changes of 2026-12-18).
+*Note, 2026-12-11:* counts quoted from the TPB data in this register (for example 340 scored rows) were computed before the second round of data corrections; the sheet now has 345 scored rows (338 before the seven rows added on 2026-12-19, and 324 before the label changes of 2026-12-18).
 
 The rule for this project: no default, threshold or method choice counts as settled unless it is documented in the literature or tested by our own simulation. This register lists every such choice in the package code and says what each one currently rests on.
 
