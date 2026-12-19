@@ -172,13 +172,13 @@ test_that("printing a fit is short and separates included, scored and excluded r
   fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   out <- capture.output(print(fit))
   expect_lt(length(out), 10L)
-  expect_true(any(grepl("included: 357 rows (324 scored)", out, fixed = TRUE)))
-  expect_true(any(grepl("4 no commitment, 127 founding source, 6 retrodiction", out, fixed = TRUE)))
-  expect_output(print(summary(fit)), "324 scored rows from 48 sources")
+  expect_true(any(grepl("included: 373 rows (338 scored)", out, fixed = TRUE)))
+  expect_true(any(grepl("2 no commitment, 113 founding source, 6 retrodiction", out, fixed = TRUE)))
+  expect_output(print(summary(fit)), "338 scored rows from 49 sources")
   s <- summary(fit)
   expect_output(print(s[c("mean_crps", "skill_log")]), "mean_crps")
   later <- capture.output(print(suppressWarnings(qtp(tpb_data(), commitment = "provided", holdout = "later"))))
-  expect_true(any(grepl("2 not after the commitment year", later, fixed = TRUE)))
+  expect_true(any(grepl("1 not after the commitment year", later, fixed = TRUE)))
 })
 
 test_that("plots are built for programs with and without unscorable years", {
