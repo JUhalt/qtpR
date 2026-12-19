@@ -1,5 +1,35 @@
 # TPB data corrections, round 5: full re-reading of ten papers (issue 16)
 
+**Re-based 2026-12-19 on the 501-row sheet.** Nothing on this page has been decided since the decision recorded below (D1 and D2). The additions of issue 22 (groups C, D and E, `data-raw/tpb-additions-22.csv`) appended rows 495 to 501 to the sheet and added a column `moderator_level`; no existing row changed its number. The sheet now has 501 rows, 380 included and 345 scored, 35 labels with scored rows, CRPS skill −.023070 (SE .003156), coverage .959420 and signed TQ 23.079815, all with the default holdout. The figures further down the page were computed on the 494-row sheet and are kept as the record of that state; this note gives the figures of the present sheet for what is still open. None of the seven new rows belongs to a relation of the Schlaegel & Koenig (2013) rows, so no statement about those rows changed.
+
+*How the figures below were computed.* A scratch script, not in the repository, applies each option to a copy of `inst/extdata/tpb.csv`, re-anchors every label by the sheet's benchmark rule (the earliest row of a label with an SE is the benchmark, the first in data order on a tie; this rule reproduces every anchor of the present sheet) and runs `qtp(tpb, commitment = "provided")`. For the drafted lines, `tools/apply-tpb-corrections.R` accepts every line in `preview`, and its `apply` step, run on a copy of the sheet with the lines marked in a copy of the file, gives exactly the same sheet as the script. The sheet itself was not changed.
+
+*What is still not decided, on the 501-row sheet.* "Effect" gives rows; scored rows; labels with scored rows; CRPS skill (SE); coverage; signed TQ; and the rows whose z (the standardized distance of a row from its commitment) changes by more than .25 or that enter or leave the scored set.
+
+| Point | Option | Effect on the 501-row sheet | Draft line |
+|---|---|---|---|
+| D3, row 336 (perceived feasibility with intention) | Keep rc .41, SE .03 | 501; 345; 35; −.023070 (.003156); .959420; 23.079815 (the sheet) | none needed |
+| | Table 6, observed r .33, SE .024146 | identical to the sheet; no row's z changes | `data-raw/tpb-corrections-5-deferred.csv`, two lines, decision empty; `preview` accepts both |
+| | Table 9, observed r .37, SE .024667 (rule ii) or .023352 (rule ii-b) | identical to the sheet; no row's z changes | not drafted: it is an alternative to the deferred lines for the same two cells |
+| Row 337, SE (question 1) | Keep .023333 (from the .03 of Table 5; applied with D2) | the sheet | none needed |
+| | .015556 (from the .02 of Table 7) | identical to the sheet; no row's z changes | `data-raw/tpb-corrections-8-draft.csv`, group B, one line, decision empty |
+| All of the above together with row 476 of issue 21 (`tools/data-labels-21.md`) | D3 Table 6, row 337 .015556, row 476 moved | 501; 345; 35; −.023023 (.003156); .959420; 23.077063; row 476 +1.39 to −0.81; no other row moves by more than .25 | the deferred file and `data-raw/tpb-corrections-8-draft.csv` |
+
+Both D3 and the SE of row 337 still change no score, because each row is its own commitment and the only row of its relation, so `qtp()` excludes it as a founding source. On the warrant: the page records none for D3 (see D3 below), and for row 337 it records only that both printed intervals fit .03 better than .02 (notes on the 12 rows). No rule of the repository and no simulation of this project says which of two printed models or two printed SEs to take. A stated rule of the sheet for that case would give a warrant; a simulation cannot, because neither row is scored.
+
+*The question about other sources that hold corrected estimates* (Sheeran (2002) row 360; Manning (2009) rows 141, 144 and 145; Li et al. (2019) rows 117 to 120) is still not decided. The page gives no replacement value for any of these rows, so nothing is drafted. Keeping them as documented exceptions changes nothing. For scale only, and not as a proposal, the rows were also set apart (given labels of their own, so that they are not scored):
+
+| Sensitivity, not proposed | Effect on the 501-row sheet |
+|---|---|
+| Row 360 set apart | 501; 344; 35; −.023177 (.003185); .959302; 22.939365; row 360 leaves the scored set (z 0.00); no row moves by more than .25 |
+| Rows 141, 144, 145 set apart | 501; 342; 35; −.022867 (.003180); .959064; 22.934805; rows 141 (−0.63), 144 (+1.23) and 145 (−0.53) leave; no other row moves by more than .25 |
+| Rows 117 to 120 set apart | 501; 341; 35; −.022737 (.003180); .961877; 22.941258; rows 117 (−0.89), 118 (−0.38), 119 (−2.19) and 120 (−0.64) leave; no other row moves by more than .25 |
+| All eight set apart | 501; 337; 35; −.022636 (.003236); .961424; 22.655798; the eight rows leave; no other row moves by more than .25 |
+
+What would settle it: for row 360, the version of record of Sheeran (2002), Table 1, which no check has seen (question 18); for rows 141, 144 and 145, a passage of Manning (2009) saying whether the point-biserial step is in the stored values; for Li et al. (2019), a passage of its methods on any correction. Row 144 is also one of the injunctive-norm rows that issue 21 joined to subjective norm; rows 117 to 120 are marked in the `moderator_level` column since the decision of 2026-12-19 on issue 22 (item 5 of the maintainer's answer, which applied the flags of item 1 of `tools/data-design-22.md`).
+
+*The questions of the table "The 19 questions and their status" that are still open*: 3 (label part), 9, 11 (N note), 12, 13 (Q degrees of freedom and Figure 2), 14 (N 2,692), 18 (row 359, and the observation on row 360) and 19. None gives a definite value, so nothing is drafted for them. On the 501-row sheet: setting row 359 apart changes nothing (it is the only row of its label); setting Hausenblas et al. (1997) row 6 apart (question 12) gives 344 scored, CRPS skill −.023085 (.003171), coverage .959302, signed TQ 22.966637, with no other row moving by more than .25; setting Kim & Hunter (1993a) row 111 apart (question 19), the `Att_to_Beh` benchmark, makes row 11 (Hausenblas et al., 1997, .387) the benchmark and gives 344 scored, −.020732 (.002745), .959302, 23.242956, with 22 rows moving by more than .25. These are sensitivities, not proposals. For question 3, issue 22 (`tools/data-design-22.md`, item 4) now also records the missing self-efficacy–intention estimate as a test that was not drafted.
+
 **Status, 2026-12-19: D1 and D2 decided and applied; D3 deferred.** The maintainer accepted D1 and D2 as recommended on 2026-12-19. The eleven rows of group A are applied through `data-raw/tpb-corrections-5.csv`; row 336 (D3) is not, and keeps its stored values. See "Decisions and what was applied" below. The rest of the page is the proposal as it was put to the maintainer.
 
 - 111 rows of ten papers were re-read in full from the papers by two independent readers and an adjudicator.
@@ -8,7 +38,7 @@
 - The effect is small. Only three of the 12 rows are scored. Their z scores fall by .33 to .49. The signed theory-quality total falls from 22.986 to 22.852. Coverage and the direction of every headline result stay the same.
 - Asked of the maintainer: D1, whether to make the change; D2, which standard-error rule to use if so; D3, which table to use for row 336.
 
-"Current" on this page means the sheet as it stands now: 494 rows, 373 of them included and 338 scored. Row numbers count data rows without the header, as `tools/apply-tpb-corrections.R` does.
+"Current" on this page means the sheet as it stood when the page was written: 494 rows, 373 of them included and 338 scored. Since the additions of issue 22 the sheet has 501 rows, 380 included and 345 scored (see the re-based note at the top). Row numbers count data rows without the header, as `tools/apply-tpb-corrections.R` does.
 
 ## Decisions and what was applied
 
@@ -98,7 +128,7 @@ The paper prints two models for this relation:
 | **Proposed:** Table 6 observed r | .33 | .024146 | Table 6 (the matrix of the same model), .33 (36 studies / 37 effects, N 30,850). .33 / √(.85 × .74) = .416 reproduces the stored rc. | none |
 | Table 9 observed r (round 2's proposal) | .37 | .03 × .37/.45 = .024667 by rule ii; .03 × √(.83 × .73) = .023352 by rule ii-b | Table 9 (integrated model), .37 (29/29, N 24,285). Table 7 prints rc .45 (k 30, N 41,068). .37 / √(.83 × .73) = .475 does not reproduce .45. Table 10 (p. 314) compares the integrated-model .45. | none |
 
-Row 336 is the only `PF_to_Int` row and is excluded as a founding source, so no option changes any headline number.
+Row 336 is the only `PF_to_Int` row and is excluded as a founding source, so no option changes any headline number. This still holds on the 501-row sheet (re-based note at the top).
 
 **Recommendation: Table 6, .33, with low confidence.** *Warrant:* none on record. No stated convention or earlier decision says which model to take when a paper prints two. The reasons given are these: it keeps the model of the stored value, and it reproduces the stored rc through the printed reliabilities. One round-2 checker judged it the firmer basis for that reason. Against it: rows 338–343 come from the integrated model (Tables 7 and 9), and the paper's own comparison (Table 10) uses that model. Because nothing changes in the numbers, the maintainer may also defer this row.
 
@@ -206,9 +236,9 @@ These need a decision or a note, not a new value. They come from the readers and
 |---|---|---|
 | 1 | Schlaegel row 336: which model? Also row 337: Table 5 prints SE .03 and Table 7 prints .02. | **Decision D3** above. Raised in round 2, undecided. |
 | 2 | Schlaegel: keep rc with a caveat, or use the observed r, and if so with which SE rule? | **Decisions D1 and D2** above. Raised in round 2, never put to the maintainer. |
-| 3 | Schlaegel prints entrepreneurial self-efficacy → intention, which the sheet lacks (Table 2: rc .28, SE .02, k 33; Table 7: rc .28, SE .01, k 45; observed .23 in Tables 4 and 9). It is also unsettled whether `ESE` and the `SE_to_*` labels denote one construct. | Missing estimate: covered by `tools/data-labels-19.md`, "Found along the way" (estimates the sources print that the sheet lacks). Label question: **new**. The label audit has no merge for `ESE`. |
+| 3 | Schlaegel prints entrepreneurial self-efficacy → intention, which the sheet lacks (Table 2: rc .28, SE .02, k 33; Table 7: rc .28, SE .01, k 45; observed .23 in Tables 4 and 9). It is also unsettled whether `ESE` and the `SE_to_*` labels denote one construct. | Missing estimate: covered by `tools/data-labels-19.md`, "Found along the way" (estimates the sources print that the sheet lacks). Label question: **new**. The label audit has no merge for `ESE`. Since 2026-12-19 the missing estimate is also recorded in `tools/data-design-22.md`, item 4, as a test that was not drafted. |
 | 4 | The Schlaegel intervals are labeled 90%, but most fit rc ± 1.96 SE (9 of 12). Rows 333 and 337 fit 1.645 SE; row 334 fits 2.5 SE. | No decision needed: no effect under rules (i), (ii), (ii-b) or (iv). |
-| 5 | McEachan: all 50 rows (153–202) are levels of the behavior-type moderator, and the sheet has no column for the level. | Covered: `tools/data-labels-19.md`, "Found along the way" (rows that are levels of a moderator). |
+| 5 | McEachan: all 50 rows (153–202) are levels of the behavior-type moderator, and the sheet has no column for the level. *Re-based 2026-12-19: since the decision of 2026-12-19 on issue 22 the sheet has a `moderator_level` column, and all 50 rows are marked in it.* | Covered: `tools/data-labels-19.md`, "Found along the way" (rows that are levels of a moderator). |
 | 6 | McEachan Table 1 prints only mean ρ; the overall rc is in a supplement that is not in the PDF. | Covered: detail of question 5. |
 | 7 | McEachan: some primary studies count under two behavior types (p. 8), so the domain rows are not independent. | Covered: `tools/decisions-v0.1.0.md` (the map of shared primary studies is not required for the package). |
 | 8 | McEachan Tables 6–8 hold further moderator splits the sheet lacks. | Covered: same records as question 5 and 3 (moderator levels; estimates the sheet lacks). |
