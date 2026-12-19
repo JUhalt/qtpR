@@ -25,7 +25,7 @@ fit <- qtp(tpb, commitment = "provided")
 fit
 ```
 
-Of 494 rows, 373 count as tests of a commitment, and 338 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
+Of 501 rows, 380 count as tests of a commitment, and 345 of those have the estimate and SE needed for a score. The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
 - **No commitment.** Two rows have a blank `delta` and are not scored.
 - **Retrodictions.** Rows published before their commitment can't test it.

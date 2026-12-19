@@ -1,10 +1,12 @@
 # Run from the repository root with the manuscript Data directory as the argument.
-# Rebuilding tpb.csv undoes every accepted correction. Afterwards, rerun the eight
+# Rebuilding tpb.csv undoes every accepted correction. Afterwards, rerun the nine
 # steps listed at the top of tools/apply-tpb-corrections.R: the first round, the
 # second round, its removals, the third file (two spellings of one label), the
 # fourth file (label audit), the fifth file (re-reading of ten papers), the sixth
-# file (subjective-norm label audit) and the checked rows. Run in that order they
-# reproduce the shipped tpb.csv exactly (checked 2026-12-19).
+# file (subjective-norm label audit), the additions of issue 22 (seven earlier
+# estimates, the add step) and the checked rows. Run in that order they
+# reproduce the shipped tpb.csv exactly (checked 2026-12-19, also with the
+# checked rows before the additions).
 d <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(d) == 1L)
 out <- file.path("inst", "extdata")
