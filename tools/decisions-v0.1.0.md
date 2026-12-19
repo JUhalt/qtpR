@@ -30,6 +30,14 @@
   - The merge of injunctive norm into subjective norm (L2) was accepted at first and is held back until the subjective-norm labels have been audited, which is the condition the second reader set.
   - The seven rows of Geiger et al. (2019), whose outcome pools intention with behavior, are set apart under labels ending in `_PooledOutcome`. Both readers asked for this. It replaces the decision of 2026-12-11 to keep six of them with a caveat (five were scored as tests).
   - The cases the papers do not settle (L4) stay apart.
+- **Decided 2026-12-19, on the re-reading of the ten first-round papers (issue #16, `tools/data-corrections-16.md`) and the subjective-norm label audit (issue #21, `tools/data-labels-21.md`).** Asked "Do you accept D1 and D2 for issue 16 and groups A to D for issue 21, as recommended?", the maintainer answered "Accept as recommended". Applied through `data-raw/tpb-corrections-5.csv` and `data-raw/tpb-corrections-6.csv`:
+  - Issue 16, D1: the eleven rows of Schlaegel & Koenig (2013) other than row 336 store the observed mean correlation that the paper prints instead of the one corrected for unreliability.
+  - Issue 16, D2: their SE is the printed SE times r / rc (rule (ii) of the page).
+  - Issue 16, D3 (row 336, which table) was not part of the question and was not decided: the row keeps its stored values, and its two lines are kept undecided in `data-raw/tpb-corrections-5-deferred.csv`.
+  - Issue 21, groups A to D as the page recommends: injunctive norm joins subjective norm (A), as a choice under rule 1 of the issue-19 page, not as a statement of the papers; the three rows of Xiao & Wong (2020) are set apart under labels ending in `_PooledNorm` (B); `PBC_to_SN` joins `SN_to_PBC` for all three rows, with the flag on row 445 recorded (C); names left over from earlier merges are aligned (D). The flags of S3, S7 and S8 are recorded in `data-raw/tpb-label-audit-21.csv`; no label changes for them.
+  - Row 337's SE is computed from the .03 that Table 5 prints, as the accepted file proposed; Table 7 prints .02 (question 1 of the issue-16 page). That choice was not put to the maintainer on its own.
+  - Not decided and open: row 336 (D3); row 476 (Widman et al., 2025); the Rivis & Sheeran (2003) subset rows; the polarity of row 445 (Topa & Moriano, 2010); on the issue-16 page, the question whether Sheeran (2002) row 360, Manning (2009) rows 141, 144 and 145 and Li et al. (2019) stay as documented exceptions, and the new questions 3, 9, 12 and 19 and the new parts of 11, 13, 14 and 18; everything in issue #22.
+  - The full re-reading of the first-round papers asked for on 2026-12-11 was done on 2026-12-18 (`tools/data-corrections-16.md`). Of the values it proposed to change, row 336 is the one left undecided; the questions listed above are open as well.
 - **Waiting on the maintainer:**
   - D1: merge PR #1.
   - D10: the coverage gate is added with the workflows, once the repository is public.
