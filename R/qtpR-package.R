@@ -41,5 +41,21 @@
 #' are licensed CC BY 4.0; cite qtpR and the original meta-analyses. The
 #' package code is GPL-3.
 #'
+#' In the TPB scoring sheet (`tpb.csv`), the column `moderator_level` marks
+#' the 93 rows that are levels of a moderator (for example, one type of
+#' behavior) or a category of one review, not estimates over all of a
+#' review's studies. [qtp()] does not use the column, so these rows are
+#' scored like the others; whether they may count as tests is not decided.
+#' Nineteen of the 35 relations with scored rows take their benchmark from a
+#' review of a single behavior domain (exercise, condom use, blood donation
+#' or pro-environmental behavior), and most of their later tests come from
+#' other domains. For these relations a score measures how well one
+#' domain's early estimate anticipated later estimates from many domains.
+#' The benchmark is the earliest estimate with a standard error by design,
+#' not because of its scope. The flags on single rows (the rows of Tang and
+#' Li, 2025; benchmarks with a small SE; the four rows of Topa and Moriano,
+#' 2010) are recorded in `data-raw/tpb-design-audit-22.csv` in the source
+#' repository.
+#'
 #' @keywords internal
 "_PACKAGE"

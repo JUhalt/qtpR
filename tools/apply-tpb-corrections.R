@@ -38,14 +38,53 @@
 # stops unless every listed row still holds exactly the values recorded and
 # no remaining row takes its commitment from a removed one.
 #
+# A round can also add rows: printed estimates that the sheet lacks. They are
+# listed in an additions file, one line per row in the sheet's own columns
+# plus `group`, `where_in_paper`, `statistic`, `reason` and `decision`:
+#
+#   Rscript tools/apply-tpb-corrections.R add --file=data-raw/tpb-additions-22.csv
+#   Rscript tools/apply-tpb-corrections.R add-preview --file=data-raw/tpb-additions-22-draft.csv F
+#
+# Every line must be marked "accept" or "reject" before anything is added.
+# The accepted lines are appended at the end of the sheet in file order, so
+# that every existing row keeps its number. Then every row of each label that
+# gains a row takes its anchor columns (`delta`, `delta_se`, `anchor_source`,
+# `anchor_year`) from the label's benchmark: its earliest row with an SE, the
+# first in data order on a tie. A row of an existing label can thereby become
+# the label's benchmark, and the other rows of that label are re-anchored on it.
+# The step stops if a label that gains a row did not follow this rule before,
+# if an accepted line is already in the sheet, if the anchor columns stated in
+# the file differ from what the rule gives, or if `anchor_type` is not
+# "historical" (the value of every row of the sheet). add-preview writes
+# nothing; like preview, it treats every line (or every line of one group) as
+# accepted, and lists the existing rows that would be re-anchored.
+# data-raw/tpb-additions-22.csv (issue 22, the earlier estimates of groups C,
+# D and E, decided on 2026-12-19) is applied after the sixth file and before
+# the checked rows; the additions step does not need the `se_checked` or the
+# `moderator_level` column, so either order with the checked step gives the
+# same sheet.
+#
 # The converted rows whose SE conversion has been checked are listed in
 # data-raw/tpb-se-checked.csv. This step marks them in a `se_checked` column,
 # which stops qtp()'s reminder to check them. It rewrites the whole column
-# from the file, so the file must list every checked row. By convention it is
-# the last step (the removals file describes the sheet without that column,
-# and would stop on a sheet that has it):
+# from the file, so the file must list every checked row. By convention it
+# comes after every step that changes rows, and only the moderator levels
+# follow it (the removals file describes the sheet without that column, and
+# would stop on a sheet that has it):
 #
 #   Rscript tools/apply-tpb-corrections.R checked --file=data-raw/tpb-se-checked.csv
+#
+# The rows that are levels of a moderator (an estimate over the studies in one
+# category of a moderator, printed beside an estimate over all of a review's
+# studies) are listed in data-raw/tpb-moderator-levels.csv (issue 22, item 5,
+# decided on 2026-12-19). This step writes the kind of each listed row into a
+# `moderator_level` column and leaves the column blank for every other row.
+# Like the checked step it rewrites the whole column from the file, and it
+# stops unless each listed row holds the source, relation, estimate and SE
+# recorded. The column changes no score: qtp() does not read it. It runs after
+# the checked rows, as the last step, so the column is the last of the sheet:
+#
+#   Rscript tools/apply-tpb-corrections.R levels --file=data-raw/tpb-moderator-levels.csv
 #
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
@@ -74,7 +113,8 @@
 #   analysis table and so undoes the corrections: rerun this script after it,
 #   once per round (apply the first round and the second, then the second
 #   round's removals, then the third round, then the fourth, the fifth and
-#   the sixth, then the checked rows).
+#   the sixth, then the additions of issue 22, then the checked rows, then
+#   the moderator levels).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
@@ -86,6 +126,19 @@ corrections_path <- if (length(file_arg)) sub("^--file=", "", file_arg[1]) else
   file.path("data-raw", "tpb-corrections.csv")
 args <- setdiff(args, file_arg)
 numeric_columns <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
+anchor_columns <- c("delta", "delta_se", "anchor_source", "anchor_year")
+# Columns that a step rewrites as a whole from a file of its own (the checked
+# rows; the moderator levels). An additions file need not have them, and an
+# added row is blank in them until its file lists it.
+marking_columns <- c("se_checked", "moderator_level")
+
+# TRUE when a stored cell equals a recorded value: both blank, the same number
+# (numeric columns) or the same text.
+same_value <- function(current, recorded, column) {
+  if (is.na(current) || is.na(recorded)) return(is.na(current) && is.na(recorded))
+  if (column %in% numeric_columns) isTRUE(abs(as.numeric(current) - as.numeric(recorded)) <= 1e-9) else
+    identical(current, recorded)
+}
 
 remove_rows <- function(tpb, rx) {
   lacking <- setdiff(c("id", "row", "decision", names(tpb)), names(rx))
@@ -117,6 +170,89 @@ remove_rows <- function(tpb, rx) {
   tpb[kept, , drop = FALSE]
 }
 
+# The benchmark rule: every row of each named label takes its anchor columns
+# from the label's earliest row with an SE, the first in data order on a tie;
+# a label without an SE has blank anchor columns.
+anchor_by_rule <- function(tpb, labels) {
+  for (label in labels) {
+    i <- which(tpb$relation == label)
+    w <- i[!is.na(tpb$se[i])]
+    if (!length(w)) {
+      tpb[i, anchor_columns] <- NA_character_
+      next
+    }
+    b <- w[order(as.numeric(tpb$year[w]), w)][1L]
+    tpb$delta[i] <- tpb$estimate[b]
+    tpb$delta_se[i] <- tpb$se[b]
+    tpb$anchor_source[i] <- tpb$source[b]
+    tpb$anchor_year[i] <- tpb$year[b]
+  }
+  tpb
+}
+
+headline <- function(d) {
+  for (col in numeric_columns) d[[col]] <- as.numeric(d[[col]])
+  fit <- suppressWarnings(qtp(d, commitment = "provided"))
+  s <- summary(fit)
+  round(c(scored = s$accuracy_n, mean_crps = s$mean_crps, coverage_95 = s$coverage_95,
+          mean_z = s$mean_z, mean_z2 = s$mean_z2, skill_crps = s$skill_crps,
+          skill_log = s$skill_log, signed_total = s$signed_total), 3)
+}
+
+add_rows <- function(tpb, ax, check_decisions = TRUE) {
+  documentation <- c("group", "where_in_paper", "statistic", "reason", "decision")
+  lacking <- setdiff(c(setdiff(names(tpb), marking_columns), "decision"), names(ax))
+  if (length(lacking))
+    stop("The additions file lacks the column(s) ", paste(lacking, collapse = ", "), call. = FALSE)
+  if (check_decisions) {
+    if (anyNA(ax$decision) || !all(ax$decision %in% c("accept", "reject")))
+      stop("Mark every line of the additions file 'accept' or 'reject' first", call. = FALSE)
+    ax <- ax[ax$decision == "accept", , drop = FALSE]
+  }
+  if (!nrow(ax)) stop("The additions file accepts no line; nothing was changed", call. = FALSE)
+  line <- function(i) paste0("line ", rownames(ax)[i], " (", ax$source_id[i], " ", ax$relation[i], ")")
+  for (column in setdiff(names(ax), c(names(tpb), documentation)))
+    if (any(!is.na(ax[[column]])))
+      stop("The data have no column ", column, " at this step; leave it blank in the additions file", call. = FALSE)
+  for (column in c("source_id", "relation", "year", "estimate", "source", "anchor_type"))
+    if (anyNA(ax[[column]]))
+      stop("An accepted line of the additions file has no ", column, call. = FALSE)
+  if (!all(ax$anchor_type == "historical"))
+    stop("Every row of the sheet has anchor_type 'historical'; the additions file differs", call. = FALSE)
+  if (anyDuplicated(paste(ax$source_id, ax$relation)))
+    stop("The additions file adds two rows with the same source_id and relation", call. = FALSE)
+  # A source can print the same value twice (an overall estimate and a level
+  # of a moderator), so a row counts as present only if its SE matches too.
+  for (i in seq_len(nrow(ax))) {
+    there <- which(tpb$source_id == ax$source_id[i] & tpb$relation == ax$relation[i])
+    same <- vapply(there, function(r) same_value(tpb$estimate[r], ax$estimate[i], "estimate") &&
+                     same_value(tpb$se[r], ax$se[i], "se"), logical(1))
+    if (any(same)) stop(line(i), " is already row ", there[same][1], " of the data", call. = FALSE)
+  }
+  labels <- unique(ax$relation)
+  ruled <- anchor_by_rule(tpb, labels)
+  for (r in which(tpb$relation %in% labels))
+    for (column in anchor_columns)
+      if (!same_value(tpb[[column]][r], ruled[[column]][r], column))
+        stop("Row ", r, " (", tpb$relation[r], ") does not follow the benchmark rule before the additions: its ",
+             column, " is ", tpb[[column]][r], ", the rule gives ", ruled[[column]][r], call. = FALSE)
+  added <- as.data.frame(lapply(stats::setNames(names(tpb), names(tpb)), function(column)
+    if (column %in% names(ax)) ax[[column]] else rep(NA_character_, nrow(ax))), stringsAsFactors = FALSE)
+  new <- anchor_by_rule(rbind(tpb, added), labels)
+  appended <- nrow(tpb) + seq_len(nrow(ax))
+  for (i in seq_len(nrow(ax)))
+    for (column in anchor_columns)
+      if (!same_value(new[[column]][appended[i]], ax[[column]][i], column))
+        stop(line(i), ": the file states ", column, " ", ax[[column]][i], ", but the benchmark rule gives ",
+             new[[column]][appended[i]], call. = FALSE)
+  changed <- vapply(seq_len(nrow(tpb)), function(r)
+    !all(vapply(anchor_columns, function(column) identical(tpb[[column]][r], new[[column]][r]), logical(1))),
+    logical(1))
+  rownames(new) <- NULL
+  attr(new, "reanchored") <- which(changed)
+  new
+}
+
 if (length(args) && args[1] == "checked") {
   if (!length(file_arg)) stop("Name the file of checked rows with --file=", call. = FALSE)
   ck <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
@@ -139,6 +275,56 @@ if (length(args) && args[1] == "checked") {
   tpb$se_checked[ck$row] <- "TRUE"
   utils::write.csv(tpb, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
   cat("Marked", nrow(ck), "rows as checked in", path, "\n")
+  quit(save = "no", status = 0)
+}
+
+if (length(args) && args[1] == "levels") {
+  if (!length(file_arg)) stop("Name the file of moderator levels with --file=", call. = FALSE)
+  lv <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
+  lacking <- setdiff(c("row", "source_id", "relation", "estimate", "se", "moderator_level"), names(lv))
+  if (length(lacking))
+    stop("The file of moderator levels lacks the column(s) ", paste(lacking, collapse = ", "), call. = FALSE)
+  if (!nrow(lv)) stop("The file of moderator levels lists no rows; nothing was changed", call. = FALSE)
+  lv$row <- suppressWarnings(as.integer(lv$row))
+  if (anyNA(lv$row) || anyDuplicated(lv$row) || any(lv$row < 1L | lv$row > nrow(tpb)))
+    stop("The file of moderator levels lists a row twice or a row the data do not have", call. = FALSE)
+  if (anyNA(lv$moderator_level))
+    stop("Every line of the file of moderator levels needs a moderator_level", call. = FALSE)
+  for (i in seq_len(nrow(lv))) {
+    r <- lv$row[i]
+    same <- identical(tpb$source_id[r], lv$source_id[i]) && identical(tpb$relation[r], lv$relation[i]) &&
+      same_value(tpb$estimate[r], lv$estimate[i], "estimate") && same_value(tpb$se[r], lv$se[i], "se")
+    if (!same) stop("Row ", r, " is not the ", lv$source_id[i], " ", lv$relation[i],
+                    " row with the estimate and SE that the file records", call. = FALSE)
+  }
+  tpb$moderator_level <- NA_character_
+  tpb$moderator_level[lv$row] <- lv$moderator_level
+  utils::write.csv(tpb, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  cat("Marked", nrow(lv), "rows in the moderator_level column of", path, "\n")
+  quit(save = "no", status = 0)
+}
+
+if (length(args) && args[1] %in% c("add", "add-preview")) {
+  if (!length(file_arg)) stop("Name the additions file with --file=", call. = FALSE)
+  ax <- utils::read.csv(corrections_path, na.strings = "", encoding = "UTF-8", colClasses = "character")
+  rownames(ax) <- seq_len(nrow(ax))
+  if (args[1] == "add-preview") {
+    suppressMessages(pkgload::load_all(".", quiet = TRUE))
+    if (length(args) > 1L) ax <- ax[startsWith(ax$group, paste0(args[2], ".")), , drop = FALSE]
+    if (!nrow(ax)) stop("No additions in group ", args[2], call. = FALSE)
+    new <- add_rows(tpb, ax, check_decisions = FALSE)
+    moved <- attr(new, "reanchored")
+    cat(nrow(ax), "proposed rows; the anchor columns of", length(moved), "existing rows change with them:",
+        paste(moved, collapse = ", "), "\n")
+    print(rbind(current = headline(tpb), proposed = headline(new)))
+    quit(save = "no", status = 0)
+  }
+  new <- add_rows(tpb, ax)
+  moved <- attr(new, "reanchored")
+  attr(new, "reanchored") <- NULL
+  utils::write.csv(new, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+  cat("Added", nrow(new) - nrow(tpb), "rows to", path, "which now has", nrow(new), "rows; re-anchored",
+      length(moved), "existing rows:", paste(moved, collapse = ", "), "\n")
   quit(save = "no", status = 0)
 }
 
@@ -190,17 +376,8 @@ apply_corrections <- function(tpb, cx) {
   tpb
 }
 
-headline <- function(d) {
-  for (col in numeric_columns) d[[col]] <- as.numeric(d[[col]])
-  fit <- suppressWarnings(qtp(d, commitment = "provided"))
-  s <- summary(fit)
-  round(c(scored = s$accuracy_n, mean_crps = s$mean_crps, coverage_95 = s$coverage_95,
-          mean_z = s$mean_z, mean_z2 = s$mean_z2, skill_crps = s$skill_crps,
-          skill_log = s$skill_log, signed_total = s$signed_total), 3)
-}
-
 if (!length(args) || !args[1] %in% c("preview", "apply"))
-  stop("Use 'apply', 'remove', 'checked', or 'preview' with an optional group letter, and optionally --file=", call. = FALSE)
+  stop("Use 'apply', 'remove', 'checked', 'levels', 'add', or 'preview' or 'add-preview' with an optional group letter, and optionally --file=", call. = FALSE)
 if (args[1] == "preview") {
   suppressMessages(pkgload::load_all(".", quiet = TRUE))
   if (length(args) > 1L) cx <- cx[startsWith(cx$group, paste0(args[2], ".")), , drop = FALSE]
