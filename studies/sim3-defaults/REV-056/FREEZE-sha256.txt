@@ -1,0 +1,17 @@
+REV-056: sha256 of the files to freeze before the full run (raw bytes; all five files have LF line endings).
+Written 2026-12-18 after the repair that followed the two reviews; verdict.R renewed in the make-ready pass of 2026-12-18
+(verdict.R now also accepts --out=<folder>; the earlier value was 2b26801d0987cf36edc9d9e22384cd36655dfb72ad162261d66e7419616c4ab8).
+Record these in the register before run.R --mode=full is started.
+run.R: the same value, with the prefix sha256:, is the run_hash that run.R writes into every cell and that verdict.R checks (gate 1).
+
+b27c9959b7a9a65ec0692463a9f73c6714327b507b6200e0a95af69540014425  protocol.md
+6745a1772bd6119a4b6c4e227406e61b74315002151e184832dfc82df786c2c3  run.R
+2693de02ee6f58c47853f0af1073f8e46c0c5c10bf4f22fc3e12889a8dd3b108  verdict.R
+454c5f7db302b686f9eac9261ec1463dc12c73b578898d6cfbec464d78ddb9e8  crosscheck.R
+82c54722f0656dacd5212dd9b0ec75e65ca00a7d0ce0b539a84788d37585d4a4  reversal-table.R
+
+Not frozen: NOTES.md (working notes), reversal-table.txt (output of reversal-table.R), pilot2/ and pilot-freeze/ (pilot output, mode = pilot).
+Package source read by run.R (DESCRIPTION, NAMESPACE, R/; line endings normalised), as at 2026-12-18 17:03:
+  sha256:f072ffbe0eee72242905851b6a0b3acfaf8e1e6dc408f72939566f7cd1864c35
+The frozen copy C:/qtpR-sim/freeze/sim3-2026-12-18/pkg gives the same value (pilot-freeze/manifest.txt, 2026-12-18 18:25).
+This value is recorded, not enforced: run.R stops only if the source changes during a run or differs between invocations into one folder.

@@ -1,0 +1,13 @@
+SCO-016 freeze of the simulation test (protocol.md, section 10)
+frozen: 2026-12-18 17:40:50 EST
+design: SCO-016 protocol 2026-12-11, repaired after review 2026-12-18
+base_seed_full: 4160160
+block_size_full: 50
+max_blocks_full: 3
+protocol_md5: 275e5ed2a5cb2d24fe2649954e6fff55
+run_md5: b8e77f78fba21363d135cd8fdb5aea7e
+verdict_md5: 68fb7ea55a3103d63e9a70f03680715b
+crosscheck_md5: aa93b2604a078566630a341145637a63
+package_version: 0.0.1.9006
+package_commit: 5ae7789defeb3138ddc87c1d4308b9a7bc7c191e
+package_r_md5: 87068dff677c124b48f2df42c2307fe0

@@ -1,0 +1,8 @@
+SIM-028 freeze record (make-ready pass, 2026-12-18). A record, not enforced by the scripts; verdict.R checks the md5 of run.R and verdict.R recorded in the output against the files beside it.
+8ebff93b7c935cb81f34851253a38cd8 *protocol.md
+bb391e0473d87a91589d3a96d9a83f9b *run.R
+62f982c076446050f2f0ab9b55fcd2d3 *verdict.R
+7ce5f44434c4b31acf8f4f4b5100e60f *crosscheck.R
+package fingerprint (run.R code_fingerprint of DESCRIPTION, NAMESPACE, R/*.R) of C:/qtpR-sim/freeze/sim3-2026-12-18/pkg: 40bf29354f6e570879d7b34a1ee43fe0
+full-run base seed: 20261211; pilot base seed: 91120261
+pilot of these scripts: pilot-freeze/ (run.R md5 and verdict.R md5 in its manifest.txt and in every row of its cells.csv)
