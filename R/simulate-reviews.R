@@ -31,6 +31,69 @@
 #' pool exceeds 1.96, and pools the rest again, so its stated SE ignores the
 #' selection. A review left with no sample is dropped, with a warning.
 #'
+#' @section Idealized sheets:
+#' The sheets are idealized. Every review lists in `pooled_in` all the
+#' samples it pooled and no others, reports `tau` and `k`, has
+#' `model = "random"`, and publishes exactly the DerSimonian-Laird pool of
+#' its listed members. The function never writes a blank `tau` (which makes
+#' [qtp_reviews()] back-solve it), a fixed-effect or `"other"` model, a
+#' bare-bones mean entered as random-effects, a blank `k`, a missing or
+#' wrong member, or a published value that differs from its members. For
+#' that reason the analysis component of [qtp_decompose()] is near 0 on these
+#' sheets; on real sheets it need not be. Error rates found on these sheets
+#' (for example in `tools/review-simulation.R`) hold for sheets like them.
+#'
+#' Test SIM-028 of `studies/sim3-defaults/` (run on 2026-12-19) perturbed the
+#' sheets in 84 ways ("paths": a published-value error of 0, .5 or 1 SE; a
+#' blank `tau`; fixed-effect, bare-bones or `"other"` entries; members
+#' removed from or added to `pooled_in`; a blank `k`) and asked, under a
+#' stable effect, whether the stable-effect test and the change test of
+#' [qtp_progress()] keep their rejection rate at .05 between .025 and .075
+#' (the band; successive review pairs; 400 to 6,600 programs per path). Paths 1 to 76
+#' used design point A: \eqn{\tau} = .10, one sample per paper. Paths 77 to
+#' 84 used design point B: \eqn{\tau} = .30, three samples per paper whose
+#' true effects correlate .5. Both had 93 samples and three reviews seven
+#' years apart. On the generator's own sheets both rates were in the band
+#' (.049 and .050; 6,600 programs). Of the 84 paths:
+#'
+#' * **21 were shown fit for use** at their design point (both rates inside
+#'   the band by more than 3 standard errors at the band's edges): at A
+#'   without a published-value error, the generator's sheets with `tau`
+#'   reported, blank in about half the reviews or in all (paths 1, 6, 11),
+#'   10% or 25% of members added (4, 5, 9, 10, 14, 15, 19, 20), fixed-effect
+#'   reviews (16) or about half of them (61), and a DerSimonian-Laird or a
+#'   Hartung-Knapp result entered as `"other"` (62, 73); at A with an error
+#'   of .5 SE, 25% of members removed (23, 28, 33) and fixed-effect reviews
+#'   with 10% removed (37); at B, the generator's sheets (77) and
+#'   fixed-effect reviews (81).
+#' * **44 are limits.** The two main ones: a published value off by .5 or
+#'   1 SE makes the tests reject too often. With every member listed, the
+#'   change test rejected in .126 (Monte Carlo SE .007) and .292 (.010) of pairs,
+#'   and every path with a 1 SE error but one (path 58) is a limit
+#'   (change-test rates .106 to .316). With 25% of members removed at random from `pooled_in`
+#'   (published up to the cutoff year, kept in the samples sheet) and no
+#'   published-value error, the change test rejects too rarely: .009 to .015
+#'   at A, .002 to .004 with 75% or all members removed, and .014 and .018
+#'   with 75% removed at B. Two more limits are liberal: a fixed-effect
+#'   review with no members and a blank `k` (stable-effect test .104) and a
+#'   Hartung-Knapp result entered as `"other"` at B (.139 and .161).
+#' * **19 are not shown fit for use**: a rate within 3 standard errors of an
+#'   edge after 6,000 programs. They include every path with 10% of members
+#'   removed and no published-value error, and every bare-bones mean entered
+#'   as random-effects (closest to .075: .073 and .074 at A with every
+#'   member listed, .075 at B).
+#'
+#' The rates, Monte Carlo SEs and records of every path are in
+#' `studies/sim3-defaults/report/sections/SIM-028.md` in the source
+#' repository. Not covered: other design points (the bundled sheets have 3
+#' to 237 members and up to 8 reviews); published values off by more than
+#' 1 SE (the bundled sheets show 4 to 6) or with a bias; corrected or
+#' metric-discrepant reviews; members published after the cutoff year and
+#' missing from `pooled_in`, which make the tests liberal (limitation 4 of
+#' [qtp_progress()]); members missing because of their effects;
+#' `commitment = "recomputed"` on incomplete member lists; and settings
+#' other than the package defaults (the run used 1,000 null draws).
+#'
 #' @param years Increasing whole-number publication years.
 #' @param papers_per_year Number of papers published each year.
 #' @param per_paper Number of samples each paper reports.

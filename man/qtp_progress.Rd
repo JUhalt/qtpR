@@ -309,11 +309,54 @@ errors, the generating model above, and that members missing from the
 data are independent across reviews. Shared unseen members would
 raise the overlap, so this last assumption makes both the
 stable-effect test and the change test conservative.
-\item \strong{Computation.} The rows table has one row per review and sample of
+}
+
+\emph{Selective publication and growing samples.} When the mean effect over
+conducted studies is stable, but studies that are not significant in
+the expected direction are published less often and sample sizes grow,
+the stable-effect test can detect change in the published literature
+rather than in the true effect. In test SIM-012 of
+\verb{studies/sim3-defaults/} (10,000 simulated programs per condition; one
+relation, 93 samples, reviews in 2008, 2015 and 2022, true mean .30,
+\eqn{\tau} = .10), such studies were published with probability .2 and
+sample sizes grew 5\% a year, so that the SEs were drawn from
+U(.072, .216) in 2000 and from U(.035, .104) in 2030. There
+\code{p_stable_crps} rejected at .05 in .085 of review pairs (Monte Carlo
+SE .002) and in .085 of relation-level tests (.003), against a limit
+of .075; the tests of the reviews against the reference rejected in
+.073 (.002). It did not exceed .075 with probability .5, with constant
+sample sizes, or with the growth anchored at 2000 (the default SE range
+in 2000, smaller SEs later). Single tests above .075 in conditions that
+did not exceed: the 2008 review against the reference at a true mean
+of .10 and probability .2 (.077, MC SE .003), and the 2008 and 2015
+reviews at a true mean of .20 and probability .05 (.080 and .081; that
+condition was reported only and is not settled). The selection tested
+gives a correlation of -.06 to -.19 between published estimate and
+precision; stronger selection, other selection mechanisms and real
+literatures are untested. A bias-adjusted reference (issue #12) is
+planned, but the rates that exceeded do not use a reference, so the
+run gives no evidence that it would remove them.
+
+\emph{Sheets that differ from the generator's.} The simulations behind the
+size of these tests use the idealized sheets of
+\code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}}. On perturbed sheets (test SIM-028 of
+\verb{studies/sim3-defaults/}, at a stable effect, \eqn{\tau} = .10, one
+sample per paper, three reviews seven years apart), two limits were
+found. A published value off by .5 or 1 of its SEs makes the tests
+reject too often: with every member listed, the change test rejected
+in .126 (MC SE .007) and .292 (.010) of pairs, and the stable-effect
+test in .087 (.007, not separated from .075) and .210 (.009). With 25\%
+of the members missing at random from \code{pooled_in} (published up to the
+cutoff year and kept in the samples sheet) and correct published
+values, the change test rejects too rarely: in .009 to .015 of pairs,
+and .002 to .004 with 75\% or all members missing, so that a
+non-rejection is weak evidence. See
+"Idealized sheets" in \code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}} for the scope and the
+paths that were shown fit for use.
+11. \strong{Computation.} The rows table has one row per review and sample of
 its relation, and the null draws grow with \code{draws} times the scored
 rows times the pool sizes. Draws are made in chunks to limit memory;
 use \code{draws = 0} while checking the data.
-}
 
 Strata (\code{by}) are descriptive and have no stable-effect test: the
 checkpoints estimate the mean of all samples, so a stable null within a
