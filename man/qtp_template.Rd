@@ -32,7 +32,8 @@ fill in with a spreadsheet program and read back with \code{\link[=qtp_read]{qtp
 \code{source_id} (stable study or meta-analysis ID), \code{relation}, \code{year},
 \code{estimate} and its sampling \code{se} on one common effect scale; \code{delta}
 and \code{delta_se} (the commitment and its uncertainty, for
-\code{commitment = "provided"}); \code{anchor_type}, \code{anchor_id} and \code{anchor_year}
+\code{commitment = "provided"}; enter \code{delta_se = 0} for an exact value,
+since a blank is an error for most commitments, see \code{\link[=qtp]{qtp()}}); \code{anchor_type}, \code{anchor_id} and \code{anchor_year}
 (where and when the commitment was fixed; see \code{\link[=qtp_founders]{qtp_founders()}});
 \code{theory_version} and \code{anchor_rationale} (documentation, and grouping in
 \code{\link[=qtp_aggregate]{qtp_aggregate()}}); \code{primary_studies} (semicolon-separated

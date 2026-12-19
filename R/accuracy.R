@@ -16,8 +16,11 @@
 #' the commitments are calibrated; `covered_95` should then be near .95.
 #'
 #' @inheritParams qtp_hq
-#' @param delta_se Uncertainty (SD) of each commitment. Missing values are
-#'   treated as 0, that is, as point predictions.
+#' @param delta_se Uncertainty (SD) of each commitment. Use 0 for an exact
+#'   (point) prediction. A missing value on an element that is scored (one
+#'   with an estimate, an SE and a commitment) is an error: since
+#'   2026-12-19 it is no longer read as 0. Elements that are not scored may
+#'   be missing. See "Missing commitment uncertainty" in [qtp()].
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
 #'   vector aligned with `estimate`. See [qtp_tau()].
 #' @param levels Central predictive-interval levels whose coverage is
@@ -47,6 +50,13 @@ qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
     stop("se must be positive; delta_se and tau nonnegative", call. = FALSE)
   if (!is.numeric(levels) || !length(levels) || any(!is.finite(levels)) ||
       any(levels <= 0 | levels >= 1)) stop("levels must lie strictly between 0 and 1", call. = FALSE)
+  blank <- which(is.na(rep_len(delta_se, n)) & !is.na(estimate) & !is.na(se) & !is.na(delta))
+  if (length(blank))
+    stop("delta_se is missing for ", length(blank), " scored element(s): ", list_items(blank, 20L),
+         ". A missing value is not read as an exact prediction. Supply the commitment's ",
+         "uncertainty (SD), or delta_se = 0 to assert an exact value.", call. = FALSE)
+  # Elements that are not scored (no estimate, SE or commitment) keep the
+  # former values, so pred_sd is unchanged for them.
   delta_se <- ifelse(is.na(delta_se), 0, delta_se)
   sd <- sqrt(se^2 + delta_se^2 + tau^2)
   z <- (estimate - delta) / sd

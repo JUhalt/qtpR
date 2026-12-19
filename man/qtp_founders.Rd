@@ -62,7 +62,9 @@ weights \eqn{w} (1 for a single founding estimate), \eqn{1/k} for a
 provided non-theoretical commitment whose \eqn{k} anchor IDs include a
 source reporting the relation in the data, and 0 otherwise. For an
 empirical commitment from outside the data, record its full uncertainty
-in \code{delta_se} (for a single study's estimate, include \eqn{\tau}).
+in \code{delta_se} (for a single study's estimate, include \eqn{\tau}); \code{\link[=qtp]{qtp()}}
+stops when it is blank on a scored row (see "Missing commitment
+uncertainty" in \code{\link[=qtp]{qtp()}}).
 }
 \examples{
 set.seed(1)

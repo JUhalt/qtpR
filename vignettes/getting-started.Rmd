@@ -102,11 +102,11 @@ mine <- data.frame(
 summary(qtp(mine, commitment = "provided", tau = .05))
 ```
 
-With a single relation, `tau` cannot be estimated reliably, so it is supplied here. With `commitment = "earliest"`, qtpR instead uses the first estimate of each relation as its benchmark and pools tied first-year estimates.
+With a single relation, `tau` cannot be estimated reliably, so it is supplied here. The commitment states its uncertainty (`delta_se = .03`); enter `delta_se = 0` for an exact prediction. A blank `delta_se` is scored as exact only for a theory-derived commitment like this one. For a benchmark from outside the data, `qtp()` stops and names the rows (see "Missing commitment uncertainty" in `?qtp`). With `commitment = "earliest"`, qtpR instead uses the first estimate of each relation as its benchmark and pools tied first-year estimates.
 
 ## 6. Theory revisions
 
-A revision is progressive in the predictive sense if the revised commitment predicts new samples better than its predecessor did. Score both on the same observations collected after both were fixed:
+A revision is progressive in the predictive sense if the revised commitment predicts new samples better than its predecessor did. Score both on the same observations collected after both were fixed. `qtp_compare()` has no default for `tau`: estimate it with `qtp_tau()` or take it from other evidence, or state `tau = 0` to assume no heterogeneity. As in the previous section, `tau = .05` is assumed here for illustration:
 
 ```{r revision}
 rev <- qtp_compare(estimate = c(.32, .20, .29, .35), se = c(.06, .07, .05, .05),

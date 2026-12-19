@@ -163,7 +163,7 @@ How this follows Witte (2025):
 
 `holdout = "source"` (default) scores only rows from other sources that do not predate the commitment. `"later"` also drops rows from the commitment's own year. `"none"` scores everything, including founders against themselves. Rows without a commitment are never scored.
 
-Leave `delta_se` blank only for exact predictions; the accuracy scores then treat the commitment as a point value. For an empirical commitment from outside the data, record its full uncertainty in `delta_se`, including between-study heterogeneity if it is a single study's estimate.
+Enter `delta_se = 0` for an exact prediction. For an empirical commitment from outside the data, record its full uncertainty in `delta_se`, including between-study heterogeneity if it is a single study's estimate. A blank `delta_se` on a scored row whose commitment is neither theory-derived nor copied from an estimate in the data is an error: `qtp()` stops and names the rows, because a simulation showed that reading such a blank as 0 changes the results (see "Missing commitment uncertainty" in `?qtp`). A blank on a theory-derived commitment is still scored as exact, and a blank on a commitment copied from the data still keeps its share of `τ²`; `qtp()` lists both among its issues.
 
 ## Choosing a starting point
 
@@ -531,7 +531,7 @@ qtp_diagnostics(my_fit)
 |---|---|
 | `source_id`, `relation`, `year` | Stable study or meta-analysis ID, relationship tested, publication year (required) |
 | `estimate`, `se` | Effect and positive sampling standard error on one scale (required) |
-| `delta`, `delta_se` | Commitment and its uncertainty (for `commitment = "provided"`; leave `delta_se` blank only for exact predictions) |
+| `delta`, `delta_se` | Commitment and its uncertainty (for `commitment = "provided"`; enter `delta_se = 0` for exact predictions; a blank is an error for commitments that are neither theory-derived nor copied from the data) |
 | `anchor_type`, `anchor_id`, `anchor_year` | Origin, source and year of the commitment |
 | `theory_version`, `anchor_rationale` | Version of the theory and how the value was chosen. `qtp_aggregate(fit, by = "theory_version")` summarizes by version |
 | `primary_studies`, `metric` | Semicolon-separated primary-study IDs (for overlap checks) and effect metric |
@@ -540,7 +540,7 @@ Column names can be mapped: `qtp(d, commitment = "provided", effect = "r", se = 
 
 ## Theory revisions
 
-**Revisions.** `qtp_compare()` scores a predecessor and a revised commitment on the same observations, which should be collected after both were fixed. `summary()` averages the gains with clustered standard errors:
+**Revisions.** `qtp_compare()` scores a predecessor and a revised commitment on the same observations, which should be collected after both were fixed. `summary()` averages the gains with clustered standard errors. `tau` has no default: estimate it with `qtp_tau()` or take it from other evidence, or state `tau = 0` to assume no heterogeneity. Here `tau = .05` is assumed for illustration:
 
 ```r
 rev <- qtp_compare(estimate = c(.32, .20), se = c(.06, .07),

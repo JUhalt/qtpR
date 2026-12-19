@@ -260,7 +260,8 @@ check_membership_sheet <- function(d) {
 #'   `source_id` (stable study or meta-analysis ID), `relation`, `year`,
 #'   `estimate` and its sampling `se` on one common effect scale; `delta`
 #'   and `delta_se` (the commitment and its uncertainty, for
-#'   `commitment = "provided"`); `anchor_type`, `anchor_id` and `anchor_year`
+#'   `commitment = "provided"`; enter `delta_se = 0` for an exact value,
+#'   since a blank is an error for most commitments, see [qtp()]); `anchor_type`, `anchor_id` and `anchor_year`
 #'   (where and when the commitment was fixed; see [qtp_founders()]);
 #'   `theory_version` and `anchor_rationale` (documentation, and grouping in
 #'   [qtp_aggregate()]); `primary_studies` (semicolon-separated

@@ -782,7 +782,8 @@ check_founder_keys_fit <- function(d, s, later) {
     rows <- s$relation == k$relation & s$delta == k$delta & s$anchor_id %in% k$anchor_id
     e <- d[later(k), , drop = FALSE]
     list(relation = k$relation, anchor = k$anchor_id, anchor_type = k$anchor_type, delta = k$delta,
-         delta_se = s$delta_se[rows][1L], estimate = e$estimate, se = e$se, label = k$relation)
+         delta_se = s$delta_se[rows][1L], anchor_tau_share = s$anchor_tau_share[rows][1L],
+         rows = s$.row[rows], estimate = e$estimate, se = e$se, label = k$relation)
   })
 }
 
@@ -1586,6 +1587,13 @@ check_effect_type_table <- function(rows, col) {
 }
 
 check_founder_table <- function(keys, aux) {
+  # A blank delta_se of a commitment that is neither theory-derived nor
+  # copied from the data (anchor_tau_share 0) is not read as 0, as in qtp().
+  # Review fits carry no anchor_tau_share and keep the former reading.
+  blank <- vapply(keys, function(k) !is.na(k$delta) && is.na(k$delta_se) &&
+                    !identical(k$anchor_type, "theory_derived") &&
+                    isTRUE(k$anchor_tau_share == 0), logical(1))
+  if (any(blank)) stop_blank_commitment_se(sort(unique(unlist(lapply(keys[blank], `[[`, "rows")))))
   out <- lapply(keys, function(k) {
     ok <- !is.na(k$estimate) & !is.na(k$se)
     y <- k$estimate[ok]

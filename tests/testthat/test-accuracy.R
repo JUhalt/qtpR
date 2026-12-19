@@ -17,8 +17,19 @@ test_that("coverage indicators follow the predictive interval", {
   expect_true(all(c("covered_50", "covered_80") %in% names(a)))
 })
 
-test_that("missing commitment uncertainty is a point prediction", {
-  expect_equal(qtp_accuracy(.4, .1, .3, NA)$crps, qtp_accuracy(.4, .1, .3, 0)$crps)
+test_that("a missing commitment uncertainty is an error; a stated 0 is a point prediction", {
+  expect_error(qtp_accuracy(.4, .1, .3, NA), "delta_se is missing for 1 scored element\\(s\\): 1")
+  expect_error(qtp_accuracy(c(.4, .2, .3), .1, .3, c(.05, NA, NA)),
+               "missing for 2 scored element\\(s\\): 2, 3")
+  expect_error(qtp_accuracy(.4, .1, .3, NA), "delta_se = 0 to assert an exact value", fixed = TRUE)
+  point <- qtp_accuracy(.4, .1, .3, 0)
+  expect_equal(point$pred_sd, .1)
+  expect_equal(point$crps, normal_crps(.4, .3, .1))
+  # Elements that are not scored may be missing, and keep their former values.
+  x <- qtp_accuracy(c(.4, .2, NA), .1, c(.3, NA, .3), c(0, NA, NA), tau = .05)
+  expect_equal(x$pred_sd, rep(sqrt(.1^2 + .05^2), 3))
+  expect_true(all(is.na(x$crps[2:3])))
+  expect_equal(x[1, ], qtp_accuracy(.4, .1, .3, 0, tau = .05)[1, ])
 })
 
 test_that("DerSimonian-Laird tau matches a hand calculation", {
