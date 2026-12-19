@@ -54,7 +54,7 @@
 #' The benchmark is the earliest estimate with a standard error by design,
 #' not because of its scope. The flags on single rows (the rows of Tang and
 #' Li, 2025; benchmarks with a small SE; the four rows of Topa and Moriano,
-#' 2010; five rows whose sign is in question) are recorded in
+#' 2010; five rows with a flag on their sign) are recorded in
 #' `data-raw/tpb-design-audit-22.csv` in the source repository.
 #'
 #' Two further rules of the sheet were stated on 2026-12-19. *Direction:*
@@ -65,10 +65,15 @@
 #' flagged. *Earlier estimates:* a pooled correlation over a review's main
 #' set (the studies the review was designed to pool), printed with an SE
 #' that the sheet's conventions accept and earlier than a relation's
-#' present benchmark, belongs in the sheet. Such a row becomes the
+#' present benchmark, belongs in the sheet. The conventions take the SE
+#' from a printed 95% confidence interval of the mean, else from a printed
+#' SE, else from N; where a printed interval is judged to be the spread of
+#' the correlations rather than a confidence interval, the SE is derived
+#' from the printed chi-square of heterogeneity. Such a row becomes the
 #' benchmark of its relation, because the benchmark is the earliest row
-#' with an SE; reviews that print no usable SE, such as Notani (1998), are
-#' left out.
+#' with an SE. Three reviews are left out as benchmarks because they print
+#' no usable SE: Notani (1998, Table 2), Godin and Kok (1996) and Ouellette
+#' and Wood (1998, Table 1).
 #'
 #' @keywords internal
 "_PACKAGE"
