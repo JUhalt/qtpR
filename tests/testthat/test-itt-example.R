@@ -235,10 +235,16 @@ test_that("the ITT vignette's statements about misses, gains and parts stay true
   tails <- chk$flags[chk$flags$check == "tails", ]
   expect_identical(as.character(tails$severity[tails$id == "commitment"]), "warning")
   expect_identical(as.character(tails$severity[tails$id == "reference"]), "ok")
-  narrow <- chk$flags[chk$flags$check == "ref_coverage_narrow" &
-                        chk$flags$severity %in% c("warning", "serious"), ]
-  expect_identical(narrow$id, paste("Cowling2019", itt_st))
-  expect_identical(narrow$statistic, "cov95")
+  # The joint coverage test does not find the running meta-analysis's
+  # intervals too narrow for Cowling et al. (symbolic threat), although the
+  # smaller of the two single tests (the rule before 2026-12-19) is below
+  # .025, so the vignette names no coverage finding.
+  cv <- chk$coverage
+  i <- cv$forecaster == "reference" & cv$group == paste("Cowling2019", itt_st)
+  expect_lt(min(cv$p_narrow50[i], cv$p_narrow95[i]), .025)
+  expect_gt(cv$p_narrow[i], .025)
+  expect_identical(cv$verdict[i], "ok")
+  expect_false(any(chk$flags$check == "ref_coverage_narrow" & chk$flags$severity > "ok"))
 
   # Progress: both Riek -> Cowling gains are smaller than their conditional
   # SEs; most of the samples they are compared on are immigrant samples

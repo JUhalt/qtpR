@@ -204,6 +204,8 @@ test_that("PIT statistics, coverage tests and resampling have their known values
   expect_equal(unlist(cv[cv$group == "wide", c("cov50", "p_wide50")], use.names = FALSE), c(1, .5^20))
   expect_identical(stats::setNames(chk_verdict(cv, .025), cv$group),
                    c(narrow = "too narrow", wide = "too wide"))
+  expect_identical(stats::setNames(chk_verdict_joint(cv, .025), cv$group),
+                   c(narrow = "too narrow", wide = "too wide"))
 
   with_rng_kept({
     set.seed(5)
@@ -384,8 +386,14 @@ test_that("TPB heterogeneity checks give the specified values", {
   expect_identical(worst(chk)[c("tau_dl_outside_ci", "tau_estimator_ratio", "tau_influential_row",
                                 "tau_k_small", "tau_fallback", "tau_sensitivity", "tau_hindsight")],
                    c(tau_dl_outside_ci = "warning", tau_estimator_ratio = "ok", tau_influential_row = "warning",
-                     tau_k_small = "note", tau_fallback = "ok", tau_sensitivity = "warning",
-                     tau_hindsight = "warning"))
+                     tau_k_small = "note", tau_fallback = "ok", tau_sensitivity = "note",
+                     tau_hindsight = "note"))
+  # The two rescoring checks are notes that give the figures and say that no
+  # threshold is warranted (CHB-016).
+  ts_f <- f[f$check %in% c("tau_sensitivity", "tau_hindsight"), ]
+  expect_identical(ts_f$threshold, rep("descriptive: no threshold is warranted", 2L))
+  expect_true(all(grepl("no threshold for a change is warranted", ts_f$message, fixed = TRUE)))
+  expect_match(ts_f$message[ts_f$check == "tau_sensitivity"], "95% coverage 0.812 (fit 0.903)", fixed = TRUE)
 })
 
 test_that("TPB dependence checks give the specified values", {
@@ -438,7 +446,8 @@ test_that("TPB calibration checks give the specified values", {
   expect_rounds(c(cc$cov50[1], cc$cov95[1], cc$cov50[6]), c(0, .479, .192), 3)
   # With the shared commitment error in the null, Att_to_Beh (50% coverage
   # .192, p .094) and Att_to_PBC are no longer flagged; founder_deviation
-  # tests Att_to_Beh's commitment location directly.
+  # tests Att_to_Beh's commitment location directly. The verdicts of the joint
+  # test equal those of the former rule here.
   expect_identical(cc$verdict, c("too narrow", "too wide", "ok", "too wide", "too wide", "ok", "ok",
                                  "ok", "ok", "ok"))
   expect_identical(rc$verdict, c("too wide", "ok", "too narrow", "too wide", "too wide", "too wide", "ok", "ok",
@@ -453,10 +462,18 @@ test_that("TPB calibration checks give the specified values", {
   expect_rounds(sc$max, c(.352, .351), 3)
   expect_match(chk$flags$message[chk$flags$check == "scale_bounds"], "73 rows have |r| > .5", fixed = TRUE)
 
+  # Under the Holm cap across the 10 tested relations, Att_to_Int (joint p
+  # .0027, Holm-adjusted .027) and the reference's Int_to_Beh give notes.
+  expect_rounds(cc$p_narrow[1], .0027, 4)
+  expect_rounds(cc$p_narrow_holm[1], .027, 3)
+  expect_equal(cc$p_narrow_holm[1], min(1, 10 * cc$p_narrow[1]), tolerance = 1e-12)
+  expect_identical(severity_by_id(chk, "coverage_narrow"), c(Att_to_Int = "note"))
+  expect_match(chk$flags$message[chk$flags$check == "coverage_narrow"],
+               "a note, not a warning, because the Holm-adjusted p is not below 0.025", fixed = TRUE)
   expect_identical(worst(chk)[c("pit_commitment", "pit_reference", "tails", "coverage_narrow",
                                 "coverage_wide", "ref_coverage_narrow", "ref_coverage_wide", "scale_bounds")],
                    c(pit_commitment = "note", pit_reference = "note", tails = "warning",
-                     coverage_narrow = "warning", coverage_wide = "warning", ref_coverage_narrow = "warning",
+                     coverage_narrow = "note", coverage_wide = "warning", ref_coverage_narrow = "note",
                      ref_coverage_wide = "warning", scale_bounds = "warning"))
   tails <- chk$flags[chk$flags$check == "tails", ]
   expect_identical(as.character(tails$severity[match(c("commitment", "reference"), tails$id)]),
@@ -697,7 +714,7 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_true(all(nchar(det) < 70))
   expect_identical(sum(startsWith(det, "  [FAIL]")), 3L)
   expect_gt(sum(grepl("^ +Try: ", det)), 0L)
-  all_out <- utils::capture.output(print(chk, all = TRUE))
+  all_out <- utils::capture.output(print(chk, all = TRUE, width = 70))
   expect_gt(length(all_out), length(det))
 
   expect_snapshot(print(chk))
@@ -922,6 +939,95 @@ test_that("the shared-error null has its known values", {
   expect_equal(st$ad, apply(Z, 2, chk_ad_stat), tolerance = 1e-10)
   expect_equal(st$ks, apply(Z, 2, function(z) chk_ks(z)[["D"]]), tolerance = 1e-10)
   expect_equal(chk_mc_p(c(0, 2, 5), c(1, 2, 3, 4)), c(1, .8, .2))
+})
+
+test_that("the joint coverage test and the Holm cap follow the CHA-044 rules on hand-computed cases", {
+  # Three independent rows: each lies inside the 50% interval with
+  # probability .5, between the two limits with .45 and outside the 95%
+  # interval with .05, so (X50, X95) is trinomial.
+  P0 <- chk_joint_dist(rep(0, 3), 1:3)
+  tri <- function(a, b) factorial(3) / (factorial(a) * factorial(b - a) * factorial(3 - b)) *
+    .5^a * .45^(b - a) * .05^(3 - b)
+  expect_equal(P0[1 + 0, 1 + 2], tri(0, 2), tolerance = 1e-12)
+  expect_equal(P0[1 + 1, 1 + 3], tri(1, 3), tolerance = 1e-12)
+  expect_identical(P0[1 + 2, 1 + 1], 0)
+  expect_equal(sum(P0), 1, tolerance = 1e-12)
+  # All three rows between the limits (x50 = 0, x95 = 3): the single tests
+  # give p50 = .5^3 = .125 and p95 = 1, so the former rule's p is .125. The
+  # joint test adds the null probability of every count pair whose smaller
+  # p is at most .125: x95 <= 1 (p95 <= .00725) and x50 = 0 with x95 = 2 or
+  # 3. p_narrow = .00725 + 3 x .45^2 x .05 + .45^3 = .12875.
+  cv <- chk_coverage(c(1, 1, 1), rep("g", 3), "c")
+  expect_equal(c(cv$p_narrow50, cv$p_narrow95), c(.125, 1))
+  expect_equal(cv$p_narrow, .00725 + 3 * .45^2 * .05 + .45^3, tolerance = 1e-12)
+  # One row between the limits and two outside (x50 = 0, x95 = 1): only
+  # x95 <= 1 has a smaller p at most p95(1) = .00725, so p_narrow = .00725
+  # (the pair (1, 1) ties and is included).
+  cv <- chk_coverage(c(1, 5, 5), rep("g", 3), "c")
+  expect_equal(cv$p_narrow, .05^3 + 3 * .95 * .05^2, tolerance = 1e-12)
+  # The joint distribution with shared error has the margins of
+  # chk_count_dist(), and p_narrow is at least the joint probability of the
+  # observed pair and never below the former rule's p.
+  r <- c(.7, .7, .7, .5, .5, 0)
+  g <- c(1, 1, 1, 2, 2, 3)
+  P <- chk_joint_dist(r, g)
+  expect_equal(rowSums(P), chk_count_dist(stats::qnorm(.75), r, g), tolerance = 1e-12)
+  expect_equal(colSums(P), chk_count_dist(stats::qnorm(.975), r, g), tolerance = 1e-12)
+  cv <- chk_coverage(c(0, 1, 5, 0, 5, 1), rep("g", 6), "c", rep(1, 6), r, paste0("b", g))
+  expect_gte(cv$p_narrow, min(cv$p_narrow50, cv$p_narrow95))
+
+  # The verdict: "too narrow" when p_narrow < cov_p, else "too wide" when
+  # p_wide50 < cov_p. The two single narrow tests no longer decide.
+  v <- data.frame(p_narrow = c(.02, .03, .03, .5), p_narrow50 = c(.5, .01, .5, .5),
+                  p_narrow95 = c(.5, .5, .5, .5), p_wide50 = c(.01, .5, .01, .5))
+  expect_identical(chk_verdict_joint(v, .025), c("too narrow", "ok", "too wide", "ok"))
+
+  # Holm within each forecaster and direction over the tested groups (n >= 5):
+  # commitments p = .01, .02, .5 become .03, .04, .5; the group with 4 rows is
+  # not in the family; the reference is a family of its own.
+  cvh <- data.frame(forecaster = c("commitment", "commitment", "commitment", "commitment", "reference"),
+                    n = c(12L, 12L, 12L, 4L, 12L), p_narrow = c(.01, .02, .5, .001, .01),
+                    p_wide50 = c(.5, .004, .02, .001, .01))
+  h <- chk_coverage_holm(cvh, 5)
+  expect_equal(h$p_narrow_holm, c(.03, .04, .5, NA, .01))
+  expect_equal(h$p_wide_holm, c(.5, .012, .04, NA, .01))
+  expect_equal(h$p_narrow_holm[1:3], stats::p.adjust(cvh$p_narrow[1:3], "holm"))
+})
+
+test_that("coverage findings are warnings only under the Holm cap", {
+  chk <- check_tpb()
+  cv <- chk$coverage
+  f <- chk$flags[grepl("coverage_", chk$flags$check) & chk$flags$severity > "ok", ]
+  for (i in seq_len(nrow(f))) {
+    fc <- if (startsWith(f$check[i], "ref_")) "reference" else "commitment"
+    x <- cv[cv$forecaster == fc & cv$group == f$id[i], ]
+    ph <- if (endsWith(f$check[i], "narrow")) x$p_narrow_holm else x$p_wide_holm
+    expect_identical(as.character(f$severity[i]),
+                     if (x$n >= 10 && ph < .025) "warning" else "note")
+  }
+  # Both kinds occur in this fit, and the tested groups of each forecaster
+  # form one family.
+  expect_true(all(c("warning", "note") %in% as.character(f$severity)))
+  expect_true(all(is.na(cv$p_narrow_holm[cv$n < 5L])))
+  expect_true(all(!is.na(cv$p_wide_holm[cv$n >= 5L])))
+  # A larger cov_p moves the Holm-capped Att_to_Int narrow finding to a warning.
+  loose <- qtp_check(check_tpb_fit(), checks = "calibration", B = 0, thresholds = list(cov_p = .03))
+  expect_identical(severity_by_id(loose, "coverage_narrow")[["Att_to_Int"]], "warning")
+})
+
+test_that("tau_sensitivity and tau_hindsight are notes whatever their thresholds", {
+  fit <- check_tpb_fit()
+  a <- qtp_check(fit, checks = "heterogeneity", B = 0)
+  b <- qtp_check(fit, checks = "heterogeneity", B = 0, thresholds = list(sens_coverage = 0, sens_skill_se = 0))
+  expect_identical(a$flags, b$flags)
+  sev <- worst(a)[c("tau_sensitivity", "tau_hindsight")]
+  expect_identical(unname(sev), c("note", "note"))
+  # Not counted among the warnings of print() or summary().
+  out <- utils::capture.output(print(a, width = 200))
+  expect_false(any(grepl("warn: [^;]*tau_(sensitivity|hindsight)", out)))
+  expect_true(any(grepl("note:.*tau_sensitivity, tau_hindsight", out)))
+  s <- summary(a)
+  expect_identical(s$verdict[s$check %in% c("tau_sensitivity", "tau_hindsight")], c("NOTE", "NOTE"))
 })
 
 test_that("PIT and coverage tests include the shared commitment error", {

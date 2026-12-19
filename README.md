@@ -472,15 +472,15 @@ chk
 ```
 
 ```text
-42 checks: 0 FAIL, 7 WARN, 5 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
+42 checks: 0 FAIL, 5 WARN, 7 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
   WARN  3. Independence and dependence (5 checks)
         warn: icc_z; note: few_clusters_relation
   WARN  4. Normality, calibration and scale (9 checks)
-        warn: pit_commitment, pit_reference, coverage_narrow, ref_coverage_narrow; note:
-          pit_interpretation
+        warn: pit_commitment, pit_reference; note: pit_interpretation, coverage_narrow,
+          ref_coverage_narrow
   WARN  5. Exchangeability and comparability (8 checks)
         warn: trend, published_vs_recomputed; note: effect_type
   NOTE  6. Influence (5 checks)
@@ -511,7 +511,7 @@ The checks:
 In the TPB example calibration is the weak point, in two ways:
 
 - **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is about .01, which is the FAIL threshold, so the verdict is borderline: WARN at `B = 200, seed = 1` (median p .011; the block above shows the verdict) and FAIL in 4 of 9 runs with `B` = 100, 200 or 500 and seeds 1 to 3. Read it as a calibration problem either way.
-- **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should.
+- **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. Across the eight review groups this is not strong enough for a warning (Holm-adjusted p .16), so the coverage check gives notes.
 
 The reference meta-analysis fits worse still (median p < .001; its check is a model check, so its verdict stops at WARN), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
 
