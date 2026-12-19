@@ -1,6 +1,6 @@
 # Subjective-norm labels of the TPB sheet: audit against the papers
 
-*Status, 2026-12-18: proposal. Nothing is applied. The maintainer decides each group. The draft `tpb-corrections-6-draft.csv` (for `data-raw/`) holds the cell changes of the groups that held up under checking (64 cells in 24 rows, decision column empty), and `tpb-label-audit-21.csv` (for `data-raw/`) records every row in scope. Issue #21, which continues issue #19 (`tools/data-labels-19.md`).*
+*Status, 2026-12-19: decided and applied. On 2026-12-19 the maintainer accepted groups A to D as this page recommends. The draft became `data-raw/tpb-corrections-6.csv` (64 cells in 24 rows, every line accepted) and is applied; `data-raw/tpb-label-audit-21.csv` records every row in scope with the verdicts and flags. Row 476 and the Rivis & Sheeran (2003) subset rows were not decided and are unchanged. See "Decisions and what was applied" below; the rest of the page is the proposal as it was put to the maintainer (status of 2026-12-18: proposal, nothing applied). Issue #21, which continues issue #19 (`tools/data-labels-19.md`).*
 
 ## Summary
 
@@ -14,6 +14,20 @@
 - **Choices not in the draft.** Row 476 (Widman et al., 2025) to `DescNorm_to_Beh` cannot be settled from the papers. The Rivis & Sheeran (2003) subset rows could move to `_TPB`; a rule speaks for that, but the move belongs with nine rows of which this audit covers four.
 - **No change.** Flags only for the rows whose norm measure is mixed or not stated (S3), and caveats only for the two benchmarks (S8).
 - **Effect of A to D together.** 115 labels, 338 rows scored, CRPS skill −.0238 (SE .0030) against −.0240 (.0030) now, signed TQ 22.76 against 22.99. No proposal changes the sign or the size class of the result.
+
+## Decisions and what was applied
+
+The question put to the maintainer on 2026-12-19 was: "Do you accept D1 and D2 for issue 16 and groups A to D for issue 21, as recommended?" The answer was: "Accept as recommended". Recorded in `tools/decisions-v0.1.0.md`.
+
+- **A: applied, as a choice.** Rows 142, 144, 206 and 212 join `SN_to_Int` and `SN_to_Beh`; row 90 becomes `SN_to_Beh_PooledOutcome` and stays set apart. The merge is recorded as a choice under rule 1 of the issue-19 page, not as a statement of the papers: both papers treat the injunctive norm as one type of a wider subjective or perceived norm. The McEachan et al. (2016) caveat stands.
+- **B: applied.** Rows 483, 485 and 487 (Xiao & Wong, 2020) are set apart under `Att_to_SN_PooledNorm`, `SN_to_PBC_PooledNorm` and `SN_to_Int_PooledNorm`, by the rule stated under B.
+- **C: applied to all three rows.** Rows 43, 445 and 494 join `SN_to_PBC`, with Rivis & Sheeran (2003), .09, as benchmark. Row 445 (Topa & Moriano, 2010) carries the flag: how the paper scored perceived behavioral control is not stated, and this row alone roughly halves the z of eight `SN_to_PBC` rows. The polarity of its value is an open question.
+- **D: applied.** The 13 renames, naming only.
+- **Flags only.** The flags of S3 and S7 and the caveats of S8 are in the `proposal` column of `data-raw/tpb-label-audit-21.csv`, and its `verdict` column says what was applied on 2026-12-19. No label changes for them.
+- **Correction asked for under S3.** The issue-19 page's statement that Sommestad et al. (2019) pool descriptive, injunctive and mixed measures is corrected there (`tools/data-labels-19.md`, L2).
+- **How it was applied.** `tpb-corrections-6-draft.csv` was renamed `data-raw/tpb-corrections-6.csv`, every line marked `accept`, and applied with `Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-6.csv`, after the fifth file (issue #16, applied the same day). No other cell changed. Rebuilt from `tests/testthat/fixtures/tpb-original.csv` through all eight recorded steps, the sheet is identical to the committed one, and the two new files give the same sheet in either order.
+- **Effect.** On the sheet before round 5, the four groups give the "A to D" line of the options table: 115 labels, 338 scored, coverage .964, CRPS skill −.0238 (.0030), signed TQ 22.757 (printed 22.76). With round 5 as well, the sheet gives 115 labels, 373 included, 338 scored, mean CRPS .0924, coverage .964, mean z −.257, CRPS skill −.0239 (SE .0030), log skill −.307 and signed TQ 22.623.
+- **Still open.** Row 476 (Widman et al., 2025): left as `SN_to_Beh`; the papers cannot settle it. The Rivis & Sheeran (2003) subset rows: left under their plain labels, with the subset flag; the page recommends deciding it for all nine plain-labeled rows of that table at once (S7). Neither was decided on 2026-12-19. The value questions under "Found along the way" and the polarity of row 445 are not decided either.
 
 ## Terms
 
@@ -213,5 +227,7 @@ These are not label questions; nothing follows from them here.
 - **Tally.** Schlaegel & Koenig (2013), rows 333 and 339, define the subjective norm by normative beliefs and related social pressure (pp. 292–293), a generic definition; they move between the two inferred classes (`SN_to_Int` should-or-approval 18 to 17, generic 11 to 12). The proposal named Rise et al. (2010) as an example of the generic class, but the record places their rows in the should-or-approval class. It said Van den Putte and Bamberg & Möser were checked on the readers' page images and Riebl et al. on its own; the record says the reverse. It said every sheet estimate matched the paper; for Nguyen et al. (rows 235–242) the sheet holds the hyperbolic tangent of the printed value.
 
 ## How it would be applied
+
+*As proposed on 2026-12-18; for what was done, see "Decisions and what was applied".*
 
 `data-raw/tpb-corrections-6-draft.csv` follows the layout of `data-raw/tpb-corrections-4.csv`: one line per changed cell, with the row number in the 494-row sheet, the label before the change, the old and new value, the reason and the evidence, and an empty `decision` column. It sets labels and the four benchmark columns only (`anchor_source`, `anchor_year`, `delta`, `delta_se`); no estimate or SE changes. Groups: A, 21 cells in 5 rows; B, 15 cells in 3 rows; C, 15 cells in 3 rows; D, 13 cells in 13 rows. Each group is independent of the others: applied alone or together, the result equals the matching line of the options table. All cells of one row are in one group, as the script requires. No touched row is in `data-raw/tpb-se-checked.csv`, and none is in the pending fifth file, so the step can run after the fourth file, in either order with the fifth, and before the checked rows. If accepted, rename the file to `tpb-corrections-6.csv`, mark each line, and run `Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-6.csv`; then update the README figures, the regression fixture and the printed counts of the tests, as for the fourth file. Copy `tpb-label-audit-21.csv` to `data-raw/` with the flags of S3, S7 and S8 in its `proposal` column.

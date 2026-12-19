@@ -18,7 +18,14 @@
 # applied the same way, after the second round's removals: its row numbers
 # are those of the sheet at that point. data-raw/tpb-corrections-4.csv (the
 # label audit of 2026-12-18, tools/data-labels-19.md) follows it, also by row
-# number, and comes before the checked rows.
+# number, and comes before the checked rows. data-raw/tpb-corrections-5.csv
+# (round 5, the re-reading of ten papers, tools/data-corrections-16.md) and
+# data-raw/tpb-corrections-6.csv (the subjective-norm label audit,
+# tools/data-labels-21.md), both decided on 2026-12-19, follow the fourth,
+# in that order, also by row number in the 494-row sheet. Their rows do not
+# overlap, so either order gives the same sheet. The lines of round 5 that
+# were deferred are kept, undecided, in data-raw/tpb-corrections-5-deferred.csv,
+# which is not part of the sequence.
 #
 # A round can also remove rows whose statistic does not fit the dataset and
 # for which the source prints no replacement. Those are listed, with every
@@ -66,8 +73,8 @@
 # * note that tools/prepare-data.R rebuilds tpb.csv from the original
 #   analysis table and so undoes the corrections: rerun this script after it,
 #   once per round (apply the first round and the second, then the second
-#   round's removals, then the third round, then the fourth, then the
-#   checked rows).
+#   round's removals, then the third round, then the fourth, the fifth and
+#   the sixth, then the checked rows).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back

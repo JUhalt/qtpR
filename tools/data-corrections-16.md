@@ -1,6 +1,6 @@
 # TPB data corrections, round 5: full re-reading of ten papers (issue 16)
 
-**Status: proposal. Nothing on this page has been applied to `inst/extdata/tpb.csv`. The maintainer decides.**
+**Status, 2026-12-19: D1 and D2 decided and applied; D3 deferred.** The maintainer accepted D1 and D2 as recommended on 2026-12-19. The eleven rows of group A are applied through `data-raw/tpb-corrections-5.csv`; row 336 (D3) is not, and keeps its stored values. See "Decisions and what was applied" below. The rest of the page is the proposal as it was put to the maintainer.
 
 - 111 rows of ten papers were re-read in full from the papers by two independent readers and an adjudicator.
 - 99 rows are confirmed as stored. No value in them changes.
@@ -9,6 +9,17 @@
 - Asked of the maintainer: D1, whether to make the change; D2, which standard-error rule to use if so; D3, which table to use for row 336.
 
 "Current" on this page means the sheet as it stands now: 494 rows, 373 of them included and 338 scored. Row numbers count data rows without the header, as `tools/apply-tpb-corrections.R` does.
+
+## Decisions and what was applied
+
+The question put to the maintainer on 2026-12-19 was: "Do you accept D1 and D2 for issue 16 and groups A to D for issue 21, as recommended?" The answer was: "Accept as recommended". Recorded in `tools/decisions-v0.1.0.md`.
+
+- **D1: yes.** Rows 332–335 and 337–343 of Schlaegel & Koenig (2013) now store the observed mean correlation that the paper prints in Tables 4, 6 and 9 instead of rc.
+- **D2: rule (ii).** Their SE is the printed SE times r / rc, the values in the table of the 12 rows above. The values in the file were checked against this rule before applying. Row 337's SE is computed from the .03 that Table 5 prints, as the file proposed; Table 7 prints .02 (question 1), and that choice was not put to the maintainer on its own.
+- **D3: deferred.** It was not part of the question. Row 336 keeps rc .41 and SE .03, so this one row of the paper still stores a corrected value and its SE follows the old convention. Its two lines (group B) are kept, with the `decision` column empty, in `data-raw/tpb-corrections-5-deferred.csv`, and are not part of the rebuild. Applying it later changes no headline number, because the row is excluded as a founding source.
+- **How it was applied.** `data-raw/tpb-corrections-5.csv` holds the 22 cells of group A, each marked `accept`, and was applied with `Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-5.csv`. Rows 335 and 337–343 are their own commitment, so their `delta` and `delta_se` took the new values (16 more cells). No other cell changed. The step runs after the fourth file; the sixth file (issue #21) follows it, and either order gives the same sheet. Rebuilt from `tests/testthat/fixtures/tpb-original.csv` through all eight recorded steps, the sheet is identical to the committed one. `data-raw/tpb-reextraction-2026-12-18.csv` marks the eleven rows `applied` and row 336 `deferred`.
+- **Effect.** As the D1 table says: on the sheet as it was, signed TQ 22.986 to 22.852, mean z −.234 to −.237, mean z² .862 to .867; scored rows (338), coverage (.962) and CRPS skill (−.024) unchanged at three decimals. With the subjective-norm changes of the same day (issue #21) as well, the sheet gives 338 scored rows, mean CRPS .0924, coverage .964, mean z −.257, CRPS skill −.0239 (SE .0030), log skill −.307 and signed TQ 22.623.
+- **Still open.** D3 (row 336). The question in "Other sources holding corrected estimates" (whether Sheeran (2002) row 360, Manning (2009) rows 141, 144 and 145, and Li et al. (2019) stay as documented exceptions) was not put to the maintainer. The new questions in "The 19 questions and their status" (3, 9, 12, 19, and the new parts of 11, 13, 14 and 18) are not decided.
 
 ## Terms
 

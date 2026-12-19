@@ -581,8 +581,9 @@ test_that("the corrected bundled TPB data no longer fail the checks that found t
   s <- summary(chk)
   verdict <- stats::setNames(s$verdict, s$check)
   # On the original data duplicate_values (McEachan 2011) and founder_deviation
-  # (Kim & Hunter 1993) give FAIL.
-  expect_identical(unname(verdict[c("duplicate_values", "founder_deviation")]), c("NOTE", "WARN"))
+  # (Kim & Hunter 1993) give FAIL. founder_deviation warned about SN_to_PBC
+  # until row 445 joined that label (data-raw/tpb-corrections-6.csv, group C).
+  expect_identical(unname(verdict[c("duplicate_values", "founder_deviation")]), c("NOTE", "PASS"))
   expect_false(any(chk$flags$check == "duplicate_values" & chk$flags$severity == "serious"))
   kim <- chk$founder[chk$founder$anchor %in% c("Kim1993a", "Kim1993b"), ]
   expect_identical(sort(kim$relation), c("Att_to_Beh", "Att_to_Int"))

@@ -2,7 +2,9 @@
 # Run from the repository root with Rscript. Loads the package from the source,
 # takes the bundled sheet as it stood before round 5 and applies the changes in
 # memory. Writes only data-raw/tpb-corrections-5-se-rules.txt. Nothing is changed
-# in the sheet.
+# in the sheet. Round 5 and the sixth file were applied on 2026-12-19, so the
+# bundled sheet is no longer the one this script expects: to rerun it, put the
+# sheet of the commit before that change in place first.
 suppressMessages(pkgload::load_all(".", quiet = TRUE))
 sheet <- utils::read.csv("inst/extdata/tpb.csv",
                          colClasses = "character", na.strings = "", encoding = "UTF-8")
