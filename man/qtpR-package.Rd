@@ -62,8 +62,21 @@ domain's early estimate anticipated later estimates from many domains.
 The benchmark is the earliest estimate with a standard error by design,
 not because of its scope. The flags on single rows (the rows of Tang and
 Li, 2025; benchmarks with a small SE; the four rows of Topa and Moriano,
-2010) are recorded in \verb{data-raw/tpb-design-audit-22.csv} in the source
-repository.
+2010; five rows whose sign is in question) are recorded in
+\verb{data-raw/tpb-design-audit-22.csv} in the source repository.
+
+Two further rules of the sheet were stated on 2026-12-19. \emph{Direction:}
+positive means more of the predictor goes with more of the behavior, and
+a sign is reversed only where the paper states that its coding runs the
+other way. So a negative correlation printed without such a statement,
+as in the four rows of Topa and Moriano (2010), is kept as printed and
+flagged. \emph{Earlier estimates:} a pooled correlation over a review's main
+set (the studies the review was designed to pool), printed with an SE
+that the sheet's conventions accept and earlier than a relation's
+present benchmark, belongs in the sheet. Such a row becomes the
+benchmark of its relation, because the benchmark is the earliest row
+with an SE; reviews that print no usable SE, such as Notani (1998), are
+left out.
 }
 \seealso{
 Useful links:
