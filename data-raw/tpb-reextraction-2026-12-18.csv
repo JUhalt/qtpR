@@ -1,0 +1,112 @@
+row,source_id,relation,reader_a,reader_b,adjudicator_checked_on_page,state,note
+1,DownsHausenblas2005,Int_to_Beh,confirmed,confirmed,no,confirmed,
+2,DownsHausenblas2005,PBC_to_Beh,confirmed,confirmed,no,confirmed,Same estimate as Hausenblas1997 row 10 (d 1.01 -> 0.4507806); question Q3
+3,DownsHausenblas2005,PBC_to_Int,confirmed,confirmed,yes,confirmed,Adjudicator check: Table 1 p.84 (PDF p.9) row Intention and PBC: MES .90 -> r .410365; CI +/-.008 -> SE .0040816. Matches.
+4,DownsHausenblas2005,Att_to_Int,confirmed,confirmed,no,confirmed,
+5,DownsHausenblas2005,SN_to_Int,confirmed,confirmed,no,confirmed,
+6,Hausenblas1997,Int_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+7,Hausenblas1997,Att_to_Int,confirmed,confirmed,spot check: estimate and SE recomputed from Table 2 p. 42 (PDF p. 7); k Table 1 p. 41,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+8,Hausenblas1997,SN_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+9,Hausenblas1997,PBC_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,founder row; delta and delta_se equal its own estimate and se
+10,Hausenblas1997,PBC_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,founder row; delta and delta_se equal its own estimate and se
+11,Hausenblas1997,Att_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+12,Hausenblas1997,SN_to_Beh,confirmed,confirmed,spot check: estimate and SE recomputed from Table 2 p. 42 (PDF p. 7); k Table 1 p. 41,confirmed,founder row; delta and delta_se equal its own estimate and se
+111,Kim1993a,Att_to_Beh,confirmed,confirmed,no,confirmed,"Round-1 correction C086/C087 (.473, SE .012305) confirmed by both readers."
+112,Kim1993b,Att_to_Int,confirmed,confirmed,page seen,confirmed,"Adjudicator saw same page: Table 3 p.346 A-BI sampling error only: .65, CI .62-.68 -> SE .015306. Round-1 C088/C089 right."
+113,Kim1993b,Int_to_Beh,confirmed,confirmed,yes,confirmed,"Adjudicator check: Table 3 p.346 (PDF p.16) BI-B sampling error only: k 47, N 10203, r .46, CI .40-.53 -> SE .13/3.92 = .033163. Round-1 C090/C091 right."
+153,McEachan2011,Int_to_Beh,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type A. Risk
+154,McEachan2011,Int_to_Beh,confirmed,confirmed,yes,confirmed,behavior type B. Detection
+155,McEachan2011,Int_to_Beh,confirmed,confirmed,yes,confirmed,behavior type C. Physical activity
+156,McEachan2011,Int_to_Beh,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+157,McEachan2011,Int_to_Beh,confirmed,confirmed,yes,confirmed,behavior type E. Safe(r) sex
+158,McEachan2011,Int_to_Beh,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type F. Abstinence
+159,McEachan2011,PBC_to_Beh,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+160,McEachan2011,PBC_to_Beh,confirmed,confirmed,yes,confirmed,behavior type B. Detection
+161,McEachan2011,PBC_to_Beh,confirmed,confirmed,yes,confirmed,behavior type C. Physical activity
+162,McEachan2011,PBC_to_Beh,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+163,McEachan2011,PBC_to_Beh,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type E. Safe(r) sex
+164,McEachan2011,PBC_to_Beh,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+165,McEachan2011,Att_to_Beh,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+166,McEachan2011,Att_to_Beh,confirmed,confirmed,yes,confirmed,behavior type B. Detection
+167,McEachan2011,Att_to_Beh,confirmed,confirmed,yes,confirmed,behavior type C. Physical activity
+168,McEachan2011,Att_to_Beh,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type D. Dietary
+169,McEachan2011,Att_to_Beh,confirmed,confirmed,yes,confirmed,behavior type E. Safe(r) sex
+170,McEachan2011,Att_to_Beh,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+171,McEachan2011,SN_to_Beh,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+172,McEachan2011,SN_to_Beh,confirmed,confirmed,yes,confirmed,behavior type B. Detection
+173,McEachan2011,SN_to_Beh,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type C. Physical activity
+174,McEachan2011,SN_to_Beh,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+175,McEachan2011,SN_to_Beh,confirmed,confirmed,yes,confirmed,behavior type E. Safe(r) sex
+176,McEachan2011,SN_to_Beh,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+177,McEachan2011,PastBeh_to_Beh,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+178,McEachan2011,PastBeh_to_Beh,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type C. Physical activity
+179,McEachan2011,PastBeh_to_Beh,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+180,McEachan2011,PastBeh_to_Beh,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+181,McEachan2011,Att_to_Int,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+182,McEachan2011,Att_to_Int,confirmed,confirmed,yes,confirmed,behavior type B. Detection
+183,McEachan2011,Att_to_Int,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type C. Physical activity
+184,McEachan2011,Att_to_Int,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+185,McEachan2011,Att_to_Int,confirmed,confirmed,yes,confirmed,behavior type E. Safe(r) sex
+186,McEachan2011,Att_to_Int,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+187,McEachan2011,SN_to_Int,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+188,McEachan2011,SN_to_Int,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type B. Detection
+189,McEachan2011,SN_to_Int,confirmed,confirmed,yes,confirmed,behavior type C. Physical activity
+190,McEachan2011,SN_to_Int,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+191,McEachan2011,SN_to_Int,confirmed,confirmed,yes,confirmed,behavior type E. Safe(r) sex
+192,McEachan2011,SN_to_Int,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+193,McEachan2011,PBC_to_Int,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type A. Risk
+194,McEachan2011,PBC_to_Int,confirmed,confirmed,yes,confirmed,behavior type B. Detection
+195,McEachan2011,PBC_to_Int,confirmed,confirmed,yes,confirmed,behavior type C. Physical activity
+196,McEachan2011,PBC_to_Int,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+197,McEachan2011,PBC_to_Int,confirmed,confirmed,yes,confirmed,behavior type E. Safe(r) sex
+198,McEachan2011,PBC_to_Int,confirmed,confirmed,yes (all 50 read on the page; sampled rows marked),confirmed,behavior type F. Abstinence
+199,McEachan2011,PastBeh_to_Int,confirmed,confirmed,yes,confirmed,behavior type A. Risk
+200,McEachan2011,PastBeh_to_Int,confirmed,confirmed,yes,confirmed,behavior type C. Physical activity
+201,McEachan2011,PastBeh_to_Int,confirmed,confirmed,yes,confirmed,behavior type D. Dietary
+202,McEachan2011,PastBeh_to_Int,confirmed,confirmed,yes,confirmed,behavior type F. Abstinence
+307,SandbergConner2008,AnticRegret_to_Int,confirmed,confirmed,yes,confirmed,"A confirmed, B confirmed; values identical in every column. Adjudicator spot check on Table 2 p. 597 (PDF p. 9): estimate and SE recomputed = 0.029063."
+308,SandbergConner2008,AnticRegret_to_Beh,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+309,SandbergConner2008,Att_to_AR,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+310,SandbergConner2008,SN_to_AR,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+311,SandbergConner2008,PBC_to_AR,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+312,SandbergConner2008,Att_to_Int,confirmed,confirmed,yes,confirmed,"A confirmed, B confirmed; values identical in every column. Adjudicator spot check on Table 2 p. 597 (PDF p. 9): estimate and SE recomputed = 0.024225."
+313,SandbergConner2008,SN_to_Int,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+314,SandbergConner2008,PBC_to_Int,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+315,SandbergConner2008,Int_to_Beh,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+316,SandbergConner2008,Att_to_Beh,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+317,SandbergConner2008,SN_to_Beh,confirmed,confirmed,yes,confirmed,"A confirmed, B confirmed; values identical in every column. Adjudicator spot check on Table 2 p. 597 (PDF p. 9): estimate and SE recomputed = 0.025516."
+318,SandbergConner2008,PBC_to_Beh,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+319,SandbergConner2008,Att_to_SN,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+320,SandbergConner2008,Att_to_PBC,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+321,SandbergConner2008,SN_to_PBC,confirmed,confirmed,no,confirmed,"A confirmed, B confirmed; values identical in every column. "
+332,Schlaegel2013,Att_to_Int,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-001, G2-002. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+333,Schlaegel2013,SN_to_Int,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-003, G2-004. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+334,Schlaegel2013,PBC_to_Int,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-005, G2-006. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+335,Schlaegel2013,PDes_to_Int,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-007, G2-008. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+336,Schlaegel2013,PF_to_Int,differs,confirmed,yes,deferred,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-009, G2-010. Not decided on 2026-12-19 (issue 16, D3 was not part of the question put to the maintainer): stored values kept; the two lines are in tpb-corrections-5-deferred.csv."
+337,Schlaegel2013,PA_to_Int,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-011, G2-012. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+338,Schlaegel2013,Att_to_PDes,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-013, G2-014. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+339,Schlaegel2013,SN_to_PDes,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-015, G2-016. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+340,Schlaegel2013,ESE_to_PDes,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-017, G2-018. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+341,Schlaegel2013,PBC_to_PDes,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-019, G2-020. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+342,Schlaegel2013,ESE_to_PF,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-021, G2-022. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+343,Schlaegel2013,PBC_to_PF,differs,confirmed,yes,applied,"A differs (convention flag), B confirmed with convention flag; both read the same rc, SE and observed r. Settled on the pages: proposals G2-023, G2-024. Accepted by the maintainer on 2026-12-19 (issue 16, D1 and D2): observed r, SE rule (ii); applied through tpb-corrections-5.csv."
+359,Sheeran2002,ImplInt_to_Beh,confirmed,confirmed,no,confirmed,Experimental contrast converted to r; question Q4
+360,Sheeran2002,Int_to_Beh,confirmed,confirmed,no,confirmed,Settled by 2026-12-11 decision; question Q5
+436,TopaMoriano2010,Att_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+437,TopaMoriano2010,SN_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+438,TopaMoriano2010,PBC_to_Int,confirmed,confirmed,spot check: estimate and SE recomputed from Table 1 p. 27 (PDF p. 6),confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+439,TopaMoriano2010,PBC_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+440,TopaMoriano2010,Int_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+441,TopaMoriano2010,Att_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+442,TopaMoriano2010,SN_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+443,TopaMoriano2010,Att_to_PBC,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+444,TopaMoriano2010,Att_to_SN,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+445,TopaMoriano2010,PBC_to_SN,confirmed,confirmed,spot check: estimate and SE recomputed from Table 1 p. 27 (PDF p. 6),confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+446,Trafimow2002,Att_to_Int,confirmed,confirmed,"spot check: estimate and SE recomputed from Table 1 p. 112 (PDF p. 12), N and k from Table 1 note",confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+447,Trafimow2002,SN_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+448,Trafimow2002,Int_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,"commitment (delta, delta_se) equals its founder row in the sheet; founder paper not re-read here"
+449,Trafimow2002,PD_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,founder row; delta and delta_se equal its own estimate and se
+450,Trafimow2002,PC_to_Int,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,founder row; delta and delta_se equal its own estimate and se
+451,Trafimow2002,PD_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,founder row; delta and delta_se equal its own estimate and se
+452,Trafimow2002,PC_to_Beh,confirmed,confirmed,values seen on the same page while spot-checking; SE recomputed,confirmed,founder row; delta and delta_se equal its own estimate and se
