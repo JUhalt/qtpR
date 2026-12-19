@@ -6,21 +6,21 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 2 FAIL, 19 WARN, 17 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 2 FAIL, 15 WARN, 21 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
       
         FAIL  1. Data integrity (7 checks)
               fail: duplicate_values; warn: sign_suspect, implied_n; note: outliers,
                 se_rounding
         WARN  2. Heterogeneity (tau) (7 checks)
-              warn: tau_dl_outside_ci, tau_influential_row, tau_sensitivity,
-                tau_hindsight; note: tau_k_small
+              warn: tau_dl_outside_ci, tau_influential_row; note: tau_k_small,
+                tau_sensitivity, tau_hindsight
         WARN  3. Independence and dependence (5 checks)
               warn: icc_z; note: icc_skill, cluster_df, few_clusters_relation,
                 overlap
         WARN  4. Normality, calibration and scale (9 checks)
-              warn: tails, coverage_narrow, coverage_wide, ref_coverage_narrow,
-                ref_coverage_wide, scale_bounds; note: pit_commitment, pit_reference,
-                pit_interpretation
+              warn: tails, coverage_wide, ref_coverage_wide, scale_bounds; note:
+                pit_commitment, pit_reference, pit_interpretation, coverage_narrow,
+                ref_coverage_narrow
         FAIL  5. Exchangeability and comparability (8 checks)
               fail: founder_deviation; warn: trend, labels_case, labels_variants;
                 note: effect_type, labels_single, converted_rows
@@ -43,7 +43,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 2 FAIL, 19 WARN, 17 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 2 FAIL, 15 WARN, 21 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
       
       1. Data integrity: FAIL
         [FAIL] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -106,21 +106,6 @@
                (loo_ratio 0.27), PB_to_Int (loo_ratio 0.30).
                Try: One estimate drives tau: check that row (data integrity), and
                     report results with it removed.
-        [WARN] With Paule-Mandel tau: 95% coverage 0.812 (fit 0.903), mean z^2 1.93
-               (1.25), skill_crps -0.0592 (-0.0513), skill_log -0.707 (-0.423).
-               [coverage_95 = 0.812; threshold: |change| <= 0.05 in coverage, <= 1 SE
-               in skill, no sign change]
-               Try: Conclusions change with the tau estimator: report both sets of
-                    results (x$tau_sensitivity) and avoid claims that depend on the
-                    choice.
-        [WARN] With leave-one-out tau (each scored row left out of its own tau; 17
-               row(s) without two other estimates use the median tau): 95% coverage
-               0.894 (fit 0.903), mean z^2 1.64 (1.25), skill_crps -0.0513 (-0.0513),
-               skill_log -0.366 (-0.423). [coverage_95 = 0.894; threshold: |change|
-               <= 0.05 in coverage, <= 1 SE in skill, no sign change]
-               Try: Scores change when a row is left out of its own tau, so hindsight
-                    tau is informing the score: report the leave-one-out results or
-                    refit with tau = "prequential".
         [NOTE] 17 relation(s) (17 scored rows) have only two estimates; when the
                commitment is one of them, |z| <= 1 and coverage is 100% by
                construction. [relations_k2 = 17; threshold: k >= 3]
@@ -132,6 +117,25 @@
                     100% by construction. Report these relations as descriptive, or
                     supply tau (tau = a number, or a named vector with one value per
                     relation).
+        [NOTE] With Paule-Mandel tau: 95% coverage 0.812 (fit 0.903), mean z^2 1.93
+               (1.25), skill_crps -0.0592 (-0.0513), skill_log -0.707 (-0.423).
+               Descriptive: no threshold for a change is warranted (see ?qtp_check).
+               [coverage_95 = 0.812; threshold: descriptive: no threshold is
+               warranted]
+               Try: Descriptive: compare the scores under the fit's tau and under
+                    Paule-Mandel tau (x$tau_sensitivity). No threshold for a large
+                    change is warranted, so judge whether a conclusion depends on the
+                    choice; if it does, report both sets of results.
+        [NOTE] With leave-one-out tau (each scored row left out of its own tau; 17
+               row(s) without two other estimates use the median tau): 95% coverage
+               0.894 (fit 0.903), mean z^2 1.64 (1.25), skill_crps -0.0513 (-0.0513),
+               skill_log -0.366 (-0.423). Descriptive: no threshold for a change is
+               warranted (see ?qtp_check). [coverage_95 = 0.894; threshold:
+               descriptive: no threshold is warranted]
+               Try: Descriptive: the leave-one-out row shows how much each scored row
+                    informs its own tau (x$tau_sensitivity). No threshold for a large
+                    change is warranted; if a conclusion depends on it, report the
+                    leave-one-out results or refit with tau = "prequential".
         [PASS] tau_estimator_ratio, tau_fallback
       
       3. Independence and dependence: WARN
@@ -182,33 +186,58 @@
                     commitments are biased in that direction (see founder_deviation
                     and trend); when both forecasters miss, or many rows have |z| >
                     3, suspect the shared model (tau, SEs, normality) or outliers.
-        [WARN] Att_to_Int: commitment intervals too narrow (n 48; 50% coverage 0.00,
-               95% coverage 0.48). [cov95 = 0.479; threshold: one-sided p >= 0.025
-               (50% and 95% intervals; shared forecast error included)]
-               Try: Commitment intervals are too narrow: the commitment is off-center
-                    or overconfident. Compare with founder_deviation; if
-                    overconfidence is the issue, state a larger commitment SD.
-        [WARN] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
-               95% coverage 1.00). [cov50 = 0.824; threshold: one-sided p >= 0.025
-               (50% and 95% intervals; shared forecast error included)]
         [WARN] PBC_to_Int: commitment intervals too wide (n 44; 50% coverage 0.98,
-               95% coverage 1.00). [cov50 = 0.977; threshold: one-sided p >= 0.025
-               (50% and 95% intervals; shared forecast error included)]
+               95% coverage 1.00; p 3.9e-08, Holm-adjusted over 10 tested relations
+               3.9e-07). [cov50 = 0.977; threshold: one-sided 50%-interval p >=
+               0.025; a warning needs 10 or more rows and a Holm-adjusted p < 0.025
+               (shared forecast error included)]
         [WARN] SN_to_Int: commitment intervals too wide (n 47; 50% coverage 0.83, 95%
-               coverage 1.00). [cov50 = 0.83; threshold: one-sided p >= 0.025 (50%
-               and 95% intervals; shared forecast error included)]
+               coverage 1.00; p 8.7e-04, Holm-adjusted over 10 tested relations
+               0.008). [cov50 = 0.83; threshold: one-sided 50%-interval p >= 0.025; a
+               warning needs 10 or more rows and a Holm-adjusted p < 0.025 (shared
+               forecast error included)]
+        [NOTE] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
+               95% coverage 1.00; p 0.007, Holm-adjusted over 10 tested relations
+               0.055); a note, not a warning, because the Holm-adjusted p is not
+               below 0.025. [cov50 = 0.824; threshold: one-sided 50%-interval p >=
+               0.025; a warning needs 10 or more rows and a Holm-adjusted p < 0.025
+               (shared forecast error included)]
                Try: Commitment intervals are too wide, so the scores are lenient: tau
                     may be inflated (see the heterogeneity checks) or the commitment
                     SD too large.
-        [WARN] Int_to_Beh: reference intervals too narrow (n 45; 50% coverage 0.42,
-               95% coverage 0.84). [cov95 = 0.844; threshold: one-sided p >= 0.025
-               (50% and 95% intervals; shared forecast error included)]
-               Try: The reference forecaster is overconfident here, so tau is
-                    probably too small for this relation: check the tau estimator and
-                    dependence.
-        [WARN] Reference intervals too wide (model check) in 5 relations: Att_to_Beh
-               (cov50 0.96), Att_to_Int (cov50 0.66), Att_to_PBC (cov50 0.83),
-               PBC_to_Beh (cov50 0.74), PBC_to_Int (cov50 0.93).
+        [WARN] Att_to_Beh: reference intervals too wide (n 26; 50% coverage 0.96, 95%
+               coverage 1.00; p 4.4e-07, Holm-adjusted over 10 tested relations
+               3.9e-06; tau there is flagged: DL tau lies outside its CI, one
+               estimate moves tau). [cov50 = 0.962; threshold: one-sided 50%-interval
+               p >= 0.025; a warning needs 10 or more rows and a Holm-adjusted p <
+               0.025 (shared forecast error included)]
+        [WARN] PBC_to_Int: reference intervals too wide (n 44; 50% coverage 0.93, 95%
+               coverage 0.98; p 8.4e-10, Holm-adjusted over 10 tested relations
+               8.4e-09; tau there is flagged: DL tau lies outside its CI, one
+               estimate moves tau). [cov50 = 0.932; threshold: one-sided 50%-interval
+               p >= 0.025; a warning needs 10 or more rows and a Holm-adjusted p <
+               0.025 (shared forecast error included)]
+        [NOTE] Att_to_Int: reference intervals too wide (n 47; 50% coverage 0.66, 95%
+               coverage 0.98; p 0.020, Holm-adjusted over 10 tested relations 0.138;
+               tau there is flagged: one estimate moves tau); a note, not a warning,
+               because the Holm-adjusted p is not below 0.025. [cov50 = 0.66;
+               threshold: one-sided 50%-interval p >= 0.025; a warning needs 10 or
+               more rows and a Holm-adjusted p < 0.025 (shared forecast error
+               included)]
+        [NOTE] Att_to_PBC: reference intervals too wide (n 12; 50% coverage 0.83, 95%
+               coverage 1.00; p 0.020, Holm-adjusted over 10 tested relations 0.138;
+               tau there is flagged: DL tau lies outside its CI, one estimate moves
+               tau); a note, not a warning, because the Holm-adjusted p is not below
+               0.025. [cov50 = 0.833; threshold: one-sided 50%-interval p >= 0.025; a
+               warning needs 10 or more rows and a Holm-adjusted p < 0.025 (shared
+               forecast error included)]
+        [NOTE] PBC_to_Beh: reference intervals too wide (n 34; 50% coverage 0.74, 95%
+               coverage 0.97; p 0.005, Holm-adjusted over 10 tested relations 0.037;
+               tau there is flagged: DL tau lies outside its CI, one estimate moves
+               tau); a note, not a warning, because the Holm-adjusted p is not below
+               0.025. [cov50 = 0.735; threshold: one-sided 50%-interval p >= 0.025; a
+               warning needs 10 or more rows and a Holm-adjusted p < 0.025 (shared
+               forecast error included)]
                Try: The reference forecaster is too cautious here, so tau is probably
                     inflated for this relation: check the heterogeneity flags and
                     compare with PM tau.
@@ -250,6 +279,24 @@
                interpreted on its own; skill, a difference, may still be.
                Try: Read the commitment calibration together with the reference
                     result, as the message states.
+        [NOTE] Att_to_Int: commitment intervals too narrow (n 48; 50% coverage 0.00,
+               95% coverage 0.48; p 0.003, Holm-adjusted over 10 tested relations
+               0.027); a note, not a warning, because the Holm-adjusted p is not
+               below 0.025. [cov95 = 0.479; threshold: joint 50%- and 95%-interval p
+               >= 0.025; a warning needs 10 or more rows and a Holm-adjusted p <
+               0.025 (shared forecast error included)]
+               Try: Commitment intervals are too narrow: the commitment is off-center
+                    or overconfident. Compare with founder_deviation; if
+                    overconfidence is the issue, state a larger commitment SD.
+        [NOTE] Int_to_Beh: reference intervals too narrow (n 45; 50% coverage 0.42,
+               95% coverage 0.84; p 0.010, Holm-adjusted over 10 tested relations
+               0.101); a note, not a warning, because the Holm-adjusted p is not
+               below 0.025. [cov95 = 0.844; threshold: joint 50%- and 95%-interval p
+               >= 0.025; a warning needs 10 or more rows and a Holm-adjusted p <
+               0.025 (shared forecast error included)]
+               Try: The reference forecaster is overconfident here, so tau is
+                    probably too small for this relation: check the tau estimator and
+                    dependence.
         [PASS] tails (reference)
       
       5. Exchangeability and comparability: FAIL

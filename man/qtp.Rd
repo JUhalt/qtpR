@@ -110,9 +110,8 @@ combines \code{delta_se} with the commitment's share of the between-study
 variance when it was copied from an estimate in the data (see
 \code{anchor_tau_share} in \code{\link[=qtp_founders]{qtp_founders()}}). The reference forecaster
 assigns the same variance to the same estimate, so neither forecaster
-is favored by how heterogeneity is counted. A blank \code{delta_se} is
-treated as 0 (an exact prediction) by the accuracy scores; the Bayes
-factor is then not computed.
+is favored by how heterogeneity is counted. A blank \code{delta_se} is an
+error for most commitments; see "Missing commitment uncertainty" below.
 
 The skill standard errors, clustered by source (see \code{\link[=qtp_aggregate]{qtp_aggregate()}}),
 are conditional on the commitments: exact for fixed theory values,
@@ -120,6 +119,51 @@ conditional for estimated benchmarks. For study-level data, where each
 review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{qtp_reviews()}};
 \code{\link[=qtp_progress]{qtp_progress()}} gives unconditional tests of estimated checkpoints.
 }
+\section{Missing commitment uncertainty}{
+
+Enter \code{delta_se = 0} for an exact prediction. A blank \code{delta_se} is
+read in one of two ways, by the commitment of the row:
+\itemize{
+\item \emph{A scored row whose commitment is neither theory-derived nor copied
+from an estimate in the data} (\code{anchor_type} other than
+\code{"theory_derived"}, and \code{anchor_tau_share} 0, for example an empirical
+benchmark from outside the data): \code{qtp()} stops with an error that
+names the rows. Before 2026-12-19 the blank was read as 0, so the
+commitment was scored as exact, with only a line among the issues.
+\item \emph{Every other row}: as before. A theory-derived commitment is scored as
+exact. A commitment copied from an estimate in the data keeps its
+share of \eqn{\tau^2}, and only the stated SE counts as 0. In both
+cases the issue line says so and no Bayes factor is computed. Rows
+without a commitment, or that are not scored, are never affected.
+}
+
+\strong{Evidence (test SCO-016).} A simulation whose decision rule was frozen
+before it ran scored simulated programs whose commitments had a true
+but unstated SD \emph{u}, once with the blank read as 0 and once with \code{u}
+stated. The test and its report are in the source repository, under
+\verb{studies/sim3-defaults/} (report section \code{SCO-016} in
+\verb{report/sections/}); every number below comes from there. In 48,000
+programs (6 or 12 relations over 6 periods, study-level sheets with
+commitments from outside the data, \code{holdout = "later"}), reading the
+blank as 0 changed the program's accuracy label in .061 of programs at
+\emph{u} = .05, .22 at \emph{u} = .10 and .42 at \emph{u} = .20 (all scenarios; .081,
+.28 and .52 when only empirical benchmarks were scored), against the
+register's limit of .02. The 95\% coverage in the scenarios that aim at
+.95 fell to about .93, .87 and .72. The sign of mean skill changed in
+fewer than .01 of programs. The run shows that the silent 0 distorts the
+scores; it does not choose between an error and a warning. The error
+was chosen so that an unstated uncertainty is never read as 0, as with
+the \code{tau} of \code{\link[=qtp_compare]{qtp_compare()}}.
+
+Not tested: commitments copied from an estimate in the data (the layout
+of the bundled TPB sheet), sheets in which some \code{delta_se} cells are
+stated and others blank, \emph{u} above .20, and the \code{\link[=qtp_reviews]{qtp_reviews()}} path.
+For these rows the former reading stays. Theory-derived commitments
+were among the simulated programs, and the silent 0 distorted their
+scores as well, but the test's rule was written for the other
+commitments and does not settle whether the error should cover them.
+}
+
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 fit <- suppressWarnings(qtp(tpb, commitment = "provided"))

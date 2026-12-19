@@ -85,13 +85,15 @@
 #'   set to 0; note.
 #' * `tau_sensitivity` and `tau_hindsight`: the fit rescored with
 #'   Paule-Mandel tau (in the fit's tau mode; relation mode for a supplied
-#'   tau), and with each scored row left out of its own relation's tau.
-#'   Warning when 95% coverage moves by more than `sens_coverage`, mean
-#'   skill by more than `sens_skill_se` cluster-robust SEs, or skill changes
-#'   sign. `tau_hindsight` is evaluated only for `tau = "relation"` fits: a
-#'   prequential tau never includes the scored row and a supplied tau is
-#'   informed by no row, so it is skipped there (the leave-one-out row of
-#'   `tau_sensitivity` is still reported, computed in relation mode).
+#'   tau), and with each scored row left out of its own relation's tau. Each
+#'   is a note that gives the 95% coverage, mean z^2 and mean skill of the
+#'   fit and of the rescored model; it never gives a warning, because no
+#'   threshold for "a large change" is warranted (see "The tau and coverage
+#'   rules and their evidence" below). `tau_hindsight` is evaluated
+#'   only for `tau = "relation"` fits: a prequential tau never includes the
+#'   scored row and a supplied tau is informed by no row, so it is skipped
+#'   there (the leave-one-out row of `tau_sensitivity` is still reported,
+#'   computed in relation mode).
 #'
 #' @section 3. Independence and dependence (`"dependence"`):
 #' For z, `covered_95`, `skill_crps` and `skill_log`, after centring each
@@ -153,13 +155,14 @@
 #'   `tail_min`) beyond one 95% predictive limit (warning), or at least 3
 #'   rows and `z3_ratio` times the expected number with \eqn{|z| > 3} (note).
 #' * `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`,
-#'   `ref_coverage_wide`: per relation with at least `cov_min_n` rows,
-#'   one-sided tests (level `cov_p`) of the 50% and 95% interval coverage;
-#'   warning with at least `cov_warn_n` rows, note otherwise. The count of
-#'   covered rows is binomial when no two rows share a forecast; otherwise
-#'   its null distribution under the shared-error model above is computed
-#'   exactly (Poisson-binomial given each shared error, integrated over it
-#'   by quadrature), without random numbers.
+#'   `ref_coverage_wide`: per group with at least `cov_min_n` rows, a joint
+#'   test of the coverage of the 50% and 95% predictive intervals ("too
+#'   narrow") and a one-sided test of the 50% interval ("too wide"), both at
+#'   level `cov_p` and under the shared-error null above, computed exactly
+#'   without random numbers. A finding is a warning only when the group has
+#'   at least `cov_warn_n` rows and its p-value, Holm-adjusted across the
+#'   tested groups, is below `cov_p`; otherwise it is a note. The rules are
+#'   defined in "The tau and coverage rules and their evidence" below.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
 #'   warning when at least `scale_share` of the rows put more than
@@ -229,13 +232,13 @@
 #' | `se_rounded_share`, `se_rel_err`, `se_hq_share` | .20, .25, .25 | se_rounding, hq_se_rounding |
 #' | `implied_n_min`, `implied_n_ratio` | 10, 2 | implied_n |
 #' | `tau_ratio`, `tau_min_k_ci`, `min_k_loo` | \[2/3, 3/2\], 3, 5 | tau checks |
-#' | `sens_coverage`, `sens_skill_se` | .05, 1 | tau_sensitivity, tau_hindsight |
+#' | `sens_coverage`, `sens_skill_se` | .05, 1 | no effect: tau_sensitivity and tau_hindsight are notes since 2026-12-19; kept so that existing code runs |
 #' | `deff_note`, `deff_warning` | 1.25, 2 | icc_z, icc_skill |
 #' | `df_note`, `df_warning`, `df_serious` | 30, 10, 4 | cluster_df |
 #' | `few_clusters` | 10 | few_clusters_relation |
 #' | `pit_warning`, `pit_serious` | .05, .01 | pit_commitment, pit_reference |
 #' | `tail_ratio`, `tail_min`, `z3_ratio` | 2, 5, 3 | tails |
-#' | `cov_p`, `cov_min_n`, `cov_warn_n` | .025, 5, 10 | coverage checks |
+#' | `cov_p`, `cov_min_n`, `cov_warn_n` | .025, 5, 10 | coverage checks (level of the joint test and of the Holm cap; groups tested; groups that can warn) |
 #' | `scale_mass`, `scale_share` | .05, .10 | scale_bounds |
 #' | `dev_warning`, `dev_serious` | 2, 3 | founder_deviation |
 #' | `trend_p`, `min_k_trend`, `min_k_trend_flag`, `min_k_pet`, `min_k_sign` | .05, 5, 10, 10, 4 | trend, pet, sign checks |
@@ -251,6 +254,130 @@
 #' forecast as exact, so for commitments with an uncertainty
 #' (`commitment_sd` > 0) it rejects far too often; it then gives at most a
 #' note. The commitment's location is tested by `founder_deviation`.
+#'
+#' @section The tau and coverage rules and their evidence:
+#' **The coverage rule.** A *group* is a relation (in a `qtp_reviews()` fit,
+#' a review x relation). Let \eqn{x_{50}} and \eqn{x_{95}} be the numbers
+#' of a group's n rows inside its 50% and 95% predictive intervals. Their
+#' joint null distribution is computed exactly under the model in which
+#' rows scored against one forecast (a commitment, or a reference forecast)
+#' share its error: given that shared error the rows are independent, and
+#' the result is integrated over it by quadrature on 281 nodes; with no
+#' shared error the counts are trinomial.
+#' * *Within a group (the joint test).* With the one-sided p-values
+#'   \eqn{p_{50}(a) = P(X_{50} \le a)} and \eqn{p_{95}(b) = P(X_{95} \le
+#'   b)}, every possible pair of counts is ordered by
+#'   \eqn{\min(p_{50}, p_{95})}, and `p_narrow` is the null probability of
+#'   the pairs whose minimum is at most the observed one. A group with at
+#'   least `cov_min_n` rows is "too narrow" when `p_narrow` < `cov_p`;
+#'   otherwise "too wide" when `p_wide50` = \eqn{P(X_{50} \ge x_{50})} <
+#'   `cov_p`. `p_narrow50` and `p_narrow95`, the two single tests, stay in
+#'   `x$coverage` as descriptions. (Before 2026-12-19, "too narrow"
+#'   compared the smaller of the two with `cov_p`, which exceeds the level.)
+#' * *Across groups (the cap).* Within each forecaster (the commitments, or
+#'   the reference) and each direction, the p-values of all tested groups
+#'   (those with at least `cov_min_n` rows) are adjusted by Holm's method
+#'   (`p_narrow_holm`, `p_wide_holm` in `x$coverage`). A verdict other than
+#'   "ok" is a warning when the group has at least `cov_warn_n` rows and its
+#'   Holm-adjusted p is below `cov_p`, and a note otherwise; the message
+#'   gives both p-values. Groups with 5 to 9 rows are in the Holm family
+#'   although they can give only notes.
+#'
+#' **The tau rule.** `tau_sensitivity` rescores the fit with Paule-Mandel
+#' tau, and `tau_hindsight` with each scored row left out of its own
+#' relation's tau. Both are always notes that give the 95% coverage, mean
+#' z^2 and mean skill of the fit and of the rescored model; no threshold
+#' decides them, and the thresholds `sens_coverage` and `sens_skill_se`
+#' have no effect.
+#'
+#' **Evidence.** Both rules were tested by simulations whose decision rules were frozen
+#' before they ran. The tests and their joint report are in the source
+#' repository, under `studies/sim3-defaults/` (report sections `CHB-016`
+#' and `CHA-044` in `report/sections/`); every number below comes from
+#' there. A *false warning* is a warning on data that follow the model the
+#' check assumes. The TPB numbers describe the bundled sheet before its
+#' relation labels were merged; a rerun on the release sheet is planned.
+#'
+#' **`tau_sensitivity` and `tau_hindsight` (test CHB-016).** Under a
+#' correctly specified normal random-effects model, the former rule (a
+#' warning when 95% coverage moved by more than .05, a mean skill by more
+#' than one CR2 SE of the fit's mean, or a mean skill changed sign) warned
+#' in .333 (Paule-Mandel) and .172 (leave-one-out) of 4,000 simulated
+#' programs with the layout of the TPB sheet, and in .904 and .476 of
+#' programs in a regular layout with two very precise rows per relation.
+#' Thresholds set at the 95th and at the 98.33rd percentiles of the
+#' simulated null distributions kept the false-warning rate at or below
+#' .075 in some layouts but not in all: the stricter set warned in .676
+#' (Paule-Mandel) and .109 (leave-one-out) of the programs in that last
+#' layout. No threshold of the tested form is therefore warranted, and both
+#' checks give their figures as a note. Part of the change is real where the
+#' fit's DL tau is noisy: in the TPB layout the fit's mean z^2 was 1.12, and
+#' 1.85 in the layout with precise rows, against 1.0 with the true tau.
+#' Scope: `qtp()` fits with DL tau, `commitment = "provided"`,
+#' `holdout = "source"` and `reference = "cumulative"`, with 139 to 324
+#' scored rows. Not tested: misspecified models (skewed or heavy-tailed
+#' effects, misreported SEs), supplied tau, fewer scored rows, and other
+#' statistics, such as a paired cluster bootstrap of the change. Prequential
+#' fits were simulated but did not decide.
+#'
+#' **Coverage (test CHA-044).** Exact computation under the check's own
+#' null with known loadings: groups of 5 to 100 rows, a share of shared
+#' variance r^2 (`shared_r2` in `x$coverage`) of 0, .25, .50, .64 or .80,
+#' and the two layouts of the TPB fit.
+#' * Within a group. The largest null probability of "too narrow" under the
+#'   joint test is .024991, and of "too wide" .024997 (bound `cov_p` = .025).
+#'   The former rule reached .0449 (83 independent rows) and exceeded .025
+#'   in 316 of 482 cases.
+#' * Across groups. Without an adjustment, the probability that a program
+#'   gets at least one false warning in a direction reached .716 (50 groups
+#'   of 100 rows). Under the cap its exact upper bound is at most .0247 in
+#'   the 276 layouts and scenarios computed.
+#' * Cost. The cap removes correct warnings too. With 2 of the 10 tested
+#'   relations of the TPB commitment layout 40% too narrow, the probability
+#'   that such a relation gets a warning falls from .195 to .043 (simulated;
+#'   Monte Carlo SE at most .0012), and in the TPB reference layout from
+#'   .699 to .573 (at most .0014). Over the 77 layouts in which the uncapped rule can warn,
+#'   the mean share of groups with 10 or more rows that can reach a narrow
+#'   warning at all falls from 1.00 to .88, and for a wide warning from .95
+#'   to .77.
+#' * Where the cap cannot warn. With m tested groups, Holm's method rejects
+#'   nothing unless some group has a p-value below `cov_p`/m. The smallest
+#'   `p_wide50` a group can reach is the null probability that all its rows
+#'   lie inside the 50% interval (\eqn{.5^n} for n independent rows); the
+#'   smallest `p_narrow` is about the null probability that no row lies
+#'   inside the 95% interval (\eqn{.05^n} for independent rows, and far
+#'   larger when the rows share a forecast's error). When no tested group
+#'   can get below `cov_p`/m in a direction, no data can produce a warning
+#'   in that direction: the check is *blind* there and gives at most notes.
+#'   Blindness comes with many groups, few rows per group, or a high r^2.
+#'   18 of the 92 layouts computed are blind (W: in the "too wide"
+#'   direction; N: "too narrow"). In each, every group has n rows and one
+#'   forecast, and every row has the same r^2; "TPB sizes" draws the group
+#'   sizes from those of the TPB fit (9 to 45 rows).
+#'
+#'   | Rows per group | r^2 | Tested groups | Blind |
+#'   |---|---|---|---|
+#'   | 10 | 0 | 50 | W |
+#'   | 10 | .25 | 20, 50 | W |
+#'   | 10 | .50 | 5, 20, 50 | W |
+#'   | 10 | .64 | 5, 20 | W |
+#'   | 10 | .64 | 50 | N, W |
+#'   | 10 | .80 | 20, 50 | N |
+#'   | 20 | .80 | 5 | W |
+#'   | 20 | .80 | 20, 50 | N, W |
+#'   | 50, 100 | .80 | 50 | N |
+#'   | TPB sizes | .80 | 20, 50 | N |
+#'
+#'   The two TPB layouts themselves (10 tested groups) are not blind.
+#' * Scope. Known loadings only: for programs with a fitted tau, in which
+#'   the loadings and z depend on the estimate, neither rule was tested.
+#'   Groups are independent in the computation (Holm's bound does not need
+#'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
+#'   of the four coverage checks is its own family, so the probability of
+#'   any false coverage warning in a program is bounded by 4 x `cov_p`, not
+#'   `cov_p` (derived from Holm's bound; the run did not compute it).
+#'   Notes are not controlled. Groups larger than 100 rows, miscalibration other than a misstated SD, and a Holm family of the
+#'   groups with `cov_warn_n` or more rows were not computed.
 #'
 #' @section Reproducibility:
 #' Only the one-row-per-source draws and the simulated null samples of the
@@ -655,7 +782,8 @@ check_founder_keys_fit <- function(d, s, later) {
     rows <- s$relation == k$relation & s$delta == k$delta & s$anchor_id %in% k$anchor_id
     e <- d[later(k), , drop = FALSE]
     list(relation = k$relation, anchor = k$anchor_id, anchor_type = k$anchor_type, delta = k$delta,
-         delta_se = s$delta_se[rows][1L], estimate = e$estimate, se = e$se, label = k$relation)
+         delta_se = s$delta_se[rows][1L], anchor_tau_share = s$anchor_tau_share[rows][1L],
+         rows = s$.row[rows], estimate = e$estimate, se = e$se, label = k$relation)
   })
 }
 
@@ -1084,9 +1212,126 @@ chk_count_dist <- function(q, r, g) {
   out
 }
 
+# Joint null distribution of (X50, X95), the numbers of a group's rows with
+# |z| <= qnorm(.75) and with |z| <= qnorm(.975), under the shared-error null:
+# P[a + 1, b + 1] = P(X50 = a, X95 = b), zero for a > b. Given its forecast's
+# shared error c, each row falls inside the 50% interval, between the two
+# limits, or outside the 95% interval; within a forecast group the cell counts
+# are built row by row on the 281 nodes of chk_count_dist() (in closed form
+# when the group's loadings are equal) and integrated over c, and groups are
+# convolved. Rows with loading 0 are trinomial. This is
+# the distribution of the joint test that the frozen test CHA-044 measured
+# (studies/sim3-defaults/CHA-044/run.R, joint_pmf(), on the package's nodes).
+chk_joint_dist <- function(r, g) {
+  q50 <- stats::qnorm(.75)
+  q95 <- stats::qnorm(.975)
+  n <- length(r)
+  if (all(r == 0)) {
+    p95 <- 2 * stats::pnorm(q95) - 1
+    p50 <- 2 * stats::pnorm(q50) - 1
+    P <- outer(0:n, 0:n, function(a, b) ifelse(a <= b, stats::dbinom(b, n, p95) *
+                                                 stats::dbinom(a, b, p50 / p95), 0))
+    return(P)
+  }
+  node <- seq(-7, 7, length.out = 281L)
+  w <- stats::dnorm(node)
+  w <- w / sum(w)
+  # One forecast group of m rows, in (a, m) coordinates: a rows inside the
+  # 50% interval, m between the limits.
+  block <- function(rr) {
+    m <- length(rr)
+    # Equal loadings: the closed-form trinomial mixture of run.R's
+    # block_homog(), which gives the same values in time and memory of
+    # order m^2 rather than m^3.
+    if (all(rr == rr[1L])) return(chk_joint_block_equal(m, rr[1L], q50, q95, node, w))
+    A <- array(0, c(length(node), m + 1L, m + 1L))
+    A[, 1L, 1L] <- 1
+    for (j in seq_len(m)) {
+      own <- max(sqrt(1 - rr[j]^2), 1e-12)
+      u <- rr[j] * node
+      p1 <- stats::pnorm((q50 + u) / own) - stats::pnorm((-q50 + u) / own)
+      p3 <- stats::pnorm((-q95 + u) / own) + stats::pnorm(-(q95 + u) / own)
+      p2 <- (stats::pnorm((q95 + u) / own) - stats::pnorm((q50 + u) / own)) +
+        (stats::pnorm((-q50 + u) / own) - stats::pnorm((-q95 + u) / own))
+      B <- A * p3
+      old <- A[, 1:j, 1:j, drop = FALSE]
+      B[, 2:(j + 1L), 1:j] <- B[, 2:(j + 1L), 1:j, drop = FALSE] + old * p1
+      B[, 1:j, 2:(j + 1L)] <- B[, 1:j, 2:(j + 1L), drop = FALSE] + old * p2
+      A <- B
+    }
+    matrix(colSums(A * w, dims = 1L), m + 1L, m + 1L)
+  }
+  conv <- function(P1, P2) {
+    n1 <- nrow(P1)
+    n2 <- nrow(P2)
+    out <- matrix(0, n1 + n2 - 1L, n1 + n2 - 1L)
+    nz <- which(P2 != 0, arr.ind = TRUE)
+    for (i in seq_len(nrow(nz))) {
+      ra <- nz[i, 1L] - 1L + seq_len(n1)
+      rm <- nz[i, 2L] - 1L + seq_len(n1)
+      out[ra, rm] <- out[ra, rm] + P2[nz[i, 1L], nz[i, 2L]] * P1
+    }
+    out
+  }
+  out <- matrix(1, 1L, 1L)
+  for (k in unique(g)) out <- conv(block(r[g == k]), out)
+  a <- rep.int(0:n, (n + 1L):1L)
+  mm <- sequence((n + 1L):1L) - 1L
+  P <- matrix(0, n + 1L, n + 1L)
+  P[cbind(a + 1L, a + mm + 1L)] <- out[cbind(a + 1L, mm + 1L)]
+  P
+}
+
+# One forecast group of m rows with the same loading r, in (a, m)
+# coordinates: given the shared error c the cell counts are trinomial, and
+# the trinomial probabilities are integrated over c on the nodes. This is
+# block_homog() of studies/sim3-defaults/CHA-044/run.R.
+chk_joint_block_equal <- function(m, r, q50, q95, node, w) {
+  if (r == 0) {
+    node <- 0
+    w <- 1
+  }
+  own <- max(sqrt(1 - r^2), 1e-12)
+  u <- r * node
+  p1 <- stats::pnorm((q50 + u) / own) - stats::pnorm((-q50 + u) / own)
+  p2 <- (stats::pnorm((q95 + u) / own) - stats::pnorm((q50 + u) / own)) +
+    (stats::pnorm((-q50 + u) / own) - stats::pnorm((-q95 + u) / own))
+  p3 <- stats::pnorm((-q95 + u) / own) + stats::pnorm(-(q95 + u) / own)
+  a <- rep.int(0:m, (m + 1L):1L)
+  mm <- sequence((m + 1L):1L) - 1L
+  o <- m - a - mm
+  lc <- lgamma(m + 1) - lgamma(a + 1) - lgamma(mm + 1) - lgamma(o + 1)
+  l1 <- log(pmax(p1, 1e-300))
+  l2 <- log(pmax(p2, 1e-300))
+  l3 <- log(pmax(p3, 1e-300))
+  out <- numeric(length(a))
+  for (ch in split(seq_along(node), ceiling(seq_along(node) / 128)))
+    out <- out + as.vector(exp(lc + outer(a, l1[ch]) + outer(mm, l2[ch]) + outer(o, l3[ch])) %*% w[ch])
+  P <- matrix(0, m + 1L, m + 1L)
+  P[cbind(a + 1L, mm + 1L)] <- out
+  P
+}
+
+# p-value of the joint test of "too narrow" (procedure J of the frozen test
+# CHA-044): with the one-sided p-values p50(a) = P(X50 <= a) and
+# p95(b) = P(X95 <= b) of every count, each possible count pair (a <= b) is
+# ordered by min(p50(a), p95(b)), and the p-value of the observed pair is the
+# null probability of the pairs whose minimum is at most the observed one
+# (P0 is chk_joint_dist(); minima are compared to 12 significant digits, so
+# ties count).
+chk_joint_p <- function(P0, pn50, pn95, x50, x95) {
+  n <- length(pn50) - 1L
+  valid <- outer(0:n, 0:n, "<=")
+  key <- signif(outer(pn50, pn95, pmin)[valid], 12)
+  obs <- signif(min(pn50[x50 + 1L], pn95[x95 + 1L]), 12)
+  min(1, sum(P0[valid][key <= obs]))
+}
+
 # Per-group coverage of the 50% and 95% central predictive intervals, with
 # one-sided tests: binomial when no two rows of the group share a forecast,
-# otherwise under the shared-error null (chk_count_dist()).
+# otherwise under the shared-error null (chk_count_dist()). p_narrow is the
+# joint test of both counts (chk_joint_p()); p_narrow50 and p_narrow95 are
+# the two single tests, kept as descriptions.
 chk_coverage <- function(z, group, label, sd = NULL, shared_sd = NULL, shared = NULL) {
   ok <- !is.na(z)
   if (!any(ok)) return(NULL)
@@ -1100,25 +1345,55 @@ chk_coverage <- function(z, group, label, sd = NULL, shared_sd = NULL, shared = 
     x95 <- sum(abs(z[i]) <= q95)
     r <- if (is.null(shared_sd)) numeric(n) else chk_loading(sd[i], shared_sd[i], shared[i])
     if (all(r == 0)) {
-      p <- c(stats::pbinom(x50, n, .5), stats::pbinom(x50 - 1, n, .5, lower.tail = FALSE),
-             stats::pbinom(x95, n, .95))
+      pn50 <- stats::pbinom(0:n, n, .5)
+      pn95 <- stats::pbinom(0:n, n, .95)
+      p <- c(pn50[x50 + 1L], stats::pbinom(x50 - 1, n, .5, lower.tail = FALSE), pn95[x95 + 1L])
+      P0 <- chk_joint_dist(r, seq_len(n))
     } else {
       g <- match(shared[i], unique(shared[i]))
       d50 <- chk_count_dist(q50, r, g)
       d95 <- chk_count_dist(q95, r, g)
-      p <- pmin(1, c(sum(d50[seq_len(x50 + 1L)]), sum(d50[(x50 + 1L):(n + 1L)]),
-                     sum(d95[seq_len(x95 + 1L)])))
+      pn50 <- pmin(1, vapply(0:n, function(x) sum(d50[seq_len(x + 1L)]), 0))
+      pn95 <- pmin(1, vapply(0:n, function(x) sum(d95[seq_len(x + 1L)]), 0))
+      p <- c(pn50[x50 + 1L], min(1, sum(d50[(x50 + 1L):(n + 1L)])), pn95[x95 + 1L])
+      P0 <- chk_joint_dist(r, g)
     }
     data.frame(forecaster = label, group = gg, n = n, cov50 = x50 / n, cov95 = x95 / n,
                mean_z = mean(z[i]), mean_z2 = mean(z[i]^2), shared_r2 = mean(r^2),
-               p_narrow50 = p[1L], p_wide50 = p[2L], p_narrow95 = p[3L], stringsAsFactors = FALSE)
+               p_narrow50 = p[1L], p_wide50 = p[2L], p_narrow95 = p[3L],
+               p_narrow = chk_joint_p(P0, pn50, pn95, x50, x95), stringsAsFactors = FALSE)
   })
   do.call(rbind, out)
 }
 
+# The verdict of qtp_check() before 2026-12-19 (the default D of the
+# frozen test CHA-044). Kept for the frozen scripts under studies/, which
+# call it; qtp_check() uses chk_verdict_joint().
 chk_verdict <- function(cv, cov_p) {
   ifelse(pmin(cv$p_narrow50, cv$p_narrow95) < cov_p, "too narrow",
          ifelse(cv$p_wide50 < cov_p, "too wide", "ok"))
+}
+
+# The verdict of one group: "too narrow" when the joint test's p_narrow is
+# below cov_p, else "too wide" when p_wide50 is below cov_p, else "ok"
+# (procedure J of the frozen test CHA-044).
+chk_verdict_joint <- function(cv, cov_p) {
+  ifelse(cv$p_narrow < cov_p, "too narrow", ifelse(cv$p_wide50 < cov_p, "too wide", "ok"))
+}
+
+# Holm-adjusted p-values within each forecaster over its tested groups
+# (n >= cov_min_n), one family per direction: the cap of the frozen test
+# CHA-044 (H1). Untested groups get NA.
+chk_coverage_holm <- function(cv, cov_min_n) {
+  cv$p_narrow_holm <- NA_real_
+  cv$p_wide_holm <- NA_real_
+  for (f in unique(cv$forecaster)) {
+    i <- which(cv$forecaster == f & cv$n >= cov_min_n)
+    if (!length(i)) next
+    cv$p_narrow_holm[i] <- stats::p.adjust(cv$p_narrow[i], method = "holm")
+    cv$p_wide_holm[i] <- stats::p.adjust(cv$p_wide50[i], method = "holm")
+  }
+  cv
 }
 
 chk_mass_outside <- function(mu, sd, lo = -1, hi = 1)
@@ -1347,6 +1622,13 @@ check_effect_type_table <- function(rows, col) {
 }
 
 check_founder_table <- function(keys, aux) {
+  # A blank delta_se of a commitment that is neither theory-derived nor
+  # copied from the data (anchor_tau_share 0) is not read as 0, as in qtp().
+  # Review fits carry no anchor_tau_share and keep the former reading.
+  blank <- vapply(keys, function(k) !is.na(k$delta) && is.na(k$delta_se) &&
+                    !identical(k$anchor_type, "theory_derived") &&
+                    isTRUE(k$anchor_tau_share == 0), logical(1))
+  if (any(blank)) stop_blank_commitment_se(sort(unique(unlist(lapply(keys[blank], `[[`, "rows")))))
   out <- lapply(keys, function(k) {
     ok <- !is.na(k$estimate) & !is.na(k$se)
     y <- k$estimate[ok]
@@ -1746,8 +2028,6 @@ check_run <- function(cf, opt) {
       sens <- check_tau_sensitivity(cf)
       out$tau_sensitivity <- sens
       base <- sens[1L, ]
-      se_c <- chk_cr2(sk$skill_crps, sk$.cluster)[["se_cr2"]]
-      se_l <- chk_cr2(sk$skill_log, sk$.cluster)[["se_cr2"]]
       mode_note <- if (cf$mode == "supplied") " in relation mode (the fit's tau was supplied)" else
         if (cf$mode == "prequential") " (prequential: from strictly earlier years)" else ""
       nfb <- attr(sens, "loo_fallback")
@@ -1759,20 +2039,20 @@ check_run <- function(cf, opt) {
         skip(A, "tau_hindsight", paste0("Leave-one-out tau: ", if (cf$mode == "prequential")
           sprintf("the fit's prequential tau never includes the scored row (it uses strictly earlier years); the LOO_%s row of x$tau_sensitivity is a relation-mode (hindsight) comparison.", method) else
             "the fit's tau was supplied, so no row informs it."))
+      # Always a note with the figures: no threshold for these changes is
+      # warranted (frozen test CHB-016: the former triggers warned on correct
+      # models in .33 and .17 of programs in the TPB layout, and no tested
+      # replacement held in every layout). sens_coverage and sens_skill_se
+      # have no effect.
       for (m in c("PM", if (cf$mode == "relation") paste0("LOO_", method))) {
         x <- sens[sens$model == m, ]
-        trig <- c(abs(x$coverage_95 - base$coverage_95) > th$sens_coverage,
-                  abs(x$skill_crps - base$skill_crps) > th$sens_skill_se * se_c,
-                  abs(x$skill_log - base$skill_log) > th$sens_skill_se * se_l,
-                  sign(x$skill_crps) != sign(base$skill_crps), sign(x$skill_log) != sign(base$skill_log))
         lab <- if (m == "PM") paste0("Paule-Mandel tau", mode_note) else
           sprintf("leave-one-out tau (each scored row left out of its own tau%s)",
                   if (nfb > 0) sprintf("; %d row(s) without two other estimates use the median tau", nfb) else "")
         flag(A, if (m == "PM") "tau_sensitivity" else "tau_hindsight", "program", NA, "coverage_95",
-             x$coverage_95, sprintf("|change| <= %s in coverage, <= %s SE in skill, no sign change",
-                                    th$sens_coverage, th$sens_skill_se),
-             if (any(trig %in% TRUE)) "warning" else "ok",
-             sprintf("With %s: 95%% coverage %.3f (fit %.3f), mean z^2 %.2f (%.2f), skill_crps %s (%s), skill_log %s (%s).",
+             x$coverage_95, "descriptive: no threshold is warranted",
+             "note",
+             sprintf("With %s: 95%% coverage %.3f (fit %.3f), mean z^2 %.2f (%.2f), skill_crps %s (%s), skill_log %s (%s). Descriptive: no threshold for a change is warranted (see ?qtp_check).",
                      lab, x$coverage_95, base$coverage_95, x$mean_z2, base$mean_z2,
                      chk_f(x$skill_crps, 4), chk_f(base$skill_crps, 4), chk_f(x$skill_log),
                      chk_f(base$skill_log)))
@@ -1918,7 +2198,8 @@ check_run <- function(cf, opt) {
                 if (nrow(sk)) chk_coverage(sk$.ref_z, sk$.group, "reference", sk$.ref_sd, sk$ref_delta_se,
                                            sk_shared))
     if (!is.null(cv)) {
-      cv$verdict <- ifelse(cv$n >= th$cov_min_n, chk_verdict(cv, th$cov_p), NA_character_)
+      cv$verdict <- ifelse(cv$n >= th$cov_min_n, chk_verdict_joint(cv, th$cov_p), NA_character_)
+      cv <- chk_coverage_holm(cv, th$cov_min_n)
       rownames(cv) <- NULL
     }
     out$coverage <- cv
@@ -1936,6 +2217,7 @@ check_run <- function(cf, opt) {
         next
       }
       x <- if (is.null(cv)) NULL else cv[cv$forecaster == f & cv$verdict %in% v, , drop = FALSE]
+      m_tested <- if (is.null(cv)) 0L else sum(cv$forecaster == f & cv$n >= th$cov_min_n)
       for (i in seq_len(NROW(x))) {
         g <- x$group[i]
         rel <- if (cf$class == "qtp_fit") g else sub("^\\S+ ", "", g)
@@ -1945,13 +2227,21 @@ check_run <- function(cf, opt) {
                    if (rel %in% flagged_tau$influential) "one estimate moves tau")
           if (length(why)) extra <- paste0("; tau there is flagged: ", paste(why, collapse = ", "))
         }
+        p <- if (v == "too wide") x$p_wide50[i] else x$p_narrow[i]
+        ph <- if (v == "too wide") x$p_wide_holm[i] else x$p_narrow_holm[i]
+        capped <- x$n[i] >= th$cov_warn_n && !(ph < th$cov_p)
         flag(A, chk, scope, g, if (v == "too wide") "cov50" else "cov95",
              if (v == "too wide") x$cov50[i] else x$cov95[i],
-             sprintf("one-sided p >= %s (50%% and 95%% intervals; shared forecast error included)", th$cov_p),
-             if (x$n[i] >= th$cov_warn_n) "warning" else "note",
-             sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f%s).", g,
-                     if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
-                     x$cov95[i], extra))
+             sprintf("%s p >= %s; a warning needs %d or more rows and a Holm-adjusted p < %s (shared forecast error included)",
+                     if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval",
+                     th$cov_p, th$cov_warn_n, th$cov_p),
+             if (x$n[i] >= th$cov_warn_n && !capped) "warning" else "note",
+             sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f; p %s, Holm-adjusted over %d tested %s %s%s)%s.",
+                     g, if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
+                     x$cov95[i], chk_pf(p), m_tested, if (m_tested == 1L) w$group else w$groups,
+                     chk_pf(ph), extra,
+                     if (capped) sprintf("; a note, not a warning, because the Holm-adjusted p is not below %s",
+                                         th$cov_p) else ""))
       }
       if (!NROW(x))
         flag(A, chk, "program", NA, "groups", 0, "0", "ok",

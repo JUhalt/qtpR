@@ -231,6 +231,87 @@ test_that("tau fallbacks, blank delta_se and missing commitments are reported", 
   expect_warning(qtp(d, commitment = "provided", tau = .05), "2 row\\(s\\) have no commitment")
 })
 
+test_that("a blank delta_se stops qtp() for commitments neither theory-derived nor copied from the data", {
+  # Rows 1-2: retrodictions (not scored); rows 3-6 scored against an external benchmark.
+  d <- data.frame(source_id = paste0("S", 1:6), relation = "r", year = c(2005, 2006, 2011:2014),
+                  estimate = c(.30, .28, .25, .32, .27, .35), se = .05, delta = .30,
+                  delta_se = NA_real_, anchor_type = "historical", anchor_id = "external",
+                  anchor_year = 2010)
+  expect_error(qtp(d, commitment = "provided", tau = .05),
+               "4 scored row\\(s\\) have a blank delta_se.*row\\(s\\) 3, 4, 5, 6\\. ")
+  expect_error(qtp(d, commitment = "provided", tau = .05), "enter delta_se = 0", fixed = TRUE)
+  d$delta_se[c(3, 5, 6)] <- .02
+  expect_error(qtp(d, commitment = "provided", tau = .05), "1 scored row\\(s\\).*row\\(s\\) 4\\. ")
+  # The same holds for an unspecified anchor type and for prospective benchmarks.
+  u <- d
+  u$anchor_type <- NA
+  expect_error(qtp(u, commitment = "provided", tau = .05), "row\\(s\\) 4\\. ")
+  u$anchor_type <- "prospective_empirical"
+  expect_error(qtp(u, commitment = "provided", tau = .05), "row\\(s\\) 4\\. ")
+  # A stated 0 is accepted and scored as an exact value; blanks on rows that
+  # are not scored (rows 1-2) are not caught.
+  d$delta_se[4] <- 0
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = .05))
+  expect_identical(which(fit$rows$included), 3:6)
+  expect_equal(fit$rows$commitment_sd[3:6], c(.02, 0, .02, .02))
+  expect_equal(fit$rows$pred_sd[4], sqrt(.05^2 + .05^2))
+  # Rows without a commitment are not caught, whatever their delta_se.
+  e <- d
+  e$delta[1:2] <- NA
+  expect_warning(qtp(e, commitment = "provided", tau = .05), "2 row\\(s\\) have no commitment")
+})
+
+test_that("theory-derived and copied commitments with a blank delta_se are scored as before", {
+  d <- data.frame(source_id = paste0("S", 1:5), relation = "r", year = 2011:2015,
+                  estimate = c(.30, .25, .32, .27, .35), se = .05, delta = .30,
+                  delta_se = NA_real_, anchor_type = "theory_derived", anchor_id = "external",
+                  anchor_year = 2010)
+  zero <- transform(d, delta_se = 0)
+  expect_warning(theory <- qtp(d, commitment = "provided", tau = .05), "blank delta_se")
+  exact <- suppressWarnings(qtp(zero, commitment = "provided", tau = .05))
+  cols <- c("commitment_sd", "pred_sd", "z", "log_score", "crps", "skill_log", "skill_crps")
+  expect_identical(theory$rows[cols], exact$rows[cols])
+  # A theory-derived commitment without anchor_id is external, and is also scored.
+  expect_warning(qtp(transform(d, anchor_id = NA), commitment = "provided", tau = .05), "blank delta_se")
+  # A commitment copied from a source in the data keeps its share of tau.
+  copied <- transform(d, anchor_type = "historical", anchor_id = "S1", anchor_year = 2011)
+  expect_warning(fit <- qtp(copied, commitment = "provided", tau = .05), "blank delta_se")
+  s <- fit$rows[fit$rows$included, ]
+  expect_equal(s$anchor_tau_share, rep(1, 4))
+  expect_equal(s$commitment_sd, rep(.05, 4))
+  # The issue line describes both readings, not only "exact".
+  expect_match(fit$issues, "copied from an estimate in the data keeps its share of tau", all = FALSE)
+  expect_false(any(grepl("treat their commitments as exact", fit$issues, fixed = TRUE)))
+})
+
+test_that("the rescoring and the founder table of qtp_check() follow the same rule", {
+  d <- data.frame(source_id = paste0("S", 1:5), relation = "r", year = 2011:2015,
+                  estimate = c(.30, .25, .32, .27, .35), se = .05, delta = .30,
+                  delta_se = .02, anchor_type = "historical", anchor_id = "external",
+                  anchor_year = 2010)
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = .05))
+  rows <- fit$rows
+  rows$delta_se[c(2, 4)] <- NA
+  expect_error(score_rows(rows, rows$tau, rows$tau_source, evidence_rows(rows)),
+               "2 scored row\\(s\\).*row\\(s\\) 2, 4\\. ")
+  rows$delta_se[c(2, 4)] <- 0
+  expect_silent(score_rows(rows, rows$tau, rows$tau_source, evidence_rows(rows)))
+  key <- list(relation = "r", anchor = "external", anchor_type = "historical", delta = .3,
+              delta_se = NA, anchor_tau_share = 0, rows = c(1, 2, 3), estimate = c(.1, .3, .5),
+              se = rep(.1, 3), label = "r")
+  expect_error(check_founder_table(list(key), "PM"), "row\\(s\\) 1, 2, 3\\. ")
+  key$delta_se <- 0
+  expect_s3_class(check_founder_table(list(key), "PM"), "data.frame")
+  key$delta_se <- NA
+  for (k in list(replace(key, "anchor_type", "theory_derived"), replace(key, "anchor_tau_share", 1)))
+    expect_equal(check_founder_table(list(k), "PM")$dev_z,
+                 check_founder_table(list(replace(k, "delta_se", 0)), "PM")$dev_z)
+  # A doctored fit is stopped by qtp_check() too.
+  bad <- fit
+  bad$rows$delta_se[3] <- NA
+  expect_error(qtp_check(bad, B = 0), "row\\(s\\) 3\\. ")
+})
+
 test_that("supplied tau accepts tapply and qtp_tau output and names missing relations", {
   set.seed(1)
   sim <- qtp_simulate()

@@ -163,7 +163,7 @@ How this follows Witte (2025):
 
 `holdout = "source"` (default) scores only rows from other sources that do not predate the commitment. `"later"` also drops rows from the commitment's own year. `"none"` scores everything, including founders against themselves. Rows without a commitment are never scored.
 
-Leave `delta_se` blank only for exact predictions; the accuracy scores then treat the commitment as a point value. For an empirical commitment from outside the data, record its full uncertainty in `delta_se`, including between-study heterogeneity if it is a single study's estimate.
+Enter `delta_se = 0` for an exact prediction. For an empirical commitment from outside the data, record its full uncertainty in `delta_se`, including between-study heterogeneity if it is a single study's estimate. A blank `delta_se` on a scored row whose commitment is neither theory-derived nor copied from an estimate in the data is an error: `qtp()` stops and names the rows, because a simulation showed that reading such a blank as 0 changes the results (see "Missing commitment uncertainty" in `?qtp`). A blank on a theory-derived commitment is still scored as exact, and a blank on a commitment copied from the data still keeps its share of `τ²`; `qtp()` lists both among its issues.
 
 ## Choosing a starting point
 
@@ -369,6 +369,8 @@ The later reviews forecast new-method samples better, and old-method samples no 
 | A published value far from the recomputation from its members (`discrepancy` in `qtp_diagnostics()`, the analysis part of `qtp_decompose()`) | Corrections or the metric |
 | Early reviews overpredict large or registered samples | Publication practice (a formal small-study reference is planned) |
 
+Publication practice can also produce a rejection of the stable-effect test. When the mean effect over conducted studies is stable, but studies that are not significant in the expected direction are published less often and sample sizes grow, the test can detect change in the published literature rather than in the true effect. In a simulation with a true mean of .30, a publication probability of .2 for such studies, and sample sizes growing 5% a year (SEs drawn from .072–.216 in 2000 and from .035–.104 in 2030), `p_stable_crps` rejected in .085 of review pairs at a nominal .05, above the limit of .075. With a probability of .5, with constant sample sizes, or with smaller SEs late rather than larger SEs early, it stayed below .075, although three single tests of a review against the reference reached .077 to .081 in two other conditions (test SIM-012 in `studies/sim3-defaults/`; limitation 10 of `?qtp_progress` gives the rates and the scope). A bias-adjusted reference is planned ([issue #12](https://github.com/JUhalt/qtpR/issues/12)), but the rates that exceeded do not use a reference, so the simulation gives no evidence that it would remove them.
+
 **Knowledge progress and theory progress.** Reviews summarize what the evidence says; a theory commits to values of its own. Enter a dated theory value as a reviews-sheet row with `kind = "theory"` and its stated uncertainty in `se` (0 for an exact value). It has no members, the samples published before it are retrodictions, and its pairs are kept apart from the chain of reviews:
 
 ```r
@@ -472,15 +474,15 @@ chk
 ```
 
 ```text
-42 checks: 0 FAIL, 7 WARN, 5 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
+42 checks: 0 FAIL, 5 WARN, 7 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
   WARN  3. Independence and dependence (5 checks)
         warn: icc_z; note: few_clusters_relation
   WARN  4. Normality, calibration and scale (9 checks)
-        warn: pit_commitment, pit_reference, coverage_narrow, ref_coverage_narrow; note:
-          pit_interpretation
+        warn: pit_commitment, pit_reference; note: pit_interpretation, coverage_narrow,
+          ref_coverage_narrow
   WARN  5. Exchangeability and comparability (8 checks)
         warn: trend, published_vs_recomputed; note: effect_type
   NOTE  6. Influence (5 checks)
@@ -511,7 +513,7 @@ The checks:
 In the TPB example calibration is the weak point, in two ways:
 
 - **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is about .01, which is the FAIL threshold, so the verdict is borderline: WARN at `B = 200, seed = 1` (median p .011; the block above shows the verdict) and FAIL in 4 of 9 runs with `B` = 100, 200 or 500 and seeds 1 to 3. Read it as a calibration problem either way.
-- **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should.
+- **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. Across the eight review groups this is not strong enough for a warning (Holm-adjusted p .16), so the coverage check gives notes.
 
 The reference meta-analysis fits worse still (median p < .001; its check is a model check, so its verdict stops at WARN), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
 
@@ -531,7 +533,7 @@ qtp_diagnostics(my_fit)
 |---|---|
 | `source_id`, `relation`, `year` | Stable study or meta-analysis ID, relationship tested, publication year (required) |
 | `estimate`, `se` | Effect and positive sampling standard error on one scale (required) |
-| `delta`, `delta_se` | Commitment and its uncertainty (for `commitment = "provided"`; leave `delta_se` blank only for exact predictions) |
+| `delta`, `delta_se` | Commitment and its uncertainty (for `commitment = "provided"`; enter `delta_se = 0` for exact predictions; a blank is an error for commitments that are neither theory-derived nor copied from the data) |
 | `anchor_type`, `anchor_id`, `anchor_year` | Origin, source and year of the commitment |
 | `theory_version`, `anchor_rationale` | Version of the theory and how the value was chosen. `qtp_aggregate(fit, by = "theory_version")` summarizes by version |
 | `primary_studies`, `metric` | Semicolon-separated primary-study IDs (for overlap checks) and effect metric |
@@ -540,7 +542,7 @@ Column names can be mapped: `qtp(d, commitment = "provided", effect = "r", se = 
 
 ## Theory revisions
 
-**Revisions.** `qtp_compare()` scores a predecessor and a revised commitment on the same observations, which should be collected after both were fixed. `summary()` averages the gains with clustered standard errors:
+**Revisions.** `qtp_compare()` scores a predecessor and a revised commitment on the same observations, which should be collected after both were fixed. `summary()` averages the gains with clustered standard errors. `tau` has no default: estimate it with `qtp_tau()` or take it from other evidence, or state `tau = 0` to assume no heterogeneity. Here `tau = .05` is assumed for illustration:
 
 ```r
 rev <- qtp_compare(estimate = c(.32, .20), se = c(.06, .07),
@@ -588,6 +590,7 @@ Commitments to zero-order effects cannot show a revision that changes only uniqu
     - The stable-effect test for review sequences (`p_stable_crps`) has a false-positive rate of .048, and it detects all four non-null scenarios (rejection rates .13–.46).
     - The conditional gain test for fixed theory values has a false-positive rate of .050 and power .888.
     - A descriptive check found that the conditional gain test over-rejects on review pairs under a stable effect (.19). For successive reviews, use `p_stable_crps`.
+    - These rates come from idealized simulated sheets and an unselected literature. Later tests found limits (`studies/sim3-defaults/`): selective publication with growing samples can push `p_stable_crps` above .075 (see [Rival explanations](#reviews-as-checkpoints-study-level-data)); a published value off by .5 or 1 of its SEs, with every member listed, makes the change test too liberal; and 25% or more of the members missing from `pooled_in`, with correct published values, make the change test too conservative. "Idealized sheets" in `?qtp_simulate_reviews` gives the rates.
 - **Simulated trajectory types (exploratory, post hoc).** The figure below follows the ten main scenarios of the validation simulation over six periods, one line per scenario, colored by the type the design gave it. [A second figure](man/figures/sim-trajectory-types-heldout.png) does the same for the four held-out scenarios, one per type; no rule result for them was seen before the confirmatory run.
   - In the main scenarios, cumulative TQ rises for every type, and the three that score 12 relations rather than 6 end highest, whatever their type. Among the held-out scenarios only S3, whose commitments are about zero, stays near zero.
   - The CRPS of the core commitments follows their true bias. It falls where revisions remove bias (P1, P4), stays flat where bias is constant, and rises where bias grows (D1, D2, D4).

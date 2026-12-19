@@ -138,13 +138,13 @@ with sampling SE \eqn{s_i}, \eqn{v_i = s_i^2}, \eqn{w_i = 1/v_i},
    \code{se_rounded_share}, \code{se_rel_err}, \code{se_hq_share} \tab .20, .25, .25 \tab se_rounding, hq_se_rounding \cr
    \code{implied_n_min}, \code{implied_n_ratio} \tab 10, 2 \tab implied_n \cr
    \code{tau_ratio}, \code{tau_min_k_ci}, \code{min_k_loo} \tab [2/3, 3/2], 3, 5 \tab tau checks \cr
-   \code{sens_coverage}, \code{sens_skill_se} \tab .05, 1 \tab tau_sensitivity, tau_hindsight \cr
+   \code{sens_coverage}, \code{sens_skill_se} \tab .05, 1 \tab no effect: tau_sensitivity and tau_hindsight are notes since 2026-12-19; kept so that existing code runs \cr
    \code{deff_note}, \code{deff_warning} \tab 1.25, 2 \tab icc_z, icc_skill \cr
    \code{df_note}, \code{df_warning}, \code{df_serious} \tab 30, 10, 4 \tab cluster_df \cr
    \code{few_clusters} \tab 10 \tab few_clusters_relation \cr
    \code{pit_warning}, \code{pit_serious} \tab .05, .01 \tab pit_commitment, pit_reference \cr
    \code{tail_ratio}, \code{tail_min}, \code{z3_ratio} \tab 2, 5, 3 \tab tails \cr
-   \code{cov_p}, \code{cov_min_n}, \code{cov_warn_n} \tab .025, 5, 10 \tab coverage checks \cr
+   \code{cov_p}, \code{cov_min_n}, \code{cov_warn_n} \tab .025, 5, 10 \tab coverage checks (level of the joint test and of the Holm cap; groups tested; groups that can warn) \cr
    \code{scale_mass}, \code{scale_share} \tab .05, .10 \tab scale_bounds \cr
    \code{dev_warning}, \code{dev_serious} \tab 2, 3 \tab founder_deviation \cr
    \code{trend_p}, \code{min_k_trend}, \code{min_k_trend_flag}, \code{min_k_pet}, \code{min_k_sign} \tab .05, 5, 10, 10, 4 \tab trend, pet, sign checks \cr
@@ -162,6 +162,136 @@ which the median does not. With \code{B = 0} the all-row test treats each
 forecast as exact, so for commitments with an uncertainty
 (\code{commitment_sd} > 0) it rejects far too often; it then gives at most a
 note. The commitment's location is tested by \code{founder_deviation}.
+}
+
+\section{The tau and coverage rules and their evidence}{
+
+\strong{The coverage rule.} A \emph{group} is a relation (in a \code{qtp_reviews()} fit,
+a review x relation). Let \eqn{x_{50}} and \eqn{x_{95}} be the numbers
+of a group's n rows inside its 50\% and 95\% predictive intervals. Their
+joint null distribution is computed exactly under the model in which
+rows scored against one forecast (a commitment, or a reference forecast)
+share its error: given that shared error the rows are independent, and
+the result is integrated over it by quadrature on 281 nodes; with no
+shared error the counts are trinomial.
+\itemize{
+\item \emph{Within a group (the joint test).} With the one-sided p-values
+\eqn{p_{50}(a) = P(X_{50} \le a)} and \eqn{p_{95}(b) = P(X_{95} \le
+  b)}, every possible pair of counts is ordered by
+\eqn{\min(p_{50}, p_{95})}, and \code{p_narrow} is the null probability of
+the pairs whose minimum is at most the observed one. A group with at
+least \code{cov_min_n} rows is "too narrow" when \code{p_narrow} < \code{cov_p};
+otherwise "too wide" when \code{p_wide50} = \eqn{P(X_{50} \ge x_{50})} <
+\code{cov_p}. \code{p_narrow50} and \code{p_narrow95}, the two single tests, stay in
+\code{x$coverage} as descriptions. (Before 2026-12-19, "too narrow"
+compared the smaller of the two with \code{cov_p}, which exceeds the level.)
+\item \emph{Across groups (the cap).} Within each forecaster (the commitments, or
+the reference) and each direction, the p-values of all tested groups
+(those with at least \code{cov_min_n} rows) are adjusted by Holm's method
+(\code{p_narrow_holm}, \code{p_wide_holm} in \code{x$coverage}). A verdict other than
+"ok" is a warning when the group has at least \code{cov_warn_n} rows and its
+Holm-adjusted p is below \code{cov_p}, and a note otherwise; the message
+gives both p-values. Groups with 5 to 9 rows are in the Holm family
+although they can give only notes.
+}
+
+\strong{The tau rule.} \code{tau_sensitivity} rescores the fit with Paule-Mandel
+tau, and \code{tau_hindsight} with each scored row left out of its own
+relation's tau. Both are always notes that give the 95\% coverage, mean
+z^2 and mean skill of the fit and of the rescored model; no threshold
+decides them, and the thresholds \code{sens_coverage} and \code{sens_skill_se}
+have no effect.
+
+\strong{Evidence.} Both rules were tested by simulations whose decision rules were frozen
+before they ran. The tests and their joint report are in the source
+repository, under \verb{studies/sim3-defaults/} (report sections \code{CHB-016}
+and \code{CHA-044} in \verb{report/sections/}); every number below comes from
+there. A \emph{false warning} is a warning on data that follow the model the
+check assumes. The TPB numbers describe the bundled sheet before its
+relation labels were merged; a rerun on the release sheet is planned.
+
+\strong{\code{tau_sensitivity} and \code{tau_hindsight} (test CHB-016).} Under a
+correctly specified normal random-effects model, the former rule (a
+warning when 95\% coverage moved by more than .05, a mean skill by more
+than one CR2 SE of the fit's mean, or a mean skill changed sign) warned
+in .333 (Paule-Mandel) and .172 (leave-one-out) of 4,000 simulated
+programs with the layout of the TPB sheet, and in .904 and .476 of
+programs in a regular layout with two very precise rows per relation.
+Thresholds set at the 95th and at the 98.33rd percentiles of the
+simulated null distributions kept the false-warning rate at or below
+.075 in some layouts but not in all: the stricter set warned in .676
+(Paule-Mandel) and .109 (leave-one-out) of the programs in that last
+layout. No threshold of the tested form is therefore warranted, and both
+checks give their figures as a note. Part of the change is real where the
+fit's DL tau is noisy: in the TPB layout the fit's mean z^2 was 1.12, and
+1.85 in the layout with precise rows, against 1.0 with the true tau.
+Scope: \code{qtp()} fits with DL tau, \code{commitment = "provided"},
+\code{holdout = "source"} and \code{reference = "cumulative"}, with 139 to 324
+scored rows. Not tested: misspecified models (skewed or heavy-tailed
+effects, misreported SEs), supplied tau, fewer scored rows, and other
+statistics, such as a paired cluster bootstrap of the change. Prequential
+fits were simulated but did not decide.
+
+\strong{Coverage (test CHA-044).} Exact computation under the check's own
+null with known loadings: groups of 5 to 100 rows, a share of shared
+variance r^2 (\code{shared_r2} in \code{x$coverage}) of 0, .25, .50, .64 or .80,
+and the two layouts of the TPB fit.
+\itemize{
+\item Within a group. The largest null probability of "too narrow" under the
+joint test is .024991, and of "too wide" .024997 (bound \code{cov_p} = .025).
+The former rule reached .0449 (83 independent rows) and exceeded .025
+in 316 of 482 cases.
+\item Across groups. Without an adjustment, the probability that a program
+gets at least one false warning in a direction reached .716 (50 groups
+of 100 rows). Under the cap its exact upper bound is at most .0247 in
+the 276 layouts and scenarios computed.
+\item Cost. The cap removes correct warnings too. With 2 of the 10 tested
+relations of the TPB commitment layout 40\% too narrow, the probability
+that such a relation gets a warning falls from .195 to .043 (simulated;
+Monte Carlo SE at most .0012), and in the TPB reference layout from
+.699 to .573 (at most .0014). Over the 77 layouts in which the uncapped rule can warn,
+the mean share of groups with 10 or more rows that can reach a narrow
+warning at all falls from 1.00 to .88, and for a wide warning from .95
+to .77.
+\item Where the cap cannot warn. With m tested groups, Holm's method rejects
+nothing unless some group has a p-value below \code{cov_p}/m. The smallest
+\code{p_wide50} a group can reach is the null probability that all its rows
+lie inside the 50\% interval (\eqn{.5^n} for n independent rows); the
+smallest \code{p_narrow} is about the null probability that no row lies
+inside the 95\% interval (\eqn{.05^n} for independent rows, and far
+larger when the rows share a forecast's error). When no tested group
+can get below \code{cov_p}/m in a direction, no data can produce a warning
+in that direction: the check is \emph{blind} there and gives at most notes.
+Blindness comes with many groups, few rows per group, or a high r^2.
+18 of the 92 layouts computed are blind (W: in the "too wide"
+direction; N: "too narrow"). In each, every group has n rows and one
+forecast, and every row has the same r^2; "TPB sizes" draws the group
+sizes from those of the TPB fit (9 to 45 rows).\tabular{llll}{
+   Rows per group \tab r^2 \tab Tested groups \tab Blind \cr
+   10 \tab 0 \tab 50 \tab W \cr
+   10 \tab .25 \tab 20, 50 \tab W \cr
+   10 \tab .50 \tab 5, 20, 50 \tab W \cr
+   10 \tab .64 \tab 5, 20 \tab W \cr
+   10 \tab .64 \tab 50 \tab N, W \cr
+   10 \tab .80 \tab 20, 50 \tab N \cr
+   20 \tab .80 \tab 5 \tab W \cr
+   20 \tab .80 \tab 20, 50 \tab N, W \cr
+   50, 100 \tab .80 \tab 50 \tab N \cr
+   TPB sizes \tab .80 \tab 20, 50 \tab N \cr
+}
+
+
+The two TPB layouts themselves (10 tested groups) are not blind.
+\item Scope. Known loadings only: for programs with a fitted tau, in which
+the loadings and z depend on the estimate, neither rule was tested.
+Groups are independent in the computation (Holm's bound does not need
+it); groups of a \code{qtp_reviews()} fit that share studies are not. Each
+of the four coverage checks is its own family, so the probability of
+any false coverage warning in a program is bounded by 4 x \code{cov_p}, not
+\code{cov_p} (derived from Holm's bound; the run did not compute it).
+Notes are not controlled. Groups larger than 100 rows, miscalibration other than a misstated SD, and a Holm family of the
+groups with \code{cov_warn_n} or more rows were not computed.
+}
 }
 
 \section{Reproducibility}{

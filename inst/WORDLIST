@@ -3,6 +3,8 @@ BMJ
 Bednall
 Belsley
 Borenstein
+CHA
+CHB
 CODATA
 CRPS
 DL
@@ -21,6 +23,7 @@ Hagger
 Hartung
 Hausenblas
 Holm
+Holm's
 IntHout
 Ioannidis
 JRSS
@@ -62,6 +65,7 @@ RevMan
 Riek
 Rivis
 Rothstein
+SCO
 SDs
 SEs
 Sandberg
@@ -109,6 +113,7 @@ intergroup
 knitr
 literatures
 miscalibrated
+miscalibration
 misspecified
 nd
 onwards
@@ -125,6 +130,7 @@ recency
 recomputation
 rejective
 rescore
+rescored
 rescoring
 retrodiction
 retrodictions
@@ -134,10 +140,13 @@ scorable
 se
 severities
 testthat
+th
 tibble
+trinomial
 uncoded
 unscorable
 unscored
+unselected
 wordlist
 Σ
 α

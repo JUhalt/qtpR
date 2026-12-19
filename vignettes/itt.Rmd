@@ -184,12 +184,14 @@ narrow_text <- if (nrow(narrow)) {
   paste0(" The running meta-analysis's 95% intervals are too narrow for ",
          paste(parts, collapse = " and "), ".")
 } else ""
+# The coverage check is named only when it gives a warning
+narrow_head <- if (nrow(narrow)) paste0("; \x60ref_coverage_narrow\x60: ", verdict("ref_coverage_narrow")) else ""
 ```
 
 `B = 100` keeps this page fast; use the default for a report. Each finding has a cause in the data:
 
 - **Dependence (`icc_z`: `r verdict("icc_z")`).** Samples from one paper are strongly correlated (design effect `r num(dep$deff, 1)` for z), so the `r dep$n` scored pairs carry the information of about `r round(dep$n_eff)` independent rows.
-- **Calibration (`tails`: `r verdict("tails")`; `ref_coverage_narrow`: `r verdict("ref_coverage_narrow")`).** The reviews' forecasts miss more often than a normal model with this tau allows, and the excess is above the forecasts: `r pct(mean(upper))` of the scored pairs lie above the 97.5% predictive quantile, against 2.5% expected. `r of_n(sum(up_review == "Riek2006"), length(up_review), cap = TRUE)` are forecasts by Riek et al.: on average, the later samples lie `r above(riek_mz[[RT]])` its all-outgroup values (mean z `r num(riek_mz[[RT]], 2)` for realistic and `r num(riek_mz[[ST]], 2)` for symbolic threat). `qtp_check()` reads misses in one tail as a bias in the commitments.`r narrow_text` `print(chk, detail = TRUE)` gives the numbers.
+- **Calibration (`tails`: `r verdict("tails")``r narrow_head`).** The reviews' forecasts miss more often than a normal model with this tau allows, and the excess is above the forecasts: `r pct(mean(upper))` of the scored pairs lie above the 97.5% predictive quantile, against 2.5% expected. `r of_n(sum(up_review == "Riek2006"), length(up_review), cap = TRUE)` are forecasts by Riek et al.: on average, the later samples lie `r above(riek_mz[[RT]])` its all-outgroup values (mean z `r num(riek_mz[[RT]], 2)` for realistic and `r num(riek_mz[[ST]], 2)` for symbolic threat). `qtp_check()` reads misses in one tail as a bias in the commitments.`r narrow_text` `print(chk, detail = TRUE)` gives the numbers.
 - **Published against recomputed (`published_vs_recomputed`: `r verdict("published_vs_recomputed")`).** Knez for the reason given above, and Riek et al. because its members in these data are migrant samples, which pool higher than its all-outgroup values.
 - **Repeated values (`duplicate_values`: `r verdict("duplicate_values")`).** Knez prints identical realistic- and symbolic-threat rows for one paper (Pattison and Davidson, 2019), which suggests a duplicated row in the source.
 

@@ -20,8 +20,12 @@ qtp_accuracy(
 
 \item{delta}{Quantitative commitments (predicted effects).}
 
-\item{delta_se}{Uncertainty (SD) of each commitment. Missing values are
-treated as 0, that is, as point predictions.}
+\item{delta_se}{Uncertainty (SD) of each commitment. Use 0 for an exact
+(point) prediction. A missing value on an element that is scored (one
+with an estimate, an SE and a commitment) gives \code{NA} in every column
+for that element: since 2026-12-19 it is no longer read as 0. This
+applies to theory values too, since the function cannot tell where a
+commitment came from. See "Missing commitment uncertainty" in \code{\link[=qtp]{qtp()}}.}
 
 \item{tau}{Between-study SD of true effects: a nonnegative scalar or a
 vector aligned with \code{estimate}. See \code{\link[=qtp_tau]{qtp_tau()}}.}

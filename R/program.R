@@ -153,7 +153,9 @@ normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
 #' provided non-theoretical commitment whose \eqn{k} anchor IDs include a
 #' source reporting the relation in the data, and 0 otherwise. For an
 #' empirical commitment from outside the data, record its full uncertainty
-#' in `delta_se` (for a single study's estimate, include \eqn{\tau}).
+#' in `delta_se` (for a single study's estimate, include \eqn{\tau}); [qtp()]
+#' stops when it is blank on a scored row (see "Missing commitment
+#' uncertainty" in [qtp()]).
 #'
 #' @param data A data frame prepared by [qtp_prepare()] (or using its
 #'   default column names).
@@ -411,15 +413,55 @@ stacking_hint <- function(d, mapped = character()) {
 #' variance when it was copied from an estimate in the data (see
 #' `anchor_tau_share` in [qtp_founders()]). The reference forecaster
 #' assigns the same variance to the same estimate, so neither forecaster
-#' is favored by how heterogeneity is counted. A blank `delta_se` is
-#' treated as 0 (an exact prediction) by the accuracy scores; the Bayes
-#' factor is then not computed.
+#' is favored by how heterogeneity is counted. A blank `delta_se` is an
+#' error for most commitments; see "Missing commitment uncertainty" below.
 #'
 #' The skill standard errors, clustered by source (see [qtp_aggregate()]),
 #' are conditional on the commitments: exact for fixed theory values,
 #' conditional for estimated benchmarks. For study-level data, where each
 #' review is scored on the samples it did not pool, see [qtp_reviews()];
 #' [qtp_progress()] gives unconditional tests of estimated checkpoints.
+#'
+#' @section Missing commitment uncertainty:
+#' Enter `delta_se = 0` for an exact prediction. A blank `delta_se` is
+#' read in one of two ways, by the commitment of the row:
+#' * *A scored row whose commitment is neither theory-derived nor copied
+#'   from an estimate in the data* (`anchor_type` other than
+#'   `"theory_derived"`, and `anchor_tau_share` 0, for example an empirical
+#'   benchmark from outside the data): `qtp()` stops with an error that
+#'   names the rows. Before 2026-12-19 the blank was read as 0, so the
+#'   commitment was scored as exact, with only a line among the issues.
+#' * *Every other row*: as before. A theory-derived commitment is scored as
+#'   exact. A commitment copied from an estimate in the data keeps its
+#'   share of \eqn{\tau^2}, and only the stated SE counts as 0. In both
+#'   cases the issue line says so and no Bayes factor is computed. Rows
+#'   without a commitment, or that are not scored, are never affected.
+#'
+#' **Evidence (test SCO-016).** A simulation whose decision rule was frozen
+#' before it ran scored simulated programs whose commitments had a true
+#' but unstated SD *u*, once with the blank read as 0 and once with `u`
+#' stated. The test and its report are in the source repository, under
+#' `studies/sim3-defaults/` (report section `SCO-016` in
+#' `report/sections/`); every number below comes from there. In 48,000
+#' programs (6 or 12 relations over 6 periods, study-level sheets with
+#' commitments from outside the data, `holdout = "later"`), reading the
+#' blank as 0 changed the program's accuracy label in .061 of programs at
+#' *u* = .05, .22 at *u* = .10 and .42 at *u* = .20 (all scenarios; .081,
+#' .28 and .52 when only empirical benchmarks were scored), against the
+#' register's limit of .02. The 95% coverage in the scenarios that aim at
+#' .95 fell to about .93, .87 and .72. The sign of mean skill changed in
+#' fewer than .01 of programs. The run shows that the silent 0 distorts the
+#' scores; it does not choose between an error and a warning. The error
+#' was chosen so that an unstated uncertainty is never read as 0, as with
+#' the `tau` of [qtp_compare()].
+#'
+#' Not tested: commitments copied from an estimate in the data (the layout
+#' of the bundled TPB sheet), sheets in which some `delta_se` cells are
+#' stated and others blank, *u* above .20, and the [qtp_reviews()] path.
+#' For these rows the former reading stays. Theory-derived commitments
+#' were among the simulated programs, and the silent 0 distorted their
+#' scores as well, but the test's rule was written for the other
+#' commitments and does not settle whether the error should cover them.
 #'
 #' @param data An effect-level data frame; see [qtp_prepare()] and
 #'   [qtp_template()].
@@ -510,6 +552,7 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
   d$included <- holdout_rows(d, holdout)
   if (!any(d$included & !is.na(d$estimate) & !is.na(d$se)))
     stop(no_rows_message(d, holdout), call. = FALSE)
+  stop_blank_commitment_se(blank_commitment_se_rows(d))
   s <- qtp_hq(d$estimate, d$se, d$delta, d$delta_se, alpha, beta)
   d[names(s)] <- s
   usable <- evidence_rows(d)
@@ -538,6 +581,30 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
     warning("qtp() found ", length(fit$issues), " issue(s) to review (see qtp_diagnostics(fit)):\n",
             paste0("* ", fit$issues, collapse = "\n"), call. = FALSE)
   fit
+}
+
+# Rows whose blank delta_se is not read as 0 (test SCO-016 of
+# studies/sim3-defaults): scored rows (included, with an estimate, an SE
+# and a commitment) whose commitment is not theory-derived and carries no
+# share of tau, that is, was not copied from an estimate in the data
+# (anchor_tau_share 0). Theory-derived commitments and commitments copied
+# from the data keep the former reading (stated SE 0).
+blank_commitment_se_rows <- function(d) {
+  n <- nrow(d)
+  type <- if ("anchor_type" %in% names(d)) d$anchor_type else rep(NA_character_, n)
+  share <- if ("anchor_tau_share" %in% names(d)) d$anchor_tau_share else rep(NA_real_, n)
+  delta_se <- if ("delta_se" %in% names(d)) d$delta_se else rep(NA_real_, n)
+  scored <- d$included %in% TRUE & !is.na(d$estimate) & !is.na(d$se) & !is.na(d$delta)
+  which(scored & is.na(delta_se) & !(type %in% "theory_derived") & share %in% 0)
+}
+
+stop_blank_commitment_se <- function(rows) {
+  if (!length(rows)) return(invisible())
+  stop(length(rows), " scored row(s) have a blank delta_se, but their commitment is neither ",
+       "theory-derived nor copied from an estimate in the data (anchor_tau_share 0): row(s) ",
+       list_items(rows, 20L), ". A blank is not read as an exact prediction. Enter the ",
+       "commitment's uncertainty (SD) in delta_se, or enter delta_se = 0 to assert an exact ",
+       "value (see ?qtp).", call. = FALSE)
 }
 
 no_rows_message <- function(d, holdout) {
@@ -642,8 +709,10 @@ fit_issues <- function(fit, mapped = character()) {
   add(any(inc & d$delta %in% 0), paste0(sum(inc & d$delta %in% 0),
       " scored row(s) have delta = 0, so their evidence-against-zero scores are 0 by construction"))
   blank <- sum(scored & is.na(d$delta_se))
-  add(blank > 0L, paste0(blank, " scored row(s) have a blank delta_se: the accuracy scores treat their ",
-      "commitments as exact and no Bayes factor was computed (enter delta_se = 0 for exact predictions)"))
+  add(blank > 0L, paste0(blank, " scored row(s) have a blank delta_se: the accuracy scores read the ",
+      "stated SE as 0 (a theory-derived commitment is scored as exact; one copied from an estimate ",
+      "in the data keeps its share of tau^2) and no Bayes factor was computed (enter delta_se = 0 ",
+      "for exact predictions)"))
   if (fit$evidence != "signed")
     add(any(inc & d$bf_misleading %in% TRUE), paste0(sum(inc & d$bf_misleading %in% TRUE),
         " scored row(s) have a Bayes factor favoring delta although the estimate is closer to zero (column bf_misleading)"))

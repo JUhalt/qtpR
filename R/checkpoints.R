@@ -120,11 +120,76 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' such as meta-analyses. See [qtp_progress()] for unconditional tests of
 #' estimated checkpoints.
 #'
+#' @section Choosing tau:
+#' `tau` has no default. A call without it stops and points to [qtp_tau()];
+#' state `tau = 0` to assume no heterogeneity. (Before 2026-12-19 the
+#' default was 0, and nothing told the user.)
+#'
+#' **What `tau` does.** Each commitment forecasts an observation with
+#' sampling SE \eqn{s} as \eqn{N(\delta, s^2 + u^2 + \tau^2)}, where
+#' \eqn{u} is its stated SD (`predecessor_se` or `revised_se`). Only
+#' `log_score_gain` and `crps_gain` depend on `tau`; the absolute-error and
+#' squared-error gains and the log likelihood ratio do not. When the two
+#' stated SDs are equal, the sign of the expected gain does not depend on
+#' `tau`. When they differ, a `tau` that is too small penalizes the sharper
+#' commitment too much, and the sign of the expected gain can reverse.
+#'
+#' **Evidence (test REV-056).** A simulation whose decision rule was frozen
+#' before it ran compared `tau = 0` with DerSimonian-Laird (DL) estimates of
+#' tau. The test and its report are in the source repository, under
+#' `studies/sim3-defaults/` (report section `REV-056` in `report/sections/`);
+#' every number below comes from there. It scored two fixed commitments on
+#' simulated new samples in 2,484 cells of 4,000 replications: 1 or 8
+#' relations, 10, 30 or 100 new samples per relation, true tau 0, .1 or .2,
+#' stated SDs from 0 to .15 and biases from -.15 to .15. A *shortfall* is a
+#' comparison in which a way of choosing tau gets the sign of the mean gain
+#' right in fewer than .95 of replications, or makes the test of
+#' [summary()][summary.qtp_comparison] at .05 reject equally good
+#' commitments in more than .075 of them, while scoring with the true tau
+#' does not, and the two differ by more than 3 Monte Carlo SEs.
+#' * `tau = 0` when the true tau is above 0 failed where a DL estimate per
+#'   relation did not in 841 of 3,312 comparisons. Four of them had equal
+#'   stated SDs (of 504 comparisons); in each of them `tau = 0` was within
+#'   3 Monte Carlo SEs of the .95 threshold. With unequal stated SDs and
+#'   equally good commitments, the median rejection rate under `tau = 0`
+#'   was .41 to .99, against about .05 with the DL estimate. By exact computation, the
+#'   expected gain under `tau = 0` has the wrong sign in 552 (log score) and
+#'   252 (CRPS) of the 1,368 cells with true tau above 0. In the cells
+#'   that were checked independently, the expected log-score gain was .756
+#'   under `tau = 0` and 0 under the true tau.
+#' * An estimated tau is no safe default either. Shortfalls: 122 for a DL
+#'   estimate per relation from the scored samples
+#'   (`qtp_tau(estimate, se, relation)`; 107 of them at true tau 0); 486
+#'   for one DL estimate from all rows of the call (463 of them with 8
+#'   relations); and 329 for a tau fixed in advance by DL from as many
+#'   earlier samples per relation (112, 98 and 119 with 10, 30 and 100
+#'   samples). The run is evidence for removing the default; it warrants no
+#'   value or method for `tau`.
+#' * How often the default misled in practice was not measured. By exact
+#'   computation over 25 pairs of biases, the expected log-score gain under
+#'   `tau = 0` has the wrong sign in 1 pair when the stated SDs are 0 and
+#'   .015 (a point value against the median `delta_se` of the bundled TPB
+#'   sheet when the test was written), in 6 to 10 pairs at 0 and .056, and
+#'   in 18 to 20 pairs at .010 and .255 (true tau .1 and .2).
+#'
+#' Not tested: checkpoint rows, overlapping samples, other numbers of
+#' relations, non-normal effects, estimated sampling SEs, estimators of tau
+#' other than DL, a tau taken from a published review, and estimated
+#' benchmarks, for which [qtp_progress()] is the right test.
+#'
 #' @inheritParams qtp_hq
 #' @param predecessor,revised The two commitments (scalars or aligned
 #'   vectors).
-#' @param predecessor_se,revised_se Their uncertainties (SDs).
-#' @param tau Between-study SD of true effects; see [qtp_tau()].
+#' @param predecessor_se,revised_se Their uncertainties (SDs). Use 0 for an
+#'   exact value. A missing value on an observation that is scored gives
+#'   `NA` for `log_score_gain` and `crps_gain` of that observation, as in
+#'   [qtp_accuracy()]; [summary()][summary.qtp_comparison] leaves those
+#'   observations out of the two measures (its column `n`).
+#' @param tau Between-study SD of true effects: a nonnegative scalar or a
+#'   vector aligned with `estimate`. Required: there is no default. Estimate
+#'   it with [qtp_tau()], or state `tau = 0` to assume no heterogeneity. A
+#'   missing value (`NA`) gives `NA` for the two gains that depend on it. See
+#'   "Choosing tau" below.
 #' @param cluster Optional IDs (for example sources or samples) used for
 #'   clustered standard errors in the summary.
 #' @return A data frame of class `qtp_comparison` with one row per
@@ -134,13 +199,20 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'   `cluster`.
 #' @family checkpoints
 #' @examples
+#' # tau = .05 is assumed here for illustration; with real data, estimate it
+#' # with qtp_tau() or take it from other evidence.
 #' x <- qtp_compare(estimate = c(.32, .20, .28), se = c(.06, .07, .05),
 #'                  predecessor = .20, revised = .30, tau = .05)
 #' x
 #' summary(x)
 #' @export
 qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, revised_se = 0,
-                        tau = 0, cluster = NULL) {
+                        tau, cluster = NULL) {
+  if (missing(tau))
+    stop("qtp_compare() needs tau, the between-study SD of true effects; it has no default. ",
+         "Estimate it with qtp_tau() (for example qtp_tau(estimate, se, relation)) or take it ",
+         "from other evidence, or state tau = 0 to assume no heterogeneity (see ?qtp_compare).",
+         call. = FALSE)
   if (!is.numeric(estimate) || !length(estimate)) stop("Supply numeric estimates", call. = FALSE)
   old <- qtp_hq(estimate, se, predecessor)
   new <- qtp_hq(estimate, se, revised)

@@ -134,6 +134,7 @@ tau_rows <- function(d, evidence, mode, method) {
 score_rows <- function(d, tau, tau_source, evidence, reference = "cumulative") {
   d$tau <- tau
   d$tau_source <- tau_source
+  stop_blank_commitment_se(blank_commitment_se_rows(d))
   stated <- ifelse(is.na(d$delta_se), 0, d$delta_se)
   d$commitment_sd <- ifelse(is.na(d$delta), NA_real_, sqrt(stated^2 + d$anchor_tau_share * d$tau^2))
   a <- qtp_accuracy(d$estimate, d$se, d$delta, d$commitment_sd, d$tau)
