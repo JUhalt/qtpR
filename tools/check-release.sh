@@ -1,6 +1,6 @@
 #!/bin/sh
 # Check the package on a computer of your own, as the full CI set does:
-# macOS, Linux, or an older R such as the declared minimum (R 4.2). Use it
+# macOS, Linux, or an older R such as the declared minimum (R 4.5). Use it
 # before a release, in place of or beside the hand-started CI run, which
 # spends the repository's limited Actions minutes.
 #
@@ -12,7 +12,7 @@
 #
 # Usage, from the top folder of a clone of the repository:
 #   sh tools/check-release.sh               # the R on the PATH
-#   R=R-4.2.3 sh tools/check-release.sh     # another R, e.g. one added with rig
+#   R=R-4.5.0 sh tools/check-release.sh     # another R, e.g. one added with rig
 #
 # It needs R, pandoc (for the vignettes), the packages in Suggests of
 # DESCRIPTION and, with R before 4.6, qpdf. It lists what is missing and stops.
@@ -47,8 +47,9 @@ if (requireNamespace("rmarkdown", quietly = TRUE) && !rmarkdown::pandoc_availabl
   missing <- c(missing, "pandoc (for the vignettes)")
 # Before R 4.6, R CMD check --as-cran gives a WARNING without qpdf whenever
 # the package has an inst/doc folder (built vignettes), PDFs or not: so in R's
-# check.R from 4.2.3 to 4.5.0, and seen here on R 4.2.3. R 4.6.2 asks for
-# qpdf only when there are PDFs, and this package has none.
+# check.R from 4.2.3 to 4.5.0, and seen here on R 4.2.3. That includes the
+# declared minimum, R 4.5.0. R 4.6.2 asks for qpdf only when there are PDFs,
+# and this package has none.
 if (getRversion() < "4.6.0" && !nzchar(Sys.which(Sys.getenv("R_QPDF", "qpdf"))))
   missing <- c(missing, "qpdf (R CMD check --as-cran asks for it before R 4.6)")
 if (length(missing)) {
