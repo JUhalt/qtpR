@@ -8,10 +8,12 @@
 # The job reports; it does not judge. There is no minimum that fails it,
 # because no figure for a minimum has a warrant. It fails only if the tests
 # themselves fail when run under covr.
+#
+# It runs only when started by hand (Actions > test-coverage.yaml > Run
+# workflow, or `gh workflow run test-coverage.yaml`), because the Actions
+# minutes of a private repository are limited.
 on:
-  push:
-    branches: [main, master]
-  pull_request:
+  workflow_dispatch:
 
 name: test-coverage.yaml
 
