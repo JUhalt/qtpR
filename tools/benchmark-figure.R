@@ -1,6 +1,8 @@
 # Draws the benchmark design on the TPB data: tpb-benchmark.png
 #
-# Written for tpb.csv as corrected on 2026-12-19 (NEWS.md). The caption's
+# Written for tpb.csv as corrected on 2026-12-19 (NEWS.md), and revised for the
+# sheet of 2026-12-20, in which the 93 moderator-level rows are set apart (each
+# under its own label and anchored on itself, so never scored). The caption's
 # numbers are computed from the data. Its claims about particular rows are
 # checked below with stopifnot(), so the script stops instead of drawing a
 # caption that the data no longer support. After a change to tpb.csv, read the
@@ -50,8 +52,6 @@ panels <- c(Att_to_Int = "Attitude \u2192 intention",
             SN_to_Int  = "Subjective norm \u2192 intention",
             Int_to_Beh = "Intention \u2192 behavior",
             PBC_to_Int = "Perceived behavioral control \u2192 intention")
-# The four relations with the most scored estimates, in that order. With
-# ncol = 2 the right-hand panels are the 2nd and 4th.
 # The panels keep the order above; the check is that they are the four
 # relations with the most scored estimates, in whatever order those rank.
 stopifnot(setequal(ranking$relation[1:4], names(panels)))
@@ -151,10 +151,14 @@ stopifnot(identical(tt$relation, names(panels)), max(abs(tt$tau_DL - per_relatio
 # The panels whose DL tau lies outside its Q-profile CI are named in the caption.
 dl_outside <- tt$relation[tt$dl_outside_ci %in% TRUE]
 stopifnot(length(dl_outside) >= 1L)
-# Coverage too wide (commitment): exactly the two right-hand panels.
+# Coverage too wide (commitment): the panels so flagged are named in the caption,
+# in panel order, as examples of coverage well above 95% (here, more than 97.5%
+# inside). On the sheet of 2026-12-19 they were the two right-hand panels; with
+# the moderator levels set apart, subjective norm is no longer flagged.
 cv <- ck$coverage
-wide <- cv$group[cv$forecaster == "commitment" & cv$group %in% names(panels) & cv$verdict %in% "too wide"]
-stopifnot(setequal(wide, names(panels)[c(2L, 4L)]))
+wide <- intersect(names(panels), cv$group[cv$forecaster == "commitment" & cv$verdict %in% "too wide"])
+stopifnot(length(wide) >= 1L,
+          all(with(per_relation[match(wide, per_relation$relation), ], inside / scored > .975)))
 # Interval widths, coverage and r = 1 crossings under another tau per relation.
 rescore_with <- function(tau_new) {
   do.call(rbind, lapply(seq_along(panels), function(i) {
@@ -263,6 +267,8 @@ short_name <- c(Att_to_Int = "attitude", SN_to_Int = "subjective-norm", Int_to_B
                 PBC_to_Int = "perceived-control")
 dl_where <- if (length(dl_outside) == length(panels)) "in all four relations" else
   sprintf("in the %s panel%s", in_order(short_name[dl_outside]), if (length(dl_outside) == 1L) "" else "s")
+wide_where <- if (length(wide) == length(panels)) "all four panels" else
+  sprintf("the %s panel%s", in_order(short_name[wide]), if (length(wide) == 1L) "" else "s")
 converted <- d$original_metric %in% c("g", "d")
 stopifnot(sum(converted) == 8L, all(tapply(converted, d$relation, sum) == 2L),
           all(d$original_metric[converted] == "g"),
@@ -274,8 +280,8 @@ count_word <- function(n) if (n == 0L) "None" else if (n <= length(number_words)
 ix <- function(rel) match(rel, names(panels))
 caption_paragraphs <- c(
   paste0("Exploratory. \u03c4 (the SD of true correlations across estimates) is estimated from all estimates in each ",
-         "relation, including those scored, so coverage is in-sample and optimistic. Coverage well above 95%, as in the ",
-         "two right-hand panels (flagged by qtp_check() as too wide), means the intervals are too wide, not that ",
+         "relation, including those scored, so coverage is in-sample and optimistic. Coverage well above 95%, as in ",
+         wide_where, " (flagged by qtp_check() as too wide), means the intervals are too wide, not that ",
          "\u03b4 forecasts well."),
   paste(
     sprintf(paste0("\u03c4 is the DerSimonian-Laird estimate, which qtp_check() flags as outside its Q-profile 95%% CI ",
@@ -322,7 +328,7 @@ caption_paragraphs <- c(
     paste0(number_words[sum(converted)], " plotted estimates (two per panel, including the perceived-control founding ",
            "value) were converted from Hedges' g; the conversion of their SEs has been checked. ",
            "Rows sharing a year are spread rightward by up to 0.8 years. ",
-           "Data: inst/extdata/tpb.csv as corrected on 2026-12-19; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
+           "Data: inst/extdata/tpb.csv as revised on 2026-12-20; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
 )
 caption_width <- 123
 caption_lines <- unlist(lapply(caption_paragraphs, strwrap, width = caption_width))

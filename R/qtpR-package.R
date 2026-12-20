@@ -44,8 +44,12 @@
 #' In the TPB scoring sheet (`tpb.csv`), the column `moderator_level` marks
 #' the 93 rows that are levels of a moderator (for example, one type of
 #' behavior) or a category of one review, not estimates over all of a
-#' review's studies. [qtp()] does not use the column, so these rows are
-#' scored like the others; whether they may count as tests is not decided.
+#' review's studies. They are set apart (decided on 2026-12-20, after a
+#' simulation found that scoring levels as tests of an overall benchmark
+#' makes the stated SE of the skill too small): each sits alone under its own
+#' relation label (`<relation>_Level_<source_id>_<n>`) and is its own
+#' commitment, so it stays in the data and is never scored. [qtp()] itself
+#' does not read the column.
 #' Nineteen of the 35 relations with scored rows take their benchmark from a
 #' review of a single behavior domain (exercise, condom use, blood donation
 #' or pro-environmental behavior), and most of their later tests come from
