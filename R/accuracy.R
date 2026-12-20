@@ -23,7 +23,10 @@
 #'   applies to theory values too, since the function cannot tell where a
 #'   commitment came from. See "Missing commitment uncertainty" in [qtp()].
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
-#'   vector aligned with `estimate`. See [qtp_tau()].
+#'   vector aligned with `estimate`. See [qtp_tau()]. The default 0 assumes
+#'   no heterogeneity; with real data, replace it by an estimate from
+#'   [qtp_tau()] or from other evidence (unlike [qtp_compare()], this
+#'   function still has a default).
 #' @param levels Central predictive-interval levels whose coverage is
 #'   reported.
 #' @return A data frame with columns `pred_sd`, `z`, `pit` (probability
