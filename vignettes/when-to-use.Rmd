@@ -1,0 +1,46 @@
+---
+title: "When to use qtpR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{When to use qtpR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+qtpR treats the numbers a research program commits to as dated forecasts and scores them against the evidence that came later. This page is for deciding whether your case fits before you prepare data. It lists what the method needs, the cases it does not handle yet, and the decisions you will make. `vignette("procedure", package = "qtpR")` then takes you through the analysis step by step.
+
+## What you need
+
+| Prerequisite | Why it is needed | If it is missing |
+|---|---|---|
+| Relations between constructs, each one quantity on one scale (for example, the correlation of intention with later behavior) | Each relation is scored on its own, and its estimates are pooled | Split the theory into relations before collecting data. Commitments that are not single numbers are not handled (see below). |
+| A commitment for each relation: a number the theory, a revision or an earlier source states | The commitment is the forecast being scored | Use `commitment = "earliest"`, which takes the earliest estimate of each relation as its commitment. A good score then says that the first estimate generalized, not that a theory specified the magnitude (Step 1 of the procedure). |
+| A date for each commitment and each estimate (a publication year) | Only evidence published after a commitment can test it as a forecast | Record `anchor_year`. Without it, `qtp()` also scores rows published before the commitment, and its issue lines count them. |
+| Several later estimates per relation, each with a standard error | The scores compare each estimate with a predictive distribution, which needs the SE | Rows without an SE are kept but not scored, and `qtp()` counts them. `qtp_check()` notes relations whose skill rows come from fewer than 10 sources: their own skill SEs are unreliable. |
+| A scale on which sampling errors are roughly normal | The predictive distributions are normal | Convert before entering the data: Fisher z for correlations, logs for ratios and risks (Concern 6 of the procedure). |
+| A source ID for each estimate | The source that set a commitment is held out from its own test | Give each publication an ID. When the data are primary samples and the reviews that pooled them, use `qtp_reviews()`, which counts every sample once. |
+
+The method is not specific to psychology. Effect sizes, rates, risks, elasticities and physical constants all qualify when they meet these conditions (Concern 6 of the procedure).
+
+## When the method does not fit yet
+
+- **Commitments that are not one number per relation.** An ordering ("A exceeds B"), a sign alone, a unique (partial) effect that controls for other predictors, or a joint commitment over several relations cannot be scored. Scoring a revision that changes only unique effects needs both versions to state those effects as relations of their own ([issue #10](https://github.com/JUhalt/qtpR/issues/10)).
+- **References that allow for moderators or small-study effects.** The reference forecaster pools every earlier estimate of a relation. When estimates differ by a moderator, or small studies report larger effects, the reference does not adjust for it ([issue #12](https://github.com/JUhalt/qtpR/issues/12)). In the bundled TPB sheet, rows that are levels of a moderator are set apart for this reason (see `?qtpR`).
+- **Effect-level rows that share primary studies.** When the rows are meta-analyses, `qtp()` cannot tell which primary studies they share. `qtp_check()` reads a `primary_studies` column if you supply one and warns about shared studies, but the scores do not adjust for them. Study-level data with `qtp_reviews()` count every sample once (Concern 4 of the procedure).
+- **A selected literature.** The scores take the published estimates as given. Selective publication can make a stable effect look as if it changed. Step 7 of the procedure and `?qtp_progress` give the checks and their limits.
+- **A verdict on the program.** qtpR reports scores and diagnostics, not labels such as "progressive". In a simulation, a rule that labeled programs from evidence against zero called 61% of programs whose predictions worsened "consistently progressive" (`studies/sim1-trajectory-labels`). Labels based on the accuracy scores would need a calibration study of their own ([issue #39](https://github.com/JUhalt/qtpR/issues/39)).
+
+## The decisions you make
+
+Each decision is an argument of `qtp()`. `?qtp` describes each argument in full, and `qtp_check(fit)` tests the assumptions behind them once you have a fit (Step 4 of the procedure).
+
+| Decision | Argument | Default | Alternatives | Read more |
+|---|---|---|---|---|
+| Where the commitments come from | `commitment` | none: you must choose | `"provided"` (the `delta` column), `"earliest"` (the first estimate of each relation) | `?qtp`, `?qtp_founders`, Step 1 |
+| Which rows are scored | `holdout` | `"source"`: leaves out the commitment's own source, rows whose source is unknown, and rows published before the commitment | `"later"` (only rows after `anchor_year`), `"none"` (every row) | `?qtp`, Step 2 |
+| The between-study SD (tau) | `tau` | `"relation"`: one value per relation, from all its rows | `"prequential"` (only earlier rows), one number, or one named value per relation | `?qtp`, `?qtp_tau`, the heterogeneity checks of `qtp_check()` |
+| The reference forecaster | `reference` | `"cumulative"`: a running meta-analysis of the earlier evidence | `"none"` (no skill scores) | `?qtp` |
+| Tied earliest estimates (with `"earliest"`) | `ties` | `"pool"`: combines them by inverse-variance weighting | `"drop"` | `?qtp_founders` |
+| Evidence against zero (legacy) | `evidence` | `"both"` | `"signed"`, `"bayes"` | `?qtp_hq` |
+
+With `tau = "relation"`, the spread of each relation is estimated from rows published after some of its forecasts, so the scores are not strictly prequential. `tau = "prequential"` avoids that, at the cost of noisy estimates from few earlier rows (`?qtp`).

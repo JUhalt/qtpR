@@ -23,6 +23,17 @@
 #'   predictions, so qtpR reports it as a legacy index, not as a measure of
 #'   accuracy or of progress.
 #'
+#' **What the scores measure.** The accuracy scores ask whether a
+#' program's quantitative commitments anticipated the evidence that came
+#' after them. They judge each commitment as a forecast, with proper scoring
+#' rules (Gneiting and Raftery, 2007), against a forecaster that pools the
+#' evidence available at the time. They do not measure explanatory scope,
+#' coherence or predictions that are not numbers; they do not say whether a
+#' number came from a theory or from an earlier estimate; and they give no
+#' verdict on a program. The README section "What the scores measure"
+#' gives the sources and the simulations, and
+#' `vignette("when-to-use", package = "qtpR")` lists what the method needs.
+#'
 #' Founding sources, retrodictions and unknown anchors are held out by
 #' default; see [qtp_founders()] and [qtp_diagnostics()].
 #'

@@ -9,6 +9,10 @@ navbar:
     right: [search, github]
 
 articles:
+  - title: Before you start
+    navbar: ~
+    contents:
+      - when-to-use
   - title: Worked examples
     navbar: ~
     contents:
