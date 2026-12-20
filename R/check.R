@@ -604,8 +604,6 @@ check_assumption_labels <- c(
 
 check_severity_levels <- c("skipped", "ok", "note", "warning", "serious")
 
-`%||%` <- function(a, b) if (is.null(a)) b else a
-
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
 
 # Validates the arguments shared by the qtp_check() methods.

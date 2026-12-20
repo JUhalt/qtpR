@@ -1,6 +1,6 @@
 # Decisions that block v0.1.0 (status 2026-12-11)
 
-**Decided 2026-12-10:** all recommendations accepted, except D4, which is American English (`Language: en-US`) instead of British. D9 is tested by an explicit CI job for the minimum version rather than `oldrel`, because `oldrel-1` is R 4.5 and would not test the declared minimum. *Changed 2026-12-11:* the minimum is now R 4.2.0. The R 4.1 job failed on every run while its installer set up, before any package code ran, and two attempts to repair it did not help; the maintainer chose to raise the minimum instead.
+**Decided 2026-12-10:** all recommendations accepted, except D4, which is American English (`Language: en-US`) instead of British. D9 is tested by an explicit CI job for the minimum version rather than `oldrel`, because `oldrel-1` is R 4.5 and would not test the declared minimum. *Changed 2026-12-11:* the minimum is now R 4.2.0. The R 4.1 job failed on every run while its installer set up, before any package code ran, and two attempts to repair it did not help; the maintainer chose to raise the minimum instead. *Changed 2026-12-20:* the minimum is now R 4.5.0, a firm requirement that the maintainer set for all of their R packages; the CI job for the minimum runs R 4.5.0.
 
 - **Done:**
   - D3: the data license is stated in the README, in `data-raw/README.md` and in `?qtpR`.
@@ -9,7 +9,7 @@
   - D6: renames (a)–(e).
   - D7: the legacy functions are kept.
   - D8: the raw files moved to `data-raw/review-level/`.
-  - D9: `R (>= 4.2.0)`, with an R 4.2 CI job (first `R (>= 4.1.0)`; changed on 2026-12-11, see above).
+  - D9: `R (>= 4.5.0)`, with an R 4.5.0 CI job (first `R (>= 4.1.0)`, then `R (>= 4.2.0)`; changed on 2026-12-11 and 2026-12-20, see above).
   - D12: no logo.
 - **#8:** the corrections were checked a second time, independently, against the PDFs. All six groups were accepted on 2026-12-11 and applied (`tools/data-corrections-8.md`).
 - **Second round of TPB corrections:** the 417 rows that #8 did not check were re-extracted. All nine groups of changes and the recommendations on the rows without a printed replacement were accepted on 2026-12-11 and applied: 187 values corrected in 104 rows, 25 rows removed, 10 kept with a caveat (`tools/data-corrections-2.md`).

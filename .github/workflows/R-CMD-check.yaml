@@ -37,8 +37,9 @@ jobs:
       matrix:
         # A pull request: Ubuntu with R release. Started by hand: macOS and
         # Windows with R release; Ubuntu with R devel, release, oldrel-1 and
-        # the declared minimum (DESCRIPTION: R >= 4.2.0), which has its own
-        # job because oldrel-1 is a much newer version. The lines below fold
+        # the declared minimum itself (DESCRIPTION: R >= 4.5.0). The minimum
+        # has its own job, on R 4.5.0 exactly: oldrel-1 is the newest R 4.5
+        # until R 4.7.0 is out, and moves on after that. The lines below fold
         # into one line, so the expression is read as written.
         config: >-
           ${{ fromJSON(github.event_name == 'workflow_dispatch' &&
@@ -47,7 +48,7 @@ jobs:
           {"os": "ubuntu-latest", "r": "devel", "http-user-agent": "release"},
           {"os": "ubuntu-latest", "r": "release"},
           {"os": "ubuntu-latest", "r": "oldrel-1"},
-          {"os": "ubuntu-latest", "r": "4.2"}]' ||
+          {"os": "ubuntu-latest", "r": "4.5.0"}]' ||
           '[{"os": "ubuntu-latest", "r": "release"}]') }}
 
     env:

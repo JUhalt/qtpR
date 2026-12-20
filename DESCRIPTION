@@ -23,7 +23,7 @@ License: GPL-3
 Language: en-US
 URL: https://github.com/JUhalt/qtpR, https://juhalt.github.io/qtpR/
 BugReports: https://github.com/JUhalt/qtpR/issues
-Depends: R (>= 4.2.0)
+Depends: R (>= 4.5.0)
 Imports: stats, utils
 Suggests: ggplot2, knitr, rmarkdown, testthat (>= 3.0.0)
 VignetteBuilder: knitr
