@@ -17,6 +17,8 @@ The second family is **not** a measure of accuracy, and on its own it does not t
 
 ## Install
 
+qtpR needs R 4.5.0 or later; older versions of R cannot install it.
+
 ```r
 # install.packages("remotes")
 remotes::install_github("JUhalt/qtpR", dependencies = TRUE, build_vignettes = TRUE)

@@ -11,7 +11,7 @@ These renames make the names say what the functions do. No computed value change
 * Fits store these settings under the new names: `fit$commitment` instead of `fit$founder`, and `fit$evidence` instead of `fit$framework`. `qtp_reviews()` fits no longer carry `founder = "reviews"`, and their `framework` element (`"none"`) is now `evidence`. Code that reads the old names gets `NULL`.
 * `qtp_calibration()` is removed. It returned prediction errors, not calibration. `qtp_hq()` already returns `signed_error` and `absolute_error`, and `qtp_accuracy()` scores calibration.
 * The raw review-level extractions `ch_meta.csv` and `itt_meta.csv` moved from `inst/extdata` to `data-raw/review-level/`. They were not in qtpR's format, so they are no longer installed. Both are retired and must not be used for analysis: an audit against the source PDFs found the integrated threat table unusable (`tools/data-audit-itt.md`), and the intergroup contact table has the same origin.
-* qtpR now requires R 4.2.0 or later.
+* qtpR now requires R 4.5.0 or later.
 * The bundled effect-size extractions are licensed CC BY 4.0. The code stays GPL-3. See `LICENSE.note`.
 * The documentation, messages and data notes now use American English. Published titles keep their original spelling.
 * The scripts under `studies/` ran against earlier versions and keep the old names.
