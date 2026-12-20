@@ -20,13 +20,17 @@ cumulative value missing from the first year containing an unscored row
 onwards, which is appropriate only when every row should be scorable.}
 }
 \value{
-A data frame with columns \code{year}, \code{rows}, \code{included}, \code{scored},
+A data frame of class \code{qtp_trajectory} with columns \code{year},
+\code{rows}, \code{included}, \code{scored},
 \code{no_reference} (included rows without earlier evidence, for which
 skill is undefined; 0 for other scores), \code{unscored} (other included
 rows lacking a score, for example a missing SE), \code{total}, \code{mean_score}
 and \code{cumulative} (\code{NA} before the first year with a score). Years with
 no included rows (for example, years holding only founding sources)
-contribute nothing.
+contribute nothing. Its print method shows as 0 the values of
+\code{total}, \code{mean_score} and \code{cumulative} that differ from 0 only by
+rounding error (for example a skill of 3e-17 where the commitment and
+the reference forecaster coincide); the stored values are unchanged.
 }
 \description{
 Sums a row-level score of the scored rows within each publication year

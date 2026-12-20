@@ -39,8 +39,10 @@
 #' columns.
 #'
 #' `qtp_read()` expects the column names of the template. Columns with
-#' other names are kept but not used, so a misspelled optional column (for
-#' example `deltase` for `delta_se`) is read as absent without a message.
+#' other names are kept but not used. A column whose name is close to an
+#' absent template column (for example `deltase` or `Delta SE` for
+#' `delta_se`) gives a warning that names the column it was probably meant
+#' to be; rename it in the sheet.
 #' If your sheet names the required columns differently, rename them in the
 #' sheet, or read it with [utils::read.csv()] and name the columns in
 #' [qtp()] (for example `qtp(d, commitment = "provided", effect = "r")`).
@@ -76,12 +78,36 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
                       if (type == "effects") "qtp_template()" else
                         paste0("qtp_template(type = \"", type, "\")"))
   d <- sheet$data
+  near_miss_columns(names(d), names(qtp_template(type = type)))
   d <- switch(type, effects = check_effects_sheet(d, sheet$decimal_comma),
               samples = check_samples_sheet(d, sheet$decimal_comma),
               reviews = check_reviews_sheet(d, sheet$decimal_comma),
               membership = check_membership_sheet(d))
   rownames(d) <- NULL
   d
+}
+
+# Warns about columns that look like a misspelled template column while that
+# template column is absent: the same letters apart from case, spaces, dots
+# and underscores, or one letter off (two for names of six letters or more).
+# Such columns are kept but not used, so without the warning a misspelled
+# optional column would silently count as absent.
+near_miss_columns <- function(have, known) {
+  norm <- function(x) gsub("[^a-z0-9]", "", tolower(x))
+  absent <- setdiff(known, have)
+  extra <- setdiff(have, known)
+  extra <- extra[nzchar(norm(extra))]
+  if (!length(absent) || !length(extra)) return(invisible(NULL))
+  dist <- utils::adist(norm(extra), norm(absent))
+  limit <- ifelse(nchar(norm(absent)) >= 6L, 2L, 1L)
+  close <- sweep(dist, 2L, limit, "<=")
+  hit <- which(rowSums(close) > 0L)
+  if (!length(hit)) return(invisible(NULL))
+  meant <- vapply(hit, function(i) absent[which.min(ifelse(close[i, ], dist[i, ], Inf))], character(1))
+  warning("Column(s) not used because their names differ from the template: ",
+          paste0("'", extra[hit], "' (did you mean '", meant, "'?)", collapse = ", "),
+          ". Rename them in the sheet.", call. = FALSE)
+  invisible(NULL)
 }
 
 # Parses a CSV sheet into a data frame of text columns: detects the encoding

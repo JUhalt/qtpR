@@ -41,8 +41,8 @@ never scored. With \code{commitment = "provided"}, a row counts as a
 retrodiction only when its commitment has an \code{anchor_year}. A
 commitment with a blank \code{anchor_year} (a theory-derived value, or one
 with an \code{anchor_id}) is scored on every row of its relation from other
-sources, including rows published before it, and no issue line says
-so; record \code{anchor_year} to exclude them.}
+sources, including rows published before it; an issue line counts
+these rows. Record \code{anchor_year} to exclude them.}
 
 \item{evidence}{Which evidence-against-zero series appear in summaries:
 \code{"both"} (default), \code{"signed"} (Witte's HQ and its variance-scaled

@@ -68,8 +68,10 @@ columns are kept as text. Only the \code{"effects"} layout gains \code{delta}
 columns.
 
 \code{qtp_read()} expects the column names of the template. Columns with
-other names are kept but not used, so a misspelled optional column (for
-example \code{deltase} for \code{delta_se}) is read as absent without a message.
+other names are kept but not used. A column whose name is close to an
+absent template column (for example \code{deltase} or \verb{Delta SE} for
+\code{delta_se}) gives a warning that names the column it was probably meant
+to be; rename it in the sheet.
 If your sheet names the required columns differently, rename them in the
 sheet, or read it with \code{\link[utils:read.csv]{utils::read.csv()}} and name the columns in
 \code{\link[=qtp]{qtp()}} (for example \code{qtp(d, commitment = "provided", effect = "r")}).

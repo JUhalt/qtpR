@@ -58,7 +58,9 @@
 #'   size column, for rows implying more than `implied_n_ratio` times the
 #'   reported N.
 #' * `within_relation_duplicates`: rows repeated exactly within a relation
-#'   (counted once as evidence, but every copy is scored); note.
+#'   (counted once as evidence, but every copy is scored); note. Copies of
+#'   an observation stacked once per theory version (a `theory_version`
+#'   column) are counted apart and are not flagged.
 #'
 #' @section Group 2, heterogeneity (`"heterogeneity"`):
 #' Per relation with at least 2 evidence rows: \eqn{\mu_{FE} = \sum w y / W},
@@ -1959,10 +1961,20 @@ check_run <- function(cf, opt) {
                  chk_pct(sr$share), sr$rel_err_25, sr$scored_rel_err_25, chk_pct(th$se_rel_err, 0),
                  if (is.na(sr$hq_share)) "" else sprintf(" They hold %s of unscaled HQ.", chk_pct(sr$hq_share))))
     out$implied_n <- check_implied_n(cf, th, flag, skip)
-    dups <- sum(!is.na(rows$estimate) & !is.na(rows$se)) - sum(cf$ev)
+    copies <- sum(!is.na(rows$estimate) & !is.na(rows$se)) - sum(cf$ev)
+    # Copies that differ only in theory_version are stacked versions, by design.
+    dups <- if (copies > 0L && "theory_version" %in% names(rows)) {
+      has <- !is.na(rows$estimate) & !is.na(rows$se)
+      key <- paste(rows$relation, rows$source_id, rows$year, rows$estimate, rows$se,
+                   rows$theory_version, sep = "\r")[has]
+      sum(duplicated(key))
+    } else copies
+    stacked <- copies - dups
+    stacked_note <- if (stacked > 0) sprintf(" %d further row(s) repeat an observation under another theory version (stacked versions), as intended; each version scores its own copy.", stacked) else ""
     flag(A, "within_relation_duplicates", "program", NA, "rows", dups, "0", if (dups > 0) "note" else "ok",
-         if (dups > 0) sprintf("%d row(s) repeat another row of their relation exactly (same %s, year, estimate and SE). Tau and the reference count them once, but every copy is scored.",
-                               dups, w$cluster) else "No row repeats another row of its relation exactly.")
+         paste0(if (dups > 0) sprintf("%d row(s) repeat another row of their relation exactly (same %s, year, estimate and SE). Tau and the reference count them once, but every copy is scored.",
+                                      dups, w$cluster) else "No row repeats another row of its relation exactly.",
+                stacked_note))
   }
 
   # ---------------------------------------------------------------- heterogeneity

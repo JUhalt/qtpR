@@ -54,10 +54,9 @@ as_numeric_column <- function(x, label) {
 #' @param relation,year,effect,se,source Names of the columns holding the
 #'   relation tested, the publication year, the effect estimate, its
 #'   sampling standard error, and the source (study or meta-analysis) ID,
-#'   as strings or variables holding strings. (Unlike [qtp()],
-#'   `qtp_prepare()` does not accept bare names.)
+#'   as strings, variables holding strings, or bare names, as in [qtp()].
 #' @param delta,delta_se Names of optional columns holding supplied
-#'   commitments and their uncertainty, as strings.
+#'   commitments and their uncertainty, given in the same ways.
 #' @return `data` with standardized columns `relation`, `year`, `estimate`,
 #'   `se`, `source_id` and, when present, `delta` and `delta_se`.
 #' @family program
@@ -78,6 +77,14 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
     stop("Supply a nonempty data frame with unique column names", call. = FALSE)
   }
   data <- as.data.frame(data, stringsAsFactors = FALSE)
+  env <- parent.frame()
+  given <- list(relation = substitute(relation), year = substitute(year), effect = substitute(effect),
+                se = substitute(se), source = substitute(source), delta = substitute(delta),
+                delta_se = substitute(delta_se))
+  given <- Map(function(expr, label) column_arg(expr, env, data, label, caller = "qtp_prepare()"),
+               given, names(given))
+  relation <- given$relation; year <- given$year; effect <- given$effect; se <- given$se
+  source <- given$source; delta <- given$delta; delta_se <- given$delta_se
   fields <- c(relation = relation, year = year, estimate = effect, se = se, source_id = source)
   if (anyNA(fields) || !all(vapply(fields, is.character, logical(1))))
     stop("Specify one column name for each field", call. = FALSE)
@@ -491,8 +498,8 @@ stacking_hint <- function(d, mapped = character()) {
 #'   retrodiction only when its commitment has an `anchor_year`. A
 #'   commitment with a blank `anchor_year` (a theory-derived value, or one
 #'   with an `anchor_id`) is scored on every row of its relation from other
-#'   sources, including rows published before it, and no issue line says
-#'   so; record `anchor_year` to exclude them.
+#'   sources, including rows published before it; an issue line counts
+#'   these rows. Record `anchor_year` to exclude them.
 #' @param evidence Which evidence-against-zero series appear in summaries:
 #'   `"both"` (default), `"signed"` (Witte's HQ and its variance-scaled
 #'   forms) or `"bayes"` (the informed Bayes factor).
@@ -683,7 +690,16 @@ resolve_tau <- function(tau, d, evidence) {
   if (!is.numeric(tau) || !length(tau) || any(!is.finite(tau)) || any(tau < 0))
     stop("tau must be 'prequential', 'relation' or nonnegative numbers", call. = FALSE)
   tau <- stats::setNames(as.vector(tau), names(tau))
-  if (length(tau) == 1L) return(list(tau = rep(unname(tau), n), source = rep("supplied", n)))
+  if (length(tau) == 1L) {
+    nm <- names(tau)
+    # "all" is the name qtp_tau() gives one pooled value; it is meant for every relation.
+    if (!is.null(nm) && !is.na(nm) && nzchar(nm) && nm != "all" && !all(unique(d$relation) %in% nm))
+      warning("tau has one value, named '", nm, "'",
+              if (!nm %in% d$relation) ", which matches no relation in the data",
+              "; it is applied to every relation. Give one named value per relation ",
+              "to set them separately.", call. = FALSE)
+    return(list(tau = rep(unname(tau), n), source = rep("supplied", n)))
+  }
   if (is.null(names(tau)) || !all(unique(d$relation) %in% names(tau)))
     stop("A tau vector needs one named value per relation",
          if (!is.null(names(tau))) {
@@ -715,6 +731,10 @@ fit_issues <- function(fit, mapped = character()) {
       "known source (anchor_id) were excluded; see ?qtp_founders"))
   add(ex[["retrodiction"]] > 0L, paste0(ex[["retrodiction"]],
       " row(s) published before their commitment were excluded as retrodictions"))
+  undated <- if (fit$commitment == "provided" && fit$holdout != "none")
+    sum(scored & !is.na(d$delta) & is.na(d$anchor_year)) else 0L
+  add(undated > 0L, paste0(undated, " scored row(s) have a commitment without anchor_year, so rows ",
+      "published before it could not be excluded as retrodictions (record anchor_year to exclude them)"))
   add(ex[["not after the commitment year"]] > 0L, paste0(ex[["not after the commitment year"]],
       " row(s) not published after their commitment's anchor_year (or with none) were excluded by holdout = 'later'"))
   add(fit$holdout == "none" && any(inc & d$same_source %in% TRUE), paste0(sum(inc & d$same_source %in% TRUE),
@@ -910,13 +930,17 @@ default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else 
 #'   `"skill_crps"` when the fit has a reference forecaster and `"crps"`
 #'   when it was fitted with `reference = "none"`.
 #' @inheritParams qtp_periods
-#' @return A data frame with columns `year`, `rows`, `included`, `scored`,
+#' @return A data frame of class `qtp_trajectory` with columns `year`,
+#'   `rows`, `included`, `scored`,
 #'   `no_reference` (included rows without earlier evidence, for which
 #'   skill is undefined; 0 for other scores), `unscored` (other included
 #'   rows lacking a score, for example a missing SE), `total`, `mean_score`
 #'   and `cumulative` (`NA` before the first year with a score). Years with
 #'   no included rows (for example, years holding only founding sources)
-#'   contribute nothing.
+#'   contribute nothing. Its print method shows as 0 the values of
+#'   `total`, `mean_score` and `cumulative` that differ from 0 only by
+#'   rounding error (for example a skill of 3e-17 where the commitment and
+#'   the reference forecaster coincide); the stored values are unchanged.
 #' @family trajectories
 #' @examples
 #' set.seed(1)
@@ -948,7 +972,23 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
   }))
   out$cumulative <- accumulate(out$total, out$unscored > 0, missing)
   attr(out, "score") <- score
+  class(out) <- c("qtp_trajectory", "data.frame")
   out
+}
+
+#' @export
+print.qtp_trajectory <- function(x, ...) {
+  shown <- x
+  for (col in intersect(c("total", "mean_score", "cumulative"), names(shown))) {
+    v <- shown[[col]]
+    if (!is.numeric(v) || all(is.na(v))) next
+    # Rounding error only: below 1e-10 of the column's scale (at least 1).
+    tol <- 1e-10 * max(1, max(abs(v), na.rm = TRUE))
+    v[!is.na(v) & abs(v) < tol] <- 0
+    shown[[col]] <- v
+  }
+  print(structure(shown, class = "data.frame"), ...)
+  invisible(x)
 }
 
 #' Data-quality and dependence diagnostics
