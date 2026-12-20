@@ -173,7 +173,7 @@ names(qtp_template(type = "membership"))
 
 Give a path, as in `qtp_template("samples.csv", type = "samples")`, to write a sheet to fill in; read it back with `qtp_read(path, type = "samples")`. `qtp_fisher_z()` converts correlations and `qtp_se_from_ci()` turns confidence intervals into SEs.
 
-In the example, two coders transcribed the per-study tables of seven reviews independently. Three of the eight checkpoints print per-study tables, so their membership is in `pooled_in`. The other five print only reference lists, so their membership is coded by paper in the membership sheet. Two moderators are added: `sample_set` separates samples from the broad TRA/TPB reviews from those of four domain-specific reviews (condom use, screening, organic food, physical activity with disability), and `measure` records whether intention was measured as a behavioral intention (BI) or a behavioral expectation (BE); samples whose reviews did not code the measure, or that mixed both, form a third stratum, `other`.
+In the example, two coders transcribed the per-study tables of seven reviews independently: three of the eight checkpoints (Sheppard et al., 1988; Kim and Hunter, 1993; Randall and Wolff, 1994) and four domain-specific reviews that are not checkpoints but supplied further samples (condom use, screening, organic food, physical activity with disability). The three checkpoints print per-study tables, so their membership is in `pooled_in`. The other five print only reference lists, so their membership is coded by paper in the membership sheet. Two moderators are added: `sample_set` separates samples from the broad TRA/TPB reviews from those of four domain-specific reviews (condom use, screening, organic food, physical activity with disability), and `measure` records whether intention was measured as a behavioral intention (BI) or a behavioral expectation (BE); samples whose reviews did not code the measure, or that mixed both, form a third stratum, `other`.
 
 ```{r samples}
 samples <- read.csv(ex("tpb-ib-samples.csv"))
@@ -251,7 +251,7 @@ chk
 |---|---|---|
 | FAIL | An assumption is likely violated in a way that changes a headline number or its meaning | Fix the data or the model before reporting. If the check is about the commitments themselves (their calibration), it is a result: report it, and do not drop rows to make it pass |
 | WARN | A possible problem that affects a reported number or its uncertainty | Report a sensitivity analysis (Step 7), or say why it does not matter |
-| NOTE | Passed, with a caveat | Read the caveat; mention it if it bears on the claim |
+| NOTE | Worth reading: descriptive, a known limitation, or a finding too weak for a warning | Read it; mention it if it bears on the claim |
 | PASS | No problem found | Report that the check was run |
 | N/A | The check could not be run on this fit | Say which checks were not run, and why |
 
@@ -379,7 +379,7 @@ plot(progress)
 **Answer.** At three levels, with code in the source repository (<https://github.com/JUhalt/qtpR>):
 
 - **Arithmetic.** The scores are standard proper scoring rules, and the unit tests check them against closed forms and numerical integration. The legacy evidence-against-zero scores reproduce the original analysis scripts to 1e-10.
-- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect.
+- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` in the source repository (not installed with the package) runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect.
 - **The premise.** `studies/sim1-trajectory-labels` simulated 256,000 programs in 256 conditions and showed that cumulative evidence against zero cannot tell improving from worsening programs, while prediction error in fresh samples can (Step 1). `studies/sim2-validation` (Studies 2a–2c, with a dated protocol amendment) asks which mechanisms make evidence against zero "mature" while accuracy stays constant, which rules recover generatively defined classes of programs, and what the error rates of revision tests are when checkpoints share samples. Its README gives the status of the confirmatory run.
 :::
 
@@ -532,6 +532,8 @@ The revision gains `r sgn(cg$mean)` CRPS per sample (SE `r num(cg$se)`, clustere
 Theory versions often commit to different relations: the theory of reasoned action states nothing about perceived behavioral control, and the theory of planned behavior does. Averaging each version over its own relations would reward dropping the relations it predicted badly. `qtp_versions()` therefore scores every version on the union of the relations the versions commit to, by default on the observations published after the latest of their commitments. Where a version makes no commitment it is scored as the running meta-analysis (skill 0), so on the same observations (the default) dropping a relation changes a version's score by exactly what the old commitment did against the accumulated evidence, and the columns `from_a_only` and `from_b_only` show how much of a difference comes from dropped or added relations. With effect-level rows stacked once per version, each carrying that version's commitment and its `theory_version`:
 
 ```{r versions, eval = FALSE}
+# effects: your effect-level rows, stacked once per version, with a
+# theory_version column (?qtp_versions has an example that runs)
 fit_v <- qtp(effects, commitment = "provided")
 qtp_versions(fit_v, by = "theory_version")
 ```
