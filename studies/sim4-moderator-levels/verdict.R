@@ -352,9 +352,9 @@ gap_stat <- function(xL, xC, bL, bC, fL, fC, band) {
   c(est = mean(d), m = if (length(d) > 1L) stats::sd(d) / sqrt(length(d)) else NA_real_)
 }
 paired <- list()
-AF <- list()
-W_extra <- list()                     # K2 and K3: a resolved absence of increase is needed for W
-dec_cells <- des$cell                 # the 30 level cells and cell K (P8)
+AF <- list()                          # strict first draft only (R7); the present rule uses PR$AF_rule
+W_extra <- list()                     # strict first draft only (R7): K2 and K3 absence of increase
+dec_cells <- des$cell                 # all 31 cells are classified and paired; the present rule decides on dec_rule
 for (cc in dec_cells) {
   cs <- as.character(cc)
   mode <- des$mode[des$cell == cc]
@@ -532,8 +532,11 @@ cat(switch(record,
   C = "  C: the default is to change. The cells, measures and families that gave it are listed above. Whether and how the sheet changes is the maintainer's decision (P12).\n",
   W = paste0("  W: the default has a warrant from this pre-specified simulation, for the sheet with md5 5862b108056e5f70d1bdf864b62d001f only (rule 5). ",
              "Scope: every tier-1 measure of L (M1, pooled M3, M4, M5s, M6 and M7; in cell K M1, M3, M4, M6 and M7) passed in the deciding cells ",
-             "(spreads 0, .04 and \"sheet\", and cell K), no screen gave an attributable failure, and no control failed; within the scope of P14 and ",
-             "at the resolution printed beside each measure. M5, K2, K3 and the spreads .08 and .16 do not enter it (P18). The record does not carry to any other sheet.\n"),
+             "(spreads 0, .04 and \"sheet\"; every overlap of Somoray, with McEachan and Li at overlap 0; both dependences; and cell K), ",
+             "no screen gave an attributable failure, and no control failed; within the scope of P14 and ",
+             "at the resolution printed beside each measure. M5, K2, K3 and the spreads .08 and .16 do not enter it (P18). ",
+             "A screen listed below under \"no warrant for this measure\" as FAIL is a known failure of L that the run does not attribute to the levels. ",
+             "The record does not carry to any other sheet.\n"),
   U = "  U: unresolved, no warrant (rule 4). Any action is the maintainer's decision (P12).\n"))
 if (record == "C") cat("  Families with an attributable failure:", paste(sort(unique(AFr$family)), collapse = ", "), "\n")
 if (record == "U") {
@@ -541,7 +544,7 @@ if (record == "U") {
   un <- T1[T1$class == "UNRESOLVED", ]
   fl <- T1[T1$class == "FAIL", ]
   if (nrow(un)) cat(sprintf("  U because %d tier-1 measures of L are UNRESOLVED.\n", nrow(un)))
-  if (nrow(fl)) cat(sprintf("  U because %d tier-1 measures of L FAIL where the comparator fails as much (a limit of the package that the levels do not cause; no attributable failure).\n", nrow(fl)))
+  if (nrow(fl)) cat(sprintf("  U because %d tier-1 measures of L FAIL without an attributable failure (the comparator also fails or is unresolved, and the gap is not resolved: a limit that the run does not attribute to the levels).\n", nrow(fl)))
   if (control_failed) cat("  U because a control failed.\n")
   if (nrow(un) + nrow(fl)) { cat("  Tier-1 measures of L that are not PASS:\n"); print(rbind(un, fl)[, c("cell", "spread", "measure", "class")], row.names = FALSE) }
 }
@@ -560,8 +563,8 @@ if (nrow(scr)) print(scr[, c("cell", "spread", "measure", "class")], row.names =
 cat("\n--- Reported only; none of the following changes the record ---\n")
 cat(sprintf("The strict first draft (commit 368cbb1: all 30 level cells and cell K; M5, K2 and K3 as attributable failures; W needing every deciding measure of L, O and A): %s\n",
             strict_record(des$cell)))
-cat("Record of the present rule from each family alone, in the deciding cells:\n")
-for (fam in FAMS_RULE) cat(sprintf("  %-8s %s\n", fam, rule_record(dec_rule, fam)))
+cat("Record of the present rule from each family alone, in the deciding cells (K1 is a screen family with no tier-1 measure: AF or no AF):\n")
+for (fam in FAMS_RULE) cat(sprintf("  %-8s %s\n", fam, if (fam == "K1") { if (rule_record(dec_rule, fam) == "C") "AF" else "no AF" } else rule_record(dec_rule, fam)))
 add08 <- des$cell[des$mode == "levels" & des$spread == "0.08"]
 add16 <- des$cell[des$mode == "levels" & des$spread == "0.16"]
 cat(sprintf("Present rule with the cells of spread .08 added: %s; with .08 and .16 added: %s\n",
@@ -583,14 +586,17 @@ pe_in <- ifelse(pe$family %in% c("M5", "M5s", "M6"), pe$est >= K$band_miss[1] & 
 cat(sprintf("Point-estimate reading (no MC SE): %d of %d tier-1 values of L in the deciding cells lie inside their band\n", sum(pe_in, na.rm = TRUE), length(pe_in)))
 cat("\nGate G4 detail and the oracle's M6 (reported):\n")
 print(V[V$proc %in% c("oracle", "oracle_L"), c("cell", "proc", "measure", "est", "m")], row.names = FALSE, digits = 4)
-cat("\nSE ratio (mean stated SE / within-block SD of mean skill) and bias of mean skill against the overall-only target, in units of the mean SE:\n")
+cat("\nSE ratio (mean stated SE / within-block SD of mean skill), bias of mean skill against the overall-only target in units of the mean SE,\n")
+cat("and, for L beside M5s, L's mean skill minus Lsh's in units of L's mean SE and of L's within-block SD (reported; P7, P8):\n")
 sr <- do.call(rbind, lapply(des$cell[des$mode == "levels"], function(cc) {
   pp <- perprog[[as.character(cc)]]
   do.call(rbind, lapply(setdiff(names(pp), "oracle"), function(pn) {
     x <- pp[[pn]]
     wsd <- sqrt(mean(tapply(x$S, x$block, stats::var, na.rm = TRUE), na.rm = TRUE))
     bias <- mean(tapply(x$S - pp$O$S, x$block, mean, na.rm = TRUE), na.rm = TRUE)
-    data.frame(cell = cc, proc = pn, se_ratio = mean(x$SE, na.rm = TRUE) / wsd, bias_in_se = bias / mean(x$SE, na.rm = TRUE))
+    bsh <- if (pn == "L" && !is.null(pp$Lsh)) mean(tapply(x$S - pp$Lsh$S, x$block, mean, na.rm = TRUE), na.rm = TRUE) else NA_real_
+    data.frame(cell = cc, proc = pn, se_ratio = mean(x$SE, na.rm = TRUE) / wsd, bias_in_se = bias / mean(x$SE, na.rm = TRUE),
+               L_minus_Lsh_in_se = bsh / mean(x$SE, na.rm = TRUE), L_minus_Lsh_in_wsd = bsh / wsd)
   }))
 }))
 print(sr, row.names = FALSE, digits = 3)

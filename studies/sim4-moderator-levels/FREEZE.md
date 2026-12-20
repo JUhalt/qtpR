@@ -1,8 +1,10 @@
-# Freeze record, sim4-moderator-levels (2026-12-19, second freeze)
+# Freeze record, sim4-moderator-levels (2026-12-19, third freeze)
 
-This record freezes the test of `protocol.md`: its scripts, the package source it runs on, the commands, and the one follow-up the protocol allows. It is in force from the commit that enters this record and `pins.txt` in the repository, and replaces the first freeze (commit 368cbb1). No full run was made before that commit.
+This record freezes the test of `protocol.md`: its scripts, the package source it runs on, the commands, and the one follow-up the protocol allows. It is in force from the commit that enters this record and `pins.txt` in the repository, and replaces the first freeze (commit 368cbb1) and the second (commit cfbed6b). No full run was made before that commit.
 
-**Why a second freeze.** Before the full run, the session lead made seven rulings (R1 to R7, protocol section 18) under the maintainer's go-ahead. No performance number of a compared procedure had been printed or read. The rulings make the default easier to keep than the first frozen draft, so rule 3 was considered: it speaks of amendments made after trial numbers were visible, and none were, so it does not apply. `verdict.R` prints the record of the first frozen draft (the "strict first draft") beside the record. The rulings are for the maintainer to confirm; if the maintainer changes one before the full run starts, that makes a third freeze, with a new `pins.txt` and a new record.
+**Why a second freeze.** Before the full run, the session lead made seven rulings (R1 to R7, protocol section 18) under the maintainer's go-ahead. No simulated performance number of a compared procedure had been printed or read; the real sheet's own figures for L and A were known, and R1 cites them. The rulings make the default easier to keep than the first frozen draft, so rule 3 was considered: it speaks of amendments made after trial numbers were visible, and none were, so it does not apply. `verdict.R` prints the record of the first frozen draft (the "strict first draft") beside the record. The rulings are for the maintainer to confirm; if the maintainer changes one before the full run starts, that makes a new freeze, with a new `pins.txt` and a new record.
+
+**Why a third freeze.** Two reviewers then checked the rulings as applied. Their findings changed text and printing only (protocol section 18, last part): the account of what can be foreseen (section 8) now says that a C through M6, and through M5s, is the likeliest record, because the stated skill SE under L is likely too small; "no performance number" now reads "no simulated performance number"; the W scope names the overlaps actually drawn; and `verdict.R` prints, beside M5s, L's mean skill minus the shadow's in units of L's SE and within-block SD, and "AF" or "no AF" for the K1 family. The rule, the tiers, the deciding cells, the bands, `run.R` and `crosscheck.R` did not change. `protocol.md`, `verdict.R`, `README.md` and `pins.txt` did.
 
 ## 1. How the hashes were obtained
 
@@ -10,7 +12,7 @@ Every hash below was computed on 2026-12-19 from the files on disk in the worktr
 
 ## 2. Package source and data
 
-- **Commit.** The package code is that of main at d49a65a1c1d4c84a5c5f8e69750e2d5a88948ce0 (merge of pull request #29). The two freeze commits change only this folder and add entries to `tools/decisions-v0.1.0.md`; `git diff d49a65a <freeze commit> -- R DESCRIPTION NAMESPACE inst data-raw` is empty.
+- **Commit.** The package code is that of main at d49a65a1c1d4c84a5c5f8e69750e2d5a88948ce0 (merge of pull request #29). The freeze commits change only this folder and add entries to `tools/decisions-v0.1.0.md`; `git diff d49a65a <freeze commit> -- R DESCRIPTION NAMESPACE inst data-raw` is empty.
 - **Package fingerprint** (md5 over the "name md5" lines of DESCRIPTION, NAMESPACE and R/*.R, each with carriage returns removed; `pkg_fingerprint()` in run.R): 991db59c51722e556e7da77843cc4a8e. Enforced through `pins.txt`.
 - **Sheet.** `inst/extdata/tpb.csv`, md5 5862b108056e5f70d1bdf864b62d001f (as `run.R` reads it in this checkout; 501 rows; 345 scored rows in 35 labels). Under rule 5 the record describes this sheet only.
 - **Levels file.** `data-raw/tpb-moderator-levels.csv`, md5 c3d70b799e5132697767898618130dbe (93 rows).
@@ -22,21 +24,23 @@ Every hash below was computed on 2026-12-19 from the files on disk in the worktr
 
 | File | md5 | sha256 | Enforced |
 |---|---|---|---|
-| protocol.md | 8bf74ad0d414fb0a1dda6d20d7761e20 | 2106275e2a56fe0f192b3d389e9818e453c304de860003dd1ea6a53dd8d0eb1c | pins.txt |
+| protocol.md | 64e890deceb901c497b2d19b39679522 | f53d5d1ae007344189391df785642ea53d4147bfa30ef87a03d2f8badd94af38 | pins.txt |
 | run.R | 0f714a170c7a96188f8e6158687a976a | 677f271bc611a33d6a09eaf902bf292c161358f63c258cc7d23ac3964ed6e2c1 | pins.txt |
-| verdict.R | 9cf7c18bde01a5e73fd04ed2ccd40dca | fe6d0866225dba7d98a512408150e8e09bbf165094d5357217a19ca2391ec3d6 | pins.txt |
+| verdict.R | 5ac611cb21cf6f6c23711b2bf02bfe55 | 47826c347600e79f3fa1752899f39210447a127361435bddf679c8cf1ddb570e | pins.txt |
 | crosscheck.R | e7fa2a6ba3240e34e0575ad1e5c20e41 | 11526688c3fd66c575a1e75f4d67de57822f084f0049f254a85032a8a685b9c0 | pins.txt; its md5 is also written into every row of crosscheck.csv |
 | spread-interval.R | eca5d4f2b3f8e7c6e468686c0a959be2 | a6acee9cf0c076d8b7d83b8d243b2dde0048b9f27f78dae6194644f3176b3278 | record (it reads only the sheet; its result is written into protocol section 5 and `verdict.R`) |
-| pins.txt | 8e82dbcd00f76dfc7d446c069476f937 | 128b784313c598828046d8234c0217e60fcd4a387a66324f8ca17f3ac0b1e4c3 | record |
-| README.md | 24bda0d336a6efd3927190cd4da46ffc | a9543196f6d8df4a4b2389503f6faf5647b4bc2d6826d03ce68272ef3d0f4fc8 | record |
+| pins.txt | c064bc657858becb151f431635c5b42a | 48be86e57fc81579d9f7bf2f986be76da42e4f4f993bf15b21993fa4a33ce548 | record |
+| README.md | 1ddec1c76c086cd308ca09745d6c8e3c | f0998699f17a302b53f0a2b4c9d3ea1cfe12ddadc742532cbda638be2cff3b20 | record |
 | .gitattributes | c2c234a0bc007f93742cf8fd2387f1f6 | 81797fd15d9588308755181ca39822cd2c6a97437f87021ba9d39290f48b32bd | record |
 | pkg_fingerprint | 991db59c51722e556e7da77843cc4a8e | | pins.txt |
 | tpb_md5 | 5862b108056e5f70d1bdf864b62d001f | | pins.txt and run.R |
 | levels_md5 | c3d70b799e5132697767898618130dbe | | pins.txt and run.R |
 
-`run.R`, `crosscheck.R` and `verdict.R` are byte for byte the files that ran smoke test 3 (protocol section 13; the identity line of `C:/qtpR-sim/out-sim4/smoke-amend/smoke.log` and its manifest record their md5) and the 13 known-answer fixtures of protocol section 11 (their copies under the fixture folder have the same md5).
+`run.R`, `crosscheck.R`, `verdict.R` and `protocol.md` are byte for byte the files that ran smoke test 4 (protocol section 13; the identity line of `C:/qtpR-sim/out-sim4/smoke-amend/final/smoke.log` records their md5) and the 21 hand-set known-answer fixtures run after it (the 13 of protocol section 11 and 8 added by a reviewer of the rulings; their copies under the fixture folder have the same md5). `verdict.R` was run once from this folder on a copy of the ideal fixture and accepted this `pins.txt` (record W, as set by hand).
 
-**Smoke test 3, shapes only** (2026-12-19, `C:/qtpR-sim/out-sim4/smoke-amend/`, seed base 990000000, 2 blocks of 3 programs, 4 workers): 62 units in 31 cells, no failed program; G1 PASS for L and A; template counts L 345, O 282, A 264, B 363, d1 325, d2 275; G2 PASS (largest difference 0, no inclusion mismatch); 9 to 24 measure rows per unit, 4 check rows per check unit; `crosscheck.R --dry`: Part A 122 rows over 31 cells, agreement at 1e-9 TRUE, Part B 24 rows; `verdict.R --dry`: gates G1, G2, G6, G7 TRUE, 4,565 classification rows, 833 paired rows, 31 G4 cells (at most 11 parts each), 19 deciding cells, rows of L 185 tier 1, 582 screen, 200 reported. Elapsed 138.8 s. No value of any measure, class or record was printed.
+**Smoke test 4, shapes only** (2026-12-19, `C:/qtpR-sim/out-sim4/smoke-amend/final/`, seed base 990000000, 2 blocks of 3 programs, 4 workers, TMPDIR, TMP and TEMP set to `C:/qtpR-sim/tmp`): setup 9.5 s; sheet spreads at overlap 0 equal P5 (TRUE); G1 PASS for L and A; template counts L 345, O 282, A 264, B 363, d1 325, d2 275; 62 units in 31 cells, no failed program; G2 PASS (largest difference 0, no inclusion mismatch); 9 to 24 measure rows per unit, 4 check rows per check unit; fast path .129 s per program, check arm 9.38 s per program; `crosscheck.R --dry`: Part A 122 rows over 31 cells, agreement at 1e-9 TRUE, Part B 24 rows; `verdict.R --dry`: gates G1, G2, G6, G7 TRUE, 4,565 classification rows, 833 paired rows, 31 G4 cells (at most 11 checks each), 19 deciding cells (1, 2, 5, 6, 7, 10, 11, 12, 15, 16, 17, 20, 21, 22, 25, 26, 27, 30, 31), rows of L 185 tier 1, 582 screen, 200 reported. Elapsed 143.0 s. No value of any measure, class or record was printed.
+
+**Known-answer fixtures** (hand-set values, not simulation output; record / strict first draft): ideal W / W; L's pooled M3 failing, O passing C / C; a screen failing C / C; a screen unresolved W (listed under "no warrant") / U; L's M1 unresolved U / U; L and O failing M6 equally U / U; K2 raised W / C; M5 missing W / C; a failure only at spread .16 W (C with .08 and .16 added) / C; control K_A failing U / U; gate G7 INVALID, exit 2; gate G4 exit 3 with `g4-failed.txt` naming cell 12; O's M1 unresolved W / U; L's M1 on the edge U / U; two failed programs U / U; an AF only in cell K C / C; a failed control with an AF C / C; K1 warning where L's M1 fails U / C; K1 warning where L's M1 passes C (K1 family "AF") / C; AF through (ii) C / C; a screen failing as much as O W (listed as FAIL under "no warrant") / U. All as the protocol states.
 
 ## 4. Seeds
 
