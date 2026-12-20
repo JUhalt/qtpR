@@ -207,3 +207,5 @@ Correcting TPB rows changes the README's headline numbers. The README, the figur
 2. The maintainer merges PR #1 into `main` and makes the repository public (D1).
 3. Add the pkgdown and test-coverage workflows. They need the public repository.
 4. Bump to 0.1.0, finish NEWS, tag the release, and register the package with R-universe (a `packages.json` in the maintainer's `JUhalt.r-universe.dev` repository).
+
+*Status 2026-12-20.* Step 1 is done (the pull requests and data corrections through #35). On 2026-12-20 the maintainer set the order of the rest: "the number one priority is to get this out ASAP", and "I will only open this to RUniverse once the flaws are eliminated." So 0.1.0 is bumped and tagged in the private repository (step 4 without R-universe), after the rule-5 rerun of CHA-044 and CHB-016 on the release sheet is recorded. Making the repository public (step 2), the workflows that need it (step 3) and the R-universe registration wait until the known flaws are fixed.

@@ -1,4 +1,6 @@
-# qtpR 0.0.1.9006
+# qtpR 0.1.0
+
+The first tagged version. It is not on R-universe or CRAN. qtpR scores the quantitative commitments of a research program as forecasts: each commitment is a predictive distribution, and proper scoring rules (CRPS and log score) compare it with later evidence and with a running meta-analysis of that evidence. Witte's HQ and TQ are kept as legacy indices of evidence against zero. The bundled TPB sheet is final for this version (md5 2c77c69f21412861083a8e4d2a231774). The sections below list the changes since 0.0.1.9005.
 
 ## The TPB sheet sets its moderator levels apart
 
