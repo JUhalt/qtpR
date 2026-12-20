@@ -1,5 +1,10 @@
 # qtpR 0.0.1.9006
 
+## The TPB sheet sets its moderator levels apart
+
+* The 93 rows of `tpb.csv` that are levels of a moderator (one type of behavior, for example, or one category of a review) are set apart, as the maintainer decided on 2026-12-20 (issue 22, entry 22-1 of `tools/data-open-decisions.md`, option c2). The moderator-level simulation (`studies/sim4-moderator-levels/`, record C) found that scoring them as tests of an overall benchmark makes the stated SE of the CRPS skill too small; setting all 93 apart passed every check. Each row now sits alone under its own label, `<relation>_Level_<source_id>_<n>`, and is its own commitment (the 12 without an SE have none), so it stays in the data and is never scored, as the `_PooledOutcome` rows are. `data-raw/tpb-corrections-9.csv` lists the 465 changed cells in 93 rows. It is applied as the last step of the rebuild, which still reproduces the sheet byte for byte. No other row changed, and no benchmark.
+* `tpb.csv` has 208 relation labels instead of 115 (35 with scored rows, as before), 291 included and 264 scored rows instead of 380 and 345. CRPS skill is −.021 (SE .002) instead of −.023 (.003), 95% coverage .962 instead of .959, mean z −.34 instead of −.31, mean z² .83 instead of .88, and variance-scaled signed TQ 17.36 instead of 23.08. `qtp()` now reports 14 rows without a commitment (2 before) and 2 retrodictions (6 before), and no longer reports repeated sources within a relation. The regression fixture, the README figures and the README's numbers were regenerated.
+
 ## Documentation and messages for new users
 
 A walk through the README, the help pages and the vignettes as a new user found places where the text was wrong, an example did not run, or a message named the wrong argument. No default, rule, formula, function or argument name changed, and no computed value changed.

@@ -82,9 +82,18 @@
 # Like the checked step it rewrites the whole column from the file, and it
 # stops unless each listed row holds the source, relation, estimate and SE
 # recorded. The column changes no score: qtp() does not read it. It runs after
-# the checked rows, as the last step, so the column is the last of the sheet:
+# the checked rows, so the column is the last of the sheet:
 #
 #   Rscript tools/apply-tpb-corrections.R levels --file=data-raw/tpb-moderator-levels.csv
+#
+# The same 93 rows are then set apart (issue 22, entry 22-1, decided on
+# 2026-12-20): data-raw/tpb-corrections-9.csv gives each its own label and
+# makes it its own commitment (blank for a row without an SE), so it is never
+# scored. It is an ordinary corrections file, applied after the levels step as
+# the last step of the rebuild (the levels step checks each row's original
+# relation):
+#
+#   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-9.csv
 #
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
@@ -114,7 +123,7 @@
 #   once per round (apply the first round and the second, then the second
 #   round's removals, then the third round, then the fourth, the fifth and
 #   the sixth, then the additions of issue 22, then the checked rows, then
-#   the moderator levels).
+#   the moderator levels, then the ninth file, which sets them apart).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
