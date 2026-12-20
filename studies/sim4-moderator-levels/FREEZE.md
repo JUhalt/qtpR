@@ -1,14 +1,16 @@
-# Freeze record, sim4-moderator-levels (2026-12-19)
+# Freeze record, sim4-moderator-levels (2026-12-19, second freeze)
 
-This record freezes the test of `protocol.md`: its scripts, the package source it runs on, the commands, and the one follow-up the protocol allows. It is in force from the commit that enters this record and `pins.txt` in the repository. No full run was made before that commit. Before the full run starts, the maintainer may still rule on a point of the protocol (protocol section 2, rule 3; section 17 lists the points on which a ruling would make keeping the default easier); any such ruling makes a new freeze, with a new `pins.txt` and a new record.
+This record freezes the test of `protocol.md`: its scripts, the package source it runs on, the commands, and the one follow-up the protocol allows. It is in force from the commit that enters this record and `pins.txt` in the repository, and replaces the first freeze (commit 368cbb1). No full run was made before that commit.
+
+**Why a second freeze.** Before the full run, the session lead made seven rulings (R1 to R7, protocol section 18) under the maintainer's go-ahead. No performance number of a compared procedure had been printed or read. The rulings make the default easier to keep than the first frozen draft, so rule 3 was considered: it speaks of amendments made after trial numbers were visible, and none were, so it does not apply. `verdict.R` prints the record of the first frozen draft (the "strict first draft") beside the record. The rulings are for the maintainer to confirm; if the maintainer changes one before the full run starts, that makes a third freeze, with a new `pins.txt` and a new record.
 
 ## 1. How the hashes were obtained
 
-Every hash below was computed on 2026-12-19 from the files on disk in the worktree of branch `sim4-moderator-levels`, after the last edit of each file: md5 with `md5sum` and with `run.R --mode=pins` (the two agree), sha256 with `sha256sum`. Every file of this folder is stored byte for byte (`.gitattributes`: `* -text`), so a checkout on any system gives the same bytes. This record cannot hold its own hash.
+Every hash below was computed on 2026-12-19 from the files on disk in the worktree of branch `sim4-moderator-levels`, after the last edit of each file: md5 with `md5sum` and with `run.R --mode=pins` (the two agree), sha256 with `sha256sum`. `verdict.R` was run once from this folder on a hand-set fixture to confirm that it accepts this `pins.txt` (it did; protocol section 11). Every file of this folder is stored byte for byte (`.gitattributes`: `* -text`), so a checkout on any system gives the same bytes. This record cannot hold its own hash.
 
 ## 2. Package source and data
 
-- **Commit.** The package code is that of main at d49a65a1c1d4c84a5c5f8e69750e2d5a88948ce0 (merge of pull request #29). The freeze commit adds only this folder and an entry in `tools/decisions-v0.1.0.md`; `git diff d49a65a <freeze commit> -- R DESCRIPTION NAMESPACE inst data-raw` is empty.
+- **Commit.** The package code is that of main at d49a65a1c1d4c84a5c5f8e69750e2d5a88948ce0 (merge of pull request #29). The two freeze commits change only this folder and add entries to `tools/decisions-v0.1.0.md`; `git diff d49a65a <freeze commit> -- R DESCRIPTION NAMESPACE inst data-raw` is empty.
 - **Package fingerprint** (md5 over the "name md5" lines of DESCRIPTION, NAMESPACE and R/*.R, each with carriage returns removed; `pkg_fingerprint()` in run.R): 991db59c51722e556e7da77843cc4a8e. Enforced through `pins.txt`.
 - **Sheet.** `inst/extdata/tpb.csv`, md5 5862b108056e5f70d1bdf864b62d001f (as `run.R` reads it in this checkout; 501 rows; 345 scored rows in 35 labels). Under rule 5 the record describes this sheet only.
 - **Levels file.** `data-raw/tpb-moderator-levels.csv`, md5 c3d70b799e5132697767898618130dbe (93 rows).
@@ -20,18 +22,21 @@ Every hash below was computed on 2026-12-19 from the files on disk in the worktr
 
 | File | md5 | sha256 | Enforced |
 |---|---|---|---|
-| protocol.md | f8595cfe5a777b9c180ff85c7fc225e7 | e03ee2e8af152ef6888b23416f846ef95009e689f5a782cf0f5b6d025f974212 | pins.txt |
-| run.R | 08a101321dcd60d561b728b6beee7bfc | b1eb55d87c07af05063184be25abb8c5afbdc759937542192960124d3a1a206d | pins.txt |
-| verdict.R | ff97a1ef081eedb3afae0ef38e7586da | 60d24944be83ce0d633b1349007dbd2debbec3d9259e30115539e718c566c902 | pins.txt |
-| crosscheck.R | 7c89a08056a74c2c09e9e3af14b8e32a | 9f39acd938f2dc58b758f18be2eebf9de7b1601c045317b355ffe9ed296d623c | pins.txt; its md5 is also written into every row of crosscheck.csv |
-| pins.txt | 29d5b9b33c43f3a1c898935df21b5b5b | 984971c7d1818774f7dc598926a1602bb3a1dc91d27f823cb46bcaee0ab53183 | record |
-| README.md | f17a69ef8f9ad69a67f234c289fa4ee2 | b201bd283e2ff243445ae17a41e7cefa1648fbb788ffde82b82102fe8410b67c | record |
+| protocol.md | 8bf74ad0d414fb0a1dda6d20d7761e20 | 2106275e2a56fe0f192b3d389e9818e453c304de860003dd1ea6a53dd8d0eb1c | pins.txt |
+| run.R | 0f714a170c7a96188f8e6158687a976a | 677f271bc611a33d6a09eaf902bf292c161358f63c258cc7d23ac3964ed6e2c1 | pins.txt |
+| verdict.R | 9cf7c18bde01a5e73fd04ed2ccd40dca | fe6d0866225dba7d98a512408150e8e09bbf165094d5357217a19ca2391ec3d6 | pins.txt |
+| crosscheck.R | e7fa2a6ba3240e34e0575ad1e5c20e41 | 11526688c3fd66c575a1e75f4d67de57822f084f0049f254a85032a8a685b9c0 | pins.txt; its md5 is also written into every row of crosscheck.csv |
+| spread-interval.R | eca5d4f2b3f8e7c6e468686c0a959be2 | a6acee9cf0c076d8b7d83b8d243b2dde0048b9f27f78dae6194644f3176b3278 | record (it reads only the sheet; its result is written into protocol section 5 and `verdict.R`) |
+| pins.txt | 8e82dbcd00f76dfc7d446c069476f937 | 128b784313c598828046d8234c0217e60fcd4a387a66324f8ca17f3ac0b1e4c3 | record |
+| README.md | 24bda0d336a6efd3927190cd4da46ffc | a9543196f6d8df4a4b2389503f6faf5647b4bc2d6826d03ce68272ef3d0f4fc8 | record |
 | .gitattributes | c2c234a0bc007f93742cf8fd2387f1f6 | 81797fd15d9588308755181ca39822cd2c6a97437f87021ba9d39290f48b32bd | record |
 | pkg_fingerprint | 991db59c51722e556e7da77843cc4a8e | | pins.txt |
 | tpb_md5 | 5862b108056e5f70d1bdf864b62d001f | | pins.txt and run.R |
 | levels_md5 | c3d70b799e5132697767898618130dbe | | pins.txt and run.R |
 
-`run.R` and `crosscheck.R` are byte for byte the files that ran smoke test 2 (protocol section 13; the smoke manifest records their md5). `verdict.R` changed after that smoke test only to report one more measure (the reference forecaster's coverage of the other rows of the level labels); the dry verdict and the eight known-answer cases were then run again with the frozen file and gave the same structure and the expected records.
+`run.R`, `crosscheck.R` and `verdict.R` are byte for byte the files that ran smoke test 3 (protocol section 13; the identity line of `C:/qtpR-sim/out-sim4/smoke-amend/smoke.log` and its manifest record their md5) and the 13 known-answer fixtures of protocol section 11 (their copies under the fixture folder have the same md5).
+
+**Smoke test 3, shapes only** (2026-12-19, `C:/qtpR-sim/out-sim4/smoke-amend/`, seed base 990000000, 2 blocks of 3 programs, 4 workers): 62 units in 31 cells, no failed program; G1 PASS for L and A; template counts L 345, O 282, A 264, B 363, d1 325, d2 275; G2 PASS (largest difference 0, no inclusion mismatch); 9 to 24 measure rows per unit, 4 check rows per check unit; `crosscheck.R --dry`: Part A 122 rows over 31 cells, agreement at 1e-9 TRUE, Part B 24 rows; `verdict.R --dry`: gates G1, G2, G6, G7 TRUE, 4,565 classification rows, 833 paired rows, 31 G4 cells (at most 11 parts each), 19 deciding cells, rows of L 185 tier 1, 582 screen, 200 reported. Elapsed 138.8 s. No value of any measure, class or record was printed.
 
 ## 4. Seeds
 
@@ -72,10 +77,10 @@ The scripts refuse a `--reseeded` list that differs from `g4-failed.txt`, a list
 | exit 2 | none (INVALID, protocol sections 10 and 11) |
 | exit 3 | not final: the follow-up of section 5, then verdict.R again |
 | exit 0, RECORD C | C: the default is to change; the families that gave it are printed. Whether and how the sheet changes is the maintainer's decision |
-| exit 0, RECORD W | W, for the sheet with md5 5862b108056e5f70d1bdf864b62d001f only (rule 5), within the scope of protocol section 14 |
-| exit 0, RECORD U | U: unresolved, no warrant (rule 4); the source of the U is printed |
+| exit 0, RECORD W | W, for the sheet with md5 5862b108056e5f70d1bdf864b62d001f only (rule 5), within the scope that the W text states (tier-1 measures of L in the deciding cells) and of protocol section 14; the screens listed under "no warrant for this measure" have no warrant |
+| exit 0, RECORD U | U: unresolved, no warrant (rule 4); the source of the U is printed (tier 1 unresolved; tier 1 failing as much as the comparator; a failed control) |
 
-The readings printed beside the record (per-family records, the record without M5, restricted spreads, point estimates, t readings, options A, B, d1, d2 and the shadow Lsh) never change it. Under rule 3 as read in protocol section 2, an amendment made after any number of the full run is visible that would make keeping the default easier can never change a C into U or W, nor a U into W; the record of the frozen rule stands and the other reading is printed beside it.
+The readings printed beside the record (the strict first draft's record, the per-family records, the records with spread .08 added and with .08 and .16 added, the sensitivity map, M5, K2 and K3, point estimates, t readings, options A, B, d1, d2 and the shadow Lsh) never change it. Under rule 3 as read in protocol section 2, an amendment made after any number of the full run is visible that would make keeping the default easier can never change a C into U or W, nor a U into W; the record of the frozen rule stands and the other reading is printed beside it.
 
 ## 7. Not allowed after the freeze
 
@@ -83,7 +88,7 @@ The readings printed beside the record (per-family records, the record without M
 - Running the full run with any seed base other than 220000000, or 260000000 for the one reseed of section 5; writing the full run anywhere but `C:/qtpR-sim/out-sim4/full/`.
 - Running fewer or more programs, more cells, or another follow-up than section 5 names; changing the size because the run is slow.
 - Reading any output of the full run before `verdict.R` has printed its record, except the run log's structural lines. `crosscheck.csv` is run output.
-- Moving a deciding cell or measure to "reported only", changing a band, bound, multiple of the Monte Carlo SE or tie-break, or deciding on a reading that `verdict.R` prints as reported only.
+- Moving a deciding cell or measure to "reported only" or between the tiers, changing a band, bound, multiple of the Monte Carlo SE, tie-break or the deciding spreads, or deciding on a reading that `verdict.R` prints as reported only (among them the strict first draft's record).
 - Repairing a script after the full run and keeping the run's record: a code error found after the run means no record and a new freeze (protocol section 10).
 - Using smoke-test output for anything but time and structure.
 

@@ -57,7 +57,10 @@ K <- list(
   spreads = c("0", "0.04", "0.08", "0.16", "sheet"),
   omegas = c(0, .5, .9),
   deps = c("independent", "complete"),
-  li_omega = 0,                                     # Li et al. (2019): the categories share no articles
+  # reviews whose overlap is fixed in every cell (P5; ruling R3 of P18): Li et al. (2019), the
+  # categories share no articles; McEachan et al. (2011), behaviour types split the studies into
+  # separate sets (five papers count under two types, tools/data-design-22.md item 1)
+  fixed_omega = c(McEachan2011 = 0, Li2019 = 0),
   g1_tol = 5e-7, g2_tol = 1e-10, spread_tol = 5e-5,
   out_full = "c:/qtpr-sim/out-sim4/full", out_root = "c:/qtpr-sim/out-sim4/",
   level_sources = c("McEachan2011", "Somoray2024", "Li2019"),
@@ -281,12 +284,18 @@ setup_layout <- function(repo, check_spreads = TRUE) {
     y <- tpb$estimate[rows]
     sp <- stats::setNames(vapply(K$omegas, function(om) spread_at(y, se, om), 0), as.character(K$omegas))
     if (abs(sp[["0"]] - unname(qtp_tau(y, se))) > 1e-10) stop("group ", k, ": spread at overlap 0 is not the DL tau", call. = FALSE)
-    if (src == "Li2019") sp[] <- sp[["0"]]          # Li's overlap is fixed at 0 in every cell
+    fixed <- src %in% names(K$fixed_omega)          # McEachan and Li: overlap fixed at 0 in every cell (R3)
+    if (fixed) sp[] <- sp[["0"]]
     list(key = k, source = src, relation = tpb$relation[rows[1L]], rows = rows, se = se, w = w,
          level = lvf$level[match(rows, lvf$row)], sheet_spread = sp,
-         omega_fixed = if (src == "Li2019") K$li_omega else NA_real_)
+         omega_fixed = if (fixed) K$fixed_omega[[src]] else NA_real_)
   })
   names(groups) <- gkeys
+  # the "sheet" spread of a group with a fixed overlap is its overlap-0 value at every overlap (P5)
+  for (G in groups) if (!is.na(G$omega_fixed) && any(G$sheet_spread != G$sheet_spread[["0"]]))
+    stop("group ", G$key, ": fixed overlap, but its sheet spread varies with the cell's overlap", call. = FALSE)
+  if (!setequal(unique(vapply(groups[!vapply(groups, function(G) is.na(G$omega_fixed), TRUE)], `[[`, "", "source")),
+                names(K$fixed_omega))) stop("the reviews with a fixed overlap are not McEachan and Li", call. = FALSE)
   s0 <- vapply(groups, function(G) G$sheet_spread[["0"]], 0)
   if (check_spreads && (!setequal(names(s0), names(K$sheet_spread0)) || any(abs(s0 - K$sheet_spread0[names(s0)]) > K$spread_tol)))
     stop("the sheet spreads at overlap 0 differ from those listed in P5", call. = FALSE)

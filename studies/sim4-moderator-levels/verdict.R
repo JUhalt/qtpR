@@ -4,8 +4,9 @@
 #
 # Reads only under --out (setup.rds, units/, crosscheck.csv, g4-failed.txt) and pins.txt beside
 # this file. Prints the gates, the controls, the classification of every deciding measure, the
-# attributable failures and the record (W, C or U), then the readings that are reported and never
-# decide. Writes verdict.csv and verdict-paired.csv under --out, and g4-failed.txt on exit 3.
+# attributable failures and the record (W, C or U) under the rule as amended by the rulings of
+# P18 (R1 to R7), then the readings that are reported and never decide, among them the record of
+# the strict first draft (commit 368cbb1). Writes verdict.csv and verdict-paired.csv under --out, and g4-failed.txt on exit 3.
 # --reseeded=<ids>: the cells rerun with seed set 2 after a failure of gate G4 (P10). The list must
 #   equal g4-failed.txt, gate G4 must have failed on the seed-set-1 units of each listed cell, and
 #   no other cell may have seed-set-2 units. Their seed-set-2 units replace the first ones, which
@@ -24,7 +25,15 @@ K <- list(
   checks_k3 = c("tails_commitment", "tails_reference", "scale_bounds"),
   checks_rep = c("tau_k_small_any", "icc_z_any", "cluster_df_any", "few_clusters_relation_note", "icc_skill_note",
                  "pit_commitment_note", "pit_reference_note"),
-  restricted_spreads = c("0", "0.04", "0.08", "sheet"))
+  # P5 and ruling R2 (P18): a uniform spread decides only if it is 0 or lies inside the Q-profile
+  # 95% interval of the pooled common spread of the sheet's printed levels (spread-interval.R:
+  # PM .0490, interval .0354 to .0670). The "sheet" cells always decide.
+  spread_interval = c(.0354, .0670),
+  # ruling R5 (P18): the tiers of L's measures. Tier 1: W and C rest on them. Screens: can give C;
+  # W does not rest on them. Every other measure of L is reported only.
+  tier1 = c("cov", "cov_lev", "cov_oth9", "m5s", "m6", "rcov"))
+K$spread_decides <- function(s) s == "sheet" | suppressWarnings(ifelse(s == "sheet", FALSE,
+  as.numeric(s) == 0 | (as.numeric(s) > K$spread_interval[1] & as.numeric(s) < K$spread_interval[2])))
 
 args <- commandArgs(TRUE)
 getarg <- function(key) {
@@ -186,6 +195,10 @@ cat(sprintf("Gates: G1 %s; G2 %s; G6 %s; G7 %s\n", gate$G1, gate$G2, gate$G6, ga
 if (!DRY && !all(unlist(gate))) invalid("gate(s)", paste(names(gate)[!unlist(gate)], collapse = ", "), "failed")
 
 ## ---------------------------------------------------------------- gate G4: generator (P10)
+mc_fixed <- setup$groups[[setup$diag_groups$mc]]$omega_fixed
+if (!startsWith(setup$diag_groups$mc, "McEachan2011|") || !identical(as.numeric(mc_fixed), 0))
+  refuse("setup.rds does not fix McEachan's overlap at 0 (ruling R3): written by another run.R")
+mc_omega <- function(cell_omega) if (is.na(mc_fixed)) cell_omega else mc_fixed
 g4_cell <- function(x, cellrow) {
   m <- x$meas; gm <- x$gen
   orc <- if (cellrow$mode == "K") CODE[["oracle_L"]] else CODE[["oracle"]]
@@ -197,7 +210,9 @@ g4_cell <- function(x, cellrow) {
     rho <- if (cellrow$dep == "complete") 1 else 0
     vr <- ifelse(gm[, "vden"] > 0, gm[, "vnum"] / gm[, "vden"], NA)
     r <- c(r, overall_mean = near(gm[, "zO"], gm[, "block"], 0), overall_sd = near(gm[, "zO"]^2, gm[, "block"], 1),
-           corr_mceachan = near(gm[, "prod"], gm[, "block"], cellrow$omega),
+           # McEachan's overlap is fixed at 0 in every cell (ruling R3, P5): its expectation is
+           # the group's fixed overlap, not the cell's
+           corr_mceachan = near(gm[, "prod"], gm[, "block"], mc_omega(cellrow$omega)),
            corr_somoray = near(gm[, "prodS"], gm[, "block"], cellrow$omega),
            corr_li = near(gm[, "prodLi"], gm[, "block"], 0),
            spread = if (all(is.na(vr))) cellrow$spread == "0" else near(vr, gm[, "block"], 1),
@@ -283,9 +298,13 @@ reported_fields <- function(mode, pn) {
   f
 }
 rows <- list()
-add <- function(cell, proc, measure, family, st, cls, decides)
+# decides: deciding in the strict first draft (commit 368cbb1), kept for the reading printed beside
+# the record (ruling R7). tier: for L only, the tier of ruling R5 ("tier1", "screen" or "reported").
+tier_of <- function(field) if (field %in% K$tier1) "tier1" else if (grepl("^(covlab_|covlo_|k1_)", field)) "screen" else "reported"
+add <- function(cell, proc, measure, family, st, cls, decides, field)
   rows[[length(rows) + 1L]] <<- data.frame(cell = cell, proc = proc, measure = measure, family = family, est = st[[1]], m = st[[2]],
-                                           class = cls, decides = decides, stringsAsFactors = FALSE)
+                                           class = cls, decides = decides, field = field,
+                                           tier = if (proc == "L") tier_of(field) else NA_character_, stringsAsFactors = FALSE)
 for (cc in des$cell) {
   cs <- as.character(cc)
   mode <- des$mode[des$cell == cc]
@@ -298,7 +317,7 @@ for (cc in des$cell) {
       band <- if (f %in% c("m5", "m5s", "m6", "m6t", "m5t")) K$band_miss else K$band_cov
       cb <- classify_both(as.numeric(x), pp[[pn]]$block, pp[[pn]]$failed, band, "band")
       nm <- mname(f, pn)
-      add(cc, pn, nm, family_of(nm), cb$st, cb$class, f %in% dec)
+      add(cc, pn, nm, family_of(nm), cb$st, cb$class, f %in% dec, f)
     }
   }
   # check arm (P7): K1 decides for L and O; K2, K3 are paired (below); the rest are reported
@@ -307,10 +326,10 @@ for (cc in des$cell) {
     for (pn in c("L", "O")) {
       x <- ck[ck[, "proc"] == CODE[[pn]], , drop = FALSE]
       fl <- is.na(x[, "coverage_narrow_any"])
-      for (cn in K$checks_k1) { cb <- classify_both(x[, paste0(cn, "_any")], x[, "block"], fl, K$bound_k1, "bound"); add(cc, pn, paste("K1", cn), "K1", cb$st, cb$class, TRUE) }
-      for (cn in K$checks_rep) add(cc, pn, paste("reported check", cn), "reported", bstat(x[, cn], x[, "block"]), "REPORTED", FALSE)
-      for (cn in K$checks_k2) add(cc, pn, paste("reported check", cn, "in level labels"), "reported", bstat(x[, paste0(cn, "_lev9")], x[, "block"]), "REPORTED", FALSE)
-      for (cn in K$checks_k3) add(cc, pn, paste("reported check", cn), "reported", bstat(x[, paste0(cn, "_any")], x[, "block"]), "REPORTED", FALSE)
+      for (cn in K$checks_k1) { cb <- classify_both(x[, paste0(cn, "_any")], x[, "block"], fl, K$bound_k1, "bound"); add(cc, pn, paste("K1", cn), "K1", cb$st, cb$class, TRUE, paste0("k1_", cn)) }
+      for (cn in K$checks_rep) add(cc, pn, paste("reported check", cn), "reported", bstat(x[, cn], x[, "block"]), "REPORTED", FALSE, cn)
+      for (cn in K$checks_k2) add(cc, pn, paste("reported check", cn, "in level labels"), "reported", bstat(x[, paste0(cn, "_lev9")], x[, "block"]), "REPORTED", FALSE, paste0(cn, "_lev9"))
+      for (cn in K$checks_k3) add(cc, pn, paste("reported check", cn), "reported", bstat(x[, paste0(cn, "_any")], x[, "block"]), "REPORTED", FALSE, paste0(cn, "_any"))
     }
   }
 }
@@ -350,7 +369,8 @@ for (cc in dec_cells) {
     g <- gap_stat(as.numeric(pp$L[[f]]), as.numeric(pp[[comp]][[fc]]), pp$L$block, pp[[comp]]$block, pp$L$failed, pp[[comp]]$failed, band)
     af <- (cL == "FAIL" && cC == "PASS") || (cL == "FAIL" && cC != "PASS" && !is.na(g[["m"]]) && g[["est"]] > K$mc * g[["m"]])
     paired[[length(paired) + 1L]] <- data.frame(cell = cc, measure = mL, family = family_of(mL), L_class = cL, comparator = comp,
-      comp_measure = mC, comp_class = cC, gap_est = g[["est"]], gap_m = g[["m"]], AF = af, W_ok = NA, stringsAsFactors = FALSE)
+      comp_measure = mC, comp_class = cC, gap_est = g[["est"]], gap_m = g[["m"]], AF = af, W_ok = NA, field = f, tier = tier_of(f),
+      stringsAsFactors = FALSE)
     if (af) AF[[length(AF) + 1L]] <- sprintf("cell %d: %s (L %s; %s %s on %s; family %s)", cc, mL, cL, comp, cC, mC, family_of(mL))
   }
   ck <- C[[cs]]$chk
@@ -365,7 +385,8 @@ for (cc in dec_cells) {
                     is.na(xL[, paste0(cn, "_any")]), is.na(xO[, paste0(cn, "_any")]), c(-Inf, K$bound_k1))
       af <- (cL == "FAIL" && cO == "PASS") || (cL == "FAIL" && cO != "PASS" && !is.na(g[["m"]]) && g[["est"]] > K$mc * g[["m"]])
       paired[[length(paired) + 1L]] <- data.frame(cell = cc, measure = mm, family = "K1", L_class = cL, comparator = "O", comp_measure = mm,
-        comp_class = cO, gap_est = g[["est"]], gap_m = g[["m"]], AF = af, W_ok = NA, stringsAsFactors = FALSE)
+        comp_class = cO, gap_est = g[["est"]], gap_m = g[["m"]], AF = af, W_ok = NA, field = paste0("k1_", cn), tier = "screen",
+        stringsAsFactors = FALSE)
       if (af) AF[[length(AF) + 1L]] <- sprintf("cell %d: %s (L %s, O %s; family K1)", cc, mm, cL, cO)
     }
     # K2 (tau checks in the level labels) and K3 (tails, scale bounds): paired rise under L.
@@ -383,13 +404,22 @@ for (cc in dec_cells) {
         wok <- noinc(s1) && noinc(s2)
         st <- bstat(ifelse(fl, NA, a - o), xL[, "block"])
         paired[[length(paired) + 1L]] <- data.frame(cell = cc, measure = trimws(mm), family = fam, L_class = NA, comparator = "O",
-          comp_measure = trimws(mm), comp_class = NA, gap_est = st[["est"]], gap_m = st[["m"]], AF = af, W_ok = wok, stringsAsFactors = FALSE)
+          comp_measure = trimws(mm), comp_class = NA, gap_est = st[["est"]], gap_m = st[["m"]], AF = af, W_ok = wok, field = col,
+          tier = "reported", stringsAsFactors = FALSE)
         if (af) AF[[length(AF) + 1L]] <- sprintf("cell %d: %s raised under L (family %s)", cc, trimws(mm), fam)
       }
     }
   }
 }
 PR <- do.call(rbind, paired)
+# Ruling R6 (P8 step 2): an attributable failure of the present rule is (i) or (ii) on a tier-1
+# measure or a screen; (iii) (K2, K3) and M5 are reported only (R1, R4). K1 of L counts only in a
+# cell where L's M1 is not FAIL (R5: a warning about a real coverage failure is a correct warning).
+# PR$AF keeps the attributable failures of the strict first draft (R7).
+L_M1_fail <- vapply(as.character(des$cell), function(cc) cls_of(as.integer(cc), "L", "M1 coverage, all scored rows") == "FAIL", TRUE)
+PR$AF_rule <- PR$AF & PR$tier %in% c("tier1", "screen") & !(PR$family == "K1" & L_M1_fail[as.character(PR$cell)])
+des$deciding <- des$mode == "K" | K$spread_decides(des$spread)
+dec_rule <- des$cell[des$deciding]                     # deciding cells of the present rule (R2)
 
 ## ---------------------------------------------------------------- gate G5: cross-check (P11)
 xc_ok <- NA
@@ -419,6 +449,10 @@ if (DRY) {
   cat(sprintf("Dry run: %d classification rows, %d paired rows, %d G4 cells (%d checks each at most) computed; cross-check file %s%s. Nothing else is printed or written.\n",
               nrow(V), nrow(PR), length(G4), max(lengths(G4)), if (file.exists(xf)) "read, Part A and Part B consistent: " else "absent",
               if (file.exists(xf)) as.character(xc_ok) else ""))
+  cat(sprintf("Dry run, shapes of the present rule (P8, P18): %d deciding cells of %d present (%s); rows of L: %d tier 1, %d screen, %d reported; paired rows: %d tier 1, %d screen, %d reported.\n",
+              length(dec_rule), nrow(des), paste(dec_rule, collapse = ","), sum(V$tier == "tier1", na.rm = TRUE),
+              sum(V$tier == "screen", na.rm = TRUE), sum(V$tier == "reported", na.rm = TRUE), sum(PR$tier == "tier1"),
+              sum(PR$tier == "screen"), sum(PR$tier == "reported")))
   quit(status = 0L, save = "no")
 }
 if (is.na(xc_ok) || !xc_ok) invalid("gate G5: crosscheck.csv is absent, was written by another crosscheck.R, is incomplete, or disagrees with verdict.R at 1e-9")
@@ -455,52 +489,98 @@ print(V[(V$cell == c0 & V$proc == "O" & V$measure %in% ctrl_m$O) | (V$cell == cK
         c("cell", "proc", "measure", "est", "m", "class")], row.names = FALSE, digits = 4)
 if (control_failed) cat("CONTROL FAILED:", paste(names(ctrl)[!ctrl], collapse = ", "), "(a finding about the package; W is impossible, C stays reachable)\n")
 
-## ---------------------------------------------------------------- record (P8 step 3)
-decide_record <- function(cells, fams = c("coverage", "M5", "M5s", "M6", "K1", "K2", "K3")) {
+## ---------------------------------------------------------------- record (P8 step 3; rulings R5, R6)
+# The present rule. cells: the cells that decide; fams: the families that count (all by default).
+# C: at least one attributable failure (AF_rule) on a tier-1 measure or a screen of L.
+# W: no such AF; every tier-1 measure of L PASSes in every cell; no control failed.
+# U: otherwise.
+FAMS_RULE <- c("coverage", "M5s", "M6", "K1")
+rule_record <- function(cells, fams = FAMS_RULE) {
+  P <- PR[PR$cell %in% cells & PR$family %in% fams & PR$tier %in% c("tier1", "screen"), ]
+  if (any(P$AF_rule)) return("C")
+  T1 <- V[V$cell %in% cells & V$proc == "L" & V$tier %in% "tier1" & V$family %in% fams, ]
+  if (all(T1$class == "PASS") && !control_failed) "W" else "U"
+}
+# The strict first draft (commit 368cbb1; ruling R7): all 30 level cells and cell K; M5, K2 and K3
+# as attributable failures; W needs every deciding measure of L, O and A to PASS and no K2 or K3 rise.
+strict_record <- function(cells, fams = c("coverage", "M5", "M5s", "M6", "K1", "K2", "K3")) {
   Vd <- V[V$cell %in% cells & V$decides & V$family %in% fams, ]
   P <- PR[PR$cell %in% cells & PR$family %in% fams, ]
   if (any(P$AF)) return("C")
   w <- all(Vd$class == "PASS") && all(P$W_ok[P$family %in% c("K2", "K3")]) && !control_failed
   if (w) "W" else "U"
 }
-main_cells <- des$cell
-record <- decide_record(main_cells)
-cat("\nDeciding measures (L and O in the 30 level cells; L and A in cell K; K1 in the 6 check cells):\n")
-print(V[V$decides, c("cell", "spread", "proc", "measure", "est", "m", "class")], row.names = FALSE, digits = 4)
-cat("\nPaired comparisons (attributable failures, P8 step 2; K2 and K3: paired rise L - O, W_ok = no rise resolved):\n")
-print(PR, row.names = FALSE, digits = 4)
-cat("\nAttributable failures:", if (length(AF)) "" else "none", "\n")
-if (length(AF)) cat(paste(" ", unlist(AF)), sep = "\n")
+record <- rule_record(dec_rule)
+lab_spread <- function(cc) des$spread[match(cc, des$cell)]
+cat(sprintf("\nDeciding cells (P5, ruling R2): spreads 0, .04 and \"sheet\" in all overlaps and both dependences, and cell K: %s\n",
+            paste(dec_rule, collapse = ",")))
+cat("\nTier-1 measures of L (P8, ruling R5; W and C rest on them):\n")
+print(V[V$cell %in% dec_rule & V$proc == "L" & V$tier %in% "tier1", c("cell", "spread", "measure", "est", "m", "class")], row.names = FALSE, digits = 4)
+cat("\nScreens of L (per-label coverage, and K1 in the check cells; they can give C, W does not rest on them):\n")
+print(V[V$cell %in% dec_rule & V$proc == "L" & V$tier %in% "screen", c("cell", "spread", "measure", "est", "m", "class")], row.names = FALSE, digits = 4)
+cat("\nPaired comparisons in the deciding cells (P8 step 2; AF_rule = attributable failure of the present rule):\n")
+print(PR[PR$cell %in% dec_rule & PR$tier %in% c("tier1", "screen"),
+         c("cell", "measure", "family", "tier", "L_class", "comparator", "comp_measure", "comp_class", "gap_est", "gap_m", "AF_rule")],
+      row.names = FALSE, digits = 4)
+AFr <- PR[PR$cell %in% dec_rule & PR$tier %in% c("tier1", "screen") & PR$AF_rule, ]
+cat("\nAttributable failures:", if (nrow(AFr)) "" else "none", "\n")
+if (nrow(AFr)) cat(sprintf("  cell %d: %s (%s; L %s; %s %s on %s; family %s)", AFr$cell, AFr$measure, AFr$tier, AFr$L_class, AFr$comparator,
+                           AFr$comp_class, AFr$comp_measure, AFr$family), sep = "\n")
 cat(sprintf("\nRECORD for entry 22-1 (default: moderator levels scored as tests): %s%s\n", record,
             if (control_failed) " (CONTROL FAILED printed above)" else ""))
 cat(switch(record,
-  C = "  C: the default is to change. The families that gave it are listed below. Whether and how the sheet changes is the maintainer's decision (P12).\n",
-  W = "  W: the default has a warrant from this pre-specified simulation, within the scope of P14 and at the resolution printed beside each measure, for the sheet with md5 5862b108056e5f70d1bdf864b62d001f only (rule 5). The record does not carry to any other sheet.\n",
+  C = "  C: the default is to change. The cells, measures and families that gave it are listed above. Whether and how the sheet changes is the maintainer's decision (P12).\n",
+  W = paste0("  W: the default has a warrant from this pre-specified simulation, for the sheet with md5 5862b108056e5f70d1bdf864b62d001f only (rule 5). ",
+             "Scope: every tier-1 measure of L (M1, pooled M3, M4, M5s, M6 and M7; in cell K M1, M3, M4, M6 and M7) passed in the deciding cells ",
+             "(spreads 0, .04 and \"sheet\", and cell K), no screen gave an attributable failure, and no control failed; within the scope of P14 and ",
+             "at the resolution printed beside each measure. M5, K2, K3 and the spreads .08 and .16 do not enter it (P18). The record does not carry to any other sheet.\n"),
   U = "  U: unresolved, no warrant (rule 4). Any action is the maintainer's decision (P12).\n"))
-if (record == "C") cat("  Families with an attributable failure:", paste(sort(unique(PR$family[PR$AF])), collapse = ", "), "\n")
+if (record == "C") cat("  Families with an attributable failure:", paste(sort(unique(AFr$family)), collapse = ", "), "\n")
 if (record == "U") {
-  Ld <- V[V$decides & V$proc == "L" & V$class != "PASS", ]
-  Cd <- V[V$decides & V$proc %in% c("O", "A") & V$class != "PASS", ]
-  k23 <- PR[PR$family %in% c("K2", "K3") & !PR$W_ok, ]
-  if (nrow(Ld)) cat(sprintf("  U from L: %d deciding measures of L are not PASS (none an attributable failure).\n", nrow(Ld)))
-  if (nrow(Cd)) cat(sprintf("  U from the comparators: %d deciding measures of O or A are not PASS (a finding about the package when L passes the same measure).\n", nrow(Cd)))
-  if (nrow(k23)) cat(sprintf("  U from K2 or K3: in %d paired check comparisons the run cannot show that L raises no warning rate (rule 4).\n", nrow(k23)))
+  T1 <- V[V$cell %in% dec_rule & V$proc == "L" & V$tier %in% "tier1", ]
+  un <- T1[T1$class == "UNRESOLVED", ]
+  fl <- T1[T1$class == "FAIL", ]
+  if (nrow(un)) cat(sprintf("  U because %d tier-1 measures of L are UNRESOLVED.\n", nrow(un)))
+  if (nrow(fl)) cat(sprintf("  U because %d tier-1 measures of L FAIL where the comparator fails as much (a limit of the package that the levels do not cause; no attributable failure).\n", nrow(fl)))
   if (control_failed) cat("  U because a control failed.\n")
-  un <- V[V$decides & V$class != "PASS", c("cell", "proc", "measure", "class")]
-  if (nrow(un)) { cat("Measures that are not PASS:\n"); print(un, row.names = FALSE) }
+  if (nrow(un) + nrow(fl)) { cat("  Tier-1 measures of L that are not PASS:\n"); print(rbind(un, fl)[, c("cell", "spread", "measure", "class")], row.names = FALSE) }
 }
+# Rule 4 (P2, ruling R6): a screen of L that is UNRESOLVED, or FAILs without an attributable failure,
+# has no warrant; it is listed whatever the record.
+scr <- V[V$cell %in% dec_rule & V$proc == "L" & V$tier %in% "screen" & V$class != "PASS", ]
+if (nrow(scr)) {
+  afk <- paste(AFr$cell, AFr$measure)
+  scr <- scr[!paste(scr$cell, scr$measure) %in% afk, ]
+}
+cat(sprintf("\nNo warrant for this measure (screens of L that are UNRESOLVED, or FAIL without an attributable failure; rule 4): %s\n",
+            if (nrow(scr)) "" else "none"))
+if (nrow(scr)) print(scr[, c("cell", "spread", "measure", "class")], row.names = FALSE)
 
-## ---------------------------------------------------------------- reported, never deciding (P8)
+## ---------------------------------------------------------------- reported, never deciding (P8, ruling R7)
 cat("\n--- Reported only; none of the following changes the record ---\n")
-cat("Record from each family alone (never deciding):\n")
-for (fam in c("coverage", "M5", "M5s", "M6", "K1", "K2", "K3")) cat(sprintf("  %-8s %s\n", fam, decide_record(main_cells, fam)))
-cat("  record without M5 (overall-only target):", decide_record(main_cells, c("coverage", "M5s", "M6", "K1", "K2", "K3")), "\n")
-r2 <- decide_record(c(des$cell[des$mode == "levels" & des$spread %in% K$restricted_spreads], cK))
-cat(sprintf("Record if only spreads 0, .04, .08 and the sheet's own (with cell K) decided (an easier reading; never deciding, P8): %s\n", r2))
-pe <- V[V$decides & !grepl("^K", V$measure), ]
+cat(sprintf("The strict first draft (commit 368cbb1: all 30 level cells and cell K; M5, K2 and K3 as attributable failures; W needing every deciding measure of L, O and A): %s\n",
+            strict_record(des$cell)))
+cat("Record of the present rule from each family alone, in the deciding cells:\n")
+for (fam in FAMS_RULE) cat(sprintf("  %-8s %s\n", fam, rule_record(dec_rule, fam)))
+add08 <- des$cell[des$mode == "levels" & des$spread == "0.08"]
+add16 <- des$cell[des$mode == "levels" & des$spread == "0.16"]
+cat(sprintf("Present rule with the cells of spread .08 added: %s; with .08 and .16 added: %s\n",
+            rule_record(c(dec_rule, add08)), rule_record(c(dec_rule, add08, add16))))
+cat("\nSensitivity map, spreads .08 and .16 (run and classified as the deciding cells; never deciding, ruling R2):\n")
+print(V[V$cell %in% c(add08, add16) & V$proc == "L" & V$tier %in% c("tier1", "screen"), c("cell", "spread", "measure", "tier", "est", "m", "class")],
+      row.names = FALSE, digits = 4)
+sm <- PR[PR$cell %in% c(add08, add16) & PR$tier %in% c("tier1", "screen") & PR$AF_rule, ]
+cat("  attributable failures there:", if (nrow(sm)) "" else "none", "\n")
+if (nrow(sm)) cat(sprintf("    cell %d (spread %s): %s (%s)", sm$cell, lab_spread(sm$cell), sm$measure, sm$tier), sep = "\n")
+cat("\nM5, the overall-only reading (reported, ruling R1), and the paired rises K2 and K3 with their Monte Carlo SEs (reported, ruling R4):\n")
+print(PR[PR$family %in% c("M5", "K2", "K3"), c("cell", "measure", "family", "L_class", "comp_class", "gap_est", "gap_m", "AF", "W_ok")],
+      row.names = FALSE, digits = 4)
+cat("\nAll deciding measures of the strict first draft (L and O in the 30 level cells; L and A in cell K; K1 in the 6 check cells):\n")
+print(V[V$decides, c("cell", "spread", "proc", "measure", "est", "m", "class")], row.names = FALSE, digits = 4)
+pe <- V[V$cell %in% dec_rule & V$proc == "L" & V$tier %in% "tier1", ]
 pe_in <- ifelse(pe$family %in% c("M5", "M5s", "M6"), pe$est >= K$band_miss[1] & pe$est <= K$band_miss[2],
                 pe$est >= K$band_cov[1] & pe$est <= K$band_cov[2])
-cat(sprintf("Point-estimate reading (no MC SE): %d of %d deciding values lie inside their band\n", sum(pe_in, na.rm = TRUE), length(pe_in)))
+cat(sprintf("Point-estimate reading (no MC SE): %d of %d tier-1 values of L in the deciding cells lie inside their band\n", sum(pe_in, na.rm = TRUE), length(pe_in)))
 cat("\nGate G4 detail and the oracle's M6 (reported):\n")
 print(V[V$proc %in% c("oracle", "oracle_L"), c("cell", "proc", "measure", "est", "m")], row.names = FALSE, digits = 4)
 cat("\nSE ratio (mean stated SE / within-block SD of mean skill) and bias of mean skill against the overall-only target, in units of the mean SE:\n")

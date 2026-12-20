@@ -146,7 +146,7 @@ if (PART %in% c("A", "AB")) {
           add <- do.call(rbind, lapply(gorder, function(g) {
             rows <- lev_se[gkey == g]
             s <- sh$se[rows]; w <- (1 / s^2) / sum(1 / s^2)
-            o <- if (sh$source_id[rows[1]] == "Li2019") 0 else om
+            o <- if (sh$source_id[rows[1]] %in% c("Li2019", "McEachan2011")) 0 else om   # P5, ruling R3: fixed at 0
             V <- o * outer(s, s); diag(V) <- s^2
             x <- rL[rows[1], ]
             x$estimate <- sum(w * rL$estimate[rows]); x$se <- sqrt(sum(w * (V %*% w)))
