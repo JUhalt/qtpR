@@ -1,0 +1,74 @@
+--- frozen/CHB-016/run.R
++++ rerun/CHB-016/run.R
+@@ -59,8 +59,8 @@
+   reg = list(ks = c(4L, 5L, 6L, 8L, 10L, 15L, 20L, 30L, 50L), se_range = c(.02, .08), se_seed = 1L,
+              se_sum = 7.50883570695762, mu = .3, precise1 = .005, precise2 = .0025),
+   u0 = c("0.05" = 0.02914939, "0.1" = 0.04745640, "0.2" = 0.08800909),  # zero-skill commitment SD
+-  tpb_md5 = "712943f1407979d6cf5dc97d5f955787", tpb_big_k = 10L,
+-  tpb_scored = 324L, tpb_skill = 322L,                         # protocol 3.2
++  tpb_md5 = "2c77c69f21412861083a8e4d2a231774", tpb_big_k = 10L,
++  tpb_scored = 264L, tpb_skill = 263L,                         # protocol 3.2
+   reg_scored = c(F = 139L, X = 148L), reg_skill = 139L,        # protocol 3.3
+   # protocol 10: the package source the protocol was written for (commit e0c31f2). md5 of each
+   # file with carriage returns removed, and one md5 over the lines "file:md5".
+--- frozen/CHB-016/verdict.R
++++ rerun/CHB-016/verdict.R
+@@ -46,13 +46,13 @@
+ # The run this verdict.R judges (make-ready pass, 2026-12-18): the md5 of the present run.R, the
+ # full-mode base seed (protocol 10), the package source hash (protocol 10) and the md5 of tpb.csv
+ # (protocol 3.2). A change of run.R requires a new value here, so verdict.R's md5 changes too.
+-PIN <- list(run_md5 = "36f78def8763f81385b7d5f18bbbc2b8", base_seed = 1601601L,
+-            code_hash = "3d5437feb034eb179f6e151854a8afdc", tpb_md5 = "712943f1407979d6cf5dc97d5f955787")
++PIN <- list(run_md5 = "8b5bfecb90fc3a25509335aafbf9f885", base_seed = 1601601L,
++            code_hash = "3d5437feb034eb179f6e151854a8afdc", tpb_md5 = "2c77c69f21412861083a8e4d2a231774")
+ # Section 4 (cells, design, programs, matched null cell) and sections 3.2-3.3 (scored rows
+ # and rows with skill of each layout and commitment model).
+ DESIGN <- utils::read.table(text = "
+ cell role           layout commitment tau_true tau_mode    contam c_out null_cell programs scored skill
+-1    null_deciding  TPB    F          tpb      relation    none   NA    NA        4000     324    322
++1    null_deciding  TPB    F          tpb      relation    none   NA    NA        4000     264    263
+ 2    null_deciding  REG    F          0.1      relation    none   NA    NA        6000     139    139
+ 3    null_deciding  REG    X          0.1      relation    none   NA    NA        6000     148    139
+ 4    null_secondary REG    F          0.05     relation    none   NA    NA        2000     139    139
+@@ -60,13 +60,13 @@
+ 6    null_secondary REG    X          0.05     relation    none   NA    NA        2000     148    139
+ 7    null_secondary REG    X          0.2      relation    none   NA    NA        2000     148    139
+ 8    null_secondary REG    F          0.1      prequential none   NA    NA        2000     139    139
+-9    null_secondary TPB    F          tpb      prequential none   NA    NA        600      324    322
++9    null_secondary TPB    F          tpb      prequential none   NA    NA        600      264    263
+ 10   null_secondary REGP1  F          0.1      relation    none   NA    NA        2000     139    139
+ 11   null_secondary REGP2  F          0.1      relation    none   NA    NA        2000     139    139
+ 12   power          REGP1  F          0.1      relation    out    2     10        1000     139    139
+ 13   power          REGP1  F          0.1      relation    out    3.5   10        1000     139    139
+ 14   power          REGP2  F          0.1      relation    twin   NA    11        1000     139    139
+-15   power          TPB    F          tpb      relation    out    3.5   1         1000     324    322
++15   power          TPB    F          tpb      relation    out    3.5   1         1000     264    263
+ ", header = TRUE, stringsAsFactors = FALSE, colClasses = c(tau_true = "character"))
+ CHECKS <- c(pm = "tau_sensitivity (Paule-Mandel tau)", loo = "tau_hindsight (leave-one-out tau)")
+ RULE_NAMES <- c(cur = "CUR (the default)", cs = "CS (current thresholds, replacement sign rule)",
+--- frozen/CHA-044/run.R
++++ rerun/CHA-044/run.R
+@@ -50,8 +50,8 @@
+   procs = c("D", "B", "J", "S"), layers = c("none", "H1", "H2"),
+   # Pins (make-ready pass, 2026-12-18), both computed on the frozen copy
+   # C:/qtpR-sim/freeze/sim3-2026-12-18/pkg. No option overrides them.
+-  tpb_md5 = "712943f1407979d6cf5dc97d5f955787",        # md5 of inst/extdata/tpb.csv (fit: 324 scored rows)
+-  pkg_stamp = "a5c0bfccb4679c5994df2e8ec30d7f81")      # "pkg:" part of the code stamp: md5 of package_md5.txt as written
++  tpb_md5 = "2c77c69f21412861083a8e4d2a231774",        # md5 of inst/extdata/tpb.csv (fit: 324 scored rows)
++  pkg_stamp = "863dd55a47e22d122a719ab8b18be750")      # "pkg:" part of the code stamp: md5 of package_md5.txt as written
+                                                        # by writeLines() on Windows (CRLF); another platform gives another value
+ K$nd_pkg <- local({ x <- seq(-7, 7, length.out = 281L); w <- stats::dnorm(x); list(x = x, w = w / sum(w)) })
+ K$nd_fine <- local({ x <- seq(-8, 8, length.out = 1281L); w <- stats::dnorm(x); list(x = x, w = w / sum(w)) })
+--- frozen/CHA-044/verdict.R
++++ rerun/CHA-044/verdict.R
+@@ -22,8 +22,8 @@
+ PROCS <- c("D", "B", "J", "S")
+ ## ---- the pins of run.R (make-ready pass, 2026-12-18), values of the frozen copy
+ ## ---- C:/qtpR-sim/freeze/sim3-2026-12-18/pkg. Reported here; run.R stops on any other value.
+-TPB_MD5 <- "712943f1407979d6cf5dc97d5f955787"     # inst/extdata/tpb.csv
+-PKG_STAMP <- "a5c0bfccb4679c5994df2e8ec30d7f81"   # "pkg:" part of the code stamp (md5 of package_md5.txt)
++TPB_MD5 <- "2c77c69f21412861083a8e4d2a231774"     # inst/extdata/tpb.csv
++PKG_STAMP <- "863dd55a47e22d122a719ab8b18be750"   # "pkg:" part of the code stamp (md5 of package_md5.txt)
+ 
+ options(width = 200)
+ args <- commandArgs(TRUE)
