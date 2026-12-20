@@ -533,7 +533,7 @@ The reference meta-analysis fits worse still (median p < .001; its check is a mo
 
 ## Use your own data
 
-Write the template, a CSV file that holds only the column names:
+Run this example in an empty folder: `qtp_template()` will not overwrite a file that exists, and the second block below adds its rows again each time it runs. Write the template, a CSV file that holds only the column names:
 
 ```r
 qtp_template("my-effects.csv")
@@ -547,7 +547,10 @@ rows <- data.frame(source_id = c("Smith2015", "Lee2017", "Kim2019", "Diaz2021", 
                    estimate = c(.41, .36, .44, .38, .40), se = c(.04, .05, .03, .04, .05),
                    delta = .45, delta_se = .03, anchor_type = "theory_derived",
                    anchor_id = "external", anchor_year = 2014)
-write.table(rows, "my-effects.csv", append = TRUE, sep = ",", row.names = FALSE, col.names = FALSE)
+columns <- names(read.csv("my-effects.csv"))  # the template's columns, in order
+rows[setdiff(columns, names(rows))] <- NA      # the optional columns stay blank
+write.table(rows[columns], "my-effects.csv", append = TRUE, sep = ",", na = "",
+            row.names = FALSE, col.names = FALSE)
 ```
 
 Then read the sheet and score it:
@@ -572,7 +575,7 @@ With a single relation, `tau` rests on that relation's few rows (here it is esti
 | `theory_version`, `anchor_rationale` | Version of the theory and how the value was chosen. `qtp_aggregate(fit, by = "theory_version")` summarizes by version |
 | `primary_studies`, `metric` | Semicolon-separated primary-study IDs (for overlap checks) and effect metric |
 
-If your sheet names its columns differently, rename them in the sheet, or read it with `read.csv()` instead of `qtp_read()` and map the names in `qtp()`: `qtp(d, commitment = "provided", effect = "r", se = "r_se", source = "study")`. (`qtp_read()` itself stops when a required column is missing.) To score two theory versions on the same observations, stack the rows once per version with a `theory_version` column. The reference forecaster and `τ` count each observation once, `qtp_aggregate(fit, by = "theory_version")` summarizes the versions, and `qtp_versions()` compares them pairwise on the same observations (see [below](#scoring-theory-revisions-on-the-union-of-relations)). `qtp_check()` on such a fit sees each observation once per version, so its duplicate and clustering checks report the stacking itself. `qtp_compare()` (next section) scores two fixed values given as vectors.
+If your sheet names its columns differently, rename them in the sheet, or read it with `read.csv()` instead of `qtp_read()` and map the names in `qtp()`: `qtp(d, commitment = "provided", effect = "r", se = "r_se", source = "study")`. (`qtp_read()` itself stops when a required column is missing.) To score two theory versions on the same observations, stack the rows once per version with a `theory_version` column. The reference forecaster and `τ` count each observation once, `qtp_aggregate(fit, by = "theory_version")` summarizes the versions, and `qtp_versions()` compares them pairwise on the same observations (see [below](#scoring-theory-revisions-on-the-union-of-relations)). `qtp_check()` on such a fit sees each observation once per version, so its duplicate check reports the stacking itself, and the stacking can also raise the clustering check. `qtp_compare()` (next section) scores two fixed values given as vectors.
 
 ## Theory revisions
 

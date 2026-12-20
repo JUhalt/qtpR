@@ -33,6 +33,9 @@ test_that("the README's own-data example runs as written", {
   utils::capture.output(eval(parse(text = code), envir = env))
   expect_s3_class(env$my_fit, "qtp_fit")
   expect_identical(nrow(env$my_effects), 5L)
+  # Every line of the sheet has as many fields as the header, as a spreadsheet writes it.
+  expect_identical(unique(utils::count.fields("my-effects.csv", sep = ",")),
+                   length(names(utils::read.csv("my-effects.csv"))))
 })
 
 test_that("a sheet without rows gets a message that says so", {
@@ -55,6 +58,7 @@ test_that("qtp_compare() errors name its own arguments", {
   expect_error(call(predecessor = c(.2, .3, .4), tau = .05), "^predecessor must")
   expect_error(call(revised = c(.2, .3, .4), tau = .05), "^revised must")
   expect_error(call(tau = -1), "predecessor_se and tau nonnegative", fixed = TRUE)
+  expect_error(call(se = c(-.06, .07), tau = .05), "^se must be positive$")
   expect_error(call(), "qtp_tau(estimate, se, relation)[relation]", fixed = TRUE)
   expect_error(qtp_compare(list(), .1, .2, .3, tau = 0), "use qtp_versions()", fixed = TRUE)
 })
@@ -65,6 +69,9 @@ test_that("effects-sheet errors name the rows and the column", {
   writeLines(c("source_id,relation,year,estimate,se,delta_se", "A,r,2001,.3,.1,0",
                "B,r,,.3,.1,0"), path)
   expect_error(qtp_read(path), "year must contain a whole year in every row: 'B' (data row 2)",
+               fixed = TRUE)
+  writeLines(c("source_id,relation,year,estimate,se,delta_se", "A,r,20O1,.3,.1,0"), path)
+  expect_error(qtp_read(path), "year has a non-numeric value '20O1' in 'A' (data row 1)",
                fixed = TRUE)
   writeLines(c("source_id,relation,year,estimate,se,delta_se", "A,r,2001,.3,0,0",
                "B,r,2002,.3,.1,-1"), path)

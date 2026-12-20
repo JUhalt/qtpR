@@ -72,8 +72,9 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
                         delta_se = "delta_se") {
   if (!is.data.frame(data) || !nrow(data) || anyDuplicated(names(data))) {
     if (is.data.frame(data) && !nrow(data) && !anyDuplicated(names(data)))
-      stop("The data have no rows. Fill in the sheet (one row per effect estimate below the ",
-           "header that qtp_template() writes) and read it again", call. = FALSE)
+      stop("The data have no rows. If they come from the sheet that qtp_template() writes, ",
+           "fill it in (one row per effect estimate below the header) and read it again",
+           call. = FALSE)
     stop("Supply a nonempty data frame with unique column names", call. = FALSE)
   }
   data <- as.data.frame(data, stringsAsFactors = FALSE)

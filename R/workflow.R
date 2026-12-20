@@ -165,13 +165,14 @@ read_sheet <- function(path, encoding, required, template = "qtp_template()") {
 
 # Converts the named text columns that are present to numbers, reading
 # decimal commas in semicolon-separated files.
-sheet_numbers <- function(d, columns, decimal_comma) {
+sheet_numbers <- function(d, columns, decimal_comma, ids = NULL) {
   for (col in intersect(columns, names(d))) {
     raw <- d[[col]]
     value <- suppressWarnings(as.numeric(if (decimal_comma) sub(",", ".", raw, fixed = TRUE) else raw))
     bad <- !is.na(raw) & !is.finite(value)
-    if (any(bad)) stop(col, " has a non-numeric value '", raw[bad][1L], "' in data row ",
-                       which(bad)[1L], call. = FALSE)
+    first <- which(bad)[1L]
+    if (any(bad)) stop(col, " has a non-numeric value '", raw[bad][1L], "' in ",
+                       describe_rows(first, ids[first]), call. = FALSE)
     d[[col]] <- value
   }
   d
@@ -202,7 +203,7 @@ require_cells <- function(d, columns) {
 check_effects_sheet <- function(d, decimal_comma) {
   for (col in c("delta", "delta_se")) if (!col %in% names(d)) d[[col]] <- NA_character_
   numeric <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
-  d <- sheet_numbers(d, numeric, decimal_comma)
+  d <- sheet_numbers(d, numeric, decimal_comma, ids = d$source_id)
   for (col in c("source_id", "relation")) {
     if (anyNA(d[[col]])) stop(col, " is required in every row (missing in data row ",
                               which(is.na(d[[col]]))[1L], ")", call. = FALSE)

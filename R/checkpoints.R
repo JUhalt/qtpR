@@ -246,8 +246,16 @@ qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, 
          call. = FALSE)
   # The scorers below name their own arguments (delta, delta_se) in errors;
   # report the arguments of qtp_compare() instead. Only the wording changes.
+  # qtp_hq() is called without a commitment SE, so for it se_name is NULL and
+  # its joint "se ... delta_se" message is cut to the part that applies.
   renamed <- function(expr, delta_name, se_name) tryCatch(expr, error = function(e) {
     msg <- conditionMessage(e)
+    if (is.null(se_name)) {
+      msg <- sub("se must be positive and delta_se nonnegative", "se must be positive", msg,
+                 fixed = TRUE)
+      msg <- sub("^delta must", paste(delta_name, "must"), msg)
+      stop(msg, call. = FALSE)
+    }
     msg <- sub("^delta_se must", paste(se_name, "must"), msg)
     msg <- sub("^delta must", paste(delta_name, "must"), msg)
     msg <- sub("delta_se and tau nonnegative", paste(se_name, "and tau nonnegative"), msg,
@@ -255,8 +263,8 @@ qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, 
     msg <- sub("and delta_se nonnegative", paste("and", se_name, "nonnegative"), msg, fixed = TRUE)
     stop(msg, call. = FALSE)
   })
-  old <- renamed(qtp_hq(estimate, se, predecessor), "predecessor", "predecessor_se")
-  new <- renamed(qtp_hq(estimate, se, revised), "revised", "revised_se")
+  old <- renamed(qtp_hq(estimate, se, predecessor), "predecessor", NULL)
+  new <- renamed(qtp_hq(estimate, se, revised), "revised", NULL)
   old_acc <- renamed(qtp_accuracy(estimate, se, predecessor, predecessor_se, tau),
                      "predecessor", "predecessor_se")
   new_acc <- renamed(qtp_accuracy(estimate, se, revised, revised_se, tau), "revised", "revised_se")
