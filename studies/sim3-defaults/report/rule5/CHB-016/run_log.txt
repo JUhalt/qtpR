@@ -1,0 +1,17 @@
+2026-12-20 15:47:03  start: mode = full, cores = 10, cells = 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+2026-12-20 16:20:21  cell  1 (TPB-F): 4000 programs, 0 failed, 1992 s wall, 4.93 s per program (0 of 200 parts reused)
+2026-12-20 16:27:03  cell  2 (REG-F_tau.10): 6000 programs, 0 failed, 401 s wall, 0.66 s per program (0 of 120 parts reused)
+2026-12-20 16:35:13  cell  3 (REG-X_tau.10): 6000 programs, 0 failed, 489 s wall, 0.81 s per program (0 of 120 parts reused)
+2026-12-20 16:38:14  cell  4 (REG-F_tau.05): 2000 programs, 0 failed, 181 s wall, 0.89 s per program (0 of 40 parts reused)
+2026-12-20 16:42:33  cell  5 (REG-F_tau.20): 2000 programs, 0 failed, 259 s wall, 1.27 s per program (0 of 40 parts reused)
+2026-12-20 16:46:06  cell  6 (REG-X_tau.05): 2000 programs, 0 failed, 213 s wall, 1.05 s per program (0 of 40 parts reused)
+2026-12-20 16:48:43  cell  7 (REG-X_tau.20): 2000 programs, 0 failed, 157 s wall, 0.77 s per program (0 of 40 parts reused)
+2026-12-20 16:55:45  cell  8 (REG-F_prequential): 2000 programs, 0 failed, 421 s wall, 2.09 s per program (0 of 40 parts reused)
+2026-12-20 17:00:52  cell  9 (TPB-F_prequential): 600 programs, 0 failed, 307 s wall, 5.08 s per program (0 of 30 parts reused)
+2026-12-20 17:03:06  cell 10 (REGP1-F_precise1): 2000 programs, 0 failed, 134 s wall, 0.66 s per program (0 of 40 parts reused)
+2026-12-20 17:05:47  cell 11 (REGP2-F_precise2): 2000 programs, 0 failed, 161 s wall, 0.77 s per program (0 of 40 parts reused)
+2026-12-20 17:08:23  cell 12 (REGP1-F_outlier_c2): 1000 programs, 0 failed, 156 s wall, 1.51 s per program (0 of 20 parts reused)
+2026-12-20 17:09:56  cell 13 (REGP1-F_outlier_c3.5): 1000 programs, 0 failed, 92 s wall, 0.90 s per program (0 of 20 parts reused)
+2026-12-20 17:11:14  cell 14 (REGP2-F_twin): 1000 programs, 0 failed, 78 s wall, 0.77 s per program (0 of 20 parts reused)
+2026-12-20 17:21:07  cell 15 (TPB-F_outlier_c3.5): 1000 programs, 0 failed, 593 s wall, 5.86 s per program (0 of 50 parts reused)
+2026-12-20 17:23:01  end: all 15 cells finished; cells.csv (md5 fe9b4e13239f5dbcf61c29ddeec22f5d), timing.csv, failures.csv, truth_tpb.csv, sessionInfo.txt and manifest.txt written

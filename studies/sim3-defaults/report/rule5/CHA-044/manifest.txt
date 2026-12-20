@@ -1,0 +1,26 @@
+--- CHA-044 run: started ---
+mode: full
+started: 2026-12-20 17:23:12 EST
+cores: 10
+arguments: --repo=C:/qtpR-sim/work/2026-12-20/rule5/pkg --out=C:/qtpR-sim/out-rule5/CHA-044/ --mode=full --cores=10
+code stamp (in every cell file): run:02432d74aa79fe4dbbecb504cfdb1125 pkg:863dd55a47e22d122a719ab8b18be750
+md5 run.R: 02432d74aa79fe4dbbecb504cfdb1125
+md5 verdict.R (next to run.R): 7a7bc16ce87fc0c48d915e69c1e03c52
+md5 protocol.md (next to run.R): a81657d602579eef51ef5ece5e19bd9d
+package files hashed: 20 (DESCRIPTION, NAMESPACE, R/, data/, inst/extdata/tpb.csv; list in package_md5.txt)
+package stamp of repo: 863dd55a47e22d122a719ab8b18be750 (pinned, frozen copy: 863dd55a47e22d122a719ab8b18be750; same)
+md5 inst/extdata/tpb.csv of repo (the TPB sheet): 2c77c69f21412861083a8e4d2a231774 (pinned, frozen copy: 2c77c69f21412861083a8e4d2a231774; same)
+R: R version 4.6.2 (2026-10-29 ucrt)
+package: qtpR 0.0.1.9006
+repo: C:/qtpR-sim/work/2026-12-20/rule5/pkg
+git commit of repo: unknown (git gave no answer)
+uncommitted changes under R/, inst/, DESCRIPTION, NAMESPACE: unknown (git gave no answer)
+replications per simulated cell: 50000
+seed scheme: RNGkind L'Ecuyer-CMRG, Inversion, Rejection; set.seed(4404401); cell c uses nextRNGStream() applied c times; chunk k of a cell uses nextRNGSubStream() applied k times; chunk size = floor(1e+06 / rows per program) programs; replications are generated in order within chunks; --reseed uses set.seed(4404402)
+
+--- CHA-044 run: aborted ---
+mode: full
+started: 2026-12-20 17:23:12 EST
+aborted: 2026-12-20 17:23:22 EST
+error: the tested group sizes of the TPB fit differ from the protocol's (section 3): commitment 34 34 32 31 19 16 15 13 12 12 5 5; reference 34 33 32 31 19 16 15 13 12 12 5 5
+

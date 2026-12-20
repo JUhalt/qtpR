@@ -295,15 +295,19 @@
 #' repository, under `studies/sim3-defaults/` (report sections `CHB-016`
 #' and `CHA-044` in `report/sections/`); every number below comes from
 #' there. A *false warning* is a warning on data that follow the model the
-#' check assumes. The TPB numbers describe the bundled sheet before its
-#' relation labels were merged; a rerun on the release sheet is planned.
+#' check assumes. The TPB numbers of CHB-016 describe the bundled sheet
+#' (rerun on it on 2026-12-20, `report/RERUN-RULE5.md`). Those of CHA-044
+#' describe the sheet before its relation labels were merged: the frozen
+#' design of that test fixes the ten tested groups of that sheet, and the
+#' bundled sheet has twelve.
 #'
 #' **`tau_sensitivity` and `tau_hindsight` (test CHB-016).** Under a
 #' correctly specified normal random-effects model, the former rule (a
 #' warning when 95% coverage moved by more than .05, a mean skill by more
 #' than one CR2 SE of the fit's mean, or a mean skill changed sign) warned
-#' in .333 (Paule-Mandel) and .172 (leave-one-out) of 4,000 simulated
-#' programs with the layout of the TPB sheet, and in .904 and .476 of
+#' in .302 (Paule-Mandel) and .462 (leave-one-out) of 4,000 simulated
+#' programs with the layout of the TPB sheet (.333 and .172 before its
+#' labels were merged), and in .904 and .476 of
 #' programs in a regular layout with two very precise rows per relation.
 #' Thresholds set at the 95th and at the 98.33rd percentiles of the
 #' simulated null distributions kept the false-warning rate at or below
@@ -311,7 +315,7 @@
 #' (Paule-Mandel) and .109 (leave-one-out) of the programs in that last
 #' layout. No threshold of the tested form is therefore warranted, and both
 #' checks give their figures as a note. Part of the change is real where the
-#' fit's DL tau is noisy: in the TPB layout the fit's mean z^2 was 1.12, and
+#' fit's DL tau is noisy: in the TPB layout the fit's mean z^2 was 1.11, and
 #' 1.85 in the layout with precise rows, against 1.0 with the true tau.
 #' Scope: `qtp()` fits with DL tau, `commitment = "provided"`,
 #' `holdout = "source"` and `reference = "cumulative"`, with 139 to 324
