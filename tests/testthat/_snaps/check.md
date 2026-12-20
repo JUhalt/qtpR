@@ -30,8 +30,9 @@
         WARN  7. Legacy HQ/TQ and Bayes factor assumptions (5 checks)
               warn: hq_tau_decisions; note: hq_concentration, hq_bf_tau
       
-      FAIL = assumption likely violated; WARN = possible problem; NOTE = passed, with
-        a caveat to read; PASS = no problem found; N/A = could not be tested.
+      FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
+        reading (descriptive, a known limitation, or a finding too weak for a
+        warning); PASS = no problem found; N/A = could not be tested.
       print(x, detail = TRUE) shows each test's result and what to try next;
         summary(x) gives one row per check with its verdict and advice.
 

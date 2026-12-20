@@ -82,7 +82,9 @@ estimate. For \code{qtp_reviews()} fits, columns of the samples sheet, the
 reviews sheet or both (see Study-level fits).}
 
 \item{ci_tol}{Tolerance for an estimate outside its interval (half a
-unit of the last reported decimal).}
+unit of the last reported decimal). The same as
+\code{thresholds = list(ci_tol = )}; when both are given, this argument is
+used.}
 
 \item{n}{Name of an optional sample-size column. \code{NULL} looks for \code{n},
 \code{N} and \code{N_effective}; \code{FALSE} skips the comparison. For
@@ -127,6 +129,229 @@ with sampling SE \eqn{s_i}, \eqn{v_i = s_i^2}, \eqn{w_i = 1/v_i},
 \eqn{u_i = \Phi(z_i)} (the PIT); clusters (sources) \eqn{c} with
 \eqn{m_c} rows, \eqn{n = \sum m_c} rows and \eqn{G} clusters.
 }
+\section{Group 1, data integrity (\code{"integrity"})}{
+
+\itemize{
+\item \code{duplicate_values}: rows with the same (source, estimate, SE), to 15
+significant digits, in two or more relations. Per source and pair of
+relations, \code{shared} counts the repeated values and \code{share_smaller} =
+shared / rows of the smaller relation. Serious for a source with a
+link of \code{shared} \eqn{\ge} \code{dup_serious_shared}, or \eqn{\ge 2} with
+\code{share_smaller} \eqn{\ge} \code{dup_serious_share} (a transcription shift);
+other links are one note.
+\item \code{ci_consistency} (only with both \code{ci} columns): a reversed interval or
+an estimate outside [lower - \code{ci_tol}, upper + \code{ci_tol}] is serious
+per row (columns may be shifted); a single bound is a warning; an SE
+that does not match the width of a 95\% interval,
+\eqn{s / ((U - L) / (2 \times 1.96))} outside \code{se_ci_ratio}, is a note.
+\item \code{sign_suspect} and \code{outliers} (relations with at least \code{min_k_sign}
+evidence rows): the externally standardized residual
+\eqn{r_i = (y_i - \hat\mu_{-i}) / \sqrt{v_i + \hat\tau_{-i}^2 +
+  1/W^*_{-i}}}, with \eqn{\hat\tau_{-i}} (estimator \code{aux_tau}) and the
+random-effects mean \eqn{\hat\mu_{-i}} computed without row \eqn{i}.
+A row of the opposite sign to \eqn{\hat\mu_{-i}} with
+\eqn{|r_i| >} \code{rstudent} is a warning (reverse-coded scale?); the count
+of \eqn{|r_i| >} \code{rstudent} against a Poisson count with mean
+\eqn{2\Phi(-3)} per row is a note when its upper-tail p is below
+\code{outlier_poisson_p}.
+\item \code{se_rounding}: an SE is a hit when \eqn{s \times 3.92} or
+\eqn{s \times 2 \times 1.959964} lies within 1e-4 of a multiple of .01
+(back-computed from a 2-decimal CI). Its possible relative error is
+\eqn{(.01/3.92)/s}. Note when hits are at least \code{se_rounded_share} of
+the rows and some have an error of \code{se_rel_err} or more; warning when
+those rows also hold \code{se_hq_share} of unscaled HQ.
+\item \code{implied_n}: the sample size an SE implies, \eqn{((1 - y^2)/s)^2 + 1}
+for correlations and \eqn{1/s^2 + 3} for Fisher z. Warning for rows
+implying fewer than \code{implied_n_min} participants and, with a sample
+size column, for rows implying more than \code{implied_n_ratio} times the
+reported N.
+\item \code{within_relation_duplicates}: rows repeated exactly within a relation
+(counted once as evidence, but every copy is scored); note.
+}
+}
+
+\section{Group 2, heterogeneity (\code{"heterogeneity"})}{
+
+Per relation with at least 2 evidence rows: \eqn{\mu_{FE} = \sum w y / W},
+\eqn{Q = \sum w (y - \mu_{FE})^2}, \eqn{I^2 = \max(0, (Q - df)/Q)} and
+\eqn{H^2 = Q/df} with \eqn{df = k - 1}. DerSimonian-Laird:
+\eqn{\tau^2 = \max(0, (Q - df)/(W - \sum w^2/W))}. With the generalized
+\eqn{Q(\tau^2) = \sum w_i(\tau^2)(y_i - \mu(\tau^2))^2},
+\eqn{w_i(\tau^2) = 1/(v_i + \tau^2)}, Paule-Mandel solves
+\eqn{Q(\tau^2) = df}, and the Q-profile CI (Viechtbauer 2007) solves
+\eqn{Q(\tau^2)} = the upper and lower \eqn{\chi^2_{df}} quantiles. REML
+maximizes \eqn{-\frac12[\sum \log(v_i + \tau^2) + \log \sum w_i(\tau^2)
++ Q(\tau^2)]}. Leave-one-out tau uses the fit's estimator.
+\itemize{
+\item \code{tau_dl_outside_ci} (k \eqn{\ge} \code{tau_min_k_ci}): the fit's (DL) tau
+lies outside its Q-profile CI; warning per relation.
+\item \code{tau_estimator_ratio}: PM/DL outside \code{tau_ratio}; warning per relation.
+\item \code{tau_influential_row} (k \eqn{\ge} \code{min_k_loo}): leaving out one
+estimate multiplies tau by a factor outside \code{tau_ratio}; warning. The
+row checked is the one that changes tau most by factor,
+\eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
+\item \code{tau_k_small}: relations whose tau rests on 2 estimates (when the
+commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
+\code{min_k_loo} - 1; notes.
+\item \code{tau_fallback}: scored rows whose tau came from other relations or was
+set to 0; note.
+\item \code{tau_sensitivity} and \code{tau_hindsight}: the fit rescored with
+Paule-Mandel tau (in the fit's tau mode; relation mode for a supplied
+tau), and with each scored row left out of its own relation's tau. Each
+is a note that gives the 95\% coverage, mean z^2 and mean skill of the
+fit and of the rescored model; it never gives a warning, because no
+threshold for "a large change" is warranted (see "The tau and coverage
+rules and their evidence" below). \code{tau_hindsight} is evaluated
+only for \code{tau = "relation"} fits: a prequential tau never includes the
+scored row and a supplied tau is informed by no row, so it is skipped
+there (the leave-one-out row of \code{tau_sensitivity} is still reported,
+computed in relation mode).
+}
+}
+
+\section{Group 3, independence and dependence (\code{"dependence"})}{
+
+For z, \code{covered_95}, \code{skill_crps} and \code{skill_log}, after centering each
+value on its relation's mean: the one-way ANOVA ICC
+\eqn{(MSB - MSW)/(MSB + (n_0 - 1) MSW)} with
+\eqn{n_0 = (n - \sum m_c^2/n)/(G - 1)}, truncated at 0; the design effect
+\eqn{1 + ICC(\sum m_c^2/n - 1)}; \eqn{n_{eff} = n/DEFF}; effective
+clusters \eqn{n^2/\sum m_c^2}; and the CR2 standard error of the mean
+with its Satterthwaite df, in closed form for the intercept-only model:
+\deqn{V_{CR2} = \frac{1}{n^2}\sum_c \frac{S_c^2}{1 - p_c}, \quad
+  df = \frac{1}{\sum_c p_c^2 + (\sum_c q_c)^2 - \sum_c q_c^2},}
+with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
+\eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
+2018).
+\itemize{
+\item \code{icc_z}: design effect of z above \code{deff_warning} (warning) or
+\code{deff_note} (note).
+\item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
+\item \code{cluster_df}: smallest Satterthwaite df of the skill means below
+\code{df_serious}, \code{df_warning} or \code{df_note}.
+\item \code{few_clusters_relation}: relations whose skill rows come from fewer
+than \code{few_clusters} sources; note.
+\item \code{overlap}: whether sources share primary studies (column
+\code{primary_studies}): unknown or partly known is a note, shared studies
+a warning.
+}
+}
+
+\section{Group 4, normality, calibration and scale (\code{"calibration"})}{
+
+For the commitments (z of the scored rows) and the reference forecaster
+(\eqn{(y - \delta_{ref})/\sqrt{s^2 + u_{ref}^2 + \tau^2}} on the rows
+with skill): the Kolmogorov-Smirnov test of the PIT and the
+Anderson-Darling statistic, computed from z on the log scale,
+\deqn{A^2 = -n - \frac1n \sum_{i=1}^n (2i - 1)[\log u_{(i)} +
+  \log(1 - u_{(n+1-i)})],}
+with the asymptotic p-value of Marsaglia & Marsaglia (2004). Because
+rows from one source are dependent, both tests are repeated on \code{B} draws
+of one row per source, and the median p is used.
+
+Rows scored against the same forecast share its error, so their z are
+dependent even across sources: a commitment group (relation, or review x
+relation, and \eqn{\delta}) shares \eqn{\delta - \mu}, with SD
+\eqn{u} = \code{commitment_sd}, and rows given the same reference forecast
+share its error, with SD \code{ref_delta_se}. Under a calibrated forecaster
+\eqn{z_i = \sqrt{1 - r_i^2}\,e_i - r_i c_g} with independent standard
+normal \eqn{e_i} and \eqn{c_g} (one per forecast \eqn{g}) and loading
+\eqn{r_i = u_i/\sigma_i}. When some rows share a forecast and \code{B > 0},
+the p-values (all rows and each draw) are Monte Carlo p-values,
+\eqn{(1 + \#\{A^{2*} \ge A^2\})/(M + 1)} and the same for KS, against
+\eqn{M} = max(\code{B}, 2000) samples simulated from this model (for the
+draws, each on its own random one-row-per-source selection). When no
+two rows share a forecast's error (every commitment stated exactly), the
+asymptotic p-values are used; they are exact for independent rows.
+\itemize{
+\item \code{pit_commitment}: median Anderson-Darling p below \code{pit_serious}
+(serious) or \code{pit_warning} (warning); a rejection on all rows only is a
+note. With \code{B = 0} the severity is at most a note, and the asymptotic
+p treats each commitment as exact, so it rejects too often when rows
+share a commitment's error.
+\item \code{pit_reference}: the same, at most a warning (a model check).
+\item \code{pit_interpretation}: what the two results together mean.
+\item \code{tails}: more than \code{tail_ratio} times 2.5\% of rows (and at least
+\code{tail_min}) beyond one 95\% predictive limit (warning), or at least 3
+rows and \code{z3_ratio} times the expected number with \eqn{|z| > 3} (note).
+\item \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow},
+\code{ref_coverage_wide}: per group with at least \code{cov_min_n} rows, a joint
+test of the coverage of the 50\% and 95\% predictive intervals ("too
+narrow") and a one-sided test of the 50\% interval ("too wide"), both at
+level \code{cov_p} and under the shared-error null above, computed exactly
+without random numbers. A finding is a warning only when the group has
+at least \code{cov_warn_n} rows and its p-value, Holm-adjusted across the
+tested groups, is below \code{cov_p}; otherwise it is a note. The rules are
+defined in "The tau and coverage rules and their evidence" below.
+\item \code{scale_bounds} (correlations): the normal predictive mass outside
+[-1, 1], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
+warning when at least \code{scale_share} of the rows put more than
+\code{scale_mass} there.
+}
+}
+
+\section{Group 5, exchangeability and comparability (\code{"comparability"})}{
+
+\itemize{
+\item \code{effect_type}: observed, corrected and partial correlations in one
+relation (column \code{effect_type}; the commitment's type from
+\code{delta_effect_type} or from the founding source's rows). A commitment
+of another type than its scored rows is serious; mixed types a
+warning; no column a note.
+\item \code{founder_deviation}: each commitment's position in the predictive
+distribution of its later evidence (other sources, not before it),
+\eqn{dev_z = (\delta - \mu_L)/\sqrt{\tau_L^2 + V_L + u^2}}, with
+\eqn{\tau_L} (estimator \code{aux_tau}), random-effects mean \eqn{\mu_L} and
+its variance \eqn{V_L} from the later rows and \eqn{u} = \code{delta_se}.
+For empirical commitments \eqn{|dev_z|} above \code{dev_serious} is serious
+and above \code{dev_warning} a warning; for theory-derived values a note.
+\item \code{trend}: random-effects weighted regression of the estimates on
+publication decade, with residual scaling
+\eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
+when p < \code{trend_p} / R for the R relations with at least
+\code{min_k_trend_flag} rows, note when p < \code{trend_p}.
+\item \code{pet}: the same regression on the SE (descriptive).
+\item \code{labels_case}, \code{labels_variants}, \code{labels_single}: relation labels
+differing only in case or punctuation, labels that extend another
+label (subgroups or moderators) and single-row labels.
+\item \code{converted_rows}: scored rows converted from d, g or odds ratios.
+}
+}
+
+\section{Group 6, influence (\code{"influence"})}{
+
+For \code{skill_crps}, \code{skill_log} and z, and for each row, source and
+relation: the mean without the unit, \eqn{m_{-u}}, its shift from the
+full mean \eqn{m}, and the shift in units of the CR2 SE computed without
+the unit (DFBETAS with the deleted-unit scale; Belsley, Kuh & Welsch
+1980). Warning when a shift exceeds \code{infl_se} SE or the sign flips with
+strength \eqn{\max(|m|/SE, |m_{-u}|/SE_{-u}) \ge} \code{flip_warning};
+serious for a flip of strength \code{flip_serious}; relation units are at
+most a note. \code{skill_log_tails} notes a log-score skill whose mean and
+median differ in sign or by more than one SE.
+}
+
+\section{Group 7, legacy HQ/TQ and Bayes factor (\code{"hq"})}{
+
+With \eqn{U = \log((1 - \beta)/\alpha)} and \eqn{D = \log(\beta/(1 - \alpha))},
+the log likelihood ratio of Witte's HQ, \eqn{L = \delta(y - \delta/2)/s^2}
+under a normal model, decides
+corroborate (\eqn{L \ge U}), disconfirm (\eqn{L \le D}) or dead zone.
+The tau-aware version uses \eqn{s^2 + \tau^2}.
+\itemize{
+\item \code{hq_dead_zone}: dead-zone share above \code{hq_dead}; note.
+\item \code{hq_tau_decisions}: share of decisions changed by the fit's tau above
+\code{hq_changed}; warning.
+\item \code{hq_concentration}: the share of TQ (or unscaled HQ) held by the 5
+largest rows above \code{hq_top5_note} (note) or \code{hq_top5_warning}
+(warning).
+\item \code{hq_bf_tau}: Bayes factors favoring \eqn{\delta} although the
+estimate is closer to zero; note.
+\item \code{hq_se_rounding}: rows whose SE may be off by \code{se_rel_err} hold more
+than \code{se_hq_share} of unscaled HQ; warning.
+}
+}
+
 \section{Thresholds}{
 
 \code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}} returns the defaults; override entries with
@@ -346,7 +571,8 @@ constant within a sample, or pass the sheet itself to \code{qtp_reviews()}.
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 \donttest{
-# About 5 seconds: the bootstrap checks refit the program B times
+# B = 50 one-row-per-source draws for the PIT tests keep this to about
+# ten seconds; the default is B = 1000. The fit is not refitted.
 chk <- qtp_check(fit, B = 50, seed = 1)
 chk
 summary(chk)

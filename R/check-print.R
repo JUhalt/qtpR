@@ -142,7 +142,8 @@ check_advice_for <- function(check, x = NULL) {
 #'
 #' Verdicts map the severities of the findings: FAIL (serious; the
 #' assumption is likely violated), WARN (warning; a possible problem), NOTE
-#' (note; passed, with a caveat to read), PASS (ok) and N/A (skipped; the
+#' (note; worth reading: descriptive, a known limitation, or a finding too
+#' weak for a warning), PASS (ok) and N/A (skipped; the
 #' check could not be run on this fit). A check's verdict is that of its
 #' worst finding, and an assumption's verdict is that of its worst check.
 #'
@@ -210,7 +211,7 @@ print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("w
       }
     }
     cat("\n")
-    line("FAIL = assumption likely violated; WARN = possible problem; NOTE = passed, with a caveat to read; PASS = no problem found; N/A = could not be tested.")
+    line("FAIL = assumption likely violated; WARN = possible problem; NOTE = worth reading (descriptive, a known limitation, or a finding too weak for a warning); PASS = no problem found; N/A = could not be tested.")
     line("print(x, detail = TRUE) shows each test's result and what to try next; summary(x) gives one row per check with its verdict and advice.")
     return(invisible(x))
   }

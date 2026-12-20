@@ -23,7 +23,7 @@
 #' \eqn{u_i = \Phi(z_i)} (the PIT); clusters (sources) \eqn{c} with
 #' \eqn{m_c} rows, \eqn{n = \sum m_c} rows and \eqn{G} clusters.
 #'
-#' @section 1. Data integrity (`"integrity"`):
+#' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
 #'   significant digits, in two or more relations. Per source and pair of
 #'   relations, `shared` counts the repeated values and `share_smaller` =
@@ -60,7 +60,7 @@
 #' * `within_relation_duplicates`: rows repeated exactly within a relation
 #'   (counted once as evidence, but every copy is scored); note.
 #'
-#' @section 2. Heterogeneity (`"heterogeneity"`):
+#' @section Group 2, heterogeneity (`"heterogeneity"`):
 #' Per relation with at least 2 evidence rows: \eqn{\mu_{FE} = \sum w y / W},
 #' \eqn{Q = \sum w (y - \mu_{FE})^2}, \eqn{I^2 = \max(0, (Q - df)/Q)} and
 #' \eqn{H^2 = Q/df} with \eqn{df = k - 1}. DerSimonian-Laird:
@@ -95,8 +95,8 @@
 #'   there (the leave-one-out row of `tau_sensitivity` is still reported,
 #'   computed in relation mode).
 #'
-#' @section 3. Independence and dependence (`"dependence"`):
-#' For z, `covered_95`, `skill_crps` and `skill_log`, after centring each
+#' @section Group 3, independence and dependence (`"dependence"`):
+#' For z, `covered_95`, `skill_crps` and `skill_log`, after centering each
 #' value on its relation's mean: the one-way ANOVA ICC
 #' \eqn{(MSB - MSW)/(MSB + (n_0 - 1) MSW)} with
 #' \eqn{n_0 = (n - \sum m_c^2/n)/(G - 1)}, truncated at 0; the design effect
@@ -119,7 +119,7 @@
 #'   `primary_studies`): unknown or partly known is a note, shared studies
 #'   a warning.
 #'
-#' @section 4. Normality, calibration and scale (`"calibration"`):
+#' @section Group 4, normality, calibration and scale (`"calibration"`):
 #' For the commitments (z of the scored rows) and the reference forecaster
 #' (\eqn{(y - \delta_{ref})/\sqrt{s^2 + u_{ref}^2 + \tau^2}} on the rows
 #' with skill): the Kolmogorov-Smirnov test of the PIT and the
@@ -168,7 +168,7 @@
 #'   warning when at least `scale_share` of the rows put more than
 #'   `scale_mass` there.
 #'
-#' @section 5. Exchangeability and comparability (`"comparability"`):
+#' @section Group 5, exchangeability and comparability (`"comparability"`):
 #' * `effect_type`: observed, corrected and partial correlations in one
 #'   relation (column `effect_type`; the commitment's type from
 #'   `delta_effect_type` or from the founding source's rows). A commitment
@@ -192,7 +192,7 @@
 #'   label (subgroups or moderators) and single-row labels.
 #' * `converted_rows`: scored rows converted from d, g or odds ratios.
 #'
-#' @section 6. Influence (`"influence"`):
+#' @section Group 6, influence (`"influence"`):
 #' For `skill_crps`, `skill_log` and z, and for each row, source and
 #' relation: the mean without the unit, \eqn{m_{-u}}, its shift from the
 #' full mean \eqn{m}, and the shift in units of the CR2 SE computed without
@@ -203,7 +203,7 @@
 #' most a note. `skill_log_tails` notes a log-score skill whose mean and
 #' median differ in sign or by more than one SE.
 #'
-#' @section 7. Legacy HQ/TQ and Bayes factor (`"hq"`):
+#' @section Group 7, legacy HQ/TQ and Bayes factor (`"hq"`):
 #' With \eqn{U = \log((1 - \beta)/\alpha)} and \eqn{D = \log(\beta/(1 - \alpha))},
 #' the log likelihood ratio of Witte's HQ, \eqn{L = \delta(y - \delta/2)/s^2}
 #' under a normal model, decides
@@ -448,7 +448,9 @@
 #'   estimate. For `qtp_reviews()` fits, columns of the samples sheet, the
 #'   reviews sheet or both (see Study-level fits).
 #' @param ci_tol Tolerance for an estimate outside its interval (half a
-#'   unit of the last reported decimal).
+#'   unit of the last reported decimal). The same as
+#'   `thresholds = list(ci_tol = )`; when both are given, this argument is
+#'   used.
 #' @param n Name of an optional sample-size column. `NULL` looks for `n`,
 #'   `N` and `N_effective`; `FALSE` skips the comparison. For
 #'   `qtp_reviews()` fits, a column of the samples sheet (see Study-level
@@ -512,7 +514,8 @@
 #' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
 #' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 #' \donttest{
-#' # About 5 seconds: the bootstrap checks refit the program B times
+#' # B = 50 one-row-per-source draws for the PIT tests keep this to about
+#' # ten seconds; the default is B = 1000. The fit is not refitted.
 #' chk <- qtp_check(fit, B = 50, seed = 1)
 #' chk
 #' summary(chk)
@@ -556,8 +559,11 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #'
 #' Returns the named list of thresholds used by [qtp_check()]. Pass a list
 #' with some of these names as `qtp_check(thresholds = )` to override them.
-#' The justification of each default is given in the Thresholds section of
-#' [qtp_check()]; for example, `pit_warning = .05` and `pit_serious = .01`
+#' Each threshold is listed, with the checks that use it, in the Thresholds
+#' section of [qtp_check()]. The rule of each check is given in that page's
+#' sections by group (Group 1 to Group 7), and the evidence for the coverage
+#' and tau rules in its section "The tau and coverage rules and their
+#' evidence". For example, `pit_warning = .05` and `pit_serious = .01`
 #' apply to the median p-value of the one-row-per-source draws, and
 #' `dev_warning = 2` and `dev_serious = 3` are the \eqn{|z|} cut-offs with
 #' probabilities .046 and .0027 for a draw from the later predictive
