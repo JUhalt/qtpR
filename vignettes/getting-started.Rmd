@@ -64,7 +64,7 @@ evidence <- qtp_trajectory(fit, "signed_scaled") # variance-scaled signed TQ
 tail(cbind(skill[c("year", "scored", "cumulative")], TQ = evidence$cumulative))
 ```
 
-```{r plots, eval = has_ggplot2, fig.width = 7, fig.height = 4.5, fig.alt = "Cumulative CRPS skill falling and cumulative TQ rising over the same years."}
+```{r plots, eval = has_ggplot2, fig.width = 7, fig.height = 4.5, fig.alt = c("Cumulative CRPS skill of the commitments against the running meta-analysis, falling over the years.", "Cumulative variance-scaled signed TQ of the same rows, rising over the same years.")}
 plot(fit, type = "accuracy")
 plot(fit, type = "evidence")
 ```
@@ -79,7 +79,7 @@ s[s$alpha == .05, c("policy", "included", "mean_crps", "coverage_95", "skill_crp
                     "signed_total", "bayes_total")]
 ```
 
-Scoring the founding estimates against themselves (`policy = "none"`) inflates TQ by half and makes the commitments look more accurate (lower mean CRPS). Skill does not change, because founding rows have no earlier evidence to compare with.
+Scoring the founding estimates against themselves (`policy = "none"`) raises TQ by about `r s5 <- s[s$alpha == .05, ]; round(100 * (s5$signed_total[s5$policy == "none"] / s5$signed_total[s5$policy == "source"] - 1))` percent (`r sprintf("%.2f", s5$signed_total[s5$policy == "none"])` against `r sprintf("%.2f", s5$signed_total[s5$policy == "source"])`) and makes the commitments look more accurate (lower mean CRPS). Skill does not change, because founding rows have no earlier evidence to compare with.
 
 ## 5. Your own data
 
@@ -102,7 +102,7 @@ mine <- data.frame(
 summary(qtp(mine, commitment = "provided", tau = .05))
 ```
 
-With a single relation, `tau` cannot be estimated reliably, so it is supplied here. The commitment states its uncertainty (`delta_se = .03`); enter `delta_se = 0` for an exact prediction. A blank `delta_se` is scored as exact only for a theory-derived commitment like this one. For a benchmark from outside the data, `qtp()` stops and names the rows (see "Missing commitment uncertainty" in `?qtp`). With `commitment = "earliest"`, qtpR instead uses the first estimate of each relation as its benchmark and pools tied first-year estimates.
+With a single relation, `tau` cannot be estimated reliably, so it is supplied here. The commitment states its uncertainty (`delta_se = .03`); enter `delta_se = 0` for an exact prediction. A blank `delta_se` is accepted in two cases only: for a theory-derived commitment like this one, which is then scored as exact, and for a commitment copied from an estimate in the data, which keeps that estimate's share of the heterogeneity `tau^2`; `qtp()` lists both among its issues. For any other commitment, such as a benchmark from outside the data, `qtp()` stops and names the rows (see "Missing commitment uncertainty" in `?qtp`). Record `anchor_year` as well: without it, no row counts as a retrodiction. With `commitment = "earliest"`, qtpR instead uses the first estimate of each relation as its benchmark and pools tied first-year estimates.
 
 ## 6. Theory revisions
 

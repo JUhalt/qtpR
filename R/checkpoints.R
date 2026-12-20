@@ -189,9 +189,25 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'   vector aligned with `estimate`. Required: there is no default. Estimate
 #'   it with [qtp_tau()], or state `tau = 0` to assume no heterogeneity. A
 #'   missing value (`NA`) gives `NA` for the two gains that depend on it. See
-#'   "Choosing tau" below.
+#'   "Choosing tau" below. [qtp_tau()] returns one value per relation; with
+#'   several relations, index it by each observation's relation, as in
+#'   `qtp_tau(estimate, se, relation)[relation]`.
 #' @param cluster Optional IDs (for example sources or samples) used for
-#'   clustered standard errors in the summary.
+#'   clustered standard errors in the summary. Without `cluster`, each
+#'   observation is its own cluster.
+#' @section Comparing commitments scored in a fit:
+#' `qtp_compare()` takes vectors, not a fit. For theory versions stacked in
+#' one [qtp()] fit (a `theory_version` column), [qtp_versions()] makes the
+#' paired comparison directly. To compare a fixed revised value with the
+#' commitments of a [qtp()] fit, take the vectors from `fit$rows`: the
+#' scored rows (`included` and a non-missing `crps`), with `estimate`,
+#' `se`, `delta` as the predecessor, `commitment_sd` as its uncertainty
+#' (the uncertainty `qtp()` scored, in which a blank theory-derived
+#' `delta_se` counts as 0 and a commitment copied from the data keeps its
+#' share of \eqn{\tau^2}), `tau`, and `source_id` as `cluster`; the last
+#' example shows this. Do not pass `fit$rows$delta_se` itself: its blank
+#' cells give `NA` for `log_score_gain` and `crps_gain`, and
+#' [summary()][summary.qtp_comparison] then leaves those observations out.
 #' @return A data frame of class `qtp_comparison` with one row per
 #'   observation and columns `estimate`, `predecessor`, `revised`,
 #'   `absolute_error_gain`, `squared_error_gain`,
@@ -205,19 +221,53 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'                  predecessor = .20, revised = .30, tau = .05)
 #' x
 #' summary(x)
+#'
+#' # From a qtp() fit: the benchmark of a simulated program against a revised
+#' # value of .35 fixed in 2004, on the scored rows published after 2004
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(tau = .05), commitment = "provided")
+#' r <- fit$rows
+#' r <- r[r$included & !is.na(r$crps) & r$year > 2004, ]
+#' y <- qtp_compare(r$estimate, r$se, predecessor = r$delta, revised = .35,
+#'                  predecessor_se = r$commitment_sd, tau = r$tau,
+#'                  cluster = r$source_id)
+#' summary(y)
 #' @export
 qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, revised_se = 0,
                         tau, cluster = NULL) {
   if (missing(tau))
     stop("qtp_compare() needs tau, the between-study SD of true effects; it has no default. ",
-         "Estimate it with qtp_tau() (for example qtp_tau(estimate, se, relation)) or take it ",
-         "from other evidence, or state tau = 0 to assume no heterogeneity (see ?qtp_compare).",
+         "Estimate it with qtp_tau() (for example qtp_tau(estimate, se, relation)[relation], ",
+         "one value per observation) or take it from other evidence, or state tau = 0 to ",
+         "assume no heterogeneity (see ?qtp_compare).", call. = FALSE)
+  if (!is.numeric(estimate) || !length(estimate))
+    stop("Supply numeric estimates: qtp_compare() takes vectors of estimates, SEs and the two ",
+         "commitments, not a fit (for theory versions stacked in a qtp() fit, use qtp_versions())",
          call. = FALSE)
-  if (!is.numeric(estimate) || !length(estimate)) stop("Supply numeric estimates", call. = FALSE)
-  old <- qtp_hq(estimate, se, predecessor)
-  new <- qtp_hq(estimate, se, revised)
-  old_acc <- qtp_accuracy(estimate, se, predecessor, predecessor_se, tau)
-  new_acc <- qtp_accuracy(estimate, se, revised, revised_se, tau)
+  # The scorers below name their own arguments (delta, delta_se) in errors;
+  # report the arguments of qtp_compare() instead. Only the wording changes.
+  # qtp_hq() is called without a commitment SE, so for it se_name is NULL and
+  # its joint "se ... delta_se" message is cut to the part that applies.
+  renamed <- function(expr, delta_name, se_name) tryCatch(expr, error = function(e) {
+    msg <- conditionMessage(e)
+    if (is.null(se_name)) {
+      msg <- sub("se must be positive and delta_se nonnegative", "se must be positive", msg,
+                 fixed = TRUE)
+      msg <- sub("^delta must", paste(delta_name, "must"), msg)
+      stop(msg, call. = FALSE)
+    }
+    msg <- sub("^delta_se must", paste(se_name, "must"), msg)
+    msg <- sub("^delta must", paste(delta_name, "must"), msg)
+    msg <- sub("delta_se and tau nonnegative", paste(se_name, "and tau nonnegative"), msg,
+               fixed = TRUE)
+    msg <- sub("and delta_se nonnegative", paste("and", se_name, "nonnegative"), msg, fixed = TRUE)
+    stop(msg, call. = FALSE)
+  })
+  old <- renamed(qtp_hq(estimate, se, predecessor), "predecessor", NULL)
+  new <- renamed(qtp_hq(estimate, se, revised), "revised", NULL)
+  old_acc <- renamed(qtp_accuracy(estimate, se, predecessor, predecessor_se, tau),
+                     "predecessor", "predecessor_se")
+  new_acc <- renamed(qtp_accuracy(estimate, se, revised, revised_se, tau), "revised", "revised_se")
   n <- length(estimate)
   if (is.null(cluster)) cluster <- seq_len(n)
   if (length(cluster) != n || anyNA(cluster))

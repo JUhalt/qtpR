@@ -9,7 +9,9 @@ qtp_trajectory(fit, score = NULL, missing = c("skip", "propagate"))
 \arguments{
 \item{fit}{A \code{qtp_fit}.}
 
-\item{score}{The row-level column to accumulate.}
+\item{score}{The row-level column to accumulate. \code{NULL} (default) uses
+\code{"skill_crps"} when the fit has a reference forecaster and \code{"crps"}
+when it was fitted with \code{reference = "none"}.}
 
 \item{missing}{How the cumulative series treats rows without a score.
 \code{"skip"} (the default) accumulates the available scores and reports how

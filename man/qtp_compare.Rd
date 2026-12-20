@@ -36,10 +36,13 @@ observations out of the two measures (its column \code{n}).}
 vector aligned with \code{estimate}. Required: there is no default. Estimate
 it with \code{\link[=qtp_tau]{qtp_tau()}}, or state \code{tau = 0} to assume no heterogeneity. A
 missing value (\code{NA}) gives \code{NA} for the two gains that depend on it. See
-"Choosing tau" below.}
+"Choosing tau" below. \code{\link[=qtp_tau]{qtp_tau()}} returns one value per relation; with
+several relations, index it by each observation's relation, as in
+\code{qtp_tau(estimate, se, relation)[relation]}.}
 
 \item{cluster}{Optional IDs (for example sources or samples) used for
-clustered standard errors in the summary.}
+clustered standard errors in the summary. Without \code{cluster}, each
+observation is its own cluster.}
 
 \item{object}{A \code{qtp_comparison}.}
 
@@ -130,6 +133,22 @@ other than DL, a tau taken from a published review, and estimated
 benchmarks, for which \code{\link[=qtp_progress]{qtp_progress()}} is the right test.
 }
 
+\section{Comparing commitments scored in a fit}{
+
+\code{qtp_compare()} takes vectors, not a fit. For theory versions stacked in
+one \code{\link[=qtp]{qtp()}} fit (a \code{theory_version} column), \code{\link[=qtp_versions]{qtp_versions()}} makes the
+paired comparison directly. To compare a fixed revised value with the
+commitments of a \code{\link[=qtp]{qtp()}} fit, take the vectors from \code{fit$rows}: the
+scored rows (\code{included} and a non-missing \code{crps}), with \code{estimate},
+\code{se}, \code{delta} as the predecessor, \code{commitment_sd} as its uncertainty
+(the uncertainty \code{qtp()} scored, in which a blank theory-derived
+\code{delta_se} counts as 0 and a commitment copied from the data keeps its
+share of \eqn{\tau^2}), \code{tau}, and \code{source_id} as \code{cluster}; the last
+example shows this. Do not pass \code{fit$rows$delta_se} itself: its blank
+cells give \code{NA} for \code{log_score_gain} and \code{crps_gain}, and
+\link[=summary.qtp_comparison]{summary()} then leaves those observations out.
+}
+
 \examples{
 # tau = .05 is assumed here for illustration; with real data, estimate it
 # with qtp_tau() or take it from other evidence.
@@ -137,6 +156,17 @@ x <- qtp_compare(estimate = c(.32, .20, .28), se = c(.06, .07, .05),
                  predecessor = .20, revised = .30, tau = .05)
 x
 summary(x)
+
+# From a qtp() fit: the benchmark of a simulated program against a revised
+# value of .35 fixed in 2004, on the scored rows published after 2004
+set.seed(1)
+fit <- qtp(qtp_simulate(tau = .05), commitment = "provided")
+r <- fit$rows
+r <- r[r$included & !is.na(r$crps) & r$year > 2004, ]
+y <- qtp_compare(r$estimate, r$se, predecessor = r$delta, revised = .35,
+                 predecessor_se = r$commitment_sd, tau = r$tau,
+                 cluster = r$source_id)
+summary(y)
 }
 \seealso{
 Other checkpoints:

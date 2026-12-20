@@ -1,5 +1,18 @@
 # qtpR 0.0.1.9006
 
+## Documentation and messages for new users
+
+A walk through the README, the help pages and the vignettes as a new user found places where the text was wrong, an example did not run, or a message named the wrong argument. No default, rule, formula, function or argument name changed, and no computed value changed.
+
+* `?qtp_check` now shows its seven sections by group of checks (Group 1, data integrity, to Group 7, legacy HQ/TQ). roxygen had dropped them because each title began with a number.
+* The README section "Use your own data" now runs as written: it writes the template, adds five example rows in place of the spreadsheet step, and fits them. Before, it read back the empty template and `qtp()` stopped.
+* The `itt` vignette creates `diag` in a visible chunk, so its shown code runs in a reader's session.
+* The getting-started vignette computes how much scoring the founding estimates against themselves raises TQ (about 42 percent), instead of saying "by half", and it states both cases in which a blank `delta_se` is accepted.
+* Errors reached through `qtp_compare()` name its own arguments (`predecessor`, `revised`, `predecessor_se`, `revised_se`) instead of `delta` and `delta_se`. Its error without `tau` shows how to index `qtp_tau()` by relation, and its error for a fit points to `qtp_versions()`. `?qtp_compare` shows how to take its vectors from a `qtp()` fit.
+* `qtp()` says when the data have no rows. `qtp_read()` names the rows and the column of a bad year, SE or `delta_se` in an effects sheet, suggests `type = "samples"` or `"reviews"` when a sheet looks like one, and points to `read.csv()` and column mapping when required columns are missing. The errors for an unknown `anchor_type` and for an incomplete named `tau` list the allowed values and the missing relations.
+* The legend of `print(qtp_check())`, the README and the procedure vignette describe a NOTE as worth reading (descriptive, a known limitation, or a finding too weak for a warning), not as a pass.
+* Other help text: `?qtp` documents that without `anchor_year` no row counts as a retrodiction, and how column names may be given; `?qtp_prepare`, `?qtp_read`, `?qtp_template`, `?qtp_trajectory`, `?qtp_accuracy`, `?qtp_check_thresholds`, `?qtp_progress` and `?qtp_simulate_reviews` were corrected or completed. The README glosses the terms of its first output, names the fit that `qtp_check()` is run on, shows the full printed output, and corrects several pointers.
+
 ## Breaking changes before the first release
 
 These renames make the names say what the functions do. No computed value changes.

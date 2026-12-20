@@ -13,8 +13,11 @@ give a lower and an upper bound.
 \description{
 Returns the named list of thresholds used by \code{\link[=qtp_check]{qtp_check()}}. Pass a list
 with some of these names as \code{qtp_check(thresholds = )} to override them.
-The justification of each default is given in the Thresholds section of
-\code{\link[=qtp_check]{qtp_check()}}; for example, \code{pit_warning = .05} and \code{pit_serious = .01}
+Each threshold is listed, with the checks that use it, in the Thresholds
+section of \code{\link[=qtp_check]{qtp_check()}}. The rule of each check is given in that page's
+sections by group (Group 1 to Group 7), and the evidence for the coverage
+and tau rules in its section "The tau and coverage rules and their
+evidence". For example, \code{pit_warning = .05} and \code{pit_serious = .01}
 apply to the median p-value of the one-row-per-source draws, and
 \code{dev_warning = 2} and \code{dev_serious = 3} are the \eqn{|z|} cut-offs with
 probabilities .046 and .0027 for a draw from the later predictive

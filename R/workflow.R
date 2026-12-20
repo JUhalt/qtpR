@@ -38,6 +38,15 @@
 #' columns are kept as text. Only the `"effects"` layout gains `delta`
 #' columns.
 #'
+#' `qtp_read()` expects the column names of the template. Columns with
+#' other names are kept but not used, so a misspelled optional column (for
+#' example `deltase` for `delta_se`) is read as absent without a message.
+#' If your sheet names the required columns differently, rename them in the
+#' sheet, or read it with [utils::read.csv()] and name the columns in
+#' [qtp()] (for example `qtp(d, commitment = "provided", effect = "r")`).
+#' A sheet with a header and no data rows is returned with 0 rows; [qtp()]
+#' then stops and asks for the rows.
+#'
 #' @param path Path to the CSV file.
 #' @param encoding `"auto"` (default) reads UTF-8 and falls back to
 #'   Windows-1252 when the file is not valid UTF-8. Otherwise the encoding to
@@ -139,21 +148,31 @@ read_sheet <- function(path, encoding, required, template = "qtp_template()") {
     stop("Column names must be unique (repeated: ", paste(unique(names(d)[duplicated(names(d))]),
                                                         collapse = ", "), ")", call. = FALSE)
   missing <- setdiff(required, names(d))
-  if (length(missing)) stop("Missing column(s): ", paste(missing, collapse = ", "),
-                            ". See ", template, " for the expected layout.", call. = FALSE)
+  if (length(missing)) {
+    # Only the wording depends on the hint; any missing column is an error.
+    hint <- if (template != "qtp_template()") "" else if ("sample_id" %in% names(d))
+      " This looks like a samples sheet: read it with qtp_read(path, type = \"samples\")." else
+      if ("review_id" %in% names(d))
+        " This looks like a reviews sheet: read it with qtp_read(path, type = \"reviews\")." else
+        paste0(" If your columns have other names, rename them in the sheet, or read the file ",
+               "with read.csv() and name your columns in qtp() (for example effect = \"r\").")
+    stop("Missing column(s): ", paste(missing, collapse = ", "), ". See ", template,
+         " for the expected layout.", hint, call. = FALSE)
+  }
   empty <- rowSums(!is.na(d)) == 0L
   list(data = d[!empty, , drop = FALSE], decimal_comma = sep == ";")
 }
 
 # Converts the named text columns that are present to numbers, reading
 # decimal commas in semicolon-separated files.
-sheet_numbers <- function(d, columns, decimal_comma) {
+sheet_numbers <- function(d, columns, decimal_comma, ids = NULL) {
   for (col in intersect(columns, names(d))) {
     raw <- d[[col]]
     value <- suppressWarnings(as.numeric(if (decimal_comma) sub(",", ".", raw, fixed = TRUE) else raw))
     bad <- !is.na(raw) & !is.finite(value)
-    if (any(bad)) stop(col, " has a non-numeric value '", raw[bad][1L], "' in data row ",
-                       which(bad)[1L], call. = FALSE)
+    first <- which(bad)[1L]
+    if (any(bad)) stop(col, " has a non-numeric value '", raw[bad][1L], "' in ",
+                       describe_rows(first, ids[first]), call. = FALSE)
     d[[col]] <- value
   }
   d
@@ -184,15 +203,27 @@ require_cells <- function(d, columns) {
 check_effects_sheet <- function(d, decimal_comma) {
   for (col in c("delta", "delta_se")) if (!col %in% names(d)) d[[col]] <- NA_character_
   numeric <- c("year", "estimate", "se", "delta", "delta_se", "anchor_year")
-  d <- sheet_numbers(d, numeric, decimal_comma)
+  d <- sheet_numbers(d, numeric, decimal_comma, ids = d$source_id)
   for (col in c("source_id", "relation")) {
     if (anyNA(d[[col]])) stop(col, " is required in every row (missing in data row ",
                               which(is.na(d[[col]]))[1L], ")", call. = FALSE)
   }
-  if (anyNA(d$year) || any(d$year != trunc(d$year)))
-    stop("year must contain a whole year in every row", call. = FALSE)
-  if (any(d$se <= 0, na.rm = TRUE) || any(d$delta_se < 0, na.rm = TRUE))
-    stop("se must be positive and delta_se nonnegative", call. = FALSE)
+  if (anyNA(d$year) || any(d$year != trunc(d$year))) {
+    bad <- which(is.na(d$year) | d$year != trunc(d$year))
+    stop("year must contain a whole year in every row: ", describe_rows(bad, d$source_id[bad]),
+         call. = FALSE)
+  }
+  if (any(d$se <= 0, na.rm = TRUE) || any(d$delta_se < 0, na.rm = TRUE)) {
+    bad_se <- which(d$se <= 0)
+    bad_delta <- which(d$delta_se < 0)
+    stop(paste(c(if (length(bad_se))
+      paste0("se must be positive (leave the cell blank if the SE is unknown): ",
+             describe_rows(bad_se, d$source_id[bad_se])),
+      if (length(bad_delta))
+        paste0("delta_se must be zero or positive (0 marks an exact commitment): ",
+               describe_rows(bad_delta, d$source_id[bad_delta]))), collapse = "; "),
+      call. = FALSE)
+  }
   d
 }
 
@@ -270,7 +301,9 @@ check_membership_sheet <- function(d) {
 #' * `"samples"`, for study-level review checkpoints ([qtp_samples()]): one
 #'   row per effect estimate of a primary sample. `sample_id` (an
 #'   independent sample or cohort; several reports of one cohort share the
-#'   ID; no `;`), `paper_id` (the report, optional), `relation`, `year` (of
+#'   ID; no `;`), `paper_id` (the report, the cluster for standard errors;
+#'   optional, but without it each sample counts as its own paper, so check
+#'   the spelling of the column name), `relation`, `year` (of
 #'   the sample's first report), `estimate` and `se` on one analysis scale
 #'   per relation (Fisher z for correlations, see [qtp_fisher_z()]),
 #'   `pooled_in` (`;`-separated IDs of the reviews that pooled this sample

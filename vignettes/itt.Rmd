@@ -118,10 +118,10 @@ With every sample, tau is `r num(fit_all$tau_gen[[RT]], 2)` (realistic) and `r n
 ```{r fit}
 fit
 writeLines(strwrap(fit$issues, width = 90, exdent = 2))
+diag <- qtp_diagnostics(fit)   # one row per review and relation
 ```
 
 ```{r fit-numbers, include = FALSE}
-diag <- qtp_diagnostics(fit)
 dg <- function(id, rel, col) diag[[col]][diag$review_id == id & diag$relation == rel]
 refugee <- function(id, rel) {
   sum(fit$rows$included & fit$rows$review_id == id & fit$rows$relation == rel &

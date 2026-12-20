@@ -51,6 +51,8 @@ Evidence against zero (legacy HQ/TQ; not a measure of accuracy)
   Bayes factor sum, variance-scaled 24.814 over 345 rows
 ```
 
+How to read this output (each score is defined under [Scoring formulas](#scoring-formulas)). `commitment = "provided"` scores the commitment stored in the sheet's `delta` column, and the *holdout* (next paragraph) decides which rows count as tests of it. The CRPS (continuous ranked probability score) is the forecast error in effect-size units, lower is better; the log score is the log of the predictive density at the observed value, higher is better. z is the standardized error, the observed value minus the commitment divided by the predictive SD: its mean shows bias, and its mean square should be about 1. *Skill* is the difference in CRPS or log score between the commitment and a meta-analysis of the evidence published earlier, positive when the commitment wins. HQ (hypothesis quality) and TQ (theory quality, the sum of HQ) are Witte's scores of the evidence against an effect of zero ([History](#a-short-history)); *variance-scaled* means that each row's score is multiplied by its squared SE, as in the original analysis scripts.
+
 A row counts as a test of its commitment only if it comes from another source and was not published before the commitment. Here 121 of 501 rows are held out: 113 from the founding meta-analyses themselves, 6 retrodictions and 2 without a commitment. Of the 380 included rows, 345 have the estimate and SE needed for a score.
 
 Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.88). They do overpredict later effects (mean z = −0.31). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .023 CRPS per observation (SE .003, clustered by source). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
@@ -64,7 +66,7 @@ plot(fit, type = "evidence")   # cumulative variance-scaled signed TQ (legacy)
 
 ![Cumulative evidence-against-zero TQ for the same rows, rising over time with one dip in 2010](man/figures/tpb-evidence.png)
 
-`fit$issues` and `qtp_diagnostics(fit)` list, per relation, how its commitment was resolved, how many independent later sources it has, its heterogeneity, converted effect sizes and shared sources. `qtp_trajectory(fit, score)` gives any score by year. `qtp_sensitivity(fit)` repeats the summary under each holdout policy and Wald threshold; each row equals a refit with that `holdout`:
+`fit$issues` and `qtp_diagnostics(fit)` list, per relation, how its commitment was resolved, how many independent later sources it has, its heterogeneity, converted effect sizes and shared sources. `qtp_trajectory(fit, score)` gives any score by year. `qtp_sensitivity(fit)` repeats the summary under each holdout policy and each Wald threshold (the error rates α = β of the HQ criterion: .01, .05 and .10); each row equals a refit with that `holdout`. The rows at the default α = β = .05:
 
 | Holdout policy | Included | Scored | Signed TQ, variance-scaled | Bayes factor sum, variance-scaled | Mean CRPS | 95% coverage |
 |---|---:|---:|---:|---:|---:|---:|
@@ -157,8 +159,8 @@ How this follows Witte (2025):
 
 - **`commitment = "provided"`** scores the `delta` column. Record where each commitment came from:
   - **`anchor_type`:** `theory_derived` (a formal model implies the value), `prospective_empirical` (fixed before the evaluation data), `historical` (a retrospective benchmark) or `unspecified`.
-  - **`anchor_id`:** the source it came from. Use the row's own `source_id` when that source is in the data, or `external` otherwise. Theory-derived commitments without an `anchor_id` are treated as external, and other unmatched IDs trigger a spelling check.
-  - **`anchor_year`:** the year the commitment was fixed.
+  - **`anchor_id`:** the source it came from. Use the row's own `source_id` when that source is in the data, or `external` otherwise. Theory-derived commitments without an `anchor_id` are treated as external, and other unmatched IDs trigger a spelling check. Instead of `anchor_id`, a sheet may give author–year labels in a `source` column and an `anchor_source` column, as the bundled `tpb.csv` does; `qtp()` then matches them to `source_id`.
+  - **`anchor_year`:** the year the commitment was fixed. Without it no row counts as a retrodiction: rows published before the commitment are scored, and no issue line says so.
 - **`commitment = "earliest"`** uses the first estimate of each relation in the data. Tied earliest estimates from different sources are pooled (`ties = "pool"`) or dropped (`ties = "drop"`). The earliest estimate in a spreadsheet is an empirical benchmark, not a theoretical prediction, and not necessarily the earliest in the literature.
 
 `holdout = "source"` (default) scores only rows from other sources that do not predate the commitment. `"later"` also drops rows from the commitment's own year. `"none"` scores everything, including founders against themselves. Rows without a commitment are never scored.
@@ -202,7 +204,7 @@ The rows of the TPB example are meta-analytic estimates, and meta-analyses of on
 | Sheet | One row per | Columns |
 |---|---|---|
 | samples | effect estimate of a primary sample | `sample_id` (an independent sample or cohort), `paper_id` (its report, the cluster for standard errors), `relation`, `year` (of the first report), `estimate` and `se` on one analysis scale per relation (Fisher z for correlations), `pooled_in` (`;`-separated IDs of the reviews that pooled this sample for this relation) |
-| reviews | review and relation | `review_id`, `relation`, `year` (published), `cutoff_year` (last year searched), the published `estimate`, `se` and `tau`, `k` (samples pooled), `model` (`random`, `fixed` or `other`), `kind` (`review` or `theory`) |
+| reviews | review and relation | `review_id`, `relation`, `year` (published), `cutoff_year` (last year searched), the published `estimate`, `se` and `tau`, `k` (samples pooled), `model` (`random`, `fixed` or `other`), `kind` (`review` or `theory`), `corrected` (TRUE for an artifact-corrected estimate, otherwise blank), and optionally `metric` and `label` |
 
 Which samples each review pooled comes from `pooled_in`, from a membership sheet (`qtp_template(type = "membership")`: one row per review and sample or paper, coded from each review's table of included studies), or both. Without either, `qtp_reviews()` stops, unless `membership = FALSE` declares that no sample in the data was pooled. Several effects from one sample (measures, time points) are averaged into one composite.
 
@@ -308,7 +310,7 @@ Checkpoints vs cumulative meta-analysis (stable-effect test of skill beyond prec
 | 4. Did the pooled estimate itself move? | `change`, `change_p` (overlap-aware) | About estimates; needs no new samples; little power when the effect drifts |
 | Does a checkpoint beat simply pooling all earlier samples? | `progress$reviews`, `p_stable_crps` | Skill beyond precision |
 
-The answers can differ, and here they do. Two samples from two papers leave the conditional t test 1 degree of freedom (p = .23). The stable-effect test treats both reviews as estimates and gives p ≈ .09, a Monte Carlo p-value from 2,000 draws of a model in which the effect is stable (the printed MC SE shows its precision; the seed is stored, so the result can be reproduced). The change test (p = .049) asks only whether the pooled estimate moved, allowing for the samples the two reviews share (overlap r = .55). This example shows the mechanics, not learning; section 8 of the vignette shows the tests on simulated programs. Answer 1 and the summary's skill SEs take the published values as fixed, so they come out "significant" more often than their level even when nothing changed: they are not tests of change. `qtp_overlap()` remains available as a low-level calculator of the overlap of two lists of sample IDs.
+The answers can differ, and here they do. Two samples from two papers leave the conditional t test 1 degree of freedom (p = .23). The stable-effect test treats both reviews as estimates and gives p ≈ .09, a Monte Carlo p-value from 2,000 draws of a model in which the effect is stable (the printed MC SE shows its precision; the seed is stored, so the result can be reproduced). The change test (p = .049) asks only whether the pooled estimate moved, allowing for the samples the two reviews share (overlap r = .55). This example shows the mechanics, not learning; section 8 of `vignette("getting-started", package = "qtpR")` shows the tests on simulated programs. Answer 1 and the summary's skill SEs take the published values as fixed, so they come out "significant" more often than their level even when nothing changed: they are not tests of change. `qtp_overlap()` remains available as a low-level calculator of the overlap of two lists of sample IDs.
 
 **Why a review beat or trailed the meta-analysis.** `qtp_decompose()` splits each review's skill exactly into three parts:
 
@@ -371,7 +373,7 @@ The later reviews forecast new-method samples better, and old-method samples no 
 | A published value far from the recomputation from its members (`discrepancy` in `qtp_diagnostics()`, the analysis part of `qtp_decompose()`) | Corrections or the metric |
 | Early reviews overpredict large or registered samples | Publication practice (a formal small-study reference is planned) |
 
-Publication practice can also produce a rejection of the stable-effect test. When the mean effect over conducted studies is stable, but studies that are not significant in the expected direction are published less often and sample sizes grow, the test can detect change in the published literature rather than in the true effect. In a simulation with a true mean of .30, a publication probability of .2 for such studies, and sample sizes growing 5% a year (SEs drawn from .072–.216 in 2000 and from .035–.104 in 2030), `p_stable_crps` rejected in .085 of review pairs at a nominal .05, above the limit of .075. With a probability of .5, with constant sample sizes, or with smaller SEs late rather than larger SEs early, it stayed below .075, although three single tests of a review against the reference reached .077 to .081 in two other conditions (test SIM-012 in `studies/sim3-defaults/`; limitation 10 of `?qtp_progress` gives the rates and the scope). A bias-adjusted reference is planned ([issue #12](https://github.com/JUhalt/qtpR/issues/12)), but the rates that exceeded do not use a reference, so the simulation gives no evidence that it would remove them.
+Publication practice can also produce a rejection of the stable-effect test. When the mean effect over conducted studies is stable, but studies that are not significant in the expected direction are published less often and sample sizes grow, the test can detect change in the published literature rather than in the true effect. In a simulation with a true mean of .30, a publication probability of .2 for such studies, and sample sizes growing 5% a year (SEs drawn from .072–.216 in 2000 and from .035–.104 in 2030), `p_stable_crps` rejected in .085 of review pairs at a nominal .05, above the limit of .075. With a probability of .5, with constant sample sizes, or with smaller SEs late rather than larger SEs early, it stayed below .075, although three single tests of a review against the reference reached .077 to .081 in two other conditions (test SIM-012 in `studies/sim3-defaults/`; the paragraph "Selective publication and growing samples" under limitation 10 of `?qtp_progress` gives the rates and the scope). A bias-adjusted reference is planned ([issue #12](https://github.com/JUhalt/qtpR/issues/12)), but the rates that exceeded do not use a reference, so the simulation gives no evidence that it would remove them.
 
 **Knowledge progress and theory progress.** Reviews summarize what the evidence says; a theory commits to values of its own. Enter a dated theory value as a reviews-sheet row with `kind = "theory"` and its stated uncertainty in `se` (0 for an exact value). It has no members, the samples published before it are retrodictions, and its pairs are kept apart from the chain of reviews:
 
@@ -412,7 +414,7 @@ qtp_se_from_ci(.18, .32, transform = "fisher_z")   # SE from a review's 95% CI f
 | Hartung–Knapp–Sidik–Jonkman interval | as above | `qtp_se_from_ci(..., df = k - 1)` | reported τ | `other` |
 | Multilevel or robust-variance meta-analysis | as above | its SE | reported total τ | `other` |
 | Hunter–Schmidt bare-bones (r̄, SD_r, SD_ρ) | `atanh(r̄)` | about `SD_r / (sqrt(k) * (1 - r̄²))` | about `SD_ρ / (1 - r̄²)` | `random` |
-| Psychometric (artifact-corrected) estimate | prefer the bare-bones values; otherwise set `corrected = TRUE` | | | |
+| Psychometric (artifact-corrected) estimate | prefer the bare-bones values; otherwise set the `corrected` column to TRUE | | | |
 | Bayesian meta-analysis | posterior mean | posterior SD | posterior median τ | `other` |
 | A theory or model prediction | the predicted value | its stated uncertainty (0 = exact) | blank | `kind = theory` |
 
@@ -420,7 +422,7 @@ qtp_se_from_ci(.18, .32, transform = "fisher_z")   # SE from a review's 95% CI f
 
 ## Worked example: eight TPB intention–behavior reviews, 1988–2011
 
-Intention → behavior is the core link of the theories of reasoned action and planned behavior. Eight meta-analyses estimated it between 1988 and 2011. Do later reviews forecast new samples better than earlier ones? The bundled files hold 140 samples from 119 papers (1956–2016), transcribed independently by two coders from the per-study tables of seven reviews and reconciled against the page images. They also hold the eight reviews, with their search cutoffs, and which samples each review pooled. Sources, coding rules, derivations and known problems are in [`inst/extdata/tpb-ib/`](inst/extdata/tpb-ib/README.md).
+Intention → behavior is the core link of the theories of reasoned action and planned behavior. Eight meta-analyses estimated it between 1988 and 2011. Do later reviews forecast new samples better than earlier ones? The bundled files hold 140 samples from 119 papers (1956–2016), transcribed independently by two coders from the per-study tables of seven reviews (three of the eight checkpoints and four domain-specific reviews that are not checkpoints) and reconciled against the page images. They also hold the eight reviews, with their search cutoffs, and which samples each review pooled. Sources, coding rules, derivations and known problems are in [`inst/extdata/tpb-ib/`](inst/extdata/tpb-ib/README.md).
 
 ```r
 ex <- function(f) system.file("extdata", f, package = "qtpR")
@@ -462,13 +464,13 @@ Limits of this example:
 - **Review SEs are derived, not printed,** and three of them (Ouellette & Wood; Notani; Armitage & Conner) use a proxy N. Notani (1998) is entered as a fixed-effect mean without a τ, because the interval it prints depends only on its number of tests. Its earlier coding (a τ of .13 and a larger SE read from that interval) gave the same scores to the digits shown here.
 - **McEachan et al. (2011) has only 5 later samples from 4 papers.**
 
-`qtp_check(fit)` shows which assumptions to worry about (next section).
+`qtp_check(fit)` on this intention–behavior fit shows which assumptions to worry about (next section).
 
 **A second worked example.** `vignette("itt", package = "qtpR")` applies the same steps to integrated threat theory: realistic and symbolic threat → attitudes towards migrants, with 81 realistic-threat and 78 symbolic-threat samples (89 distinct samples) and three reviews (2006–2020) as checkpoints. Every sample comes from the latest review, so only the two earlier reviews can be scored; the files and their caveats are in [`inst/extdata/itt/`](inst/extdata/itt/README.md).
 
 ## Checking assumptions
 
-`qtp_check()` runs about 40 checks on a `qtp()` or `qtp_reviews()` fit, grouped by the assumption they test. `print()` gives the overview: one verdict per assumption, and the checks that did not pass.
+`qtp_check()` runs about 40 checks on a `qtp()` or `qtp_reviews()` fit, grouped by the assumption they test. `print()` gives the overview: one verdict per assumption, and the checks that did not pass. Here `fit` is the intention–behavior fit of the worked example above, not the `tpb.csv` fit of the Quick start:
 
 ```r
 chk <- qtp_check(fit, B = 200, seed = 1)
@@ -476,6 +478,10 @@ chk
 ```
 
 ```text
+Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
+  with skill) from 57 papers in 8 review x relation groups
+tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
+  seed 1
 42 checks: 0 FAIL, 5 WARN, 7 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
@@ -483,24 +489,30 @@ chk
   WARN  3. Independence and dependence (5 checks)
         warn: icc_z; note: few_clusters_relation
   WARN  4. Normality, calibration and scale (9 checks)
-        warn: pit_commitment, pit_reference; note: pit_interpretation, coverage_narrow,
-          ref_coverage_narrow
+        warn: pit_commitment, pit_reference; note: pit_interpretation,
+          coverage_narrow, ref_coverage_narrow
   WARN  5. Exchangeability and comparability (8 checks)
         warn: trend, published_vs_recomputed; note: effect_type
   NOTE  6. Influence (5 checks)
         note: influence_review, skill_log_tails
   N/A   7. Legacy HQ/TQ and Bayes factor assumptions (1 check)
+
+FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
+  reading (descriptive, a known limitation, or a finding too weak for a
+  warning); PASS = no problem found; N/A = could not be tested.
+print(x, detail = TRUE) shows each test's result and what to try next;
+  summary(x) gives one row per check with its verdict and advice.
 ```
 
 `print(chk, detail = TRUE)` shows each test's statistic and threshold, followed by a line starting `Try:` with what to do or try next. `summary(chk)` returns one row per check with its verdict and advice. The verdicts are:
 
 - **FAIL:** the assumption is likely violated.
 - **WARN:** a possible problem.
-- **NOTE:** passed, with a caveat to read.
+- **NOTE:** worth reading: a descriptive result, a known limitation, or a finding too weak for a warning.
 - **PASS:** no problem found.
 - **N/A:** the check could not be run on this fit.
 
-The checks:
+`?qtp_check` describes each check and its rule, group by group. The checks:
 
 | Assumption | What is checked |
 |---|---|
@@ -512,7 +524,7 @@ The checks:
 | Influence | Whether one row, source, relation or review drives a mean score |
 | Legacy HQ/TQ | Decisions in the inconclusive zone, decisions that change once τ is allowed, concentration of TQ, misleading Bayes factors |
 
-In the TPB example calibration is the weak point, in two ways:
+In the intention–behavior example calibration is the weak point, in two ways:
 
 - **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is about .01, which is the FAIL threshold, so the verdict is borderline: WARN at `B = 200, seed = 1` (median p .011; the block above shows the verdict) and FAIL in 4 of 9 runs with `B` = 100, 200 or 500 and seeds 1 to 3. Read it as a calibration problem either way.
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. Across the eight review groups this is not strong enough for a warning (Holm-adjusted p .16), so the coverage check gives notes.
@@ -521,15 +533,38 @@ The reference meta-analysis fits worse still (median p < .001; its check is a mo
 
 ## Use your own data
 
+Run this example in an empty folder: `qtp_template()` will not overwrite a file that exists, and the second block below adds its rows again each time it runs. Write the template, a CSV file that holds only the column names:
+
 ```r
-qtp_template("my-effects.csv")          # write the blank template, fill it in, save as CSV
+qtp_template("my-effects.csv")
+```
+
+Open it in a spreadsheet program, add one row per effect estimate below the header (the columns are described in the table below), and save it as CSV again. So that this example runs as written, the next lines stand in for that step: they add five made-up rows for one relation, in the template's column order. Skip them once you have entered your own rows.
+
+```r
+rows <- data.frame(source_id = c("Smith2015", "Lee2017", "Kim2019", "Diaz2021", "Ono2023"),
+                   relation = "attitude_to_intention", year = c(2015, 2017, 2019, 2021, 2023),
+                   estimate = c(.41, .36, .44, .38, .40), se = c(.04, .05, .03, .04, .05),
+                   delta = .45, delta_se = .03, anchor_type = "theory_derived",
+                   anchor_id = "external", anchor_year = 2014)
+columns <- names(read.csv("my-effects.csv"))  # the template's columns, in order
+rows[setdiff(columns, names(rows))] <- NA      # the optional columns stay blank
+write.table(rows[columns], "my-effects.csv", append = TRUE, sep = ",", na = "",
+            row.names = FALSE, col.names = FALSE)
+```
+
+Then read the sheet and score it:
+
+```r
 my_effects <- qtp_read("my-effects.csv")
 my_fit <- qtp(my_effects, commitment = "provided")
 summary(my_fit)
 qtp_diagnostics(my_fit)
 ```
 
-`qtp_read()` accepts Excel's default Windows encoding, semicolon- or tab-separated files, decimal commas, blank cells and unlabeled columns. It needs one row per effect estimate:
+With a single relation, `tau` rests on that relation's few rows (here it is estimated at 0); supply `tau` when you have a better value. If the sheet has no rows yet, `qtp()` stops and asks you to fill it in.
+
+`qtp_read()` expects the template's column names. It accepts Excel's default Windows encoding, semicolon- or tab-separated files, decimal commas, blank cells and unlabeled columns. It needs one row per effect estimate:
 
 | Columns | What to record |
 |---|---|
@@ -540,7 +575,7 @@ qtp_diagnostics(my_fit)
 | `theory_version`, `anchor_rationale` | Version of the theory and how the value was chosen. `qtp_aggregate(fit, by = "theory_version")` summarizes by version |
 | `primary_studies`, `metric` | Semicolon-separated primary-study IDs (for overlap checks) and effect metric |
 
-Column names can be mapped: `qtp(d, commitment = "provided", effect = "r", se = "r_se", source = "study")`. To score two theory versions on the same observations, stack the rows once per version with a `theory_version` column. The reference forecaster and `τ` count each observation once, and `qtp_aggregate(fit, by = "theory_version")` compares the versions. `qtp_compare()` gives paired gains with clustered standard errors.
+If your sheet names its columns differently, rename them in the sheet, or read it with `read.csv()` instead of `qtp_read()` and map the names in `qtp()`: `qtp(d, commitment = "provided", effect = "r", se = "r_se", source = "study")`. (`qtp_read()` itself stops when a required column is missing.) To score two theory versions on the same observations, stack the rows once per version with a `theory_version` column. The reference forecaster and `τ` count each observation once, `qtp_aggregate(fit, by = "theory_version")` summarizes the versions, and `qtp_versions()` compares them pairwise on the same observations (see [below](#scoring-theory-revisions-on-the-union-of-relations)). `qtp_check()` on such a fit sees each observation once per version, so its duplicate check reports the stacking itself, and the stacking can also raise the clustering check. `qtp_compare()` (next section) scores two fixed values given as vectors.
 
 ## Theory revisions
 
@@ -551,6 +586,16 @@ rev <- qtp_compare(estimate = c(.32, .20), se = c(.06, .07),
                    predecessor = .20, revised = .30, tau = .05)
 summary(rev)
 ```
+
+```text
+              measure n clusters        mean         se      total
+1 absolute_error_gain 2        2 0.000000000 0.10000000 0.00000000
+2  squared_error_gain 2        2 0.002000000 0.01200000 0.00400000
+3      log_score_gain 2        2 0.235932654 0.91160833 0.47186531
+4           crps_gain 2        2 0.009039777 0.05082212 0.01807955
+```
+
+Positive gains favor the revision. Without a `cluster` argument each observation is its own cluster, so `clusters` equals `n`; give `cluster` (sources or samples) when several observations share participants. Two observations show the mechanics only. To compare a revised value with the commitments of a `qtp()` fit, take the vectors from `fit$rows`, as the last example of `?qtp_compare` shows.
 
 These standard errors are conditional on the two commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses. For successive reviews of primary samples, see [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data).
 
@@ -571,6 +616,8 @@ obs <- data.frame(relation = rep(threats, each = 8), source_id = paste0("s", 1:3
 v1 <- transform(obs, theory_version = "v1", anchor_year = 2000, delta = .30)
 v2 <- transform(obs, theory_version = "v2", anchor_year = 2002,
                 delta = c(realistic = .35, symbolic = .40)[relation])
+# qtp() warns about two issues, both by design: the 16 rows where v2 is silent
+# have no delta, and 8 rows published before their commitment are retrodictions
 fit <- qtp(rbind(v1, v2), commitment = "provided")
 x <- qtp_versions(fit)
 x

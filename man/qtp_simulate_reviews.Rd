@@ -121,7 +121,8 @@ bare-bones mean entered as random-effects, a blank \code{k}, a missing or
 wrong member, or a published value that differs from its members. For
 that reason the analysis component of \code{\link[=qtp_decompose]{qtp_decompose()}} is near 0 on these
 sheets; on real sheets it need not be. Error rates found on these sheets
-(for example in \code{tools/review-simulation.R}) hold for sheets like them.
+(for example in \code{tools/review-simulation.R} of the source repository,
+which is not installed with the package) hold for sheets like them.
 
 Test SIM-028 of \verb{studies/sim3-defaults/} (run on 2026-12-19) perturbed the
 sheets in 84 ways ("paths": a published-value error of 0, .5 or 1 SE; a
