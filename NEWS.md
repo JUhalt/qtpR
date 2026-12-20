@@ -1,3 +1,22 @@
+# qtpR (development version)
+
+## Before you start
+
+- New page `vignette("when-to-use")`: what the method needs, the cases it does not handle yet, and the decisions a user makes, each with its default (issue #38).
+- New README section "What the scores measure", with a paragraph in `?qtpR`: the premise and its sources, what the scores do not measure, and why HQ and TQ remain only as a legacy index (issue #40).
+- The README's comparison of the TPB benchmarks with a constant commitment of .25, and Witte's unscaled TQ, are recomputed on the release sheet; `tools/naive-commitment.R` computes them.
+
+## Inputs that were ignored without a message (issue #42)
+
+- `qtp_read()` warns about a column whose name is close to an absent template column, such as `deltase` or `Delta SE` for `delta_se`.
+- `qtp()` warns when `tau` is one value with a name that does not cover every relation, since that value is applied to every relation. The name `"all"`, which `qtp_tau()` gives a pooled value, is exempt.
+- `qtp()` adds an issue line counting the scored rows whose commitment has no `anchor_year`, because rows published before such a commitment cannot be held out as retrodictions.
+- `qtp_prepare()` accepts bare column names, as `qtp()` does.
+- `qtp_trajectory()` returns an object of class `qtp_trajectory` (still a data frame). Its print method shows as 0 values that differ from 0 only by rounding error, such as a skill of 5.6e-17 where the commitment and the reference coincide. The stored values are unchanged.
+- The duplicate check of `qtp_check()` counts copies of an observation stacked once per theory version apart, and no longer flags them.
+
+None of these changes a computed score.
+
 # qtpR 0.1.0
 
 The first tagged version. It is not on R-universe or CRAN. qtpR scores the quantitative commitments of a research program as forecasts: each commitment is a predictive distribution, and proper scoring rules (CRPS and log score) compare it with later evidence and with a running meta-analysis of that evidence. Witte's HQ and TQ are kept as legacy indices of evidence against zero. The bundled TPB sheet is final for this version (md5 2c77c69f21412861083a8e4d2a231774). The sections below list the changes since 0.0.1.9005.
