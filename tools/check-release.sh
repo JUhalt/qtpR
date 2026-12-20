@@ -58,9 +58,11 @@ fi
 
 # The package is built from an exact copy of the last commit (git archive),
 # so that uncommitted changes, untracked files and the .git entry of a git
-# worktree do not enter the check. Outside a git clone, the folder is built.
+# worktree do not enter the check. Outside a git clone, the folder is built,
+# and git is not called at all (on a Mac without the command line tools,
+# calling git opens an installation dialog).
 cd "$work"
-if commit=$(git -C "$top" rev-parse --short HEAD 2>/dev/null); then
+if [ -e "$top/.git" ] && commit=$(git -C "$top" rev-parse --short HEAD 2>/dev/null); then
   dirty=$(git -C "$top" status --porcelain | grep -c . || true)
   echo "Commit $commit (not included: $dirty uncommitted or untracked files)"
   mkdir qtpR
