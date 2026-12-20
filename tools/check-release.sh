@@ -1,0 +1,98 @@
+#!/bin/sh
+# Check the package on a computer of your own, as the full CI set does:
+# macOS, Linux, or an older R such as the declared minimum (R 4.2). Use it
+# before a release, in place of or beside the hand-started CI run, which
+# spends the repository's limited Actions minutes.
+#
+# It builds the package from the last commit (uncommitted changes are left
+# out, so commit first) and runs R CMD check --as-cran with the settings of
+# .github/workflows/R-CMD-check.yaml, and passes only on "Status: OK": a
+# NOTE, WARNING or ERROR fails it, as in the CI jobs. It also runs the tests
+# that are skipped on CRAN. It installs nothing.
+#
+# Usage, from the top folder of a clone of the repository:
+#   sh tools/check-release.sh               # the R on the PATH
+#   R=R-4.2.3 sh tools/check-release.sh     # another R, e.g. one added with rig
+#
+# It needs R, pandoc (for the vignettes) and the packages in Suggests of
+# DESCRIPTION. It lists what is missing and stops.
+set -eu
+
+R="${R:-R}"
+top=$(cd "$(dirname "$0")/.." && pwd)
+if [ ! -f "$top/DESCRIPTION" ]; then
+  echo "Run this script from a clone of the repository." >&2
+  exit 2
+fi
+work=$(mktemp -d "${TMPDIR:-/tmp}/qtpR-check.XXXXXX")
+
+# What is missing, if anything. Nothing is installed.
+cat > "$work/deps.R" <<'EOF'
+d <- read.dcf(file.path(Sys.getenv("QTPR_TOP"), "DESCRIPTION"),
+              fields = c("Depends", "Imports", "Suggests"))
+need <- trimws(unlist(strsplit(paste(d[!is.na(d)], collapse = ","), ",")))
+need <- need[nzchar(need) & !grepl("^R[ (]", need)]
+pkg <- trimws(sub("\\(.*", "", need))
+min <- ifelse(grepl(">=", need), trimws(sub(".*>=\\s*([^)]*)\\).*", "\\1", need)), NA)
+base <- rownames(installed.packages(priority = "base"))
+ok <- vapply(seq_along(pkg), function(i) {
+  if (pkg[i] %in% base) return(TRUE)
+  if (!requireNamespace(pkg[i], quietly = TRUE)) return(FALSE)
+  is.na(min[i]) || utils::packageVersion(pkg[i]) >= min[i]
+}, logical(1))
+missing <- need[!ok]
+r_min <- sub(".*>=\\s*([^)]*)\\).*", "\\1", grep("^R[ (]", trimws(unlist(strsplit(d[1], ","))), value = TRUE))
+if (length(r_min) && getRversion() < r_min) missing <- c(missing, paste0("R >= ", r_min))
+if (requireNamespace("rmarkdown", quietly = TRUE) && !rmarkdown::pandoc_available("1.12.3"))
+  missing <- c(missing, "pandoc (for the vignettes)")
+if (length(missing)) {
+  cat("Missing:", paste(missing, collapse = ", "), "\n")
+  quit(save = "no", status = 3)
+}
+cat(R.version.string, "on", R.version$platform, "\n")
+EOF
+if ! QTPR_TOP="$top" "$R" --vanilla -s -f "$work/deps.R"; then
+  echo "Install what is listed above, then run this script again. Work folder: $work" >&2
+  exit 3
+fi
+
+# The package is built from an exact copy of the last commit (git archive),
+# so that uncommitted changes, untracked files and the .git entry of a git
+# worktree do not enter the check. Outside a git clone, the folder is built.
+cd "$work"
+if commit=$(git -C "$top" rev-parse --short HEAD 2>/dev/null); then
+  dirty=$(git -C "$top" status --porcelain | grep -c . || true)
+  echo "Commit $commit (not included: $dirty uncommitted or untracked files)"
+  mkdir qtpR
+  (cd qtpR && git -C "$top" archive --format=tar HEAD | tar -xf -)
+  src=qtpR
+else
+  echo "Not a git clone: the folder is checked as it is."
+  src=$top
+fi
+
+echo "Building ..."
+if ! "$R" CMD build --no-manual "$src" > build.log 2>&1; then
+  cat build.log
+  echo "The build failed. Log: $work/build.log" >&2
+  exit 1
+fi
+tarball=$(ls qtpR_*.tar.gz)
+
+# The settings of the CI jobs: no checks that need a web service, and the
+# tests that are skipped on CRAN run too.
+echo "Checking $tarball ..."
+_R_CHECK_CRAN_INCOMING_=false \
+_R_CHECK_CRAN_INCOMING_REMOTE_=false \
+_R_CHECK_SYSTEM_CLOCK_=false \
+NOT_CRAN=true \
+  "$R" CMD check --no-manual --as-cran "$tarball" > check.log 2>&1 || true
+
+status=$(grep -E "^Status:" check.log | tail -n 1 || true)
+grep -nE "\.\.\. (NOTE|WARNING|ERROR)" check.log || true
+echo "${status:-No status line: the check stopped early.}"
+echo "Full log: $work/check.log (details in $work/qtpR.Rcheck/)"
+if [ "$status" = "Status: OK" ]; then
+  exit 0
+fi
+exit 1
