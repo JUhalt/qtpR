@@ -1,0 +1,834 @@
+"cell","measure","family","L_class","comparator","comp_measure","comp_class","gap_est","gap_m","AF","W_ok","field","tier","AF_rule"
+1,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000334841196423069,7.55988603146325e-05,FALSE,NA,"cov","tier1",FALSE
+1,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",0.000165073529411763,0.000284564217244468,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+1,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000531666666666667,0.000163668126778123,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+1,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000587464985994404,0.000139177147496537,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+1,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.004825,0.000466540647617544,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+1,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.017285,0.000507252798917907,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+1,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.00116303030303031,0.000278169443364689,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+1,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000449076607387144,0.000146103576979651,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+1,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00117477777777779,0.000331167341183416,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+1,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000352500000000002,0.000146352554723895,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+1,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",-0.00132407407407407,0.000276482892235927,FALSE,NA,"cov_lev","tier1",FALSE
+1,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.0020111111111111,0.000648093693705687,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+1,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.0034590909090909,0.000577579117476607,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+1,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",-0.00435984848484849,0.000586158132778532,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+1,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.011075,0.000428459171107975,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+1,"M3 coverage, level rows of PastBeh_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.017875,0.000481031528756996,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+1,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00156818181818181,0.000514022479841254,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+1,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00413636363636363,0.000640186260740224,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+1,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.005525,0.000893545847223654,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+1,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00547272727272727,0.000771576548932494,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+1,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",0.000196448087431699,2.31703868524741e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+1,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0095,0.00126957041759255,TRUE,NA,"m5","reported",FALSE
+1,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.013075,0.00145090402419912,TRUE,NA,"m5s","tier1",TRUE
+1,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.008575,0.00130151511052103,FALSE,NA,"m6","tier1",FALSE
+1,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+1,"K1 coverage_narrow","K1","UNRESOLVED","O","K1 coverage_narrow","UNRESOLVED",-0.002625,0.00260699134913646,FALSE,NA,"k1_coverage_narrow","screen",FALSE
+1,"K1 coverage_wide","K1","FAIL","O","K1 coverage_wide","UNRESOLVED",0.024375,0.0040117505640231,TRUE,NA,"k1_coverage_wide","screen",TRUE
+1,"K1 ref_coverage_narrow","K1","FAIL","O","K1 ref_coverage_narrow","FAIL",0.14075,0.0102394540673802,TRUE,NA,"k1_ref_coverage_narrow","screen",TRUE
+1,"K1 ref_coverage_wide","K1","FAIL","O","K1 ref_coverage_wide","UNRESOLVED",0.037625,0.0049272263671732,TRUE,NA,"k1_ref_coverage_wide","screen",TRUE
+1,"K2 tau_dl_outside_ci (level labels)","K2",NA,"O","K2 tau_dl_outside_ci (level labels)",NA,0.089,0.00893274704943816,TRUE,FALSE,"tau_dl_outside_ci_lev9","reported",FALSE
+1,"K2 tau_estimator_ratio (level labels)","K2",NA,"O","K2 tau_estimator_ratio (level labels)",NA,-0.07,0.00910574394897647,FALSE,TRUE,"tau_estimator_ratio_lev9","reported",FALSE
+1,"K2 tau_influential_row (level labels)","K2",NA,"O","K2 tau_influential_row (level labels)",NA,0.3275,0.0113185377360511,TRUE,FALSE,"tau_influential_row_lev9","reported",FALSE
+1,"K3 tails_commitment","K3",NA,"O","K3 tails_commitment",NA,0.0265,0.00611766944162439,TRUE,FALSE,"tails_commitment_any","reported",FALSE
+1,"K3 tails_reference","K3",NA,"O","K3 tails_reference",NA,0.037,0.00598616495381403,TRUE,FALSE,"tails_reference_any","reported",FALSE
+1,"K3 scale_bounds","K3",NA,"O","K3 scale_bounds",NA,0.0025,0.00131430093002834,FALSE,FALSE,"scale_bounds_any","reported",FALSE
+2,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000560906567992601,9.77824093812254e-05,FALSE,NA,"cov","tier1",FALSE
+2,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.000371323529411763,0.000164619130012317,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+2,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000109444444444448,0.000179463112670764,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+2,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000205322128851545,0.000145961611028706,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+2,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00631000000000001,0.00051482494463467,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+2,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.018435,0.000476143294803077,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+2,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000685000000000005,0.000225223377746168,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+2,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000561935704514369,0.000158768054003819,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+2,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00281355555555557,0.000346667482353835,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+2,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000970277777777778,0.000156919460120317,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+2,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00123456790123458,0.000343539259432425,FALSE,NA,"cov_lev","tier1",FALSE
+2,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00205277777777777,0.000639913090396461,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+2,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00314999999999999,0.000595464309671338,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+2,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00115681818181818,0.000643286448222726,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+2,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.01585,0.00043606278649851,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+2,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0197875,0.00043220594471064,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+2,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00182954545454546,0.00056451554312295,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+2,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00298636363636363,0.000551883744636649,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+2,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00664166666666666,0.00109472349394564,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+2,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00410909090909091,0.000704266069953745,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+2,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.000389890710382516,4.5508058703782e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+2,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.011975,0.00148902918526564,TRUE,NA,"m5","reported",FALSE
+2,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.016275,0.00169761786248707,TRUE,NA,"m5s","tier1",TRUE
+2,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.0074,0.00123035313801408,FALSE,NA,"m6","tier1",FALSE
+2,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+3,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.001069548257786,0.000151699277692158,FALSE,NA,"cov","tier1",FALSE
+3,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.00137083333333334,0.000253804705733732,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+3,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00150666666666667,0.00032012679532442,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+3,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00200364145658263,0.000333597591498126,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+3,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.010005,0.000491459599243359,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+3,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.019045,0.000419337686688649,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+3,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.000496818181818183,0.000202981875305516,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+3,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000592749658002737,0.000250385725369584,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+3,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0080118888888889,0.000745938563758465,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+3,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00144444444444445,0.000370457578603155,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+3,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0153092592592593,0.000856349239934389,TRUE,NA,"cov_lev","tier1",TRUE
+3,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00499166666666668,0.00111422983235067,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+3,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.00323863636363637,0.00133917041423241,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+3,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0367219696969697,0.00130429888275623,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+3,"M3 coverage, level rows of PastBeh_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0214125,0.000345273860789843,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+3,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0210375,0.000368463765494537,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+3,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.000106818181818173,0.000681627638214314,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+3,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00100909090909091,0.000817687785469746,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+3,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.000252777777777768,0.0017385922415866,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+3,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.00910454545454547,0.00161772065612933,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+3,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00182390710382514,0.00020792301983463,FALSE,NA,"cov_oth9","tier1",FALSE
+3,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0209,0.00169493777772276,TRUE,NA,"m5","reported",FALSE
+3,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.031525,0.00210323915657463,TRUE,NA,"m5s","tier1",TRUE
+3,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.009775,0.00128691594060799,FALSE,NA,"m6","tier1",FALSE
+3,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",2.36918604651171e-05,1.56776941596447e-05,FALSE,NA,"rcov","tier1",FALSE
+4,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00307594973789702,0.000358097442161193,FALSE,NA,"cov","tier1",FALSE
+4,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.00472071078431373,0.000760836729542163,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+4,"M2 coverage, all scored rows of Att_to_Int","coverage","FAIL","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",0.00095583333333333,0.000687534499357171,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+4,"M2 coverage, all scored rows of Int_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of Int_to_Beh","PASS",0.00903382352941179,0.000800627073825668,TRUE,NA,"covlab_Int_to_Beh","screen",TRUE
+4,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01393,0.000526126931204528,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+4,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022165,0.000291140324314945,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+4,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00347742424242425,0.000575343735665125,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+4,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",0.000166142270861827,0.000472119948132418,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+4,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0178464444444445,0.00220120873341952,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+4,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","PASS",0.00161138888888889,0.000604301625312318,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+4,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0782537037037037,0.000966680447969324,TRUE,NA,"cov_lev","tier1",TRUE
+4,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.0446138888888889,0.00152532643041987,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+4,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.06685,0.00224773030401367,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+4,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.165238636363636,0.00143382001950957,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+4,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.024875,5.53370213297417e-05,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+4,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.023475,0.000229560154037255,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+4,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.0108242424242424,0.00142435121681108,TRUE,NA,"covlo_PBC_to_Beh","screen",TRUE
+4,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0251590909090909,0.00194477822936029,TRUE,NA,"covlo_PBC_to_Int","screen",TRUE
+4,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.0512722222222223,0.00343692464123313,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+4,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.113243181818182,0.0015317652032406,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+4,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.0043428961748634,0.000636451626085655,FALSE,NA,"cov_oth9","tier1",FALSE
+4,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.058475,0.00252305885881109,TRUE,NA,"m5","reported",FALSE
+4,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.08415,0.00396531919035618,TRUE,NA,"m5s","tier1",TRUE
+4,"M6 skill interval misses own expectation","M6","PASS","O","M6 skill interval misses own expectation","PASS",0.0036,0.001122049452954,FALSE,NA,"m6","tier1",FALSE
+4,"M7 reference forecaster coverage, rows with skill","coverage","FAIL","O","M7 reference forecaster coverage, rows with skill","PASS",0.0141350290697675,0.000162834319631986,TRUE,NA,"rcov","tier1",TRUE
+5,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000631725254394081,0.000109007587256902,FALSE,NA,"cov","tier1",FALSE
+5,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",0.000200490196078427,0.000265008248134198,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+5,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000348055555555555,0.000172312019555386,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+5,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.000252310924369749,0.000224401146861328,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+5,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01241,0.000515449260062029,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+5,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.02218,0.000291311365308306,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+5,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000415606060606063,0.000259656175882805,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+5,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000449452804377569,0.000191031795960277,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+5,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.003224,0.000334196624879574,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+5,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000593611111111115,0.000161972598790215,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+5,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00206327160493828,0.000351371660463721,FALSE,NA,"cov_lev","tier1",FALSE
+5,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","UNRESOLVED",-0.00259999999999999,0.000659859157377476,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+5,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00376818181818181,0.000600802635344161,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+5,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00562272727272728,0.000881061072513753,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+5,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0240625,0.000158943492850756,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+5,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.023475,0.000259729033521999,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+5,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00175303030303031,0.000603654151520926,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+5,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00360454545454545,0.000552739065266955,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+5,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00818611111111111,0.00106336904697763,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+5,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00445681818181818,0.000692520672655267,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+5,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.000434699453551914,4.76454012395008e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+5,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.01375,0.00164376009082253,TRUE,NA,"m5","reported",FALSE
+5,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.018075,0.00176534104923114,TRUE,NA,"m5s","tier1",TRUE
+5,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.009025,0.00135510272376665,FALSE,NA,"m6","tier1",FALSE
+5,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+6,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000297554733271663,7.21576791623119e-05,FALSE,NA,"cov","tier1",FALSE
+6,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",0.000135906862745093,0.00024178454124499,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+6,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000277777777777781,0.000168007818157282,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+6,"M2 coverage, all scored rows of Int_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Int_to_Beh","PASS",-0.000343557422969191,0.000121553956651748,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+6,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00561500000000001,0.000473661960966185,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+6,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.017335,0.000510506571749077,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+6,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000992121212121216,0.000268092372203301,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+6,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000148187414500684,0.000192823945816082,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+6,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.000763777777777778,0.000297330902551367,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+6,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000219999999999999,0.000149983889781518,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+6,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",-0.000357407407407409,0.000254148527407179,FALSE,NA,"cov_lev","tier1",FALSE
+6,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00128888888888888,0.000505211379890504,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+6,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00275681818181817,0.000512338697812912,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+6,"M3 coverage, level rows of Int_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Int_to_Beh","PASS",-0.00262045454545455,0.000482981641706521,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+6,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.012125,0.000404803910591475,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+6,"M3 coverage, level rows of PastBeh_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0179625,0.000491791125689081,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+6,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00150227272727273,0.000533634791904149,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+6,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00261590909090908,0.000467489270099904,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+6,"M3 coverage, level rows of SN_to_Beh","coverage","PASS","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00356944444444444,0.000694787045584529,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+6,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00430681818181817,0.000634287691883256,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+6,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",0.000136475409836064,2.23974532666838e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+6,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.01055,0.00133976203542188,TRUE,NA,"m5","reported",FALSE
+6,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.015825,0.00155420385507036,TRUE,NA,"m5s","tier1",TRUE
+6,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.0092,0.00127571046320458,FALSE,NA,"m6","tier1",FALSE
+6,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+6,"K1 coverage_narrow","K1","UNRESOLVED","O","K1 coverage_narrow","UNRESOLVED",0.000499999999999999,0.00169946784458367,FALSE,NA,"k1_coverage_narrow","screen",FALSE
+6,"K1 coverage_wide","K1","FAIL","O","K1 coverage_wide","UNRESOLVED",0.030125,0.00387581041938782,TRUE,NA,"k1_coverage_wide","screen",TRUE
+6,"K1 ref_coverage_narrow","K1","FAIL","O","K1 ref_coverage_narrow","FAIL",0.14525,0.00965548181841427,TRUE,NA,"k1_ref_coverage_narrow","screen",TRUE
+6,"K1 ref_coverage_wide","K1","FAIL","O","K1 ref_coverage_wide","UNRESOLVED",0.03875,0.00432922028097509,TRUE,NA,"k1_ref_coverage_wide","screen",TRUE
+6,"K2 tau_dl_outside_ci (level labels)","K2",NA,"O","K2 tau_dl_outside_ci (level labels)",NA,0.101,0.00882521513112019,TRUE,FALSE,"tau_dl_outside_ci_lev9","reported",FALSE
+6,"K2 tau_estimator_ratio (level labels)","K2",NA,"O","K2 tau_estimator_ratio (level labels)",NA,-0.0695,0.00946290031713641,FALSE,TRUE,"tau_estimator_ratio_lev9","reported",FALSE
+6,"K2 tau_influential_row (level labels)","K2",NA,"O","K2 tau_influential_row (level labels)",NA,0.3395,0.011688965289868,TRUE,FALSE,"tau_influential_row_lev9","reported",FALSE
+6,"K3 tails_commitment","K3",NA,"O","K3 tails_commitment",NA,0.0275,0.0061365328301802,TRUE,FALSE,"tails_commitment_any","reported",FALSE
+6,"K3 tails_reference","K3",NA,"O","K3 tails_reference",NA,0.0465,0.00675774262806269,TRUE,FALSE,"tails_reference_any","reported",FALSE
+6,"K3 scale_bounds","K3",NA,"O","K3 scale_bounds",NA,0.002,0.00121960534023497,FALSE,FALSE,"scale_bounds_any","reported",FALSE
+7,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000430507246376814,8.56845651634634e-05,FALSE,NA,"cov","tier1",FALSE
+7,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-3.6151960784318e-05,0.00021243718854405,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+7,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000586944444444448,0.000162074067051138,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+7,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00037457983193277,0.00017096310311893,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+7,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00622000000000001,0.000532188050037781,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+7,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.017775,0.000473808343883546,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+7,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000209090909090913,0.00019945995816179,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+7,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000645143638850891,0.000192676156126222,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+7,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00234733333333334,0.000358965720315409,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+7,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000485833333333329,0.000172069959122904,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+7,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",0.0017283950617284,0.000353134637363271,FALSE,NA,"cov_lev","tier1",FALSE
+7,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00094166666666666,0.000613380860552249,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+7,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00192727272727272,0.000669790671778129,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+7,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00315151515151515,0.000662526772464186,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+7,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0150125,0.000423663098291876,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+7,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0192,0.000437615742048253,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+7,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000246969696969695,0.000464263793654952,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+7,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.001775,0.000491207604914539,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+7,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00361666666666666,0.000871497136263107,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+7,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00177045454545454,0.000671386604262086,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+7,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.000381420765027322,4.51265006655221e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+7,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.014075,0.00157759019683368,TRUE,NA,"m5","reported",FALSE
+7,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.017675,0.00165067273479237,TRUE,NA,"m5s","tier1",TRUE
+7,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.009625,0.00137682610580572,FALSE,NA,"m6","tier1",FALSE
+7,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+8,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.00133202127659575,0.000162446401754216,FALSE,NA,"cov","tier1",FALSE
+8,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.000853799019607847,0.000237962427667405,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+8,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00132388888888888,0.000306866410544097,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+8,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00214754901960784,0.000357417016595821,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+8,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.010275,0.000532602291588222,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+8,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.018775,0.000434645208516593,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+8,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.000647878787878786,0.00024722682731311,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+8,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000536183310533515,0.000210407390910252,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+8,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00939455555555557,0.000847331081014765,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+8,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00114055555555556,0.000343387119738219,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+8,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0132354938271605,0.000887173447492933,TRUE,NA,"cov_lev","tier1",TRUE
+8,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00570555555555557,0.0011585002397,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+8,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.00387727272727273,0.00122748805278201,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+8,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.037389393939394,0.00134339824835404,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+8,"M3 coverage, level rows of PastBeh_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.02175,0.000322424078555187,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+8,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0203375,0.00041055388343801,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+8,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000259090909090914,0.000574477420413513,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+8,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.001375,0.00083626430416448,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+8,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00363055555555555,0.00175557515723496,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+8,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.0110477272727273,0.00153392089137908,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+8,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00191543715846994,0.000235557655112667,FALSE,NA,"cov_oth9","tier1",FALSE
+8,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0188,0.00163090442584204,TRUE,NA,"m5","reported",FALSE
+8,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.02695,0.0020221108181314,TRUE,NA,"m5s","tier1",TRUE
+8,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.0066,0.00127930964423362,FALSE,NA,"m6","tier1",FALSE
+8,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",1.96220930232571e-05,9.72017149082405e-06,FALSE,NA,"rcov","tier1",FALSE
+9,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00294267190872649,0.000344727357458584,FALSE,NA,"cov","tier1",FALSE
+9,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.00386188725490196,0.00068050090098836,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+9,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00147527777777778,0.00070985477744342,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+9,"M2 coverage, all scored rows of Int_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00922689075630254,0.000894132858206575,TRUE,NA,"covlab_Int_to_Beh","screen",TRUE
+9,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.014065,0.000485988476195656,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+9,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.0225,0.000272435507097805,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+9,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00337848484848485,0.000547528837201832,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+9,"M2 coverage, all scored rows of PBC_to_Int","coverage","FAIL","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",0.000678727770177841,0.000462330440938838,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+9,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0185082222222222,0.002333597046117,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+9,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","PASS",0.000612222222222223,0.000609089208877681,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+9,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0783148148148149,0.000905662741277479,TRUE,NA,"cov_lev","tier1",TRUE
+9,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.0478972222222223,0.00147120592957405,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+9,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.0609477272727273,0.00233025363334604,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+9,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.164737121212121,0.00203599079593722,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+9,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0249375,3.28575232507089e-05,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+9,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0237875,0.000198911532442676,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+9,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.0130015151515152,0.00135561716213606,TRUE,NA,"covlo_PBC_to_Beh","screen",TRUE
+9,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0276886363636364,0.00197368316628424,TRUE,NA,"covlo_PBC_to_Int","screen",TRUE
+9,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.0535472222222223,0.00299127782016221,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+9,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.110993181818182,0.00164382112888692,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+9,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00486639344262296,0.00068917965529958,FALSE,NA,"cov_oth9","tier1",FALSE
+9,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0569,0.0023343512974485,TRUE,NA,"m5","reported",FALSE
+9,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.082775,0.00342318754083069,TRUE,NA,"m5s","tier1",TRUE
+9,"M6 skill interval misses own expectation","M6","PASS","O","M6 skill interval misses own expectation","PASS",0.005925,0.0011186391925979,FALSE,NA,"m6","tier1",FALSE
+9,"M7 reference forecaster coverage, rows with skill","coverage","FAIL","O","M7 reference forecaster coverage, rows with skill","PASS",0.0144558139534884,0.000174955612490671,TRUE,NA,"rcov","tier1",TRUE
+10,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000733117483811286,0.000119275741651029,FALSE,NA,"cov","tier1",FALSE
+10,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",0.000225490196078423,0.000240184452896917,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+10,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000335833333333334,0.000159141144348905,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+10,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.000294677871148458,0.00019701453298116,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+10,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01186,0.000522462280141691,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+10,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022905,0.000264156712661672,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+10,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000121818181818185,0.000247168250216666,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+10,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000204993160054725,0.000189116786866604,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+10,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00312577777777778,0.000395066022465652,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+10,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000623333333333332,0.000138530055722513,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+10,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00290092592592594,0.000399457881023063,FALSE,NA,"cov_lev","tier1",FALSE
+10,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.000386111111111105,0.000714972390126078,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+10,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00273863636363636,0.000599200686312756,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+10,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00678712121212122,0.000961572228985781,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+10,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0241375,0.000157115067617215,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+10,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0239375,0.000186239481507982,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+10,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00155833333333334,0.000500704794528153,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+10,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00192727272727272,0.000403008434152755,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+10,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00448611111111111,0.00107611654756095,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+10,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00279545454545454,0.000527068985226325,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+10,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.000508469945355191,5.49930517310893e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+10,"M5 skill interval misses overall-only target","M5","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.01045,0.00133525353774115,FALSE,NA,"m5","reported",FALSE
+10,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.0132,0.00151750257671997,TRUE,NA,"m5s","tier1",TRUE
+10,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.007775,0.00132841836473258,FALSE,NA,"m6","tier1",FALSE
+10,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+11,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000356680542707371,8.80373774367955e-05,FALSE,NA,"cov","tier1",FALSE
+11,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",0.000268872549019604,0.000288953054211063,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+11,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000117222222222221,0.000164384991403102,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+11,"M2 coverage, all scored rows of Int_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Int_to_Beh","PASS",-0.000305672268907564,0.000139259854256354,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+11,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00435,0.000446355988356501,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+11,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01782,0.00052331375524838,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+11,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.00098469696969697,0.000220199563477694,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+11,"M2 coverage, all scored rows of PBC_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PBC_to_Int","PASS",-0.00011299589603283,0.000167446360442546,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+11,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.000558777777777774,0.000270545510162429,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+11,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000413888888888887,0.000133558662893958,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+11,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",-0.000362654320987655,0.000241087246317053,FALSE,NA,"cov_lev","tier1",FALSE
+11,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","UNRESOLVED",-0.00048888888888888,0.000486663122805655,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+11,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00193181818181818,0.000381319013915323,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+11,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",-0.00221136363636364,0.000523532556686648,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+11,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.01115,0.000402894676811466,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+11,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.018125,0.000503052865939207,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+11,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.000203030303030301,0.000437382751957882,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+11,"M3 coverage, level rows of PBC_to_Int","coverage","PASS","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00136136363636363,0.000359132939291599,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+11,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.000855555555555547,0.00052964186367142,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+11,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00213863636363636,0.000389108935030713,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+11,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",0.000118032786885247,2.29420897491051e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+11,"M5 skill interval misses overall-only target","M5","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.0103,0.00139482172272694,FALSE,NA,"m5","reported",FALSE
+11,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.01465,0.00160890658585576,TRUE,NA,"m5s","tier1",TRUE
+11,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.00925,0.00123889539875053,FALSE,NA,"m6","tier1",FALSE
+11,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+11,"K1 coverage_narrow","K1","UNRESOLVED","O","K1 coverage_narrow","UNRESOLVED",0.00075,0.00246144899516096,FALSE,NA,"k1_coverage_narrow","screen",FALSE
+11,"K1 coverage_wide","K1","FAIL","O","K1 coverage_wide","UNRESOLVED",0.04,0.00490807456951293,TRUE,NA,"k1_coverage_wide","screen",TRUE
+11,"K1 ref_coverage_narrow","K1","FAIL","O","K1 ref_coverage_narrow","FAIL",0.184375,0.0108444308415141,TRUE,NA,"k1_ref_coverage_narrow","screen",TRUE
+11,"K1 ref_coverage_wide","K1","FAIL","O","K1 ref_coverage_wide","UNRESOLVED",0.053,0.00530347852094364,TRUE,NA,"k1_ref_coverage_wide","screen",TRUE
+11,"K2 tau_dl_outside_ci (level labels)","K2",NA,"O","K2 tau_dl_outside_ci (level labels)",NA,0.103,0.0095872088150995,TRUE,FALSE,"tau_dl_outside_ci_lev9","reported",FALSE
+11,"K2 tau_estimator_ratio (level labels)","K2",NA,"O","K2 tau_estimator_ratio (level labels)",NA,-0.08,0.00913329543084727,FALSE,TRUE,"tau_estimator_ratio_lev9","reported",FALSE
+11,"K2 tau_influential_row (level labels)","K2",NA,"O","K2 tau_influential_row (level labels)",NA,0.329,0.0112885854208585,TRUE,FALSE,"tau_influential_row_lev9","reported",FALSE
+11,"K3 tails_commitment","K3",NA,"O","K3 tails_commitment",NA,0.03,0.00626066928526795,TRUE,FALSE,"tails_commitment_any","reported",FALSE
+11,"K3 tails_reference","K3",NA,"O","K3 tails_reference",NA,0.0525,0.00641674552367303,TRUE,FALSE,"tails_reference_any","reported",FALSE
+11,"K3 scale_bounds","K3",NA,"O","K3 scale_bounds",NA,-0.001,0.00224055807836185,FALSE,FALSE,"scale_bounds_any","reported",FALSE
+12,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000398496762257171,7.89649552945995e-05,FALSE,NA,"cov","tier1",FALSE
+12,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",7.73284313725453e-05,0.000184138733395808,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+12,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000553333333333331,0.000189811537787258,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+12,"M2 coverage, all scored rows of Int_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Int_to_Beh","PASS",0.000301120448179273,0.000169850750422588,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+12,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00585000000000001,0.00051028369289659,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+12,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.017625,0.000505817289792734,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+12,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000246363636363639,0.000213382803411488,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+12,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000243809849521203,0.000163769345616415,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+12,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00250144444444445,0.000364646536602393,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+12,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000659444444444447,0.000157448554961676,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+12,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",0.00184845679012346,0.000329602256434872,FALSE,NA,"cov_lev","tier1",FALSE
+12,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00125277777777777,0.000615649831172312,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+12,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.000986363636363628,0.000571255823309577,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+12,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","PASS",0.00338106060606061,0.000658171206325295,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+12,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0157125,0.00044424626330709,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+12,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.019125,0.000479396474642335,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+12,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000431818181818184,0.000488535204362679,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+12,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.000661363636363626,0.000439315401659754,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+12,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00436666666666666,0.000776880314952554,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+12,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00134090909090908,0.000632253170492374,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+12,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.000417622950819674,5.01259861606687e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+12,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.01595,0.00155242960820844,TRUE,NA,"m5","reported",FALSE
+12,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.019475,0.00174303981998988,TRUE,NA,"m5s","tier1",TRUE
+12,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.009875,0.00134847648073501,FALSE,NA,"m6","tier1",FALSE
+12,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+13,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000836941103916128,0.000132095948428117,FALSE,NA,"cov","tier1",FALSE
+13,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.000950735294117654,0.000235803647380749,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+13,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00137472222222222,0.000319532371435098,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+13,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","PASS",0.00215042016806723,0.000338660775273432,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+13,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01039,0.000544169183712669,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+13,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.019935,0.000403569344822426,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+13,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.000543484848484848,0.000191638754090947,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+13,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000445827633378938,0.000179518052211556,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+13,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00607144444444445,0.000624044708286449,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+13,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00101277777777778,0.000319302145860529,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+13,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0129614197530865,0.000890793934930737,TRUE,NA,"cov_lev","tier1",TRUE
+13,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00573611111111112,0.00111348112326244,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+13,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.00448636363636364,0.00125152139649666,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+13,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0379022727272727,0.00142972036415005,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+13,"M3 coverage, level rows of PastBeh_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0217625,0.000325717944928188,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+13,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.021575,0.000348322433368769,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+13,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",4.6212121212113e-05,0.000684383612020585,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+13,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.00163863636363637,0.000697623250675977,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+13,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","PASS",0.00185277777777779,0.00168460142580716,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+13,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.0137818181818182,0.0016187659670098,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+13,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.00161393442622951,0.000203328035261113,FALSE,NA,"cov_oth9","tier1",FALSE
+13,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.021075,0.00174465353430814,TRUE,NA,"m5","reported",FALSE
+13,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.0272,0.0020045927166881,TRUE,NA,"m5s","tier1",TRUE
+13,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.006375,0.00119196298338868,FALSE,NA,"m6","tier1",FALSE
+13,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",7.84883720930329e-06,3.54362718612012e-06,FALSE,NA,"rcov","tier1",FALSE
+14,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00298352605612089,0.000340833005946531,FALSE,NA,"cov","tier1",FALSE
+14,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.00412193627450981,0.000614288514290517,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+14,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.001385,0.000641685490670686,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+14,"M2 coverage, all scored rows of Int_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00829194677871151,0.000845838895522542,TRUE,NA,"covlab_Int_to_Beh","screen",TRUE
+14,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.013385,0.000520951849162405,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+14,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.02249,0.000256178918318731,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+14,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00334318181818182,0.000625650795632216,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+14,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",4.25444596443222e-05,0.000478495417497358,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+14,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0171925555555556,0.00194044486338071,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+14,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","PASS",0.00198638888888889,0.000627904442820605,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+14,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0779277777777778,0.000914646176337869,TRUE,NA,"cov_lev","tier1",TRUE
+14,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.04625,0.00157440398443273,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+14,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.0639704545454546,0.00211924774101335,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+14,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.16590303030303,0.00185412415804488,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+14,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0248875,6.21472457213816e-05,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+14,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.02385,0.000187418323919258,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+14,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.0129083333333333,0.00139603852508614,TRUE,NA,"covlo_PBC_to_Beh","screen",TRUE
+14,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0254954545454546,0.00199438867191805,TRUE,NA,"covlo_PBC_to_Int","screen",TRUE
+14,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.0565722222222223,0.0024178163319154,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+14,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.116761363636364,0.00147841852988799,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+14,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.00452554644808744,0.000639676748561667,FALSE,NA,"cov_oth9","tier1",FALSE
+14,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0535,0.00243998311222428,TRUE,NA,"m5","reported",FALSE
+14,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.077575,0.00354067845115486,TRUE,NA,"m5s","tier1",TRUE
+14,"M6 skill interval misses own expectation","M6","PASS","O","M6 skill interval misses own expectation","PASS",0.00485,0.00115610135877387,FALSE,NA,"m6","tier1",FALSE
+14,"M7 reference forecaster coverage, rows with skill","coverage","FAIL","O","M7 reference forecaster coverage, rows with skill","PASS",0.0140729651162791,0.000160164847610307,TRUE,NA,"rcov","tier1",TRUE
+15,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000735402405180389,0.00012951139195235,FALSE,NA,"cov","tier1",FALSE
+15,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",0.000975857843137249,0.000328316647323133,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+15,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000384722222222222,0.000236036276609233,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+15,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00102675070028011,0.000230334704289842,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+15,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01282,0.000548215927821865,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+15,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022325,0.000272429742913876,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+15,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000285454545454549,0.000209571722252788,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+15,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000280164158686728,0.000176462926669478,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+15,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00366611111111111,0.000370782558417868,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+15,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",-0.000465555555555553,0.00015241635845346,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+15,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00452222222222224,0.000521633844148843,FALSE,NA,"cov_lev","tier1",FALSE
+15,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00158611111111112,0.000876620011758345,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+15,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.000688636363636358,0.000553372347503487,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+15,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0103772727272727,0.00104040341885441,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+15,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.024425,0.000131083137530057,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+15,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.023775,0.000208179172443346,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+15,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.000633333333333329,0.000608686219081127,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+15,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00149318181818181,0.000407697458030794,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+15,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00291388888888888,0.00115784933122834,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+15,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00184999999999999,0.00064991214221567,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+15,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.000509562841530055,5.80526179609056e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+15,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.012825,0.00145734041335647,TRUE,NA,"m5","reported",FALSE
+15,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.01765,0.00176435604720434,TRUE,NA,"m5s","tier1",TRUE
+15,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.00785,0.00128701965718863,FALSE,NA,"m6","tier1",FALSE
+15,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE
+16,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000558445883441256,0.000144212808195475,FALSE,NA,"cov","tier1",FALSE
+16,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.000491789215686278,0.000382165940590092,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+16,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000580000000000002,0.000252762097549632,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+16,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000498039215686281,0.000156550961408366,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+16,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.004615,0.000483375770677836,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+16,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.016315,0.000541056917467746,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+16,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000438939393939393,0.000380174284939944,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+16,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.00103067715458276,0.000245197789873313,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+16,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.001581,0.000389928399226522,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+16,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000435000000000003,0.000198059679490779,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+16,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",-0.00160401234567901,0.000306148960441535,FALSE,NA,"cov_lev","tier1",FALSE
+16,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00243888888888889,0.000589141012998457,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+16,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00440681818181818,0.000684403485181568,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+16,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",-0.00593409090909091,0.000748946419637047,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+16,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0117875,0.000436759962766023,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+16,"M3 coverage, level rows of PastBeh_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0168625,0.000520616872942052,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+16,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00173181818181818,0.000529292157980724,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+16,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00428636363636363,0.000633030738939045,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+16,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00722222222222222,0.00102828506954765,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+16,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00509090909090909,0.000700564579829772,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+16,"M4 coverage, other rows of level labels","coverage","UNRESOLVED","O","M4 coverage, other rows of level labels","UNRESOLVED",0.000228961748633882,2.76754248578411e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+16,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0144,0.00188106139182085,TRUE,NA,"m5","reported",FALSE
+16,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.0143,0.00184105879521464,TRUE,NA,"m5s","tier1",TRUE
+16,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.01305,0.00173233728306919,TRUE,NA,"m6","tier1",TRUE
+16,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",1.29515641810812e-05,4.65977403214807e-05,FALSE,NA,"rcov","tier1",FALSE
+16,"K1 coverage_narrow","K1","UNRESOLVED","O","K1 coverage_narrow","UNRESOLVED",0.000625,0.00232717653566306,FALSE,NA,"k1_coverage_narrow","screen",FALSE
+16,"K1 coverage_wide","K1","FAIL","O","K1 coverage_wide","UNRESOLVED",0.022,0.00323668513347627,TRUE,NA,"k1_coverage_wide","screen",TRUE
+16,"K1 ref_coverage_narrow","K1","FAIL","O","K1 ref_coverage_narrow","FAIL",0.077875,0.00816787104834005,TRUE,NA,"k1_ref_coverage_narrow","screen",TRUE
+16,"K1 ref_coverage_wide","K1","FAIL","O","K1 ref_coverage_wide","UNRESOLVED",0.027,0.00321624332187844,TRUE,NA,"k1_ref_coverage_wide","screen",TRUE
+16,"K2 tau_dl_outside_ci (level labels)","K2",NA,"O","K2 tau_dl_outside_ci (level labels)",NA,0.1055,0.0101297487157987,TRUE,FALSE,"tau_dl_outside_ci_lev9","reported",FALSE
+16,"K2 tau_estimator_ratio (level labels)","K2",NA,"O","K2 tau_estimator_ratio (level labels)",NA,-0.085,0.00912641535798323,FALSE,TRUE,"tau_estimator_ratio_lev9","reported",FALSE
+16,"K2 tau_influential_row (level labels)","K2",NA,"O","K2 tau_influential_row (level labels)",NA,0.435,0.0126162932064595,TRUE,FALSE,"tau_influential_row_lev9","reported",FALSE
+16,"K3 tails_commitment","K3",NA,"O","K3 tails_commitment",NA,0.003,0.00715618999722491,FALSE,FALSE,"tails_commitment_any","reported",FALSE
+16,"K3 tails_reference","K3",NA,"O","K3 tails_reference",NA,0.0325,0.00870907514893222,TRUE,FALSE,"tails_reference_any","reported",FALSE
+16,"K3 scale_bounds","K3",NA,"O","K3 scale_bounds",NA,-0.002,0.00212191247765172,FALSE,FALSE,"scale_bounds_any","reported",FALSE
+17,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000648527597903178,0.000133772391021303,FALSE,NA,"cov","tier1",FALSE
+17,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.000554534313725495,0.000394964761754297,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+17,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000557777777777779,0.000225664242062828,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+17,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000514145658263309,0.000233595403078232,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+17,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00691500000000001,0.000505237766803933,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+17,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01796,0.00047430668788333,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+17,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000398484848484844,0.000328444059300791,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+17,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000817544459644323,0.000221021840640768,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+17,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00357944444444445,0.000487552331114731,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+17,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00104555555555556,0.000192340358671921,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+17,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.000875308641975312,0.000327982864479449,FALSE,NA,"cov_lev","tier1",FALSE
+17,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","UNRESOLVED",-0.00165555555555554,0.000676424035479175,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+17,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00441590909090909,0.000774434316202831,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+17,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00119545454545454,0.000660728944372869,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+17,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.015725,0.000460973816280798,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+17,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.019375,0.000443316503880767,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+17,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00139469696969697,0.000544418607379302,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+17,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00262954545454545,0.000597660394690443,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+17,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00757777777777777,0.00115709588958667,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+17,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00248181818181818,0.000612053098505493,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+17,"M4 coverage, other rows of level labels","coverage","UNRESOLVED","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.000446311475409838,5.13875567708578e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+17,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.012775,0.0019415768018255,TRUE,NA,"m5","reported",FALSE
+17,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.015075,0.00202511786988676,TRUE,NA,"m5s","tier1",TRUE
+17,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.012625,0.00177111720554539,TRUE,NA,"m6","tier1",TRUE
+17,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.000239219875031038,8.09729443400565e-05,FALSE,NA,"rcov","tier1",FALSE
+18,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.00134246993524514,0.000190757470855112,FALSE,NA,"cov","tier1",FALSE
+18,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.00291139705882353,0.00038898946868764,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+18,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00108166666666667,0.000353041280839504,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+18,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00102598039215686,0.000444358256401214,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+18,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.010055,0.000507986343938635,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+18,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01964,0.000405987845450164,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+18,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00050727272727273,0.000320013958377869,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+18,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000475889192886458,0.000250252762858011,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+18,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.009166,0.000902008304603976,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+18,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",-0.00114,0.000395119576984781,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+18,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","UNRESOLVED",0.0122330246913581,0.000932413880262444,TRUE,NA,"cov_lev","tier1",TRUE
+18,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00275833333333335,0.00114163392612485,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+18,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.00408181818181819,0.00136753652699449,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+18,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0346621212121212,0.00182553355754573,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+18,"M3 coverage, level rows of PastBeh_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0217875,0.000314723247253535,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+18,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0213,0.000348164606134548,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+18,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00107121212121212,0.000750864524734308,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+18,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.000763636363636358,0.000742228308146834,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+18,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.0030111111111111,0.00191935379167158,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+18,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",0.0110545454545455,0.00170920790692334,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+18,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00217267759562842,0.00025703099043312,FALSE,NA,"cov_oth9","tier1",FALSE
+18,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.016025,0.00194693984209675,TRUE,NA,"m5","reported",FALSE
+18,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.02085,0.00217486498165799,TRUE,NA,"m5s","tier1",TRUE
+18,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.01215,0.00172059283344214,FALSE,NA,"m6","tier1",FALSE
+18,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.00159336412728628,0.000226146525242454,FALSE,NA,"rcov","tier1",FALSE
+19,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00220691335183472,0.000304540905993953,FALSE,NA,"cov","tier1",FALSE
+19,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.00590281862745099,0.000823976198922911,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+19,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","PASS",-0.00296305555555556,0.000736218298349489,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+19,"M2 coverage, all scored rows of Int_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00929131652661066,0.000925228027007992,TRUE,NA,"covlab_Int_to_Beh","screen",TRUE
+19,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.014045,0.000505860007051031,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+19,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022485,0.000271971907727554,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+19,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00396439393939394,0.000678058886179493,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+19,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000802496580027363,0.000449590840583991,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+19,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0172802222222222,0.00215300754150762,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+19,"M2 coverage, all scored rows of SN_to_Int","coverage","FAIL","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",-0.000497777777777779,0.000772941095166096,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+19,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0695691358024692,0.00133592028565409,TRUE,NA,"cov_lev","tier1",TRUE
+19,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","UNRESOLVED",0.0439083333333334,0.00199262465989908,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+19,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.0556590909090909,0.00296824974719687,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+19,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.160136363636364,0.00255543131374259,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+19,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0249375,3.28575232507089e-05,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+19,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0238,0.000201252360390666,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+19,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.0081719696969697,0.00153042932321144,TRUE,NA,"covlo_PBC_to_Beh","screen",TRUE
+19,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0189159090909091,0.00184673973993475,TRUE,NA,"covlo_PBC_to_Int","screen",TRUE
+19,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.0487,0.00320458950304017,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+19,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",0.107929545454545,0.00239262475094727,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+19,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.00431734972677596,0.000789196605948126,FALSE,NA,"cov_oth9","tier1",FALSE
+19,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.03175,0.00283546943814836,TRUE,NA,"m5","reported",FALSE
+19,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.04575,0.00378019667936384,TRUE,NA,"m5s","tier1",TRUE
+19,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.008775,0.0015821307034547,FALSE,NA,"m6","tier1",FALSE
+19,"M7 reference forecaster coverage, rows with skill","coverage","FAIL","O","M7 reference forecaster coverage, rows with skill","PASS",0.0142359223702723,0.000593903785708583,TRUE,NA,"rcov","tier1",TRUE
+20,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.00063240826395313,0.000132169672680099,FALSE,NA,"cov","tier1",FALSE
+20,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-1.42156862745152e-05,0.000273984385722037,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+20,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000436666666666668,0.000210780634100699,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+20,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000105042016806724,0.00024702698214851,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+20,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.0129,0.000554696711916571,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+20,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022275,0.000275456450789244,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+20,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.000429848484848486,0.000305352687307733,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+20,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000393536251709992,0.00019827063877604,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+20,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00332311111111112,0.000472204514792645,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+20,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",-0.000524722222222223,0.000224215895453591,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+20,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.000951234567901244,0.000364218084509627,FALSE,NA,"cov_lev","tier1",FALSE
+20,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00272777777777777,0.00058851412387438,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+20,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00325227272727272,0.000507052892817364,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+20,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00522500000000001,0.000922373260329969,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+20,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0240625,0.000171306592087002,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+20,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.023825,0.000190798046301219,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+20,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00215757575757576,0.000643712273744015,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+20,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00292045454545454,0.000478453449340004,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+20,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00741111111111111,0.00117665053564448,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+20,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00566363636363636,0.000684180770374399,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+20,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.000423224043715849,4.95727290643681e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+20,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.012225,0.00199455839497237,TRUE,NA,"m5","reported",FALSE
+20,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.01525,0.00219603056701319,TRUE,NA,"m5s","tier1",TRUE
+20,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.01035,0.0018237372584722,FALSE,NA,"m6","tier1",FALSE
+20,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.000189154700819336,5.78613542092741e-05,FALSE,NA,"rcov","tier1",FALSE
+21,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000330983657107615,9.68974470288916e-05,FALSE,NA,"cov","tier1",FALSE
+21,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.000725122549019613,0.00040552808592697,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+21,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000190833333333332,0.000225907664390123,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+21,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000711064425770314,0.000192186729565798,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+21,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.003915,0.000449554637234782,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+21,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01639,0.000503844017499315,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+21,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000488787878787877,0.000299725954726402,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+21,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000650341997264024,0.000212800097283069,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+21,"M2 coverage, all scored rows of SN_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00147811111111111,0.000340916133164343,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+21,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000409166666666671,0.00015366017321894,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+21,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",-0.000529629629629629,0.000279152446341648,FALSE,NA,"cov_lev","tier1",FALSE
+21,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.000513888888888879,0.000485360751335188,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+21,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00271590909090908,0.000527233319324114,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+21,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",-0.0047530303030303,0.000746312889395346,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+21,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.011025,0.000409984525997981,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+21,"M3 coverage, level rows of PastBeh_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.016525,0.000491379838545136,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+21,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000558333333333329,0.000535401083445385,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+21,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00285454545454545,0.000466351476345022,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+21,"M3 coverage, level rows of SN_to_Beh","coverage","PASS","O","M3' coverage, overall rows of SN_to_Beh","PASS",-0.00235555555555555,0.000503219364583052,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+21,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00291590909090908,0.000573361746750459,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+21,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",0.000147404371584698,2.40275915166958e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+21,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0129,0.00186220002811825,TRUE,NA,"m5","reported",FALSE
+21,"M5s skill interval misses shadow target","M5s","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.012075,0.00185338123032597,FALSE,NA,"m5s","tier1",FALSE
+21,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.012475,0.00178843208470661,TRUE,NA,"m6","tier1",TRUE
+21,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",2.44610196143347e-05,4.85008521015163e-05,FALSE,NA,"rcov","tier1",FALSE
+21,"K1 coverage_narrow","K1","UNRESOLVED","O","K1 coverage_narrow","UNRESOLVED",0.00175,0.00248431006164932,FALSE,NA,"k1_coverage_narrow","screen",FALSE
+21,"K1 coverage_wide","K1","FAIL","O","K1 coverage_wide","UNRESOLVED",0.020875,0.00371223657339944,TRUE,NA,"k1_coverage_wide","screen",TRUE
+21,"K1 ref_coverage_narrow","K1","FAIL","O","K1 ref_coverage_narrow","FAIL",0.09425,0.00819001337578135,TRUE,NA,"k1_ref_coverage_narrow","screen",TRUE
+21,"K1 ref_coverage_wide","K1","FAIL","O","K1 ref_coverage_wide","UNRESOLVED",0.031375,0.00406061755768119,TRUE,NA,"k1_ref_coverage_wide","screen",TRUE
+21,"K2 tau_dl_outside_ci (level labels)","K2",NA,"O","K2 tau_dl_outside_ci (level labels)",NA,0.105,0.0114248692855085,TRUE,FALSE,"tau_dl_outside_ci_lev9","reported",FALSE
+21,"K2 tau_estimator_ratio (level labels)","K2",NA,"O","K2 tau_estimator_ratio (level labels)",NA,-0.0685,0.00901081148499348,FALSE,TRUE,"tau_estimator_ratio_lev9","reported",FALSE
+21,"K2 tau_influential_row (level labels)","K2",NA,"O","K2 tau_influential_row (level labels)",NA,0.4275,0.0115818585398105,TRUE,FALSE,"tau_influential_row_lev9","reported",FALSE
+21,"K3 tails_commitment","K3",NA,"O","K3 tails_commitment",NA,0.0145,0.00695995364739373,FALSE,FALSE,"tails_commitment_any","reported",FALSE
+21,"K3 tails_reference","K3",NA,"O","K3 tails_reference",NA,0.033,0.0082702469687805,TRUE,FALSE,"tails_reference_any","reported",FALSE
+21,"K3 scale_bounds","K3",NA,"O","K3 scale_bounds",NA,-0.0035,0.00179018822176517,FALSE,FALSE,"scale_bounds_any","reported",FALSE
+22,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000478953129818071,0.00010572127790979,FALSE,NA,"cov","tier1",FALSE
+22,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",0.00031973039215686,0.000327470489707644,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+22,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000419444444444441,0.00019933342841419,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+22,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","PASS",-0.0003046218487395,0.000199126960506132,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+22,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00708000000000001,0.000497499274007703,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+22,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.017665,0.000490014741855979,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+22,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000443030303030305,0.000298050800628124,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+22,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000510225718194256,0.000194861294774191,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+22,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00287955555555556,0.000472516612279615,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+22,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000590555555555554,0.000199169794204609,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+22,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",0.00107283950617285,0.00029265257016867,FALSE,NA,"cov_lev","tier1",FALSE
+22,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00011666666666666,0.000633731765119105,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+22,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.0013840909090909,0.000618486219326529,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+22,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00130378787878788,0.0007608835184372,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+22,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.015675,0.000440459302302637,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+22,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0188875,0.000458962089663999,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+22,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.00196212121212122,0.000521765279842657,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+22,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00139090909090909,0.000424566921081175,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+22,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","PASS",-0.00530277777777778,0.000760993803289947,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+22,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00175,0.000671219202205481,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+22,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.00036912568306011,5.65366391816957e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+22,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.014125,0.00177235807350081,TRUE,NA,"m5","reported",FALSE
+22,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.0185,0.00201439542908626,TRUE,NA,"m5s","tier1",TRUE
+22,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.014975,0.00177308800695341,TRUE,NA,"m6","tier1",TRUE
+22,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.000104285463047258,4.04454606491429e-05,FALSE,NA,"rcov","tier1",FALSE
+23,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.00134605149552883,0.000187743843124463,FALSE,NA,"cov","tier1",FALSE
+23,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.00185968137254903,0.00035521929915348,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+23,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000765555555555556,0.000362972089167658,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+23,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","PASS",0.000948179271708681,0.000418445188908479,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+23,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01001,0.000528912319015194,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+23,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.019065,0.000462138219224879,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+23,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00046878787878788,0.000333468964058937,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+23,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000480642954856366,0.000263079755407521,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+23,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0103692222222222,0.00105518557890586,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+23,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",-0.00138888888888889,0.000358988953937233,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+23,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","UNRESOLVED",0.0119990740740741,0.000906277102867922,TRUE,NA,"cov_lev","tier1",TRUE
+23,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00512500000000002,0.00123983200851188,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+23,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.00622500000000001,0.00135878227533777,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+23,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0359636363636364,0.00181523129969231,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+23,"M3 coverage, level rows of PastBeh_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0218125,0.000304869143606923,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+23,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0207,0.000419065123685386,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+23,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000463636363636363,0.000757244209466203,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+23,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.000320454545454551,0.000764282161150624,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+23,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00476944444444444,0.00202136779144951,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+23,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",0.0128659090909091,0.00178457170838217,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+23,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00224193989071038,0.000264058815346469,FALSE,NA,"cov_oth9","tier1",FALSE
+23,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.016,0.00203703153815477,TRUE,NA,"m5","reported",FALSE
+23,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.0198,0.00240493629707001,TRUE,NA,"m5s","tier1",TRUE
+23,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.011525,0.00170323277458547,FALSE,NA,"m6","tier1",FALSE
+23,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.00167988082429861,0.000232218797471619,FALSE,NA,"rcov","tier1",FALSE
+24,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00235833179155104,0.000295998264805637,FALSE,NA,"cov","tier1",FALSE
+24,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-0.00437303921568628,0.000753922131597886,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+24,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.0025,0.000723808441486074,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+24,"M2 coverage, all scored rows of Int_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.0100677170868348,0.000969466341374461,TRUE,NA,"covlab_Int_to_Beh","screen",TRUE
+24,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01389,0.000487779812752274,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+24,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022235,0.000291243866801945,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+24,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00562484848484849,0.000744261704086783,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+24,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000567134062927495,0.000465933523360182,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+24,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0201673333333333,0.00246549536281878,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+24,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","PASS",-1.86111111111109e-05,0.000745456310988049,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+24,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0731302469135803,0.00139878878193068,TRUE,NA,"cov_lev","tier1",TRUE
+24,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.0488444444444445,0.00188326979761032,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+24,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.0618818181818182,0.0026980062101232,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+24,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.165240909090909,0.00242084980126016,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+24,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.024925,3.50430460345118e-05,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+24,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.02375,0.000210437448183517,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+24,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.00988939393939394,0.00137117045906554,TRUE,NA,"covlo_PBC_to_Beh","screen",TRUE
+24,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0250090909090909,0.00189225801413096,TRUE,NA,"covlo_PBC_to_Int","screen",TRUE
+24,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.0550916666666667,0.00318391810090844,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+24,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.109679545454545,0.00247908271960684,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+24,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00608292349726776,0.000899093296747492,FALSE,NA,"cov_oth9","tier1",FALSE
+24,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.03085,0.0026881720265305,TRUE,NA,"m5","reported",FALSE
+24,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.053825,0.00395752852613546,TRUE,NA,"m5s","tier1",TRUE
+24,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.009375,0.0016692374436299,FALSE,NA,"m6","tier1",FALSE
+24,"M7 reference forecaster coverage, rows with skill","coverage","FAIL","O","M7 reference forecaster coverage, rows with skill","PASS",0.0151175282421584,0.00060010679685433,TRUE,NA,"rcov","tier1",TRUE
+25,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000848916127042861,0.000151778874317721,FALSE,NA,"cov","tier1",FALSE
+25,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-2.79411764705939e-05,0.000292034430662294,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+25,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000168333333333339,0.000206698840425906,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+25,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000249649859943979,0.000276675915037687,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+25,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.012845,0.000513099630827951,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+25,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.02236,0.000288649602398521,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+25,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-1.06060606060571e-05,0.000327821784071677,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+25,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000835875512995901,0.000226807863283199,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+25,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00358944444444445,0.000441362174641241,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+25,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00074666666666667,0.000180936929185828,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+25,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00283055555555556,0.000433696053689383,FALSE,NA,"cov_lev","tier1",FALSE
+25,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.000263888888888879,0.000718615500231885,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+25,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00194772727272727,0.000564806121034971,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+25,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00564015151515152,0.000932204170861108,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+25,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.02395,0.000184479438736633,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+25,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0236125,0.000277222347402762,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+25,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000434090909090915,0.000495320607240283,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+25,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00254318181818181,0.000436973001078154,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+25,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00441944444444444,0.00100801196325214,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+25,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00247045454545454,0.000569275580407919,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+25,"M4 coverage, other rows of level labels","coverage","UNRESOLVED","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00051857923497268,5.93044369140086e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+25,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.01515,0.00179085827659091,TRUE,NA,"m5","reported",FALSE
+25,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.016,0.00199307847538556,TRUE,NA,"m5s","tier1",TRUE
+25,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.014375,0.00188018545941858,TRUE,NA,"m6","tier1",TRUE
+25,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.000175419494330881,5.3698075030293e-05,FALSE,NA,"rcov","tier1",FALSE
+26,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000667247918593893,0.000134431747894821,FALSE,NA,"cov","tier1",FALSE
+26,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",0.000557107843137253,0.000362912609736107,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+26,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000146666666666671,0.000240926940547968,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+26,"M2 coverage, all scored rows of Int_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Int_to_Beh","PASS",-0.000361904761904767,0.000164118911718123,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+26,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.004345,0.000458070977142738,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+26,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01702,0.000518548418483326,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+26,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.00160560606060606,0.000331017850181761,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+26,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",3.17373461012285e-05,0.000219080958409945,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+26,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-1.25555555555595e-05,0.000273499542167313,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+26,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",0.00014888888888889,0.000174380738544452,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+26,"M3 coverage, level rows","coverage","PASS","O","M3' coverage, overall rows of level reviews","PASS",-0.000298765432098764,0.000204544396544576,FALSE,NA,"cov_lev","tier1",FALSE
+26,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.000291666666666658,0.000507389062955905,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+26,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.00138636363636363,0.000427176855198574,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+26,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",-0.00306060606060606,0.000528918770230346,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+26,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0110125,0.000419416283475286,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+26,"M3 coverage, level rows of PastBeh_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.01735,0.000515049882933245,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+26,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000828030303030311,0.000468600129971615,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+26,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00198181818181818,0.000396119932958982,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+26,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00202777777777777,0.000577615485302802,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+26,"M3 coverage, level rows of SN_to_Int","coverage","PASS","O","M3' coverage, overall rows of SN_to_Int","PASS",-0.00258636363636363,0.000493567051914592,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+26,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",0.000108879781420764,1.92171381282144e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+26,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.015225,0.00205003293882105,TRUE,NA,"m5","reported",FALSE
+26,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.015475,0.00200927419456497,TRUE,NA,"m5s","tier1",TRUE
+26,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.0149,0.00198137052207018,TRUE,NA,"m6","tier1",TRUE
+26,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",1.79761855499461e-05,3.58264334571127e-05,FALSE,NA,"rcov","tier1",FALSE
+26,"K1 coverage_narrow","K1","UNRESOLVED","O","K1 coverage_narrow","UNRESOLVED",0.00275,0.00159291379925572,FALSE,NA,"k1_coverage_narrow","screen",FALSE
+26,"K1 coverage_wide","K1","FAIL","O","K1 coverage_wide","UNRESOLVED",0.024125,0.00350151394033665,TRUE,NA,"k1_coverage_wide","screen",TRUE
+26,"K1 ref_coverage_narrow","K1","FAIL","O","K1 ref_coverage_narrow","FAIL",0.108,0.00854113605003021,TRUE,NA,"k1_ref_coverage_narrow","screen",TRUE
+26,"K1 ref_coverage_wide","K1","FAIL","O","K1 ref_coverage_wide","UNRESOLVED",0.04025,0.00517225274831599,TRUE,NA,"k1_ref_coverage_wide","screen",TRUE
+26,"K2 tau_dl_outside_ci (level labels)","K2",NA,"O","K2 tau_dl_outside_ci (level labels)",NA,0.113,0.0117407078622001,TRUE,FALSE,"tau_dl_outside_ci_lev9","reported",FALSE
+26,"K2 tau_estimator_ratio (level labels)","K2",NA,"O","K2 tau_estimator_ratio (level labels)",NA,-0.0715,0.00830866533192847,FALSE,TRUE,"tau_estimator_ratio_lev9","reported",FALSE
+26,"K2 tau_influential_row (level labels)","K2",NA,"O","K2 tau_influential_row (level labels)",NA,0.4,0.013128663642779,TRUE,FALSE,"tau_influential_row_lev9","reported",FALSE
+26,"K3 tails_commitment","K3",NA,"O","K3 tails_commitment",NA,0.0195,0.00644643565571833,TRUE,FALSE,"tails_commitment_any","reported",FALSE
+26,"K3 tails_reference","K3",NA,"O","K3 tails_reference",NA,0.0275,0.00870907514893222,TRUE,FALSE,"tails_reference_any","reported",FALSE
+26,"K3 scale_bounds","K3",NA,"O","K3 scale_bounds",NA,-0.002,0.00099243368701167,FALSE,FALSE,"scale_bounds_any","reported",FALSE
+27,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.000789185938945423,0.000143352276496116,FALSE,NA,"cov","tier1",FALSE
+27,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",-8.61519607843153e-05,0.000386468576096282,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+27,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00031888888888889,0.000218328264816577,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+27,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000497549019607848,0.000211695300882607,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+27,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.00661500000000001,0.000463961394815773,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+27,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01798,0.000484013787751618,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+27,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000974545454545455,0.000256390418355105,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+27,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000286764705882355,0.000196944285189517,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+27,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00214622222222223,0.000375846918321195,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+27,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000627222222222221,0.000188818092785849,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+27,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00144598765432099,0.000319532545072827,FALSE,NA,"cov_lev","tier1",FALSE
+27,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","PASS",-0.00013888888888888,0.000605473078458089,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+27,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.000954545454545448,0.000539963990782565,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+27,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0026469696969697,0.000679740595557911,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+27,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0158125,0.000432627207016916,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+27,"M3 coverage, level rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.01935,0.000446665479135401,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+27,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",-0.000181818181818181,0.000469614684039283,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+27,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00119318181818181,0.000432210966800071,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+27,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00341388888888888,0.000888717856766025,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+27,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","PASS",-9.31818181818128e-05,0.000660401396395137,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+27,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","PASS",-0.00045601092896175,6.23074948045434e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+27,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.012675,0.00194648165394533,TRUE,NA,"m5","reported",FALSE
+27,"M5s skill interval misses shadow target","M5s","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.01455,0.00205947680822535,FALSE,NA,"m5s","tier1",FALSE
+27,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.013075,0.00191058855280001,FALSE,NA,"m6","tier1",FALSE
+27,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",8.2626417280478e-05,4.11735001897296e-05,FALSE,NA,"rcov","tier1",FALSE
+28,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00165967005858773,0.000208234090514182,FALSE,NA,"cov","tier1",FALSE
+28,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.00153909313725491,0.000375505411994702,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+28,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00124138888888889,0.000328292094174286,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+28,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","PASS",0.0012047619047619,0.000422128920659568,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+28,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01071,0.000517997206100225,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+28,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.02055,0.000379350807532922,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+28,"M2 coverage, all scored rows of PBC_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of PBC_to_Beh","FAIL",-0.000663181818181818,0.000374124988124812,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+28,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000905950752393986,0.000300834726927662,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+28,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0100573333333333,0.00096153264652682,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+28,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00161833333333334,0.000362479114321605,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+28,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","UNRESOLVED",0.0125848765432099,0.000960085395786767,TRUE,NA,"cov_lev","tier1",TRUE
+28,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.00433333333333335,0.00117716817868171,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+28,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.00567045454545456,0.00128115454400052,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+28,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.0377356060606061,0.00177407518769482,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+28,"M3 coverage, level rows of PastBeh_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0216375,0.000319781990357156,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+28,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.022075,0.000362375433457995,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+28,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","FAIL",0.000968939393939389,0.000632878833813293,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+28,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0019659090909091,0.00090967853039174,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+28,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.000219444444444452,0.00185483013692319,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+28,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","PASS",0.0117386363636364,0.00168270826242477,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+28,"M4 coverage, other rows of level labels","coverage","UNRESOLVED","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00247677595628415,0.000263664332288785,FALSE,NA,"cov_oth9","tier1",FALSE
+28,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.0187,0.00196778067985741,TRUE,NA,"m5","reported",FALSE
+28,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.0217,0.00217033448085634,TRUE,NA,"m5s","tier1",TRUE
+28,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.014,0.00171638570825368,TRUE,NA,"m6","tier1",TRUE
+28,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.00149030352561451,0.000214132181980677,FALSE,NA,"rcov","tier1",FALSE
+29,"M1 coverage, all scored rows","coverage","UNRESOLVED","O","M1 coverage, all scored rows","PASS",0.00257535306814678,0.000301720217200419,FALSE,NA,"cov","tier1",FALSE
+29,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of Att_to_Beh","PASS",-0.00442769607843137,0.000663385298624876,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+29,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00256333333333334,0.000812401648807441,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+29,"M2 coverage, all scored rows of Int_to_Beh","coverage","FAIL","O","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",0.00856435574229693,0.000938538149949062,TRUE,NA,"covlab_Int_to_Beh","screen",TRUE
+29,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.014065,0.000514858496440317,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+29,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022505,0.000277913755104676,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+29,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",-0.00401272727272728,0.000651744317850504,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+29,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000407181942544461,0.000498503763240675,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+29,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.0186648888888889,0.00223728038510116,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+29,"M2 coverage, all scored rows of SN_to_Int","coverage","FAIL","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",0.00121222222222222,0.000773197284380408,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+29,"M3 coverage, level rows","coverage","FAIL","O","M3' coverage, overall rows of level reviews","PASS",0.0742802469135803,0.00117622132032534,TRUE,NA,"cov_lev","tier1",TRUE
+29,"M3 coverage, level rows of Att_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Beh","PASS",0.043525,0.00208972534209579,TRUE,NA,"covlo_Att_to_Beh","screen",TRUE
+29,"M3 coverage, level rows of Att_to_Int","coverage","FAIL","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",0.0600727272727273,0.0028642244532351,TRUE,NA,"covlo_Att_to_Int","screen",TRUE
+29,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.160837121212121,0.00227356665315386,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+29,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.02485,6.78084799250716e-05,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+29,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.0238125,0.000197294435352612,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+29,"M3 coverage, level rows of PBC_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.013625,0.0015460071722132,TRUE,NA,"covlo_PBC_to_Beh","screen",TRUE
+29,"M3 coverage, level rows of PBC_to_Int","coverage","FAIL","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",0.0268704545454546,0.00202398297829616,TRUE,NA,"covlo_PBC_to_Int","screen",TRUE
+29,"M3 coverage, level rows of SN_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",0.053,0.00313615092833961,TRUE,NA,"covlo_SN_to_Beh","screen",TRUE
+29,"M3 coverage, level rows of SN_to_Int","coverage","FAIL","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",0.114211363636364,0.0023221834108523,TRUE,NA,"covlo_SN_to_Int","screen",TRUE
+29,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00530437158469946,0.000816312485787402,FALSE,NA,"cov_oth9","tier1",FALSE
+29,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.03535,0.00280512587164621,TRUE,NA,"m5","reported",FALSE
+29,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.050925,0.00377526289476946,TRUE,NA,"m5s","tier1",TRUE
+29,"M6 skill interval misses own expectation","M6","UNRESOLVED","O","M6 skill interval misses own expectation","PASS",0.0108,0.00162982565272837,FALSE,NA,"m6","tier1",FALSE
+29,"M7 reference forecaster coverage, rows with skill","coverage","FAIL","O","M7 reference forecaster coverage, rows with skill","PASS",0.0141628744930895,0.000547663603296989,TRUE,NA,"rcov","tier1",TRUE
+30,"M1 coverage, all scored rows","coverage","PASS","O","M1 coverage, all scored rows","PASS",0.00106121492445267,0.00015286870012032,FALSE,NA,"cov","tier1",FALSE
+30,"M2 coverage, all scored rows of Att_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Beh","UNRESOLVED",0.000554656862745092,0.000347904545737739,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+30,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000392499999999998,0.00023254068841676,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+30,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of Int_to_Beh","PASS",0.00029397759103641,0.000270397778768779,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+30,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.01293,0.00047056632191072,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+30,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","PASS","O","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.022465,0.000284338030481133,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+30,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Beh","UNRESOLVED",0.000501515151515152,0.000339183117073816,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+30,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.000416176470588239,0.000221629195710634,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+30,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00371100000000001,0.00041728009183506,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+30,"M2 coverage, all scored rows of SN_to_Int","coverage","UNRESOLVED","O","M2 coverage, all scored rows of SN_to_Int","UNRESOLVED",-0.000566111111111113,0.000235735945250442,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+30,"M3 coverage, level rows","coverage","UNRESOLVED","O","M3' coverage, overall rows of level reviews","PASS",0.00403055555555556,0.000514516689891567,FALSE,NA,"cov_lev","tier1",FALSE
+30,"M3 coverage, level rows of Att_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Beh","UNRESOLVED",-1.9444444444438e-05,0.000757363274729376,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+30,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of Att_to_Int","UNRESOLVED",-0.0014,0.000519365818114225,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+30,"M3 coverage, level rows of Int_to_Beh","coverage","FAIL","O","M3' coverage, overall rows of Int_to_Beh","UNRESOLVED",0.00706439393939394,0.00101891873167228,TRUE,NA,"covlo_Int_to_Beh","screen",TRUE
+30,"M3 coverage, level rows of PastBeh_to_Beh","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Beh","FAIL",-0.0244375,0.000124606793615258,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+30,"M3 coverage, level rows of PastBeh_to_Int","coverage","PASS","O","M3' coverage, overall rows of PastBeh_to_Int","FAIL",-0.02375,0.000205147330315748,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+30,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Beh","UNRESOLVED",0.00109318181818181,0.000577993180691006,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+30,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of PBC_to_Int","UNRESOLVED",-0.00136136363636363,0.000422641147889709,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+30,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Beh","UNRESOLVED",-0.00291111111111111,0.0011068682251382,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+30,"M3 coverage, level rows of SN_to_Int","coverage","UNRESOLVED","O","M3' coverage, overall rows of SN_to_Int","UNRESOLVED",-0.00120909090909091,0.000622461537937262,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+30,"M4 coverage, other rows of level labels","coverage","PASS","O","M4 coverage, other rows of level labels","UNRESOLVED",-0.00053825136612022,6.82395260918681e-05,FALSE,NA,"cov_oth9","tier1",FALSE
+30,"M5 skill interval misses overall-only target","M5","FAIL","O","M6 skill interval misses own expectation","PASS",0.013025,0.00182076848180146,TRUE,NA,"m5","reported",FALSE
+30,"M5s skill interval misses shadow target","M5s","FAIL","O","M6 skill interval misses own expectation","PASS",0.014825,0.00189364763932194,TRUE,NA,"m5s","tier1",TRUE
+30,"M6 skill interval misses own expectation","M6","FAIL","O","M6 skill interval misses own expectation","PASS",0.01295,0.00177085207892335,TRUE,NA,"m6","tier1",TRUE
+30,"M7 reference forecaster coverage, rows with skill","coverage","PASS","O","M7 reference forecaster coverage, rows with skill","PASS",0.000405015828022844,9.85137003509576e-05,FALSE,NA,"rcov","tier1",FALSE
+31,"M1 coverage, all scored rows","coverage","PASS","A","M1 coverage, all scored rows","PASS",0.000222809617918314,9.27357752644245e-05,FALSE,NA,"cov","tier1",FALSE
+31,"M2 coverage, all scored rows of Att_to_Beh","coverage","PASS","A","M2 coverage, all scored rows of Att_to_Beh","PASS",0.000533750000000007,0.000383381168042682,FALSE,NA,"covlab_Att_to_Beh","screen",FALSE
+31,"M2 coverage, all scored rows of Att_to_Int","coverage","UNRESOLVED","A","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.000788398692810462,0.000155291347432827,FALSE,NA,"covlab_Att_to_Int","screen",FALSE
+31,"M2 coverage, all scored rows of Int_to_Beh","coverage","UNRESOLVED","A","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.000575230414746544,0.000130064353407409,FALSE,NA,"covlab_Int_to_Beh","screen",FALSE
+31,"M2 coverage, all scored rows of PastBeh_to_Beh","coverage","FAIL","A","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.015555,0.000408065512279043,FALSE,NA,"covlab_PastBeh_to_Beh","screen",FALSE
+31,"M2 coverage, all scored rows of PastBeh_to_Int","coverage","FAIL","A","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.014695,0.00057271273285292,FALSE,NA,"covlab_PastBeh_to_Int","screen",FALSE
+31,"M2 coverage, all scored rows of PBC_to_Beh","coverage","UNRESOLVED","A","M2 coverage, all scored rows of PBC_to_Beh","FAIL",-0.00454263157894738,0.000532851069646321,FALSE,NA,"covlab_PBC_to_Beh","screen",FALSE
+31,"M2 coverage, all scored rows of PBC_to_Int","coverage","UNRESOLVED","A","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.00116231831395349,0.000215465297276106,FALSE,NA,"covlab_PBC_to_Int","screen",FALSE
+31,"M2 coverage, all scored rows of SN_to_Beh","coverage","UNRESOLVED","A","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00352500000000001,0.000490123657609734,FALSE,NA,"covlab_SN_to_Beh","screen",FALSE
+31,"M2 coverage, all scored rows of SN_to_Int","coverage","PASS","A","M2 coverage, all scored rows of SN_to_Int","PASS",-0.000560751633986929,0.000117915974298666,FALSE,NA,"covlab_SN_to_Int","screen",FALSE
+31,"M3 coverage, level rows","coverage","PASS","A","M4 coverage, other rows of level labels","PASS",-0.00238028739121635,0.0004737904863569,FALSE,NA,"cov_lev","tier1",FALSE
+31,"M3 coverage, level rows of Att_to_Beh","coverage","PASS","A","M2 coverage, all scored rows of Att_to_Beh","PASS",0.00181777777777778,0.000540852931412696,FALSE,NA,"covlo_Att_to_Beh","screen",FALSE
+31,"M3 coverage, level rows of Att_to_Int","coverage","UNRESOLVED","A","M2 coverage, all scored rows of Att_to_Int","UNRESOLVED",-0.00161390374331552,0.00043692654168927,FALSE,NA,"covlo_Att_to_Int","screen",FALSE
+31,"M3 coverage, level rows of Int_to_Beh","coverage","UNRESOLVED","A","M2 coverage, all scored rows of Int_to_Beh","UNRESOLVED",-0.00110769794721408,0.000489200719273025,FALSE,NA,"covlo_Int_to_Beh","screen",FALSE
+31,"M3 coverage, level rows of PastBeh_to_Beh","coverage","FAIL","A","M2 coverage, all scored rows of PastBeh_to_Beh","FAIL",-0.011875,0.000421527343724625,FALSE,NA,"covlo_PastBeh_to_Beh","screen",FALSE
+31,"M3 coverage, level rows of PastBeh_to_Int","coverage","FAIL","A","M2 coverage, all scored rows of PastBeh_to_Int","FAIL",-0.01515,0.000561718468799946,FALSE,NA,"covlo_PastBeh_to_Int","screen",FALSE
+31,"M3 coverage, level rows of PBC_to_Beh","coverage","UNRESOLVED","A","M2 coverage, all scored rows of PBC_to_Beh","FAIL",-0.00294126794258374,0.000632351087474144,FALSE,NA,"covlo_PBC_to_Beh","screen",FALSE
+31,"M3 coverage, level rows of PBC_to_Int","coverage","UNRESOLVED","A","M2 coverage, all scored rows of PBC_to_Int","UNRESOLVED",-0.00292315340909091,0.000603204433181224,FALSE,NA,"covlo_PBC_to_Int","screen",FALSE
+31,"M3 coverage, level rows of SN_to_Beh","coverage","UNRESOLVED","A","M2 coverage, all scored rows of SN_to_Beh","UNRESOLVED",-0.00653888888888889,0.000905986924888057,FALSE,NA,"covlo_SN_to_Beh","screen",FALSE
+31,"M3 coverage, level rows of SN_to_Int","coverage","PASS","A","M2 coverage, all scored rows of SN_to_Int","PASS",-0.00233489304812835,0.00043837517299047,FALSE,NA,"covlo_SN_to_Int","screen",FALSE
+31,"M4 coverage, other rows of level labels","coverage","PASS","A","M4 coverage, other rows of level labels","PASS",-0.000834289617486339,0.000108492762781109,FALSE,NA,"cov_oth9","tier1",FALSE
+31,"M6 skill interval misses own expectation","M6","PASS","A","M6 skill interval misses own expectation","PASS",0.001675,0.000813112930773429,FALSE,NA,"m6","tier1",FALSE
+31,"M7 reference forecaster coverage, rows with skill","coverage","PASS","A","M7 reference forecaster coverage, rows with skill","PASS",0,0,FALSE,NA,"rcov","tier1",FALSE

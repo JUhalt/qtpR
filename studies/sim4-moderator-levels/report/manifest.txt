@@ -1,0 +1,11 @@
+started 2026-12-19 22:29:08 mode=full seedset=1 base=220000000 cores=12 cells=all
+run_md5=0f714a170c7a96188f8e6158687a976a
+verdict_md5=5ac611cb21cf6f6c23711b2bf02bfe55
+protocol_md5=64e890deceb901c497b2d19b39679522
+crosscheck_md5=e7fa2a6ba3240e34e0575ad1e5c20e41
+fingerprint=991db59c51722e556e7da77843cc4a8e
+tpb_md5=5862b108056e5f70d1bdf864b62d001f
+levels_md5=c3d70b799e5132697767898618130dbe
+commit=ca5280fe2920adee7a507129d36f02b8cc1bda71
+r_version=R version 4.6.2 (2026-10-29 ucrt)
+ended 2026-12-20 07:26:20 elapsed 32232 s
