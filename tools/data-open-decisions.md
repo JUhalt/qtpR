@@ -2,7 +2,9 @@
 
 *This page lists, in one place, every point about the sheet's values, labels, rows, flags and rules that is not decided. The detail and the evidence for each entry are on the pages of the three issues: `tools/data-design-22.md`, `tools/data-corrections-16.md` and `tools/data-labels-21.md`. The figures were recomputed on the 501-row sheet and checked by three independent checks (the figures of issue 22; the figures of issues 16 and 21 and the combined effects; completeness and fidelity).*
 
-Nothing on this list is decided. The sheet `inst/extdata/tpb.csv` was not changed (md5 5862b108056e5f70d1bdf864b62d001f), and every decision column of every draft is empty. All figures were computed on copies outside the repository.
+As the list was put to the maintainer, nothing on it was decided. The sheet `inst/extdata/tpb.csv` was not changed (md5 5862b108056e5f70d1bdf864b62d001f), and every decision column of every draft is empty. All figures were computed on copies outside the repository.
+
+*Updated 2026-12-19: Part 1 decided and applied.* The maintainer accepted the twelve recommendations of Part 1 (the question and the answer are quoted at the head of Part 1). They are recorded as each entry's line "Decided and applied 2026-12-19" says; no value, label or row of the sheet changed, and no score changed (the sheet's md5 is still 5862b108056e5f70d1bdf864b62d001f). The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move of row 476) are now marked `reject`; every other decision column of every draft is still empty. **Counts.** Decided: the 12 entries of Part 1. Not decided: the 13 entries of Part 2 and the 26 entries of Part 3, 39 in all. Part 3 holds the 17 entries that were put to the maintainer and 9 added on 2026-12-19: the parts of Part 1 entries that stay open (TM-P, 16-Q13-F, 16-360-W, 16-MAN-PB, 16-Q11-P, 22-2-P, 21-476-S, 22-4X-N) and the implementation choices of the decision (P1-MC). Parts 2 and 3 are otherwise unchanged.
 
 ## Terms
 
@@ -24,7 +26,10 @@ Nothing on this list is decided. The sheet `inst/extdata/tpb.csv` was not change
 
 ## Part 1. Definite, with a warranted recommendation
 
+*Decided and applied 2026-12-19.* On 2026-12-19 the maintainer was shown this list and asked: "Do you accept the twelve Part 1 recommendations, and want me to merge pull request 28 into main once its CI checks pass?" The answer was: "Yes". Pull request 28 was merged (merge commit 1cdb8d3) after all seven CI checks had passed. All twelve recommendations below are accepted, as they were put (each entry's "Recommendation"), and recorded as each entry's line "Decided and applied 2026-12-19" says. No value, label or row of the sheet changed, and no score changed: 501; 345; 35; −.023070 (.003156); .959420; 23.079815. Where an entry says that a part stays open, that part is not decided: it is an entry of Part 3 (added on 2026-12-19) or a line marked "Stays open". The rest of each entry is the text that was put to the maintainer. The decision log is `tools/decisions-v0.1.0.md`.
+
 ### 21-476. Row 476 (Widman et al., 2025): keep under SN_to_Beh, or move to DescNorm_to_Beh?
+- **Decided and applied 2026-12-19:** keep under `SN_to_Beh`, and record a flag. The flag is in the `proposal` column of `data-raw/tpb-label-audit-21.csv` (row 476), and its `verdict` records the decision. The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move) are marked `reject`, with a sentence in their `reason`; the file stays outside the rebuild. **Stays open:** Widman et al.'s per-study norm measures (Supplement 1), which no one has read, could reopen it (Part 3, 21-476-S). Whether L4 of the issue-19 page had already settled the row, which this entry leaves open, is not decided.
 - **Options and effects.**
   - Keep under `SN_to_Beh` (no flag is recorded for it: the audit record says only that the label is unchanged): the sheet; row 476 at z +1.39 against Hausenblas et al. (1997), .0896.
   - Move (`data-raw/tpb-corrections-8-draft.csv`, group A, R8-A001 to A005; preview accepts it): 501; 345; 35; −.023023 (.003156); .959420; 23.077063; 476: +1.39 to −0.81 against Sheeran et al. (1999), .37 (row 363). No other row moves by more than .25.
@@ -34,6 +39,8 @@ Nothing on this list is decided. The sheet `inst/extdata/tpb.csv` was not change
 - **Changed by the 501-row sheet.** z before the move +1.39 (was +1.34); the draft line is new.
 
 ### TM. Topa & Moriano (2010), rows 438, 439, 443 and 445 (negative PBC correlations; includes the polarity of row 445): keep as stored with the flag, reverse, or set apart?
+- **Decided and applied 2026-12-19:** keep every value as stored, with the flag; reverse nothing; set nothing apart. The flag of item 5 stays as it was and is not repeated; the decision is recorded after it in the `proposal` column of `data-raw/tpb-design-audit-22.csv` (item 6, rows 438, 439, 443 and 445) and in the `verdict` of row 445 in `data-raw/tpb-label-audit-21.csv`. **Stays open:** how PBC was scored in the pooled primary studies, whose items would be the warrant for reversing or setting apart (Part 3, TM-P).
+
 One fact settles the issue-21 question on row 445, the issue-22 question on the four flagged rows and the Topa part of issue-22 item 6: how PBC was scored in the pooled studies.
 - **Options and effects.**
   - Keep as stored, flagged (flag applied 2026-12-19): no effect on scores; row 445 at z −1.15 against Albarracín et al. (2001), .2691.
@@ -48,6 +55,7 @@ One fact settles the issue-21 question on row 445, the issue-22 question on the 
 - **Changed by the 501-row sheet.** The `SN_to_PBC` benchmark is Albarracín .2691 (was Rivis .09); row 445 has z −1.15 (was −0.59). Row 445 still roughly halves the z of all eleven other scored `SN_to_PBC` rows (with it set apart their z is 1.7 to 2.1 times as large); the change exceeds .25 for six of them (eight on the 494-row sheet), because the other five have z near zero. Setting the four rows apart or reversing them now raises CRPS skill (−.0223, −.0229 against −.0231); on the 494-row sheet it lowered it. Coverage of the set-apart line .921 (was .919).
 
 ### 16-Q13. Topa & Moriano: Q degrees of freedom not k − 1 for two relations; Figure 2 may print PBC–SN as −.14 against −.13 in Table 1
+- **Decided and applied 2026-12-19:** recorded as notes, no value change, in the `note` column of `data-raw/tpb-reextraction-2026-12-18.csv`: both notes on row 445, the note on the degrees of freedom also on rows 436 to 444. **Stays open:** whether a value should change once Figure 2 is read, and which two relations have the odd degrees of freedom (Part 3, 16-Q13-F).
 - **Options and effects.** Record as notes: no effect on scores.
 - **Recommendation.** Record as notes, no value change. Warrant: the discrepancies are passages the issue-16 page records; no warrant for a value change (a check reading Figure 2 would give one).
 - **Depends on.** TM.
@@ -55,6 +63,7 @@ One fact settles the issue-21 question on row 445, the issue-22 question on the 
 - **Changed by the 501-row sheet.** Nothing.
 
 ### 22-6F. Sign flags on Cooke et al. (2016) rows 78, 80, 82 and McEachan et al. (2016) rows 208, 214
+- **Decided and applied 2026-12-19:** keep every value, reverse nothing, flag the five rows. The flags are in the `proposal` column of `data-raw/tpb-design-audit-22.csv` (item 6, rows 78, 80, 82, 208 and 214); the two McEachan flags give the footnote-c values. **Stays open** (not part of the recommendation): storing McEachan's footnote-c values instead, and 16-Q14 (Part 3), on which the SE of the `PC_to_Int` benchmark rests.
 - **Options and effects.**
   - Keep values, flag the rows (not yet applied): no effect on scores.
   - Cooke 78 and 82 set apart: 501; 343; 35; −.0232 (.0032); .959; 23.21; 214: −0.28 to −1.00.
@@ -67,6 +76,7 @@ One fact settles the issue-21 question on row 445, the issue-22 question on the 
 - **Changed by the 501-row sheet.** Figures only.
 
 ### 22-6R. Write the direction rule down as a rule of the sheet
+- **Decided and applied 2026-12-19:** stated as a rule of the sheet in README.md ("Status and validation", the Data paragraph), in the "Bundled data" part of `?qtpR` (`R/qtpR-package.R`, `man/qtpR-package.Rd`) and in `data-raw/README.md` ("Rules of the TPB sheet stated on 2026-12-19"), in the wording of group G and of the issue-22 page, each with one sentence on what it means in practice. Nothing of this entry stays open.
 - **Options and effects.** State it in the README or the decision log, or leave it in `tools/data-corrections-2.md` group G: no effect on scores either way.
 - **Recommendation.** State it. Group G (accepted 2026-12-11) already states the rule as "positive means more of the predictor goes with more of the behavior", and applied it by reversing signs only where the paper states that its coding runs the other way; the issue-22 page's wording ("a sign is reversed only where the paper states that its coding runs the other way") is that application, supported by `tools/data-corrections-8.md`. Warrant: those two decided records; writing them down changes no value.
 - **Depends on.** Nothing.
@@ -74,6 +84,7 @@ One fact settles the issue-21 question on row 445, the issue-22 question on the 
 - **Changed by the 501-row sheet.** Nothing.
 
 ### 22-2. Tang & Li (2025) _to_Int rows 424–426 and 428–435: keep the flag, or set them apart as pooled outcomes?
+- **Decided and applied 2026-12-19:** keep the flag; do not set apart. The flag of item 5 stays as it was and is not repeated; the decision is recorded after it in the `proposal` column of `data-raw/tpb-design-audit-22.csv` (item 2, the eleven rows). **Stays open:** the authors' per-study data would settle it (Part 3, 22-2-P). 22-J, which this entry was to be decided with, is in Part 2 and is not decided.
 - **Options and effects.**
   - Flag only (applied): no effect on scores.
   - All eleven set apart: 501; 340; 35; −.0228 (.0032); .962; 22.92; 424, 425, 426, 428 and 429 leave; no other row moves by more than .15.
@@ -84,6 +95,8 @@ One fact settles the issue-21 question on row 445, the issue-22 question on the 
 - **Changed by the 501-row sheet.** Figures only.
 
 ### 22-V. Value flags of issue 21: rows 354, 245–249, 235–244, 236–237, 136 and 138
+- **Decided and applied 2026-12-19:** no correction; the flags and notes are in the `proposal` column of `data-raw/tpb-design-audit-22.csv` (value flags: rows 354; 246, for Notani's rows 245 to 249; 235 to 244, with the flag of a possibly repeated line on 236 and 237; 136; 138), and the line of row 354 in `data-raw/tpb-label-audit-21.csv` records the decision. **Stays open:** which of the two repeated Nguyen lines is right, and the scale of rows 235 to 244, which the paper does not name; the pages name no reading that would settle either.
+
 The values of rows 354 (round 2 group I) and 245–249 (group D) were decided in round 2; only the notes and flags are open.
 - **Options and effects.**
   - No value change; flag 236 and 237 (one printed line repeated); note that the scale of 235–244 is inferred; note the two intervals of row 136 and the total of row 138: no effect on scores.
@@ -96,6 +109,7 @@ The values of rows 354 (round 2 group I) and 245–249 (group D) were decided in
 - **Changed by the 501-row sheet.** Row 237 z +0.55 (was +0.99).
 
 ### 16-360. Sheeran (2002) row 360: keep as a documented exception to the uncorrected-r convention (includes the question-18 observation that its caveat may rest on a mismatched Kim & Hunter input line)
+- **Decided and applied 2026-12-19:** kept as a documented exception, with its caveat; recorded in the `note` of row 360 in `data-raw/tpb-reextraction-2026-12-18.csv`. **Stays open:** whether the caveat's wording is right (it may rest on a mismatched Kim & Hunter input line); the version of record of Sheeran (2002), Table 1, would settle it (Part 3, 16-360-W).
 - **Options and effects.**
   - Keep with its caveat: no effect on scores.
   - Sensitivity, not a proposal, row 360 set apart: 501; 344; 35; −.023177 (.003185); .959302; 22.939365; 360 leaves (z +0.00); no row moves by more than .25.
@@ -105,6 +119,7 @@ The values of rows 354 (round 2 group I) and 245–249 (group D) were decided in
 - **Changed by the 501-row sheet.** Sensitivity newly computed.
 
 ### 16-MAN. Manning (2009) rows 141, 144, 145: keep as documented exceptions
+- **Decided and applied 2026-12-19:** kept as documented exceptions; recorded in the `reason` of the three Manning lines of `data-raw/tpb-reextraction-2026-12-11.csv` (rows 152, 155 and 156 of the 519-row sheet), the record of the round that set their values, because the issue-16 record has no line for Manning. **Stays open:** whether the attenuated column includes the point-biserial step (Part 3, 16-MAN-PB, with the Manning part of 21-KQ).
 - **Options and effects.**
   - Keep with caveats: no effect on scores.
   - Sensitivity, rows 141, 144, 145 set apart: 501; 342; 35; −.022867 (.003180); .959064; 22.934805; 141 (−0.63), 144 (+1.23), 145 (−0.53) leave; no row moves by more than .25.
@@ -114,6 +129,7 @@ The values of rows 354 (round 2 group I) and 245–249 (group D) were decided in
 - **Changed by the 501-row sheet.** Sensitivity newly computed.
 
 ### 16-Q11. Sandberg & Conner rows 307–308: the text gives N 1,879 where Table 2 prints 2,035
+- **Decided and applied 2026-12-19:** recorded as a note, no value change, on rows 307 and 308 in the `note` column of `data-raw/tpb-reextraction-2026-12-18.csv`. **Stays open:** whether a value should change once pp. 592 and 596 are read (Part 3, 16-Q11-P).
 - **Options and effects.** Record a note: no effect on scores.
 - **Recommendation.** Record as a note, no value change. Warrant: the passage the issue-16 page records; no warrant for a value change (a check reading pp. 592 and 596 would give one).
 - **Depends on.** Nothing.
@@ -121,6 +137,8 @@ The values of rows 354 (round 2 group I) and 245–249 (group D) were decided in
 - **Changed by the 501-row sheet.** Nothing.
 
 ### 22-4R. Issue 22, item 4: adopt the general rule that an earlier pooled correlation printed with an SE belongs in the sheet
+- **Decided and applied 2026-12-19:** stated as a general rule of the sheet, in the same three places as 22-6R, with one sentence on what it means in practice; it applies to later sweeps of the sources as well. Which further estimates it adds is a matter for those sweeps.
+
 The page asks for one rule: a pooled correlation over a review's main set, printed with an SE under the conventions and earlier than a label's present benchmark, belongs in the sheet. The decision of 2026-12-19 added the seven rows of groups C, D and E "under the sheet's existing rule" but did not adopt the rule for later sweeps.
 - **Options and effects.** State the rule, or leave it unstated: no effect on scores (the seven rows it would have added are rows 495 to 501).
 - **Recommendation.** State it. Warrant: the benchmark rule (README, "Quick start", and the README line on the benchmark rule; `tools/decisions-v0.1.0.md`, 2026-12-18), which the decision of 2026-12-19 applied to the seven rows.
@@ -129,6 +147,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
 - **Changed by the 501-row sheet.** Nothing.
 
 ### 22-4X. Issue 22, item 4: leave out Notani (1998), Godin & Kok (1996) and Ouellette & Wood (1998) Table 1 as benchmarks
+- **Decided and applied 2026-12-19:** left out as benchmarks (no usable SE); recorded in `data-raw/README.md` ("Rules of the TPB sheet stated on 2026-12-19") and README.md, and in the `proposal` column of the item-4 lines of `data-raw/tpb-design-audit-22.csv` (the five Notani cells, Godin & Kok's attitude–PBC cell and the fifteen Ouellette & Wood Table 1 cells). **Stays open:** a summed N from the study tables, which no one has read, could change it (Part 3, 22-4X-N). 22-OW, and whether the Ouellette & Wood Table 1 rows replace moderator levels (22-I, 22-1), are not decided.
 - **Options and effects.**
   - Leave them out: no effect on scores.
   - Sensitivity, all five Notani cells with the median-n proxy SE of the intention-behavior file: 506; 350; 35; −.026035 (.002993); .940000; 23.128882; Notani anchors `Att_to_SN`, `Att_to_PBC` and `SN_to_PBC` ahead of Albarracín; rows 495 (+2.36), 496 (+0.23) and 497 (+0.41) enter; 24 rows move by more than .25: 42 +0.47 to +2.59; 43 +0.06 to +0.47; 108 +0.04 to +2.39; 110 +0.09 to +0.51; 121 +0.20 to +2.53; 125 +0.41 to +0.83; 235 +0.58 to +2.68; 237 +0.55 to +0.98; 284 −1.22 to +1.36; 287 −0.37 to +0.03; 294 +0.04 to +2.38; 297 −0.52 to −0.12; 319 −0.98 to +1.41; 321 −0.11 to +0.29; 322 −0.07 to +1.98; 324 −0.09 to +0.32; 419 −1.75 to +0.90; 422 +0.26 to +0.68; 444 −1.07 to +1.49; 445 −1.15 to −0.77; 465 −0.91 to +1.56; 469 +0.23 to +0.65; 492 −0.91 to +0.64; 494 +0.38 to +0.77. The two Notani behavior cells score −1.54 and +0.67.
@@ -434,11 +453,77 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 - **Earlier check.** As recorded on the issue-21 page; rows 101, 132, 226 and 232 rest on one reader's record.
 - **Changed by the 501-row sheet.** Sensitivities newly computed.
 
+### TM-P. Topa & Moriano (2010): how PBC was scored in the pooled primary studies (open part of TM; added 2026-12-19)
+- **Options and effects.** As under TM: row 445 reversed, all four reversed, or rows set apart. The decision of 2026-12-19 keeps the values as stored.
+- **Recommendation.** No recommendation; needs a reading of the PBC items of the primary studies that the paper pools, which TM names as the warrant for reversing or setting apart.
+- **Depends on.** Nothing. 16-Q13-F concerns the same row 445.
+- **Earlier check.** No paper read so far settles the scoring (TM).
+- **Changed by the 501-row sheet.** Nothing.
+
+### 16-Q13-F. Topa & Moriano: Figure 2 and the Q degrees of freedom (open part of 16-Q13; added 2026-12-19)
+- **Options and effects.** Keep −.13 as Table 1 prints it: no effect. A value read from Figure 2: not computed, because no check has read one.
+- **Recommendation.** No recommendation; needs Figure 2 read by a check, and the two relations whose Q degrees of freedom are not k − 1 named.
+- **Depends on.** TM-P.
+- **Earlier check.** None recorded.
+- **Changed by the 501-row sheet.** Nothing.
+
+### 16-360-W. Sheeran (2002) row 360: is the wording of its caveat right? (open part of 16-360; added 2026-12-19)
+- **Options and effects.** Keep the caveat as recorded on 2026-12-11, or reword it: no effect on scores either way.
+- **Recommendation.** No recommendation; needs the version of record of Sheeran (2002), Table 1, which no check has seen.
+- **Depends on.** 16-359 needs the same table.
+- **Earlier check.** The Kim & Hunter side confirmed from the text layer by the check of the issue-16 page.
+- **Changed by the 501-row sheet.** Nothing.
+
+### 16-MAN-PB. Manning (2009) rows 141, 144, 145: does the attenuated column still include the point-biserial step? (open part of 16-MAN; added 2026-12-19)
+- **Options and effects.** Keep with the caveat: no effect. For scale, the rows set apart: as under 16-MAN. A value without the step is not printed.
+- **Recommendation.** No recommendation; needs a passage of Manning (2009) saying whether the step is in the attenuated column.
+- **Depends on.** 21-KQ (rows 142 and 144, the same question); 22-G and 22-ND-M (cells of the same table).
+- **Earlier check.** Manning's tables read in the text layer only.
+- **Changed by the 501-row sheet.** Nothing.
+
+### 16-Q11-P. Sandberg & Conner (2008): N 1,879 in the text or 2,035 in Table 2? (open part of 16-Q11; added 2026-12-19)
+- **Options and effects.** Keep 2,035: no effect. With 1,879: not computed (the issue-16 page does not say which row's SE would change).
+- **Recommendation.** No recommendation; needs pp. 592 and 596 read by a check.
+- **Depends on.** Nothing.
+- **Earlier check.** None recorded.
+- **Changed by the 501-row sheet.** Nothing.
+
+### 22-2-P. Tang & Li (2025): per-study data on the outcome of the _to_Int pools (open part of 22-2; added 2026-12-19)
+- **Options and effects.** As under 22-2 (all eleven set apart; row 424 set apart). The decision of 2026-12-19 keeps the flag and sets nothing apart.
+- **Recommendation.** No recommendation; needs the authors' per-study data, which 22-2 names as what would settle it.
+- **Depends on.** 22-J (Part 2).
+- **Earlier check.** As under 22-2.
+- **Changed by the 501-row sheet.** Nothing.
+
+### 21-476-S. Widman et al. (2025) row 476: the per-study norm measures (open part of 21-476; added 2026-12-19)
+- **Options and effects.** As under 21-476. The decision of 2026-12-19 keeps the row under `SN_to_Beh` with a flag.
+- **Recommendation.** No recommendation; needs Widman et al.'s Supplement 1, which was not available to any reader.
+- **Depends on.** Nothing.
+- **Earlier check.** As under 21-476.
+- **Changed by the 501-row sheet.** Nothing.
+
+### 22-4X-N. Notani (1998), Godin & Kok (1996), Ouellette & Wood (1998) Table 1: a summed N from the study tables (open part of 22-4X; added 2026-12-19)
+- **Options and effects.** Leave them out (decided 2026-12-19): no effect. With an SE from a summed N, Notani would anchor `Att_to_SN`, `Att_to_PBC` and `SN_to_PBC` ahead of Albarracín; the nearest computed line is the proxy-SE sensitivity under 22-4X.
+- **Recommendation.** No recommendation; needs the study tables read and their N summed.
+- **Depends on.** 22-4R (stated); 22-I and 22-1 for the Ouellette & Wood rows.
+- **Earlier check.** None; the study tables were not read.
+- **Changed by the 501-row sheet.** Nothing.
+
+### P1-MC. Implementation choices of the Part 1 decision, still to be confirmed (added 2026-12-19)
+The implementer made choices where the decision of 2026-12-19 left a detail open; `tools/decisions-v0.1.0.md` lists them under that decision, "For the maintainer to confirm".
+- **Options and effects.** Confirm or change each: no effect on scores.
+- **Recommendation.** No recommendation; these are the maintainer's to confirm.
+- **Depends on.** Nothing.
+- **Earlier check.** As recorded in `tools/decisions-v0.1.0.md`.
+- **Changed by the 501-row sheet.** Nothing.
+
 ---
 
 ## Combined effects (on copies of the 501-row sheet)
 
 **(a) Every definite change with a warranted recommendation (Part 1), in list order.** Each keeps the stored values and labels and adds only flags, notes or written rules: the row-476 flag, the 22-6F sign flags, the 22-6R direction rule, the 22-V flags and notes, the 16-Q11 and 16-Q13 notes, the 22-4R rule and the 22-4X record. No score changes: 501; 345; 35; −.023070 (.003156); .959420; 23.079815; no row moves.
+
+*2026-12-19: (a) is what the maintainer accepted; the sheet's figures are unchanged, as this line says.*
 
 **(b) Every drafted change together**, applied with `tools/apply-tpb-corrections.R` on a copy, in this order: `tpb-corrections-7-draft.csv` (A, B), `tpb-corrections-5-deferred.csv` (row 336, Table 6), `tpb-corrections-8-draft.csv` (row 476, row 337 SE), then additions F to J with G's two DescNorm lines given their own anchors (22-AG): 534 rows; 366 scored; 40 labels with scored rows; CRPS skill −.023164 (.003139); coverage .964481; signed TQ 24.506004. The benchmark rule holds for all 534 rows.
 - Rows that leave the scored set: 290 (−0.39), 291 (+0.14), 292 (−0.63), 294 (+0.04), 295 (−0.54), 297 (−0.52), 305 (−1.99).
@@ -446,6 +531,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 - Rows that move by more than .25: 468: −2.27 to −1.00; 476: +1.39 to −0.81.
 - New rows: 26 of the 33 are scored (z from −1.24 to +2.16); 7 are benchmarks (515 and 516 Manning DescNorm; 517–519 Albarracín past behavior; 533–534 Bednall).
 - Without row 476 this equals the issue-22 "everything" line (−.023208, 24.508757).
+- *2026-12-19: the move of row 476 that (b) includes was not accepted (21-476: the row stays under `SN_to_Beh` with a flag), and its lines are marked `reject`; the line without row 476 is the one that still describes every undecided draft together.*
 - Reproduced cell for cell by an independent checker.
 
 **Drafts that cannot be applied together as written.** Only corrections A and additions G (22-AG). The row-336, row-337 and row-476 drafts touch rows no other draft touches and apply in any order. Changing benchmark SEs under 22-3 would make drafts A, F, G and I stale.
@@ -453,7 +539,9 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ## Order in which to decide
 
 1. Independent, warranted, no score effect: 21-476; TM with 16-Q13; 22-6F and 22-6R; 22-V; 16-360; 16-MAN (with the Manning part of 21-KQ, same tables); 16-Q11; 22-4R, then 22-4X (the second follows the rule).
+   *Decided and applied 2026-12-19: every entry of this step. 16-MAN was decided without the Manning part of 21-KQ, which stays in Part 3 with 16-MAN-PB.*
 2. 22-2 with 22-J (the same two labels).
+   *2026-12-19: 22-2 was decided (keep the flag) as part of Part 1; 22-J is not decided.*
 3. A ruling on whether rule 3 governs relabelling, then 22-A with 22-B (same subset question; both move row 468).
 4. Before any of F to J: the paper readings that bear on their anchors (16-Q19, 16-Q14, 22-358), because a change there makes the drafted anchors stale. Then the simulation on scoring every eligible later estimate, then 22-F, 22-G, 22-H, 22-ND-M and 22-ND-BD together (the page asks for all or none); 22-ND-SK after 16-Q3L. If 22-A and 22-G are both accepted, 22-AG: apply A first and regenerate G's two lines.
 5. The moderator-level simulation (22-1, with 16-LI), then 22-I.
