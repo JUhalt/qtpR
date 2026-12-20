@@ -42,7 +42,9 @@ metric).
 \item \code{"samples"}, for study-level review checkpoints (\code{\link[=qtp_samples]{qtp_samples()}}): one
 row per effect estimate of a primary sample. \code{sample_id} (an
 independent sample or cohort; several reports of one cohort share the
-ID; no \verb{;}), \code{paper_id} (the report, optional), \code{relation}, \code{year} (of
+ID; no \verb{;}), \code{paper_id} (the report, the cluster for standard errors;
+optional, but without it each sample counts as its own paper, so check
+the spelling of the column name), \code{relation}, \code{year} (of
 the sample's first report), \code{estimate} and \code{se} on one analysis scale
 per relation (Fisher z for correlations, see \code{\link[=qtp_fisher_z]{qtp_fisher_z()}}),
 \code{pooled_in} (\verb{;}-separated IDs of the reviews that pooled this sample

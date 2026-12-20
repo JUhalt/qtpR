@@ -53,9 +53,11 @@ as_numeric_column <- function(x, label) {
 #' @param data A data frame (or tibble) with one row per effect estimate.
 #' @param relation,year,effect,se,source Names of the columns holding the
 #'   relation tested, the publication year, the effect estimate, its
-#'   sampling standard error, and the source (study or meta-analysis) ID.
+#'   sampling standard error, and the source (study or meta-analysis) ID,
+#'   as strings or variables holding strings. (Unlike [qtp()],
+#'   `qtp_prepare()` does not accept bare names.)
 #' @param delta,delta_se Names of optional columns holding supplied
-#'   commitments and their uncertainty.
+#'   commitments and their uncertainty, as strings.
 #' @return `data` with standardized columns `relation`, `year`, `estimate`,
 #'   `se`, `source_id` and, when present, `delta` and `delta_se`.
 #' @family program
@@ -68,8 +70,12 @@ as_numeric_column <- function(x, label) {
 qtp_prepare <- function(data, relation = "relation", year = "year", effect = "estimate",
                         se = "se", source = "source_id", delta = "delta",
                         delta_se = "delta_se") {
-  if (!is.data.frame(data) || !nrow(data) || anyDuplicated(names(data)))
+  if (!is.data.frame(data) || !nrow(data) || anyDuplicated(names(data))) {
+    if (is.data.frame(data) && !nrow(data) && !anyDuplicated(names(data)))
+      stop("The data have no rows. Fill in the sheet (one row per effect estimate below the ",
+           "header that qtp_template() writes) and read it again", call. = FALSE)
     stop("Supply a nonempty data frame with unique column names", call. = FALSE)
+  }
   data <- as.data.frame(data, stringsAsFactors = FALSE)
   fields <- c(relation = relation, year = year, estimate = effect, se = se, source_id = source)
   if (anyNA(fields) || !all(vapply(fields, is.character, logical(1))))
@@ -218,7 +224,12 @@ qtp_founders <- function(data, commitment = c("provided", "earliest"), ties = c(
     types <- c("theory_derived", "prospective_empirical", "historical", "unspecified")
     if (any(!d$anchor_type %in% types))
       stop("Unrecognized anchor_type: ", paste(setdiff(unique(d$anchor_type), types),
-                                               collapse = ", "), "; see ?qtp_founders", call. = FALSE)
+                                               collapse = ", "),
+           " (in row", if (sum(!d$anchor_type %in% types) > 1L) "s", " ",
+           paste(utils::head(which(!d$anchor_type %in% types), 5L), collapse = ", "),
+           if (sum(!d$anchor_type %in% types) > 5L) ", ...", "). Use one of ",
+           paste(types, collapse = ", "), ", or leave the cell blank; see ?qtp_founders",
+           call. = FALSE)
     d$anchor_year <- if ("anchor_year" %in% names(d))
       as_numeric_column(d$anchor_year, "anchor_year") else rep(NA_real_, n)
     if (any(!is.na(d$anchor_year) & d$anchor_year != trunc(d$anchor_year)))
@@ -389,7 +400,9 @@ stacking_hint <- function(d, mapped = character()) {
 #'
 #' The main entry point. Attaches a commitment to every observation
 #' ([qtp_founders()]), decides which observations count as tests of it
-#' (`holdout`), and scores them two ways:
+#' (`holdout`), and scores them in two ways, described under Details.
+#'
+#' The two ways are:
 #'
 #' * **Prediction accuracy** ([qtp_accuracy()]): how close each commitment
 #'   came to the observed effect, using proper scoring rules that account
@@ -473,7 +486,12 @@ stacking_hint <- function(d, mapped = character()) {
 #'   (retrodictions). `"later"` additionally requires publication after the
 #'   commitment's `anchor_year`. `"none"` scores every row, including
 #'   founding rows scored against themselves. Rows without a commitment are
-#'   never scored.
+#'   never scored. With `commitment = "provided"`, a row counts as a
+#'   retrodiction only when its commitment has an `anchor_year`. A
+#'   commitment with a blank `anchor_year` (a theory-derived value, or one
+#'   with an `anchor_id`) is scored on every row of its relation from other
+#'   sources, including rows published before it, and no issue line says
+#'   so; record `anchor_year` to exclude them.
 #' @param evidence Which evidence-against-zero series appear in summaries:
 #'   `"both"` (default), `"signed"` (Witte's HQ and its variance-scaled
 #'   forms) or `"bayes"` (the informed Bayes factor).
@@ -495,10 +513,14 @@ stacking_hint <- function(d, mapped = character()) {
 #' @param reference `"cumulative"` (default) or `"none"`; see above.
 #' @param ties Handling of tied earliest estimates; see [qtp_founders()].
 #' @param alpha,beta Wald error probabilities for the HQ scores.
-#' @param relation,year,effect,se,source,delta,delta_se Column names, as
-#'   strings, as variables holding strings, or as bare names; see
-#'   [qtp_prepare()]. A variable holding a name takes precedence over a
-#'   column with the variable's own name.
+#' @param relation,year,effect,se,source,delta,delta_se Names of the
+#'   columns of `data` that hold the relation, the publication year, the
+#'   effect estimate, its sampling standard error, the source ID, the
+#'   commitment and its uncertainty. Each may be given as a string
+#'   (`effect = "r"`), as a variable holding a string, or as a bare name
+#'   (`effect = r`). A variable holding a name takes precedence over a
+#'   column with the variable's own name. ([qtp_prepare()], which does the
+#'   mapping, takes only strings or variables holding strings.)
 #' @param exclude_founders Deprecated. `TRUE` corresponds to
 #'   `holdout = "source"` and `FALSE` to `holdout = "none"`.
 #' @return An object of class `qtp_fit`: a list holding `rows` (the data
@@ -662,7 +684,12 @@ resolve_tau <- function(tau, d, evidence) {
   tau <- stats::setNames(as.vector(tau), names(tau))
   if (length(tau) == 1L) return(list(tau = rep(unname(tau), n), source = rep("supplied", n)))
   if (is.null(names(tau)) || !all(unique(d$relation) %in% names(tau)))
-    stop("A tau vector needs one named value per relation", call. = FALSE)
+    stop("A tau vector needs one named value per relation",
+         if (!is.null(names(tau))) {
+           absent <- setdiff(unique(d$relation), names(tau))
+           paste0(" (no value for ", paste(utils::head(absent, 5L), collapse = ", "),
+                  if (length(absent) > 5L) paste0(" and ", length(absent) - 5L, " more"), ")")
+         }, call. = FALSE)
   list(tau = unname(tau[d$relation]), source = rep("supplied", n))
 }
 
@@ -878,7 +905,9 @@ default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else 
 #' improving.
 #'
 #' @param fit A `qtp_fit`.
-#' @param score The row-level column to accumulate.
+#' @param score The row-level column to accumulate. `NULL` (default) uses
+#'   `"skill_crps"` when the fit has a reference forecaster and `"crps"`
+#'   when it was fitted with `reference = "none"`.
 #' @inheritParams qtp_periods
 #' @return A data frame with columns `year`, `rows`, `included`, `scored`,
 #'   `no_reference` (included rows without earlier evidence, for which

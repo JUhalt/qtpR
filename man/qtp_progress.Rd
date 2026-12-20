@@ -309,7 +309,6 @@ errors, the generating model above, and that members missing from the
 data are independent across reviews. Shared unseen members would
 raise the overlap, so this last assumption makes both the
 stable-effect test and the change test conservative.
-}
 
 \emph{Selective publication and growing samples.} When the mean effect over
 conducted studies is stable, but studies that are not significant in
@@ -353,10 +352,11 @@ and .002 to .004 with 75\% or all members missing, so that a
 non-rejection is weak evidence. See
 "Idealized sheets" in \code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}} for the scope and the
 paths that were shown fit for use.
-11. \strong{Computation.} The rows table has one row per review and sample of
+\item \strong{Computation.} The rows table has one row per review and sample of
 its relation, and the null draws grow with \code{draws} times the scored
 rows times the pool sizes. Draws are made in chunks to limit memory;
 use \code{draws = 0} while checking the data.
+}
 
 Strata (\code{by}) are descriptive and have no stable-effect test: the
 checkpoints estimate the mean of all samples, so a stable null within a

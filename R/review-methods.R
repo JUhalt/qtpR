@@ -176,7 +176,11 @@ print.qtp_review_summary <- function(x, ...) {
   if (skill) {
     thin <- !is.na(x$skill_crps) & x$skill_sources < 10L
     note <- if (any(thin & program)) " (fewer than 10 papers: unreliable)" else
-      if (any(thin)) paste0(" (fewer than 10 papers for ", list_items(label[thin]), ": unreliable)")
+      if (any(thin)) {
+        named <- if (is.null(columns$relation)) label[thin] else
+          paste0(label[thin], " (", x$relation[thin], ")")
+        paste0(" (fewer than 10 papers for ", list_items(named), ": unreliable)")
+      }
     cat("expected: the skill that greater precision alone would give if the effect were stable.\n")
     cat("Skill SEs are conditional on the ", s$commitment, " values", note, ".\n", sep = "")
     cat("qtp_progress() tests whether checkpoints beat the reference, and each other, beyond",

@@ -66,6 +66,15 @@ sample or one paper. Optional columns: \code{relation}, \code{notes}.
 Numeric columns (\code{year}, \code{estimate}, \code{se}, ...) are converted; other
 columns are kept as text. Only the \code{"effects"} layout gains \code{delta}
 columns.
+
+\code{qtp_read()} expects the column names of the template. Columns with
+other names are kept but not used, so a misspelled optional column (for
+example \code{deltase} for \code{delta_se}) is read as absent without a message.
+If your sheet names the required columns differently, rename them in the
+sheet, or read it with \code{\link[utils:read.csv]{utils::read.csv()}} and name the columns in
+\code{\link[=qtp]{qtp()}} (for example \code{qtp(d, commitment = "provided", effect = "r")}).
+A sheet with a header and no data rows is returned with 0 rows; \code{\link[=qtp]{qtp()}}
+then stops and asks for the rows.
 }
 \examples{
 tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))

@@ -37,7 +37,12 @@ cannot be determined, and rows published before the commitment
 (retrodictions). \code{"later"} additionally requires publication after the
 commitment's \code{anchor_year}. \code{"none"} scores every row, including
 founding rows scored against themselves. Rows without a commitment are
-never scored.}
+never scored. With \code{commitment = "provided"}, a row counts as a
+retrodiction only when its commitment has an \code{anchor_year}. A
+commitment with a blank \code{anchor_year} (a theory-derived value, or one
+with an \code{anchor_id}) is scored on every row of its relation from other
+sources, including rows published before it, and no issue line says
+so; record \code{anchor_year} to exclude them.}
 
 \item{evidence}{Which evidence-against-zero series appear in summaries:
 \code{"both"} (default), \code{"signed"} (Witte's HQ and its variance-scaled
@@ -65,10 +70,14 @@ per relation.}
 
 \item{alpha, beta}{Wald error probabilities for the HQ scores.}
 
-\item{relation, year, effect, se, source, delta, delta_se}{Column names, as
-strings, as variables holding strings, or as bare names; see
-\code{\link[=qtp_prepare]{qtp_prepare()}}. A variable holding a name takes precedence over a
-column with the variable's own name.}
+\item{relation, year, effect, se, source, delta, delta_se}{Names of the
+columns of \code{data} that hold the relation, the publication year, the
+effect estimate, its sampling standard error, the source ID, the
+commitment and its uncertainty. Each may be given as a string
+(\code{effect = "r"}), as a variable holding a string, or as a bare name
+(\code{effect = r}). A variable holding a name takes precedence over a
+column with the variable's own name. (\code{\link[=qtp_prepare]{qtp_prepare()}}, which does the
+mapping, takes only strings or variables holding strings.)}
 
 \item{exclude_founders}{Deprecated. \code{TRUE} corresponds to
 \code{holdout = "source"} and \code{FALSE} to \code{holdout = "none"}.}
@@ -83,9 +92,10 @@ Use \link[=summary.qtp_fit]{summary()}, \code{\link[=qtp_aggregate]{qtp_aggregat
 \description{
 The main entry point. Attaches a commitment to every observation
 (\code{\link[=qtp_founders]{qtp_founders()}}), decides which observations count as tests of it
-(\code{holdout}), and scores them two ways:
+(\code{holdout}), and scores them in two ways, described under Details.
 }
 \details{
+The two ways are:
 \itemize{
 \item \strong{Prediction accuracy} (\code{\link[=qtp_accuracy]{qtp_accuracy()}}): how close each commitment
 came to the observed effect, using proper scoring rules that account
