@@ -14,8 +14,8 @@
 #   sh tools/check-release.sh               # the R on the PATH
 #   R=R-4.2.3 sh tools/check-release.sh     # another R, e.g. one added with rig
 #
-# It needs R, pandoc (for the vignettes) and the packages in Suggests of
-# DESCRIPTION. It lists what is missing and stops.
+# It needs R, pandoc (for the vignettes), the packages in Suggests of
+# DESCRIPTION and, with R before 4.6, qpdf. It lists what is missing and stops.
 set -eu
 
 R="${R:-R}"
@@ -45,6 +45,12 @@ r_min <- sub(".*>=\\s*([^)]*)\\).*", "\\1", grep("^R[ (]", trimws(unlist(strspli
 if (length(r_min) && getRversion() < r_min) missing <- c(missing, paste0("R >= ", r_min))
 if (requireNamespace("rmarkdown", quietly = TRUE) && !rmarkdown::pandoc_available("1.12.3"))
   missing <- c(missing, "pandoc (for the vignettes)")
+# Before R 4.6, R CMD check --as-cran gives a WARNING without qpdf whenever
+# the package has an inst/doc folder (built vignettes), PDFs or not: so in R's
+# check.R from 4.2.3 to 4.5.0, and seen here on R 4.2.3. R 4.6.2 asks for
+# qpdf only when there are PDFs, and this package has none.
+if (getRversion() < "4.6.0" && !nzchar(Sys.which(Sys.getenv("R_QPDF", "qpdf"))))
+  missing <- c(missing, "qpdf (R CMD check --as-cran asks for it before R 4.6)")
 if (length(missing)) {
   cat("Missing:", paste(missing, collapse = ", "), "\n")
   quit(save = "no", status = 3)
@@ -91,7 +97,9 @@ NOT_CRAN=true \
   "$R" CMD check --no-manual --as-cran "$tarball" > check.log 2>&1 || true
 
 status=$(grep -E "^Status:" check.log | tail -n 1 || true)
-grep -nE "\.\.\. (NOTE|WARNING|ERROR)" check.log || true
+# A finding is either at the end of a "checking ..." line or, for some
+# checks, on a line of its own; the line after it says what it is.
+grep -nE -A 1 "(\.\.\. |^ ?)(NOTE|WARNING|ERROR)[[:space:]]*$" check.log || true
 echo "${status:-No status line: the check stopped early.}"
 echo "Full log: $work/check.log (details in $work/qtpR.Rcheck/)"
 if [ "$status" = "Status: OK" ]; then
