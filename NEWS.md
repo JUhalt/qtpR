@@ -2,6 +2,12 @@
 
 The first tagged version. It is not on R-universe or CRAN. qtpR scores the quantitative commitments of a research program as forecasts: each commitment is a predictive distribution, and proper scoring rules (CRPS and log score) compare it with later evidence and with a running meta-analysis of that evidence. Witte's HQ and TQ are kept as legacy indices of evidence against zero. The bundled TPB sheet is final for this version (md5 2c77c69f21412861083a8e4d2a231774). The sections below list the changes since 0.0.1.9005.
 
+## Checks of this version
+
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2) and on macOS (Intel, R 4.6.2). Not run yet: Linux, and the declared minimum, R 4.5.0.
+* Two simulation tests of `studies/sim3-defaults/` were run on the sheet before its labels were merged, and rule 5 of that study reruns them once on the release sheet (`report/RERUN-RULE5.md`). CHB-016 was rerun, and its verdict is unchanged: no threshold of the tested form is warranted for `tau_sensitivity` or `tau_hindsight`, so both stay a note. In the layout of the release sheet, the former rule warned in .30 (Paule-Mandel) and .46 (leave-one-out) of programs that follow the model, against .33 and .17 before; `?qtp_check` gives the new figures.
+* CHA-044 could not be rerun. Its frozen design fixes the ten tested groups of the earlier sheet, and the release sheet has twelve. Its numbers for the TPB layout describe the earlier sheet; a new test of the release sheet's layout is planned for 1.0.
+
 ## The TPB sheet sets its moderator levels apart
 
 * The 93 rows of `tpb.csv` that are levels of a moderator (one type of behavior, for example, or one category of a review) are set apart, as the maintainer decided on 2026-12-20 (issue 22, entry 22-1 of `tools/data-open-decisions.md`, option c2). The moderator-level simulation (`studies/sim4-moderator-levels/`, record C) found that scoring them as tests of an overall benchmark makes the stated SE of the CRPS skill too small; setting all 93 apart passed every check. Each row now sits alone under its own label, `<relation>_Level_<source_id>_<n>`, and is its own commitment (the 12 without an SE have none), so it stays in the data and is never scored, as the `_PooledOutcome` rows are. `data-raw/tpb-corrections-9.csv` lists the 465 changed cells in 93 rows. It is applied as the last step of the rebuild, which still reproduces the sheet byte for byte. No other row changed, and no benchmark.

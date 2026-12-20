@@ -1,0 +1,48 @@
+test: CHB-016 (tau_sensitivity and tau_hindsight triggers of qtp_check())
+mode: full
+programs planned: 34600 in 15 cells
+seed scheme: L'Ecuyer-CMRG; base seed 1601601 (full); cell c = stream c (nextRNGStream applied c times to set.seed(base)); replication r = substream r of the cell's stream (nextRNGSubStream applied r - 1 times); bootstrap MC SEs of percentiles: Mersenne-Twister, set.seed(base + 500000 + 1000 * cell + index of the percentile); joint bootstrap of the calibrated rules: Mersenne-Twister, set.seed(base + 990000)
+
+--- invocation 2026-12-20 15:47:03 pid 644 (mode full)
+start: 2026-12-20 15:47:03
+cores: 10
+cells requested: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15; to compute: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+R: R version 4.6.2 (2026-10-29 ucrt)
+package: qtpR 0.0.1.9006 (DESCRIPTION of --repo)
+repo: C:/qtpR-sim/work/2026-12-20/rule5/pkg
+git commit of --repo: not available
+working tree of --repo: unknown
+package source hash (DESCRIPTION, NAMESPACE, R/): 3d5437feb034eb179f6e151854a8afdc (equal to the protocol's)
+inst/extdata/tpb.csv md5: 2c77c69f21412861083a8e4d2a231774
+script: C:/qtpR-sim/work/2026-12-20/rule5/CHB-016/run.R (md5 8b5bfecb90fc3a25509335aafbf9f885)
+protocol.md md5 (beside the script): 580d5d7a5147a8fc73fd9bc3e832fcac
+verdict.R md5 (beside the script): 9a0652b4f61d9346350c737d0d94e077
+crosscheck.R md5 (beside the script): 01e0f1ab46551b0f9523a7d50076e9a0
+fingerprint: 17f4c2c679f70d1af9f8567143ceecf0
+command line: C:\PROGRA~1\R\R-46~1.2\bin\x64\Rterm.exe --no-echo --no-restore --file=run.R --args --repo=C:/qtpR-sim/work/2026-12-20/rule5/pkg --out=C:/qtpR-sim/out-rule5/CHB-016/ --mode=full --cores=10
+machine: Windows 10 x64 x86-64; cores: 10 physical, 12 logical
+part size: 20 programs (TPB layout), 50 (regular layouts); sessionInfo.txt describes the master process only
+end: 2026-12-20 17:23:01; cells computed: 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15; all 15 cells are finished
+
+=== complete (mode full), written by invocation 2026-12-20 15:47:03 pid 644
+first start (any invocation): 2026-12-20 15:47:03; end: 2026-12-20 17:23:01
+programs: 34600 in 15 cells; failed programs: 0; programs with an unexpected warning: 0
+compute: 55698 s summed over programs; 5633 s wall summed over cells
+fingerprints of the cell files: 17f4c2c679f70d1af9f8567143ceecf0 (one value: all cells were computed with the same script, package source, data file, mode, seed and R)
+per cell: cell | programs | failed | cores | wall s | parts reused | computed by invocation(s)
+   1 |  4000 | 0 | 10 | 1992 | 0 | 2026-12-20 15:47:03 pid 644
+   2 |  6000 | 0 | 10 | 401 | 0 | 2026-12-20 15:47:03 pid 644
+   3 |  6000 | 0 | 10 | 489 | 0 | 2026-12-20 15:47:03 pid 644
+   4 |  2000 | 0 | 10 | 181 | 0 | 2026-12-20 15:47:03 pid 644
+   5 |  2000 | 0 | 10 | 259 | 0 | 2026-12-20 15:47:03 pid 644
+   6 |  2000 | 0 | 10 | 213 | 0 | 2026-12-20 15:47:03 pid 644
+   7 |  2000 | 0 | 10 | 157 | 0 | 2026-12-20 15:47:03 pid 644
+   8 |  2000 | 0 | 10 | 421 | 0 | 2026-12-20 15:47:03 pid 644
+   9 |   600 | 0 | 10 | 307 | 0 | 2026-12-20 15:47:03 pid 644
+  10 |  2000 | 0 | 10 | 134 | 0 | 2026-12-20 15:47:03 pid 644
+  11 |  2000 | 0 | 10 | 161 | 0 | 2026-12-20 15:47:03 pid 644
+  12 |  1000 | 0 | 10 | 156 | 0 | 2026-12-20 15:47:03 pid 644
+  13 |  1000 | 0 | 10 | 92 | 0 | 2026-12-20 15:47:03 pid 644
+  14 |  1000 | 0 | 10 | 78 | 0 | 2026-12-20 15:47:03 pid 644
+  15 |  1000 | 0 | 10 | 593 | 0 | 2026-12-20 15:47:03 pid 644
+cells.csv md5: fe9b4e13239f5dbcf61c29ddeec22f5d (the file holds no timing; timing.csv does)
