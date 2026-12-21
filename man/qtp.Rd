@@ -58,8 +58,10 @@ not strictly prequential. \code{"prequential"} estimates it for each row
 from the rows of its relation published in strictly earlier years, so
 no forecast uses later evidence; estimates from few earlier rows are
 noisy, and an estimate of 0 makes both forecasters overconfident,
-which the log score punishes heavily. Either way, a relation with too
-few rows uses the median of the other relations' estimates, or 0 when
+which the log score punishes heavily. The default is not reliable for
+relations with fewer than 10 rows, and \code{"prequential"} seldom gave
+calibrated intervals at any size tested; see "Relations with few rows".
+Either way, a relation with too few rows uses the median of the other relations' estimates, or 0 when
 there is none; column \code{tau_source} and the fit's issues report these
 fallbacks. Or a nonnegative number, or a named vector with one value
 per relation.}
@@ -128,6 +130,52 @@ conditional for estimated benchmarks. For study-level data, where each
 review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{qtp_reviews()}};
 \code{\link[=qtp_progress]{qtp_progress()}} gives unconditional tests of estimated checkpoints.
 }
+\section{Relations with few rows}{
+
+With \code{tau = "relation"} the spread of a relation is estimated from its own
+rows. That needs enough rows. Two simulations, with rules fixed before
+they ran, showed how many (\code{studies/sim5-fitted-tau} and
+\code{studies/sim6-tau-by-size} in the package's repository):
+\itemize{
+\item \strong{20 rows}: the 95\% intervals were calibrated in all 56 conditions.
+\item \strong{10 rows}: in 55 of 56, and the last was too close to call.
+\item \strong{5 rows}: in 23 of 56.
+\item \strong{2 or 3 rows}: in none. When the commitment was an estimate from the
+same relation, the intervals contained every later estimate, even if
+the commitment was wrong. When it came from a theory, they could contain
+far too few (77\% in the worst condition).
+}
+
+The simulated estimates were normal, with an average tau of at most .15
+and no selective publication. Real data can be less kind.
+
+What this means for reading a fit:
+\itemize{
+\item \strong{Coverage.} Do not read 95\% coverage in a small relation as support for
+its commitment. Even at 10 or 20 rows coverage is lenient towards a
+commitment that comes from the same relation, because its misses widen
+the estimated spread. When such a value was .10 too high (tau .05), 88\%
+and 84\% of the later estimates fell inside, against 78\% and 77\% with the
+true tau.
+\item \strong{Skill.} The comparison with the running meta-analysis is off too. The
+mean error of the CRPS skill was .006 with 2 rows, .004 with 3 and .001
+with 10 or 20. Whether its 95\% interval excluded zero differed from the
+result with the true tau in up to 34\% of programs with 3 rows, and in up
+to 10\% with 10.
+\item \strong{\code{tau = "prequential"}} was calibrated in 11 of 56 conditions with 10
+rows and in 16 of 56 with 20, mostly because its intervals were too
+narrow. Use it to show results that no later evidence has touched, not
+to judge calibration.
+\item \strong{One tau shared by all relations} is not a safe way out. It did better
+when tau was unrelated to the number of rows, but still failed in many
+conditions with 2 or 3 rows. When small relations varied less or more
+than large ones, between 56\% and 100\% of the estimates in small
+relations fell inside their 95\% intervals.
+}
+
+If you know the spread from other work, supply it as \code{tau}.
+}
+
 \section{Missing commitment uncertainty}{
 
 Enter \code{delta_se = 0} for an exact prediction. A blank \code{delta_se} is

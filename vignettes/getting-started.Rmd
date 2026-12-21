@@ -49,7 +49,7 @@ head(diag[order(-diag$scored), c("relation", "founder_status", "scored", "scored
 summary(fit)
 ```
 
-**In plain words.** The first value published for each relation is treated as a forecast. Later estimates missed it by `r sprintf("%.2f", summary(fit)$mean_absolute_error)` on average, which is about what the forecasts' stated uncertainty allows. But averaging the studies published so far, and updating that average with each new one, would have forecast later estimates better. The printed part "In plain words" gives these sentences for any fit. It states which forecast did better and how certain that is. It does not call a difference small or large, or a program progressive, because nobody has yet established cut-offs for such words.
+**In plain words.** The first value published for each relation is treated as a forecast. Later estimates missed it by `r sprintf("%.2f", summary(fit)$mean_absolute_error)` on average, which is about what one should expect once the spread between studies, estimated from the same data, is allowed for. But averaging the studies published so far, and updating that average with each new one, would have forecast later estimates better. The printed part "In plain words" gives these sentences for any fit. It states which forecast did better and how certain that is. It does not call a difference small or large, or a program progressive, because nobody has yet established cut-offs for such words.
 
 The two blocks of numbers around it answer different questions.
 

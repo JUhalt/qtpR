@@ -114,9 +114,10 @@
         [NOTE] 17 relation(s) (17 scored rows) have only two estimates; when the
                commitment is one of them, |z| <= 1 and coverage is 100% by
                construction. [relations_k2 = 17; threshold: k >= 3]
-        [NOTE] 6 relation(s) (12 scored rows) estimate tau from 3-4 estimates; their
-               Q-profile upper limits reach 1.787. [relations_k3 = 6; threshold: k >=
-               5]
+        [NOTE] 8 relation(s) (20 scored rows) estimate tau from 3-9 estimates; their
+               Q-profile upper limits reach 1.787. Coverage says little in relations
+               this small (see "Relations with few rows" in ?qtp). [relations_k3 = 8;
+               threshold: k >= 10]
                Try: With few estimates tau is barely identified, and when a relation
                     has only two and the commitment is one of them, its coverage is
                     100% by construction. Report these relations as descriptive, or
@@ -140,7 +141,9 @@
                Try: Descriptive: the leave-one-out row shows how much each scored row
                     informs its own tau (x$tau_sensitivity). No threshold for a large
                     change is warranted; if a conclusion depends on it, report the
-                    leave-one-out results or refit with tau = "prequential".
+                    leave-one-out results. A refit with tau = "prequential" uses no
+                    later row, but its intervals were often too narrow in simulations
+                    (see "Relations with few rows" in ?qtp).
         [PASS] tau_estimator_ratio, tau_fallback
       
       3. Independence and dependence: NOTE

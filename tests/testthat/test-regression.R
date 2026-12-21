@@ -26,7 +26,8 @@ recompute_fit <- function(fit) {
     trajectory_signed = plain_trajectory(qtp_trajectory(fit, "signed_scaled")),
     diagnostics = qtp_diagnostics(fit),
     sensitivity = qtp_sensitivity(fit),
-    summary = summary(fit)
+    # the count of scored rows in small relations was added after the snapshot
+    summary = structure(summary(fit), small_relation_rows = NULL)
   )
 }
 

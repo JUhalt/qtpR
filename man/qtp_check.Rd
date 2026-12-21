@@ -220,9 +220,11 @@ relation.
 estimate multiplies tau by a factor outside \code{tau_ratio}. The row
 checked is the one that changes tau most by factor,
 \eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
-\item \code{tau_k_small}: relations whose tau rests on 2 estimates (when the
+\item \code{tau_k_small} (not when \code{tau} was supplied): scored relations with
+fewer than 2 usable estimates, and those whose tau rests on 2 estimates (when the
 commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
-\code{min_k_loo} - 1; notes.
+9, where the 95\% intervals were often wrong in simulations (see
+"Relations with few rows" in \code{\link[=qtp]{qtp()}}); notes.
 \item \code{tau_fallback}: scored rows whose tau came from other relations or was
 set to 0; note.
 \item \code{tau_sensitivity} and \code{tau_hindsight}: the fit rescored with

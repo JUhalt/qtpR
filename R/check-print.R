@@ -37,7 +37,7 @@ check_advice <- c(
   tau_k_small = "With few estimates tau is barely identified, and when a relation has only two and the commitment is one of them, its coverage is 100% by construction. Report these relations as descriptive, or supply tau (tau = a number, or a named vector with one value per relation).",
   tau_fallback = "These rows borrowed tau from other relations or used 0: supply tau (tau = a named vector with one value per relation), or report their scores separately.",
   tau_sensitivity = "Descriptive: compare the scores under the fit's tau and under Paule-Mandel tau (x$tau_sensitivity). No threshold for a large change is warranted, so judge whether a conclusion depends on the choice; if it does, report both sets of results.",
-  tau_hindsight = "Descriptive: the leave-one-out row shows how much each scored row informs its own tau (x$tau_sensitivity). No threshold for a large change is warranted; if a conclusion depends on it, report the leave-one-out results or refit with tau = \"prequential\".",
+  tau_hindsight = "Descriptive: the leave-one-out row shows how much each scored row informs its own tau (x$tau_sensitivity). No threshold for a large change is warranted; if a conclusion depends on it, report the leave-one-out results. A refit with tau = \"prequential\" uses no later row, but its intervals were often too narrow in simulations (see \"Relations with few rows\" in ?qtp).",
   icc_z = "Rows from the same {cluster} are correlated: read mean z, coverage and the PIT tests on all rows as optimistic. Use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence, or analyze one row per {cluster}.",
   icc_skill = "The skill SEs of summary(fit) are already clustered by {cluster}; report the effective sample size alongside n.",
   cluster_df = "Too few effective clusters for reliable cluster-robust tests: report skill descriptively, or add independent {clusters} before testing.",
@@ -180,7 +180,7 @@ check_advice_for <- function(check, x = NULL) {
 #' @export
 print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("width"), ...) {
   st <- x$settings
-  f <- x$flags
+  f <- x$flags <- flags_with_cutoff(x$flags)
   w <- st$words
   width <- max(40L, width)
   line <- function(txt) cat(strwrap(txt, width = width, exdent = 2L), sep = "\n")
@@ -306,6 +306,12 @@ check_pass_names <- function(g) {
   }, character(1), USE.NAMES = FALSE)
 }
 
+# Objects saved before the column untested_cutoff existed
+flags_with_cutoff <- function(f) {
+  if (is.data.frame(f) && is.null(f$untested_cutoff)) f$untested_cutoff <- rep(FALSE, nrow(f))
+  f
+}
+
 # Worst severity and number of findings per (assumption, check), with the
 # advice for checks that did not pass, fitted to the check object x.
 check_worst <- function(f, x = NULL) {
@@ -346,7 +352,7 @@ as.data.frame.qtp_check <- function(x, row.names = NULL, optional = FALSE, what 
   if (!is.character(what) || length(what) != 1L || !what %in% valid)
     stop("what must be one of ", paste0("'", valid, "'", collapse = ", "), call. = FALSE)
   tab <- switch(what,
-                checks = check_worst(x$flags, x),
+                checks = check_worst(flags_with_cutoff(x$flags), x),
                 duplicates = x$duplicates$links,
                 duplicate_pairs = x$duplicates$pairs,
                 overlap = if (is.null(x$overlap)) NULL else as.data.frame(x$overlap, stringsAsFactors = FALSE),

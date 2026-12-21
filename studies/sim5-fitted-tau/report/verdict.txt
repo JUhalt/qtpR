@@ -1,0 +1,23 @@
+Share of deciding cells passed, by rows per relation
+        k2    k3    k5   k10   k20
+REL  0.000 0.000 0.411 0.982 1.000
+PREQ 0.143 0.143 0.143 0.196 0.286
+POOL 0.393 0.804 0.929 1.000 1.000
+P5   0.393 0.804 0.411 0.982 1.000
+P10  0.393 0.804 0.929 0.982 1.000
+M5   0.000 0.000 0.411 0.982 1.000
+
+Smallest size k* (Inf = none)
+ REL PREQ POOL   P5  P10   M5 
+  20  Inf   10   20   20   20 
+
+Mean absolute skill error (CRPS) and its Monte Carlo SE
+         REL     PREQ     POOL       P5      P10      M5
+[1,] 3.0e-03 3.24e-03 1.97e-03 1.89e-03 1.81e-03 3.0e-03
+[2,] 1.5e-06 1.53e-06 1.10e-06 1.06e-06 1.06e-06 1.5e-06
+
+TPB cells passed (of 7)
+ REL PREQ POOL   P5  P10   M5 
+   7    1    7    7    7    6 
+
+RECORD: C-ALT POOL 

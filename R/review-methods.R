@@ -84,7 +84,10 @@ summary.qtp_review_fit <- function(object, weight = c("pairs", "samples"), ...) 
   rownames(out) <- NULL
   structure(out, class = c("qtp_review_summary", "data.frame"),
             settings = list(commitment = object$commitment, holdout = object$holdout,
-                            reference = object$reference, tau = object$tau, weight = weight))
+                            reference = object$reference, tau = object$tau, weight = weight),
+            small_relation_rows = with(object, small_relation_count(
+              rows$relation[rows$included %in% TRUE & !is.na(rows$crps)],
+              samples$relation[!is.na(samples$estimate) & !is.na(samples$se)])))
 }
 
 mean_or_na <- function(x) if (any(!is.na(x))) mean(x, na.rm = TRUE) else NA_real_
@@ -146,7 +149,7 @@ review_summary_columns <- c("review_id", "relation", "kind", "year", "cutoff_yea
 print.qtp_review_summary <- function(x, ...) {
   s <- attr(x, "settings")
   if (is.null(s) || !nrow(x) || !all(review_summary_columns %in% names(x))) {
-    print(structure(as.data.frame(x), settings = NULL), ...)
+    print(structure(as.data.frame(x), settings = NULL, small_relation_rows = NULL), ...)
     return(invisible(x))
   }
   program <- is.na(x$review_id)
@@ -196,10 +199,12 @@ print.qtp_review_summary <- function(x, ...) {
   if (identical(s$weight, "samples"))
     cat("The 'all' line weights each sample equally, averaged over the reviews that scored it.\n")
   cat_plain_words(plain_words(x[program, , drop = FALSE], c(
-    forecasts = "checkpoints", row = "sample", rows = "Later samples", cluster = "paper",
+    forecasts = "checkpoints", row = "sample",
+    rows = scored_noun("samples", s$holdout, c("after_cutoff", "after_review")), cluster = "paper",
     clusters = "papers",
     reference = if (s$reference == "available") "a meta-analysis of the samples available to each review" else
-      "a running meta-analysis of the earlier samples"), skill = skill))
+      "a running meta-analysis of the earlier samples"), skill = skill,
+    caution = tau_caution(s$tau, attr(x, "small_relation_rows"), "samples", tested = FALSE)))
   invisible(x)
 }
 

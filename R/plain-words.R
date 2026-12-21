@@ -7,13 +7,14 @@
 # uncertainty only. Words that grade a difference ("slightly") or label a
 # program ("progressive") would need cut-offs calibrated across programs, and
 # there are none. `words` names the forecasts, the rows, the reference and
-# the clusters.
-plain_words <- function(x, words, skill = TRUE, digits = 3) {
+# the clusters. `caution` is a sentence on coverage from tau_caution().
+plain_words <- function(x, words, skill = TRUE, digits = 3, caution = NULL) {
   f <- function(v) formatC(v, digits = digits, format = "f")
   if (!isTRUE(x$accuracy_n > 0)) return(character())
   out <- sprintf("%s differed from the %s by %s on average, and %.0f%% fell inside the %s' 95%% prediction intervals, where 95%% are expected.",
                  words[["rows"]], words[["forecasts"]], f(x$mean_absolute_error), 100 * x$coverage_95,
                  words[["forecasts"]])
+  out <- c(out, caution)
   if (skill && isTRUE(x$skill_n > 0)) {
     s <- x$skill_crps
     than <- sprintf("than %s", words[["reference"]])
@@ -41,6 +42,40 @@ plain_words <- function(x, words, skill = TRUE, digits = 3) {
                             f(x$skill_log), f(x$skill_log_se)))
   }
   c(out, "This says how well the stated numbers forecast, not whether a theory is true or a program is progressive.")
+}
+
+# "Later estimates" when the holdout scores only later rows
+scored_noun <- function(noun, holdout, later) {
+  if (holdout %in% later) paste("Later", noun) else
+    sprintf("The scored %s (with holdout = \"%s\", not all are later)", noun, holdout)
+}
+
+# Relations with fewer usable estimates than this cannot show whether a
+# commitment's intervals are right (studies/sim5-fitted-tau, sim6-tau-by-size)
+small_relation_rows <- 10L
+
+# Scored rows, and those in relations whose own tau rests on fewer than
+# small_relation_rows estimates. `scored` and `evidence` hold the relation of
+# every scored row and of every row usable as evidence. A relation without
+# usable evidence counts as small.
+small_relation_count <- function(scored, evidence) {
+  k <- table(as.character(evidence))[as.character(scored)]
+  c(small = sum(is.na(k) | k < small_relation_rows), scored = length(scored))
+}
+
+# What the simulations say about the 95% intervals of a fit, as a sentence.
+# They tested qtp(), not qtp_reviews() (`tested`).
+tau_caution <- function(tau, count, noun = "estimates", tested = TRUE) {
+  see <- "(see \"Relations with few rows\" in ?qtp)"
+  if (is.null(count) || !isTRUE(count[["scored"]] > 0)) return(NULL)
+  if (identical(tau, "prequential"))
+    return(sprintf("With tau = \"prequential\", 95%% intervals were often too narrow in our simulations%s, even with 20 %s per relation %s.",
+                   if (tested) "" else " of qtp()", noun, see))
+  if (!identical(tau, "relation") || count[["small"]] == 0) return(NULL)
+  sprintf("%s %d rows %s from relations with fewer than %d %s. Their intervals can be far too wide or too narrow, so the share inside them says little %s.%s",
+          if (count[["small"]] == count[["scored"]]) "All" else sprintf("%d of the", count[["small"]]),
+          count[["scored"]], if (count[["small"]] == 1L) "comes" else "come", small_relation_rows, noun, see,
+          if (tested) "" else " That was tested for qtp(), not for reviews.")
 }
 
 cat_plain_words <- function(text) {

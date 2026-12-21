@@ -61,3 +61,41 @@ test_that("both summaries print the sentences and grade nothing", {
   expect_match(out[2], "Later samples differed from the checkpoints by 0.262", fixed = TRUE)
   expect_false(any(grepl("slightly|much better|much worse|degenerat|maturing", out)))
 })
+
+test_that("the caution on coverage follows the tau setting and the counts (sim5, sim6)", {
+  say_tau <- function(small, scored = 50L, tau = "relation", ...)
+    tau_caution(tau, c(small = small, scored = scored), ...)
+  expect_match(say_tau(12L), "^12 of the 50 rows come from relations with fewer than 10 estimates")
+  expect_match(say_tau(1L), "^1 of the 50 rows comes from")
+  expect_match(say_tau(50L), "^All 50 rows come from")
+  expect_null(say_tau(0L))
+  expect_null(say_tau(0L, scored = 0L))
+  expect_null(say_tau(12L, tau = .05))
+  expect_null(tau_caution("relation", NULL))   # a summary saved before the count existed
+  expect_match(say_tau(0L, tau = "prequential"), "often too narrow in our simulations, even with 20 estimates")
+  expect_match(say_tau(3L, noun = "samples", tested = FALSE), "tested for qtp(), not for reviews", fixed = TRUE)
+  expect_identical(say(.01, .002)[1], plain_words(line(.01, .002), c(
+    forecasts = "commitments", row = "estimate", rows = "Later estimates", cluster = "source",
+    clusters = "sources", reference = "the average"), caution = "Take care.")[1])
+  # a relation without usable evidence counts as small
+  expect_identical(small_relation_count(c("a", "b", "c"), rep(c("a", "b"), c(9, 10))), c(small = 2L, scored = 3L))
+})
+
+test_that("summary() counts the scored rows in small relations", {
+  # Relation a has 9 usable estimates and b has 10. A repeated row is no new
+  # evidence, and a row without an SE is not usable.
+  d <- data.frame(source_id = paste0("s", 1:21), relation = rep(c("a", "b"), c(10, 11)), year = c(2001:2010, 2001:2011),
+                  estimate = c(.1, .3, .2, .25, .15, .22, .18, .27, .12, .2, seq(.1, .3, length.out = 11)), se = .05,
+                  delta = .2, delta_se = 0, anchor_type = "theory_derived", anchor_id = "t", anchor_year = 2000)
+  d$se[c(10, 21)] <- NA
+  fit <- function(...) suppressWarnings(qtp(rbind(d, d[1, ]), commitment = "provided", ...))
+  rows <- fit()$rows
+  scored <- rows$included & !is.na(rows$crps)
+  expect_identical(attr(summary(fit()), "small_relation_rows"),
+                   c(small = sum(rows$relation == "a" & scored), scored = sum(scored)))
+  expect_output(print(summary(fit())), "rows come from relations with fewer than 10")
+  expect_false(any(grepl("fewer than 10 estimates", capture.output(print(summary(fit(tau = .05)))))))
+  expect_output(print(summary(fit(tau = "prequential"))), "often too narrow")
+  expect_output(print(summary(fit(holdout = "none"))), "not all are later")
+  expect_output(print(summary(fit())), "Later estimates differed")
+})
