@@ -29,3 +29,5 @@ git worktree add ../qtpR-98c2d27 98c2d27
 Then run the script from the root of that copy. Their published results came from the versions pinned at the time and are not affected.
 
 `sim5-fitted-tau` and `sim6-tau-by-size` also check the checksum of `inst/extdata/tpb.csv` and stop if it differs. Use commit `556e589` for them, the last one with the sheet they were run on. Since then three rows gained an SE (`data-raw/tpb-corrections-10.csv`).
+
+Paths of the form `C:/qtpR-sim/...` in the frozen files are where the runs were made. Since 2026-12-21 the maintainer keeps that folder at `qtpR-work/evidence/qtpR-sim/`, beside the repository, with the same layout below it. To rerun a script, give it the new path through its options.
