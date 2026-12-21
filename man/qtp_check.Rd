@@ -166,7 +166,9 @@ implying fewer than \code{implied_n_min} participants and, with a sample
 size column, for rows implying more than \code{implied_n_ratio} times the
 reported N.
 \item \code{within_relation_duplicates}: rows repeated exactly within a relation
-(counted once as evidence, but every copy is scored); note.
+(counted once as evidence, but every copy is scored); note. Copies of
+an observation stacked once per theory version (a \code{theory_version}
+column) are counted apart and are not flagged.
 }
 }
 

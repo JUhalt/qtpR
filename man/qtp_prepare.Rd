@@ -21,11 +21,10 @@ qtp_prepare(
 \item{relation, year, effect, se, source}{Names of the columns holding the
 relation tested, the publication year, the effect estimate, its
 sampling standard error, and the source (study or meta-analysis) ID,
-as strings or variables holding strings. (Unlike \code{\link[=qtp]{qtp()}},
-\code{qtp_prepare()} does not accept bare names.)}
+as strings, variables holding strings, or bare names, as in \code{\link[=qtp]{qtp()}}.}
 
 \item{delta, delta_se}{Names of optional columns holding supplied
-commitments and their uncertainty, as strings.}
+commitments and their uncertainty, given in the same ways.}
 }
 \value{
 \code{data} with standardized columns \code{relation}, \code{year}, \code{estimate},

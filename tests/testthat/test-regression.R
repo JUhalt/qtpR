@@ -7,14 +7,23 @@
 
 snapshot_path <- test_path("fixtures", "tpb-snapshot.rds")
 
+# qtp_trajectory() gained the class "qtp_trajectory" after the snapshot was
+# saved (issue 42, for its print method). The class is checked here, and the
+# values and attributes are compared as the plain data frame the snapshot holds.
+plain_trajectory <- function(x) {
+  expect_identical(class(x), c("qtp_trajectory", "data.frame"))
+  class(x) <- "data.frame"
+  x
+}
+
 recompute_fit <- function(fit) {
   list(
     fit = fit,
     aggregate_program = qtp_aggregate(fit, "program"),
     aggregate_relation = qtp_aggregate(fit, "relation"),
-    trajectory_default = qtp_trajectory(fit),
-    trajectory_skill_log = qtp_trajectory(fit, "skill_log"),
-    trajectory_signed = qtp_trajectory(fit, "signed_scaled"),
+    trajectory_default = plain_trajectory(qtp_trajectory(fit)),
+    trajectory_skill_log = plain_trajectory(qtp_trajectory(fit, "skill_log")),
+    trajectory_signed = plain_trajectory(qtp_trajectory(fit, "signed_scaled")),
     diagnostics = qtp_diagnostics(fit),
     sensitivity = qtp_sensitivity(fit),
     summary = summary(fit)
