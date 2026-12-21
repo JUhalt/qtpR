@@ -89,9 +89,11 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
 
 # Warns about columns that look like a misspelled template column while that
 # template column is absent: the same letters apart from case, spaces, dots
-# and underscores, or one letter off (two for names of six letters or more).
-# Such columns are kept but not used, so without the warning a misspelled
-# optional column would silently count as absent.
+# and underscores, or, for names of four or five letters, one letter off
+# (two for names of six letters or more). Names of up to three letters (k,
+# se, tau) match only exactly, since one letter off would catch ordinary
+# columns such as n. Such columns are kept but not used, so without the
+# warning a misspelled optional column would silently count as absent.
 near_miss_columns <- function(have, known) {
   norm <- function(x) gsub("[^a-z0-9]", "", tolower(x))
   absent <- setdiff(known, have)
@@ -99,11 +101,17 @@ near_miss_columns <- function(have, known) {
   extra <- extra[nzchar(norm(extra))]
   if (!length(absent) || !length(extra)) return(invisible(NULL))
   dist <- utils::adist(norm(extra), norm(absent))
-  limit <- ifelse(nchar(norm(absent)) >= 6L, 2L, 1L)
+  len <- nchar(norm(absent))
+  limit <- ifelse(len >= 6L, 2L, ifelse(len >= 4L, 1L, 0L))
   close <- sweep(dist, 2L, limit, "<=")
   hit <- which(rowSums(close) > 0L)
   if (!length(hit)) return(invisible(NULL))
-  meant <- vapply(hit, function(i) absent[which.min(ifelse(close[i, ], dist[i, ], Inf))], character(1))
+  # The nearest relative to the template name's length; ties go to the longer name.
+  rel <- sweep(dist, 2L, pmax(len, 1L), "/")
+  meant <- vapply(hit, function(i) {
+    cand <- which(close[i, ])
+    absent[cand[order(rel[i, cand], -len[cand])][1L]]
+  }, character(1))
   warning("Column(s) not used because their names differ from the template: ",
           paste0("'", extra[hit], "' (did you mean '", meant, "'?)", collapse = ", "),
           ". Rename them in the sheet.", call. = FALSE)

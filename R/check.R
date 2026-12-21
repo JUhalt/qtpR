@@ -1973,7 +1973,7 @@ check_run <- function(cf, opt) {
     stacked_note <- if (stacked > 0) sprintf(" %d further row(s) repeat an observation under another theory version (stacked versions), as intended; each version scores its own copy.", stacked) else ""
     flag(A, "within_relation_duplicates", "program", NA, "rows", dups, "0", if (dups > 0) "note" else "ok",
          paste0(if (dups > 0) sprintf("%d row(s) repeat another row of their relation exactly (same %s, year, estimate and SE). Tau and the reference count them once, but every copy is scored.",
-                                      dups, w$cluster) else "No row repeats another row of its relation exactly.",
+                                      dups, w$cluster) else if (stacked > 0) "No row repeats another row of its relation and theory version exactly." else "No row repeats another row of its relation exactly.",
                 stacked_note))
   }
 

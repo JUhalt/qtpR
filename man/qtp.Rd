@@ -76,8 +76,7 @@ effect estimate, its sampling standard error, the source ID, the
 commitment and its uncertainty. Each may be given as a string
 (\code{effect = "r"}), as a variable holding a string, or as a bare name
 (\code{effect = r}). A variable holding a name takes precedence over a
-column with the variable's own name. (\code{\link[=qtp_prepare]{qtp_prepare()}}, which does the
-mapping, takes only strings or variables holding strings.)}
+column with the variable's own name.}
 
 \item{exclude_founders}{Deprecated. \code{TRUE} corresponds to
 \code{holdout = "source"} and \code{FALSE} to \code{holdout = "none"}.}

@@ -97,4 +97,37 @@ test_that("the duplicate check counts stacked theory versions apart", {
   row <- chk$flags[chk$flags$check == "within_relation_duplicates", ]
   expect_identical(as.character(row$severity), "ok")
   expect_match(row$message, "8 further row(s) repeat an observation under another theory version", fixed = TRUE)
+  expect_match(row$message, "No row repeats another row of its relation and theory version exactly.", fixed = TRUE)
+})
+
+test_that("short template names match only exactly, and ties go to the nearer name", {
+  reviews <- names(qtp_template(type = "reviews"))
+  have <- c("review_id", "relation", "year")
+  for (extra in c("n", "N", "r", "sd", "sei", "kk"))
+    expect_no_warning(near_miss_columns(c(have, extra), reviews))
+  expect_warning(near_miss_columns(c(have, "K"), reviews), "'K' \\(did you mean 'k'\\?\\)")
+  effects <- names(qtp_template())
+  expect_warning(near_miss_columns(c("source_id", "relation", "year", "estimate", "se", "anchor_yr"), effects),
+                 "'anchor_yr' \\(did you mean 'anchor_year'\\?\\)")
+})
+
+test_that("qtp_prepare() reads a variable holding a column name when it is passed on through ...", {
+  d <- data.frame(study = c("A", "B"), rel = "x_to_y", yr = 2001:2002, r = c(.3, .25), r_se = .05)
+  by_string <- qtp_prepare(d, relation = "rel", year = "yr", effect = "r", se = "r_se", source = "study")
+  wrap <- function(data, ...) qtp_prepare(data, ...)
+  forwarded <- function() {
+    col2 <- "rel"
+    wrap(d, relation = col2, year = "yr", effect = "r", se = "r_se", source = "study")
+  }
+  expect_identical(forwarded(), by_string)
+  expect_identical(wrap(d, relation = rel, year = yr, effect = r, se = r_se, source = study), by_string)
+})
+
+test_that("an infinite value does not hide the other values of the printed trajectory", {
+  tr <- data.frame(year = 2001:2003, rows = 1L, included = 1L, scored = 1L, no_reference = 0L,
+                   unscored = 0L, total = c(.2, Inf, .014), mean_score = c(.2, Inf, .014),
+                   cumulative = c(.2, Inf, Inf))
+  class(tr) <- c("qtp_trajectory", "data.frame")
+  shown <- capture.output(print(tr))
+  expect_true(any(grepl("0.014", shown, fixed = TRUE)))
 })

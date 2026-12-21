@@ -109,7 +109,7 @@ The chain rule of probability links this to Bayesian model comparison. The sum o
 **What they do not measure.**
 
 - Explanatory scope, coherence or parsimony.
-- Predictions that are not numbers: a new qualitative fact, a sign, an ordering ([issue #10](https://github.com/JUhalt/qtpR/issues/10)).
+- Predictions that are not single numbers: a new qualitative fact, a sign, an ordering. Partial-effect and multivariate commitments are not handled yet either ([issue #10](https://github.com/JUhalt/qtpR/issues/10)).
 - Where a number came from. A good score for a benchmark taken from an earlier estimate says that the estimate generalized, not that a theory specified the magnitude (Step 1 of `vignette("procedure", package = "qtpR")`).
 - Whether a theory added anything to what was known. On the TPB sheet, the benchmarks forecast later estimates better than a constant of .25 for every relation, but neither forecasts them better than the running meta-analysis (next section).
 - A verdict. qtpR reports scores and diagnostics, not labels such as "progressive" ([Status and validation](#status-and-validation)).

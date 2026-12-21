@@ -78,11 +78,21 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
   }
   data <- as.data.frame(data, stringsAsFactors = FALSE)
   env <- parent.frame()
-  given <- list(relation = substitute(relation), year = substitute(year), effect = substitute(effect),
-                se = substitute(se), source = substitute(source), delta = substitute(delta),
-                delta_se = substitute(delta_se))
-  given <- Map(function(expr, label) column_arg(expr, env, data, label, caller = "qtp_prepare()"),
-               given, names(given))
+  # A string, or a variable holding one, is read by forcing the argument in
+  # its own environment (so it also works when passed on through `...`);
+  # otherwise the argument is taken as a bare column name.
+  pick <- function(expr, forced, label) {
+    value <- tryCatch(forced(), error = function(e) NULL)
+    if (is.character(value) && length(value) == 1L && !is.na(value)) return(value)
+    column_arg(expr, env, data, label, caller = "qtp_prepare()")
+  }
+  given <- list(relation = pick(substitute(relation), function() relation, "relation"),
+                year = pick(substitute(year), function() year, "year"),
+                effect = pick(substitute(effect), function() effect, "effect"),
+                se = pick(substitute(se), function() se, "se"),
+                source = pick(substitute(source), function() source, "source"),
+                delta = pick(substitute(delta), function() delta, "delta"),
+                delta_se = pick(substitute(delta_se), function() delta_se, "delta_se"))
   relation <- given$relation; year <- given$year; effect <- given$effect; se <- given$se
   source <- given$source; delta <- given$delta; delta_se <- given$delta_se
   fields <- c(relation = relation, year = year, estimate = effect, se = se, source_id = source)
@@ -527,8 +537,7 @@ stacking_hint <- function(d, mapped = character()) {
 #'   commitment and its uncertainty. Each may be given as a string
 #'   (`effect = "r"`), as a variable holding a string, or as a bare name
 #'   (`effect = r`). A variable holding a name takes precedence over a
-#'   column with the variable's own name. ([qtp_prepare()], which does the
-#'   mapping, takes only strings or variables holding strings.)
+#'   column with the variable's own name.
 #' @param exclude_founders Deprecated. `TRUE` corresponds to
 #'   `holdout = "source"` and `FALSE` to `holdout = "none"`.
 #' @return An object of class `qtp_fit`: a list holding `rows` (the data
@@ -981,10 +990,10 @@ print.qtp_trajectory <- function(x, ...) {
   shown <- x
   for (col in intersect(c("total", "mean_score", "cumulative"), names(shown))) {
     v <- shown[[col]]
-    if (!is.numeric(v) || all(is.na(v))) next
-    # Rounding error only: below 1e-10 of the column's scale (at least 1).
-    tol <- 1e-10 * max(1, max(abs(v), na.rm = TRUE))
-    v[!is.na(v) & abs(v) < tol] <- 0
+    if (!is.numeric(v) || !any(is.finite(v))) next
+    # Rounding error only: below 1e-10 of the column's finite scale (at least 1).
+    tol <- 1e-10 * max(1, max(abs(v[is.finite(v)])))
+    v[is.finite(v) & abs(v) < tol] <- 0
     shown[[col]] <- v
   }
   print(structure(shown, class = "data.frame"), ...)
