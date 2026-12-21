@@ -73,6 +73,7 @@ Other program:
 \code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}},
 \code{\link[=qtp_founders]{qtp_founders()}},
 \code{\link[=qtp_prepare]{qtp_prepare()}},
+\code{\link[=qtp_report]{qtp_report()}},
 \code{\link[=qtp_sensitivity]{qtp_sensitivity()}},
 \code{\link[=qtp_simulate]{qtp_simulate()}},
 \code{\link[=qtp_versions]{qtp_versions()}}

@@ -1,0 +1,92 @@
+#' The reporting table of a fit
+#'
+#' Fills the twelve items of the reporting checklist (Step 9 of
+#' `vignette("procedure")`) with what the fit, and optionally its assumption
+#' checks, already hold: the data, the settings, the issues, the check
+#' verdicts, accuracy and skill, and the software versions. Items that only
+#' the analyst can give (the question, the sources of the commitments, rival
+#' explanations, revisions and limits) say what to report and where to find
+#' it. The function computes nothing new.
+#'
+#' @param fit A `qtp_fit` from [qtp()] or a `qtp_review_fit` from
+#'   [qtp_reviews()].
+#' @param check Optional result of [qtp_check()] on the same fit. Without it,
+#'   item 6 says to run the checks.
+#' @return A data frame with one row per item and columns `item`, `topic`,
+#'   `report` (the text to report, or what to add) and `from` (where it comes
+#'   from).
+#' @family program
+#' @examples
+#' tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
+#' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
+#' qtp_report(fit)[c("topic", "report")]
+#' @export
+qtp_report <- function(fit, check = NULL) {
+  if (!inherits(fit, c("qtp_fit", "qtp_review_fit")))
+    stop("Supply a fit from qtp() or qtp_reviews()", call. = FALSE)
+  if (!is.null(check) && !inherits(check, "qtp_check"))
+    stop("check must be the result of qtp_check()", call. = FALSE)
+  review <- inherits(fit, "qtp_review_fit")
+  s <- summary(fit)
+  x <- if (review) s[is.na(s$review_id), , drop = FALSE] else s
+  d <- fit$rows
+  f <- function(v, digits = 3) formatC(v, digits = digits, format = "f")
+  analyst <- function(what) paste("Add:", what)
+  years <- range(d$year, na.rm = TRUE)
+  scored <- d$included %in% TRUE & !is.na(d$crps)
+  data_text <- if (review)
+    sprintf("%d samples from %d papers, %d-%d; %d reviews; %d review-sample pairs scored (%d samples, %d papers).",
+            length(unique(paste(fit$samples$relation, fit$samples$sample_id))), length(unique(fit$samples$paper_id)),
+            years[1L], years[2L], nrow(fit$reviews), sum(scored),
+            length(unique(paste(d$relation, d$sample_id)[scored])), length(unique(d$paper_id[scored]))) else
+    sprintf("%d rows from %d sources, %d-%d, in %d relations; %d included, %d scored (from %d sources).",
+            nrow(d), length(unique(d$source_id)), years[1L], years[2L], length(unique(d$relation)),
+            sum(d$included), sum(scored), x$scored_sources)
+  tau <- d$tau[scored]
+  tau_text <- sprintf("tau = %s%s", tau_label(fit$tau),
+                      if (length(tau) && any(!is.na(tau)))
+                        sprintf(" (values %s to %s over the scored rows)", f(min(tau, na.rm = TRUE)),
+                                f(max(tau, na.rm = TRUE))) else "")
+  settings <- paste0(sprintf("commitment = '%s', holdout = '%s', reference = '%s', ", fit$commitment, fit$holdout,
+                             fit$reference), tau_text,
+                     if (review && !is.null(fit$paper_cor_used)) sprintf(", within-paper correlation %s", f(fit$paper_cor_used, 2)) else "",
+                     ".")
+  issues <- if (length(fit$issues)) sprintf("%d issue(s): %s", length(fit$issues), paste(fit$issues, collapse = " | ")) else "No issues."
+  checks <- if (is.null(check)) analyst("run qtp_check(fit), pass it as `check`, and report what was done about each FAIL, WARN and note past an untested cut-off.") else {
+    w <- summary(check)
+    n <- table(factor(as.character(w$severity), check_severity_levels))
+    open <- w$check[w$severity %in% c("serious", "warning") | w$untested_cutoff %in% TRUE]
+    sprintf("%d checks: %d FAIL, %d WARN, %d NOTE, %d PASS, %d N/A.%s", nrow(w), n[["serious"]], n[["warning"]],
+            n[["note"]], n[["ok"]], n[["skipped"]],
+            if (length(open)) sprintf(" Say what was done about: %s.", paste(unique(open), collapse = ", ")) else "")
+  }
+  accuracy <- if (!isTRUE(x$accuracy_n > 0)) "No scored rows." else
+    paste0(sprintf("%d scored; mean absolute error %s, mean CRPS %s, 95%% coverage %s, mean z %s, mean z^2 %s.",
+                   x$accuracy_n, f(x$mean_absolute_error), f(x$mean_crps), f(x$coverage_95), f(x$mean_z),
+                   f(if (is.null(x$mean_z2)) NA else x$mean_z2)),
+           if (isTRUE(x$skill_sources > 0))
+             sprintf(" Skill against the reference: CRPS %s (SE %s), log score %s (SE %s), from %d clusters.",
+                     f(x$skill_crps), f(x$skill_crps_se), f(x$skill_log), f(x$skill_log_se), x$skill_sources) else "",
+           paste0(" ", tau_caution(fit$tau, attr(s, "small_relation_rows"), if (review) "samples" else "estimates",
+                                   tested = !review), collapse = ""))
+  rows <- list(
+    c("Question and claim", analyst("the question in one sentence, and the claim the commitment type supports."), "Step 1"),
+    c("Commitments", paste(if (review) sprintf("%d reviews.", nrow(fit$reviews)) else
+      sprintf("%d scored commitments in %d relations.", nrow(unique(d[scored, c("relation", "delta"), drop = FALSE])),
+              length(unique(d$relation[scored]))),
+      analyst("for each, the value and scale, stated uncertainty, year, source and page.")), "the data sheet, Step 2"),
+    c("Data", data_text, "print(fit)"),
+    c("Issues", issues, "fit$issues, qtp_diagnostics(fit)"),
+    c("Scoring settings", settings, "print(fit)"),
+    c("Assumption checks", checks, "qtp_check(fit)"),
+    c("Accuracy and skill", sub(" $", "", accuracy), "summary(fit)"),
+    c("Progress", if (review) analyst("the answers per pair, the pooled test, draws, seed and Monte Carlo SEs.") else
+      "Not part of qtp() fits; see qtp_reviews() and qtp_progress().", "qtp_progress()"),
+    c("Rival explanations", analyst("strata, decomposition and every sensitivity analysis, including those that change the conclusion."), "Step 7, qtp_sensitivity(fit)"),
+    c("Revisions", analyst("both values and dates, the common observations, the gain and its SE, if a commitment was revised."), "qtp_compare(), qtp_progress()"),
+    c("Software", sprintf("qtpR %s, %s.", utils::packageVersion("qtpR"), R.version.string), "packageVersion(\"qtpR\"), sessionInfo()"),
+    c("Limits", analyst("what the data cannot show, and which claim is not made."), "Steps 1, 4 and 7"))
+  out <- as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
+  names(out) <- c("topic", "report", "from")
+  cbind(item = seq_len(nrow(out)), out)
+}

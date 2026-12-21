@@ -1,5 +1,9 @@
 # qtpR (development version)
 
+## Reporting table (issue #41)
+
+- New `qtp_report(fit, check)` returns the twelve items of the reporting checklist (Step 9 of `vignette("procedure")`) as a data frame. It fills in what the fit and its checks hold: data, issues, settings, check verdicts, accuracy and skill, versions. It marks the items only the analyst can give.
+
 ## Bundled TPB data (issue #16)
 
 - Three more rows of `tpb.csv` are scored (267 instead of 264). The rows of Rich et al. (2015) had no SE, because the copy read before lacked Table 1; the SEs now come from the confidence intervals of the published paper. CRPS skill is −.0209 (−.0207 before), coverage .963 (.962) and variance-scaled signed TQ 17.59 (17.36). No conclusion changes.

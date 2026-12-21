@@ -544,7 +544,7 @@ Its `pairs` table splits each paired difference into what came from relations bo
 
 ## Step 9. Report
 
-A reader should be able to repeat the analysis and to see which claim it supports. The checklist:
+A reader should be able to repeat the analysis and to see which claim it supports. The checklist below; `qtp_report(fit, check)` fills in the items the fit and its checks hold, and marks the rest:
 
 | | Report | From |
 |---|---|---|
