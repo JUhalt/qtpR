@@ -1,6 +1,6 @@
 # Simulation studies
 
-Each folder holds one study. The protocols of sim2 to sim5 were fixed in a commit before their full run. Those files are frozen: corrections and results go into new files under `report/`.
+Each folder holds one study. The protocols of sim2 to sim6 were fixed in a commit before their full run. Those files are frozen: corrections and results go into new files under `report/`.
 
 | Study | Question | What it settled |
 |---|---|---|
@@ -8,6 +8,8 @@ Each folder holds one study. The protocols of sim2 to sim5 were fixed in a commi
 | [`sim2-validation`](sim2-validation/README.md) | Are the package's scores and tests valid on known truths? | Scores are calibrated with many rows per relation; the revision tests hold their level when samples are independent; the legacy TQ rule labels at chance level. Results in `RESULTS.md` |
 | [`sim3-defaults`](sim3-defaults/README.md) | Do six defaults without support hold up? | One verdict per default, in `report/`. Several defaults changed |
 | [`sim4-moderator-levels`](sim4-moderator-levels/report/RECORD.md) | May the levels of a moderator be scored as tests of an overall benchmark? | No (record C). The sheet now sets 93 such rows apart. The frozen README of this folder predates the run: see [the correction](sim4-moderator-levels/report/README-CORRECTION.md) |
+| [`sim5-fitted-tau`](sim5-fitted-tau/report/RECORD.md) | How many rows does a relation need before the default tau works? | About 10; 20 by the frozen rule. With 2 or 3 rows coverage says nothing. One tau for all relations did better, but see sim6 |
+| [`sim6-tau-by-size`](sim6-tau-by-size/report/RECORD.md) | Which tau should small relations use when they vary less, or more, than large ones? | None tested is safe as a default (record C-LIMIT). The default stays and its limit is documented |
 
 ## Which package version a script needs
 

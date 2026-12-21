@@ -65,6 +65,9 @@ In plain words
   Later estimates differed from the commitments by 0.118 on average, and 96%
     fell inside the commitments' 95% prediction intervals, where 95% are
     expected.
+  46 of the 264 rows come from relations with fewer than 10 estimates. Their
+    intervals can be far too wide or too narrow, so the share inside them says
+    little (see "Relations with few rows" in ?qtp).
   On average, the commitments forecast worse than a running meta-analysis of
     the earlier estimates, by 0.021 per estimate (CRPS, in the units of the
     estimates). The 95% CI 0.016 to 0.026 excludes zero.
@@ -174,7 +177,7 @@ All scores use the observation `y`, its sampling standard error `s`, the commitm
 
 With `reference = "cumulative"` each observation is also forecast by a random-effects meta-analysis of all rows of its relation from earlier years. **Skill** is the difference in CRPS or log score, positive when the commitment wins. Its mean has a standard error clustered by source. `plot(fit)` shows its cumulative sum over years. The log-score skill rewards honest uncertainty more sharply, but one observation far outside a narrow forecast can dominate it. Rows published in the same year are scored separately, so its sum is not a Bayes factor.
 
-By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird) from all its rows, and both forecasters use it. That gives them the same, stable spread, but it uses evidence published after each forecast. `tau = "prequential"` uses only earlier rows, so no forecast sees later evidence. With few earlier rows that estimate is noisy, and an estimate of zero makes both forecasters overconfident. A relation with too few rows borrows the median of the other relations, or 0, and `fit$issues` says how many scored rows did so.
+By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird) from all its rows, and both forecasters use it. That gives them the same, stable spread, but it uses evidence published after each forecast. `tau = "prequential"` uses only earlier rows, so no forecast sees later evidence. With few earlier rows that estimate is noisy, and an estimate of zero makes both forecasters overconfident. A relation with too few rows borrows the median of the other relations, or 0, and `fit$issues` says how many scored rows did so. Tau needs enough rows: with fewer than 10 estimates in a relation, do not read coverage as support for its commitment (`?qtp`, "Relations with few rows").
 
 **Evidence against zero** (`qtp_hq()`). The log likelihood ratio of `N(δ, s²)` against `N(0, s²)` is
 

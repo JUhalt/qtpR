@@ -152,6 +152,7 @@ A warrant for the method is not always a warrant for the number. The CSV column 
   - Gap: 'source' versus 'later' as the default has never been tested. sim2 cannot separate them.
 - **PRG-019. tau = 'relation' by default** (own simulation; high priority). Value: 'relation' (alternatives 'prequential', a number, or a named vector)
   - Gap: No evidence on how the tau option affects skill. Calibration checks are uninformative for small relations.
+  - Record (2026-12-21): tested by the frozen simulations `studies/sim5-fitted-tau` (record C-ALT, one tau for all relations) and `studies/sim6-tau-by-size` (record C-LIMIT). Calibrated with 20 rows per relation and nearly always with 10, not with 5 or fewer. No alternative was safe as a default, so the default stays with a documented limit. The same record is on PRG-020 and PRG-021; the fallback for a relation with one usable row was not run.
 - **PRG-025. Commitment predictive SD** (mixed; high priority). Value: commitment_sd = sqrt(delta_se^2 + anchor_tau_share * tau^2), with blank delta_se read as 0. The total predictive variance in qtp_accuracy is se^2 + commitment_sd^2 + tau^2.
   - Gap: Uncertainty in tau is ignored when k is small.
 - **PRG-027. Normal predictive distribution for both forecasters** (literature; high priority). Value: N(delta, se^2 + u^2 + tau^2) for the commitment, and the same form with the reference mean and SE; CRPS and log score in closed form

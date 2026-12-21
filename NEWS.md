@@ -1,5 +1,10 @@
 # qtpR (development version)
 
+## Relations with few rows (issue #46)
+
+- Two frozen simulations tested the default `tau = "relation"` when tau is estimated from few rows (`studies/sim5-fitted-tau`, `studies/sim6-tau-by-size`). The 95% intervals were calibrated with 20 rows per relation and in 55 of 56 conditions with 10, but in 23 of 56 with 5 and in none with 2 or 3. No alternative tested was safe as a default, so the default stays and no score changes.
+- `?qtp` has a new section, "Relations with few rows". The printed `summary()` counts the scored rows that come from relations with fewer than 10 estimates and says that coverage says little there. `tau_k_small` in `qtp_check()` now covers relations with up to 9 estimates (it was 4); it is still a note.
+
 ## Records and help pages (issue #43)
 
 - `?qtp_se_from_ci` has a new section, "Where a standard error comes from": an SE printed in a paper, one recovered from an interval and one computed from a sample size rest on different assumptions, with the size of the error when an interval is read wrongly.

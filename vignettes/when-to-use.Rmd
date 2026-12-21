@@ -44,3 +44,5 @@ Each decision is an argument of `qtp()`. `?qtp` describes each argument in full,
 | Evidence against zero (legacy) | `evidence` | `"both"` | `"signed"`, `"bayes"` | `?qtp_hq` |
 
 With `tau = "relation"`, the spread of each relation is estimated from rows published after some of its forecasts, so the scores are not strictly prequential. `tau = "prequential"` avoids that, at the cost of noisy estimates from few earlier rows (`?qtp`).
+
+**Plan for at least 10 estimates per relation, and better 20.** Tau is estimated from a relation's own rows. In our simulations the 95% intervals were reliable with 20 rows and nearly always with 10, often wrong with 5, and never right with 2 or 3. With so few rows, an interval around an early estimate contains the later ones even when the early estimate is wrong. Smaller relations can stay in the analysis, but do not read their coverage as support for a commitment (`?qtp`, "Relations with few rows").

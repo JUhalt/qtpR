@@ -1,0 +1,39 @@
+programs per cell: programs per cell: 10000 
+Share of cells passed, small relations
+      pair
+proc   small lower equal small higher
+  REL        0.167 0.125        0.167
+  POOL       0.000 0.729        0.000
+  P10        0.000 0.729        0.000
+  S10        0.792 0.688        0.688
+Share of cells passed, large relations
+      pair
+proc   small lower equal small higher
+  REL        1.000     1        1.000
+  POOL       0.542     1        0.417
+  P10        1.000     1        1.000
+  S10        1.000     1        1.000
+Mean absolute skill error (CRPS)
+      pair
+proc   small lower    equal small higher
+  REL     0.000940 0.000910     0.000931
+  POOL    0.001260 0.000676     0.001020
+  P10     0.000953 0.000596     0.000779
+  S10     0.000801 0.000624     0.000494
+its Monte Carlo SE
+      pair
+proc   small lower   equal small higher
+  REL      1.5e-06 1.2e-06      1.1e-06
+  POOL     2.0e-06 1.2e-06      1.3e-06
+  P10      1.5e-06 9.9e-07      9.7e-07
+  S10      1.5e-06 1.0e-06      7.0e-07
+TPB cells and classes passed (of 12)
+ REL POOL  P10  S10 
+   8    6    7   10 
+Conditions met
+         POOL   P10   S10
+classes FALSE FALSE  TRUE
+skill   FALSE FALSE  TRUE
+tpb     FALSE FALSE FALSE
+better   TRUE  TRUE  TRUE
+RECORD: C-LIMIT 

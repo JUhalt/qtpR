@@ -108,7 +108,8 @@
 #'   \eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
 #' * `tau_k_small`: relations whose tau rests on 2 estimates (when the
 #'   commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
-#'   `min_k_loo` - 1; notes.
+#'   9, where the 95% intervals were often wrong in simulations (see
+#'   "Relations with few rows" in [qtp()]); notes.
 #' * `tau_fallback`: scored rows whose tau came from other relations or was
 #'   set to 0; note.
 #' * `tau_sensitivity` and `tau_hindsight`: the fit rescored with
@@ -2085,14 +2086,14 @@ check_run <- function(cf, opt) {
         flag(A, "tau_k_small", "program", NA, "relations_k2", nrow(k2), sprintf("k >= %d", th$tau_min_k_ci),
              "note", sprintf("%d relation(s) (%d scored rows) have only two estimates; when the commitment is one of them, |z| <= 1 and coverage is 100%% by construction.",
                              nrow(k2), sum(k2$scored)))
-      kmid <- tt[tt$k >= 3 & tt$k < th$min_k_loo & tt$scored > 0, , drop = FALSE]
+      kmid <- tt[tt$k >= 3 & tt$k < small_relation_rows & tt$scored > 0, , drop = FALSE]
       if (nrow(kmid))
-        flag(A, "tau_k_small", "program", NA, "relations_k3", nrow(kmid), sprintf("k >= %d", th$min_k_loo),
-             "note", sprintf("%d relation(s) (%d scored rows) estimate tau from 3-%d estimates; their Q-profile upper limits reach %.3f.",
-                             nrow(kmid), sum(kmid$scored), th$min_k_loo - 1, max(kmid$tau_hi)))
+        flag(A, "tau_k_small", "program", NA, "relations_k3", nrow(kmid), sprintf("k >= %d", small_relation_rows),
+             "note", sprintf("%d relation(s) (%d scored rows) estimate tau from 3-%d estimates; their Q-profile upper limits reach %.3f. Coverage says little in relations this small (see \"Relations with few rows\" in ?qtp).",
+                             nrow(kmid), sum(kmid$scored), small_relation_rows - 1L, max(kmid$tau_hi)))
       if (!nrow(k2) && !nrow(kmid))
         flag(A, "tau_k_small", "program", NA, "relations", 0, "0", "ok",
-             sprintf("Every scored relation estimates tau from %d or more estimates.", th$min_k_loo))
+             sprintf("Every scored relation estimates tau from %d or more estimates.", small_relation_rows))
     }
     if ("tau_source" %in% names(s)) {
       fb <- sum(s$tau_source %in% c("other relations", "none (0)"))

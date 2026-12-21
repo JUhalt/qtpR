@@ -7,13 +7,21 @@
 # uncertainty only. Words that grade a difference ("slightly") or label a
 # program ("progressive") would need cut-offs calibrated across programs, and
 # there are none. `words` names the forecasts, the rows, the reference and
-# the clusters.
-plain_words <- function(x, words, skill = TRUE, digits = 3) {
+# the clusters. `small` is the number of scored rows in relations with fewer
+# than small_relation_rows estimates, where coverage says little (the tests
+# studies/sim5-fitted-tau and sim6-tau-by-size).
+small_relation_rows <- 10L
+
+plain_words <- function(x, words, skill = TRUE, digits = 3, small = 0L) {
   f <- function(v) formatC(v, digits = digits, format = "f")
   if (!isTRUE(x$accuracy_n > 0)) return(character())
   out <- sprintf("%s differed from the %s by %s on average, and %.0f%% fell inside the %s' 95%% prediction intervals, where 95%% are expected.",
                  words[["rows"]], words[["forecasts"]], f(x$mean_absolute_error), 100 * x$coverage_95,
                  words[["forecasts"]])
+  if (isTRUE(small > 0))
+    out <- c(out, sprintf("%s %d rows %s from relations with fewer than %d estimates. Their intervals can be far too wide or too narrow, so the share inside them says little (see \"Relations with few rows\" in ?qtp).",
+                          if (small == x$accuracy_n) "All" else sprintf("%d of the", small),
+                          x$accuracy_n, if (small == 1L) "comes" else "come", small_relation_rows))
   if (skill && isTRUE(x$skill_n > 0)) {
     s <- x$skill_crps
     than <- sprintf("than %s", words[["reference"]])

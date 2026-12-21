@@ -58,7 +58,9 @@ not strictly prequential. \code{"prequential"} estimates it for each row
 from the rows of its relation published in strictly earlier years, so
 no forecast uses later evidence; estimates from few earlier rows are
 noisy, and an estimate of 0 makes both forecasters overconfident,
-which the log score punishes heavily. Either way, a relation with too
+which the log score punishes heavily. Neither is reliable for a
+relation with fewer than 10 rows; see "Relations with few rows". Either
+way, a relation with too
 few rows uses the median of the other relations' estimates, or 0 when
 there is none; column \code{tau_source} and the fit's issues report these
 fallbacks. Or a nonnegative number, or a named vector with one value
@@ -128,6 +130,33 @@ conditional for estimated benchmarks. For study-level data, where each
 review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{qtp_reviews()}};
 \code{\link[=qtp_progress]{qtp_progress()}} gives unconditional tests of estimated checkpoints.
 }
+\section{Relations with few rows}{
+
+With \code{tau = "relation"} the spread of a relation is estimated from its own
+rows. That needs enough rows. Two simulations, with rules fixed before
+they ran, showed how many (\code{studies/sim5-fitted-tau} and
+\code{studies/sim6-tau-by-size} in the package's repository):
+\itemize{
+\item \strong{20 rows}: the 95\% intervals were calibrated in all 56 conditions.
+\item \strong{10 rows}: in 55 of 56, and the last was too close to call.
+\item \strong{5 rows}: in 23 of 56.
+\item \strong{2 or 3 rows}: in none. When the commitment was an estimate from the
+same relation, the intervals contained every later estimate, even if
+the commitment was wrong. When it came from a theory, they could contain
+far too few (77\% in the worst condition).
+}
+
+So do not read 95\% coverage in a small relation as support for its
+commitment. The comparison with the running meta-analysis is less
+affected, because both forecasters use the same tau.
+
+Giving every relation one shared tau is not a safe way out. It worked when
+tau was unrelated to the number of rows. When small relations varied less
+or more than large ones, between 56\% and 100\% of the estimates fell inside
+their 95\% intervals. If you know the spread from other work, supply it as
+\code{tau}.
+}
+
 \section{Missing commitment uncertainty}{
 
 Enter \code{delta_se = 0} for an exact prediction. A blank \code{delta_se} is

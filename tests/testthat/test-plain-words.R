@@ -61,3 +61,29 @@ test_that("both summaries print the sentences and grade nothing", {
   expect_match(out[2], "Later samples differed from the checkpoints by 0.262", fixed = TRUE)
   expect_false(any(grepl("slightly|much better|much worse|degenerat|maturing", out)))
 })
+
+test_that("rows in relations with few estimates are counted (sim5, sim6)", {
+  small <- function(small, n = 50L)
+    plain_words(line(.01, .002, n = n), c(forecasts = "commitments", row = "estimate", rows = "Later estimates",
+                                          cluster = "source", clusters = "sources", reference = "the average"),
+                small = small)
+  expect_match(small(12L)[2], "^12 of the 50 rows come from relations with fewer than 10 estimates")
+  expect_match(small(1L)[2], "^1 of the 50 rows comes from")
+  expect_match(small(50L)[2], "^All 50 rows come from")
+  expect_false(any(grepl("fewer than 10 estimates", small(0L))))
+
+  # Relation a has 9 usable estimates and b has 10. A repeated row is no new
+  # evidence, and a row without an SE is not usable.
+  d <- data.frame(source_id = paste0("s", 1:21), relation = rep(c("a", "b"), c(10, 11)), year = c(2001:2010, 2001:2011),
+                  estimate = c(.1, .3, .2, .25, .15, .22, .18, .27, .12, .2, seq(.1, .3, length.out = 11)), se = .05,
+                  delta = .2, delta_se = 0, anchor_type = "theory_derived", anchor_id = "t", anchor_year = 2000)
+  d$se[c(10, 21)] <- NA
+  again <- d[1, ]
+  fit <- function(...) suppressWarnings(qtp(rbind(d, again), commitment = "provided", ...))
+  s <- summary(fit())
+  expect_identical(attr(s, "small_relation_rows"), sum(fit()$rows$relation == "a" & !is.na(fit()$rows$crps)))
+  expect_output(print(s), "rows come from relations with fewer than 10")
+  # A supplied tau does not rest on the relation's rows
+  expect_identical(attr(summary(fit(tau = .05)), "small_relation_rows"), 0L)
+  expect_output(print(summary(fit(tau = .05))), "In plain words")
+})
