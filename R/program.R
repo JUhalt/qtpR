@@ -466,15 +466,32 @@ stacking_hint <- function(d, mapped = character()) {
 #'   the commitment was wrong. When it came from a theory, they could contain
 #'   far too few (77% in the worst condition).
 #'
-#' So do not read 95% coverage in a small relation as support for its
-#' commitment. The comparison with the running meta-analysis is less
-#' affected, because both forecasters use the same tau.
+#' The simulated estimates were normal, with an average tau of at most .15
+#' and no selective publication. Real data can be less kind.
 #'
-#' Giving every relation one shared tau is not a safe way out. It worked when
-#' tau was unrelated to the number of rows. When small relations varied less
-#' or more than large ones, between 56% and 100% of the estimates fell inside
-#' their 95% intervals. If you know the spread from other work, supply it as
-#' `tau`.
+#' What this means for reading a fit:
+#' * **Coverage.** Do not read 95% coverage in a small relation as support for
+#'   its commitment. Even at 10 or 20 rows coverage is lenient towards a
+#'   commitment that comes from the same relation, because its misses widen
+#'   the estimated spread. When such a value was .10 too high (tau .05), 88%
+#'   and 84% of the later estimates fell inside, against 78% and 77% with the
+#'   true tau.
+#' * **Skill.** The comparison with the running meta-analysis is off too. The
+#'   mean error of the CRPS skill was .006 with 2 rows, .004 with 3 and .001
+#'   with 10 or 20. Whether its 95% interval excluded zero differed from the
+#'   result with the true tau in up to 34% of programs with 3 rows, and in up
+#'   to 10% with 10.
+#' * **`tau = "prequential"`** was calibrated in 11 of 56 conditions with 10
+#'   rows and in 16 of 56 with 20, mostly because its intervals were too
+#'   narrow. Use it to show results that no later evidence has touched, not
+#'   to judge calibration.
+#' * **One tau shared by all relations** is not a safe way out. It did better
+#'   when tau was unrelated to the number of rows, but still failed in many
+#'   conditions with 2 or 3 rows. When small relations varied less or more
+#'   than large ones, between 56% and 100% of the estimates in small
+#'   relations fell inside their 95% intervals.
+#'
+#' If you know the spread from other work, supply it as `tau`.
 #'
 #' @section Missing commitment uncertainty:
 #' Enter `delta_se = 0` for an exact prediction. A blank `delta_se` is
@@ -546,10 +563,10 @@ stacking_hint <- function(d, mapped = character()) {
 #'   from the rows of its relation published in strictly earlier years, so
 #'   no forecast uses later evidence; estimates from few earlier rows are
 #'   noisy, and an estimate of 0 makes both forecasters overconfident,
-#'   which the log score punishes heavily. Neither is reliable for a
-#'   relation with fewer than 10 rows; see "Relations with few rows". Either
-#'   way, a relation with too
-#'   few rows uses the median of the other relations' estimates, or 0 when
+#'   which the log score punishes heavily. The default is not reliable for
+#'   relations with fewer than 10 rows, and `"prequential"` seldom gave
+#'   calibrated intervals at any size tested; see "Relations with few rows".
+#'   Either way, a relation with too few rows uses the median of the other relations' estimates, or 0 when
 #'   there is none; column `tau_source` and the fit's issues report these
 #'   fallbacks. Or a nonnegative number, or a named vector with one value
 #'   per relation.
@@ -1236,19 +1253,10 @@ print.qtp_fit <- function(x, ...) {
 summary.qtp_fit <- function(object, ...) {
   out <- qtp_aggregate(object)
   attr(out, "settings") <- object[c("commitment", "holdout", "reference", "evidence", "tau")]
-  attr(out, "small_relation_rows") <- small_relation_scored(object)
+  attr(out, "small_relation_rows") <- with(object$rows, small_relation_count(
+    relation[included %in% TRUE & !is.na(crps)], relation[evidence_rows(object$rows)]))
   class(out) <- c("qtp_summary", class(out))
   out
-}
-
-# Scored rows in relations whose own tau rests on fewer than
-# small_relation_rows estimates (tau = "relation" only)
-small_relation_scored <- function(fit) {
-  d <- fit$rows
-  if (!identical(fit$tau, "relation")) return(0L)
-  k <- table(d$relation[evidence_rows(d)])
-  scored <- d$relation[d$included %in% TRUE & !is.na(d$crps)]
-  sum(as.integer(k[as.character(scored)]) < small_relation_rows)
 }
 
 tau_label <- function(tau) if (is.character(tau)) paste0("'", tau, "'") else "supplied"
@@ -1281,10 +1289,11 @@ print.qtp_summary <- function(x, digits = 3, ...) {
       cat("    (standard errors from fewer than 10 sources are unreliable)\n")
   }
   cat_plain_words(plain_words(x, c(
-    forecasts = "commitments", row = "estimate", rows = "Later estimates", cluster = "source",
+    forecasts = "commitments", row = "estimate",
+    rows = scored_noun("estimates", s$holdout, c("source", "later")), cluster = "source",
     clusters = "sources", reference = "a running meta-analysis of the earlier estimates"),
     skill = identical(s$reference, "cumulative"), digits = digits,
-    small = attr(x, "small_relation_rows")))
+    caution = tau_caution(s$tau, attr(x, "small_relation_rows"))))
   cat("\nEvidence against zero (legacy HQ/TQ; not a measure of accuracy)\n")
   if (!is.null(x$signed_total))
     cat("  signed TQ, variance-scaled ", f(x$signed_total), " over ", x$signed_scored, " rows\n", sep = "")

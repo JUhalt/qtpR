@@ -2,16 +2,16 @@
 
 **Did the numbers hold up?** Theories and reviews state how large an effect should be: attitudes should correlate about .45 with intentions, an intervention should move behavior by about a fifth of a standard deviation. **qtpR** treats such a number as a forecast and checks it against the studies that came later. It answers three questions:
 
-1. How far off was the number, and did later results fall inside its stated range?
+1. How far off was the number, and did later results fall inside the range one should expect?
 2. Did it forecast later results better than an average of the studies already published?
 3. When the number was revised, did the new one forecast better than the old one?
 
 **An example.** The bundled data hold 58 meta-analyses of the Theory of Planned Behavior and its relatives. For each of 35 relations, such as attitude and intention, the first published average correlation is the forecast, and 264 later estimates test it.
 
-- **How far off?** Later estimates differed from the first value by .12 on average, on a scale from −1 to 1. The forecasts allowed for this: 96% of later estimates fell inside their 95% ranges.
+- **How far off?** Later estimates differed from the first value by .12 on average, on a scale from −1 to 1. Studies of one relation differ from each other. Once that spread, estimated from the same data, is allowed for, 96% of later estimates fell inside the forecasts' 95% ranges. Without it, only 43% did.
 - **Better than averaging?** No. An average of the studies published before each estimate forecast it better, by .021 per estimate (95% CI .016 to .026).
 
-So the first published values were off by no more than their stated uncertainty, but a reader who kept averaging the new studies would have done better. This does not say that the theory is wrong. These first values came from data, not from the theory, and the scores judge the numbers, not the explanation behind them.
+So the first published values missed by about as much as studies of one relation differ anyway, and a reader who kept averaging the new studies would have done better. This does not say that the theory is wrong. These first values came from data, not from the theory, and the scores judge the numbers, not the explanation behind them.
 
 `summary()` prints sentences like these for your own data. Behind them are two families of scores that answer different questions:
 
@@ -177,7 +177,7 @@ All scores use the observation `y`, its sampling standard error `s`, the commitm
 
 With `reference = "cumulative"` each observation is also forecast by a random-effects meta-analysis of all rows of its relation from earlier years. **Skill** is the difference in CRPS or log score, positive when the commitment wins. Its mean has a standard error clustered by source. `plot(fit)` shows its cumulative sum over years. The log-score skill rewards honest uncertainty more sharply, but one observation far outside a narrow forecast can dominate it. Rows published in the same year are scored separately, so its sum is not a Bayes factor.
 
-By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird) from all its rows, and both forecasters use it. That gives them the same, stable spread, but it uses evidence published after each forecast. `tau = "prequential"` uses only earlier rows, so no forecast sees later evidence. With few earlier rows that estimate is noisy, and an estimate of zero makes both forecasters overconfident. A relation with too few rows borrows the median of the other relations, or 0, and `fit$issues` says how many scored rows did so. Tau needs enough rows: with fewer than 10 estimates in a relation, do not read coverage as support for its commitment (`?qtp`, "Relations with few rows").
+By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird) from all its rows, and both forecasters use it. That gives them the same, stable spread, but it uses evidence published after each forecast. `tau = "prequential"` uses only earlier rows, so no forecast sees later evidence. With few earlier rows that estimate is noisy, and an estimate of zero makes both forecasters overconfident; in our simulations its intervals were often too narrow even with 20 rows per relation. A relation with too few rows borrows the median of the other relations, or 0, and `fit$issues` says how many scored rows did so. Tau needs enough rows: with fewer than 10 estimates in a relation, do not read coverage as support for its commitment (`?qtp`, "Relations with few rows").
 
 **Evidence against zero** (`qtp_hq()`). The log likelihood ratio of `N(δ, s²)` against `N(0, s²)` is
 

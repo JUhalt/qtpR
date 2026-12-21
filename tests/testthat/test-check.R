@@ -1187,3 +1187,39 @@ test_that("ci_consistency, cluster_df and effect_type warn only for their warran
   expect_identical(df_word(df_warning = 25), "past cut-off")
   expect_identical(df_word(df_warning = 25, df_serious = 23), "serious")
 })
+
+test_that("tau_k_small reports lone relations and is skipped for a supplied tau", {
+  d <- data.frame(source_id = paste0("s", 1:28), relation = rep(c("a", "b", "c"), c(12, 15, 1)),
+                  year = c(2001:2012, 2001:2015, 2005), estimate = .2 + rep_len(c(-.06, .02, .05, -.01), 28), se = .05,
+                  delta = .2, delta_se = 0, anchor_type = "theory_derived", anchor_id = "t", anchor_year = 2000)
+  flags <- function(...) {
+    f <- suppressWarnings(qtp_check(qtp(d, commitment = "provided", ...), checks = "heterogeneity", B = 20, seed = 1))$flags
+    f[f$check == "tau_k_small", ]
+  }
+  lone <- flags()
+  expect_identical(lone$statistic, "relations_k1")
+  expect_identical(as.character(lone$severity), "note")
+  expect_match(lone$message, "1 relation(s) (1 scored rows) have fewer than two usable estimates", fixed = TRUE)
+  expect_identical(as.character(flags(tau = .05)$severity), "skipped")
+  d <- d[d$relation != "c", ]
+  expect_identical(as.character(flags()$severity), "ok")
+})
+
+test_that("an unrecognized effect type neither makes nor hides a mismatch", {
+  d <- data.frame(relation = "a", .scored = TRUE, delta = .2, delta_effect_type = "observed",
+                  effect_type = c("observed", "corrected", "observed"))
+  tab <- function(types) { d$effect_type <- types; check_effect_type_table(d, "effect_type")[c("mixed", "mismatch")] }
+  expect_true(all(unlist(tab(c("observed", "corrected", "observed")))))
+  expect_true(all(unlist(tab(c("observed", "corrected", "weird")))))
+  expect_false(any(unlist(tab(c("observed", "observed", "weird")))))
+  expect_false(any(unlist(tab(rep("weird", 3)))))
+})
+
+test_that("a check object saved before the column untested_cutoff still prints", {
+  set.seed(1)
+  x <- suppressWarnings(qtp_check(qtp(qtp_simulate(tau = .05), commitment = "provided"), B = 20, seed = 1))
+  x$flags$untested_cutoff <- NULL
+  expect_output(print(x, detail = TRUE), "checks:")
+  expect_output(print(x), "checks:")
+  expect_s3_class(summary(x), "data.frame")
+})

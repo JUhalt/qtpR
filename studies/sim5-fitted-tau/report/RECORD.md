@@ -36,7 +36,38 @@ Range of the coverage of the 95% interval over the deciding cells (should be .95
 - **A value from a theory** can go wrong either way. Its coverage fell to .77 at 2 rows.
 - **`tau = "prequential"`** is poor nearly everywhere, because the first forecasts rest on a tau from two or three rows, or on 0.
 
-Skill, the comparison of the two forecasters, is less affected: the mean absolute error of the CRPS skill was .0030 with the default and .0020 with the shared tau. On the TPB layout without a shift it was at most .0013 with the default and .0026 with the shared tau.
+## Skill, reading and detection
+
+**Skill error** (mean absolute difference from the CRPS skill under the true tau, over all even cells) was .0030 with the default and .0020 with the shared tau. It depends on size:
+
+| Rows per relation | 2 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|
+| Default | .0063 | .0039 | .0025 | .0014 | .0010 |
+| Shared tau | .0024 | .0022 | .0020 | .0017 | .0015 |
+
+At 2 rows with a benchmark from the data, skill is 0 by construction, so the error there comes from the theory cells alone. On the TPB layout without a shift it was at most .0013 with the default and .0026 with the shared tau.
+
+**Reading.** How often the 95% interval of the skill lay on another side of zero than with the true tau, in % of programs (mean over cells / worst cell):
+
+| Rows per relation | 2 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|
+| Default | 5 / 24 | 7 / 34 | 6 / 15 | 4 / 10 | 2 / 6 |
+| Shared tau | 3 / 11 | 4 / 35 | 5 / 27 | 4 / 36 | 3 / 37 |
+
+Nearly all of these gain or lose a clear result. A clear result with the opposite sign came up in at most .03% of the programs of any cell with the default.
+
+**Detection.** Coverage of a benchmark from the data that is .10 too high (lower is better, the true tau shows what is possible):
+
+| Rows per relation | 2 | 3 | 5 | 10 | 20 |
+|---|---|---|---|---|---|
+| Tau 0, default | 1.00 | 1.00 | .89 | .76 | .60 |
+| Tau 0, true tau | .50 | .48 | .48 | .45 | .43 |
+| Tau .05, default | 1.00 | 1.00 | .93 | .88 | .84 |
+| Tau .05, true tau | .79 | .78 | .79 | .78 | .77 |
+| Tau .15, default | 1.00 | 1.00 | .95 | .93 | .92 |
+| Tau .15, true tau | .90 | .90 | .90 | .90 | .90 |
+
+So a calibrated interval does not make coverage a sharp test. Even with 20 rows, a wrong benchmark from the same relation widens the estimated spread and hides part of its own miss. Skill keeps more of the signal: with 10 rows and such a benchmark its mean was −.033 with the default and −.035 with the true tau.
 
 ## The register's older criterion gives the same answer
 

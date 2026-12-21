@@ -2,8 +2,8 @@
 
 ## Relations with few rows (issue #46)
 
-- Two frozen simulations tested the default `tau = "relation"` when tau is estimated from few rows (`studies/sim5-fitted-tau`, `studies/sim6-tau-by-size`). The 95% intervals were calibrated with 20 rows per relation and in 55 of 56 conditions with 10, but in 23 of 56 with 5 and in none with 2 or 3. No alternative tested was safe as a default, so the default stays and no score changes.
-- `?qtp` has a new section, "Relations with few rows". The printed `summary()` counts the scored rows that come from relations with fewer than 10 estimates and says that coverage says little there. `tau_k_small` in `qtp_check()` now covers relations with up to 9 estimates (it was 4); it is still a note.
+- Two frozen simulations tested the default `tau = "relation"` when tau is estimated from few rows (`studies/sim5-fitted-tau`, `studies/sim6-tau-by-size`). The 95% intervals were calibrated with 20 rows per relation and in 55 of 56 conditions with 10, but in 23 of 56 with 5 and in none with 2 or 3. `tau = "prequential"` was calibrated in 11 of 56 with 10 rows and 16 of 56 with 20. No alternative tested was safe as a default, so the default stays and no score changes.
+- `?qtp` has a new section, "Relations with few rows". The printed `summary()` counts the scored rows that come from relations with fewer than 10 estimates and says that coverage says little there; for a prequential fit it says that the intervals were often too narrow. `tau_k_small` in `qtp_check()` now covers relations with up to 9 estimates (it was 4) and scored relations with fewer than 2, which it missed, and is skipped when `tau` was supplied; it is still a note.
 
 ## Records and help pages (issue #43)
 
@@ -20,7 +20,7 @@
 - A check of `qtp_check()` gives a warning or a failure only when published work or a frozen simulation of this project supports its rule. These are `coverage_narrow`, `coverage_wide` and their two reference versions, `overlap`, `effect_type`, `trend` and `cluster_df` (below 4 degrees of freedom). `ci_consistency` still fails an interval whose lower bound lies above its upper bound, which is an error by definition.
 - Every other check gives at most a note. When its figure is past the cut-off, the note says "past an untested cut-off" and comes first in the printed result. Its figures and advice are unchanged. `x$flags` and `summary(x)` have a new column, `untested_cutoff`, that marks these notes.
 - On the intention-behavior example this turns four of five warnings into notes; the time trend still warns. `tools/check-warrants.md` lists every changed check with its reason.
-- An effect-type label that is not recognized no longer counts as a mismatch. The message about repeated values no longer says that chance cannot produce them.
+- An effect-type label that is not recognized no longer counts as a mismatch or a mix; it has its own note. The message about repeated values no longer says that chance cannot produce them.
 
 ## Before you start
 

@@ -17,7 +17,7 @@ Share of the mixed cells in which a class of relations was calibrated (small: 2,
 | Default from 10 rows, tau of the small ones below (S10) | .79 | .69 | .69 | 1 | 1 | 1 |
 
 - **One tau for all relations is not a safe default.** It won in sim5, where tau had nothing to do with size. When small relations varied less or more than large ones, it was never calibrated in the small relations: coverage of the commitment ran from .56 to 1.00. In the TPB sheet, small relations do vary less.
-- **S10 came closest.** It had the best coverage in small relations and a smaller skill error than the default in all three pairings. It failed condition 3: in one cell of the TPB layout (small relations vary more, and tau differs within the class), its coverage in small relations was .918, where the default's .969 passed. At 2 rows it was calibrated in fewer than half of the cells.
+- **S10 came closest.** Over the three pairings it was calibrated in the most cells for small relations (with equal tau, POOL and P10 did slightly better), and it had a smaller skill error than the default in all three pairings. It failed condition 3: in one cell of the TPB layout (small relations vary more, and tau differs within the class), its coverage in small relations was .918, where the default's .969 passed. At 2 rows it was calibrated in fewer than half of the cells.
 - **At 2 rows nothing is reliable.** Without outside information, no procedure tested here gives a trustworthy interval.
 
 ## How the two studies fit together

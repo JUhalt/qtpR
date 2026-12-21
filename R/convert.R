@@ -64,9 +64,10 @@ qtp_fisher_z <- function(r, n = NULL) {
 #' intervals are.
 #'
 #' @section Where a standard error comes from:
-#' Every score divides by an SE, so an SE that is too small makes a forecast
-#' look worse than it was, and one that is too large makes it look better.
-#' An SE can come from three places. They rest on different assumptions and
+#' Every score uses the SE of the estimate. One that is too small makes the
+#' intervals too narrow: forecasts miss more often than they should. One that
+#' is too large makes them too wide, which inflates coverage. On average,
+#' either error worsens the CRPS and the log score. An SE can come from three places. They rest on different assumptions and
 #' are not interchangeable:
 #'
 #' | Source | What it assumes | What goes wrong otherwise |

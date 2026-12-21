@@ -141,7 +141,9 @@
                Try: Descriptive: the leave-one-out row shows how much each scored row
                     informs its own tau (x$tau_sensitivity). No threshold for a large
                     change is warranted; if a conclusion depends on it, report the
-                    leave-one-out results or refit with tau = "prequential".
+                    leave-one-out results. A refit with tau = "prequential" uses no
+                    later row, but its intervals were often too narrow in simulations
+                    (see "Relations with few rows" in ?qtp).
         [PASS] tau_estimator_ratio, tau_fallback
       
       3. Independence and dependence: NOTE

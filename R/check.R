@@ -106,7 +106,8 @@
 #'   estimate multiplies tau by a factor outside `tau_ratio`. The row
 #'   checked is the one that changes tau most by factor,
 #'   \eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
-#' * `tau_k_small`: relations whose tau rests on 2 estimates (when the
+#' * `tau_k_small` (not when `tau` was supplied): scored relations with
+#'   fewer than 2 usable estimates, and those whose tau rests on 2 estimates (when the
 #'   commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
 #'   9, where the 95% intervals were often wrong in simulations (see
 #'   "Relations with few rows" in [qtp()]); notes.
@@ -1670,6 +1671,8 @@ check_effect_type_table <- function(rows, col) {
   et <- chk_effect_type_map(rows[[col]])
   scored <- rows$.scored
   rel <- chk_sort(rows$relation[scored])
+  # An unrecognized label has its own finding: it cannot show a mismatch
+  known <- function(types) setdiff(types, "unrecognized")
   out <- lapply(rel, function(r) {
     x <- rows$relation == r
     types <- chk_sort(stats::na.omit(et[x & scored]))
@@ -1679,8 +1682,8 @@ check_effect_type_table <- function(rows, col) {
           character()
     data.frame(relation = r, scored = sum(x & scored), scored_types = paste(types, collapse = ", "),
                commitment_type = if (length(comm) == 1L) comm else if (length(comm)) "mixed" else NA_character_,
-               mixed = length(types) > 1L,
-               mismatch = length(comm) == 1L && length(types) >= 1L && any(types != comm),
+               mixed = length(known(types)) > 1L,
+               mismatch = length(comm) == 1L && length(known(comm)) == 1L && any(known(types) != comm),
                stringsAsFactors = FALSE)
   })
   if (!length(out)) return(NULL)
@@ -2081,17 +2084,29 @@ check_run <- function(cf, opt) {
       if (!nrow(o))
         flag(A, "tau_influential_row", "program", NA, "relations", 0, "0", "ok",
              sprintf("No single estimate moves tau by more than a factor of %.2f.", th$tau_ratio[2L]))
-      k2 <- tt[tt$k == 2 & tt$scored > 0, , drop = FALSE]
+      # Relations with fewer than two usable rows are not in the tau table
+      lone <- !s$relation %in% tt$relation
+      if (cf$mode == "supplied") {
+        skip(A, "tau_k_small", "The fit's tau was supplied, so it does not rest on the relations' rows.")
+        k2 <- kmid <- tt[0L, , drop = FALSE]
+      } else {
+        k2 <- tt[tt$k == 2 & tt$scored > 0, , drop = FALSE]
+        kmid <- tt[tt$k >= 3 & tt$k < small_relation_rows & tt$scored > 0, , drop = FALSE]
+        if (any(lone))
+          flag(A, "tau_k_small", "program", NA, "relations_k1", length(unique(s$relation[lone])), "k >= 2",
+               "note", sprintf("%d relation(s) (%d scored rows) have fewer than two usable estimates, so their tau comes from other relations or is 0.",
+                               length(unique(s$relation[lone])), sum(lone)))
+      }
       if (nrow(k2))
         flag(A, "tau_k_small", "program", NA, "relations_k2", nrow(k2), sprintf("k >= %d", th$tau_min_k_ci),
              "note", sprintf("%d relation(s) (%d scored rows) have only two estimates; when the commitment is one of them, |z| <= 1 and coverage is 100%% by construction.",
                              nrow(k2), sum(k2$scored)))
-      kmid <- tt[tt$k >= 3 & tt$k < small_relation_rows & tt$scored > 0, , drop = FALSE]
       if (nrow(kmid))
         flag(A, "tau_k_small", "program", NA, "relations_k3", nrow(kmid), sprintf("k >= %d", small_relation_rows),
-             "note", sprintf("%d relation(s) (%d scored rows) estimate tau from 3-%d estimates; their Q-profile upper limits reach %.3f. Coverage says little in relations this small (see \"Relations with few rows\" in ?qtp).",
-                             nrow(kmid), sum(kmid$scored), small_relation_rows - 1L, max(kmid$tau_hi)))
-      if (!nrow(k2) && !nrow(kmid))
+             "note", sprintf("%d relation(s) (%d scored rows) estimate tau from 3-%d estimates; their Q-profile upper limits reach %.3f. Coverage says little in relations this small (see \"Relations with few rows\" in ?qtp%s).",
+                             nrow(kmid), sum(kmid$scored), small_relation_rows - 1L, max(kmid$tau_hi),
+                             if (cf$class == "qtp_fit") "" else "; not tested for reviews"))
+      if (cf$mode != "supplied" && !nrow(k2) && !nrow(kmid) && !any(lone))
         flag(A, "tau_k_small", "program", NA, "relations", 0, "0", "ok",
              sprintf("Every scored relation estimates tau from %d or more estimates.", small_relation_rows))
     }
@@ -2374,12 +2389,10 @@ check_run <- function(cf, opt) {
           flag(A, "effect_type", scope, et$relation[i], "mismatch", 1, "commitment type = scored types",
                "serious", sprintf("%s: the commitment is a%s %s effect but the scored rows are %s.",
                                   et$relation[i], if (grepl("^[aeiou]", et$commitment_type[i])) "n" else "",
-                                  et$commitment_type[i], et$scored_types[i]),
-               tested = !grepl("unrecognized", paste(et$commitment_type[i], et$scored_types[i])))
+                                  et$commitment_type[i], et$scored_types[i]))
         for (i in which(et$mixed & !et$mismatch))
           flag(A, "effect_type", scope, et$relation[i], "mixed", 1, "one type", "warning",
-               sprintf("%s: scored rows mix %s effects.", et$relation[i], et$scored_types[i]),
-               tested = !grepl("unrecognized", et$scored_types[i]))
+               sprintf("%s: scored rows mix %s effects.", et$relation[i], et$scored_types[i]))
       }
       raw <- er[[opt$effect_type]]
       unrec <- chk_effect_type_map(raw) %in% "unrecognized"
