@@ -14,17 +14,22 @@ pkgload::load_all(".", quiet = TRUE)
 # differently from most user locales.
 invisible(Sys.setlocale("LC_COLLATE", "C"))
 
+# The snapshot keeps the form that tests/testthat/test-regression.R compares:
+# trajectories as plain data frames, and summaries without the count of rows
+# in small relations (both were added after the first snapshot).
+plain <- function(x) { class(x) <- "data.frame"; x }
+
 snapshot_fit <- function(fit) {
   list(
     fit = fit,
     aggregate_program = qtp_aggregate(fit, "program"),
     aggregate_relation = qtp_aggregate(fit, "relation"),
-    trajectory_default = qtp_trajectory(fit),
-    trajectory_skill_log = qtp_trajectory(fit, "skill_log"),
-    trajectory_signed = qtp_trajectory(fit, "signed_scaled"),
+    trajectory_default = plain(qtp_trajectory(fit)),
+    trajectory_skill_log = plain(qtp_trajectory(fit, "skill_log")),
+    trajectory_signed = plain(qtp_trajectory(fit, "signed_scaled")),
     diagnostics = qtp_diagnostics(fit),
     sensitivity = qtp_sensitivity(fit),
-    summary = summary(fit)
+    summary = structure(summary(fit), small_relation_rows = NULL)
   )
 }
 
