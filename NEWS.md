@@ -4,7 +4,8 @@ The version prepared for the public release on R-universe. It fixes the flaws th
 
 ## Checks of this version
 
-* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2). Not run yet: macOS, Linux, and the declared minimum, R 4.5.0 (issue #44). They are recorded here before the version is tagged.
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2), run locally on 2026-12-21.
+* The full set of GitHub checks passed on 2026-12-21 (run 50921489334): macOS and Windows with the current R, and Ubuntu with R-devel, the current R, the previous minor version and R 4.5.0, the declared minimum (issue #44).
 
 ## Reporting table (issue #41)
 
