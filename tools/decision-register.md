@@ -1,5 +1,7 @@
 # Decision register (2026-12-11)
 
+*Note, 2026-12-21:* since issue 45, a check of `qtp_check()` without support from the literature or from our own simulation gives at most a note. `tools/check-warrants.md` lists the checks that changed. The CHA and CHB rows below describe the severities as they were before that change.
+
 *Note, 2026-12-19:* the six high-priority rows CHB-016, CHA-044, REV-056, SIM-012, SCO-016 and SIM-028 were tested by the frozen simulations of `studies/sim3-defaults/`. Each row now gives its record under PROTOCOL.md, section 5 (W: warrant; C: the default is to change; U: unresolved, no warrant), the behavior after the changes accepted on 2026-12-19, the evidence, the scope and what stays untested. The run is cited as evidence for the record, not as a warrant: the warrant type of the six rows stays "none", so the counts below are unchanged. SIM-028 has records per path and no combined warrant. The decisions are in `tools/decisions-v0.1.0.md` and `studies/sim3-defaults/report/DECISIONS.md`.
 
 *Note, 2026-12-11:* counts quoted from the TPB data in this register (for example 340 scored rows) were computed before the second round of data corrections; the sheet now has 345 scored rows (338 before the seven rows added on 2026-12-19, and 324 before the label changes of 2026-12-18).

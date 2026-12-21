@@ -506,17 +506,18 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-42 checks: 0 FAIL, 5 WARN, 7 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
+42 checks: 0 FAIL, 1 WARN, 11 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
-  WARN  3. Independence and dependence (5 checks)
-        warn: icc_z; note: few_clusters_relation
-  WARN  4. Normality, calibration and scale (9 checks)
-        warn: pit_commitment, pit_reference; note: pit_interpretation,
-          coverage_narrow, ref_coverage_narrow
+  NOTE  3. Independence and dependence (5 checks)
+        note past an untested cut-off: icc_z; note: few_clusters_relation
+  NOTE  4. Normality, calibration and scale (9 checks)
+        note past an untested cut-off: pit_commitment, pit_reference; note:
+          pit_interpretation, coverage_narrow, ref_coverage_narrow
   WARN  5. Exchangeability and comparability (8 checks)
-        warn: trend, published_vs_recomputed; note: effect_type
+        warn: trend; note past an untested cut-off: published_vs_recomputed;
+          note: effect_type
   NOTE  6. Influence (5 checks)
         note: influence_review, skill_log_tails
   N/A   7. Legacy HQ/TQ and Bayes factor assumptions (1 check)
@@ -524,6 +525,8 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
 FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
   reading (descriptive, a known limitation, or a finding too weak for a
   warning); PASS = no problem found; N/A = could not be tested.
+Past an untested cut-off: we do not know how often chance alone does this, so
+  it is not a verdict. It may still be a real problem: read these notes first.
 print(x, detail = TRUE) shows each test's result and what to try next;
   summary(x) gives one row per check with its verdict and advice.
 ```
@@ -535,6 +538,8 @@ print(x, detail = TRUE) shows each test's result and what to try next;
 - **NOTE:** worth reading: a descriptive result, a known limitation, or a finding too weak for a warning.
 - **PASS:** no problem found.
 - **N/A:** the check could not be run on this fit.
+
+Only a few checks can give FAIL or WARN: those whose rule rests on published work or on a simulation of ours, and an interval whose bounds are reversed, which is an error by definition. All other cut-offs are conventions that nobody has tested for this use. A figure past one of them is a **note past an untested cut-off**. Read these notes first, because some point to real errors; but do not count them as failures. The table in `?qtp_check` ("Which checks can warn") gives the support for each.
 
 `?qtp_check` describes each check and its rule, group by group. The checks:
 
@@ -550,10 +555,10 @@ print(x, detail = TRUE) shows each test's result and what to try next;
 
 In the intention–behavior example calibration is the weak point, in two ways:
 
-- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is about .01, which is the FAIL threshold, so the verdict is borderline: WARN at `B = 200, seed = 1` (median p .011; the block above shows the verdict) and FAIL in 4 of 9 runs with `B` = 100, 200 or 500 and seeds 1 to 3. Read it as a calibration problem either way.
+- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is .011 (`B = 200, seed = 1`). This is a note past an untested cut-off (.05), because how often this median falls below .05 by chance has not been tested in full.
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. Across the eight review groups this is not strong enough for a warning (Holm-adjusted p .16), so the coverage check gives notes.
 
-The reference meta-analysis fits worse still (median p < .001; its check is a model check, so its verdict stops at WARN), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
+The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
 
 ## Use your own data
 

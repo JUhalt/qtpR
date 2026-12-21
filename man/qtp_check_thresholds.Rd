@@ -17,11 +17,12 @@ Each threshold is listed, with the checks that use it, in the Thresholds
 section of \code{\link[=qtp_check]{qtp_check()}}. The rule of each check is given in that page's
 sections by group (Group 1 to Group 7), and the evidence for the coverage
 and tau rules in its section "The tau and coverage rules and their
-evidence". For example, \code{pit_warning = .05} and \code{pit_serious = .01}
-apply to the median p-value of the one-row-per-source draws, and
-\code{dev_warning = 2} and \code{dev_serious = 3} are the \eqn{|z|} cut-offs with
-probabilities .046 and .0027 for a draw from the later predictive
-distribution.
+evidence". Most of these values are conventions without a test of how
+often chance passes them, so most checks give at most a note (see "Which
+checks can warn" there). For such a check, changing its threshold changes
+when a note says "past an untested cut-off", never its severity. The
+higher of two levels (\code{pit_serious}, \code{dev_serious}, \code{flip_serious}) then
+has no effect; it is kept so that existing code runs.
 }
 \examples{
 str(qtp_check_thresholds())

@@ -23,26 +23,51 @@
 #' \eqn{u_i = \Phi(z_i)} (the PIT); clusters (sources) \eqn{c} with
 #' \eqn{m_c} rows, \eqn{n = \sum m_c} rows and \eqn{G} clusters.
 #'
+#' @section Which checks can warn:
+#' A check can give a warning or a serious finding only when something other
+#' than judgment supports it: a published source, or a simulation of this
+#' project whose rule was fixed before it ran. One finding needs no cut-off,
+#' because the data contradict themselves.
+#'
+#' | Check | Can give | Support |
+#' |---|---|---|
+#' | `ci_consistency` | serious | A lower bound above its upper bound is an error by definition |
+#' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
+#' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
+#' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
+#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction (`studies/sim3-defaults`; limits below) |
+#' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
+#'
+#' Every other check gives **at most a note**. Its cut-off is a convention or
+#' a judgment that nobody has tested for this use, so we do not know how
+#' often it is passed by chance. When a figure is past such a cut-off, the
+#' finding has `untested_cutoff = TRUE`, and the printed result says "past an
+#' untested cut-off". Read these notes first: some point to real errors, such
+#' as a block of values copied from one relation to another. The cut-offs are
+#' listed below under each group. Two levels of cut-off in one check
+#' (`pit_warning` and `pit_serious`, `dev_warning` and `dev_serious`) now
+#' lead to the same note.
+#'
 #' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
 #'   significant digits, in two or more relations. Per source and pair of
 #'   relations, `shared` counts the repeated values and `share_smaller` =
-#'   shared / rows of the smaller relation. Serious for a source with a
+#'   shared / rows of the smaller relation. Past the cut-off for a source with a
 #'   link of `shared` \eqn{\ge} `dup_serious_shared`, or \eqn{\ge 2} with
 #'   `share_smaller` \eqn{\ge} `dup_serious_share` (a transcription shift);
 #'   other links are one note.
-#' * `ci_consistency` (only with both `ci` columns): a reversed interval or
-#'   an estimate outside \[lower - `ci_tol`, upper + `ci_tol`\] is serious
-#'   per row (columns may be shifted); a single bound is a warning; an SE
-#'   that does not match the width of a 95% interval,
-#'   \eqn{s / ((U - L) / (2 \times 1.96))} outside `se_ci_ratio`, is a note.
+#' * `ci_consistency` (only with both `ci` columns): a reversed interval is
+#'   serious; an estimate outside \[lower - `ci_tol`, upper + `ci_tol`\]
+#'   (columns may be shifted; `ci_tol` assumes two reported decimals), a
+#'   single bound, and an SE that does not match the width of a 95% interval,
+#'   \eqn{s / ((U - L) / (2 \times 1.96))} outside `se_ci_ratio`, are notes.
 #' * `sign_suspect` and `outliers` (relations with at least `min_k_sign`
 #'   evidence rows): the externally standardized residual
 #'   \eqn{r_i = (y_i - \hat\mu_{-i}) / \sqrt{v_i + \hat\tau_{-i}^2 +
 #'   1/W^*_{-i}}}, with \eqn{\hat\tau_{-i}} (estimator `aux_tau`) and the
 #'   random-effects mean \eqn{\hat\mu_{-i}} computed without row \eqn{i}.
 #'   A row of the opposite sign to \eqn{\hat\mu_{-i}} with
-#'   \eqn{|r_i| >} `rstudent` is a warning (reverse-coded scale?); the count
+#'   \eqn{|r_i| >} `rstudent` is past the cut-off (reverse-coded scale?); the count
 #'   of \eqn{|r_i| >} `rstudent` against a Poisson count with mean
 #'   \eqn{2\Phi(-3)} per row is a note when its upper-tail p is below
 #'   `outlier_poisson_p`.
@@ -50,10 +75,10 @@
 #'   \eqn{s \times 2 \times 1.959964} lies within 1e-4 of a multiple of .01
 #'   (back-computed from a 2-decimal CI). Its possible relative error is
 #'   \eqn{(.01/3.92)/s}. Note when hits are at least `se_rounded_share` of
-#'   the rows and some have an error of `se_rel_err` or more; warning when
-#'   those rows also hold `se_hq_share` of unscaled HQ.
+#'   the rows and some have an error of `se_rel_err` or more; past the
+#'   cut-off when those rows also hold `se_hq_share` of unscaled HQ.
 #' * `implied_n`: the sample size an SE implies, \eqn{((1 - y^2)/s)^2 + 1}
-#'   for correlations and \eqn{1/s^2 + 3} for Fisher z. Warning for rows
+#'   for correlations and \eqn{1/s^2 + 3} for Fisher z. Past the cut-off: rows
 #'   implying fewer than `implied_n_min` participants and, with a sample
 #'   size column, for rows implying more than `implied_n_ratio` times the
 #'   reported N.
@@ -74,11 +99,12 @@
 #' maximizes \eqn{-\frac12[\sum \log(v_i + \tau^2) + \log \sum w_i(\tau^2)
 #' + Q(\tau^2)]}. Leave-one-out tau uses the fit's estimator.
 #' * `tau_dl_outside_ci` (k \eqn{\ge} `tau_min_k_ci`): the fit's (DL) tau
-#'   lies outside its Q-profile CI; warning per relation.
-#' * `tau_estimator_ratio`: PM/DL outside `tau_ratio`; warning per relation.
+#'   lies outside its Q-profile CI; one finding per relation.
+#' * `tau_estimator_ratio`: PM/DL outside `tau_ratio`; one finding per
+#'   relation.
 #' * `tau_influential_row` (k \eqn{\ge} `min_k_loo`): leaving out one
-#'   estimate multiplies tau by a factor outside `tau_ratio`; warning. The
-#'   row checked is the one that changes tau most by factor,
+#'   estimate multiplies tau by a factor outside `tau_ratio`. The row
+#'   checked is the one that changes tau most by factor,
 #'   \eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
 #' * `tau_k_small`: relations whose tau rests on 2 estimates (when the
 #'   commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
@@ -110,11 +136,12 @@
 #' with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 #' \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 #' 2018).
-#' * `icc_z`: design effect of z above `deff_warning` (warning) or
-#'   `deff_note` (note).
+#' * `icc_z`: design effect of z above `deff_note`; past the cut-off above
+#'   `deff_warning`.
 #' * `icc_skill`: the larger skill design effect above `deff_warning`; note.
-#' * `cluster_df`: smallest Satterthwaite df of the skill means below
-#'   `df_serious`, `df_warning` or `df_note`.
+#' * `cluster_df`: smallest Satterthwaite df of the skill means: serious
+#'   below `df_serious`; a note below `df_note`, past the cut-off below
+#'   `df_warning`.
 #' * `few_clusters_relation`: relations whose skill rows come from fewer
 #'   than `few_clusters` sources; note.
 #' * `overlap`: whether sources share primary studies (column
@@ -146,16 +173,17 @@
 #' draws, each on its own random one-row-per-source selection). When no
 #' two rows share a forecast's error (every commitment stated exactly), the
 #' asymptotic p-values are used; they are exact for independent rows.
-#' * `pit_commitment`: median Anderson-Darling p below `pit_serious`
-#'   (serious) or `pit_warning` (warning); a rejection on all rows only is a
-#'   note. With `B = 0` the severity is at most a note, and the asymptotic
-#'   p treats each commitment as exact, so it rejects too often when rows
-#'   share a commitment's error.
-#' * `pit_reference`: the same, at most a warning (a model check).
+#' * `pit_commitment`: past the cut-off when the median Anderson-Darling p
+#'   is below `pit_warning`; a rejection on all rows only is an ordinary
+#'   note, and so is any rejection with `B = 0`, where the asymptotic p
+#'   treats each commitment as exact and rejects too often when rows share a
+#'   commitment's error.
+#' * `pit_reference`: the same for the reference (a model check).
 #' * `pit_interpretation`: what the two results together mean.
 #' * `tails`: more than `tail_ratio` times 2.5% of rows (and at least
-#'   `tail_min`) beyond one 95% predictive limit (warning), or at least 3
-#'   rows and `z3_ratio` times the expected number with \eqn{|z| > 3} (note).
+#'   `tail_min`) beyond one 95% predictive limit (past the cut-off), or at
+#'   least 3 rows and `z3_ratio` times the expected number with
+#'   \eqn{|z| > 3} (note).
 #' * `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`,
 #'   `ref_coverage_wide`: per group with at least `cov_min_n` rows, a joint
 #'   test of the coverage of the 50% and 95% predictive intervals ("too
@@ -167,7 +195,7 @@
 #'   defined in "The tau and coverage rules and their evidence" below.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
-#'   warning when at least `scale_share` of the rows put more than
+#'   past the cut-off when at least `scale_share` of the rows put more than
 #'   `scale_mass` there.
 #'
 #' @section Group 5, exchangeability and comparability (`"comparability"`):
@@ -175,14 +203,16 @@
 #'   relation (column `effect_type`; the commitment's type from
 #'   `delta_effect_type` or from the founding source's rows). A commitment
 #'   of another type than its scored rows is serious; mixed types a
-#'   warning; no column a note.
+#'   warning; no column, or a label that is not recognized, a note.
 #' * `founder_deviation`: each commitment's position in the predictive
 #'   distribution of its later evidence (other sources, not before it),
 #'   \eqn{dev_z = (\delta - \mu_L)/\sqrt{\tau_L^2 + V_L + u^2}}, with
 #'   \eqn{\tau_L} (estimator `aux_tau`), random-effects mean \eqn{\mu_L} and
 #'   its variance \eqn{V_L} from the later rows and \eqn{u} = `delta_se`.
-#'   For empirical commitments \eqn{|dev_z|} above `dev_serious` is serious
-#'   and above `dev_warning` a warning; for theory-derived values a note.
+#'   For empirical commitments \eqn{|dev_z|} above `dev_warning` is past the
+#'   cut-off; for theory-derived values it is an ordinary note. With few later
+#'   estimates and a large tau it is passed by chance more often than the
+#'   normal distribution suggests.
 #' * `trend`: random-effects weighted regression of the estimates on
 #'   publication decade, with residual scaling
 #'   \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
@@ -199,10 +229,9 @@
 #' relation: the mean without the unit, \eqn{m_{-u}}, its shift from the
 #' full mean \eqn{m}, and the shift in units of the CR2 SE computed without
 #' the unit (DFBETAS with the deleted-unit scale; Belsley, Kuh & Welsch
-#' 1980). Warning when a shift exceeds `infl_se` SE or the sign flips with
-#' strength \eqn{\max(|m|/SE, |m_{-u}|/SE_{-u}) \ge} `flip_warning`;
-#' serious for a flip of strength `flip_serious`; relation units are at
-#' most a note. `skill_log_tails` notes a log-score skill whose mean and
+#' 1980). Past the cut-off when a shift exceeds `infl_se` SE or the sign
+#' flips with strength \eqn{\max(|m|/SE, |m_{-u}|/SE_{-u}) \ge}
+#' `flip_warning`; relation units give an ordinary note. `skill_log_tails` notes a log-score skill whose mean and
 #' median differ in sign or by more than one SE.
 #'
 #' @section Group 7, legacy HQ/TQ and Bayes factor (`"hq"`):
@@ -213,14 +242,14 @@
 #' The tau-aware version uses \eqn{s^2 + \tau^2}.
 #' * `hq_dead_zone`: dead-zone share above `hq_dead`; note.
 #' * `hq_tau_decisions`: share of decisions changed by the fit's tau above
-#'   `hq_changed`; warning.
+#'   `hq_changed`; past the cut-off.
 #' * `hq_concentration`: the share of TQ (or unscaled HQ) held by the 5
-#'   largest rows above `hq_top5_note` (note) or `hq_top5_warning`
-#'   (warning).
+#'   largest rows above `hq_top5_note` (note) or `hq_top5_warning` (past the
+#'   cut-off).
 #' * `hq_bf_tau`: Bayes factors favoring \eqn{\delta} although the
 #'   estimate is closer to zero; note.
 #' * `hq_se_rounding`: rows whose SE may be off by `se_rel_err` hold more
-#'   than `se_hq_share` of unscaled HQ; warning.
+#'   than `se_hq_share` of unscaled HQ; past the cut-off.
 #'
 #' @section Thresholds:
 #' [qtp_check_thresholds()] returns the defaults; override entries with
@@ -486,6 +515,9 @@
 #' DerSimonian, R., & Laird, N. (1986). Meta-analysis in clinical trials.
 #' *Controlled Clinical Trials, 7*, 177-188.
 #'
+#' Fisher, Z., & Tipton, E. (2015). *robumeta: An R-package for robust
+#' variance estimation in meta-analysis*. arXiv:1503.02220.
+#'
 #' Knapp, G., & Hartung, J. (2003). Improved tests for a random effects
 #' meta-regression with a single covariate. *Statistics in Medicine, 22*,
 #' 2693-2710.
@@ -505,6 +537,9 @@
 #' cluster-robust variance estimation and hypothesis testing in fixed
 #' effects models. *Journal of Business & Economic Statistics, 36*,
 #' 672-683.
+#'
+#' Schmidt, F. L., & Hunter, J. E. (2015). *Methods of meta-analysis:
+#' Correcting error and bias in research findings* (3rd ed.). Sage.
 #'
 #' Tipton, E. (2015). Small sample adjustments for robust variance
 #' estimation with meta-regression. *Psychological Methods, 20*, 375-393.
@@ -569,11 +604,12 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #' section of [qtp_check()]. The rule of each check is given in that page's
 #' sections by group (Group 1 to Group 7), and the evidence for the coverage
 #' and tau rules in its section "The tau and coverage rules and their
-#' evidence". For example, `pit_warning = .05` and `pit_serious = .01`
-#' apply to the median p-value of the one-row-per-source draws, and
-#' `dev_warning = 2` and `dev_serious = 3` are the \eqn{|z|} cut-offs with
-#' probabilities .046 and .0027 for a draw from the later predictive
-#' distribution.
+#' evidence". Most of these values are conventions without a test of how
+#' often chance passes them, so most checks give at most a note (see "Which
+#' checks can warn" there). For such a check, changing its threshold changes
+#' when a note says "past an untested cut-off", never its severity. The
+#' higher of two levels (`pit_serious`, `dev_serious`, `flip_serious`) then
+#' has no effect; it is kept so that existing code runs.
 #'
 #' @return A named list. Two-element entries (`se_ci_ratio`, `tau_ratio`)
 #'   give a lower and an upper bound.
@@ -609,6 +645,25 @@ check_assumption_labels <- c(
   hq = "Legacy HQ/TQ and Bayes factor assumptions")
 
 check_severity_levels <- c("skipped", "ok", "note", "warning", "serious")
+
+# The checks that can give a warning or a serious finding, with the warrant
+# for it: a published source, a frozen simulation of this project, or a
+# contradiction in the data that needs no cut-off. Every other check gives at
+# most a note: flag() in qtp_check() sees to it, and marks a finding past the
+# check's cut-off with untested_cutoff = TRUE. Two checks here have parts
+# without a warrant, which pass tested = FALSE to flag(). The help page lists
+# these checks (section "Which checks can warn"). Register ids: see
+# tools/decision-register.csv.
+check_warrants <- c(
+  ci_consistency = "definition",       # CHB-003: a lower bound above the upper bound only
+  cluster_df = "literature",           # CHA-068, CHB-020: df < 4 only
+  overlap = "simulation",              # CHB-022: studies/sim2-validation
+  coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults
+  coverage_wide = "simulation",
+  ref_coverage_narrow = "simulation",
+  ref_coverage_wide = "simulation",
+  effect_type = "literature",          # CHB-030
+  trend = "literature")                # CHB-033, CHA-082
 
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
 
@@ -1824,11 +1879,16 @@ check_run <- function(cf, opt) {
   aux <- opt$aux_tau
   method <- cf$tau_method
   found <- list()
-  flag <- function(assumption, check, scope, id, statistic, value, threshold, severity, message) {
+  # A warning or serious finding of a check without a warrant (tested =
+  # FALSE) is reported as a note that is past an untested cut-off.
+  flag <- function(assumption, check, scope, id, statistic, value, threshold, severity, message,
+                   tested = check %in% names(check_warrants)) {
+    untested <- severity %in% c("warning", "serious") && !tested
     found[[length(found) + 1L]] <<- list(
       assumption = assumption, check = check, scope = scope, id = as.character(id),
       statistic = as.character(statistic), value = as.numeric(value),
-      threshold = as.character(threshold), severity = severity, message = message)
+      threshold = as.character(threshold), severity = if (untested) "note" else severity,
+      untested_cutoff = untested, message = message)
   }
   skip <- function(assumption, check, message)
     flag(assumption, check, "program", NA, NA, NA, NA, "skipped", message)
@@ -1861,14 +1921,14 @@ check_run <- function(cf, opt) {
         flag(A, "duplicate_values", "source", src, "shared_pairs", sum(x$shared),
              sprintf(">= %s, or >= 2 and >= %s of the smaller relation", th$dup_serious_shared,
                      chk_pct(th$dup_serious_share, 0)), "serious",
-             sprintf("%s: %d (estimate, SE) pairs repeat across relations: %s. Chance cannot produce this; check the source for a transcription shift.",
+             sprintf("%s: %d (estimate, SE) pairs repeat across relations: %s. Independent studies rarely repeat like this; check the source for a transcription shift.",
                      src, sum(x$shared),
                      paste(sprintf("%s = %s (%d of %d rows)", x$rel_a, x$rel_b, x$shared,
                                    pmin(x$rows_a, x$rows_b)), collapse = ", ")))
       }
       iso <- l[!bad, , drop = FALSE]
       if (nrow(iso))
-        flag(A, "duplicate_values", "program", NA, "isolated_links", nrow(iso), "below the serious rule",
+        flag(A, "duplicate_values", "program", NA, "isolated_links", nrow(iso), "below the cut-off",
              "note", sprintf("%d other relation pair(s) share 1-%d values within a %s (%s); plausible at 2-decimal rounding.",
                              nrow(iso), max(iso$shared), w$cluster, chk_list(unique(iso$source_id))))
     }
@@ -1912,11 +1972,13 @@ check_run <- function(cf, opt) {
                        ci_label(bad[i, ]), bound(bad$ci_lower[i]), bound(bad$ci_upper[i])) else
                sprintf("%s: estimate %.3f lies outside its own interval [%s, %s]; columns may be shifted.",
                        ci_label(bad[i, ]), bad$estimate[i], bound(bad$ci_lower[i]),
-                       bound(bad$ci_upper[i])))
+                       bound(bad$ci_upper[i])),
+             tested = bad$reversed[i])
       om <- cib[cib$one_missing & !(cib$outside | cib$reversed), , drop = FALSE]
       if (nrow(om))
         flag(A, "ci_consistency", "program", NA, "one_bound_missing", nrow(om), "0", "warning",
-             sprintf("%d row(s) report only one CI bound: %s.", nrow(om), chk_list(ci_label(om))))
+             sprintf("%d row(s) report only one CI bound: %s.", nrow(om), chk_list(ci_label(om))),
+             tested = FALSE)
       mm <- cib[cib$se_mismatch, , drop = FALSE]
       if (nrow(mm))
         flag(A, "ci_consistency", "program", NA, "se_ci_mismatch", nrow(mm),
@@ -2117,12 +2179,13 @@ check_run <- function(cf, opt) {
       dfm <- min(dl$df_satt, na.rm = TRUE)
       x <- dl[2L, ]
       flag(A, "cluster_df", "program", NA, "df_satterthwaite", dfm,
-           sprintf(">= %s ok; < %s warning; < %s serious", th$df_note, th$df_warning, th$df_serious),
+           sprintf(">= %s ok; < %s serious", th$df_note, th$df_serious),
            if (dfm < th$df_serious) "serious" else if (dfm < th$df_warning) "warning" else
              if (dfm < th$df_note) "note" else "ok",
            sprintf("%d %s, but the largest holds %d of %d skill rows: they act like %.1f equal %s. CR2 SE of skill_log %.4f (CR1 %.4f) with Satterthwaite df %.1f; use t(%.0f) rather than the normal distribution for intervals.",
                    x$clusters, w$clusters, x$largest_cluster, x$n, x$G_eff, w$clusters, x$se_cr2,
-                   x$se_cr1, x$df_satt, x$df_satt))
+                   x$se_cr1, x$df_satt, x$df_satt),
+           tested = dfm < th$df_serious)
       rs <- tapply(sk$.cluster, sk$.group, function(v) length(unique(v)))
       flag(A, "few_clusters_relation", "program", NA, "groups_lt_min", sum(rs < th$few_clusters), "0",
            if (any(rs < th$few_clusters)) "note" else "ok",
@@ -2310,10 +2373,12 @@ check_run <- function(cf, opt) {
           flag(A, "effect_type", scope, et$relation[i], "mismatch", 1, "commitment type = scored types",
                "serious", sprintf("%s: the commitment is a%s %s effect but the scored rows are %s.",
                                   et$relation[i], if (grepl("^[aeiou]", et$commitment_type[i])) "n" else "",
-                                  et$commitment_type[i], et$scored_types[i]))
+                                  et$commitment_type[i], et$scored_types[i]),
+               tested = !grepl("unrecognized", paste(et$commitment_type[i], et$scored_types[i])))
         for (i in which(et$mixed & !et$mismatch))
           flag(A, "effect_type", scope, et$relation[i], "mixed", 1, "one type", "warning",
-               sprintf("%s: scored rows mix %s effects.", et$relation[i], et$scored_types[i]))
+               sprintf("%s: scored rows mix %s effects.", et$relation[i], et$scored_types[i]),
+               tested = !grepl("unrecognized", et$scored_types[i]))
       }
       raw <- er[[opt$effect_type]]
       unrec <- chk_effect_type_map(raw) %in% "unrecognized"
@@ -2539,6 +2604,7 @@ check_run <- function(cf, opt) {
     value = vapply(found, function(f) f$value, NA_real_),
     threshold = vapply(found, function(f) f$threshold, NA_character_),
     severity = factor(vapply(found, `[[`, "", "severity"), check_severity_levels, ordered = TRUE),
+    untested_cutoff = vapply(found, `[[`, NA, "untested_cutoff"),
     message = vapply(found, `[[`, "", "message"), stringsAsFactors = FALSE)
   out$settings <- list(B = opt$B, seed = seed, aux_tau = aux, level = opt$level, fit_class = cf$class,
                        tau = cf$mode, tau_method = method, n_scored = nrow(s), n_skill = nrow(sk),

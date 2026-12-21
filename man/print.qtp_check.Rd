@@ -28,7 +28,8 @@ that passed, without collapsing. Implies \code{detail = TRUE}.}
 \item{row.names, optional}{Passed to \code{\link[=as.data.frame]{as.data.frame()}}.}
 
 \item{what}{\code{"flags"} (default; one row per finding), \code{"checks"} (one row
-per check with its verdict, worst severity, number of findings and advice), the name of
+per check with its verdict, worst severity, whether a note is past an
+untested cut-off, number of findings and advice), the name of
 any table of the result (for example \code{"tau"}, \code{"coverage"} or
 \code{"founder"}), \code{"duplicates"} (the links between relations) or
 \code{"duplicate_pairs"} (the repeated values).}
@@ -62,7 +63,11 @@ Verdicts map the severities of the findings: FAIL (serious; the
 assumption is likely violated), WARN (warning; a possible problem), NOTE
 (note; worth reading: descriptive, a known limitation, or a finding too
 weak for a warning), PASS (ok) and N/A (skipped; the
-check could not be run on this fit). A check's verdict is that of its
+check could not be run on this fit). Only checks whose rule has been
+tested, or is supported by the literature, can give FAIL or WARN (see
+"Which checks can warn" in \code{\link[=qtp_check]{qtp_check()}}). A figure past the cut-off of
+any other check is a NOTE "past an untested cut-off"; these are printed
+first among the notes and have \code{untested_cutoff = TRUE}. A check's verdict is that of its
 worst finding, and an assumption's verdict is that of its worst check.
 }
 \examples{
