@@ -26,6 +26,13 @@ sampling SE \eqn{1/\sqrt{n - 3}} depends only on the sample size.
 Convert a review's pooled correlation the same way, and its confidence
 limits with \code{\link[=qtp_se_from_ci]{qtp_se_from_ci()}} (\code{transform = "fisher_z"}).
 }
+\details{
+This SE is the sampling error of \strong{one} correlation from \code{n} independent
+pairs. It is not the SE of a review's pooled correlation: with the total
+sample size as \code{n} it would leave out the spread between studies and be
+far too small. See "Where a standard error comes from" in
+\code{\link[=qtp_se_from_ci]{qtp_se_from_ci()}}.
+}
 \examples{
 qtp_fisher_z(c(.30, .45), n = c(103, 60))
 }
