@@ -32,12 +32,18 @@ The second family is **not** a measure of accuracy, and on its own it does not t
 
 qtpR needs R 4.5.0 or later; older versions of R cannot install it.
 
+From R-universe, which serves binaries for Windows and macOS:
+
+```r
+install.packages("qtpR", repos = c("https://juhalt.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+The development version, from GitHub:
+
 ```r
 # install.packages("remotes")
 remotes::install_github("JUhalt/qtpR", dependencies = TRUE, build_vignettes = TRUE)
 ```
-
-While the repository is private, installation needs a GitHub personal access token with access to it (set `GITHUB_PAT`).
 
 ## Quick start
 

@@ -1,4 +1,11 @@
-# qtpR (development version)
+# qtpR 0.2.0
+
+The version prepared for the public release on R-universe. It fixes the flaws that the 1.0 plan (issue #48, phase A) lists as blocking that release: a page on when qtpR applies (`vignette("when-to-use")`), a statement of what the scores measure and what they do not, results in plain words, warnings for inputs that were silently ignored, notes in place of warnings for checks without a tested cut-off, a caution for relations with few rows (tested by simulation, `studies/sim5-fitted-tau` and `studies/sim6-tau-by-size`), the reporting table `qtp_report()`, and the last data points of the TPB re-read. The bundled TPB sheet is final for this version (md5 7b26e1ad2c1bf1606216d6fd38805517). The sections below list the changes since 0.1.0.
+
+## Checks of this version
+
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2), run locally on 2026-12-21.
+* The full set of GitHub checks passed on 2026-12-21 (run 50921489334): macOS and Windows with the current R, and Ubuntu with R-devel, the current R, the previous minor version and R 4.5.0, the declared minimum (issue #44).
 
 ## Reporting table (issue #41)
 

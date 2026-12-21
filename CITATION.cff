@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use qtpR, please cite it as below. In R, citation(\"qtpR\") gives the installed version."
 type: software
 title: "qtpR: Evaluate the Quantitative Commitments of Research Programs"
-version: "0.1.0"
+version: "0.2.0"
 authors:
   - family-names: Uhalt
     given-names: Joshua
