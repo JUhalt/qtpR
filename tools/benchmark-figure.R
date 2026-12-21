@@ -328,7 +328,7 @@ caption_paragraphs <- c(
     paste0(number_words[sum(converted)], " plotted estimates (two per panel, including the perceived-control founding ",
            "value) were converted from Hedges' g; the conversion of their SEs has been checked. ",
            "Rows sharing a year are spread rightward by up to 0.8 years. ",
-           "Data: inst/extdata/tpb.csv as revised on 2026-12-20; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
+           "Data: inst/extdata/tpb.csv as revised on 2026-12-21; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
 )
 caption_width <- 123
 caption_lines <- unlist(lapply(caption_paragraphs, strwrap, width = caption_width))

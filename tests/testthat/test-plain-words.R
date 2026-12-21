@@ -50,7 +50,7 @@ test_that("both summaries print the sentences and grade nothing", {
   fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
   one <- function(x) gsub(" +", " ", paste(capture.output(print(x)), collapse = " "))
   out <- one(summary(fit))
-  expect_match(out, "In plain words Later estimates differed from the commitments by 0.118", fixed = TRUE)
+  expect_match(out, "In plain words Later estimates differed from the commitments by 0.119", fixed = TRUE)
   expect_match(out, "forecast worse than a running meta-analysis", fixed = TRUE)
   none <- one(summary(suppressWarnings(qtp(tpb, commitment = "provided", reference = "none"))))
   expect_no_match(none, "running meta-analysis of the earlier estimates")

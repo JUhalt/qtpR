@@ -25,7 +25,7 @@ fit <- qtp(tpb, commitment = "provided")
 fit
 ```
 
-Of 501 rows, 291 count as tests of a commitment, and 264 of those have the estimate and SE needed for a score. The 93 rows that are levels of a moderator are set apart: each is its own commitment and is never scored (`?qtpR`). The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
+Of 501 rows, 291 count as tests of a commitment, and 267 of those have the estimate and SE needed for a score. The 93 rows that are levels of a moderator are set apart: each is its own commitment and is never scored (`?qtpR`). The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
 - **No commitment.** Fourteen rows have a blank `delta` and are not scored; twelve of them are moderator levels set apart without an SE.
 - **Retrodictions.** Rows published before their commitment can't test it.

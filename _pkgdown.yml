@@ -43,6 +43,7 @@ reference:
       - qtp_versions
       - qtp_sensitivity
       - qtp_diagnostics
+      - qtp_report
 
   - title: Reviews as forecasts
     desc: Score each published review's forecast of the samples that came after it, and test whether revisions forecast better.

@@ -95,6 +95,12 @@
 #
 #   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-9.csv
 #
+# Last comes data-raw/tpb-corrections-10.csv (issue 16, decided on 2026-12-21):
+# the SEs of Rich et al. (2015) from the published Table 1, and row 336. It
+# replaces the two lines of data-raw/tpb-corrections-5-deferred.csv:
+#
+#   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-10.csv
+#
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
 # value of each listed row. So no correction or removal runs twice on the
@@ -123,7 +129,8 @@
 #   once per round (apply the first round and the second, then the second
 #   round's removals, then the third round, then the fourth, the fifth and
 #   the sixth, then the additions of issue 22, then the checked rows, then
-#   the moderator levels, then the ninth file, which sets them apart).
+#   the moderator levels, then the ninth file, which sets them apart, then
+#   the tenth).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back

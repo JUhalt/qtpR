@@ -1,5 +1,14 @@
 # qtpR (development version)
 
+## Reporting table (issue #41)
+
+- New `qtp_report(fit, check)` returns the twelve items of the reporting checklist (Step 9 of `vignette("procedure")`) as a data frame. It fills in what the fit and its checks hold: data, issues, settings, check verdicts, accuracy and skill, versions. It marks the items only the analyst can give.
+
+## Bundled TPB data (issue #16)
+
+- Three more rows of `tpb.csv` are scored (267 instead of 264). The rows of Rich et al. (2015) had no SE, because the copy read before lacked Table 1; the SEs now come from the confidence intervals of the published paper. CRPS skill is −.0209 (−.0207 before), coverage .963 (.962) and variance-scaled signed TQ 17.59 (17.36). No conclusion changes.
+- Row 336 (Schlaegel & Koenig, 2013, perceived feasibility with intention) stores the observed r .33 instead of the corrected .41. The paper prints two candidates, and the new rule takes the analysis that pools the most studies. The row is not scored. `data-raw/tpb-corrections-10.csv` gives the evidence for every changed cell.
+
 ## Relations with few rows (issue #46)
 
 - Two frozen simulations tested the default `tau = "relation"` when tau is estimated from few rows (`studies/sim5-fitted-tau`, `studies/sim6-tau-by-size`). The 95% intervals were calibrated with 20 rows per relation and in 55 of 56 conditions with 10, but in 23 of 56 with 5 and in none with 2 or 3. `tau = "prequential"` was calibrated in 11 of 56 with 10 rows and 16 of 56 with 20. No alternative tested was safe as a default, so the default stays and no score changes.
