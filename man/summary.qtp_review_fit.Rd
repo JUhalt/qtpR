@@ -46,6 +46,9 @@ effect (see \code{\link[=qtp_reviews]{qtp_reviews()}}): a more precise checkpoin
 win slightly even when nothing changed. Standard errors are clustered by
 paper and conditional on the checkpoints' values; with fewer than 10
 papers they are unreliable.
+
+The printed summary ends with a part "In plain words" that puts the
+program line into sentences, as in \code{\link[=summary.qtp_fit]{summary.qtp_fit()}}.
 }
 \examples{
 samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv",

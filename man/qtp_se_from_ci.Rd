@@ -42,10 +42,48 @@ Hartung-Knapp-Sidik-Jonkman intervals of a meta-analysis of \code{k}
 samples. The interval must be symmetric on the analysis scale, as Wald
 intervals are.
 }
+\section{Where a standard error comes from}{
+
+Every score divides by an SE, so an SE that is too small makes a forecast
+look worse than it was, and one that is too large makes it look better.
+An SE can come from three places. They rest on different assumptions and
+are not interchangeable:\tabular{lll}{
+   Source \tab What it assumes \tab What goes wrong otherwise \cr
+   The SE a paper prints \tab It belongs to this estimate, on this scale. For a pooled estimate, you know whether it includes the spread between studies (random effects) or not (fixed effect) \tab A fixed-effect SE of a varied literature is too small. Some reviews print the SD of the correlations, which is not an SE \cr
+   A confidence interval (this function) \tab The level, the quantile (normal, or t with \code{df}) and the scale on which the interval is symmetric are the ones you state \tab See the sizes below \cr
+   The sample size (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}) \tab One sample of \code{n} independent pairs; an observed correlation, neither corrected for unreliability nor partial \tab It holds sampling error only, so it is too small for a pooled estimate or for clustered data \cr
+}
+
+
+How large the error is when an interval is read wrongly:
+\itemize{
+\item a 90\% interval read as 95\%: the SE is 16\% too small; a 99\% interval,
+31\% too large;
+\item a Hartung-Knapp-Sidik-Jonkman interval of 5 studies read with the
+normal quantile: 42\% too large (15\% for 10 studies);
+\item correlation limits of .40 and .60 without \code{transform = "fisher_z"}: .051
+instead of .069, which is 26\% too small on the z scale;
+\item limits rounded to 2 decimals: off by up to .0026, which matters when
+the SE itself is about .01.
+}
+
+Keep one scale within an analysis: an SE of r goes with r, and an SE of z
+with z. Where a paper gives more than one source, prefer the printed SE,
+then an interval with 3 or more decimals, then (for a single sample only)
+the sample size, and note which you used. This order is a judgment, not a tested rule. qtpR does not
+record or check how each SE was obtained; \code{\link[=qtp_check]{qtp_check()}} only looks for
+signs of trouble (\code{ci_consistency}, \code{se_rounding}, \code{implied_n}).
+}
+
 \examples{
 qtp_se_from_ci(.18, .32, transform = "fisher_z")   # correlation CI
 qtp_se_from_ci(.8, 1.5, transform = "log")          # odds-ratio CI
 qtp_se_from_ci(.10, .30, df = 9)                    # HKSJ interval, k = 10
+}
+\references{
+Higgins, J. P. T., Li, T., & Deeks, J. J. (2024). Choosing
+effect measures and computing estimates of effect. In \emph{Cochrane Handbook
+for Systematic Reviews of Interventions} (version 6.5, chapter 6).
 }
 \seealso{
 Other conversion:

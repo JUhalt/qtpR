@@ -17,6 +17,9 @@
 #' paper and conditional on the checkpoints' values; with fewer than 10
 #' papers they are unreliable.
 #'
+#' The printed summary ends with a part "In plain words" that puts the
+#' program line into sentences, as in [summary.qtp_fit()].
+#'
 #' @param object A fit returned by [qtp_reviews()].
 #' @param weight How the program line weights the scored rows. `"pairs"`
 #'   (default) gives every review-sample pair equal weight, as
@@ -192,6 +195,11 @@ print.qtp_review_summary <- function(x, ...) {
   }
   if (identical(s$weight, "samples"))
     cat("The 'all' line weights each sample equally, averaged over the reviews that scored it.\n")
+  cat_plain_words(plain_words(x[program, , drop = FALSE], c(
+    forecasts = "checkpoints", row = "sample", rows = "Later samples", cluster = "paper",
+    clusters = "papers",
+    reference = if (s$reference == "available") "a meta-analysis of the samples available to each review" else
+      "a running meta-analysis of the earlier samples"), skill = skill))
   invisible(x)
 }
 

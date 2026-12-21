@@ -7,6 +7,12 @@
 #' Convert a review's pooled correlation the same way, and its confidence
 #' limits with [qtp_se_from_ci()] (`transform = "fisher_z"`).
 #'
+#' This SE is the sampling error of **one** correlation from `n` independent
+#' pairs. It is not the SE of a review's pooled correlation: with the total
+#' sample size as `n` it would leave out the spread between studies and be
+#' far too small. See "Where a standard error comes from" in
+#' [qtp_se_from_ci()].
+#'
 #' @param r Correlations, strictly between -1 and 1. Missing values are
 #'   kept.
 #' @param n Optional sample sizes, greater than 3: one value, or one per
@@ -57,6 +63,35 @@ qtp_fisher_z <- function(r, n = NULL) {
 #' samples. The interval must be symmetric on the analysis scale, as Wald
 #' intervals are.
 #'
+#' @section Where a standard error comes from:
+#' Every score divides by an SE, so an SE that is too small makes a forecast
+#' look worse than it was, and one that is too large makes it look better.
+#' An SE can come from three places. They rest on different assumptions and
+#' are not interchangeable:
+#'
+#' | Source | What it assumes | What goes wrong otherwise |
+#' |---|---|---|
+#' | The SE a paper prints | It belongs to this estimate, on this scale. For a pooled estimate, you know whether it includes the spread between studies (random effects) or not (fixed effect) | A fixed-effect SE of a varied literature is too small. Some reviews print the SD of the correlations, which is not an SE |
+#' | A confidence interval (this function) | The level, the quantile (normal, or t with `df`) and the scale on which the interval is symmetric are the ones you state | See the sizes below |
+#' | The sample size ([qtp_fisher_z()]) | One sample of `n` independent pairs; an observed correlation, neither corrected for unreliability nor partial | It holds sampling error only, so it is too small for a pooled estimate or for clustered data |
+#'
+#' How large the error is when an interval is read wrongly:
+#' * a 90% interval read as 95%: the SE is 16% too small; a 99% interval,
+#'   31% too large;
+#' * a Hartung-Knapp-Sidik-Jonkman interval of 5 studies read with the
+#'   normal quantile: 42% too large (15% for 10 studies);
+#' * correlation limits of .40 and .60 without `transform = "fisher_z"`: .051
+#'   instead of .069, which is 26% too small on the z scale;
+#' * limits rounded to 2 decimals: off by up to .0026, which matters when
+#'   the SE itself is about .01.
+#'
+#' Keep one scale within an analysis: an SE of r goes with r, and an SE of z
+#' with z. Where a paper gives more than one source, prefer the printed SE,
+#' then an interval with 3 or more decimals, then (for a single sample only)
+#' the sample size, and note which you used. This order is a judgment, not a tested rule. qtpR does not
+#' record or check how each SE was obtained; [qtp_check()] only looks for
+#' signs of trouble (`ci_consistency`, `se_rounding`, `implied_n`).
+#'
 #' @param lower,upper Lower and upper confidence limits, as reported.
 #' @param level Confidence level, strictly between 0 and 1.
 #' @param df Degrees of freedom of the t quantile; `Inf` (default) uses the
@@ -65,6 +100,9 @@ qtp_fisher_z <- function(r, n = NULL) {
 #' @param transform `"identity"` (default), `"fisher_z"` (limits are
 #'   correlations) or `"log"` (limits are ratios).
 #' @return A numeric vector of standard errors on the analysis scale.
+#' @references Higgins, J. P. T., Li, T., & Deeks, J. J. (2024). Choosing
+#'   effect measures and computing estimates of effect. In *Cochrane Handbook
+#'   for Systematic Reviews of Interventions* (version 6.5, chapter 6).
 #' @family conversion
 #' @examples
 #' qtp_se_from_ci(.18, .32, transform = "fisher_z")   # correlation CI

@@ -72,7 +72,7 @@ The findings and plans above are kept as written. This table says where each rec
 | Row means, source-balanced means, annual sums | Partly done | Row means in `summary()` and `qtp_aggregate()`, with source-clustered SEs for skill; annual sums in `qtp_trajectory()`. No source-balanced mean. |
 | Data redistribution | Done | `LICENSE.note`: the code is GPL-3, and the effect-size extractions are CC BY 4.0. |
 | Cross-platform checks | Configured | `.github/workflows/R-CMD-check.yaml`: a pull request runs Ubuntu with R release; the full set (macOS and Windows with R release; Ubuntu with R devel, release, oldrel-1 and 4.5.0, the declared minimum) runs when started by hand, as before a release. Test coverage (`test-coverage.yaml`) also runs only when started by hand. |
-| Tag the tested package | Partly done | The validation build is tagged `sim2-validation-2026-12-05` and `sim2-reviews-2026-12-05` (one commit). No release is tagged yet. |
+| Tag the tested package | Done | The validation build is tagged `sim2-validation-2026-12-05` and `sim2-reviews-2026-12-05` (one commit). The first release is tagged `v0.1.0` (2026-12-20, in the private repository; not on R-universe or CRAN). |
 | Keep drafts and papers out of the repository | Done | No PDF, Word or HTML file is tracked. |
 
 Original framework: [Witte 2025](https://doi.org/10.1027/2151-2604/a000606), [Witte & Zenker 2017](https://doi.org/10.3389/fpsyg.2017.01847). Empirical source: [QTP project](https://osf.io/ks8wp/). Figures in this audit are conditional on the supplied data and coding.

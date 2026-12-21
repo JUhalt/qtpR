@@ -49,7 +49,9 @@ head(diag[order(-diag$scored), c("relation", "founder_status", "scored", "scored
 summary(fit)
 ```
 
-The two blocks answer different questions.
+**In plain words.** The first value published for each relation is treated as a forecast. Later estimates missed it by `r sprintf("%.2f", summary(fit)$mean_absolute_error)` on average, which is about what the forecasts' stated uncertainty allows. But averaging the studies published so far, and updating that average with each new one, would have forecast later estimates better. The printed part "In plain words" gives these sentences for any fit. It states which forecast did better and how certain that is. It does not call a difference small or large, or a program progressive, because nobody has yet established cut-offs for such words.
+
+The two blocks of numbers around it answer different questions.
 
 **Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Each benchmark here is a meta-analytic estimate in the data, so it also carries its own between-study deviation (`commitment_sd`). The benchmarks overpredict later effects (negative mean z), but their stated uncertainty is about right, if anything a little wide: mean z² is somewhat below 1 and coverage is near 95%. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
 

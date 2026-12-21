@@ -4,7 +4,10 @@
 
 As the list was put to the maintainer, nothing on it was decided. The sheet `inst/extdata/tpb.csv` was not changed (md5 5862b108056e5f70d1bdf864b62d001f), and every decision column of every draft is empty. All figures were computed on copies outside the repository.
 
-*Updated 2026-12-20: entry 22-1 decided and applied (option c2, the 93 moderator-level rows set apart; sheet md5 2c77c69f21412861083a8e4d2a231774; 501; 264; 35; −.020717 (.002436); .962121; 17.361333). Part 3 now has 25 undecided entries, 38 in all.* *Updated 2026-12-19: Part 1 decided and applied.* The maintainer accepted the twelve recommendations of Part 1 (the question and the answer are quoted at the head of Part 1). They are recorded as each entry's line "Decided and applied 2026-12-19" says; no value, label or row of the sheet changed, and no score changed (the sheet's md5 is still 5862b108056e5f70d1bdf864b62d001f). The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move of row 476) are now marked `reject`; every other decision column of every draft is still empty. **Counts.** Decided: the 12 entries of Part 1. Not decided: the 13 entries of Part 2 and the 26 entries of Part 3, 39 in all. Part 3 holds the 17 entries that were put to the maintainer and 9 added on 2026-12-19: the parts of Part 1 entries that stay open (TM-P, 16-Q13-F, 16-360-W, 16-MAN-PB, 16-Q11-P, 22-2-P, 21-476-S, 22-4X-N) and the implementation choices of the decision (P1-MC). Parts 2 and 3 are otherwise unchanged.
+**Where this list stands now: 38 entries are open** (13 in Part 2, 25 in Part 3). The dated notes, oldest first:
+
+- *Updated 2026-12-19: Part 1 decided and applied.* The maintainer accepted the twelve recommendations of Part 1 (the question and the answer are quoted at the head of Part 1). They are recorded as each entry's line "Decided and applied 2026-12-19" says; no value, label or row of the sheet changed, and no score changed (the sheet's md5 is still 5862b108056e5f70d1bdf864b62d001f). The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move of row 476) are now marked `reject`; every other decision column of every draft is still empty. **Counts.** Decided: the 12 entries of Part 1. Not decided: the 13 entries of Part 2 and the 26 entries of Part 3, 39 in all on that date. Part 3 holds the 17 entries that were put to the maintainer and 9 added on 2026-12-19: the parts of Part 1 entries that stay open (TM-P, 16-Q13-F, 16-360-W, 16-MAN-PB, 16-Q11-P, 22-2-P, 21-476-S, 22-4X-N) and the implementation choices of the decision (P1-MC). Parts 2 and 3 are otherwise unchanged.
+- *Updated 2026-12-20: entry 22-1 decided and applied (option c2, the 93 moderator-level rows set apart; sheet md5 2c77c69f21412861083a8e4d2a231774; 501; 264; 35; −.020717 (.002436); .962121; 17.361333). Part 3 then had 25 undecided entries, 38 in all.*
 
 ## Terms
 
@@ -277,6 +280,7 @@ Recorded in the audit file with SEs .041071 (k 8, N 3,405) and .044388 (k 11, N 
   - Table 6 observed r .33, SE .024146 (`data-raw/tpb-corrections-5-deferred.csv`, R5-S023, R5-S024; preview accepts them): no effect on scores; no row's z changes (row 336 is the only row of its label).
   - Table 9 observed r .37, SE .024667 (rule ii) or .023352 (rule ii-b), not drafted: no effect on scores.
 - **Recommendation.** No recommendation; needs a stated rule of the sheet for which model to take when a paper prints two, recorded in the decision log. A simulation cannot settle it: the row is not scored.
+- **Proposed 2026-12-21 (not decided).** A rule: *when a paper prints the same relation from two analyses, take the analysis that pools the most studies of that relation; if both pool the same studies, keep the table from which the sheet takes the paper's neighboring rows.* It gives Table 6 (36 studies, N 30,850) over Table 9 (29 studies, N 24,285), so r .33 with SE .024146. Reason: the sheet stores a review's overall estimate of a relation, and the analysis with more of its studies is the fuller summary; the smaller one drops studies only because they lack other variables of the integrated model. Rows 335 and 337, the other two rows of this model, already come from Tables 5 and 6. No score changes.
 - **Depends on.** Decide with 16-337.
 - **Earlier check.** rc .41, SE .03 and r .33 checked on the page in the proposal check of 2026-12-19; Table 9 .37 and Table 7 .45 rest on the readers.
 - **Changed by the 501-row sheet.** Nothing; the old values still match.
@@ -286,6 +290,7 @@ Recorded in the audit file with SEs .041071 (k 8, N 3,405) and .044388 (k 11, N 
   - Keep .023333: the sheet.
   - .015556 (`data-raw/tpb-corrections-8-draft.csv`, group B, R8-B001; preview accepts it): no effect on scores; no row's z changes.
 - **Recommendation.** No recommendation; needs a stated rule for choosing between two SEs one paper prints for the same estimate. The row is not scored, so a simulation cannot settle it.
+- **Proposed 2026-12-21 (not decided).** The rule proposed under 16-D3 keeps .023333: the estimate comes from the model of Tables 5 and 6, so its SE does too. No change to the sheet.
 - **Depends on.** 16-D3.
 - **Earlier check.** .03, rc .18 and r .14 verified on the page; .02 rests on the readers.
 - **Changed by the 501-row sheet.** Nothing in figures; the draft line is new.
