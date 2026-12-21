@@ -202,7 +202,7 @@ test_that("the ITT progress pairs, strata and decomposition match the vignette's
   dup <- chk$flags[chk$flags$check == "duplicate_values", ]
   expect_true(any(grepl("pattison2019", dup$message, fixed = TRUE)))
   pvr <- chk$flags[chk$flags$check == "published_vs_recomputed" &
-                     chk$flags$severity %in% c("warning", "serious"), ]
+                     chk$flags$untested_cutoff, ]
   expect_setequal(sub(" .*", "", pvr$id), c("Riek2006", "Knez2020"))
 })
 
@@ -233,7 +233,7 @@ test_that("the ITT vignette's statements about misses, gains and parts stay true
   expect_true(all(tapply(riek$z, riek$relation, mean) > 0))
   chk <- qtp_check(fit, checks = "calibration", B = 0)
   tails <- chk$flags[chk$flags$check == "tails", ]
-  expect_identical(as.character(tails$severity[tails$id == "commitment"]), "warning")
+  expect_true(tails$untested_cutoff[tails$id == "commitment"])
   expect_identical(as.character(tails$severity[tails$id == "reference"]), "ok")
   # The joint coverage test does not find the running meta-analysis's
   # intervals too narrow for Cowling et al. (symbolic threat), although the

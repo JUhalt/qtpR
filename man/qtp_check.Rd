@@ -129,28 +129,55 @@ with sampling SE \eqn{s_i}, \eqn{v_i = s_i^2}, \eqn{w_i = 1/v_i},
 \eqn{u_i = \Phi(z_i)} (the PIT); clusters (sources) \eqn{c} with
 \eqn{m_c} rows, \eqn{n = \sum m_c} rows and \eqn{G} clusters.
 }
+\section{Which checks can warn}{
+
+A check can give a warning or a serious finding only when something other
+than judgment supports it: a published source, or a simulation of this
+project whose rule was fixed before it ran. One finding needs no cut-off,
+because the data contradict themselves.\tabular{lll}{
+   Check \tab Can give \tab Support \cr
+   \code{ci_consistency} \tab serious \tab A lower bound above its upper bound is an error by definition \cr
+   \code{cluster_df} \tab serious \tab Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) \cr
+   \code{effect_type} \tab serious, warning \tab Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) \cr
+   \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
+   \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction (\code{studies/sim3-defaults}; limits below) \cr
+   \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
+}
+
+
+Every other check gives \strong{at most a note}. Its cut-off is a convention or
+a judgment that nobody has tested for this use, so we do not know how
+often it is passed by chance. When a figure is past such a cut-off, the
+finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
+untested cut-off". Read these notes first: some point to real errors, such
+as a block of values copied from one relation to another. The cut-offs are
+listed below under each group. Two levels of cut-off in one check
+(\code{pit_warning} and \code{pit_serious}, \code{dev_warning} and \code{dev_serious}) now
+lead to the same note.
+}
+
 \section{Group 1, data integrity (\code{"integrity"})}{
 
 \itemize{
 \item \code{duplicate_values}: rows with the same (source, estimate, SE), to 15
 significant digits, in two or more relations. Per source and pair of
 relations, \code{shared} counts the repeated values and \code{share_smaller} =
-shared / rows of the smaller relation. Serious for a source with a
+shared / rows of the smaller relation. Past the cut-off for a source with a
 link of \code{shared} \eqn{\ge} \code{dup_serious_shared}, or \eqn{\ge 2} with
 \code{share_smaller} \eqn{\ge} \code{dup_serious_share} (a transcription shift);
 other links are one note.
-\item \code{ci_consistency} (only with both \code{ci} columns): a reversed interval or
-an estimate outside [lower - \code{ci_tol}, upper + \code{ci_tol}] is serious
-per row (columns may be shifted); a single bound is a warning; an SE
-that does not match the width of a 95\% interval,
-\eqn{s / ((U - L) / (2 \times 1.96))} outside \code{se_ci_ratio}, is a note.
+\item \code{ci_consistency} (only with both \code{ci} columns): a reversed interval is
+serious; an estimate outside [lower - \code{ci_tol}, upper + \code{ci_tol}]
+(columns may be shifted; \code{ci_tol} assumes two reported decimals), a
+single bound, and an SE that does not match the width of a 95\% interval,
+\eqn{s / ((U - L) / (2 \times 1.96))} outside \code{se_ci_ratio}, are notes.
 \item \code{sign_suspect} and \code{outliers} (relations with at least \code{min_k_sign}
 evidence rows): the externally standardized residual
 \eqn{r_i = (y_i - \hat\mu_{-i}) / \sqrt{v_i + \hat\tau_{-i}^2 +
   1/W^*_{-i}}}, with \eqn{\hat\tau_{-i}} (estimator \code{aux_tau}) and the
 random-effects mean \eqn{\hat\mu_{-i}} computed without row \eqn{i}.
 A row of the opposite sign to \eqn{\hat\mu_{-i}} with
-\eqn{|r_i| >} \code{rstudent} is a warning (reverse-coded scale?); the count
+\eqn{|r_i| >} \code{rstudent} is past the cut-off (reverse-coded scale?); the count
 of \eqn{|r_i| >} \code{rstudent} against a Poisson count with mean
 \eqn{2\Phi(-3)} per row is a note when its upper-tail p is below
 \code{outlier_poisson_p}.
@@ -158,10 +185,10 @@ of \eqn{|r_i| >} \code{rstudent} against a Poisson count with mean
 \eqn{s \times 2 \times 1.959964} lies within 1e-4 of a multiple of .01
 (back-computed from a 2-decimal CI). Its possible relative error is
 \eqn{(.01/3.92)/s}. Note when hits are at least \code{se_rounded_share} of
-the rows and some have an error of \code{se_rel_err} or more; warning when
-those rows also hold \code{se_hq_share} of unscaled HQ.
+the rows and some have an error of \code{se_rel_err} or more; past the
+cut-off when those rows also hold \code{se_hq_share} of unscaled HQ.
 \item \code{implied_n}: the sample size an SE implies, \eqn{((1 - y^2)/s)^2 + 1}
-for correlations and \eqn{1/s^2 + 3} for Fisher z. Warning for rows
+for correlations and \eqn{1/s^2 + 3} for Fisher z. Past the cut-off: rows
 implying fewer than \code{implied_n_min} participants and, with a sample
 size column, for rows implying more than \code{implied_n_ratio} times the
 reported N.
@@ -186,11 +213,12 @@ maximizes \eqn{-\frac12[\sum \log(v_i + \tau^2) + \log \sum w_i(\tau^2)
 + Q(\tau^2)]}. Leave-one-out tau uses the fit's estimator.
 \itemize{
 \item \code{tau_dl_outside_ci} (k \eqn{\ge} \code{tau_min_k_ci}): the fit's (DL) tau
-lies outside its Q-profile CI; warning per relation.
-\item \code{tau_estimator_ratio}: PM/DL outside \code{tau_ratio}; warning per relation.
+lies outside its Q-profile CI; one finding per relation.
+\item \code{tau_estimator_ratio}: PM/DL outside \code{tau_ratio}; one finding per
+relation.
 \item \code{tau_influential_row} (k \eqn{\ge} \code{min_k_loo}): leaving out one
-estimate multiplies tau by a factor outside \code{tau_ratio}; warning. The
-row checked is the one that changes tau most by factor,
+estimate multiplies tau by a factor outside \code{tau_ratio}. The row
+checked is the one that changes tau most by factor,
 \eqn{\max_j |\log(\hat\tau_{-j}/\hat\tau)|}.
 \item \code{tau_k_small}: relations whose tau rests on 2 estimates (when the
 commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
@@ -226,11 +254,12 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 2018).
 \itemize{
-\item \code{icc_z}: design effect of z above \code{deff_warning} (warning) or
-\code{deff_note} (note).
+\item \code{icc_z}: design effect of z above \code{deff_note}; past the cut-off above
+\code{deff_warning}.
 \item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
-\item \code{cluster_df}: smallest Satterthwaite df of the skill means below
-\code{df_serious}, \code{df_warning} or \code{df_note}.
+\item \code{cluster_df}: smallest Satterthwaite df of the skill means: serious
+below \code{df_serious}; a note below \code{df_note}, past the cut-off below
+\code{df_warning}.
 \item \code{few_clusters_relation}: relations whose skill rows come from fewer
 than \code{few_clusters} sources; note.
 \item \code{overlap}: whether sources share primary studies (column
@@ -266,16 +295,17 @@ draws, each on its own random one-row-per-source selection). When no
 two rows share a forecast's error (every commitment stated exactly), the
 asymptotic p-values are used; they are exact for independent rows.
 \itemize{
-\item \code{pit_commitment}: median Anderson-Darling p below \code{pit_serious}
-(serious) or \code{pit_warning} (warning); a rejection on all rows only is a
-note. With \code{B = 0} the severity is at most a note, and the asymptotic
-p treats each commitment as exact, so it rejects too often when rows
-share a commitment's error.
-\item \code{pit_reference}: the same, at most a warning (a model check).
+\item \code{pit_commitment}: past the cut-off when the median Anderson-Darling p
+is below \code{pit_warning}; a rejection on all rows only is an ordinary
+note, and so is any rejection with \code{B = 0}, where the asymptotic p
+treats each commitment as exact and rejects too often when rows share a
+commitment's error.
+\item \code{pit_reference}: the same for the reference (a model check).
 \item \code{pit_interpretation}: what the two results together mean.
 \item \code{tails}: more than \code{tail_ratio} times 2.5\% of rows (and at least
-\code{tail_min}) beyond one 95\% predictive limit (warning), or at least 3
-rows and \code{z3_ratio} times the expected number with \eqn{|z| > 3} (note).
+\code{tail_min}) beyond one 95\% predictive limit (past the cut-off), or at
+least 3 rows and \code{z3_ratio} times the expected number with
+\eqn{|z| > 3} (note).
 \item \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow},
 \code{ref_coverage_wide}: per group with at least \code{cov_min_n} rows, a joint
 test of the coverage of the 50\% and 95\% predictive intervals ("too
@@ -287,7 +317,7 @@ tested groups, is below \code{cov_p}; otherwise it is a note. The rules are
 defined in "The tau and coverage rules and their evidence" below.
 \item \code{scale_bounds} (correlations): the normal predictive mass outside
 [-1, 1], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
-warning when at least \code{scale_share} of the rows put more than
+past the cut-off when at least \code{scale_share} of the rows put more than
 \code{scale_mass} there.
 }
 }
@@ -299,14 +329,16 @@ warning when at least \code{scale_share} of the rows put more than
 relation (column \code{effect_type}; the commitment's type from
 \code{delta_effect_type} or from the founding source's rows). A commitment
 of another type than its scored rows is serious; mixed types a
-warning; no column a note.
+warning; no column, or a label that is not recognized, a note.
 \item \code{founder_deviation}: each commitment's position in the predictive
 distribution of its later evidence (other sources, not before it),
 \eqn{dev_z = (\delta - \mu_L)/\sqrt{\tau_L^2 + V_L + u^2}}, with
 \eqn{\tau_L} (estimator \code{aux_tau}), random-effects mean \eqn{\mu_L} and
 its variance \eqn{V_L} from the later rows and \eqn{u} = \code{delta_se}.
-For empirical commitments \eqn{|dev_z|} above \code{dev_serious} is serious
-and above \code{dev_warning} a warning; for theory-derived values a note.
+For empirical commitments \eqn{|dev_z|} above \code{dev_warning} is past the
+cut-off; for theory-derived values it is an ordinary note. With few later
+estimates and a large tau it is passed by chance more often than the
+normal distribution suggests.
 \item \code{trend}: random-effects weighted regression of the estimates on
 publication decade, with residual scaling
 \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
@@ -326,10 +358,9 @@ For \code{skill_crps}, \code{skill_log} and z, and for each row, source and
 relation: the mean without the unit, \eqn{m_{-u}}, its shift from the
 full mean \eqn{m}, and the shift in units of the CR2 SE computed without
 the unit (DFBETAS with the deleted-unit scale; Belsley, Kuh & Welsch
-1980). Warning when a shift exceeds \code{infl_se} SE or the sign flips with
-strength \eqn{\max(|m|/SE, |m_{-u}|/SE_{-u}) \ge} \code{flip_warning};
-serious for a flip of strength \code{flip_serious}; relation units are at
-most a note. \code{skill_log_tails} notes a log-score skill whose mean and
+1980). Past the cut-off when a shift exceeds \code{infl_se} SE or the sign
+flips with strength \eqn{\max(|m|/SE, |m_{-u}|/SE_{-u}) \ge}
+\code{flip_warning}; relation units give an ordinary note. \code{skill_log_tails} notes a log-score skill whose mean and
 median differ in sign or by more than one SE.
 }
 
@@ -343,14 +374,14 @@ The tau-aware version uses \eqn{s^2 + \tau^2}.
 \itemize{
 \item \code{hq_dead_zone}: dead-zone share above \code{hq_dead}; note.
 \item \code{hq_tau_decisions}: share of decisions changed by the fit's tau above
-\code{hq_changed}; warning.
+\code{hq_changed}; past the cut-off.
 \item \code{hq_concentration}: the share of TQ (or unscaled HQ) held by the 5
-largest rows above \code{hq_top5_note} (note) or \code{hq_top5_warning}
-(warning).
+largest rows above \code{hq_top5_note} (note) or \code{hq_top5_warning} (past the
+cut-off).
 \item \code{hq_bf_tau}: Bayes factors favoring \eqn{\delta} although the
 estimate is closer to zero; note.
 \item \code{hq_se_rounding}: rows whose SE may be off by \code{se_rel_err} hold more
-than \code{se_hq_share} of unscaled HQ; warning.
+than \code{se_hq_share} of unscaled HQ; past the cut-off.
 }
 }
 
@@ -600,6 +631,9 @@ diagnostics}. Wiley.
 DerSimonian, R., & Laird, N. (1986). Meta-analysis in clinical trials.
 \emph{Controlled Clinical Trials, 7}, 177-188.
 
+Fisher, Z., & Tipton, E. (2015). \emph{robumeta: An R-package for robust
+variance estimation in meta-analysis}. arXiv:1503.02220.
+
 Knapp, G., & Hartung, J. (2003). Improved tests for a random effects
 meta-regression with a single covariate. \emph{Statistics in Medicine, 22},
 2693-2710.
@@ -619,6 +653,9 @@ Pustejovsky, J. E., & Tipton, E. (2018). Small-sample methods for
 cluster-robust variance estimation and hypothesis testing in fixed
 effects models. \emph{Journal of Business & Economic Statistics, 36},
 672-683.
+
+Schmidt, F. L., & Hunter, J. E. (2015). \emph{Methods of meta-analysis:
+Correcting error and bias in research findings} (3rd ed.). Sage.
 
 Tipton, E. (2015). Small sample adjustments for robust variance
 estimation with meta-regression. \emph{Psychological Methods, 20}, 375-393.

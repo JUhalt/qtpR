@@ -1,5 +1,12 @@
 # qtpR (development version)
 
+## Checks without a tested cut-off give notes (issue #45)
+
+- A check of `qtp_check()` gives a warning or a failure only when published work or a frozen simulation of this project supports its rule. These are `coverage_narrow`, `coverage_wide` and their two reference versions, `overlap`, `effect_type`, `trend` and `cluster_df` (below 4 degrees of freedom). `ci_consistency` still fails an interval whose lower bound lies above its upper bound, which is an error by definition.
+- Every other check gives at most a note. When its figure is past the cut-off, the note says "past an untested cut-off" and comes first in the printed result. Its figures and advice are unchanged. `x$flags` and `summary(x)` have a new column, `untested_cutoff`, that marks these notes.
+- On the intention-behavior example this turns four of five warnings into notes; the time trend still warns. `tools/check-warrants.md` lists every changed check with its reason.
+- An effect-type label that is not recognized no longer counts as a mismatch. The message about repeated values no longer says that chance cannot produce them.
+
 ## Before you start
 
 - New page `vignette("when-to-use")`: what the method needs, the cases it does not handle yet, and the decisions a user makes, each with its default (issue #38).

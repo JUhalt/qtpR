@@ -1,0 +1,65 @@
+# Which checks of `qtp_check()` can warn
+
+*2026-12-21, issue 45. For the maintainer to review before the change is merged.*
+
+**The rule** (accepted 2026-12-20 with the 1.0 plan): a check whose cut-off has no support from the literature or from our own simulation reports a note, not a warning or a failure.
+
+**How it was applied.** A check keeps WARN or FAIL when one of these holds:
+
+1. published work supports the cut-off, or shows how often the test is wrong by chance;
+2. a simulation of this project that was frozen before it ran does so;
+3. the finding is a contradiction in the data that needs no cut-off.
+
+A scratch calculation made for the register is not enough, since the register calls those provisional.
+
+## Checks that keep WARN or FAIL
+
+| Check | Can give | Support | Register |
+|---|---|---|---|
+| `ci_consistency`: lower bound above upper bound | FAIL | contradiction in the data | CHB-003 |
+| `cluster_df` below 4 | FAIL | Tipton (2015); Fisher & Tipton (2015) | CHA-068, CHB-020 |
+| `effect_type`: commitment and scored rows of different types | FAIL | Schmidt & Hunter (2015); Roth et al. (2018); no cut-off involved | CHB-030, CHA-047 |
+| `effect_type`: mixed types | WARN | same | CHB-030 |
+| `overlap`: sources known to share primary studies | WARN | `studies/sim2-validation`: false positives of .19 to .38 instead of .05 | CHB-022 |
+| `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | WARN | `studies/sim3-defaults`: false warnings at most .0247 per direction | CHA-044 |
+| `trend` | WARN | Knapp & Hartung (2003) for the test; .05 divided by the number of relations | CHB-033, CHB-034 |
+
+Two of these are judgment calls:
+
+- **Coverage.** The frozen test ended in record C, which is not a warrant for the rule as a default. It did measure the false-warning rate, and the maintainer chose the rule on 2026-12-19 with that rate in view, so it keeps WARN. It was tested with known tau only.
+- **Trend.** The literature supports the test. The level .05 and the minimum of 10 estimates are conventions.
+
+## Checks that change to a note
+
+"Past" means the finding is now a note marked `untested_cutoff = TRUE`.
+
+| Check | Before | Now | Why there is no warrant | Register |
+|---|---|---|---|---|
+| `duplicate_values` | FAIL | past | 3 shared values, or 2 that make up half: a derivation; the chance rate depends on rounding and on rows per source | CHA-049, CHA-050, CHB-002 |
+| `ci_consistency`: estimate outside its interval | FAIL | past | the tolerance .005 assumes two reported decimals | CHA-009, CHB-003 |
+| `ci_consistency`: one bound missing | WARN | past | judgment | CHB-003 |
+| `sign_suspect` | WARN | past | the cut-off 3 is a convention | CHA-052, CHB-007 |
+| `se_rounding` | WARN | past | no source for .20 and .25 | CHA-054 to CHA-056, CHB-046 |
+| `implied_n` | WARN | past | no source for 10 participants or a factor of 2 | CHA-057, CHA-058, CHB-047 |
+| `tau_dl_outside_ci` | WARN | past | also fires when the model is right and the SEs are very unequal | CHB-010 |
+| `tau_estimator_ratio` | WARN | past | no source for a factor of 1.5 | CHA-059, CHB-011 |
+| `tau_influential_row` | WARN | past | passed by chance in more than half of relations with 5 to 8 rows | CHA-059, CHB-012 |
+| `icc_z` | WARN | past | a design effect of 2 is a rule of thumb that does not hold here | CHA-065, CHB-018 |
+| `cluster_df` from 4 to 10 | WARN | past | 10 is chosen, not derived | CHA-067, CHB-020 |
+| `pit_commitment` | FAIL, WARN | past | only scratch checks of its error rate; theory allows twice the stated level | CHA-070, CHA-071, CHB-024 |
+| `pit_reference` | WARN | past | same | CHB-024 |
+| `tails` | WARN | past | no fixed error rate | CHA-072, CHA-073, CHB-026 |
+| `scale_bounds` | WARN | past | no source for .05 and .10 | CHA-078, CHA-079, CHB-029 |
+| `founder_deviation` | FAIL, WARN | past | with few later rows, chance passes 3 far more often than the stated .0027 | CHA-080, CHA-081, CHB-032 |
+| `labels_case`, `labels_variants` | WARN | past | no source | CHB-036 |
+| `published_vs_recomputed` | WARN | past | no source for 2 SEs | CHB-038 |
+| `influence_row`, `influence_source` or `influence_paper` | FAIL, WARN | past | warned in .20 to .26 of sound programs with 10 sources | CHA-087 to CHA-089, CHB-040 |
+| `hq_tau_decisions`, `hq_concentration`, `hq_se_rounding` | WARN | past | no source | CHA-091 to CHA-093, CHB-044 |
+
+The other checks gave at most a note before and still do.
+
+## What this costs
+
+A real data error can now appear as a note. The clearest case is `duplicate_values`, which found the shifted block of McEachan et al. (2011) in the original TPB sheet. That block is still reported, first among the notes and with the same advice, but no longer as FAIL.
+
+**What would bring a warning back:** a frozen simulation of the check's error rate. Issue 47 covers the main ones.
