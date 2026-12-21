@@ -89,8 +89,11 @@ test_that("summary() gives one line per review and a program line (test 14)", {
   expect_equal(default$skill_crps[1:2], c(-.01126522, .008404598), tolerance = 1e-6)
 })
 
+# The printed summary up to its part "In plain words" (see test-plain-words.R)
+above_plain_words <- function(out) out[seq_len(match("In plain words", out) - 2L)]
+
 test_that("the summary prints the review lines of section 6.3", {
-  out <- capture.output(print(summary(fit_example(tau = .05))))
+  out <- above_plain_words(capture.output(print(summary(fit_example(tau = .05)))))
   expect_identical(out, c(
     paste("Review checkpoints: published commitments, holdout 'after_cutoff',",
           "reference = cumulative meta-analysis"),
@@ -107,7 +110,7 @@ test_that("the summary prints the review lines of section 6.3", {
     paste("qtp_progress() tests whether checkpoints beat the reference, and each other, beyond",
           "their precision.")))
 
-  samples <- capture.output(print(summary(fit_example(tau = .05), weight = "samples")))
+  samples <- above_plain_words(capture.output(print(summary(fit_example(tau = .05), weight = "samples"))))
   expect_match(samples[5], "^ all +6 +6 ")
   expect_identical(utils::tail(samples, 1),
                    paste("The 'all' line weights each sample equally, averaged over the reviews",

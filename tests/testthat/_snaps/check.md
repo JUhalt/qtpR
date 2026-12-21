@@ -6,33 +6,37 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 2 FAIL, 15 WARN, 21 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 3 WARN, 35 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
       
-        FAIL  1. Data integrity (7 checks)
-              fail: duplicate_values; warn: sign_suspect, implied_n; note: outliers,
-                se_rounding
-        WARN  2. Heterogeneity (tau) (7 checks)
-              warn: tau_dl_outside_ci, tau_influential_row; note: tau_k_small,
-                tau_sensitivity, tau_hindsight
-        WARN  3. Independence and dependence (5 checks)
-              warn: icc_z; note: icc_skill, cluster_df, few_clusters_relation,
-                overlap
+        NOTE  1. Data integrity (7 checks)
+              note past an untested cut-off: duplicate_values, sign_suspect,
+                implied_n; note: outliers, se_rounding
+        NOTE  2. Heterogeneity (tau) (7 checks)
+              note past an untested cut-off: tau_dl_outside_ci, tau_influential_row;
+                note: tau_k_small, tau_sensitivity, tau_hindsight
+        NOTE  3. Independence and dependence (5 checks)
+              note past an untested cut-off: icc_z; note: icc_skill, cluster_df,
+                few_clusters_relation, overlap
         WARN  4. Normality, calibration and scale (9 checks)
-              warn: tails, coverage_wide, ref_coverage_wide, scale_bounds; note:
-                pit_commitment, pit_reference, pit_interpretation, coverage_narrow,
-                ref_coverage_narrow
-        FAIL  5. Exchangeability and comparability (8 checks)
-              fail: founder_deviation; warn: trend, labels_case, labels_variants;
-                note: effect_type, labels_single, converted_rows
-        WARN  6. Influence (4 checks)
-              warn: influence_row, influence_source; note: influence_relation,
-                skill_log_tails
-        WARN  7. Legacy HQ/TQ and Bayes factor assumptions (5 checks)
-              warn: hq_tau_decisions; note: hq_concentration, hq_bf_tau
+              warn: coverage_wide, ref_coverage_wide; note past an untested cut-off:
+                tails, scale_bounds; note: pit_commitment, pit_reference,
+                pit_interpretation, coverage_narrow, ref_coverage_narrow
+        WARN  5. Exchangeability and comparability (8 checks)
+              warn: trend; note past an untested cut-off: founder_deviation,
+                labels_case, labels_variants; note: effect_type, labels_single,
+                converted_rows
+        NOTE  6. Influence (4 checks)
+              note past an untested cut-off: influence_row, influence_source; note:
+                influence_relation, skill_log_tails
+        NOTE  7. Legacy HQ/TQ and Bayes factor assumptions (5 checks)
+              note past an untested cut-off: hq_tau_decisions; note:
+                hq_concentration, hq_bf_tau
       
       FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
         reading (descriptive, a known limitation, or a finding too weak for a
         warning); PASS = no problem found; N/A = could not be tested.
+      Past an untested cut-off: we do not know how often chance alone does this, so
+        it is not a verdict. It may still be a real problem: read these notes first.
       print(x, detail = TRUE) shows each test's result and what to try next;
         summary(x) gives one row per check with its verdict and advice.
 
@@ -44,34 +48,34 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 2 FAIL, 15 WARN, 21 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 3 WARN, 35 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
       
-      1. Data integrity: FAIL
-        [FAIL] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
+      1. Data integrity: NOTE
+        [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
                Att_to_Beh = SN_to_Int (6 of 6 rows), Att_to_Int = PBC_to_Beh (6 of 6
                rows), Int_to_Beh = PB_to_Beh (4 of 4 rows), PBC_to_Int = SN_to_Beh (4
-               of 6 rows). Chance cannot produce this; check the source for a
-               transcription shift. [shared_pairs = 20; threshold: >= 3, or >= 2 and
-               >= 50% of the smaller relation]
+               of 6 rows). Independent studies rarely repeat like this; check the
+               source for a transcription shift. [shared_pairs = 20; untested
+               cut-off: >= 3, or >= 2 and >= 50% of the smaller relation]
         [NOTE] 6 other relation pair(s) share 1-2 values within a source
                (McEachan2011, Albarracin2001, Manning2009, Rivis2003 and 2 more);
                plausible at 2-decimal rounding. [isolated_links = 6; threshold: below
-               the serious rule]
+               the cut-off]
                Try: Re-read the source table: values repeated across relations
                     usually mean a copied or shifted block. Correct or drop the block
                     before reading any score; as.data.frame(x, what =
                     "duplicate_pairs") lists the pairs.
-        [WARN] 5 row(s) have the opposite sign to the rest of their relation and
+        [NOTE] 5 row(s) have the opposite sign to the rest of their relation and
                |rstudent| > 3: TopaMoriano2010 Att_to_PBC (-0.34), Li2019 Int_to_Beh
                (-0.29), Li2019 PBC_to_Beh (-0.23), TopaMoriano2010 PBC_to_Beh
                (-0.20), TopaMoriano2010 PBC_to_Int (-0.24). Check for reverse-coded
-               scales. [rows = 5; threshold: opposite sign and |rstudent| > 3]
+               scales. [rows = 5; untested cut-off: opposite sign and |rstudent| > 3]
                Try: Check the primary study for a reverse-coded scale or a lost minus
                     sign, and correct it from the source. If it is genuine, report
                     results with and without the row.
-        [WARN] Implied N from (1 - r^2)/SE: median 667, 95th percentile 22592. 1
+        [NOTE] Implied N from (1 - r^2)/SE: median 667, 95th percentile 22592. 1
                row(s) imply fewer than 10 participants: Trafimow2002 Att_to_Int.
-               [rows_N_lt_min = 1; threshold: implied N >= 10]
+               [rows_N_lt_min = 1; untested cut-off: implied N >= 10]
                Try: An SE implying implausibly few participants (or far more than
                     reported) is usually an extraction error or a different metric:
                     check the source and recompute the SE.
@@ -92,19 +96,19 @@
         [PASS] within_relation_duplicates
         [N/A]  No CI columns: estimates were not checked against their intervals.
       
-      2. Heterogeneity (tau): WARN
-        [WARN] DL tau lies outside its Q-profile 95% CI in 6 relations: Att_to_Beh
-               (tau_DL 0.38), Att_to_PBC (tau_DL 0.41), Int_to_Beh (tau_DL 0.08),
-               PBC_to_Beh (tau_DL 0.25), PBC_to_Int (tau_DL 0.25), SN_to_Int (tau_DL
-               0.10).
+      2. Heterogeneity (tau): NOTE
+        [NOTE] DL tau lies outside its Q-profile 95% CI in 6 relations (untested
+               cut-off): Att_to_Beh (tau_DL 0.38), Att_to_PBC (tau_DL 0.41),
+               Int_to_Beh (tau_DL 0.08), PBC_to_Beh (tau_DL 0.25), PBC_to_Int (tau_DL
+               0.25), SN_to_Int (tau_DL 0.10).
                Try: DL tau is unreliable in these relations (often one row with a
                     tiny SE dominates). Compare it with PM and REML tau in x$tau and
                     with the scores under them in x$tau_sensitivity, and check the
                     most influential row.
-        [WARN] one estimate moves DL tau by more than a factor of 1.50 in 6
-               relations: Att_to_Beh (loo_ratio 0.29), Att_to_Int (loo_ratio 0.49),
-               Att_to_PBC (loo_ratio 0.31), PBC_to_Beh (loo_ratio 0.42), PBC_to_Int
-               (loo_ratio 0.27), PB_to_Int (loo_ratio 0.30).
+        [NOTE] one estimate moves DL tau by more than a factor of 1.50 in 6 relations
+               (untested cut-off): Att_to_Beh (loo_ratio 0.29), Att_to_Int (loo_ratio
+               0.49), Att_to_PBC (loo_ratio 0.31), PBC_to_Beh (loo_ratio 0.42),
+               PBC_to_Int (loo_ratio 0.27), PB_to_Int (loo_ratio 0.30).
                Try: One estimate drives tau: check that row (data integrity), and
                     report results with it removed.
         [NOTE] 17 relation(s) (17 scored rows) have only two estimates; when the
@@ -139,12 +143,12 @@
                     leave-one-out results or refit with tau = "prequential".
         [PASS] tau_estimator_ratio, tau_fallback
       
-      3. Independence and dependence: WARN
-        [WARN] Rows from one source are correlated: relation-adjusted ICC of z =
+      3. Independence and dependence: NOTE
+        [NOTE] Rows from one source are correlated: relation-adjusted ICC of z =
                0.33, design effect 5.54, so the 341 scored rows carry the information
                of about 62 independent rows. Mean z, coverage and the PIT tests on
                all rows treat them as independent; see the one-row-per-source results
-               below. [deff = 5.54; threshold: <= 1.25 ok, <= 2 note]
+               below. [deff = 5.54; untested cut-off: <= 1.25 ok, <= 2 note]
                Try: Rows from the same source are correlated: read mean z, coverage
                     and the PIT tests on all rows as optimistic. Use the
                     cluster-robust (CR2) SEs and p-values for mean z and coverage in
@@ -157,8 +161,8 @@
         [NOTE] 51 sources, but the largest holds 50 of 339 skill rows: they act like
                22.7 equal sources. CR2 SE of skill_log 0.0468 (CR1 0.0469) with
                Satterthwaite df 21.9; use t(22) rather than the normal distribution
-               for intervals. [df_satterthwaite = 21.9; threshold: >= 30 ok; < 10
-               warning; < 4 serious]
+               for intervals. [df_satterthwaite = 21.9; threshold: >= 30 ok; < 4
+               serious]
                Try: Too few effective clusters for reliable cluster-robust tests:
                     report skill descriptively, or add independent sources before
                     testing.
@@ -178,15 +182,6 @@
                     counts each shared sample once.
       
       4. Normality, calibration and scale: WARN
-        [WARN] Commitments: 8.5% of rows below the 2.5% predictive quantile and 1.2%
-               above the 97.5% quantile (2.5% each expected); 3 rows with |z| > 3
-               (0.9 expected). [tail_rate = 0.085; threshold: each tail <= 0.05, or
-               fewer than 5 rows]
-               Try: Too many estimates fall in the tails of a forecaster's predictive
-                    distribution. When the commitments' misses fall in one tail, the
-                    commitments are biased in that direction (see founder_deviation
-                    and trend); when both forecasters miss, or many rows have |z| >
-                    3, suspect the shared model (tau, SEs, normality) or outliers.
         [WARN] PBC_to_Int: commitment intervals too wide (n 44; 50% coverage 0.98,
                95% coverage 1.00; p 3.9e-08, Holm-adjusted over 10 tested relations
                3.9e-07). [cov50 = 0.977; threshold: one-sided 50%-interval p >=
@@ -242,12 +237,21 @@
                Try: The reference forecaster is too cautious here, so tau is probably
                     inflated for this relation: check the heterogeneity flags and
                     compare with PM tau.
-        [WARN] Treated as correlations because every estimate and commitment lies in
+        [NOTE] Commitments: 8.5% of rows below the 2.5% predictive quantile and 1.2%
+               above the 97.5% quantile (2.5% each expected); 3 rows with |z| > 3
+               (0.9 expected). [tail_rate = 0.085; untested cut-off: each tail <=
+               0.05, or fewer than 5 rows]
+               Try: Too many estimates fall in the tails of a forecaster's predictive
+                    distribution. When the commitments' misses fall in one tail, the
+                    commitments are biased in that direction (see founder_deviation
+                    and trend); when both forecasters miss, or many rows have |z| >
+                    3, suspect the shared model (tau, SEs, normality) or outliers.
+        [NOTE] Treated as correlations because every estimate and commitment lies in
                (-1, 1): in 168 of 341 scored rows (49%) the commitment's normal
                predictive puts more than 5% of its mass outside [-1, 1] (maximum 35%,
                Att_to_Beh); 73 rows have |r| > .5. Consider refitting on the Fisher z
                scale (qtp_fisher_z()); skill_log changes with the scale.
-               [share_mass_gt = 0.493; threshold: < 10% of rows with > 5% mass
+               [share_mass_gt = 0.493; untested cut-off: < 10% of rows with > 5% mass
                outside [-1, 1]]
                Try: Predictive intervals extend past |r| = 1: analyze correlations on
                     the Fisher z scale (convert estimates and SEs with
@@ -300,26 +304,7 @@
                     dependence.
         [PASS] tails (reference)
       
-      5. Exchangeability and comparability: FAIL
-        [FAIL] Att_to_Int: the commitment (0.870, from Kim1993b) lies 3.9 predictive
-               SDs above the random-effects mean of the 48 later estimates (0.509;
-               4.0 tau units). An empirical founder this far out is not exchangeable
-               with later estimates (different scale, population or era; effect_type
-               unknown). [dev_z = 3.9; threshold: |dev_z| <= 2]
-        [FAIL] Att_to_Beh: the commitment (0.790, from Kim1993a) lies 5.1 predictive
-               SDs above the random-effects mean of the 26 later estimates (0.336;
-               5.3 tau units). An empirical founder this far out is not exchangeable
-               with later estimates (different scale, population or era; effect_type
-               unknown). [dev_z = 5.15; threshold: |dev_z| <= 2]
-        [WARN] SN_to_PBC: the commitment (0.090, from Rivis2003) lies 2.3 predictive
-               SDs below the random-effects mean of the 10 later estimates (0.341;
-               -2.4 tau units). An empirical founder this far out is not exchangeable
-               with later estimates (different scale, population or era; effect_type
-               unknown). [dev_z = -2.25; threshold: |dev_z| <= 2]
-               Try: The commitment lies far from the later evidence. Check that it
-                    uses the same effect type and metric (for example a disattenuated
-                    founder); for an empirical benchmark, consider a later or
-                    theory-derived starting point.
+      5. Exchangeability and comparability: WARN
         [WARN] SN_to_PBC: estimates drift +0.174 per decade (random-effects weighted,
                p = 0.001, k = 11); both forecasters assume a stable target.
                [trend_per_decade = 0.174; threshold: p >= 0.05 (warning below
@@ -332,14 +317,33 @@
                     populations may be confounded with theory change. Check
                     moderators, and compare the scores across years
                     (qtp_aggregate(fit, "year")) or refit within periods.
-        [WARN] Labels differing only in case are scored as separate relations:
-               PBC_to_Int vs PBC_to_int. [labels = 2; threshold: 0]
+        [NOTE] Att_to_Int: the commitment (0.870, from Kim1993b) lies 3.9 predictive
+               SDs above the random-effects mean of the 48 later estimates (0.509;
+               4.0 tau units). An empirical founder this far out is not exchangeable
+               with later estimates (different scale, population or era; effect_type
+               unknown). [dev_z = 3.9; untested cut-off: |dev_z| <= 2]
+        [NOTE] Att_to_Beh: the commitment (0.790, from Kim1993a) lies 5.1 predictive
+               SDs above the random-effects mean of the 26 later estimates (0.336;
+               5.3 tau units). An empirical founder this far out is not exchangeable
+               with later estimates (different scale, population or era; effect_type
+               unknown). [dev_z = 5.15; untested cut-off: |dev_z| <= 2]
+        [NOTE] SN_to_PBC: the commitment (0.090, from Rivis2003) lies 2.3 predictive
+               SDs below the random-effects mean of the 10 later estimates (0.341;
+               -2.4 tau units). An empirical founder this far out is not exchangeable
+               with later estimates (different scale, population or era; effect_type
+               unknown). [dev_z = -2.25; untested cut-off: |dev_z| <= 2]
+               Try: The commitment lies far from the later evidence. Check that it
+                    uses the same effect type and metric (for example a disattenuated
+                    founder); for an empirical benchmark, consider a later or
+                    theory-derived starting point.
+        [NOTE] Labels differing only in case are scored as separate relations:
+               PBC_to_Int vs PBC_to_int. [labels = 2; untested cut-off: 0]
                Try: Harmonize relation labels: case variants split one relation into
                     several.
-        [WARN] 30 labels look like subgroup or moderator variants of another label
+        [NOTE] 30 labels look like subgroup or moderator variants of another label
                (31 rows, 1 scored), e.g. AA_to_Int_TPB (of AA_to_Int), DN_to_Int_TPB
                (of DN_to_Int), Int_to_Beh_Adolescent (of Int_to_Beh) and 27 more.
-               [labels = 30; threshold: 0 scored]
+               [labels = 30; untested cut-off: 0 scored]
                Try: Labels with suffixes (for example _beta or _Z) are usually
                     different effects; recode them as separate relations or merge
                     them deliberately.
@@ -361,17 +365,17 @@
                     assumptions: check them, or score them separately.
         [PASS] pet
       
-      6. Influence: WARN
-        [WARN] skill_log: dropping one row moves the mean (-0.4229, SE 0.0468) by at
+      6. Influence: NOTE
+        [NOTE] skill_log: dropping one row moves the mean (-0.4229, SE 0.0468) by at
                most 1.16 SE (Li2019 Int_to_Beh (2019) #130: mean without it -0.4571,
                SE 0.0294; range over rows -0.4571 to -0.4133). [shift_se_skill_log =
-               -1.16; threshold: |shift| <= 1 SE(without), no sign flip]
+               -1.16; untested cut-off: |shift| <= 1 SE(without), no sign flip]
                Try: The result depends on one unit: report it with and without that
                     unit, and check that unit's data (see data integrity).
-        [WARN] skill_log: dropping one source moves the mean (-0.4229, SE 0.0468) by
+        [NOTE] skill_log: dropping one source moves the mean (-0.4229, SE 0.0468) by
                at most 1.22 SE (Li2019: mean without it -0.4591, SE 0.0297; range
                over sources -0.4591 to -0.4131). [shift_se_skill_log = -1.22;
-               threshold: |shift| <= 1 SE(without), no sign flip]
+               untested cut-off: |shift| <= 1 SE(without), no sign flip]
                Try: The result depends on one unit: report it with and without that
                     unit, and check that unit's data (see data integrity).
         [NOTE] skill_crps: dropping one relation moves the mean (-0.0513, SE 0.0028)
@@ -395,11 +399,11 @@
                     which is robust, and report the median log skill.
         [PASS] influence_row (skill_crps, z), influence_source (skill_crps, z)
       
-      7. Legacy HQ/TQ and Bayes factor assumptions: WARN
-        [WARN] HQ assumes no heterogeneity. With the fit's tau in both hypotheses,
+      7. Legacy HQ/TQ and Bayes factor assumptions: NOTE
+        [NOTE] HQ assumes no heterogeneity. With the fit's tau in both hypotheses,
                166 of 341 decisions change (151 / 8 / 182 corroborate / disconfirm /
                dead zone; with PM tau 110 change). 21 rows corroborate although |z| >
-               1.96. [changed_share = 0.487; threshold: <= 0.2]
+               1.96. [changed_share = 0.487; untested cut-off: <= 0.2]
                Try: HQ ignores heterogeneity, and many decisions change once tau is
                     included: do not base conclusions on HQ/TQ.
         [NOTE] The 5 largest rows hold 5.7% of variance-scaled signed TQ (20.11) and

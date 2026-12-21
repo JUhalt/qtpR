@@ -144,7 +144,11 @@ check_advice_for <- function(check, x = NULL) {
 #' assumption is likely violated), WARN (warning; a possible problem), NOTE
 #' (note; worth reading: descriptive, a known limitation, or a finding too
 #' weak for a warning), PASS (ok) and N/A (skipped; the
-#' check could not be run on this fit). A check's verdict is that of its
+#' check could not be run on this fit). Only checks whose rule has been
+#' tested, or is supported by the literature, can give FAIL or WARN (see
+#' "Which checks can warn" in [qtp_check()]). A figure past the cut-off of
+#' any other check is a NOTE "past an untested cut-off"; these are printed
+#' first among the notes and have `untested_cutoff = TRUE`. A check's verdict is that of its
 #' worst finding, and an assumption's verdict is that of its worst check.
 #'
 #' @param x,object A `qtp_check` object.
@@ -155,7 +159,8 @@ check_advice_for <- function(check, x = NULL) {
 #' @param width Line width for wrapping.
 #' @param row.names,optional Passed to [as.data.frame()].
 #' @param what `"flags"` (default; one row per finding), `"checks"` (one row
-#'   per check with its verdict, worst severity, number of findings and advice), the name of
+#'   per check with its verdict, worst severity, whether a note is past an
+#'   untested cut-off, number of findings and advice), the name of
 #'   any table of the result (for example `"tau"`, `"coverage"` or
 #'   `"founder"`), `"duplicates"` (the links between relations) or
 #'   `"duplicate_pairs"` (the repeated values).
@@ -201,17 +206,20 @@ print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("w
                       check_assumption_labels[[a]], nrow(g), if (nrow(g) == 1L) "check" else "checks")
       cat(head, "\n", sep = "")
       bad <- g[g$severity >= "note", , drop = FALSE]
-      bad <- bad[order(-as.integer(bad$severity)), , drop = FALSE]
       if (nrow(bad)) {
-        parts <- vapply(split(bad$check, factor(as.character(bad$severity), rev(check_severity_levels)),
+        kind <- ifelse(bad$untested_cutoff, "note past an untested cut-off",
+                       tolower(vl[as.character(bad$severity)]))
+        parts <- vapply(split(bad$check, factor(kind, c("fail", "warn", "note past an untested cut-off", "note")),
                               drop = TRUE),
                         function(v) paste(unique(v), collapse = ", "), character(1))
-        txt <- paste0(tolower(vl[names(parts)]), ": ", parts, collapse = "; ")
+        txt <- paste0(names(parts), ": ", parts, collapse = "; ")
         cat(strwrap(txt, width = width, indent = 8L, exdent = 10L), sep = "\n")
       }
     }
     cat("\n")
     line("FAIL = assumption likely violated; WARN = possible problem; NOTE = worth reading (descriptive, a known limitation, or a finding too weak for a warning); PASS = no problem found; N/A = could not be tested.")
+    if (any(worst$untested_cutoff))
+      line("Past an untested cut-off: we do not know how often chance alone does this, so it is not a verdict. It may still be a real problem: read these notes first.")
     line("print(x, detail = TRUE) shows each test's result and what to try next; summary(x) gives one row per check with its verdict and advice.")
     return(invisible(x))
   }
@@ -231,29 +239,33 @@ print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("w
     sev_a <- check_severity_levels[max(as.integer(gw$severity))]
     cat("\n", match(a, names(check_assumption_labels)), ". ", check_assumption_labels[[a]], ": ",
         vl[[sev_a]], "\n", sep = "")
-    gw <- gw[order(-as.integer(gw$severity)), , drop = FALSE]
+    gw <- gw[order(-as.integer(gw$severity), !gw$untested_cutoff), , drop = FALSE]
     for (ck in gw$check) {
       gc <- g[g$check == ck, , drop = FALSE]
-      gc <- gc[order(-as.integer(gc$severity)), , drop = FALSE]
+      gc <- gc[order(-as.integer(gc$severity), !gc$untested_cutoff), , drop = FALSE]
       show <- if (all) gc else gc[gc$severity >= "note", , drop = FALSE]
       if (!nrow(show)) next
       done <- character()
       for (i in seq_len(nrow(show))) {
         r <- show[i, ]
         sev <- as.character(r$severity)
-        same <- show[show$severity == r$severity & show$scope %in% c("relation", "review"), , drop = FALSE]
+        kind <- paste(sev, r$untested_cutoff)
+        same <- show[paste(show$severity, show$untested_cutoff) == kind &
+                       show$scope %in% c("relation", "review"), , drop = FALSE]
         if (!all && r$scope %in% c("relation", "review") && nrow(same) > 3L) {
-          if (sev %in% done) next
-          done <- c(done, sev)
+          if (kind %in% done) next
+          done <- c(done, kind)
           lab <- if (ck %in% names(labels)) labels[[ck]] else ck
-          emit(sev, sprintf("%s in %d %s: %s.", lab, nrow(same),
+          emit(sev, sprintf("%s in %d %s%s: %s.", lab, nrow(same),
                             if (r$scope == "relation") "relations" else "groups",
+                            if (r$untested_cutoff) " (untested cut-off)" else "",
                             chk_list(sprintf("%s (%s %s)", same$id, same$statistic,
                                              formatC(same$value, digits = 2, format = "f")), 6L)))
         } else {
           emit(sev, if (sev %in% c("ok", "skipped") || is.na(r$statistic)) r$message else
-            sprintf("%s [%s = %s; threshold: %s]", r$message, r$statistic,
-                    formatC(r$value, digits = 3, format = "g"), r$threshold))
+            sprintf("%s [%s = %s; %s: %s]", r$message, r$statistic,
+                    formatC(r$value, digits = 3, format = "g"),
+                    if (r$untested_cutoff) "untested cut-off" else "threshold", r$threshold))
         }
       }
       if (any(show$severity >= "note")) try_line(check_advice_for(ck, x))
@@ -300,9 +312,10 @@ check_worst <- function(f, x = NULL) {
   if (!nrow(f)) return(data.frame(assumption = factor(character(), names(check_assumption_labels)),
                                   check = character(), severity = factor(character(), check_severity_levels,
                                                                          ordered = TRUE),
-                                  findings = integer(), verdict = character(), advice = character(),
-                                  stringsAsFactors = FALSE)[c("assumption", "check", "verdict", "severity",
-                                                              "findings", "advice")])
+                                  untested_cutoff = logical(), findings = integer(), verdict = character(),
+                                  advice = character(), stringsAsFactors = FALSE)[
+                                    c("assumption", "check", "verdict", "severity", "untested_cutoff",
+                                      "findings", "advice")])
   key <- paste(f$assumption, f$check, sep = "\r")
   first <- !duplicated(key)
   groups <- split(seq_len(nrow(f)), factor(key, levels = unique(key)))
@@ -310,10 +323,12 @@ check_worst <- function(f, x = NULL) {
                     severity = factor(check_severity_levels[vapply(groups, function(i) max(as.integer(f$severity[i])),
                                                                    integer(1))],
                                       check_severity_levels, ordered = TRUE),
+                    untested_cutoff = vapply(groups, function(i) any(f$untested_cutoff[i]), NA, USE.NAMES = FALSE),
                     findings = lengths(groups, use.names = FALSE), stringsAsFactors = FALSE)
+  out$untested_cutoff <- out$untested_cutoff & out$severity == "note"
   out$verdict <- unname(check_verdict_labels[as.character(out$severity)])
   out$advice <- ifelse(out$severity >= "note", check_advice_for(out$check, x), "")
-  out <- out[c("assumption", "check", "verdict", "severity", "findings", "advice")]
+  out <- out[c("assumption", "check", "verdict", "severity", "untested_cutoff", "findings", "advice")]
   out <- out[order(as.integer(out$assumption)), , drop = FALSE]
   rownames(out) <- NULL
   out

@@ -1,8 +1,19 @@
 # qtpR · Evaluating the quantitative commitments of research programs
 
-A research program commits to numbers: attitudes should correlate about .45 with intentions, an intervention should move behavior by about a fifth of a standard deviation. **qtpR** asks how well those commitments anticipate the evidence that follows, and whether revisions improve them.
+**Did the numbers hold up?** Theories and reviews state how large an effect should be: attitudes should correlate about .45 with intentions, an intervention should move behavior by about a fifth of a standard deviation. **qtpR** treats such a number as a forecast and checks it against the studies that came later. It answers three questions:
 
-It reports two families of scores that answer different questions:
+1. How far off was the number, and did later results fall inside its stated range?
+2. Did it forecast later results better than an average of the studies already published?
+3. When the number was revised, did the new one forecast better than the old one?
+
+**An example.** The bundled data hold 58 meta-analyses of the Theory of Planned Behavior and its relatives. For each of 35 relations, such as attitude and intention, the first published average correlation is the forecast, and 264 later estimates test it.
+
+- **How far off?** Later estimates differed from the first value by .12 on average, on a scale from −1 to 1. The forecasts allowed for this: 96% of later estimates fell inside their 95% ranges.
+- **Better than averaging?** No. An average of the studies published before each estimate forecast it better, by .021 per estimate (95% CI .016 to .026).
+
+So the first published values were off by no more than their stated uncertainty, but a reader who kept averaging the new studies would have done better. This does not say that the theory is wrong. These first values came from data, not from the theory, and the scores judge the numbers, not the explanation behind them.
+
+`summary()` prints sentences like these for your own data. Behind them are two families of scores that answer different questions:
 
 | Question | Scores | Use for |
 |---|---|---|
@@ -49,6 +60,16 @@ Prediction accuracy (264 scored rows from 46 sources)
   mean z -0.340 (bias)   mean z^2 0.833 (about 1 if calibrated)
   skill vs cumulative meta-analysis of earlier years (263 rows from 46 sources; positive favors the commitments):
     CRPS -0.021 (SE 0.002)   log score -0.277 (SE 0.028)
+
+In plain words
+  Later estimates differed from the commitments by 0.118 on average, and 96%
+    fell inside the commitments' 95% prediction intervals, where 95% are
+    expected.
+  On average, the commitments forecast worse than a running meta-analysis of
+    the earlier estimates, by 0.021 per estimate (CRPS, in the units of the
+    estimates). The 95% CI 0.016 to 0.026 excludes zero.
+  This says how well the stated numbers forecast, not whether a theory is true
+    or a program is progressive.
 
 Evidence against zero (legacy HQ/TQ; not a measure of accuracy)
   signed TQ, variance-scaled 17.361 over 264 rows
@@ -267,6 +288,16 @@ Review checkpoints: published commitments, holdout 'after_cutoff', reference = c
 expected: the skill that greater precision alone would give if the effect were stable.
 Skill SEs are conditional on the published values (fewer than 10 papers: unreliable).
 qtp_progress() tests whether checkpoints beat the reference, and each other, beyond their precision.
+
+In plain words
+  Later samples differed from the checkpoints by 0.059 on average, and 100%
+    fell inside the checkpoints' 95% prediction intervals, where 95% are
+    expected.
+  On average, the checkpoints forecast worse than a running meta-analysis of
+    the earlier samples, by 0.006 per sample (CRPS, in the units of the
+    samples), but 6 papers are too few to say how certain that is.
+  This says how well the stated numbers forecast, not whether a theory is true
+    or a program is progressive.
 ```
 
 R1 forecast the six samples published after 2020 with a mean CRPS of .045 and trailed the running meta-analysis by .011 per sample (SE .003, clustered by paper). R2 beat it by .008 on two samples. A review's predictive uncertainty adds to its published SE the heterogeneity its weights carry, so neither forecaster gains from how heterogeneity is counted (formulas in `?qtp_reviews`).
@@ -506,17 +537,18 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-42 checks: 0 FAIL, 5 WARN, 7 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
+42 checks: 0 FAIL, 1 WARN, 11 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
-  WARN  3. Independence and dependence (5 checks)
-        warn: icc_z; note: few_clusters_relation
-  WARN  4. Normality, calibration and scale (9 checks)
-        warn: pit_commitment, pit_reference; note: pit_interpretation,
-          coverage_narrow, ref_coverage_narrow
+  NOTE  3. Independence and dependence (5 checks)
+        note past an untested cut-off: icc_z; note: few_clusters_relation
+  NOTE  4. Normality, calibration and scale (9 checks)
+        note past an untested cut-off: pit_commitment, pit_reference; note:
+          pit_interpretation, coverage_narrow, ref_coverage_narrow
   WARN  5. Exchangeability and comparability (8 checks)
-        warn: trend, published_vs_recomputed; note: effect_type
+        warn: trend; note past an untested cut-off: published_vs_recomputed;
+          note: effect_type
   NOTE  6. Influence (5 checks)
         note: influence_review, skill_log_tails
   N/A   7. Legacy HQ/TQ and Bayes factor assumptions (1 check)
@@ -524,6 +556,8 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
 FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
   reading (descriptive, a known limitation, or a finding too weak for a
   warning); PASS = no problem found; N/A = could not be tested.
+Past an untested cut-off: we do not know how often chance alone does this, so
+  it is not a verdict. It may still be a real problem: read these notes first.
 print(x, detail = TRUE) shows each test's result and what to try next;
   summary(x) gives one row per check with its verdict and advice.
 ```
@@ -535,6 +569,8 @@ print(x, detail = TRUE) shows each test's result and what to try next;
 - **NOTE:** worth reading: a descriptive result, a known limitation, or a finding too weak for a warning.
 - **PASS:** no problem found.
 - **N/A:** the check could not be run on this fit.
+
+Only a few checks can give FAIL or WARN: those whose rule rests on published work or on a simulation of ours, and an interval whose bounds are reversed, which is an error by definition. All other cut-offs are conventions that nobody has tested for this use. A figure past one of them is a **note past an untested cut-off**. Read these notes first, because some point to real errors; but do not count them as failures. The table in `?qtp_check` ("Which checks can warn") gives the support for each.
 
 `?qtp_check` describes each check and its rule, group by group. The checks:
 
@@ -550,10 +586,10 @@ print(x, detail = TRUE) shows each test's result and what to try next;
 
 In the intention–behavior example calibration is the weak point, in two ways:
 
-- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is about .01, which is the FAIL threshold, so the verdict is borderline: WARN at `B = 200, seed = 1` (median p .011; the block above shows the verdict) and FAIL in 4 of 9 runs with `B` = 100, 200 or 500 and seeds 1 to 3. Read it as a calibration problem either way.
+- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is .011 (`B = 200, seed = 1`). This is a note past an untested cut-off (.05), because how often this median falls below .05 by chance has not been tested in full.
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. Across the eight review groups this is not strong enough for a warning (Holm-adjusted p .16), so the coverage check gives notes.
 
-The reference meta-analysis fits worse still (median p < .001; its check is a model check, so its verdict stops at WARN), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
+The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
 
 ## Use your own data
 

@@ -59,10 +59,13 @@ expect_rounds <- function(object, expected, digits) {
   invisible(object)
 }
 
+# Severities as words; a note past an untested cut-off is "past cut-off".
+severity_word <- function(f) ifelse(f$untested_cutoff, "past cut-off", as.character(f$severity))
+
 # Severity of each finding of `check`, named by id and sorted by name.
 severity_by_id <- function(chk, check) {
   f <- chk$flags[chk$flags$check == check, ]
-  x <- stats::setNames(as.character(f$severity), f$id)
+  x <- stats::setNames(severity_word(f), f$id)
   x[order(names(x), method = "radix")]
 }
 
@@ -78,7 +81,7 @@ with_rng_kept <- function(code) {
 
 worst <- function(chk) {
   w <- summary(chk)
-  stats::setNames(as.character(w$severity), w$check)
+  stats::setNames(severity_word(w), w$check)
 }
 
 # ------------------------------------------------------------- known answers
@@ -330,8 +333,8 @@ test_that("TPB integrity checks give the specified values", {
   sev <- worst(chk)
   expect_identical(sev[c("duplicate_values", "ci_consistency", "sign_suspect", "outliers", "se_rounding",
                          "implied_n", "within_relation_duplicates")],
-                   c(duplicate_values = "serious", ci_consistency = "skipped", sign_suspect = "warning",
-                     outliers = "note", se_rounding = "note", implied_n = "warning",
+                   c(duplicate_values = "past cut-off", ci_consistency = "skipped", sign_suspect = "past cut-off",
+                     outliers = "note", se_rounding = "note", implied_n = "past cut-off",
                      within_relation_duplicates = "ok"))
 })
 
@@ -385,7 +388,7 @@ test_that("TPB heterogeneity checks give the specified values", {
 
   expect_identical(worst(chk)[c("tau_dl_outside_ci", "tau_estimator_ratio", "tau_influential_row",
                                 "tau_k_small", "tau_fallback", "tau_sensitivity", "tau_hindsight")],
-                   c(tau_dl_outside_ci = "warning", tau_estimator_ratio = "ok", tau_influential_row = "warning",
+                   c(tau_dl_outside_ci = "past cut-off", tau_estimator_ratio = "ok", tau_influential_row = "past cut-off",
                      tau_k_small = "note", tau_fallback = "ok", tau_sensitivity = "note",
                      tau_hindsight = "note"))
   # The two rescoring checks are notes that give the figures and say that no
@@ -414,7 +417,7 @@ test_that("TPB dependence checks give the specified values", {
   expect_equal(dp$p_cr2, c(1.35e-5, .029, 1.1e-14, 7.8e-9), tolerance = .05)
   expect_identical(chk$overlap$state, "unknown")
   expect_identical(worst(chk)[c("icc_z", "icc_skill", "cluster_df", "few_clusters_relation", "overlap")],
-                   c(icc_z = "warning", icc_skill = "note", cluster_df = "note", few_clusters_relation = "note",
+                   c(icc_z = "past cut-off", icc_skill = "note", cluster_df = "note", few_clusters_relation = "note",
                      overlap = "note"))
   expect_match(chk$flags$message[chk$flags$check == "few_clusters_relation"], "24 of 34 relations")
 })
@@ -472,12 +475,13 @@ test_that("TPB calibration checks give the specified values", {
                "a note, not a warning, because the Holm-adjusted p is not below 0.025", fixed = TRUE)
   expect_identical(worst(chk)[c("pit_commitment", "pit_reference", "tails", "coverage_narrow",
                                 "coverage_wide", "ref_coverage_narrow", "ref_coverage_wide", "scale_bounds")],
-                   c(pit_commitment = "note", pit_reference = "note", tails = "warning",
+                   c(pit_commitment = "note", pit_reference = "note", tails = "past cut-off",
                      coverage_narrow = "note", coverage_wide = "warning", ref_coverage_narrow = "note",
-                     ref_coverage_wide = "warning", scale_bounds = "warning"))
+                     ref_coverage_wide = "warning", scale_bounds = "past cut-off"))
   tails <- chk$flags[chk$flags$check == "tails", ]
   expect_identical(as.character(tails$severity[match(c("commitment", "reference"), tails$id)]),
-                   c("warning", "ok"))
+                   c("note", "ok"))
+  expect_identical(tails$untested_cutoff[match(c("commitment", "reference"), tails$id)], c(TRUE, FALSE))
 })
 
 test_that("TPB resampled PIT p-values match the specification (B = 1000, seed 1)", {
@@ -517,7 +521,7 @@ test_that("TPB comparability checks give the specified values", {
   expect_lte(max(abs(others$dev_tau), na.rm = TRUE), .965)
   expect_lte(max(abs(others$dev_z)), .835)
   expect_identical(severity_by_id(chk, "founder_deviation"),
-                   c(Att_to_Beh = "serious", Att_to_Int = "serious", SN_to_PBC = "warning"))
+                   c(Att_to_Beh = "past cut-off", Att_to_Int = "past cut-off", SN_to_PBC = "past cut-off"))
 
   tr <- chk$trend
   t3 <- tr[match(c("SN_to_PBC", "Att_to_Int", "SN_to_Int"), tr$relation), ]
@@ -541,8 +545,8 @@ test_that("TPB comparability checks give the specified values", {
   expect_identical(chk$flags$value[chk$flags$check == "converted_rows"], 9)
   expect_identical(worst(chk)[c("effect_type", "founder_deviation", "trend", "pet", "labels_case",
                                 "labels_variants", "labels_single", "converted_rows")],
-                   c(effect_type = "note", founder_deviation = "serious", trend = "warning", pet = "ok",
-                     labels_case = "warning", labels_variants = "warning", labels_single = "note",
+                   c(effect_type = "note", founder_deviation = "past cut-off", trend = "warning", pet = "ok",
+                     labels_case = "past cut-off", labels_variants = "past cut-off", labels_single = "note",
                      converted_rows = "note"))
 })
 
@@ -569,7 +573,7 @@ test_that("TPB influence checks give the specified values", {
   expect_rounds(inf$top_se_without[4:9], c(.0294, .0297, .0440, .0626, .0594, .0721), 4)
   expect_rounds(inf$top_shift_se, c(.28, -.39, 9.57, -1.16, -1.22, 5.84, .30, .53, 3.58), 2)
   expect_identical(worst(chk)[c("influence_row", "influence_source", "influence_relation", "skill_log_tails")],
-                   c(influence_row = "warning", influence_source = "warning", influence_relation = "note",
+                   c(influence_row = "past cut-off", influence_source = "past cut-off", influence_relation = "note",
                      skill_log_tails = "note"))
 })
 
@@ -589,7 +593,7 @@ test_that("TPB HQ checks give the specified values", {
   expect_rounds(c(h$median_log_bf, h$median_log_bf_tau), c(58.75, 2.28), 2)
   expect_identical(worst(check_tpb())[c("hq_dead_zone", "hq_tau_decisions", "hq_concentration", "hq_bf_tau",
                                         "hq_se_rounding")],
-                   c(hq_dead_zone = "ok", hq_tau_decisions = "warning", hq_concentration = "note",
+                   c(hq_dead_zone = "ok", hq_tau_decisions = "past cut-off", hq_concentration = "note",
                      hq_bf_tau = "note", hq_se_rounding = "ok"))
 })
 
@@ -598,10 +602,10 @@ test_that("the corrected bundled TPB data no longer fail the checks that found t
   s <- summary(chk)
   verdict <- stats::setNames(s$verdict, s$check)
   # On the original data duplicate_values (McEachan 2011) and founder_deviation
-  # (Kim & Hunter 1993) give FAIL. founder_deviation warned about SN_to_PBC
+  # (Kim & Hunter 1993) pass their cut-offs. founder_deviation did so for SN_to_PBC
   # until row 445 joined that label (data-raw/tpb-corrections-6.csv, group C).
   expect_identical(unname(verdict[c("duplicate_values", "founder_deviation")]), c("NOTE", "PASS"))
-  expect_false(any(chk$flags$check == "duplicate_values" & chk$flags$severity == "serious"))
+  expect_false(any(chk$flags$check == "duplicate_values" & chk$flags$untested_cutoff))
   kim <- chk$founder[chk$founder$anchor %in% c("Kim1993a", "Kim1993b"), ]
   expect_identical(sort(kim$relation), c("Att_to_Beh", "Att_to_Int"))
   expect_true(all(abs(kim$dev_z) <= 2))
@@ -633,7 +637,7 @@ test_that("edge cases: single-row sources, one relation, equal SEs, tiny p-value
   expect_equal(dp$df_satt[1], 59, tolerance = 1e-8)
   sev <- worst(chk)
   expect_identical(sev[["icc_z"]], "ok")
-  expect_identical(sev[["pit_commitment"]], "serious")
+  expect_identical(sev[["pit_commitment"]], "past cut-off")
   expect_identical(sev[["pet"]], "skipped")
   expect_identical(sev[["influence_relation"]], "skipped")
   expect_match(chk$flags$message[chk$flags$check == "pit_interpretation"], "finding about the commitments")
@@ -685,13 +689,14 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_s3_class(chk, "qtp_check")
   f <- as.data.frame(chk)
   expect_identical(names(f), c("assumption", "check", "scope", "id", "statistic", "value", "threshold",
-                               "severity", "message"))
+                               "severity", "untested_cutoff", "message"))
   expect_identical(levels(f$severity), c("skipped", "ok", "note", "warning", "serious"))
   expect_true(is.ordered(f$severity))
   s <- summary(chk)
   expect_identical(s, as.data.frame(chk, what = "checks"))
   expect_identical(nrow(s), nrow(unique(f[c("assumption", "check")])))
-  expect_identical(names(s), c("assumption", "check", "verdict", "severity", "findings", "advice"))
+  expect_identical(names(s), c("assumption", "check", "verdict", "severity", "untested_cutoff",
+                               "findings", "advice"))
   expect_identical(s$verdict, unname(c(skipped = "N/A", ok = "PASS", note = "NOTE", warning = "WARN",
                                        serious = "FAIL")[as.character(s$severity)]))
   expect_true(all(nzchar(s$advice[s$severity >= "note"])))
@@ -707,12 +712,15 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_false(res$visible)
   expect_identical(res$value, chk)
   expect_true(all(nchar(out) < 70))
-  expect_true(any(grepl("^45 checks: 2 FAIL", out)))
+  expect_true(any(grepl("^45 checks: 0 FAIL, 3 WARN", out)))
+  expect_true(any(grepl("note past an untested cut-off: duplicate_values", out, fixed = TRUE)))
+  expect_match(gsub(" +", " ", paste(out, collapse = " ")), "read these notes first", fixed = TRUE)
   expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),
                    length(unique(as.character(s$assumption))))
   det <- utils::capture.output(print(chk, detail = TRUE, width = 70))
   expect_true(all(nchar(det) < 70))
-  expect_identical(sum(startsWith(det, "  [FAIL]")), 3L)
+  expect_identical(sum(startsWith(det, "  [FAIL]")), 0L)
+  expect_true(any(grepl("untested cut-off:", det, fixed = TRUE)))
   expect_gt(sum(grepl("^ +Try: ", det)), 0L)
   all_out <- utils::capture.output(print(chk, all = TRUE, width = 70))
   expect_gt(length(all_out), length(det))
@@ -733,7 +741,7 @@ test_that("check groups and thresholds can be chosen", {
   expect_identical(chk$settings$thresholds$dev_serious, 6)
   f <- chk$flags[chk$flags$check == "founder_deviation", ]
   expect_identical(nrow(f), 3L)
-  expect_true(all(f$severity == "warning"))
+  expect_true(all(f$severity == "note" & f$untested_cutoff))
   th <- qtp_check_thresholds()
   expect_type(th, "list")
   expect_true(all(vapply(th, is.numeric, logical(1))))
@@ -830,7 +838,7 @@ test_that("review fits check the CI, sample size and effect type of each effect 
   fit <- suppressWarnings(qtp_reviews(x$samples, x$reviews, tau = .05))
   chk <- qtp_check(fit, checks = c("integrity", "comparability"), B = 0)
   f <- chk$flags[chk$flags$check %in% c("ci_consistency", "implied_n", "effect_type"), ]
-  expect_identical(as.character(f$severity), c("serious", "serious", "note", "warning", "warning"))
+  expect_identical(severity_word(f), c("past cut-off", "past cut-off", "note", "past cut-off", "warning"))
   expect_identical(f$id[1:2], c("P2 x", "review R1 x"))
   expect_identical(f$message[1:2], c(
     "P2 x (samples row 2): estimate 0.250 lies outside its own interval [0.350, 0.550]; columns may be shifted.",
@@ -1068,7 +1076,7 @@ test_that("PIT and coverage tests include the shared commitment error", {
   # A commitment off by more than its stated SD is still detected.
   bad <- qtp_check(check_shared_program(1L, bias = .3), checks = "calibration", B = 100, seed = 1)
   expect_identical(worst(bad)[c("pit_commitment", "coverage_narrow")],
-                   c(pit_commitment = "serious", coverage_narrow = "warning"))
+                   c(pit_commitment = "past cut-off", coverage_narrow = "warning"))
   # Commitments stated as exact keep the asymptotic p-values.
   e1 <- qtp_check(check_e1_fit(), checks = "calibration", B = 20, seed = 1)$calibration
   expect_identical(e1$null_sims[1], 0L)
@@ -1084,7 +1092,7 @@ test_that("tau_influential_row picks the row that changes tau most by factor", {
   expect_identical(chk$tau$loo_row, "S3 2003")
   expect_rounds(chk$tau$loo_ratio, .644, 3)
   f <- chk$flags[chk$flags$check == "tau_influential_row", ]
-  expect_identical(as.character(f$severity), "warning")
+  expect_identical(severity_word(f), "past cut-off")
   expect_match(f$message, "dropping S3 2003")
 })
 
@@ -1131,4 +1139,51 @@ test_that("influence checks without a reference say that there are no skill rows
   f <- chk$flags[chk$flags$check == "influence_row" & chk$flags$severity == "skipped", ]
   expect_identical(f$message, c("skill_crps: no rows with skill (no reference forecast).",
                                 "skill_log: no rows with skill (no reference forecast)."))
+})
+
+# ------------------------------------------------------- which checks can warn
+
+test_that("only checks with a warrant can give a warning or a serious finding", {
+  # The help page's table and the code name the same checks
+  can <- names(check_warrants)
+  expect_true(all(check_warrants %in% c("literature", "simulation", "definition")))
+  expect_true(all(can %in% names(check_advice)))
+  for (chk in list(check_tpb(), qtp_check(check_e1_fit(), B = 20, seed = 1))) {
+    f <- chk$flags
+    expect_true(all(f$check[f$severity >= "warning"] %in% can))
+    expect_true(all(f$severity[f$untested_cutoff] == "note"))
+    s <- summary(chk)
+    expect_identical(s$check[s$untested_cutoff], intersect(s$check, setdiff(
+      f$check[f$untested_cutoff], f$check[f$severity >= "warning"])))
+  }
+})
+
+test_that("ci_consistency, cluster_df and effect_type warn only for their warranted part", {
+  x <- sheet_program()
+  s <- x$samples
+  flags <- function(samples, check) {
+    fit <- suppressWarnings(qtp_reviews(samples, x$reviews, tau = .05))
+    f <- qtp_check(fit, checks = c("integrity", "comparability"), B = 0)$flags
+    f[f$check == check, ]
+  }
+  # A reversed interval contradicts itself; a missing bound does not
+  s$ci_lower[1:2] <- c(.9, NA)
+  s$ci_upper[1:2] <- c(.1, .55)
+  f <- flags(s, "ci_consistency")
+  expect_identical(severity_word(f[f$statistic == "reversed", ]), "serious")
+  expect_identical(severity_word(f[f$statistic == "one_bound_missing", ]), "past cut-off")
+  # An effect type nobody recognizes is not evidence of a mismatch
+  s <- x$samples
+  s$effect_type <- "observed"
+  s$effect_type[nrow(s)] <- "obsreved"
+  f <- flags(s, "effect_type")
+  expect_false(any(f$severity >= "warning"))
+
+  df_word <- function(...) {
+    f <- qtp_check(check_tpb_fit(), checks = "dependence", B = 0, thresholds = list(...))$flags
+    severity_word(f[f$check == "cluster_df", ])
+  }
+  expect_identical(df_word(), "note")
+  expect_identical(df_word(df_warning = 25), "past cut-off")
+  expect_identical(df_word(df_warning = 25, df_serious = 23), "serious")
 })
