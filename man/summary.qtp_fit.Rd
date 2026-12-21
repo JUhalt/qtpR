@@ -18,6 +18,17 @@ A one-row data frame of class \code{qtp_summary}.
 Program-level accuracy, skill and evidence-against-zero summaries; see
 \code{\link[=qtp_aggregate]{qtp_aggregate()}} for the columns.
 }
+\details{
+The printed summary has a part "In plain words". It says how far later
+estimates fell from the commitments, and whether the commitments forecast
+them better or worse than the running meta-analysis. The interval is the
+mean CRPS skill plus or minus its clustered SE times the 97.5\% quantile
+of a t distribution with (sources - 1) degrees of freedom. With fewer
+than 10 sources no interval is given. The sentences state a direction and
+its uncertainty. They do not grade the size of a difference or call a
+program progressive, because no cut-offs for such words have been
+calibrated.
+}
 \examples{
 set.seed(1)
 fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")

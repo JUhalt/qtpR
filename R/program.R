@@ -1188,6 +1188,16 @@ print.qtp_fit <- function(x, ...) {
 #' Program-level accuracy, skill and evidence-against-zero summaries; see
 #' [qtp_aggregate()] for the columns.
 #'
+#' The printed summary has a part "In plain words". It says how far later
+#' estimates fell from the commitments, and whether the commitments forecast
+#' them better or worse than the running meta-analysis. The interval is the
+#' mean CRPS skill plus or minus its clustered SE times the 97.5% quantile
+#' of a t distribution with (sources - 1) degrees of freedom. With fewer
+#' than 10 sources no interval is given. The sentences state a direction and
+#' its uncertainty. They do not grade the size of a difference or call a
+#' program progressive, because no cut-offs for such words have been
+#' calibrated.
+#'
 #' @param object A `qtp_fit`.
 #' @param ... Unused.
 #' @return A one-row data frame of class `qtp_summary`.
@@ -1232,6 +1242,10 @@ print.qtp_summary <- function(x, digits = 3, ...) {
     if (x$skill_sources < 10L)
       cat("    (standard errors from fewer than 10 sources are unreliable)\n")
   }
+  cat_plain_words(plain_words(x, c(
+    forecasts = "commitments", row = "estimate", rows = "Later estimates", cluster = "source",
+    clusters = "sources", reference = "a running meta-analysis of the earlier estimates"),
+    skill = identical(s$reference, "cumulative"), digits = digits))
   cat("\nEvidence against zero (legacy HQ/TQ; not a measure of accuracy)\n")
   if (!is.null(x$signed_total))
     cat("  signed TQ, variance-scaled ", f(x$signed_total), " over ", x$signed_scored, " rows\n", sep = "")

@@ -1,8 +1,19 @@
 # qtpR · Evaluating the quantitative commitments of research programs
 
-A research program commits to numbers: attitudes should correlate about .45 with intentions, an intervention should move behavior by about a fifth of a standard deviation. **qtpR** asks how well those commitments anticipate the evidence that follows, and whether revisions improve them.
+**Did the numbers hold up?** Theories and reviews state how large an effect should be: attitudes should correlate about .45 with intentions, an intervention should move behavior by about a fifth of a standard deviation. **qtpR** treats such a number as a forecast and checks it against the studies that came later. It answers three questions:
 
-It reports two families of scores that answer different questions:
+1. How far off was the number, and did later results fall inside its stated range?
+2. Did it forecast later results better than an average of the studies already published?
+3. When the number was revised, did the new one forecast better than the old one?
+
+**An example.** The bundled data hold 58 meta-analyses of the Theory of Planned Behavior and its relatives. For each of 35 relations, such as attitude and intention, the first published average correlation is the forecast, and 264 later estimates test it.
+
+- **How far off?** Later estimates differed from the first value by .12 on average, on a scale from −1 to 1. The forecasts allowed for this: 96% of later estimates fell inside their 95% ranges.
+- **Better than averaging?** No. An average of the studies published before each estimate forecast it better, by .021 per estimate (95% CI .016 to .026).
+
+So the first published values were off by no more than their stated uncertainty, but a reader who kept averaging the new studies would have done better. This does not say that the theory is wrong. These first values came from data, not from the theory, and the scores judge the numbers, not the explanation behind them.
+
+`summary()` prints sentences like these for your own data. Behind them are two families of scores that answer different questions:
 
 | Question | Scores | Use for |
 |---|---|---|
@@ -49,6 +60,16 @@ Prediction accuracy (264 scored rows from 46 sources)
   mean z -0.340 (bias)   mean z^2 0.833 (about 1 if calibrated)
   skill vs cumulative meta-analysis of earlier years (263 rows from 46 sources; positive favors the commitments):
     CRPS -0.021 (SE 0.002)   log score -0.277 (SE 0.028)
+
+In plain words
+  Later estimates differed from the commitments by 0.118 on average, and 96%
+    fell inside the commitments' 95% prediction intervals, where 95% are
+    expected.
+  On average, the commitments forecast worse than a running meta-analysis of
+    the earlier estimates, by 0.021 per estimate (CRPS, in the units of the
+    estimates). The 95% CI 0.016 to 0.026 excludes zero.
+  This says how well the stated numbers forecast, not whether a theory is true
+    or a program is progressive.
 
 Evidence against zero (legacy HQ/TQ; not a measure of accuracy)
   signed TQ, variance-scaled 17.361 over 264 rows
@@ -267,6 +288,16 @@ Review checkpoints: published commitments, holdout 'after_cutoff', reference = c
 expected: the skill that greater precision alone would give if the effect were stable.
 Skill SEs are conditional on the published values (fewer than 10 papers: unreliable).
 qtp_progress() tests whether checkpoints beat the reference, and each other, beyond their precision.
+
+In plain words
+  Later samples differed from the checkpoints by 0.059 on average, and 100%
+    fell inside the checkpoints' 95% prediction intervals, where 95% are
+    expected.
+  On average, the checkpoints forecast worse than a running meta-analysis of
+    the earlier samples, by 0.006 per sample (CRPS, in the units of the
+    samples), but 6 papers are too few to say how certain that is.
+  This says how well the stated numbers forecast, not whether a theory is true
+    or a program is progressive.
 ```
 
 R1 forecast the six samples published after 2020 with a mean CRPS of .045 and trailed the running meta-analysis by .011 per sample (SE .003, clustered by paper). R2 beat it by .008 on two samples. A review's predictive uncertainty adds to its published SE the heterogeneity its weights carry, so neither forecaster gains from how heterogeneity is counted (formulas in `?qtp_reviews`).

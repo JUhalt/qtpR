@@ -1,5 +1,10 @@
 # qtpR (development version)
 
+## Results in plain words (issue #39)
+
+- The printed summaries of `qtp()` and `qtp_reviews()` fits have a part "In plain words". It says how far later results fell from the commitments, and whether the commitments forecast them better or worse than the running meta-analysis, with a 95% interval. It states direction and uncertainty only: it does not grade a difference or label a program, and with fewer than 10 sources it gives no interval. No stored value changes.
+- The README opens with the three questions the package answers and one worked result, before any score is named. The getting-started vignette explains its result in plain words first.
+
 ## Checks without a tested cut-off give notes (issue #45)
 
 - A check of `qtp_check()` gives a warning or a failure only when published work or a frozen simulation of this project supports its rule. These are `coverage_narrow`, `coverage_wide` and their two reference versions, `overlap`, `effect_type`, `trend` and `cluster_df` (below 4 degrees of freedom). `ci_consistency` still fails an interval whose lower bound lies above its upper bound, which is an error by definition.
