@@ -31,7 +31,7 @@ Two of these are judgment calls:
 
 ## Tested since: which notes may warn again (2026-12-22)
 
-`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. So the rows of these two checks in the tables below describe the former rules.
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. So the rows of these two checks in the tables below describe the former rules. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
 
 | Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Two of these are judgment calls:
 | `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
 | `tau_influential_row` | stays a note | .994; 1.000 | .846 |
 
-**`ref_coverage_narrow` keeps its warning on thinner ground than the table above says.** With an estimated tau it warned in .088 (SE .013) of sound programs in the TPB layout. Its support comes from simulations with a known tau. But most of these warnings were right about the fit: in 42 of the 44 programs tau was estimated so small that the reference's 95% intervals really covered less than .90.
+**The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` now give a note for such fits. The protocol asks for this before `pit_commitment` warns, because with these warnings a sound program with the TPB layout would get some calibration warning in .150 of cases; without them it is .046. `pit_serious` has no effect any more, since it would bring FAIL back.
 
 ## Checks that change to a note
 

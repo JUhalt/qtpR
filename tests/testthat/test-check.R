@@ -1018,17 +1018,20 @@ test_that("coverage findings are warnings only under the Holm cap", {
     fc <- if (startsWith(f$check[i], "ref_")) "reference" else "commitment"
     x <- cv[cv$forecaster == fc & cv$group == f$id[i], ]
     ph <- if (endsWith(f$check[i], "narrow")) x$p_narrow_holm else x$p_wide_holm
-    expect_identical(as.character(f$severity[i]),
-                     if (x$n >= 10 && ph < .025) "warning" else "note")
+    # With an estimated tau, "too narrow" is past an untested cut-off at most
+    narrow <- endsWith(f$check[i], "narrow")
+    expect_identical(severity_word(f[i, ]), if (x$n < 10 || ph >= .025) "note" else
+      if (narrow) "past cut-off" else "warning")
   }
   # Both kinds occur in this fit, and the tested groups of each forecaster
   # form one family.
   expect_true(all(c("warning", "note") %in% as.character(f$severity)))
   expect_true(all(is.na(cv$p_narrow_holm[cv$n < 5L])))
   expect_true(all(!is.na(cv$p_wide_holm[cv$n >= 5L])))
-  # A larger cov_p moves the Holm-capped Att_to_Int narrow finding to a warning.
+  # A larger cov_p moves the Holm-capped Att_to_Int narrow finding past the cut-off.
   loose <- qtp_check(check_tpb_fit(), checks = "calibration", B = 0, thresholds = list(cov_p = .03))
-  expect_identical(severity_by_id(loose, "coverage_narrow")[["Att_to_Int"]], "warning")
+  x <- loose$flags[loose$flags$check == "coverage_narrow" & loose$flags$id %in% "Att_to_Int", ]
+  expect_identical(severity_word(x), "past cut-off")
 })
 
 test_that("tau_sensitivity and tau_hindsight are notes whatever their thresholds", {

@@ -35,10 +35,13 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: with a known tau, false warnings stay below .025 per direction (`studies/sim3-defaults`); with an estimated tau, `ref_coverage_narrow` can warn more often, mostly because that tau is too small (see the limits below) |
+#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`) |
+#' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
 #' | `icc_z` | warning | Simulation: chance gives a warning in at most .032 of sound programs (`studies/sim8-check-severity`; see "The dependence and calibration rules and their evidence") |
 #' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs (the same study) |
+#'
+#' An estimated tau is any tau but a number that you supply.
 #'
 #' `icc_z` and `pit_commitment` can warn only where they were tested:
 #' `qtp()` fits with the default tau of each relation (`tau = "relation"`,
@@ -220,7 +223,8 @@
 #'   level `cov_p` and under the shared-error null above, computed exactly
 #'   without random numbers. A finding is a warning only when the group has
 #'   at least `cov_warn_n` rows and its p-value, Holm-adjusted across the
-#'   tested groups, is below `cov_p`; otherwise it is a note. The rules are
+#'   tested groups, is below `cov_p`; otherwise it is a note. With an
+#'   estimated tau, the two "too narrow" checks give at most a note. The rules are
 #'   defined in "The tau and coverage rules and their evidence" below.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
@@ -511,13 +515,15 @@
 #'   depend on the estimate. A later simulation of `qtp()` fits with the
 #'   default tau (`studies/sim8-check-severity`) gives the share of sound
 #'   programs with a warning: `ref_coverage_narrow` warned in .088 of
-#'   programs with the TPB layout (Monte Carlo SE .013). The data were sound
-#'   there, but the estimated tau was not: in 42 of these 44 programs the
-#'   reference's 95% intervals of that relation really covered less than
-#'   .90, and with the true tau none of them had the warning. So take it as
-#'   a sign that tau is too small. With uneven SEs, `coverage_narrow` warned
-#'   in .060 and `ref_coverage_narrow` in .050. In every other layout, each
-#'   of the four checks warned in at most .02.
+#'   programs with the TPB layout (Monte Carlo SE .013). With very uneven
+#'   SEs, `coverage_narrow` warned in .066 and `ref_coverage_narrow` in
+#'   .064 (`studies/sim9-coverage-uneven`, 6,000 programs). So with an
+#'   estimated tau these two checks give at most a note. In every
+#'   other layout, each of the four checks warned in at most .02. Such a
+#'   warning mostly comes from a tau that is estimated too small for the
+#'   relation it names: with the true tau, none of the programs with the TPB
+#'   layout had it. Other relations can have the same problem without a
+#'   warning.
 #'   Groups are independent in the computation (Holm's bound does not need
 #'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
 #'   of the four coverage checks is its own family, so the probability of
@@ -787,7 +793,7 @@ check_warrants <- c(
   ci_consistency = "definition",       # CHB-003: a lower bound above the upper bound only
   cluster_df = "literature",           # CHA-068, CHB-020: df < 4 only
   overlap = "simulation",              # CHB-022: studies/sim2-validation
-  coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults
+  coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults; "narrow" with a supplied tau only
   coverage_wide = "simulation",
   ref_coverage_narrow = "simulation",
   ref_coverage_wide = "simulation",
@@ -2642,6 +2648,9 @@ check_run <- function(cf, opt) {
     }
     for (f in c("commitment", "reference")) for (v in c("too narrow", "too wide")) {
       chk <- paste0(if (f == "reference") "ref_" else "", "coverage_", if (v == "too narrow") "narrow" else "wide")
+      # An estimated tau is too small in some relations, so chance gives the
+      # "too narrow" warnings too often (sim8, sim9): there they are notes
+      supported <- v == "too wide" || identical(cf$mode, "supplied")
       if (f == "reference" && !nrow(sk)) {
         skip(A, chk, "No rows with skill: the reference forecaster's coverage was not checked.")
         next
@@ -2665,7 +2674,7 @@ check_run <- function(cf, opt) {
              sprintf("%s p >= %s; a warning needs %d or more rows and a Holm-adjusted p < %s (shared forecast error included)",
                      if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval",
                      th$cov_p, th$cov_warn_n, th$cov_p),
-             if (x$n[i] >= th$cov_warn_n && !capped) "warning" else "note",
+             if (x$n[i] >= th$cov_warn_n && !capped) "warning" else "note", tested = supported,
              sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f; p %s, Holm-adjusted over %d tested %s %s%s)%s.",
                      g, if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
                      x$cov95[i], chk_pf(p), m_tested, if (m_tested == 1L) w$group else w$groups,
