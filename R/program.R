@@ -893,14 +893,13 @@ fit_issues <- function(fit, mapped = character()) {
   scored <- inc & !is.na(d$crps)
   diag <- qtp_diagnostics(fit)
   ex <- exclusion_counts(d)
-  issues <- character()
   add <- function(condition, text) if (isTRUE(condition)) issues <<- c(issues, text)
-  metric <- if ("metric" %in% names(d)) d$metric else rep(NA_character_, nrow(d))
+  metric <- if ("metric" %in% names(d)) fill_metric(d$metric, d$relation) else rep(NA_character_, nrow(d))
   provided <- fit$commitment == "provided"
-  issues <- c(outside_r_issue(d$estimate, metric, d$source_id, "estimate(s)"),
+  issues <- c(character(), outside_r_issue(d$estimate, metric, d$source_id, "estimate(s)"),
               if (provided) outside_r_issue(d$delta, metric, d$relation, "commitment(s)"),
               odd_year_issue(d$year, d$source_id, "year"),
-              if (provided) odd_year_issue(d$anchor_year, d$relation, "anchor_year"))
+              if (provided) odd_year_issue(d$anchor_year, d$relation, "anchor_year", beside = d$year))
   tied <- sum(diag$founder_status == "tied")
   add(tied > 0L, paste0(tied, " relation(s) have tied earliest estimates and no commitment ",
                         "(use ties = 'pool' or supply commitments)"))

@@ -226,7 +226,7 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
 
   composite <- out$effects > 1L
   issues <- c(
-    if (!is.null(metric)) outside_r_issue(est, metric, sid, "estimate(s)", label = "row"),
+    if (!is.null(metric)) outside_r_issue(est, fill_metric(metric, rel), sid, "estimate(s)", label = "row"),
     odd_year_issue(yr, sid, "year", label = "row"),
     if (any(composite))
       paste0(sum(composite), " sample(s) report several effects for one relation; they were ",

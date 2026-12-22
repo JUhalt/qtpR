@@ -183,8 +183,12 @@ test_that("years that are probably typing errors raise an issue", {
   expect_match(y(year = c(2001:2004, 20055)), "^1 year value.*: 's5: 20055' \\(data row 5\\)$")
   expect_match(y(year = c(1, 2002:2005)), "'s1: 1' (data row 1)", fixed = TRUE)
   expect_match(y(anchor_year = c(99, rep(2000, 4))), "^1 anchor_year value.*'x: 99' \\(data row 1\\)$")
+  # Every anchor_year without its century, beside years with it
+  expect_match(y(anchor_year = 0), "^5 anchor_year value")
   # Waves numbered 1, 2, 3
   expect_length(y(year = 1:5, anchor_year = 0), 0L)
+  # No issue is an empty character vector, not NULL
+  expect_identical(suppressWarnings(qtp(d, "provided"))$issues, character())
   # A date stored as a number makes every row a retrodiction
   expect_error(qtp(transform(d, anchor_year = 39569), "provided"), "check anchor_year")
 })
@@ -205,6 +209,17 @@ test_that("samples and reviews raise the same issues", {
   expect_identical(has(paste0("1 published estimate(s) with the metric r")), 1L)
   expect_identical(has(paste0("'", x$reviews$review_id[2], ": 25'")), 1L)
   expect_identical(has(paste0("'", x$reviews$review_id[1], ": 8'")), 1L)
+  # A blank metric is that of the relation
+  x$samples$metric[3] <- NA
+  x$reviews$metric <- NA
+  issues <- suppressWarnings(qtp_reviews(x$samples, x$reviews))$issues
+  expect_identical(has("1 published estimate(s) with the metric r"), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12' (row 3)")), 1L)
+  # Every review year or cutoff year without its century
+  short <- transform(x$reviews, year = 90 + seq_len(nrow(x$reviews)), cutoff_year = 88)
+  issues <- suppressWarnings(qtp_reviews(x$samples, short))$issues
+  expect_identical(has(paste(nrow(short), "review year value(s)")), 1L)
+  expect_identical(has(paste(nrow(short), "cutoff_year value(s)")), 1L)
   # An artifact-corrected estimate can lie outside
   x$reviews$corrected <- TRUE
   expect_false(any(grepl("published estimate(s) with the metric r", fixed = TRUE,

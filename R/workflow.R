@@ -274,13 +274,22 @@ outside_r_issue <- function(values, metric, ids, what, label = "data row") {
 # The issue for years that are probably typing errors, such as 20115, 15 for
 # 2015 or a date that a spreadsheet stored as a number (NULL when there are
 # none). Short years count only beside years with four digits, so that a sheet
-# may number its waves 1, 2, 3.
-odd_year_issue <- function(year, ids, what, label = "data row") {
-  bad <- which(year > 2100 | year < 1000 & any(year >= 1000, na.rm = TRUE))
+# may number its waves 1, 2, 3. `beside` holds other years of the sheet, for a
+# column in which every year is short.
+odd_year_issue <- function(year, ids, what, label = "data row", beside = NULL) {
+  bad <- which(year > 2100 | year < 1000 & any(c(year, beside) >= 1000, na.rm = TRUE))
   if (!length(bad)) return(NULL)
   paste0(length(bad), " ", what, " value(s) are later than 2100 or have fewer than four digits; they decide ",
          "which rows come first, so check them: ",
          name_values(bad, ids, year, label))
+}
+
+# The metric of each row. A blank one is that of its relation, which has one
+# metric only.
+fill_metric <- function(metric, relation) {
+  metric <- blank_to_na(metric)
+  known <- which(!is.na(metric))
+  ifelse(is.na(metric), metric[known][match(relation, relation[known])], metric)
 }
 
 name_values <- function(rows, ids, values, label) {
