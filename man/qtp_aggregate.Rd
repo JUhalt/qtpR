@@ -32,7 +32,9 @@ standard error clustered by source, which is unreliable with few
 sources. Evidence-against-zero columns: \code{signed_scored}, \code{signed_total}
 (variance-scaled signed TQ), \code{bayes_scored} and \code{bayes_total} (sum of
 variance-scaled log Bayes factors, a descriptive index rather than a
-Bayes factor).
+Bayes factor). \code{skill_log_se} and \code{skill_crps_se} are the standard
+errors named above, and \code{anchor_type} lists the kinds of commitment in
+the group.
 }
 \examples{
 set.seed(1)

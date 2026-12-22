@@ -212,7 +212,9 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'   observation and columns `estimate`, `predecessor`, `revised`,
 #'   `absolute_error_gain`, `squared_error_gain`,
 #'   `log_lr_revised_vs_predecessor`, `log_score_gain`, `crps_gain` and
-#'   `cluster`.
+#'   `cluster`. `summary()` gives one row per gain: `measure`, `n`
+#'   observations, `clusters`, the `mean` gain, its clustered `se`, and the
+#'   `total`.
 #' @family checkpoints
 #' @examples
 #' # tau = .05 is assumed here for illustration; with real data, estimate it

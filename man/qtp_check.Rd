@@ -97,7 +97,8 @@ fits).}
 \value{
 An object of class \code{qtp_check}: a list with \code{flags} (one row per
 finding: \code{assumption}, \code{check}, \code{scope}, \code{id}, \code{statistic}, \code{value},
-\code{threshold}, \code{severity}, \code{message}), the tables \code{tau},
+\code{threshold}, \code{severity}, \code{untested_cutoff} (\code{TRUE} for a finding past a
+cut-off that has no warrant yet), \code{message}), the tables \code{tau},
 \code{tau_sensitivity}, \code{dependence}, \code{overlap}, \code{calibration}, \code{coverage},
 \code{scale}, \code{influence}, \code{influence_units}, \code{effect_type}, \code{founder},
 \code{trend}, \code{labels}, \code{duplicates}, \code{ci}, \code{sign}, \code{se_rounding},

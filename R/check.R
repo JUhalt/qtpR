@@ -497,7 +497,8 @@
 #' @param ... Unused; unknown arguments are an error.
 #' @return An object of class `qtp_check`: a list with `flags` (one row per
 #'   finding: `assumption`, `check`, `scope`, `id`, `statistic`, `value`,
-#'   `threshold`, `severity`, `message`), the tables `tau`,
+#'   `threshold`, `severity`, `untested_cutoff` (`TRUE` for a finding past a
+#'   cut-off that has no warrant yet), `message`), the tables `tau`,
 #'   `tau_sensitivity`, `dependence`, `overlap`, `calibration`, `coverage`,
 #'   `scale`, `influence`, `influence_units`, `effect_type`, `founder`,
 #'   `trend`, `labels`, `duplicates`, `ci`, `sign`, `se_rounding`,

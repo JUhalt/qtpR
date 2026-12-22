@@ -587,8 +587,51 @@ stacking_hint <- function(d, mapped = character()) {
 #'   column with the variable's own name.
 #' @param exclude_founders Deprecated. `TRUE` corresponds to
 #'   `holdout = "source"` and `FALSE` to `holdout = "none"`.
+#' @section Columns of `rows`:
+#' `fit$rows` holds one row per row of `data`, with the columns of `data`
+#' and the ones below. A column of `data` with one of these names is
+#' overwritten, except those marked "read".
+#'
+#' * **Commitment** (from [qtp_founders()]; with `commitment = "provided"`
+#'   the first five are read from the data): `delta`, the committed value;
+#'   `delta_se`, its stated uncertainty; `anchor_id`, the source or sources
+#'   it comes from; `anchor_year`, their year; `anchor_type`, the kind of
+#'   commitment; `anchor_tau_share`, the share of \eqn{\tau^2} added to the
+#'   commitment's variance (1 divided by the number of source IDs it
+#'   names when it is an estimate from these data, otherwise 0).
+#' * **Status and holdout**: `founder_status` (`"provided"`,
+#'   `"no_commitment"` or `"unknown_anchor"`; with
+#'   `commitment = "earliest"`, `"resolved"`, `"pooled"`, `"tied"` or
+#'   `"no_scorable_estimate"`); `ambiguous_founder`, `TRUE` for tied
+#'   earliest estimates; `same_source`, whether the row comes from the
+#'   commitment's own source (`NA` when that source is unknown);
+#'   `before_anchor` and `later`, whether the row's year is before or
+#'   after `anchor_year`; and `included`, whether the row counts as a test
+#'   of its commitment under `holdout`.
+#' * **Accuracy**: `signed_error` (`estimate - delta`), `absolute_error`;
+#'   `tau`, the between-study SD used for the row, and `tau_source`
+#'   (`"relation"`, `"other relations"`, `"none (0)"` or `"supplied"`);
+#'   `commitment_sd`, the commitment's predictive SD; and the columns of
+#'   [qtp_accuracy()]: `pred_sd`, `z`, `pit`, `log_score`, `crps`,
+#'   `covered_50`, `covered_80` and `covered_95`.
+#' * **Reference and skill**: `ref_delta` and `ref_delta_se`, the pooled
+#'   estimate of the relation's rows from earlier years and its SE;
+#'   `ref_log_score` and `ref_crps`, its scores; `skill_log`
+#'   (`log_score - ref_log_score`) and `skill_crps` (`ref_crps - crps`).
+#'   All six are `NA` without earlier evidence.
+#' * **Evidence against zero** (from [qtp_hq()]): `log_lr`, `hq_positive`,
+#'   `hq_signed`, `log_bf`, `positive_scaled`, `signed_scaled`, `bf_scaled`
+#'   and `bf_misleading`.
+#'
+#' Scores are computed for every row that has an estimate, an SE and a
+#' commitment. The program's figures use the rows with `included` equal to
+#' `TRUE`, so select those (and a non-missing `crps`) before you summarize
+#' a column yourself.
 #' @return An object of class `qtp_fit`: a list holding `rows` (the data
-#'   with commitments, inclusion flags and all scores) and the settings.
+#'   with commitments, inclusion flags and all scores; see "Columns of
+#'   `rows`") and the settings `commitment`, `holdout`, `evidence`, `tau`,
+#'   `reference`, `ties`, `alpha` and `beta`, and `issues`, the texts of
+#'   the points to review.
 #'   Use [summary()][summary.qtp_fit], [qtp_aggregate()],
 #'   [qtp_trajectory()], [qtp_diagnostics()], [qtp_sensitivity()] and
 #'   [plot()][plot.qtp_fit] on it.
@@ -870,7 +913,9 @@ hq_bayes <- function(estimate, se, delta, delta_se) {
 #' sources. Evidence-against-zero columns: `signed_scored`, `signed_total`
 #' (variance-scaled signed TQ), `bayes_scored` and `bayes_total` (sum of
 #' variance-scaled log Bayes factors, a descriptive index rather than a
-#' Bayes factor).
+#' Bayes factor). `skill_log_se` and `skill_crps_se` are the standard
+#' errors named above, and `anchor_type` lists the kinds of commitment in
+#' the group.
 #'
 #' @param fit A `qtp_fit`.
 #' @param by `"program"` for one row, or the name of any column of
