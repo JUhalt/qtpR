@@ -32,7 +32,7 @@ test_that("error rates outside (0, 1), or adding up to 1, stop", {
   }
   expect_error(qtp(small_program(), commitment = "provided", alpha = 5), text, fixed = TRUE)
   expect_error(qtp_hq(.3, .1, .3, alpha = .5, beta = .5), "alpha + beta must be less than one", fixed = TRUE)
-  expect_equal(hq_original(.3, .1, .3, alpha = .49, beta = .50), 4.5)
+  expect_equal(qtp_hq(.3, .1, .3, alpha = .49, beta = .50)$hq_positive, 4.5)
 })
 
 test_that("periods without any score are missing, and misaligned input stops", {

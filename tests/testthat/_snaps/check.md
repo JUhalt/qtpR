@@ -426,8 +426,8 @@
                [bf_misleading = 13; threshold: 0]
                Try: Some Bayes factors favor the commitment although it is further
                     from the estimate than zero: report the tau-aware Bayes factor
-                    (given in the message; per row hq_bayes(estimate, sqrt(se^2 +
-                    tau^2), delta, delta_se)) instead.
+                    (given in the message; per row qtp_hq(estimate, sqrt(se^2 +
+                    tau^2), delta, delta_se)$log_bf) instead.
         [PASS] hq_dead_zone
       
       Tables: x$tau, x$tau_sensitivity, x$dependence, x$calibration, x$coverage,
