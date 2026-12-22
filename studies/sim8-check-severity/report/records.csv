@@ -1,0 +1,8 @@
+"check","record","held_back","reasons"
+"pit_commitment","W-ALT",FALSE,"CUR: rare by chance no, found yes, matters yes; ALT: rare by chance yes, found yes, matters yes"
+"icc_z","W-ALT",FALSE,"CUR: rare by chance no, found yes, matters yes; ALT: rare by chance yes, found yes, matters yes"
+"pit_reference","N",FALSE,"CUR: rare by chance unresolved, found no, matters no; ALT: rare by chance unresolved, found no, matters no"
+"tails","N",FALSE,"CUR: rare by chance no, found yes, matters yes"
+"tau_dl_outside_ci","N",FALSE,"CUR: rare by chance no, found no, matters yes"
+"tau_estimator_ratio","N",FALSE,"CUR: rare by chance no, found no, matters yes"
+"tau_influential_row","N",FALSE,"CUR: rare by chance no, found yes, matters yes"

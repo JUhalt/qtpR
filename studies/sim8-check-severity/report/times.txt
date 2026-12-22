@@ -1,0 +1,1 @@
+full run: 59200 programs in 187.8 minutes on 11 workers, ended 2026-12-22 05:03:31

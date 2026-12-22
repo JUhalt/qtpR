@@ -1,0 +1,7 @@
+Gate, programs 1 to 500 as in sim8: passed 
+
+6000 new programs, 0 stopped with an error
+coverage_narrow      share 0.0655, SE 0.0032: fails
+coverage_wide        share 0.0000, SE 0.0000: reported only
+ref_coverage_narrow  share 0.0642, SE 0.0032: fails
+ref_coverage_wide    share 0.0002, SE 0.0002: reported only

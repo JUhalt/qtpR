@@ -29,6 +29,22 @@ Two of these are judgment calls:
 - **Coverage.** The frozen test ended in record C, which is not a warrant for the rule as a default. It did measure the false-warning rate, and the maintainer chose the rule on 2026-12-19 with that rate in view, so it keeps WARN. It was tested with known tau only.
 - **Trend.** The literature supports the test. The level .05 and the minimum of 10 estimates are conventions.
 
+## Tested since: which notes may warn again (2026-12-22)
+
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule. Nothing changes until the maintainer decides. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
+
+| Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
+|---|---|---|---|
+| `pit_commitment`, twice the median p below .05 | may warn | .018; .030 | .978 |
+| `icc_z`, F test of source after relation below .025 | may warn | .015; .032 | .998 |
+| `pit_reference` | stays a note | .000; .064 | .002 |
+| `tails` | stays a note | .329; .808 | .884 |
+| `tau_dl_outside_ci` | stays a note | .840; .968 | .614 |
+| `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
+| `tau_influential_row` | stays a note | .994; 1.000 | .846 |
+
+**The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` would give a note for such fits. The protocol asks to decide this before `pit_commitment` warns, because with today's coverage warnings a sound program with the TPB layout would get some calibration warning in .150 of cases (.132 now). When `pit_commitment` warns again, `pit_serious` has to go, or it brings FAIL back.
+
 ## Checks that change to a note
 
 "Past" means the finding is now a note marked `untested_cutoff = TRUE`.

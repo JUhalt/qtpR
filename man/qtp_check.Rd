@@ -146,7 +146,7 @@ because the data contradict themselves.\tabular{lll}{
    \code{cluster_df} \tab serious \tab Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) \cr
    \code{effect_type} \tab serious, warning \tab Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) \cr
    \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
-   \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction (\code{studies/sim3-defaults}; limits below) \cr
+   \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow}, \code{ref_coverage_wide} \tab warning \tab Simulation: with a known tau, false warnings stay below .025 per direction (\code{studies/sim3-defaults}); with an estimated tau, the two "narrow" checks can warn more often (see the limits below) \cr
    \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
 }
 
@@ -595,8 +595,18 @@ sizes from those of the TPB fit (5 to 35 rows).\tabular{llll}{
 
 
 The two TPB layouts themselves (12 tested groups) are not blind.
-\item Scope. Known loadings only: for programs with a fitted tau, in which
-the loadings and z depend on the estimate, neither rule was tested.
+\item Scope. Known loadings only. With a fitted tau, the loadings and z
+depend on the estimate. A later simulation of \code{qtp()} fits with the
+default tau (\code{studies/sim8-check-severity}) gives the share of sound
+programs with a warning: \code{ref_coverage_narrow} warned in .088 of
+programs with the TPB layout (Monte Carlo SE .013). With very uneven
+SEs, \code{coverage_narrow} warned in .066 and \code{ref_coverage_narrow} in
+.064 (\code{studies/sim9-coverage-uneven}, 6,000 programs). In every
+other layout, each of the four checks warned in at most .02. Such a
+warning mostly comes from a tau that is estimated too small for the
+relation it names: with the true tau, none of the programs with the TPB
+layout had it. Other relations can have the same problem without a
+warning.
 Groups are independent in the computation (Holm's bound does not need
 it); groups of a \code{qtp_reviews()} fit that share studies are not. Each
 of the four coverage checks is its own family, so the probability of

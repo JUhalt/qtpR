@@ -1,0 +1,53 @@
+commit: e13b0a53571a2e551dce1f6e9683340aa5d5232d
+code: 6b6f6fbb1ec0a8ca3664bc1a19a921f7
+DESCRIPTION 81aa801e5c557637f70675d54b7d7c48
+NAMESPACE e9b175f35a2b1837a8aec1b1f7ff03c6
+accuracy.R e74e641989a19357738c49391586aad9
+check-print.R 4169aba284b5a79e29a7ea1cad43c7b4
+check.R 921f2625bd6df957789460c988cf19b4
+checkpoints.R 957116f0244b68077ba203e5303b77cb
+convert.R efdcb8a223aca36c729bc05f6e4a3dff
+decompose.R f959d4c53b0a7095ace301aec28986f0
+plain-words.R 44f7983c9ed7b6134955379d7e989b65
+program.R f14ad343fb86997505146d7c036e4959
+progress.R 52b4d0c029d8ee4c14a91aa9cc91d38a
+qtp.R 959032371100107978dea908e6caa2bf
+qtpR-package.R 6ba12a2073f2cc73159b52e4b66d3829
+report.R aa376eeb69d258d5afaa8b8a26fd4d90
+review-methods.R f0d607a7047dc9f59d4c783e49f1f094
+reviews.R cade96aedfac6fe037a0892271a70026
+samples.R bc535068a5b2c4747c793199dcaf4687
+simulate-reviews.R bb09f8c2e031d13bc4848f4995d6bc09
+tau-methods.R 0e842179e9e62945164597febbca9356
+versions.R e3b74f7975692940d68b442d0a9b7722
+workflow.R 1fbfefe14ba6a66be9edbfbaa6c75993
+tpb.csv 7b26e1ad2c1bf1606216d6fd38805517
+run.R 92cbdcfb16f30e66184101b0674b104f
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] qtpR_0.2.0     testthat_3.3.2
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.6.2  magrittr_2.0.5  R6_2.6.1        rprojroot_2.1.2
+ [5] cli_3.6.6       parallel_4.6.2  tools_4.6.2     withr_3.0.3    
+ [9] otel_0.3.0      desc_1.4.3      pkgload_1.5.3   brio_1.1.5     
+[13] pkgbuild_1.4.8  lifecycle_1.0.5 rlang_1.3.0    

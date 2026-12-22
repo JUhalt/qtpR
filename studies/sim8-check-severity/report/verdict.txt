@@ -1,0 +1,193 @@
+mode: full
+code: 6b6f6fbb1ec0a8ca3664bc1a19a921f7
+
+passed  G1 the code check passed for the code of this run 
+passed  G2 design: 30 cells at full size 
+passed  G2 complete: every planned program is there once 
+passed  G2 at most .005 of the programs of a cell stopped with an error (largest share 0.0000, 0 programs in all) 
+passed  G2 complete: every figure is there where it is planned, and only there 
+passed  G3 every finding past a cut-off agrees with the stored figure 
+passed  G4 under the true tau the sound programs are calibrated (4 Monte Carlo SEs) 
+
+C1. Share of sound programs in which the check passes its cut-off (bound .05)
+                 pit_commitment CUR pit_commitment ALT icc_z CUR icc_z ALT pit_reference CUR pit_reference ALT tails CUR tau_dl_outside_ci CUR tau_estimator_ratio CUR tau_influential_row CUR
+tpb                           0.036              0.018     0.002     0.015             0.000             0.000     0.329                 0.840                   0.734                   0.994
+R4-k5-tau.05                  0.001              0.001     0.150     0.025             0.000             0.000     0.000                 0.000                   0.046                   0.968
+R16-k5-tau.05                 0.001              0.000     0.004     0.022             0.000             0.000     0.001                 0.000                   0.160                   1.000
+R4-k12-tau.05                 0.007              0.002     0.021     0.032             0.000             0.000     0.015                 0.000                   0.000                   0.964
+R16-k12-tau.05                0.016              0.005     0.000     0.023             0.000             0.000     0.088                 0.000                   0.008                   1.000
+R4-k25-tau.05                 0.019              0.007     0.000     0.029             0.000             0.000     0.313                 0.000                   0.000                   0.906
+R16-k25-tau.05                0.023              0.010     0.000     0.026             0.000             0.000     0.100                 0.000                   0.000                   1.000
+R4-k5-tau.15                  0.003              0.001     0.158     0.029             0.000             0.000     0.001                 0.000                   0.046                   0.994
+R16-k5-tau.15                 0.003              0.001     0.009     0.026             0.000             0.000     0.012                 0.000                   0.170                   1.000
+R4-k12-tau.15                 0.011              0.003     0.017     0.030             0.000             0.000     0.036                 0.000                   0.000                   0.612
+R16-k12-tau.15                0.022              0.005     0.000     0.027             0.000             0.000     0.169                 0.000                   0.006                   0.980
+R4-k25-tau.15                 0.021              0.008     0.000     0.031             0.000             0.000     0.359                 0.000                   0.000                   0.082
+R16-k25-tau.15                0.031              0.013     0.000     0.026             0.000             0.000     0.132                 0.000                   0.000                   0.338
+theory                        0.001              0.000     0.000     0.027             0.000             0.000     0.062                 0.000                   0.010                   0.986
+one-large-source              0.013              0.005     0.131     0.019             0.000             0.000     0.164                 0.000                   0.000                   0.978
+uneven-se                     0.041              0.020     0.000     0.028             0.002             0.000     0.808                 0.968                   0.794                   1.000
+single-R16                    0.063              0.030     0.000     0.000             0.064             0.040     0.168                 0.000                   0.008                   0.988
+single-R4                     0.048              0.025     0.000     0.000             0.036             0.018     0.040                 0.000                   0.006                   0.648
+
+The same for the coverage checks, which can warn now (nominal .025 each)
+                 coverage_narrow NOW coverage_wide NOW ref_coverage_narrow NOW ref_coverage_wide NOW
+tpb                            0.020             0.020                   0.088                 0.018
+R4-k5-tau.05                   0.000             0.000                   0.000                 0.000
+R16-k5-tau.05                  0.000             0.000                   0.000                 0.000
+R4-k12-tau.05                  0.000             0.004                   0.000                 0.008
+R16-k12-tau.05                 0.004             0.000                   0.000                 0.000
+R4-k25-tau.05                  0.006             0.000                   0.000                 0.002
+R16-k25-tau.05                 0.010             0.000                   0.000                 0.000
+R4-k5-tau.15                   0.000             0.000                   0.000                 0.000
+R16-k5-tau.15                  0.000             0.000                   0.000                 0.000
+R4-k12-tau.15                  0.002             0.000                   0.000                 0.000
+R16-k12-tau.15                 0.008             0.000                   0.002                 0.000
+R4-k25-tau.15                  0.012             0.002                   0.008                 0.000
+R16-k25-tau.15                 0.012             0.004                   0.002                 0.004
+theory                         0.018             0.000                   0.000                 0.000
+one-large-source               0.010             0.000                   0.002                 0.000
+uneven-se                      0.060             0.000                   0.050                 0.000
+single-R16                     0.006             0.000                   0.010                 0.000
+single-R4                      0.000             0.000                   0.000                 0.004
+
+C2. Share of programs in which each check passes its cut-off, by violation: tpb (bound .80 for its own violation) 
+                              own  bias bias-mixed narrow heavy source wrong-row
+pit_commitment CUR           bias 0.998      0.574  0.232 0.036  0.038     0.030
+pit_commitment ALT           bias 0.978      0.420  0.150 0.022  0.016     0.014
+icc_z CUR                  source 0.000      0.000  0.000 0.012  0.946     0.000
+icc_z ALT                  source 0.016      0.006  0.006 0.026  0.998     0.004
+pit_reference CUR           heavy 0.000      0.000  0.000 0.002  0.010     0.000
+pit_reference ALT           heavy 0.000      0.000  0.000 0.000  0.004     0.000
+tails CUR                  narrow 1.000      0.998  0.884 0.314  0.358     0.232
+tau_dl_outside_ci CUR   wrong-row 0.840      0.840  0.840 0.958  0.822     0.614
+tau_estimator_ratio CUR wrong-row 0.734      0.734  0.734 0.746  0.736     0.048
+tau_influential_row CUR wrong-row 0.994      0.994  0.994 1.000  0.998     0.846
+
+C2. Share of programs in which each check passes its cut-off, by violation: R4-k12-tau.15 (reported only) 
+                              own  bias bias-mixed narrow heavy source wrong-row
+pit_commitment CUR           bias 0.682      0.284  0.126 0.008  0.070     0.006
+pit_commitment ALT           bias 0.558      0.170  0.066 0.002  0.038     0.000
+icc_z CUR                  source 0.020      0.014  0.014 0.014  0.450     0.014
+icc_z ALT                  source 0.028      0.022  0.026 0.020  0.518     0.022
+pit_reference CUR           heavy 0.000      0.000  0.000 0.000  0.000     0.000
+pit_reference ALT           heavy 0.000      0.000  0.000 0.000  0.000     0.000
+tails CUR                  narrow 0.834      0.744  0.460 0.050  0.068     0.016
+tau_dl_outside_ci CUR   wrong-row 0.000      0.000  0.000 0.010  0.000     0.624
+tau_estimator_ratio CUR wrong-row 0.000      0.000  0.000 0.020  0.000     0.232
+tau_influential_row CUR wrong-row 0.612      0.612  0.612 0.964  0.646     0.930
+
+C3. Change of the reported numbers against the sound twins (TPB layout decides)
+  violation        layout              number   change       se bound     beyond
+       bias           tpb            coverage  0.15930 0.002641 0.025        yes
+       bias           tpb               skill  5.37579 0.097244 0.400        yes
+       bias           tpb     coverage_signed -0.15916 0.002657    NA not judged
+       bias           tpb          skill_size  5.38212 0.096540    NA not judged
+       bias           tpb    log_skill_signed -7.31365 0.122277    NA not judged
+       bias           tpb      cover50_signed -0.14727 0.003605    NA not judged
+       bias           tpb           z2_signed  1.41771 0.023783    NA not judged
+ bias-mixed           tpb            coverage  0.16143 0.002714 0.025        yes
+ bias-mixed           tpb               skill  5.41040 0.097460 0.400        yes
+ bias-mixed           tpb     coverage_signed -0.16143 0.002714    NA not judged
+ bias-mixed           tpb          skill_size  5.41358 0.097105    NA not judged
+ bias-mixed           tpb    log_skill_signed -7.37986 0.120502    NA not judged
+ bias-mixed           tpb      cover50_signed -0.15115 0.003580    NA not judged
+ bias-mixed           tpb           z2_signed  1.43116 0.023414    NA not judged
+     narrow           tpb            coverage  0.08962 0.002162 0.025        yes
+     narrow           tpb               skill  3.02188 0.081157 0.400        yes
+     narrow           tpb     coverage_signed -0.08876 0.002231    NA not judged
+     narrow           tpb          skill_size  3.05575 0.078574    NA not judged
+     narrow           tpb    log_skill_signed -4.23966 0.114489    NA not judged
+     narrow           tpb      cover50_signed -0.08001 0.002668    NA not judged
+     narrow           tpb           z2_signed  0.82202 0.022227    NA not judged
+      heavy           tpb            coverage  0.01171 0.000535 0.025         no
+      heavy           tpb               skill  0.22352 0.026020 0.400         no
+      heavy           tpb     coverage_signed -0.00584 0.000702    NA not judged
+      heavy           tpb          skill_size  0.45451 0.019057    NA not judged
+      heavy           tpb    log_skill_signed  0.27892 0.036642    NA not judged
+      heavy           tpb      cover50_signed  0.06584 0.001280    NA not judged
+      heavy           tpb           z2_signed  0.05538 0.008038    NA not judged
+     source           tpb all_rows_commitment  0.04400 0.012508 0.025 unresolved
+     source           tpb  all_rows_reference  0.19200 0.024154 0.025        yes
+     source           tpb    coverage_warning  0.00000 0.010965    NA not judged
+  wrong-row           tpb            coverage  0.06196 0.004458 0.025        yes
+  wrong-row           tpb               skill  0.16067 0.020701 0.400         no
+  wrong-row           tpb     coverage_signed  0.06123 0.004479    NA not judged
+  wrong-row           tpb          skill_size  0.37315 0.014185    NA not judged
+  wrong-row           tpb    log_skill_signed -0.09963 0.034936    NA not judged
+  wrong-row           tpb      cover50_signed  0.33840 0.008732    NA not judged
+  wrong-row           tpb           z2_signed -0.84545 0.034368    NA not judged
+       bias R4-k12-tau.15            coverage  0.17673 0.004651 0.025        yes
+       bias R4-k12-tau.15               skill  3.43438 0.097929 0.400        yes
+       bias R4-k12-tau.15     coverage_signed -0.17400 0.004853    NA not judged
+       bias R4-k12-tau.15          skill_size  3.54769 0.089469    NA not judged
+       bias R4-k12-tau.15    log_skill_signed -4.61990 0.129274    NA not judged
+       bias R4-k12-tau.15      cover50_signed -0.15136 0.006802    NA not judged
+       bias R4-k12-tau.15           z2_signed  1.26778 0.035475    NA not judged
+ bias-mixed R4-k12-tau.15            coverage  0.17964 0.004941 0.025        yes
+ bias-mixed R4-k12-tau.15               skill  3.42223 0.102457 0.400        yes
+ bias-mixed R4-k12-tau.15     coverage_signed -0.17482 0.005276    NA not judged
+ bias-mixed R4-k12-tau.15          skill_size  3.62551 0.087329    NA not judged
+ bias-mixed R4-k12-tau.15    log_skill_signed -4.61408 0.141821    NA not judged
+ bias-mixed R4-k12-tau.15      cover50_signed -0.14905 0.006924    NA not judged
+ bias-mixed R4-k12-tau.15           z2_signed  1.26618 0.038918    NA not judged
+     narrow R4-k12-tau.15            coverage  0.10632 0.004356 0.025        yes
+     narrow R4-k12-tau.15               skill  1.91045 0.093182 0.400        yes
+     narrow R4-k12-tau.15     coverage_signed -0.09641 0.004796    NA not judged
+     narrow R4-k12-tau.15          skill_size  2.17475 0.080741    NA not judged
+     narrow R4-k12-tau.15    log_skill_signed -2.71932 0.148328    NA not judged
+     narrow R4-k12-tau.15      cover50_signed -0.08741 0.005730    NA not judged
+     narrow R4-k12-tau.15           z2_signed  0.74623 0.040704    NA not judged
+      heavy R4-k12-tau.15            coverage  0.01745 0.000953 0.025         no
+      heavy R4-k12-tau.15               skill  0.07963 0.054581 0.400         no
+      heavy R4-k12-tau.15     coverage_signed -0.01155 0.001119    NA not judged
+      heavy R4-k12-tau.15          skill_size  0.41264 0.051484    NA not judged
+      heavy R4-k12-tau.15    log_skill_signed  0.05504 0.016391    NA not judged
+      heavy R4-k12-tau.15      cover50_signed  0.04827 0.002639    NA not judged
+      heavy R4-k12-tau.15           z2_signed -0.01022 0.004482    NA not judged
+     source R4-k12-tau.15 all_rows_commitment  0.10800 0.016285 0.025        yes
+     source R4-k12-tau.15  all_rows_reference  0.09600 0.016189 0.025        yes
+     source R4-k12-tau.15    coverage_warning -0.00200 0.002000    NA not judged
+  wrong-row R4-k12-tau.15            coverage  0.04500 0.003420 0.025        yes
+  wrong-row R4-k12-tau.15               skill  0.16935 0.023170 0.400         no
+  wrong-row R4-k12-tau.15     coverage_signed  0.04140 0.003510    NA not judged
+  wrong-row R4-k12-tau.15          skill_size  0.44397 0.014117    NA not judged
+  wrong-row R4-k12-tau.15    log_skill_signed -0.05175 0.036599    NA not judged
+  wrong-row R4-k12-tau.15      cover50_signed  0.40840 0.009396    NA not judged
+  wrong-row R4-k12-tau.15           z2_signed -0.81623 0.023367    NA not judged
+
+Roll-up of the checks that may warn again (bound .10 in every sound layout)
+  assumption         checks largest below_10
+ calibration pit_commitment  0.0297      yes
+  dependence          icc_z  0.0317      yes
+
+Largest share of sound programs with a WARN on an assumption, coverage checks included
+                now before issue 45 proposed
+calibration   0.132           0.810    0.150
+dependence    0.000           0.158    0.032
+heterogeneity 0.000           1.000    0.000
+
+RECORDS
+  pit_commitment       W-ALT  CUR: rare by chance no, found yes, matters yes; ALT: rare by chance yes, found yes, matters yes
+  icc_z                W-ALT  CUR: rare by chance no, found yes, matters yes; ALT: rare by chance yes, found yes, matters yes
+  pit_reference        N      CUR: rare by chance unresolved, found no, matters no; ALT: rare by chance unresolved, found no, matters no
+  tails                N      CUR: rare by chance no, found yes, matters yes
+  tau_dl_outside_ci    N      CUR: rare by chance no, found no, matters yes
+  tau_estimator_ratio  N      CUR: rare by chance no, found no, matters yes
+  tau_influential_row  N      CUR: rare by chance no, found yes, matters yes
+
+SECOND READINGS (they decide nothing)
+  without C2 (found):   pit_commitment W-ALT, icc_z W-ALT, pit_reference N, tails N, tau_dl_outside_ci N, tau_estimator_ratio N, tau_influential_row N 
+  without C3 (matters): pit_commitment W-ALT, icc_z W-ALT, pit_reference N, tails N, tau_dl_outside_ci N, tau_estimator_ratio N, tau_influential_row N 
+  pit_commitment judged by the mixed bias: N 
+  strict roll-up (at most .10 with the coverage checks, CHB-051): calibration no, dependence yes, heterogeneity yes ; checks it would hold back: pit_commitment 
+  roll-up by CHA-013 (at most .20): calibration yes, dependence yes, heterogeneity yes 
+  median PIT p below .01 (the former FAIL), largest share: 0.0123 
+  cut-off passed by 5% of sound programs, smallest and largest over the layouts:
+                smallest largest
+deff              1.0000   2.557
+tau_ratio_pm_dl   1.2580   2.495
+tau_ratio_loo     1.5701     Inf
+pit_commitment    0.0415   0.274
+pit_reference     0.0383   0.380
+tail_ratio        0.0000   4.545
