@@ -215,6 +215,7 @@ qtp_simulate_reviews <- function(years = 2000:2030, papers_per_year = 3, per_pap
   pools <- matrix(NA_real_, length(review_years), 3L,
                   dimnames = list(NULL, c("estimate", "se", "tau")))
   k <- integer(length(review_years))
+  outliers_only <- logical(length(review_years))
   for (r in seq_along(review_years)) {
     available <- which(paper_year <= cutoffs[r])
     included <- paper_ids[available[stats::runif(length(available)) < inclusion]]
@@ -224,7 +225,8 @@ qtp_simulate_reviews <- function(years = 2000:2030, papers_per_year = 3, per_pap
     if (exclusion == "outlier" && length(members) >= 4L) {
       z <- (y[members] - fit[["estimate"]]) / sqrt(s[members]^2 + fit[["tau"]]^2)
       members <- members[abs(z) <= 1.96]
-      if (!length(members)) next
+      outliers_only[r] <- !length(members)
+      if (outliers_only[r]) next
       fit <- sim_pool(y[members], s[members])
     }
     for (j in members) pooled[[j]] <- c(pooled[[j]], review_ids[r])
@@ -232,9 +234,16 @@ qtp_simulate_reviews <- function(years = 2000:2030, papers_per_year = 3, per_pap
     k[r] <- length(members)
   }
   kept <- k > 0L
-  if (!all(kept))
-    warning("Review(s) ", paste(review_ids[!kept], collapse = ", "), " pooled no sample ",
-            "(inclusion = ", inclusion, "), so they are left out of reviews", call. = FALSE)
+  if (!all(kept)) {
+    none_included <- review_ids[!kept & !outliers_only]
+    text <- c(if (length(none_included))
+      paste0(paste(none_included, collapse = ", "), " pooled no sample (inclusion = ", inclusion, ")"),
+      if (any(outliers_only))
+        paste0(paste(review_ids[outliers_only], collapse = ", "), " pooled no sample (all the ",
+               "samples included were dropped as outliers)"))
+    warning("Review(s) ", paste(text, collapse = " and "), ", so they are left out of reviews",
+            call. = FALSE)
+  }
 
   samples <- data.frame(sample_id = paste0("s", seq_len(n)), paper_id = paper,
                         relation = "simulated", year = year, estimate = y, se = s,

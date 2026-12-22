@@ -373,8 +373,8 @@ test_that("problems that do not stop the fit are collected as issues (test 20)",
            "scored: 'att-int' \\(did you mean 'att_int'\\?\\)"),
     "cutoff_year is blank for 1 review\\(s\\), so their publication year was used .*: 'R1'",
     "review\\(s\\) report artifact-corrected estimates \\(corrected = TRUE\\).*'R1'",
-    paste0("1 review\\(s\\) have no published estimate or SE and were not scored; use ",
-           "commitment = 'recomputed' to score the pool of their members: 'R4'"),
+    paste0("1 review\\(s\\) have no published estimate or SE, and no members with an estimate ",
+           "and SE in the data, and were not scored: 'R4'"),
     paste0("1 group\\(s\\) of samples share relation, paper, year, estimate and se and may be ",
            "duplicates \\(give one cohort one sample_id\\): 's1', 's1b' \\(att_int\\)"))
   for (pattern in expected) expect_match(issues, pattern, all = FALSE)

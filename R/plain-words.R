@@ -1,6 +1,41 @@
 # The "In plain words" part of the printed summaries of qtp() and
 # qtp_reviews() fits.
 
+# The relative difference that all.equal() ascribes to floating-point
+# arithmetic: numbers that differ by less count as equal.
+floating_error <- sqrt(.Machine$double.eps)
+
+# Numbers that are not zero but were printed as zero, as the text `out`. It is
+# read as text, because options(OutDec = ",") may give it a decimal comma.
+printed_as_zero <- function(v, out) !is.na(v) & v != 0 & !grepl("[1-9]", out)
+
+# Numbers with a fixed number of decimals. A number that is not zero but would
+# print as zero (a small difference, or effects in very small units) gets two
+# significant digits instead.
+decimals <- function(v, digits) {
+  out <- formatC(v, digits = digits, format = "f")
+  tiny <- which(printed_as_zero(v, out))
+  if (length(tiny)) out[tiny] <- formatC(v[tiny], digits = 2L, format = "g")
+  out
+}
+
+# Two different numbers as text, with `digits` decimals. When these would not
+# tell the numbers apart or would print one of them as zero, both get enough
+# significant digits to show their difference.
+decimals_pair <- function(a, b, digits) {
+  out <- formatC(c(a, b), digits = digits, format = "f")
+  if (a != b && (out[1L] == out[2L] || any(printed_as_zero(c(a, b), out)))) {
+    needed <- floor(log10(max(abs(c(a, b))) / abs(a - b))) + 3
+    out <- trimws(formatC(c(a, b), digits = min(15, needed), format = "g"))
+  }
+  out
+}
+
+# Skill within floating-point error of zero, relative to the mean CRPS `crps`
+# it was computed from: both forecasters are then the same. This holds for
+# estimates up to about 1e7 times their SEs, which lose that many digits.
+no_skill <- function(skill, crps) !is.na(skill) & abs(skill) <= floating_error * crps
+
 # Sentences for one line of aggregated scores `x` (a row of qtp_aggregate()):
 # how far off the commitments were, and whether they forecast better or worse
 # than the reference, with a 95% interval. They state direction and
@@ -9,7 +44,7 @@
 # there are none. `words` names the forecasts, the rows, the reference and
 # the clusters. `caution` is a sentence on coverage from tau_caution().
 plain_words <- function(x, words, skill = TRUE, digits = 3, caution = NULL) {
-  f <- function(v) formatC(v, digits = digits, format = "f")
+  f <- function(v) decimals(v, digits)
   if (!isTRUE(x$accuracy_n > 0)) return(character())
   out <- sprintf("%s differed from the %s by %s on average, and %.0f%% fell inside the %s' 95%% prediction intervals, where 95%% are expected.",
                  words[["rows"]], words[["forecasts"]], f(x$mean_absolute_error), 100 * x$coverage_95,
@@ -21,7 +56,7 @@ plain_words <- function(x, words, skill = TRUE, digits = 3, caution = NULL) {
     lead <- sprintf("On average, the %s forecast %s", words[["forecasts"]], if (s > 0) "better" else "worse")
     by <- sprintf("by %s per %s (CRPS, in the units of the %ss)", f(abs(s)), words[["row"]], words[["row"]])
     beyond <- function(v, se) isTRUE(abs(v) > stats::qt(.975, x$skill_sources - 1) * se)
-    if (abs(s) < 1e-12) {
+    if (no_skill(s, max(x$mean_crps, x$mean_absolute_error, na.rm = TRUE))) {
       out <- c(out, sprintf("On average, the %s forecast exactly as well as %s.", words[["forecasts"]],
                             words[["reference"]]))
     } else if (is.na(x$skill_crps_se) || x$skill_sources < 10L) {
@@ -72,9 +107,12 @@ tau_caution <- function(tau, count, noun = "estimates", tested = TRUE) {
     return(sprintf("With tau = \"prequential\", 95%% intervals were often too narrow in our simulations%s, even with 20 %s per relation %s.",
                    if (tested) "" else " of qtp()", noun, see))
   if (!identical(tau, "relation") || count[["small"]] == 0) return(NULL)
-  sprintf("%s %d rows %s from relations with fewer than %d %s. Their intervals can be far too wide or too narrow, so the share inside them says little %s.%s",
-          if (count[["small"]] == count[["scored"]]) "All" else sprintf("%d of the", count[["small"]]),
-          count[["scored"]], if (count[["small"]] == 1L) "comes" else "come", small_relation_rows, noun, see,
+  rows <- if (count[["scored"]] == 1L) "The one scored row comes" else
+    sprintf("%s %d rows %s",
+            if (count[["small"]] == count[["scored"]]) "All" else sprintf("%d of the", count[["small"]]),
+            count[["scored"]], if (count[["small"]] == 1L) "comes" else "come")
+  sprintf("%s from relations with fewer than %d %s. Their intervals can be far too wide or too narrow, so the share inside them says little %s.%s",
+          rows, small_relation_rows, noun, see,
           if (tested) "" else " That was tested for qtp(), not for reviews.")
 }
 

@@ -20,7 +20,8 @@
 #' the review IDs listed on the sample's rows.
 #'
 #' Problems that do not stop the preparation (composites were averaged;
-#' `pooled_in` differs across the rows of a sample) are stored in
+#' `pooled_in` differs across the rows of a sample; a blank paper cell links
+#' a sample to the paper of others) are stored in
 #' `attr(x, "issues")` and raised as one warning. Errors name the samples
 #' and their rows in `data`; for a file read with [qtp_read()], these are
 #' the data rows below the header, not counting empty rows.
@@ -36,7 +37,9 @@
 #'   [qtp()]. `paper` and `pooled_in` are optional: when no column has
 #'   their default name, each sample is its own paper and no review
 #'   membership is recorded. A blank paper cell also makes the sample its
-#'   own paper (its `sample_id` is used as `paper_id`).
+#'   own paper: its `sample_id` is used as `paper_id`. If other samples give
+#'   that ID as their paper (possible when samples and papers are both
+#'   numbered from 1), they all count as one paper, and an issue names them.
 #' @param moderators Optional character vector naming further columns to
 #'   keep, for example a method or measure used to split results. Each must
 #'   be constant within a sample and relation.
@@ -233,13 +236,31 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
              "union of the listed reviews was used: ",
              list_items(paste0("'", out$sample_id[differs], "' (", out$relation[differs],
                                "; rows ", gsub(";", ", ", out$sheet_rows[differs], fixed = TRUE),
-                               ")"))))
+                               ")"))),
+    blank_paper_issue(out$relation, out$sample_id, paper[first]))
   o <- order(out$relation, out$year, out$sample_id, method = "radix")
   out <- out[o, , drop = FALSE]
   rownames(out) <- NULL
   structure(out, class = c("qtp_samples", "data.frame"), effect_cor = effect_cor,
             composites = sum(composite), has_pooled_in = has_pooled_in,
             issues = as.character(issues))
+}
+
+# The issue for samples with a blank paper cell (NA in `paper_id`) whose
+# sample_id is the paper_id given for other samples: used as their paper_id,
+# it links them to that paper. That is right for labels such as author and
+# year, and wrong when samples and papers are both numbered from 1.
+blank_paper_issue <- function(relation, sample_id, paper_id) {
+  given <- which(paper_id != sample_id)
+  linked <- which(is.na(paper_id) & sample_id %in% paper_id[given])
+  if (!length(linked)) return(NULL)
+  others <- vapply(sample_id[linked], function(id)
+    list_items(paste0("'", unique(sample_id[given][paper_id[given] == id]), "'"), 3L), character(1))
+  paste0(length(linked), " sample(s) have a blank paper cell and a sample_id that is the paper_id ",
+         "of other samples, so they count as one paper with them; if they are separate papers, ",
+         "fill in the paper_id of: ",
+         list_items(paste0("'", sample_id[linked], "' (", relation[linked], "; same paper as ",
+                           others, ")")))
 }
 
 # Joins the distinct IDs of each of `n` groups, sorted and ";"-separated
@@ -286,7 +307,9 @@ check_sample_metrics <- function(metric, rel) {
     rows <- which(rel == r & !is.na(metric))
     if (length(unique(metric[rows])) > 1L)
       stop("Relation '", r, "' mixes effect metrics: ", describe_rows(rows, metric[rows], "row"),
-           ". Put every sample of a relation on one analysis scale (for correlations, Fisher z; ",
-           "see qtp_fisher_z()).", call. = FALSE)
+           if (length(unique(tolower(metric[rows]))) == 1L)
+             ". The labels differ only in upper and lower case: write them alike." else
+               paste0(". Put every sample of a relation on one analysis scale (for correlations, ",
+                      "Fisher z; see qtp_fisher_z())."), call. = FALSE)
   }
 }
