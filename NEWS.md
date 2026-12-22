@@ -30,7 +30,7 @@
 - `did you mean` suggestions ignored letters outside a-z, so different names in other scripts or with different accents looked alike.
 - `qtp_tau()` returned a list for empty input, and left out observations with a missing group without saying so. It now returns a numeric vector and warns.
 - `qtp_template()` with a folder as its path and `overwrite = TRUE` wrote a file into the folder. `qtp_template()` and `qtp_read()` now ask for the name of one file, and `qtp_read()` recognizes membership sheets.
-- Printed summaries showed a small skill as 0.000 in their plain words, and a checkpoint that equals its reference as `skill -0.0000`. Printing part of a decomposition ignored `digits`, and `print()` of a trajectory showed effects in very small units as 0.
+- Printed summaries showed a small skill as 0.000 in their plain words, and a checkpoint that equals its reference as `skill -0.0000`. Printing part of a decomposition ignored `digits`.
 - Tests now run nearly every line of the package. They found most of the errors above.
 - Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.
 - Error messages name the argument to use: when `qtp()` or `qtp_prepare()` does not find a column, the message says, for example, `effect = "its name"`. `qtp_template("samples")` and `qtp_read(path, "samples")` stop and point to `type =`; the first used to write the effects template to a file called "samples".

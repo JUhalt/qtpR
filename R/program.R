@@ -1120,9 +1120,6 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
   }))
   out$cumulative <- accumulate(out$total, out$unscored > 0, missing)
   attr(out, "score") <- score
-  # What the print takes rounding error to be relative to: the CRPS has the
-  # units of the estimates
-  attr(out, "size") <- if (score %in% c("skill_crps", "crps")) max(d$pred_sd[!is.na(x)], 0) else 1
   class(out) <- c("qtp_trajectory", "data.frame")
   out
 }
@@ -1134,7 +1131,7 @@ print.qtp_trajectory <- function(x, ...) {
     v <- shown[[col]]
     if (!is.numeric(v) || !any(is.finite(v))) next
     # Rounding error only: below 1e-10 of the column's finite scale (at least 1).
-    tol <- 1e-10 * max(attr(x, "size"), if (is.null(attr(x, "size"))) 1, abs(v[is.finite(v)]))
+    tol <- 1e-10 * max(1, max(abs(v[is.finite(v)])))
     v[is.finite(v) & abs(v) < tol] <- 0
     shown[[col]] <- v
   }

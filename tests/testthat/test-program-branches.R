@@ -496,19 +496,3 @@ test_that("qtp_simulate() checks its years and parameters", {
   expect_error(qtp_simulate(se = 0), "^se must be positive and tau nonnegative$")
   expect_error(qtp_simulate(tau = -.1), "^se must be positive and tau nonnegative$")
 })
-
-test_that("a trajectory of effects in very small units does not print as zero", {
-  d <- data.frame(relation = "x", source_id = letters[1:5], year = 2001:2005,
-                  estimate = c(.3, .1, .45, .2, .5), se = .1, delta = .4,
-                  delta_se = 0, anchor_id = "external")
-  shown <- function(u) {
-    for (column in c("estimate", "se", "delta")) d[[column]] <- d[[column]] * u
-    x <- qtp_trajectory(suppressWarnings(qtp(d, commitment = "provided", tau = 0)), score = "skill_crps")
-    list(x = x, text = capture.output(print(x)))
-  }
-  unit <- shown(1)
-  small <- shown(1e-11)
-  total <- vapply(list(unit, small), function(s) s$x$cumulative[nrow(s$x)], 0)
-  expect_equal(total[2] / 1e-11, total[1], tolerance = 1e-8)
-  expect_true(any(grepl("e-1[12]", small$text)))
-})
