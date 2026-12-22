@@ -38,7 +38,7 @@ it with \code{\link[=qtp_tau]{qtp_tau()}}, or state \code{tau = 0} to assume no 
 missing value (\code{NA}) gives \code{NA} for the two gains that depend on it. See
 "Choosing tau" below. \code{\link[=qtp_tau]{qtp_tau()}} returns one value per relation; with
 several relations, index it by each observation's relation, as in
-\code{qtp_tau(estimate, se, relation)[relation]}.}
+\code{qtp_tau(estimate, se, relation)[as.character(relation)]}.}
 
 \item{cluster}{Optional IDs (for example sources or samples) used for
 clustered standard errors in the summary. Without \code{cluster}, each

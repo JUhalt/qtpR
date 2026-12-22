@@ -466,7 +466,7 @@ settings <- list(
 )
 sens <- do.call(rbind, lapply(settings, function(f) {
   a <- qtp_aggregate(f, by = "program")
-  pr <- qtp_progress(f, draws = 200, seed = 1)
+  pr <- qtp_progress(f, seed = 1)
   p <- pr$relations
   data.frame(scored = a$skill_n, skill = a$skill_crps, skill_se = a$skill_crps_se,
              pairs = sum(pr$pairs$block == "reviews" & pr$pairs$n > 0),
@@ -478,6 +478,7 @@ print(sens, digits = 2)
 ```{r sensitivity-numbers, include = FALSE}
 others <- sens[!rownames(sens) %in% c("recomputed commitments", "broad samples only"), ]
 learned <- any(others$pooled_gain > 0 & others$p_stable < .05)
+worse <- rownames(others)[others$pooled_gain < 0 & others$p_stable < .05]
 rec <- sens["recomputed commitments", ]
 broad <- sens["broad samples only", ]
 fb <- settings[["broad samples only"]]
@@ -485,7 +486,7 @@ broad_years <- range(fb$rows$year[fb$rows$included])
 broad_reviews <- unique(fb$rows$review_id[fb$rows$included])
 ```
 
-Under every choice of holdout, tau, within-paper correlation and cutoff year, the answer stays the same: mean skill lies between `r sgn(min(others$skill))` and `r sgn(max(others$skill))`, and `r if (learned) "at least one setting shows successive reviews gaining beyond precision (see the table)" else "no setting shows successive reviews gaining beyond precision"`. Two rows ask a different question and give a different answer. Both belong in the report, with their reason:
+Under every choice of holdout, tau, within-paper correlation and cutoff year, the answer stays the same: mean skill lies between `r sgn(min(others$skill))` and `r sgn(max(others$skill))`, and `r if (learned) "at least one setting shows successive reviews gaining beyond precision (see the table)" else "no setting shows successive reviews gaining beyond precision"`.`r if (length(worse)) paste0(" A p-value below .05 beside a negative gain (", paste(worse, collapse = "; "), ") means that later reviews did worse than their precision predicts, not better.")` Two rows ask a different question and give a different answer. Both belong in the report, with their reason:
 
 - **Recomputed commitments** score a random-effects pool of each review's members in the data instead of its published value. These pools forecast worse (skill `r sgn(rec$skill)`), as the analysis part above implies. They also start further from the later samples and move towards them, so successive pools gain beyond precision (`r sgn(rec$pooled_gain)`, stable-effect p `r pv(rec$p_stable)`). For five reviews they rest on a fraction of the members (Step 3), so they say how the reviews' selections moved, not how their published values did.
 - **Broad samples only** leaves `r broad$scored` scored pairs, published `r broad_years[1]`–`r broad_years[2]` and scored against only the `r nw(length(broad_reviews))` earliest reviews. Its pooled gain (`r sgn(broad$pooled_gain)`, p `r pv(broad$p_stable)`) is negative because one of its `r nw(broad$pairs)` pairs is Van den Putte's overshoot.
@@ -507,7 +508,7 @@ theory <- data.frame(review_id = c("Hypo1990", "Hypo2000"), relation = "Int_to_B
                      estimate = atanh(c(.50, .40)), se = .05, kind = "theory")
 fit_t <- suppressWarnings(qtp_reviews(samples, merge(reviews, theory, all = TRUE),
                                       membership = members))
-prog_t <- qtp_progress(fit_t, draws = 200, seed = 1)
+prog_t <- qtp_progress(fit_t, seed = 1)
 prog_t$pairs[prog_t$pairs$block == "theory",
              c("review_a", "review_b", "n", "clusters", "crps_gain", "crps_gain_se",
                "expected_crps_gain", "p_stable_crps")]
@@ -565,7 +566,7 @@ For the example, the results paragraph could read:
 
 > Eight meta-analyses of the intention–behavior correlation (1988–2011) were scored as forecasts of the later primary samples they had not pooled (`r n_scored` review–sample pairs; `r n_scored_samples` samples from `r n_scored_papers` papers), against a running random-effects meta-analysis of all earlier samples. Taken together, the reviews forecast new samples about as well as the running meta-analysis (CRPS skill `r sgn(s_all$skill_crps)`, SE `r num(s_all$skill_crps_se)`), and successive reviews did not improve on their predecessors beyond what their precision explains (pooled gain `r sgn(rel$crps_gain, 4)`, stable-effect p `r pv(rel$p_stable_crps)` from `r progress$settings$draws` draws). Van den Putte's (1993) estimate overshot later samples and the next review corrected it. The reviews' forecasts were too high on average (mean z `r num(s_all$mean_z, 2)`) and sample estimates declined by `r num(-tr$trend_per_decade)` z per decade. In the first four pairs of successive reviews the gains had the same sign across sample sets and intention measures (in the fifth they differed, in strata of `r n_be5` and `r n_bi5` samples), and the conclusions held under alternative holdouts, heterogeneity estimates, within-paper correlations and cutoff years. Scoring random-effects pools of the reviews' members instead of their published values, or broad samples only, changes the question and the answer (sensitivity table). Membership is incomplete for five reviews, and all samples after 1992 come from domain-specific reviews. Because the theories state no value for this link, these results concern knowledge progress, not theory progress.
 
-The p-value in that paragraph comes from 200 draws on this page; a report would use the default 2,000 and give its Monte Carlo SE.
+A report would also give the Monte Carlo SE of this p-value.
 
 ```{r session}
 packageVersion("qtpR")

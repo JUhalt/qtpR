@@ -319,7 +319,7 @@
 #'     `n` is 0 with `reference = "none"`.
 #'   * `relations`: one row per relation with the `reviews` block pooled
 #'     over its pairs, weighting every review-sample row equally: `relation`,
-#'     `pairs`, `n` (rows), `clusters`, `crps_gain`, `crps_gain_se`,
+#'     `pairs` (those with a common sample), `n` (rows), `clusters`, `crps_gain`, `crps_gain_se`,
 #'     `expected_crps_gain`, `p_stable_crps`, the same for the log score,
 #'     and `p_holm_crps` and `p_holm_log` (Holm-adjusted across relations).
 #'   * `strata`: `NULL` without `by`; otherwise one row per pair and value of
@@ -543,7 +543,7 @@ progress_relation <- function(x, d, reference, by) {
 
   relation <- progress_relation_template()
   relation[1L, "relation"] <- l$relation
-  relation$pairs <- sum(pair_rows$block == "reviews")
+  relation$pairs <- length(chain)
   relation$n <- if (length(chain)) nrow(chain_gains) else 0L
   relation$clusters <- if (length(chain)) length(unique(chain_gains$cluster)) else 0L
   if (length(chain)) {

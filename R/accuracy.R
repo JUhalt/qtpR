@@ -26,10 +26,11 @@
 #'   vector aligned with `estimate`: an estimate from [qtp_tau()] or from
 #'   other evidence, or 0 to state that there is no heterogeneity. Always
 #'   give it. With several relations, use
-#'   `qtp_tau(estimate, se, relation)[relation]`; `qtp_tau()` gives `NA` for
-#'   a relation with fewer than two estimates. When `tau` is left out, 0 is used with a warning, and qtpR 1.0.0
-#'   will stop, as [qtp_compare()] does: with any heterogeneity, 0 makes the
-#'   intervals too narrow.
+#'   `qtp_tau(estimate, se, relation)[as.character(relation)]`; `qtp_tau()`
+#'   gives `NA` for a relation with fewer than two estimates. When `tau` is
+#'   left out, 0 is used with a warning, and qtpR 1.0.0 will stop, as
+#'   [qtp_compare()] does: with any heterogeneity, 0 makes the intervals too
+#'   narrow.
 #' @param levels Central predictive-interval levels whose coverage is
 #'   reported.
 #' @return A data frame with columns `pred_sd`, `z`, `pit` (probability
