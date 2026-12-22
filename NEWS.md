@@ -1,6 +1,6 @@
 # qtpR (development version)
 
-## Names that change before 1.0.0
+## Old names and defaults that end
 
 These uses still work and give the same results, with a warning. Version 1.0.0 will not have them.
 
