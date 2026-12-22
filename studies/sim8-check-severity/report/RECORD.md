@@ -45,11 +45,20 @@ Bold numbers fail their condition. Monte Carlo SEs are at most .007 for the chan
 
 On the bundled TPB sheet, `icc_z` would warn (F test p < .001) and `pit_commitment` would pass (twice the median p = .18).
 
-## A side result: one coverage check warns too often
+## A side result: one coverage check warns more often than .05
 
 `ref_coverage_narrow`, which can warn now, did so in **.088 (SE .013)** of sound programs in the TPB layout. That is resolved above .05. Its warrant comes from a simulation with a known tau (`sim3-defaults/CHA-044`, `sim7-coverage-release`), and this is the first figure for an estimated one. In the layout with uneven SEs, `coverage_narrow` (.060) and `ref_coverage_narrow` (.050) are unresolved. In all other layouts the four coverage checks stay at or below .02.
 
-So the warrant of `ref_coverage_narrow` holds for a known tau only. The protocol (section 8) asks the maintainer to consider what issue 45 asks of a check without a warrant.
+**Most of these warnings were right.** The simulated data were sound, but the fit was not: tau was estimated too small. We made the programs with such a warning again and compared the estimated tau with the true one (`ref-coverage.R`, `ref-coverage.csv`).
+
+| Layout | Programs (relations) with the warning | Estimated tau as a share of the true tau, median | Real coverage of the reference's 95% intervals, median | Real coverage below .90 (relations) | Warning with the true tau |
+|---|---|---|---|---|---|
+| TPB | 44 (46) | .61 | .80 | 44 of 46 | 0 |
+| Uneven SEs | 25 (25) | .56 | .78 | 21 of 25 | 2 |
+
+The check says "the reference forecaster is overconfident here, so tau is probably too small for this relation". That is what happened. This look at the programs came after the results and follows no frozen rule, so it is exploratory.
+
+The warrant of `ref_coverage_narrow` from the earlier studies holds for a known tau only, and the protocol (section 8) asks the maintainer to consider what issue 45 asks of a check without a warrant. The table above is an argument for keeping the warning.
 
 **The roll-up** (at most .10 of sound programs with a warning on one assumption) holds for the two checks alone: .030 and .032. With the coverage checks included, calibration reaches .150, and the strict reading would hold `pit_commitment` back. For that case the protocol suggests to decide the coverage checks first.
 
@@ -66,5 +75,6 @@ The five N and the W-ALT of `icc_z` came out as foreseen in section 6.6. `pit_co
 
 - `verdict.txt`: the printout of the frozen rule. `records.csv`: the records.
 - `chance.csv` (C1), `detection.csv` (C2), `effects.csv` (C3), `rollup.csv`, `truth-check.csv` (gate G4).
+- `ref-coverage.R`, `ref-coverage.csv`: the exploratory look at `ref_coverage_narrow`.
 - `session.txt`, `times.txt`: the run.
 - The figures of the single programs are not in the repository because of their size (26 MB).
