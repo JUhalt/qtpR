@@ -1,4 +1,14 @@
-# qtpR (development version)
+# qtpR 0.3.0
+
+The version before 1.0.0. If you update from 0.2.0, three points matter:
+
+- **Some results were wrong.** Fit again if you passed a column name as a named string, such as `se = cols["se"]`, or if your effects are in very small units. The section "Results that were wrong" lists all cases. The scores of the bundled examples do not change.
+- **Some old names and defaults end at 1.0.0.** They still work and give a warning that names the new use.
+- **`qtp_check()` warns by tested rules only.** Two checks can warn again, and two give at most a note when tau is estimated, which is the default.
+
+## Checks of this version
+
+* To be filled in before the version is tagged.
 
 ## Old names and defaults that end
 
