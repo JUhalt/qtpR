@@ -36,12 +36,14 @@ Two of these are judgment calls:
 | Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
 |---|---|---|---|
 | `pit_commitment`, twice the median p below .05 | may warn | .018; .030 | .978 |
-| `icc_z`, F test of source after relation below .025 | may warn | .015; .032 | .998 |
+| `icc_z`, F test of source after relation below .025 (on z; replaced, see below) | may warn | .015; .032 | .998 |
 | `pit_reference`, twice the median p below .05 | stays a note | .000; .040 | .000 |
 | `tails` | stays a note | .329; .808 | .884 |
 | `tau_dl_outside_ci` | stays a note | .840; .968 | .614 |
 | `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
 | `tau_influential_row` | stays a note | .994; 1.000 | .846 |
+
+**`icc_z` has a new test since `studies/sim10-dependence-test` (2026-12-22).** The F test of sim8 took z = (estimate - commitment) / predictive SD. When commitments are off and SEs differ between sources, z is alike within a source although the rows are independent. That test then passed in up to .874 of programs. sim8 did not see it, because its sound programs had commitments that were right on average. `icc_z` now tests the estimates, without the commitments: chance passes the test in .019 (TPB layout) and at most .036 of programs in 24 layouts, whether the commitments are right or off, and it finds the dependence in .989. The rule was frozen before the run.
 
 **The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` now give a note for such fits. The protocol asks for this before `pit_commitment` warns, because with these warnings a sound program with the TPB layout would get some calibration warning in .150 of cases; without them it is .046. `pit_serious` has no effect any more, since it would bring FAIL back.
 

@@ -382,29 +382,62 @@ test_that("a design effect between the two levels is an ordinary note", {
 })
 
 test_that("the F test of icc_z is that of two nested linear models", {
+  by_lm <- function(y, sd, s, g) {
+    d <- data.frame(x = y / sd, w = 1 / sd, s = factor(s), g = factor(g))
+    a <- if (nlevels(d$g) > 1L) stats::lm(x ~ w:g, d) else stats::lm(x ~ w, d)
+    b <- stats::update(a, . ~ . + s)
+    t <- stats::anova(a, b)
+    c(f = t$F[2], df1 = t$Df[2], df2 = t$Res.Df[2], p = t$`Pr(>F)`[2])
+  }
   set.seed(3)
-  d <- data.frame(g = sample(letters[1:4], 40, TRUE), s = sample(1:9, 40, TRUE), z = stats::rnorm(40))
+  d <- data.frame(g = sample(letters[1:4], 40, TRUE), s = sample(1:9, 40, TRUE), sd = stats::runif(40, .05, .3))
+  d$y <- .3 + stats::rnorm(40, 0, d$sd)
+  one <- chk_source_f(d$y, d$sd, d$s, d$g)
+  expect_equal(one, by_lm(d$y, d$sd, d$s, d$g))
+  # Neither the unit nor the mean of a relation matters
+  expect_equal(chk_source_f(1e-8 * (d$y + match(d$g, letters)), 1e-8 * d$sd, d$s, d$g), one)
+  # One SD per relation: the F test of the standardized values
+  z <- d$y / .2
   a <- stats::anova(stats::lm(z ~ g, d), stats::lm(z ~ g + factor(s), d))
-  expect_equal(unname(chk_cluster_f(d$z, d$s, d$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
-  # Rows without a value are left out, and the unit of z does not matter
-  d$z[3] <- NA
-  expect_equal(chk_cluster_f(d$z * 1e-8, d$s, d$g), chk_cluster_f(d$z[-3], d$s[-3], d$g[-3]))
+  expect_equal(unname(chk_source_f(d$y, rep(.2, 40), d$s, d$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
   # Sources in one relation each, one of them alone in its relation
-  n <- data.frame(g = rep(c("a", "b", "c"), c(6, 6, 3)), s = rep(1:5, each = 3), z = stats::rnorm(15))
-  a <- stats::anova(stats::lm(z ~ g, n), stats::lm(z ~ g + factor(s), n))
-  expect_equal(unname(chk_cluster_f(n$z, n$s, n$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
-  # More relations than sources
-  m <- data.frame(g = rep(1:10, 3), s = rep(c("a", "b", "c"), each = 10), z = stats::rnorm(30))[-c(2, 13), ]
-  a <- stats::anova(stats::lm(z ~ factor(g), m), stats::lm(z ~ factor(g) + s, m))
-  expect_equal(unname(chk_cluster_f(m$z, m$s, m$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
+  n <- data.frame(g = rep(c("a", "b", "c"), c(6, 6, 3)), s = rep(1:5, each = 3), sd = stats::runif(15, .1, .2))
+  n$y <- stats::rnorm(15)
+  expect_equal(chk_source_f(n$y, n$sd, n$s, n$g), by_lm(n$y, n$sd, n$s, n$g))
+  # More relations than sources, and one SD per source
+  m <- data.frame(g = rep(1:10, 3), s = rep(c("a", "b", "c"), each = 10), y = stats::rnorm(30))[-c(2, 13), ]
+  m$sd <- c(a = .1, b = .2, c = .4)[m$s]
+  expect_equal(chk_source_f(m$y, m$sd, m$s, m$g), by_lm(m$y, m$sd, m$s, m$g))
+  # One relation
+  expect_equal(chk_source_f(n$y, n$sd, n$s, rep("a", 15)), by_lm(n$y, n$sd, n$s, rep("a", 15)))
   # A source that is the relation cannot be told apart from it, and two rows
   # per source and relation are needed for the error
-  expect_identical(chk_cluster_f(c(1, 2, 3, 5), c(1, 1, 2, 2), c("a", "a", "b", "b"))[c("df1", "p")],
+  one <- rep(1, 6)
+  expect_identical(chk_source_f(c(1, 2, 3, 5), one[1:4], c(1, 1, 2, 2), c("a", "a", "b", "b"))[c("df1", "p")],
                    c(df1 = 0, p = NA))
-  expect_identical(chk_cluster_f(c(1, 2, 4), 1:3, c("a", "a", "a"))[c("df2", "p")], c(df2 = 0, p = NA))
+  expect_identical(chk_source_f(c(1, 2, 4), one[1:3], 1:3, c("a", "a", "a"))[c("df2", "p")], c(df2 = 0, p = NA))
   # Rows of a source that are exact copies leave no error
-  expect_identical(chk_cluster_f(rep(c(.1, .3, .7), each = 2), rep(1:3, each = 2), rep("a", 6))[c("f", "p")],
+  expect_identical(chk_source_f(rep(c(.1, .3, .7), each = 2), one, rep(1:3, each = 2), rep("a", 6))[c("f", "p")],
                    c(f = Inf, p = 0))
+})
+
+test_that("a commitment that is off does not look like dependence", {
+  # Independent rows; a source has one SE in all relations; every commitment is .3 too high
+  set.seed(1)
+  d <- data.frame(source_id = rep(paste0("s", 1:12), 4), relation = rep(letters[1:4], each = 12), year = 2010,
+                  se = rep(seq(.02, .13, by = .01), 4), delta_se = 0, anchor_type = "theory_derived")
+  d$estimate <- .3 + stats::rnorm(48, 0, d$se)
+  icc <- function(delta) {
+    k <- qtp_check(branch_fit(cbind(d, delta = delta)), checks = "dependence", B = 0)
+    branch_flags(k, "icc_z")
+  }
+  off <- icc(.6)
+  expect_gt(off$value, .025)
+  expect_equal(off$value, icc(.3)$value)
+  # The F test of z, which the check used before, gives p < .001
+  z <- branch_fit(cbind(d, delta = .6))$rows
+  a <- stats::anova(stats::lm(z ~ relation, z), stats::lm(z ~ relation + source_id, z))
+  expect_lt(a$`Pr(>F)`[2], .001)
 })
 
 test_that("icc_z warns by the F test, and only for the fits it was tested for", {
@@ -435,48 +468,41 @@ test_that("icc_z warns by the F test, and only for the fits it was tested for", 
   expect_identical(f$word, "past cut-off")
 })
 
-test_that("icc_z tests each theory version by itself when they are stacked", {
+test_that("icc_z counts an observation once when theory versions are stacked", {
   # Independent rows, one per source: the copies of a row are no dependence
   y <- c(.35, .22, .41, .28, .33, .19, .38, .30, .26, .44)
   two <- function(d) rbind(cbind(d, theory_version = "v1"), cbind(transform(d, delta = .4), theory_version = "v2"))
-  f <- branch_flags(qtp_check(branch_fit(two(branch_data(y))), checks = "dependence", B = 0), "icc_z")
+  icc <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
+  k <- qtp_check(branch_fit(two(branch_data(y))), checks = "dependence", B = 0)
+  f <- branch_flags(k, "icc_z")
   expect_false(f$word %in% c("warning", "past cut-off"))
-  # Two rows per source: the same F test as without the second version
-  d <- branch_data(y, source_id = rep(LETTERS[1:5], 2))
-  f1 <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
-  f2 <- branch_flags(qtp_check(branch_fit(two(d)), checks = "dependence", B = 0), "icc_z")
-  # Both versions have the p of the one, so the smallest of the two is doubled
-  expect_equal(f2$value, min(1, 2 * f1$value))
-  expect_match(f2$message, "(theory version 'v1': the smallest p of 2 versions, multiplied by 2)", fixed = TRUE)
-  # Versions that share no observation are tested together, as before
-  apart <- cbind(d, theory_version = rep(c("v1", "v2"), each = 5))
-  expect_equal(branch_flags(qtp_check(branch_fit(apart), checks = "dependence", B = 0), "icc_z")$value, f1$value)
-})
-
-test_that("icc_z of stacked theory versions does not depend on the order of the rows", {
+  expect_match(f$message, "^Each source has one observation, so the F test of sources could not be computed")
+  expect_match(check_advice_for("icc_z", k), "does not show, or could not test, that rows of one source are correlated")
+  # Several rows per source: the test is the one without the second version
   set.seed(8)
   d <- data.frame(source_id = rep(paste0("s", 1:12), 3), relation = rep(c("a", "b", "c"), each = 12),
                   year = 2010, delta_se = .02, anchor_type = "theory_derived")
   d$se <- round(stats::runif(36, .03, .12), 3)
   d$estimate <- .3 + rep(stats::rnorm(12, 0, .06), 3) + stats::rnorm(36, 0, .08)
-  v1 <- cbind(d, delta = .3, theory_version = "v1")
+  v1 <- cbind(d, delta = .3)
   v2 <- cbind(d, delta = rep(c(.1, .3, .5), each = 12), theory_version = "v2")
-  icc <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
-  one <- icc(rbind(v1, v2))
-  expect_equal(icc(rbind(v2, v1)), one)
-  expect_equal(icc(rbind(v1, v2)[sample(72), ]), one)
-  fit <- branch_fit(rbind(v1, v2))$rows
-  p <- vapply(split(fit, fit$theory_version),
-              function(x) chk_cluster_f(x$z, x$source_id, x$relation)[["p"]], 0)
-  expect_false(isTRUE(all.equal(p[["v1"]], p[["v2"]])))
-  expect_equal(one$value, min(1, 2 * min(p)))
-  expect_match(one$message, paste0("(theory version '", names(which.min(p)), "': the smallest p of 2"), fixed = TRUE)
-  # A version with too few rows gives no p and does not count
-  few <- icc(rbind(v1, v2[1:2, ]))
-  expect_equal(few$value, p[["v1"]])
-  expect_match(few$message, "(theory version 'v1'; the others could not be tested)", fixed = TRUE)
-  none <- chk_cluster_f_versions(c(1, 2, 1, 2), c("a", "b", "a", "b"), rep("r", 4), c("v1", "v1", "v2", "v2"))
-  expect_identical(c(none$test[["p"]], none$tests), c(NA, 0))
+  one <- icc(v1)
+  stacked <- rbind(cbind(v1, theory_version = "v1"), v2)
+  expect_equal(icc(stacked)$value, one$value)
+  expect_equal(icc(stacked[sample(72), ]), icc(stacked))
+  # Also when the versions share only some relations, or a version is blank
+  part <- cbind(v1, theory_version = ifelse(d$relation == "a", "", "v1"))
+  expect_equal(icc(rbind(part, v2[d$relation != "a", ]))$value, one$value)
+  expect_false(grepl("NA", icc(rbind(part, v2[d$relation != "a", ]))$message))
+})
+
+test_that("icc_z says when sources cannot be told apart", {
+  # Two sources, each with one SE: their difference is one between SEs
+  d <- branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"))
+  d$se <- c(.05, .05, .1, .1)
+  f <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
+  expect_identical(f$word, "skipped")
+  expect_match(f$message, "^Too few sources: their differences cannot be separated")
 })
 
 test_that("icc_z does not call rows independent when it warns", {

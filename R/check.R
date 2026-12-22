@@ -38,8 +38,8 @@
 #' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`) |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
-#' | `icc_z` | warning | Simulation: chance gives a warning in at most .032 of sound programs (`studies/sim8-check-severity`; see "The dependence and calibration rules and their evidence") |
-#' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs (the same study) |
+#' | `icc_z` | warning | Simulation: chance gives a warning in at most .036 of sound programs (`studies/sim10-dependence-test`; see "The dependence and calibration rules and their evidence") |
+#' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs (`studies/sim8-check-severity`) |
 #'
 #' An estimated tau is any tau but a number that you supply. A number that you
 #' estimated from the same data, for example with [qtp_tau()], counts as
@@ -58,10 +58,10 @@
 #' untested cut-off". Read these notes first: some point to real errors, such
 #' as a block of values copied from one relation to another. The cut-offs are
 #' listed below under each group. Some checks have a lower level, or only one
-#' level, that gives an ordinary note (`untested_cutoff = FALSE`); the group
-#' sections say "note" for these and "past the cut-off" for the others. A
-#' check that can warn also gets `untested_cutoff = TRUE` where its warning
-#' was not tested, for example `coverage_narrow` with an estimated tau.
+#' level, that gives an ordinary note (`untested_cutoff = FALSE`); the
+#' column `untested_cutoff` of `x$flags` says which it is. A check that can
+#' warn also gets `untested_cutoff = TRUE` where its warning was not tested,
+#' for example `coverage_narrow` with an estimated tau.
 #'
 #' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
@@ -156,18 +156,21 @@
 #' with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 #' \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 #' 2018).
-#' * `icc_z`: an F test of whether sources differ in z after differences
-#'   between relations (between groups in a `qtp_reviews()` fit) are taken
-#'   out: a warning when p < `icc_p`. The design effect of z describes how
-#'   much the dependence matters; above `deff_note` it is a note when the F
-#'   test does not warn. It is too low when most sources report in one
-#'   relation only. When observations are stacked for several theory
-#'   versions, each version is tested by itself, and the smallest p, times
-#'   the number of versions tested, is compared with `icc_p` (Bonferroni, so
-#'   chance passes it no more often). Skipped when a source has several scored
-#'   rows but each relation has only one, or only rows from one source:
-#'   dependence within sources then cannot be told apart from differences
-#'   between relations.
+#' * `icc_z`: an F test of whether the estimates of sources differ after
+#'   differences between relations (between groups in a `qtp_reviews()` fit)
+#'   are taken out: a warning when p < `icc_p`. With
+#'   \eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
+#'   \eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
+#'   \eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
+#'   source. No commitment enters, so a commitment that is off cannot look
+#'   like dependence, and an observation stacked for several theory versions
+#'   counts once. The design effect of z describes how much the dependence
+#'   matters; above `deff_note` it is a note when the F test does not warn.
+#'   It is too low when most sources report in one relation only, and
+#'   commitments that are off can raise it. Skipped when a source has several
+#'   scored rows but each relation has only one, or only rows from one
+#'   source, and with too few sources: dependence within sources then cannot
+#'   be told apart from differences between relations or SEs.
 #' * `icc_skill`: the larger skill design effect above `deff_warning`; note.
 #'   Skipped in the same case.
 #' * `cluster_df`: smallest Satterthwaite df of the skill means: serious
@@ -364,22 +367,24 @@
 #' note. The commitment's location is tested by `founder_deviation`.
 #'
 #' @section The dependence and calibration rules and their evidence:
-#' `icc_z` and `pit_commitment` were tested by a simulation whose decision
-#' rule was frozen before it ran (`studies/sim8-check-severity` in the
-#' source repository, 60,000 programs in 30 designs). A check may warn when
-#' chance alone gives a warning in at most .05 of sound programs in every
-#' design, and when it finds the violation it is for in at least .80 of
-#' programs with the layout of the bundled TPB sheet. Shares of programs
-#' with a warning:
+#' `icc_z` and `pit_commitment` were tested by simulations whose decision
+#' rules were frozen before they ran: `studies/sim8-check-severity` (60,000
+#' programs in 30 designs) and, for the F test that `icc_z` uses,
+#' `studies/sim10-dependence-test` (490,000 programs in 53 designs), both in
+#' the source repository. A check may warn when chance alone gives a warning
+#' in at most .05 of sound programs in every design, and when it finds the
+#' violation it is for in at least .80 of programs with the layout of the
+#' bundled TPB sheet. Shares of programs with a warning:
 #'
 #' | Check | Sound, TPB layout | Sound, worst design | With its violation, TPB layout | With its violation, 4 relations of 12 rows |
 #' |---|---|---|---|---|
-#' | `icc_z` | .015 | .032 | .998 | .518 |
+#' | `icc_z` | .019 | .036 | .989 | .516 |
 #' | `pit_commitment` | .018 | .030 | .978 | .558 |
 #'
-#' * The simulation used `B = 1000`, and one violation of one size in each
-#'   program. When a founding study itself is off, tau grows and hides part
-#'   of the miss, so `pit_commitment` will find less.
+#' * The simulations used one violation of one size in each program, and
+#'   `B = 1000` for `pit_commitment`. When a founding study itself is off,
+#'   tau grows and hides part of the miss, so `pit_commitment` will find
+#'   less.
 #' * The violation for `icc_z`: the total errors of two rows from one
 #'   source correlate .3.
 #' * The violation for `pit_commitment`: every commitment is too optimistic
@@ -390,6 +395,10 @@
 #' * A warning of `icc_z` says that tests which treat all rows as
 #'   independent reject too often. Mean coverage and mean skill themselves
 #'   hardly move.
+#' * The F test of `icc_z` takes the estimates, not z. When commitments are
+#'   off and SEs differ between sources, z is alike within a source although
+#'   the rows are independent: an F test of z gave p < .025 in up to .874 of
+#'   such programs, that of the estimates in at most .036.
 #' * The former rules were passed by chance too often in some designs: a
 #'   design effect above 2 in up to .158 of sound programs, and a median p
 #'   below .05 in up to .063.
@@ -821,7 +830,7 @@ check_warrants <- c(
   ref_coverage_wide = "simulation",
   effect_type = "literature",          # CHB-030
   trend = "literature",                # CHB-033, CHA-082
-  icc_z = "simulation",                # CHB-018: studies/sim8-check-severity, for the
+  icc_z = "simulation",                # CHB-018: studies/sim10-dependence-test, for the
   pit_commitment = "simulation")       # CHB-024  fits of tested_fit in check_run() only
 
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
@@ -1313,66 +1322,6 @@ chk_leave_out <- function(x, cluster, unit) {
   }, numeric(2))
   data.frame(unit = units, n_unit = lengths(idx, use.names = FALSE), mean_without = res[1L, ],
              se_without = res[2L, ], stringsAsFactors = FALSE)
-}
-
-# F test of cluster after group, for normal x: do clusters differ once the
-# differences between groups are taken out? The same as anova() of the two
-# linear models, by cross-products of the cluster dummies centered on the
-# groups. The p-value is NA when no cluster can be separated from the groups
-# (df1 = 0) or when no degrees of freedom are left (df2 = 0). The model with
-# both factors does not depend on their order, so the factor with fewer levels
-# comes second: its matrix is the smaller one.
-chk_cluster_f <- function(x, cluster, group) {
-  ok <- !is.na(x) & !is.na(cluster) & !is.na(group)
-  x <- x[ok]
-  cluster <- as.character(cluster[ok])
-  group <- as.character(group[ok])
-  n_groups <- length(unique(group))
-  n_clusters <- length(unique(cluster))
-  rss0 <- sum((x - stats::ave(x, group))^2)
-  if (n_clusters <= n_groups) {
-    second <- chk_ss_after(x, cluster, group)
-    df1 <- second[["df"]]
-    within <- rss0 - second[["ss"]]
-  } else {
-    second <- chk_ss_after(x, group, cluster)
-    df1 <- n_clusters + second[["df"]] - n_groups
-    within <- sum((x - stats::ave(x, cluster))^2) - second[["ss"]]
-  }
-  df2 <- length(x) - n_groups - df1
-  out <- c(f = NA_real_, df1 = df1, df2 = df2, p = NA_real_)
-  if (df1 < 1 || df2 < 1 || !rss0 > 0) return(out)
-  if (within < 1e-10 * rss0) within <- 0                    # rounding error only
-  between <- max(0, rss0 - within)
-  out[["f"]] <- between / df1 / (within / df2)
-  out[["p"]] <- stats::pf(out[["f"]], df1, df2, lower.tail = FALSE)
-  out
-}
-
-# Degrees of freedom and sum of squares of the factor `a` after the factor `b`.
-chk_ss_after <- function(x, a, b) {
-  N <- unclass(table(b, a))
-  C <- diag(colSums(N), ncol(N)) - crossprod(N / sqrt(rowSums(N)))
-  if (max(diag(C)) <= 1e-9) return(c(df = 0, ss = 0))
-  R <- suppressWarnings(chol(C, pivot = TRUE, tol = 1e-9 * max(1, diag(C))))
-  k <- seq_len(attr(R, "rank"))
-  s <- rowsum(x - stats::ave(x, b), a)[colnames(N), 1L][attr(R, "pivot")[k]]
-  c(df = length(k), ss = sum(backsolve(R[k, k, drop = FALSE], s, transpose = TRUE)^2))
-}
-
-# The F test for observations stacked for several theory versions, whose
-# copies are alike by design: one test per version. The smallest p times the
-# number of tests is below a level at most as often as a single p is
-# (Bonferroni), and does not depend on the order of the rows.
-chk_cluster_f_versions <- function(x, cluster, group, version) {
-  each <- lapply(split(seq_along(x), version), function(i) chk_cluster_f(x[i], cluster[i], group[i]))
-  p <- vapply(each, `[[`, 0, "p")
-  df1 <- vapply(each, `[[`, 0, "df1")
-  best <- if (all(is.na(p))) which.max(df1) else which.min(signif(p, 10))
-  test <- each[[best]]
-  tests <- sum(!is.na(p))
-  test[["p"]] <- min(1, test[["p"]] * tests)
-  list(test = test, version = names(each)[best], tests = tests)
 }
 
 # F test of whether clusters differ, when each group has a mean of its own:
@@ -2598,36 +2547,32 @@ check_run <- function(cf, opt) {
     } else if (is.na(dz$icc) && dz$largest_cluster > 1) {
       skip(A, "icc_z", no_icc(s$.group, "scored row"))
     } else {
-      # An observation with a row for each of several theory versions
-      version <- if (cf$class == "qtp_fit" && "theory_version" %in% names(s)) paste(s$theory_version)
-      stacked <- !is.null(version) && {
-        observation <- paste(s$relation, s$source_id, s$year, s$estimate, s$se, sep = "\r")
-        anyDuplicated(observation[!duplicated(paste(observation, version, sep = "\r"))]) > 0L
-      }
-      fv <- if (stacked) chk_cluster_f_versions(s$z, s$.cluster, s$.group, version)
-      # No source with two scored rows: nothing to test
-      ft <- if (is.na(dz$icc)) c(p = NA_real_, df1 = NA) else if (stacked) fv$test else
-        chk_cluster_f(s$z, s$.cluster, s$.group)
+      # The test takes no commitment, so an observation with a row for each of
+      # several theory versions counts once.
+      once <- if (cf$class == "qtp_fit") evidence_rows(s) else rep(TRUE, nrow(s))
+      single <- !anyDuplicated(s$.cluster[once])
+      ft <- if (single) c(p = NA_real_, df1 = NA) else
+        chk_source_f(s$estimate[once], sqrt(s$se^2 + s$tau^2)[once], s$.cluster[once], s$.group[once])
       word <- if (is.na(dz$icc)) "ok" else if (ft[["p"]] %in% NA) { if (dz$deff > th$deff_note) "note" else "ok" } else
         if (ft[["p"]] < th$icc_p) "warning" else if (dz$deff > th$deff_note) "note" else "ok"
       unit <- if (cf$class == "qtp_fit") "relation" else "group"
-      if (ft[["df1"]] %in% 0) skip(A, "icc_z", sprintf(
-        "Within each %s, the scored rows come from one %s, so differences between %s cannot be separated from differences between %s.",
-        unit, w$cluster, w$clusters, w$groups)) else
+      if (ft[["df1"]] %in% 0) skip(A, "icc_z", if (!anyDuplicated(unique(cbind(s$.group, s$.cluster))[, 1L]))
+        sprintf("Within each %s, the scored rows come from one %s, so differences between %s cannot be separated from differences between %s.",
+                unit, w$cluster, w$clusters, w$groups) else
+          sprintf("Too few %s: their differences cannot be separated from differences between %s and between SEs.",
+                  w$clusters, w$groups)) else
       flag(A, "icc_z", "program", NA, "cluster_p", ft[["p"]],
            sprintf("p >= %s; design effect <= %s", th$icc_p, th$deff_note), word,
            if (is.na(dz$icc))
              sprintf("No %s contributes two scored rows: there is no within-%s dependence to estimate.",
                      w$cluster, w$cluster) else
              paste0(
-               if (is.na(ft[["p"]])) sprintf("The F test of %s could not be computed: too few %s.", w$clusters, w$rows) else
-                 sprintf("F test of %s after %s: F(%d, %d) %s, p %s%s.", w$clusters, w$groups,
-                         as.integer(ft[["df1"]]), as.integer(ft[["df2"]]),
-                         if (ft[["f"]] > 1e6) "> 1e6" else sprintf("= %.2f", ft[["f"]]), chk_pf6(ft[["p"]]),
-                         if (!stacked) "" else if (fv$tests == 1L)
-                           sprintf(" (theory version '%s'; the others could not be tested)", fv$version) else
-                             sprintf(" (theory version '%s': the smallest p of %d versions, multiplied by %d)",
-                                     fv$version, fv$tests, fv$tests)),
+               if (single) sprintf("Each %s has one observation, so the F test of %s could not be computed.",
+                                   w$cluster, w$clusters) else if (is.na(ft[["p"]]))
+                 sprintf("The F test of %s could not be computed: too few %s.", w$clusters, w$rows) else
+                   sprintf("F test of %s after %s: F(%d, %d) %s, p %s.", w$clusters, w$groups,
+                           as.integer(ft[["df1"]]), as.integer(ft[["df2"]]),
+                           if (ft[["f"]] > 1e6) "> 1e6" else sprintf("= %.2f", ft[["f"]]), chk_pf6(ft[["p"]])),
                sprintf(" %s-adjusted ICC of z within one %s = %.2f, design effect %.2f",
                        if (cf$class == "qtp_fit") "Relation" else "Group", w$cluster, dz$icc, dz$deff),
                if (word == "warning" && dz$deff <= th$deff_note)
