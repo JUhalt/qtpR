@@ -35,7 +35,7 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction (`studies/sim3-defaults`; limits below) |
+#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: with a known tau, false warnings stay below .025 per direction (`studies/sim3-defaults`); with an estimated tau, `ref_coverage_narrow` can warn more often (see the limits below) |
 #' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
 #'
 #' Every other check gives **at most a note**. Its cut-off is a convention or
@@ -449,8 +449,14 @@
 #'   | TPB sizes | .80 | 50 | N, W |
 #'
 #'   The two TPB layouts themselves (12 tested groups) are not blind.
-#' * Scope. Known loadings only: for programs with a fitted tau, in which
-#'   the loadings and z depend on the estimate, neither rule was tested.
+#' * Scope. Known loadings only. With a fitted tau, the loadings and z
+#'   depend on the estimate. A later simulation of `qtp()` fits with the
+#'   default tau (`studies/sim8-check-severity`) gives the share of sound
+#'   programs with a warning: `ref_coverage_narrow` warned in .088 of
+#'   programs with the TPB layout (Monte Carlo SE .013), more often than it
+#'   should. With uneven SEs, `coverage_narrow` warned in .060 and
+#'   `ref_coverage_narrow` in .050. In every other layout, each of the four
+#'   checks warned in at most .02.
 #'   Groups are independent in the computation (Holm's bound does not need
 #'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
 #'   of the four coverage checks is its own family, so the probability of
