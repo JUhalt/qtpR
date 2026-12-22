@@ -1279,7 +1279,10 @@ no_review_rows_message <- function(d, rv, info, s, holdout, commitment) {
     paste(d$review_id, d$relation, sep = "\r")[d$status == "pooled"]
   # Another holdout helps only for pairs with a commitment, an estimate and an SE.
   scorable <- function(statuses) any(d$status %in% statuses & !is.na(d$delta) & usable)
+  short <- all(s$year < 1000) != all(rv$year < 1000)
   advice <- c(
+    if (short) paste0("check the years: those of the ", if (all(s$year < 1000)) "samples" else "reviews",
+                      " have fewer than four digits"),
     if (any(blank & !theory) && commitment == "published")
       paste0("fill in each review's estimate and se",
              if (any(blank & !theory & info$members_in_data > 0L))
@@ -1364,7 +1367,15 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   # A blank metric is that of the relation's other reviews and samples
   metric <- fill_metric(c(info$metric, s$metric), c(info$relation, if ("metric" %in% names(s)) s$relation))[seq_len(nrow(info))]
   metric[info$corrected %in% TRUE] <- NA
-  issues <- c(outside_r_issue(info$estimate, metric, name, "published estimate(s)", NULL),
+  # qtp_samples() checks the samples by their own sheet. What only the reviews
+  # show is checked here: the metric of a relation without one in the samples,
+  # and years of samples that are all short.
+  own <- if ("metric" %in% names(s)) fill_metric(s$metric, s$relation) else rep(NA_character_, nrow(s))
+  stated <- fill_metric(c(own, info$metric), c(s$relation, info$relation))[seq_len(nrow(s))]
+  stated[!is.na(own)] <- NA
+  issues <- c(outside_r_issue(s$estimate, stated, s$sample_id, "sample estimate(s)", NULL),
+              if (!any(s$year >= 1000)) odd_year_issue(s$year, s$sample_id, "sample year", NULL, info$year),
+              outside_r_issue(info$estimate, metric, name, "published estimate(s)", NULL),
               odd_year_issue(info$year, name, "review year", NULL, s$year),
               odd_year_issue(ifelse(info$cutoff_supplied, info$cutoff_year, NA), name, "cutoff_year", NULL, s$year),
               membership_issues$unknown_sample, membership_issues$unknown_review)

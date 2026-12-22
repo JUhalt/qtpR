@@ -220,6 +220,19 @@ test_that("samples and reviews raise the same issues", {
   issues <- suppressWarnings(qtp_reviews(x$samples, short))$issues
   expect_identical(has(paste(nrow(short), "review year value(s)")), 1L)
   expect_identical(has(paste(nrow(short), "cutoff_year value(s)")), 1L)
+  # The metric of the samples is given by the reviews only
+  no_metric <- transform(x$samples, metric = NULL)
+  x$reviews$metric <- "r"
+  issues <- suppressWarnings(qtp_reviews(no_metric, x$reviews))$issues
+  expect_identical(has("1 sample estimate(s) with the metric r"), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12'")), 1L)
+  # Every sample year without its century
+  early <- transform(x$samples, year = rep_len(1:20, nrow(x$samples)))
+  x$reviews$cutoff_year <- x$reviews$year
+  expect_error(suppressWarnings(qtp_reviews(early, x$reviews, membership = FALSE)),
+               "check the years: those of the samples have fewer than four digits", fixed = TRUE)
+  issues <- suppressWarnings(qtp_reviews(early, x$reviews, membership = FALSE, holdout = "outside"))$issues
+  expect_identical(has(paste(nrow(early), "sample year value(s)")), 1L)
   # An artifact-corrected estimate can lie outside
   x$reviews$corrected <- TRUE
   expect_false(any(grepl("published estimate(s) with the metric r", fixed = TRUE,
