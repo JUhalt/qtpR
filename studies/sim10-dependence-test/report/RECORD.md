@@ -10,13 +10,13 @@ Run 2026-12-22 at commit 1df0252 (the frozen protocol): 490,000 programs in 53 c
 | Independent rows, commitments off by one predictive SD: largest share of 24 layouts | **.874** | .036 | .05 |
 | Errors within a source correlate .3, TPB layout | .990 | .989 | at least .80 |
 
-Monte Carlo SEs are at most .005 (`shares.csv`). The largest share of E is .0362 (SE .0019), with 4 relations of 5 rows and tau .15.
+Monte Carlo SEs in this table are at most .004. The largest share of E is .0362 (SE .0019), with 4 relations of 5 rows and tau .15.
 
 **Where Z fails.** Its share under a bias is above .05 by more than two SEs in five layouts. Four have one SE per source: .874 and .356 with a true tau of 0, .487 and .171 with .05 (16 and 4 relations). The fifth is a regular layout of sim8 (16 relations of 25 rows, tau .05): .075. sim8 did not see this, because all its sound programs had commitments that were right on average.
 
 **Reported, not decisive:**
 
-- With 4 relations of 12 rows, E finds the dependence in .516 of programs (Z .544). With 16 relations and one SE per source it finds it in .952 (Z .959).
+- With 4 relations of 12 rows, E finds the dependence in .516 of programs (Z .544; SE .011 each). With 16 relations and one SE per source it finds it in .952 (Z .959).
 - When every estimate is raised by one SE (small-study effects), E passes in .036 (TPB layout) and .051 of programs with independent rows, Z in .095 and .155.
 - In the two layouts in which each source has one scored row, there is nothing to test.
 

@@ -408,8 +408,12 @@ test_that("the F test of icc_z is that of two nested linear models", {
   m <- data.frame(g = rep(1:10, 3), s = rep(c("a", "b", "c"), each = 10), y = stats::rnorm(30))[-c(2, 13), ]
   m$sd <- c(a = .1, b = .2, c = .4)[m$s]
   expect_equal(chk_source_f(m$y, m$sd, m$s, m$g), by_lm(m$y, m$sd, m$s, m$g))
-  # One relation
+  # One relation, also when the estimates differ in the 13th digit only
   expect_equal(chk_source_f(n$y, n$sd, n$s, rep("a", 15)), by_lm(n$y, n$sd, n$s, rep("a", 15)))
+  expect_equal(chk_source_f(1e12 + round(n$y, 2), n$sd, n$s, rep("a", 15)),
+               by_lm(round(n$y, 2), n$sd, n$s, rep("a", 15)), tolerance = 1e-3)
+  # Equal estimates vary by rounding error at most
+  expect_identical(chk_source_f(rep(.3, 15), n$sd, n$s, n$g)[["p"]], NA_real_)
   # A source that is the relation cannot be told apart from it, and two rows
   # per source and relation are needed for the error
   one <- rep(1, 6)
@@ -494,6 +498,33 @@ test_that("icc_z counts an observation once when theory versions are stacked", {
   part <- cbind(v1, theory_version = ifelse(d$relation == "a", "", "v1"))
   expect_equal(icc(rbind(part, v2[d$relation != "a", ]))$value, one$value)
   expect_false(grepl("NA", icc(rbind(part, v2[d$relation != "a", ]))$message))
+})
+
+test_that("icc_z counts a sample once when it is scored for several reviews", {
+  # Independent samples, one per paper, scored for three reviews
+  set.seed(4)
+  s <- branch_samples(.3 + stats::rnorm(20, 0, .1), paper_id = paste0("p", 1:20), year = rep(2005:2009, 4))
+  rv <- data.frame(review_id = c("R1", "R2", "R3"), relation = "x", year = 2001:2003, estimate = c(.2, .3, .4), se = .02)
+  icc <- function(s) branch_flags(qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)),
+                                            checks = "dependence", B = 0), "icc_z")
+  f <- icc(s)
+  expect_identical(f$word, "note")
+  expect_match(f$message, "^Each paper has one sample, so the F test of papers could not be computed")
+  # Two samples per paper: the test is that of the samples
+  s$paper_id <- rep(paste0("p", 1:10), 2)
+  fit <- suppressWarnings(qtp_reviews(s, rv, membership = FALSE))
+  one <- fit$rows[fit$rows$review_id == "R1", ]
+  f <- icc(s)
+  expect_equal(f$value, chk_source_f(one$estimate, sqrt(one$se^2 + one$tau^2), one$paper_id, one$relation)[["p"]])
+  expect_match(f$message, "^F test of papers after relations, each sample once: F\\(9, ")
+})
+
+test_that("icc_z says when the estimates do not vary", {
+  d <- branch_data(rep(.3, 6), source_id = rep(c("A", "B", "C"), 2))
+  d$se <- c(.05, .06, .07, .08, .09, .1)
+  d$delta <- .2
+  f <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
+  expect_match(f$message, "could not be computed: the estimates do not vary within relations", fixed = TRUE)
 })
 
 test_that("icc_z says when sources cannot be told apart", {

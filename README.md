@@ -552,7 +552,7 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
   NOTE  3. Independence and dependence (5 checks)
-        note past an untested cut-off: icc_z; note: few_clusters_relation
+        note: icc_z, few_clusters_relation
   NOTE  4. Normality, calibration and scale (9 checks)
         note past an untested cut-off: pit_commitment, pit_reference; note:
           pit_interpretation, coverage_narrow, ref_coverage_narrow

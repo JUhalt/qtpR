@@ -150,8 +150,8 @@ because the data contradict themselves.\tabular{lll}{
    \code{coverage_wide}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}) \cr
    \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
    \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
-   \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most .036 of sound programs (\code{studies/sim10-dependence-test}; see "The dependence and calibration rules and their evidence") \cr
-   \code{pit_commitment} \tab warning \tab Simulation: chance gives a warning in at most .030 of sound programs (\code{studies/sim8-check-severity}) \cr
+   \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most .036 of sound programs in the designs tested (\code{studies/sim10-dependence-test}; see "The dependence and calibration rules and their evidence") \cr
+   \code{pit_commitment} \tab warning \tab Simulation: chance gives a warning in at most .030 of sound programs in the designs tested (\code{studies/sim8-check-severity}) \cr
 }
 
 
@@ -281,18 +281,20 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 2018).
 \itemize{
-\item \code{icc_z}: an F test of whether the estimates of sources differ after
-differences between relations (between groups in a \code{qtp_reviews()} fit)
-are taken out: a warning when p < \code{icc_p}. With
+\item \code{icc_z}: an F test of whether the estimates of sources (of papers in a
+\code{qtp_reviews()} fit) differ after differences between relations are
+taken out: a warning when p < \code{icc_p}. With
 \eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
 \eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
 \eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
 source. No commitment enters, so a commitment that is off cannot look
-like dependence, and an observation stacked for several theory versions
-counts once. The design effect of z describes how much the dependence
-matters; above \code{deff_note} it is a note when the F test does not warn.
-It is too low when most sources report in one relation only, and
-commitments that are off can raise it. Skipped when a source has several
+like dependence, and an observation that is scored for several theory
+versions or reviews counts once. The design effect of z describes how
+much the scored rows depend on each other; above \code{deff_note} it is a
+note when the F test does not warn. There, an observation counts each
+time it is scored, and commitments that are off can raise the design
+effect. It is too low when most sources report in one relation only.
+Skipped when a source has several
 scored rows but each relation has only one, or only rows from one
 source, and with too few sources: dependence within sources then cannot
 be told apart from differences between relations or SEs.
