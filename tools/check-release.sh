@@ -9,6 +9,7 @@
 # .github/workflows/R-CMD-check.yaml, and passes only on "Status: OK": a
 # NOTE, WARNING or ERROR fails it, as in the CI jobs. It also runs the tests
 # that are skipped on CRAN. It installs nothing.
+# It does not test links: run `Rscript tools/check-links.R` as well.
 #
 # Usage, from the top folder of a clone of the repository:
 #   sh tools/check-release.sh               # the R on the PATH
