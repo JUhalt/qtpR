@@ -146,14 +146,25 @@ because the data contradict themselves.\tabular{lll}{
    \code{cluster_df} \tab serious \tab Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) \cr
    \code{effect_type} \tab serious, warning \tab Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) \cr
    \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
-   \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow}, \code{ref_coverage_wide} \tab warning \tab Simulation: with a known tau, false warnings stay below .025 per direction (\code{studies/sim3-defaults}); with an estimated tau, the two "narrow" checks can warn more often (see the limits below) \cr
+   \code{coverage_wide}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}) \cr
+   \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
    \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
+   \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most .032 of sound programs (\code{studies/sim8-check-severity}; see "The dependence and calibration rules and their evidence") \cr
+   \code{pit_commitment} \tab warning \tab Simulation: chance gives a warning in at most .030 of sound programs (the same study) \cr
 }
 
 
+An estimated tau is any tau but a number that you supply.
+
+\code{icc_z} and \code{pit_commitment} can warn only where they were tested:
+\code{qtp()} fits with the default tau of each relation (\code{tau = "relation"},
+DerSimonian-Laird). For other fits, \code{qtp_reviews()} included, and with a
+higher \code{icc_p} or \code{pit_warning} than the default, they give at most a note.
+
 Every other check gives \strong{at most a note}. Its cut-off is a convention or
-a judgment that nobody has tested for this use, so we do not know how
-often it is passed by chance. When a figure is past such a cut-off, the
+a judgment. Nobody has tested it for this use, or a test showed that it
+does not deserve a warning, so chance alone may often pass it (five such
+checks are named below). When a figure is past such a cut-off, the
 finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
 untested cut-off". Read these notes first: some point to real errors, such
 as a block of values copied from one relation to another. The cut-offs are
@@ -263,10 +274,16 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 2018).
 \itemize{
-\item \code{icc_z}: design effect of z above \code{deff_note}; past the cut-off above
-\code{deff_warning}. Skipped when a source has several scored rows but each
-relation has only one: dependence within sources then cannot be told
-apart from differences between relations.
+\item \code{icc_z}: an F test of whether sources differ in z after differences
+between relations (between groups in a \code{qtp_reviews()} fit) are taken
+out: a warning when p < \code{icc_p}. The design effect of z describes how
+much the dependence matters; above \code{deff_note} it is a note when the F
+test does not warn. It is too low when most sources report in one
+relation only. An observation stacked for several theory versions
+counts once in the F test. Skipped when a source has several scored
+rows but each relation has only one, or only rows from one source:
+dependence within sources then cannot be told apart from differences
+between relations.
 \item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
 Skipped in the same case.
 \item \code{cluster_df}: smallest Satterthwaite df of the skill means: serious
@@ -294,7 +311,10 @@ Anderson-Darling statistic, computed from z on the log scale,
   \log(1 - u_{(n+1-i)})],}
 with the asymptotic p-value of Marsaglia & Marsaglia (2004). Because
 rows from one source are dependent, both tests are repeated on \code{B} draws
-of one row per source, and the median p is used.
+of one row per source, and twice the median p is compared with
+\code{pit_warning}. Twice the median of several valid p-values is a valid
+p-value, however the draws depend on each other; the median itself is
+not (Meinshausen, Meier & Buhlmann 2009).
 
 Rows scored against the same forecast share its error, so their z are
 dependent even across sources: a commitment group (relation, or review x
@@ -311,12 +331,13 @@ draws, each on its own random one-row-per-source selection). When no
 two rows share a forecast's error (every commitment stated exactly), the
 asymptotic p-values are used; they are exact for independent rows.
 \itemize{
-\item \code{pit_commitment}: past the cut-off when the median Anderson-Darling p
+\item \code{pit_commitment}: a warning when twice the median Anderson-Darling p
 is below \code{pit_warning}; a rejection on all rows only is an ordinary
 note, and so is any rejection with \code{B = 0}, where the asymptotic p
 treats each commitment as exact and rejects too often when rows share a
 commitment's error.
-\item \code{pit_reference}: the same for the reference (a model check).
+\item \code{pit_reference}: the same rule for the reference (a model check), which
+gives at most a note.
 \item \code{pit_interpretation}: what the two results together mean.
 \item \code{tails}: more than \code{tail_ratio} times 2.5\% of rows (and at least
 \code{tail_min}) beyond one 95\% predictive limit (past the cut-off), or at
@@ -329,7 +350,8 @@ narrow") and a one-sided test of the 50\% interval ("too wide"), both at
 level \code{cov_p} and under the shared-error null above, computed exactly
 without random numbers. A finding is a warning only when the group has
 at least \code{cov_warn_n} rows and its p-value, Holm-adjusted across the
-tested groups, is below \code{cov_p}; otherwise it is a note. The rules are
+tested groups, is below \code{cov_p}; otherwise it is a note. With an
+estimated tau, the two "too narrow" checks give at most a note. The rules are
 defined in "The tau and coverage rules and their evidence" below.
 \item \code{scale_bounds} (correlations): the normal predictive mass outside
 [-1, 1], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
@@ -442,10 +464,12 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
    \code{se_rounded_share}, \code{se_rel_err}, \code{se_hq_share} \tab .20, .25, .25 \tab se_rounding, hq_se_rounding \cr
    \code{implied_n_min}, \code{implied_n_ratio} \tab 10, 2 \tab implied_n \cr
    \code{tau_ratio}, \code{tau_min_k_ci}, \code{min_k_loo} \tab [2/3, 3/2], 3, 5 \tab tau checks \cr
-   \code{deff_note}, \code{deff_warning} \tab 1.25, 2 \tab icc_z, icc_skill \cr
+   \code{icc_p} \tab .025 \tab icc_z (F test) \cr
+   \code{deff_note} \tab 1.25 \tab icc_z (note) \cr
+   \code{deff_warning} \tab 2 \tab icc_skill \cr
    \code{df_note}, \code{df_warning}, \code{df_serious} \tab 30, 10, 4 \tab cluster_df \cr
    \code{few_clusters} \tab 10 \tab few_clusters_relation \cr
-   \code{pit_warning} \tab .05 \tab pit_commitment, pit_reference \cr
+   \code{pit_warning} \tab .05 \tab pit_commitment, pit_reference (twice the median p) \cr
    \code{tail_ratio}, \code{tail_min}, \code{z3_ratio} \tab 2, 5, 3 \tab tails \cr
    \code{cov_p}, \code{cov_min_n}, \code{cov_warn_n} \tab .025, 5, 10 \tab coverage checks (level of the joint test and of the Holm cap; groups tested; groups that can warn) \cr
    \code{scale_mass}, \code{scale_share} \tab .05, .10 \tab scale_bounds \cr
@@ -460,15 +484,56 @@ Five more names are accepted until version 1.0.0 and have no effect:
 \code{sens_coverage}, \code{sens_skill_se}, \code{pit_serious}, \code{dev_serious} and
 \code{flip_serious}. Giving one of them a value of its own gives a warning.
 
-The PIT rule is conservative once the shared forecast error is in the
-null (or when every commitment is stated as exact): the median
-one-row-per-source test rejects at most at its nominal level for a
-calibrated forecaster (exactly at it when every source has one row), and
-with rows dependent within sources the all-row tests reject too often,
-which the median does not. With \code{B = 0} the all-row test treats each
+With a known tau, and with the shared forecast error in the null (or
+every commitment stated as exact), the PIT rule warns for a calibrated
+forecaster in at most \code{pit_warning} of programs, also when rows are
+dependent within sources. The all-row tests then reject too often. With
+\code{B = 0} the all-row test treats each
 forecast as exact, so for commitments with an uncertainty
 (\code{commitment_sd} > 0) it rejects far too often; it then gives at most a
 note. The commitment's location is tested by \code{founder_deviation}.
+}
+
+\section{The dependence and calibration rules and their evidence}{
+
+\code{icc_z} and \code{pit_commitment} were tested by a simulation whose decision
+rule was frozen before it ran (\code{studies/sim8-check-severity} in the
+source repository, 60,000 programs in 30 designs). A check may warn when
+chance alone gives a warning in at most .05 of sound programs in every
+design, and when it finds the violation it is for in at least .80 of
+programs with the layout of the bundled TPB sheet. Shares of programs
+with a warning:\tabular{lllll}{
+   Check \tab Sound, TPB layout \tab Sound, worst design \tab With its violation, TPB layout \tab With its violation, 4 relations of 12 rows \cr
+   \code{icc_z} \tab .015 \tab .032 \tab .998 \tab .518 \cr
+   \code{pit_commitment} \tab .018 \tab .030 \tab .978 \tab .558 \cr
+}
+
+\itemize{
+\item The simulation used \code{B = 1000}, and one violation of one size in each
+program. When a founding study itself is off, tau grows and hides part
+of the miss, so \code{pit_commitment} will find less.
+\item The violation for \code{icc_z}: the total errors of two rows from one
+source correlate .3.
+\item The violation for \code{pit_commitment}: every commitment is too optimistic
+by one predictive SD. When the same bias points up in some relations
+and down in others, a warning came in only .420 of programs.
+\item So a pass says little in small programs, and \code{pit_commitment} can miss
+biases of mixed direction.
+\item A warning of \code{icc_z} says that tests which treat all rows as
+independent reject too often. Mean coverage and mean skill themselves
+hardly move.
+\item The former rules were passed by chance too often in some designs: a
+design effect above 2 in up to .158 of sound programs, and a median p
+below .05 in up to .063.
+\item Five other checks were tested and stay notes. \code{tails},
+\code{tau_dl_outside_ci}, \code{tau_estimator_ratio} and \code{tau_influential_row}
+were past their cut-offs in .329, .840, .734 and .994 of sound programs
+with the TPB layout. On such a sheet, this finding describes the data
+and says little about an error. In other designs chance passes the
+cut-offs less often: that of \code{tau_dl_outside_ci} in none of 500
+programs in 16 of the 18 designs. \code{pit_reference} found heavy tails in
+none of 500 programs.
+}
 }
 
 \section{The tau and coverage rules and their evidence}{
@@ -601,7 +666,8 @@ default tau (\code{studies/sim8-check-severity}) gives the share of sound
 programs with a warning: \code{ref_coverage_narrow} warned in .088 of
 programs with the TPB layout (Monte Carlo SE .013). With very uneven
 SEs, \code{coverage_narrow} warned in .066 and \code{ref_coverage_narrow} in
-.064 (\code{studies/sim9-coverage-uneven}, 6,000 programs). In every
+.064 (\code{studies/sim9-coverage-uneven}, 6,000 programs). So with an
+estimated tau these two checks give at most a note. In every
 other layout, each of the four checks warned in at most .02. Such a
 warning mostly comes from a tau that is estimated too small for the
 relation it names: with the true tau, none of the programs with the TPB
@@ -712,6 +778,10 @@ Synthesis Methods, 10}, 83-98.
 
 Marsaglia, G., & Marsaglia, J. (2004). Evaluating the Anderson-Darling
 distribution. \emph{Journal of Statistical Software, 9}(2).
+
+Meinshausen, N., Meier, L., & Buhlmann, P. (2009). p-values for
+high-dimensional regression. \emph{Journal of the American Statistical
+Association, 104}, 1671-1681.
 
 Paule, R. C., & Mandel, J. (1982). Consensus values and weighting
 factors. \emph{Journal of Research of the National Bureau of Standards, 87},

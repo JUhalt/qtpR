@@ -21,7 +21,7 @@ A scratch calculation made for the register is not enough, since the register ca
 | `effect_type`: commitment and scored rows of different types | FAIL | Schmidt & Hunter (2015); Roth et al. (2018); no cut-off involved | CHB-030, CHA-047 |
 | `effect_type`: mixed types | WARN | same | CHB-030 |
 | `overlap`: sources known to share primary studies | WARN | `studies/sim2-validation`: false positives of .19 to .38 instead of .05 | CHB-022 |
-| `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | WARN | `studies/sim3-defaults`, repeated for the bundled sheet in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
+| `coverage_wide`, `ref_coverage_wide`; `coverage_narrow`, `ref_coverage_narrow` only with a supplied tau (since 2026-12-22, see below) | WARN | `studies/sim3-defaults`, repeated for the bundled sheet in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
 | `trend` | WARN | Knapp & Hartung (2003) for the test; .05 divided by the number of relations | CHB-033, CHB-034 |
 
 Two of these are judgment calls:
@@ -31,7 +31,7 @@ Two of these are judgment calls:
 
 ## Tested since: which notes may warn again (2026-12-22)
 
-`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule. Nothing changes until the maintainer decides. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. So the rows of these two checks in the tables below describe the former rules. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
 
 | Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Two of these are judgment calls:
 | `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
 | `tau_influential_row` | stays a note | .994; 1.000 | .846 |
 
-**The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` would give a note for such fits. The protocol asks to decide this before `pit_commitment` warns, because with today's coverage warnings a sound program with the TPB layout would get some calibration warning in .150 of cases (.132 now). When `pit_commitment` warns again, `pit_serious` has to go, or it brings FAIL back.
+**The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` now give a note for such fits. The protocol asks for this before `pit_commitment` warns, because with these warnings a sound program with the TPB layout would get some calibration warning in .150 of cases; without them it is .046. `pit_serious` has no effect any more, since it would bring FAIL back.
 
 ## Checks that change to a note
 

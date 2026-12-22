@@ -417,7 +417,7 @@ test_that("TPB dependence checks give the specified values", {
   expect_equal(dp$p_cr2, c(1.35e-5, .029, 1.1e-14, 7.8e-9), tolerance = .05)
   expect_identical(chk$overlap$state, "unknown")
   expect_identical(worst(chk)[c("icc_z", "icc_skill", "cluster_df", "few_clusters_relation", "overlap")],
-                   c(icc_z = "past cut-off", icc_skill = "note", cluster_df = "note", few_clusters_relation = "note",
+                   c(icc_z = "warning", icc_skill = "note", cluster_df = "note", few_clusters_relation = "note",
                      overlap = "note"))
   expect_match(chk$flags$message[chk$flags$check == "few_clusters_relation"], "24 of 34 relations")
 })
@@ -638,7 +638,7 @@ test_that("edge cases: single-row sources, one relation, equal SEs, tiny p-value
   expect_equal(dp$df_satt[1], 59, tolerance = 1e-8)
   sev <- worst(chk)
   expect_identical(sev[["icc_z"]], "ok")
-  expect_identical(sev[["pit_commitment"]], "past cut-off")
+  expect_identical(sev[["pit_commitment"]], "warning")
   expect_identical(sev[["pet"]], "skipped")
   expect_identical(sev[["influence_relation"]], "skipped")
   expect_match(chk$flags$message[chk$flags$check == "pit_interpretation"], "finding about the commitments")
@@ -713,7 +713,7 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_false(res$visible)
   expect_identical(res$value, chk)
   expect_true(all(nchar(out) < 70))
-  expect_true(any(grepl("^45 checks: 0 FAIL, 3 WARN", out)))
+  expect_true(any(grepl("^45 checks: 0 FAIL, 4 WARN", out)))
   expect_true(any(grepl("note past an untested cut-off: duplicate_values", out, fixed = TRUE)))
   expect_match(gsub(" +", " ", paste(out, collapse = " ")), "read these notes first", fixed = TRUE)
   expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),
@@ -1018,17 +1018,20 @@ test_that("coverage findings are warnings only under the Holm cap", {
     fc <- if (startsWith(f$check[i], "ref_")) "reference" else "commitment"
     x <- cv[cv$forecaster == fc & cv$group == f$id[i], ]
     ph <- if (endsWith(f$check[i], "narrow")) x$p_narrow_holm else x$p_wide_holm
-    expect_identical(as.character(f$severity[i]),
-                     if (x$n >= 10 && ph < .025) "warning" else "note")
+    # With an estimated tau, "too narrow" is past an untested cut-off at most
+    narrow <- endsWith(f$check[i], "narrow")
+    expect_identical(severity_word(f[i, ]), if (x$n < 10 || ph >= .025) "note" else
+      if (narrow) "past cut-off" else "warning")
   }
   # Both kinds occur in this fit, and the tested groups of each forecaster
   # form one family.
   expect_true(all(c("warning", "note") %in% as.character(f$severity)))
   expect_true(all(is.na(cv$p_narrow_holm[cv$n < 5L])))
   expect_true(all(!is.na(cv$p_wide_holm[cv$n >= 5L])))
-  # A larger cov_p moves the Holm-capped Att_to_Int narrow finding to a warning.
+  # A larger cov_p moves the Holm-capped Att_to_Int narrow finding past the cut-off.
   loose <- qtp_check(check_tpb_fit(), checks = "calibration", B = 0, thresholds = list(cov_p = .03))
-  expect_identical(severity_by_id(loose, "coverage_narrow")[["Att_to_Int"]], "warning")
+  x <- loose$flags[loose$flags$check == "coverage_narrow" & loose$flags$id %in% "Att_to_Int", ]
+  expect_identical(severity_word(x), "past cut-off")
 })
 
 test_that("tau_sensitivity and tau_hindsight are notes", {

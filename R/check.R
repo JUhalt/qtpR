@@ -35,12 +35,23 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: with a known tau, false warnings stay below .025 per direction (`studies/sim3-defaults`); with an estimated tau, the two "narrow" checks can warn more often (see the limits below) |
+#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`) |
+#' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
+#' | `icc_z` | warning | Simulation: chance gives a warning in at most .032 of sound programs (`studies/sim8-check-severity`; see "The dependence and calibration rules and their evidence") |
+#' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs (the same study) |
+#'
+#' An estimated tau is any tau but a number that you supply.
+#'
+#' `icc_z` and `pit_commitment` can warn only where they were tested:
+#' `qtp()` fits with the default tau of each relation (`tau = "relation"`,
+#' DerSimonian-Laird). For other fits, `qtp_reviews()` included, and with a
+#' higher `icc_p` or `pit_warning` than the default, they give at most a note.
 #'
 #' Every other check gives **at most a note**. Its cut-off is a convention or
-#' a judgment that nobody has tested for this use, so we do not know how
-#' often it is passed by chance. When a figure is past such a cut-off, the
+#' a judgment. Nobody has tested it for this use, or a test showed that it
+#' does not deserve a warning, so chance alone may often pass it (five such
+#' checks are named below). When a figure is past such a cut-off, the
 #' finding has `untested_cutoff = TRUE`, and the printed result says "past an
 #' untested cut-off". Read these notes first: some point to real errors, such
 #' as a block of values copied from one relation to another. The cut-offs are
@@ -139,10 +150,16 @@
 #' with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 #' \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 #' 2018).
-#' * `icc_z`: design effect of z above `deff_note`; past the cut-off above
-#'   `deff_warning`. Skipped when a source has several scored rows but each
-#'   relation has only one: dependence within sources then cannot be told
-#'   apart from differences between relations.
+#' * `icc_z`: an F test of whether sources differ in z after differences
+#'   between relations (between groups in a `qtp_reviews()` fit) are taken
+#'   out: a warning when p < `icc_p`. The design effect of z describes how
+#'   much the dependence matters; above `deff_note` it is a note when the F
+#'   test does not warn. It is too low when most sources report in one
+#'   relation only. An observation stacked for several theory versions
+#'   counts once in the F test. Skipped when a source has several scored
+#'   rows but each relation has only one, or only rows from one source:
+#'   dependence within sources then cannot be told apart from differences
+#'   between relations.
 #' * `icc_skill`: the larger skill design effect above `deff_warning`; note.
 #'   Skipped in the same case.
 #' * `cluster_df`: smallest Satterthwaite df of the skill means: serious
@@ -167,7 +184,10 @@
 #'   \log(1 - u_{(n+1-i)})],}
 #' with the asymptotic p-value of Marsaglia & Marsaglia (2004). Because
 #' rows from one source are dependent, both tests are repeated on `B` draws
-#' of one row per source, and the median p is used.
+#' of one row per source, and twice the median p is compared with
+#' `pit_warning`. Twice the median of several valid p-values is a valid
+#' p-value, however the draws depend on each other; the median itself is
+#' not (Meinshausen, Meier & Buhlmann 2009).
 #'
 #' Rows scored against the same forecast share its error, so their z are
 #' dependent even across sources: a commitment group (relation, or review x
@@ -183,12 +203,13 @@
 #' draws, each on its own random one-row-per-source selection). When no
 #' two rows share a forecast's error (every commitment stated exactly), the
 #' asymptotic p-values are used; they are exact for independent rows.
-#' * `pit_commitment`: past the cut-off when the median Anderson-Darling p
+#' * `pit_commitment`: a warning when twice the median Anderson-Darling p
 #'   is below `pit_warning`; a rejection on all rows only is an ordinary
 #'   note, and so is any rejection with `B = 0`, where the asymptotic p
 #'   treats each commitment as exact and rejects too often when rows share a
 #'   commitment's error.
-#' * `pit_reference`: the same for the reference (a model check).
+#' * `pit_reference`: the same rule for the reference (a model check), which
+#'   gives at most a note.
 #' * `pit_interpretation`: what the two results together mean.
 #' * `tails`: more than `tail_ratio` times 2.5% of rows (and at least
 #'   `tail_min`) beyond one 95% predictive limit (past the cut-off), or at
@@ -201,7 +222,8 @@
 #'   level `cov_p` and under the shared-error null above, computed exactly
 #'   without random numbers. A finding is a warning only when the group has
 #'   at least `cov_warn_n` rows and its p-value, Holm-adjusted across the
-#'   tested groups, is below `cov_p`; otherwise it is a note. The rules are
+#'   tested groups, is below `cov_p`; otherwise it is a note. With an
+#'   estimated tau, the two "too narrow" checks give at most a note. The rules are
 #'   defined in "The tau and coverage rules and their evidence" below.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
@@ -303,10 +325,12 @@
 #' | `se_rounded_share`, `se_rel_err`, `se_hq_share` | .20, .25, .25 | se_rounding, hq_se_rounding |
 #' | `implied_n_min`, `implied_n_ratio` | 10, 2 | implied_n |
 #' | `tau_ratio`, `tau_min_k_ci`, `min_k_loo` | \[2/3, 3/2\], 3, 5 | tau checks |
-#' | `deff_note`, `deff_warning` | 1.25, 2 | icc_z, icc_skill |
+#' | `icc_p` | .025 | icc_z (F test) |
+#' | `deff_note` | 1.25 | icc_z (note) |
+#' | `deff_warning` | 2 | icc_skill |
 #' | `df_note`, `df_warning`, `df_serious` | 30, 10, 4 | cluster_df |
 #' | `few_clusters` | 10 | few_clusters_relation |
-#' | `pit_warning` | .05 | pit_commitment, pit_reference |
+#' | `pit_warning` | .05 | pit_commitment, pit_reference (twice the median p) |
 #' | `tail_ratio`, `tail_min`, `z3_ratio` | 2, 5, 3 | tails |
 #' | `cov_p`, `cov_min_n`, `cov_warn_n` | .025, 5, 10 | coverage checks (level of the joint test and of the Holm cap; groups tested; groups that can warn) |
 #' | `scale_mass`, `scale_share` | .05, .10 | scale_bounds |
@@ -319,15 +343,53 @@
 #' `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and
 #' `flip_serious`. Giving one of them a value of its own gives a warning.
 #'
-#' The PIT rule is conservative once the shared forecast error is in the
-#' null (or when every commitment is stated as exact): the median
-#' one-row-per-source test rejects at most at its nominal level for a
-#' calibrated forecaster (exactly at it when every source has one row), and
-#' with rows dependent within sources the all-row tests reject too often,
-#' which the median does not. With `B = 0` the all-row test treats each
+#' With a known tau, and with the shared forecast error in the null (or
+#' every commitment stated as exact), the PIT rule warns for a calibrated
+#' forecaster in at most `pit_warning` of programs, also when rows are
+#' dependent within sources. The all-row tests then reject too often. With
+#' `B = 0` the all-row test treats each
 #' forecast as exact, so for commitments with an uncertainty
 #' (`commitment_sd` > 0) it rejects far too often; it then gives at most a
 #' note. The commitment's location is tested by `founder_deviation`.
+#'
+#' @section The dependence and calibration rules and their evidence:
+#' `icc_z` and `pit_commitment` were tested by a simulation whose decision
+#' rule was frozen before it ran (`studies/sim8-check-severity` in the
+#' source repository, 60,000 programs in 30 designs). A check may warn when
+#' chance alone gives a warning in at most .05 of sound programs in every
+#' design, and when it finds the violation it is for in at least .80 of
+#' programs with the layout of the bundled TPB sheet. Shares of programs
+#' with a warning:
+#'
+#' | Check | Sound, TPB layout | Sound, worst design | With its violation, TPB layout | With its violation, 4 relations of 12 rows |
+#' |---|---|---|---|---|
+#' | `icc_z` | .015 | .032 | .998 | .518 |
+#' | `pit_commitment` | .018 | .030 | .978 | .558 |
+#'
+#' * The simulation used `B = 1000`, and one violation of one size in each
+#'   program. When a founding study itself is off, tau grows and hides part
+#'   of the miss, so `pit_commitment` will find less.
+#' * The violation for `icc_z`: the total errors of two rows from one
+#'   source correlate .3.
+#' * The violation for `pit_commitment`: every commitment is too optimistic
+#'   by one predictive SD. When the same bias points up in some relations
+#'   and down in others, a warning came in only .420 of programs.
+#' * So a pass says little in small programs, and `pit_commitment` can miss
+#'   biases of mixed direction.
+#' * A warning of `icc_z` says that tests which treat all rows as
+#'   independent reject too often. Mean coverage and mean skill themselves
+#'   hardly move.
+#' * The former rules were passed by chance too often in some designs: a
+#'   design effect above 2 in up to .158 of sound programs, and a median p
+#'   below .05 in up to .063.
+#' * Five other checks were tested and stay notes. `tails`,
+#'   `tau_dl_outside_ci`, `tau_estimator_ratio` and `tau_influential_row`
+#'   were past their cut-offs in .329, .840, .734 and .994 of sound programs
+#'   with the TPB layout. On such a sheet, this finding describes the data
+#'   and says little about an error. In other designs chance passes the
+#'   cut-offs less often: that of `tau_dl_outside_ci` in none of 500
+#'   programs in 16 of the 18 designs. `pit_reference` found heavy tails in
+#'   none of 500 programs.
 #'
 #' @section The tau and coverage rules and their evidence:
 #' **The coverage rule.** A *group* is a relation (in a `qtp_reviews()` fit,
@@ -455,7 +517,8 @@
 #'   programs with a warning: `ref_coverage_narrow` warned in .088 of
 #'   programs with the TPB layout (Monte Carlo SE .013). With very uneven
 #'   SEs, `coverage_narrow` warned in .066 and `ref_coverage_narrow` in
-#'   .064 (`studies/sim9-coverage-uneven`, 6,000 programs). In every
+#'   .064 (`studies/sim9-coverage-uneven`, 6,000 programs). So with an
+#'   estimated tau these two checks give at most a note. In every
 #'   other layout, each of the four checks warned in at most .02. Such a
 #'   warning mostly comes from a tau that is estimated too small for the
 #'   relation it names: with the true tau, none of the programs with the TPB
@@ -597,6 +660,10 @@
 #' Marsaglia, G., & Marsaglia, J. (2004). Evaluating the Anderson-Darling
 #' distribution. *Journal of Statistical Software, 9*(2).
 #'
+#' Meinshausen, N., Meier, L., & Buhlmann, P. (2009). p-values for
+#' high-dimensional regression. *Journal of the American Statistical
+#' Association, 104*, 1671-1681.
+#'
 #' Paule, R. C., & Mandel, J. (1982). Consensus values and weighting
 #' factors. *Journal of Research of the National Bureau of Standards, 87*,
 #' 377-385.
@@ -696,7 +763,7 @@ qtp_check_thresholds <- function() {
        implied_n_min = 10, implied_n_ratio = 2,
        tau_ratio = c(2 / 3, 3 / 2), tau_min_k_ci = 3, min_k_loo = 5,
        sens_coverage = .05, sens_skill_se = 1,
-       deff_note = 1.25, deff_warning = 2,
+       icc_p = .025, deff_note = 1.25, deff_warning = 2,
        df_note = 30, df_warning = 10, df_serious = 4,
        few_clusters = 10,
        pit_warning = .05, pit_serious = .01,
@@ -731,12 +798,14 @@ check_warrants <- c(
   ci_consistency = "definition",       # CHB-003: a lower bound above the upper bound only
   cluster_df = "literature",           # CHA-068, CHB-020: df < 4 only
   overlap = "simulation",              # CHB-022: studies/sim2-validation
-  coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults
+  coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults; "narrow" with a supplied tau only
   coverage_wide = "simulation",
   ref_coverage_narrow = "simulation",
   ref_coverage_wide = "simulation",
   effect_type = "literature",          # CHB-030
-  trend = "literature")                # CHB-033, CHA-082
+  trend = "literature",                # CHB-033, CHA-082
+  icc_z = "simulation",                # CHB-018: studies/sim8-check-severity, for the
+  pit_commitment = "simulation")       # CHB-024  fits of tested_fit in check_run() only
 
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
 
@@ -801,7 +870,7 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
   for (key in c("min_k_sign", "min_k_loo", "min_k_trend", "min_k_pet", "min_k_trend_flag",
                 "tau_min_k_ci"))
     if (th[[key]] < 3) stop("Threshold '", key, "' must be at least 3", call. = FALSE)
-  for (key in c("pit_warning", "cov_p", "trend_p", "outlier_poisson_p"))
+  for (key in c("pit_warning", "icc_p", "cov_p", "trend_p", "outlier_poisson_p"))
     if (th[[key]] >= 1) stop("Threshold '", key, "' must be a probability below 1", call. = FALSE)
   list(checks = checks, B = as.integer(B), seed = seed, aux_tau = aux_tau, level = level,
        scale = scale, effect_type = effect_type, ci = ci, n = n, th = th)
@@ -1210,6 +1279,33 @@ chk_leave_out <- function(x, cluster, unit) {
   }, numeric(2))
   data.frame(unit = units, n_unit = lengths(idx, use.names = FALSE), mean_without = res[1L, ],
              se_without = res[2L, ], stringsAsFactors = FALSE)
+}
+
+# F test of cluster after group, for normal x: do clusters differ once the
+# differences between groups are taken out? The same as anova() of the two
+# linear models, by cross-products of the cluster dummies centered on the
+# groups. The p-value is NA when no cluster can be separated from the groups
+# (df1 = 0) or when no degrees of freedom are left (df2 = 0).
+chk_cluster_f <- function(x, cluster, group) {
+  ok <- !is.na(x) & !is.na(cluster) & !is.na(group)
+  x <- x[ok]
+  N <- unclass(table(as.character(group[ok]), as.character(cluster[ok])))
+  e <- x - stats::ave(x, as.character(group[ok]))
+  rss0 <- sum(e^2)
+  C <- diag(colSums(N), ncol(N)) - crossprod(N / sqrt(rowSums(N)))
+  R <- suppressWarnings(chol(C, pivot = TRUE, tol = 1e-9 * max(1, diag(C))))
+  df1 <- if (max(diag(C)) > 1e-9) attr(R, "rank") else 0L
+  df2 <- length(x) - nrow(N) - df1
+  out <- c(f = NA_real_, df1 = df1, df2 = df2, p = NA_real_)
+  if (df1 < 1 || df2 < 1 || !rss0 > 0) return(out)
+  k <- seq_len(df1)
+  b <- rowsum(e, as.character(cluster[ok]))[colnames(N), 1L][attr(R, "pivot")[k]]
+  between <- sum(backsolve(R[k, k, drop = FALSE], b, transpose = TRUE)^2)
+  within <- rss0 - between
+  if (within < 1e-10 * rss0) within <- 0                    # rounding error only
+  out[["f"]] <- between / df1 / (within / df2)
+  out[["p"]] <- stats::pf(out[["f"]], df1, df2, lower.tail = FALSE)
+  out
 }
 
 tabulate_sum <- function(x, bin, nbins) {
@@ -2100,6 +2196,9 @@ check_run <- function(cf, opt) {
     check_tau_table(cf$evidence, s, opt$level, method) else NULL
   no_et <- is.null(opt$effect_type) || !opt$effect_type %in% names(cf$effect_rows)
   scope <- if (cf$class == "qtp_fit") "relation" else "review"
+  # The fits for which icc_z and pit_commitment were tested. A threshold that is
+  # easier to pass than the tested one makes the finding a note as well.
+  tested_fit <- cf$class == "qtp_fit" && identical(cf$mode, "relation") && identical(method, "DL")
 
   # ---------------------------------------------------------------- integrity
   if (run("integrity")) {
@@ -2379,16 +2478,39 @@ check_run <- function(cf, opt) {
     } else if (is.na(dz$icc) && dz$largest_cluster > 1) {
       skip(A, "icc_z", no_icc(s$.group, "scored row"))
     } else {
-      flag(A, "icc_z", "program", NA, "deff", dz$deff,
-           sprintf("<= %s ok, <= %s note", th$deff_note, th$deff_warning),
-           if (is.na(dz$icc)) "ok" else if (dz$deff > th$deff_warning) "warning" else
-             if (dz$deff > th$deff_note) "note" else "ok",
+      # An observation stacked for several theory versions counts once: its
+      # copies are alike by design
+      one <- if (cf$class == "qtp_fit" && "theory_version" %in% names(s))
+        !duplicated(paste(s$relation, s$source_id, s$year, s$estimate, s$se, sep = "\r")) else rep(TRUE, nrow(s))
+      by <- if (all(one)) s$.group else paste(s$.group, s$theory_version, sep = "\r")
+      # No source with two scored rows: nothing to test
+      ft <- if (is.na(dz$icc)) c(p = NA_real_, df1 = NA) else chk_cluster_f(s$z[one], s$.cluster[one], by[one])
+      word <- if (is.na(dz$icc)) "ok" else if (ft[["p"]] %in% NA) { if (dz$deff > th$deff_note) "note" else "ok" } else
+        if (ft[["p"]] < th$icc_p) "warning" else if (dz$deff > th$deff_note) "note" else "ok"
+      unit <- if (cf$class == "qtp_fit") "relation" else "group"
+      if (ft[["df1"]] %in% 0) skip(A, "icc_z", sprintf(
+        "Within each %s, the scored rows come from one %s, so differences between %s cannot be separated from differences between %s.",
+        unit, w$cluster, w$clusters, w$groups)) else
+      flag(A, "icc_z", "program", NA, "cluster_p", ft[["p"]],
+           sprintf("p >= %s; design effect <= %s", th$icc_p, th$deff_note), word,
            if (is.na(dz$icc))
              sprintf("No %s contributes two scored rows: there is no within-%s dependence to estimate.",
                      w$cluster, w$cluster) else
-             sprintf("Rows from one %s are correlated: %s-adjusted ICC of z = %.2f, design effect %.2f, so the %d %s carry the information of about %.0f independent rows. Mean z, coverage and the PIT tests on all rows treat them as independent; see the one-row-per-%s results below.",
-                     w$cluster, if (cf$class == "qtp_fit") "relation" else "group", dz$icc, dz$deff, dz$n,
-                     w$rows, dz$n_eff, w$cluster))
+             paste0(
+               if (is.na(ft[["p"]])) sprintf("The F test of %s could not be computed: too few %s.", w$clusters, w$rows) else
+                 sprintf("F test of %s after %s: F(%d, %d) %s, p %s%s.", w$clusters, w$groups,
+                         as.integer(ft[["df1"]]), as.integer(ft[["df2"]]),
+                         if (ft[["f"]] > 1e6) "> 1e6" else sprintf("= %.2f", ft[["f"]]), chk_pf6(ft[["p"]]),
+                         if (all(one)) "" else sprintf(", with each observation counted once (%d %s repeat one for another theory version)",
+                                                       sum(!one), w$rows)),
+               sprintf(" %s-adjusted ICC of z within one %s = %.2f, design effect %.2f",
+                       if (cf$class == "qtp_fit") "Relation" else "Group", w$cluster, dz$icc, dz$deff),
+               if (word == "warning" && dz$deff <= th$deff_note)
+                 sprintf(". This design effect is too low when most %s report in one %s only.", w$clusters, unit) else
+                 sprintf(": the %d %s carry the information of about %.0f independent rows.", dz$n, w$rows, dz$n_eff),
+               sprintf(" Mean z, coverage and the PIT tests on all rows treat the rows as independent; see the one-row-per-%s results below.",
+                       w$cluster)),
+           tested = tested_fit && th$icc_p <= .025)
     }
     dl <- dep[dep$score %in% c("skill_crps", "skill_log"), ]
     if (!nrow(sk) || all(dl$clusters < 2)) {
@@ -2460,7 +2582,7 @@ check_run <- function(cf, opt) {
     if (nrow(sk)) cal <- rbind(cal, chk_pit(sk$.ref_z, sk$.cluster, opt$B, seed, "reference", sk$.ref_sd,
                                             sk$ref_delta_se, sk_shared))
     out$calibration <- cal
-    pfail <- function(x) if (opt$B > 0L) x$src_ad_p_median < th$pit_warning else x$ad_p < th$pit_warning
+    pfail <- function(x) (if (opt$B > 0L) 2 * x$src_ad_p_median else x$ad_p) < th$pit_warning
     for (f in c("commitment", "reference")) {
       chk <- if (f == "commitment") "pit_commitment" else "pit_reference"
       x <- cal[cal$forecaster == f, ]
@@ -2468,8 +2590,7 @@ check_run <- function(cf, opt) {
         skip(A, chk, "No rows with skill: the reference forecaster was not fitted or has no earlier evidence.")
         next
       }
-      sev <- if (opt$B > 0L && x$src_ad_p_median < th$pit_warning) "warning" else
-        if (x$ad_p < th$pit_warning) "note" else "ok"
+      sev <- if (opt$B > 0L && pfail(x)) "warning" else if (x$ad_p < th$pit_warning) "note" else "ok"
       what <- if (f == "commitment") "commitment" else "reference forecast"
       draws <- if (opt$B > 0L)
         sprintf("; with one row per %s (%d draws, seed %d) the median p is %s (AD) and %s (KS)%s",
@@ -2480,10 +2601,12 @@ check_run <- function(cf, opt) {
           sprintf(" (no one-row-per-%s draws: B = 0%s)", w$cluster,
                   if (x$shared_r2 > 0) sprintf("; the asymptotic p treats each %s as exact, although rows scored against it share its error (on average %s of their predictive variance), so it rejects too often", what, chk_pct(x$shared_r2, 0)) else "")
       flag(A, chk, "program", NA, if (opt$B > 0L) "src_ad_p_median" else "ad_p",
-           if (opt$B > 0L) x$src_ad_p_median else x$ad_p, sprintf("median p >= %s", th$pit_warning), sev,
+           if (opt$B > 0L) x$src_ad_p_median else x$ad_p,
+           sprintf(if (opt$B > 0L) "twice the median p >= %s" else "p >= %s", th$pit_warning), sev,
            sprintf("%s PIT: Anderson-Darling A^2 = %.2f (p %s) and KS p %s on all %d rows%s. Mean z %.2f, SD %.2f; deciles %s.",
                    if (f == "commitment") "Commitments'" else "Reference forecaster's (model check)",
-                   x$ad_A2, chk_pf6(x$ad_p), chk_pf6(x$ks_p), x$n, draws, x$mean_z, x$sd_z, x$deciles))
+                   x$ad_A2, chk_pf6(x$ad_p), chk_pf6(x$ks_p), x$n, draws, x$mean_z, x$sd_z, x$deciles),
+           tested = f == "commitment" && tested_fit && th$pit_warning <= .05)
     }
     if (nrow(cal) < 2L) {
       skip(A, "pit_interpretation",
@@ -2500,7 +2623,8 @@ check_run <- function(cf, opt) {
               if (!cfail && rfail)
                 "The commitments pass but the reference fails: the running meta-analysis is a weak benchmark here, so positive skill may reflect the benchmark." else
                   "Both the commitments and the reference forecaster pass."
-      flag(A, "pit_interpretation", "program", NA, NA, NA, sprintf("p >= %s", th$pit_warning),
+      flag(A, "pit_interpretation", "program", NA, NA, NA,
+           sprintf(if (opt$B > 0L) "twice the median p >= %s" else "p >= %s", th$pit_warning),
            if (cfail || rfail) "note" else "ok", interp)
     }
     for (f in cal$forecaster) {
@@ -2534,6 +2658,9 @@ check_run <- function(cf, opt) {
     }
     for (f in c("commitment", "reference")) for (v in c("too narrow", "too wide")) {
       chk <- paste0(if (f == "reference") "ref_" else "", "coverage_", if (v == "too narrow") "narrow" else "wide")
+      # An estimated tau is too small in some relations, so chance gives the
+      # "too narrow" warnings too often (sim8, sim9): there they are notes
+      supported <- v == "too wide" || identical(cf$mode, "supplied")
       if (f == "reference" && !nrow(sk)) {
         skip(A, chk, "No rows with skill: the reference forecaster's coverage was not checked.")
         next
@@ -2557,7 +2684,7 @@ check_run <- function(cf, opt) {
              sprintf("%s p >= %s; a warning needs %d or more rows and a Holm-adjusted p < %s (shared forecast error included)",
                      if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval",
                      th$cov_p, th$cov_warn_n, th$cov_p),
-             if (x$n[i] >= th$cov_warn_n && !capped) "warning" else "note",
+             if (x$n[i] >= th$cov_warn_n && !capped) "warning" else "note", tested = supported,
              sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f; p %s, Holm-adjusted over %d tested %s %s%s)%s.",
                      g, if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
                      x$cov95[i], chk_pf(p), m_tested, if (m_tested == 1L) w$group else w$groups,

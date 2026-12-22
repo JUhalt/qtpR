@@ -1,8 +1,8 @@
 # API review before 1.0 (issue #13)
 
-For the maintainer, 2026-12-21. It describes qtpR 0.2.0 at commit 1d9a567. Every rename, removal or changed default below is a proposal, and the choice is the maintainer's.
+For the maintainer, 2026-12-21. It describes qtpR 0.2.0 at commit 1d9a567. Every rename, removal or changed default below was written as a proposal; the next paragraph says what was decided.
 
-**Done since, on the same branch as this file** (none of it renames or removes anything, or changes a score): the defect of section 5; the help text of decision 3 (a); decision 8 (a); decision 9 (a); four of the five smaller points; and, from section 4, `cran-comments.md` (a draft) and the README links. **Open for the maintainer:** decisions 1, 2, 4, 5, 6, 7, 10 and 11, and in decision 3 the question which columns are promised for 1.x.
+**Done since, on the same branch as this file** (none of it renames or removes anything, or changes a score): the defect of section 5; the help text of decision 3 (a); decision 8 (a); decision 9 (a); four of the five smaller points; and, from section 4, `cran-comments.md` (a draft) and the README links. **Decided 2026-12-22:** the maintainer accepted decisions 1, 2, 4, 5, 6, 7, 10 and 11 as recommended, and in decision 3 that `?qtp` promises the columns it names for 1.x (pull request 59).
 
 Sources: `NAMESPACE`, `_pkgdown.yml`, `R/`, `man/`, the vignettes, the tests, and the earlier rulings in `tools/decisions-v0.1.0.md` (D2, D6, D7, D10). No file in `tools/` is named release plan or has a section 5.1. For the scope of this review I used the text on #13 in the plan of issue #48.
 

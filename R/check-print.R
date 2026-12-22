@@ -224,7 +224,7 @@ print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("w
     cat("\n")
     line("FAIL = assumption likely violated; WARN = possible problem; NOTE = worth reading (descriptive, a known limitation, or a finding too weak for a warning); PASS = no problem found; N/A = could not be tested.")
     if (any(worst$untested_cutoff))
-      line("Past an untested cut-off: we do not know how often chance alone does this, so it is not a verdict. It may still be a real problem: read these notes first.")
+      line("Past an untested cut-off: chance alone may do this often, so it is not a verdict. It may still be a real problem: read these notes first.")
     line("print(x, detail = TRUE) shows each test's result and what to try next; summary(x) gives one row per check with its verdict and advice.")
     return(invisible(x))
   }

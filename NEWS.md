@@ -15,7 +15,7 @@ These uses still work, with a warning, and give the same results with the two ex
 | The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They have no effect |
 | `qtp(exclude_founders = )`, deprecated since before 0.1.0 | `holdout =` |
 
-The exceptions: `pit_warning` alone now decides the notes of the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
+The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
 
 `?qtp` now promises that the columns of `fit$rows` that it names stay the same in all versions 1.x.
 
@@ -31,6 +31,8 @@ The exceptions: `pit_warning` alone now decides the notes of the two PIT checks.
 
 ## `qtp_check()`
 
+- **`coverage_narrow` and `ref_coverage_narrow` give at most a note when tau is estimated**, which is the default. In simulations with a rule fixed before they ran, they warned in up to .088 of sound programs, because an estimated tau is often too small in some relation. With a supplied tau they can still warn. In the bundled data this changes one case: when all ITT samples are scored, both go from a warning to a note.
+- **`icc_z` and `pit_commitment` can give a warning again**, each with a new rule. `icc_z` warns when an F test finds differences between sources (p < .025, new threshold `icc_p`); its design effect stays as a description. `pit_commitment` warns when twice the median p is below .05; `pit_reference` uses the same rule and gives at most a note. In a simulation with a rule fixed before it ran, chance gave these warnings in at most .032 of sound programs. They apply to `qtp()` fits with the default tau; elsewhere, or with a threshold that is easier to pass, the two checks give at most a note. **On the bundled TPB data, `icc_z` now warns:** rows from one source are correlated. No score changes. `deff_warning` no longer affects `icc_z`, and `pit_serious` has no effect. `icc_z` counts an observation once when theory versions are stacked, and is N/A when each relation has the rows of one source. See "The dependence and calibration rules and their evidence" in `?qtp_check`.
 - The HQ shares in `hq_concentration`, `hq_se_rounding` and `se_rounding` divided by a signed sum, so rows for and against the theory cancelled out, and the shares could be negative or above 100%. They are now shares of absolute values. **On the bundled TPB data, rows with rounded SEs hold 45.7% of unscaled HQ (17.6% before), so `hq_se_rounding` is now a note.** No score changes. `x$hq` has a new column, `hq_unscaled_top5_abs_share`. `hq_concentration` no longer applies a cut-off that so few rows would pass whatever their values.
 - `qtp_check()` stopped with an error when the HQ or TQ of the scored rows summed to 0, for example when every row was in the dead zone.
 - `effect_type` passed although nothing was compared. Blank, unknown and unrecognized types are now notes. For `qtp_reviews()` fits the check uses the column `corrected` of the reviews sheet, so a stated type that does not match can now give FAIL; a blank gives a note. `fit$reviews` has a new column, `corrected_supplied`, like `cutoff_supplied`.

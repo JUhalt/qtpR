@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 4 WARN, 35 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
@@ -14,9 +14,9 @@
         NOTE  2. Heterogeneity (tau) (7 checks)
               note past an untested cut-off: tau_dl_outside_ci, tau_influential_row;
                 note: tau_k_small, tau_sensitivity, tau_hindsight
-        NOTE  3. Independence and dependence (5 checks)
-              note past an untested cut-off: icc_z; note: icc_skill, cluster_df,
-                few_clusters_relation, overlap
+        WARN  3. Independence and dependence (5 checks)
+              warn: icc_z; note: icc_skill, cluster_df, few_clusters_relation,
+                overlap
         WARN  4. Normality, calibration and scale (9 checks)
               warn: coverage_wide, ref_coverage_wide; note past an untested cut-off:
                 tails, scale_bounds; note: pit_commitment, pit_reference,
@@ -35,8 +35,8 @@
       FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
         reading (descriptive, a known limitation, or a finding too weak for a
         warning); PASS = no problem found; N/A = could not be tested.
-      Past an untested cut-off: we do not know how often chance alone does this, so
-        it is not a verdict. It may still be a real problem: read these notes first.
+      Past an untested cut-off: chance alone may do this often, so it is not a
+        verdict. It may still be a real problem: read these notes first.
       print(x, detail = TRUE) shows each test's result and what to try next;
         summary(x) gives one row per check with its verdict and advice.
 
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 4 WARN, 35 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -146,12 +146,13 @@
                     (see "Relations with few rows" in ?qtp).
         [PASS] tau_estimator_ratio, tau_fallback
       
-      3. Independence and dependence: NOTE
-        [NOTE] Rows from one source are correlated: relation-adjusted ICC of z =
-               0.33, design effect 5.54, so the 341 scored rows carry the information
-               of about 62 independent rows. Mean z, coverage and the PIT tests on
-               all rows treat them as independent; see the one-row-per-source results
-               below. [deff = 5.54; untested cut-off: <= 1.25 ok, <= 2 note]
+      3. Independence and dependence: WARN
+        [WARN] F test of sources after relations: F(50, 256) = 3.97, p < 1e-6.
+               Relation-adjusted ICC of z within one source = 0.33, design effect
+               5.54: the 341 scored rows carry the information of about 62
+               independent rows. Mean z, coverage and the PIT tests on all rows treat
+               the rows as independent; see the one-row-per-source results below.
+               [cluster_p = 2.11e-13; threshold: p >= 0.025; design effect <= 1.25]
                Try: Rows from the same source are correlated: read mean z, coverage
                     and the PIT tests on all rows as optimistic. Use the
                     cluster-robust (CR2) SEs and p-values for mean z and coverage in
@@ -266,8 +267,7 @@
                asymptotic p treats each commitment as exact, although rows scored
                against it share its error (on average 46% of their predictive
                variance), so it rejects too often). Mean z -0.38, SD 1.05; deciles 59
-               40 40 38 37 40 29 25 19 14. [ad_p = 5.21e-139; threshold: median p >=
-               0.05]
+               40 40 38 37 40 29 25 19 14. [ad_p = 5.21e-139; threshold: p >= 0.05]
                Try: The commitments' predictive distributions do not fit the later
                     evidence. Use the coverage, tails and founder checks to tell bias
                     (location) from overconfidence (spread); this is a finding about
@@ -278,7 +278,7 @@
                although rows scored against it share its error (on average 6% of
                their predictive variance), so it rejects too often). Mean z -0.01, SD
                0.95; deciles 21 27 31 36 46 51 44 33 33 17. [ad_p = 0.0035;
-               threshold: median p >= 0.05]
+               threshold: p >= 0.05]
                Try: The model shared by both forecasters (normal errors, this tau)
                     fits poorly: check outliers, tau and the SEs, and consider
                     analyzing the correlations on the Fisher z scale
