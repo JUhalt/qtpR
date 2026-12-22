@@ -565,8 +565,8 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
 FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
   reading (descriptive, a known limitation, or a finding too weak for a
   warning); PASS = no problem found; N/A = could not be tested.
-Past an untested cut-off: we do not know how often chance alone does this, so
-  it is not a verdict. It may still be a real problem: read these notes first.
+Past an untested cut-off: chance alone may do this often, so it is not a
+  verdict. It may still be a real problem: read these notes first.
 print(x, detail = TRUE) shows each test's result and what to try next;
   summary(x) gives one row per check with its verdict and advice.
 ```
@@ -579,7 +579,7 @@ print(x, detail = TRUE) shows each test's result and what to try next;
 - **PASS:** no problem found.
 - **N/A:** the check could not be run on this fit.
 
-Only a few checks can give FAIL or WARN: those whose rule rests on published work or on a simulation of ours, and an interval whose bounds are reversed, which is an error by definition. All other cut-offs are conventions that nobody has tested for this use. A figure past one of them is a **note past an untested cut-off**. Read these notes first, because some point to real errors; but do not count them as failures. The table in `?qtp_check` ("Which checks can warn") gives the support for each.
+Only a few checks can give FAIL or WARN: those whose rule rests on published work or on a simulation of ours, and an interval whose bounds are reversed, which is an error by definition. All other cut-offs are conventions: nobody has tested them for this use, or a test showed that they do not support a warning. A figure past one of them is a **note past an untested cut-off**. Read these notes first, because some point to real errors; but do not count them as failures. The table in `?qtp_check` ("Which checks can warn") gives the support for each.
 
 `?qtp_check` describes each check and its rule, group by group. The checks:
 
@@ -595,7 +595,7 @@ Only a few checks can give FAIL or WARN: those whose rule rests on published wor
 
 In the intention–behavior example calibration is the weak point, in two ways:
 
-- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is .011 (`B = 200, seed = 1`). This is a note past an untested cut-off (.05), because how often this median falls below .05 by chance has not been tested in full.
+- **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is .011 (`B = 200, seed = 1`). The check compares twice this value, .022, with .05. The finding is a note and not a warning, because this rule was tested for `qtp()` fits only.
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. Across the eight review groups this is not strong enough for a warning (Holm-adjusted p .16), so the coverage check gives notes.
 
 The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.

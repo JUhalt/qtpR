@@ -404,6 +404,8 @@ test_that("icc_z warns by the F test, and only for the fits it was tested for", 
   other <- branch_fit(d)
   other$tau_method <- "PM"
   expect_identical(word(other), "past cut-off")
+  # A threshold that is easier to pass than the tested one
+  expect_identical(word(branch_fit(d), thresholds = list(icc_p = .05)), "past cut-off")
   # Past the threshold no longer: what is left is the design effect's note
   expect_identical(word(branch_fit(d), thresholds = list(icc_p = 1e-12)), "note")
   expect_error(word(branch_fit(d), thresholds = list(icc_p = 1)), "probability below 1")
@@ -415,21 +417,25 @@ test_that("icc_z warns by the F test, and only for the fits it was tested for", 
 })
 
 test_that("pit_commitment compares twice the median p with its threshold", {
-  y <- c(.35, .33, .40, .30, .38, .46, .27, .42, .34, .49)
+  y <- .12 + c(.30, .28, .35, .25, .33, .41, .22, .37, .29, .44)
   fit <- branch_fit(branch_data(y))
   at <- function(x) branch_flags(qtp_check(fit, checks = "calibration", B = 20, seed = 1,
                                            thresholds = list(pit_warning = x)), "pit_commitment")
   p <- at(.05)$value
-  expect_lt(p, .4)
+  expect_lt(p, .025)
+  expect_identical(at(.05)$word, "warning")
   expect_identical(at(2 * p + 1e-6)$word, "warning")
-  # Between the median and twice the median: the former rule warned here
+  # Between the median and twice the median: past the former cut-off
   expect_false(at(1.5 * p)$word %in% c("warning", "past cut-off"))
-  # Another fit, and the reference in any fit, get a note
-  words <- function(fit) branch_flags(qtp_check(fit, checks = "calibration", B = 20, seed = 1,
-                                                thresholds = list(pit_warning = .999)),
-                                      c("pit_commitment", "pit_reference"))$word
-  expect_identical(words(fit)[1], "warning")
-  expect_false("warning" %in% c(words(fit)[2], words(branch_fit(branch_data(y), tau = .05))))
+  # A threshold that is easier to pass than the tested one
+  expect_identical(at(.10)$word, "past cut-off")
+  # Another fit gets a note
+  other <- qtp_check(branch_fit(branch_data(y), tau = .05), checks = "calibration", B = 20, seed = 1)
+  expect_identical(branch_flags(other, "pit_commitment")$word, "past cut-off")
+  # The reference gets one in any fit: estimates that swing around their mean
+  far <- branch_data(.3 + .25 * rep(c(-1, 1), 10), se = .02)
+  chk <- qtp_check(branch_fit(far, tau = 0), checks = "calibration", B = 20, seed = 1)
+  expect_identical(branch_flags(chk, "pit_reference")$word, "past cut-off")
 })
 
 test_that("sources with several rows but one row per relation leave dependence open", {

@@ -42,12 +42,13 @@
 #'
 #' `icc_z` and `pit_commitment` can warn only where they were tested:
 #' `qtp()` fits with the default tau of each relation (`tau = "relation"`,
-#' DerSimonian-Laird). For other fits, `qtp_reviews()` included, they give at
-#' most a note.
+#' DerSimonian-Laird). For other fits, `qtp_reviews()` included, and with a
+#' higher `icc_p` or `pit_warning` than the default, they give at most a note.
 #'
 #' Every other check gives **at most a note**. Its cut-off is a convention or
-#' a judgment that nobody has tested for this use, so we do not know how
-#' often it is passed by chance. When a figure is past such a cut-off, the
+#' a judgment. Nobody has tested it for this use, or a test showed that it
+#' does not deserve a warning, so chance alone may often pass it (five such
+#' checks are named below). When a figure is past such a cut-off, the
 #' finding has `untested_cutoff = TRUE`, and the printed result says "past an
 #' untested cut-off". Read these notes first: some point to real errors, such
 #' as a block of values copied from one relation to another. The cut-offs are
@@ -2161,7 +2162,8 @@ check_run <- function(cf, opt) {
     check_tau_table(cf$evidence, s, opt$level, method) else NULL
   no_et <- is.null(opt$effect_type) || !opt$effect_type %in% names(cf$effect_rows)
   scope <- if (cf$class == "qtp_fit") "relation" else "review"
-  # The fits for which icc_z and pit_commitment were tested
+  # The fits for which icc_z and pit_commitment were tested. A threshold that is
+  # easier to pass than the tested one makes the finding a note as well.
   tested_fit <- cf$class == "qtp_fit" && identical(cf$mode, "relation") && identical(method, "DL")
 
   # ---------------------------------------------------------------- integrity
@@ -2460,7 +2462,7 @@ check_run <- function(cf, opt) {
                        sprintf("F test of %s after %s: F(%d, %d) = %.2f, p %s.", w$clusters, w$groups,
                                as.integer(ft[["df1"]]), as.integer(ft[["df2"]]), ft[["f"]], chk_pf6(ft[["p"]])),
                      w$cluster),
-           tested = tested_fit)
+           tested = tested_fit && th$icc_p <= .025)
     }
     dl <- dep[dep$score %in% c("skill_crps", "skill_log"), ]
     if (!nrow(sk) || all(dl$clusters < 2)) {
@@ -2556,7 +2558,7 @@ check_run <- function(cf, opt) {
            sprintf("%s PIT: Anderson-Darling A^2 = %.2f (p %s) and KS p %s on all %d rows%s. Mean z %.2f, SD %.2f; deciles %s.",
                    if (f == "commitment") "Commitments'" else "Reference forecaster's (model check)",
                    x$ad_A2, chk_pf6(x$ad_p), chk_pf6(x$ks_p), x$n, draws, x$mean_z, x$sd_z, x$deciles),
-           tested = f == "commitment" && tested_fit)
+           tested = f == "commitment" && tested_fit && th$pit_warning <= .05)
     }
     if (nrow(cal) < 2L) {
       skip(A, "pit_interpretation",

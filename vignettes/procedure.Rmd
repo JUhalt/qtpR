@@ -251,7 +251,7 @@ chk
 |---|---|---|
 | FAIL | An assumption is likely violated in a way that changes a headline number or its meaning | Fix the data or the model before reporting. If the check is about the commitments themselves (their calibration), it is a result: report it, and do not drop rows to make it pass |
 | WARN | A possible problem that affects a reported number or its uncertainty | Report a sensitivity analysis (Step 7), or say why it does not matter |
-| NOTE past an untested cut-off | The figure is past the check's cut-off, but neither the literature nor a simulation tells how often chance alone does this | Look at the figure and at the rows it names. Correct an error in the data. Otherwise judge whether it bears on the claim, and say so; do not report it as a failed test |
+| NOTE past an untested cut-off | The figure is past the check's cut-off, but neither the literature nor a simulation supports this cut-off, so chance alone may do this often | Look at the figure and at the rows it names. Correct an error in the data. Otherwise judge whether it bears on the claim, and say so; do not report it as a failed test |
 | NOTE | Worth reading: descriptive, a known limitation, or a finding too weak for a warning | Read it; mention it if it bears on the claim |
 | PASS | No problem found | Report that the check was run |
 | N/A | The check could not be run on this fit | Say which checks were not run, and why |
