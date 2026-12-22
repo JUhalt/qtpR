@@ -1375,6 +1375,47 @@ chk_cluster_f_versions <- function(x, cluster, group, version) {
   list(test = test, version = names(each)[best], tests = tests)
 }
 
+# F test of whether clusters differ, when each group has a mean of its own:
+# y = mean of the group + sd * (effect of the cluster + e), with e normal and
+# of variance 1. It is the comparison of two linear models of y / sd: 1 / sd
+# within each group and an intercept, without and with the clusters. For
+# known `sd` it is exact. It takes no commitment, so that a commitment that is
+# off cannot look like dependence (studies/sim10-dependence-test). The p-value
+# is NA when clusters cannot be told apart from the groups (df1 = 0) or when
+# no degrees of freedom are left (df2 = 0).
+chk_source_f <- function(y, sd, cluster, group) {
+  group <- as.character(group)
+  cluster <- as.character(cluster)
+  w <- min(sd) / sd
+  # Taking a constant from each group changes no residual and saves digits
+  x <- w * (y - stats::ave(y, group))
+  by <- function(v, f) rowsum(v, f)[, 1L]
+  size <- by(w^2, group)
+  off <- function(v) v - w * (by(w * v, group) / size)[group]        # residuals on 1 / sd, by group
+  r <- off(x)
+  one <- off(rep(1, length(w)))
+  own_level <- sum(one^2) > 1e-9 * length(w)                         # 0 when each group has one SD
+  rss0 <- sum(r^2) - if (own_level) sum(one * r)^2 / sum(one^2) else 0
+  # Both models hold the intercept. With the clusters first, what is left of
+  # the groups is a matrix of the size of their number.
+  centered <- x - stats::ave(x, cluster)
+  A <- tapply(w, list(cluster, group), sum, default = 0) / sqrt(as.vector(table(cluster)))
+  s <- 1 / sqrt(size[colnames(A)])
+  C <- diag(ncol(A)) - crossprod(t(t(A) * s))
+  R <- suppressWarnings(chol(C, pivot = TRUE, tol = 1e-9))
+  k <- if (max(diag(C)) > 1e-9) seq_len(attr(R, "rank")) else integer()
+  b <- (by(w * centered, group)[colnames(A)] * s)[attr(R, "pivot")[k]]
+  within <- sum(centered^2) - if (length(k)) sum(backsolve(R[k, k, drop = FALSE], b, transpose = TRUE)^2) else 0
+  df1 <- nrow(A) + length(k) - ncol(A) - own_level
+  df2 <- length(y) - nrow(A) - length(k)
+  out <- c(f = NA_real_, df1 = df1, df2 = df2, p = NA_real_)
+  if (df1 < 1 || df2 < 1 || !rss0 > 1e-20 * sum((w * y)^2)) return(out)
+  if (within < 1e-10 * rss0) within <- 0                             # rounding error only
+  out[["f"]] <- max(0, rss0 - within) / df1 / (within / df2)
+  out[["p"]] <- stats::pf(out[["f"]], df1, df2, lower.tail = FALSE)
+  out
+}
+
 tabulate_sum <- function(x, bin, nbins) {
   out <- numeric(nbins)
   s <- rowsum(x, bin)
