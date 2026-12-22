@@ -73,7 +73,8 @@ test_that("ci_tol works for review fits and wins over the threshold of that name
   # s2 lies .02 below its interval, whose width fits its SE (.18 / 3.92 = .046)
   s <- branch_samples(c(.30, .30, .30, .30), ci_lower = c(.20, .32, .20, .20), ci_upper = c(.40, .50, .40, .40))
   fit <- branch_review_fit(s, branch_reviews("R1"), membership = FALSE)
-  ci <- function(...) branch_flags(qtp_check(fit, checks = "integrity", B = 0, ...), "ci_consistency")
+  ci <- function(...) suppressWarnings(branch_flags(qtp_check(fit, checks = "integrity", B = 0, ...), "ci_consistency"),
+                                      classes = "deprecatedWarning")
   expect_identical(ci()$id, "s02 x")
   expect_identical(ci(ci_tol = .01)$id, "s02 x")
   expect_identical(ci()$word, "past cut-off")

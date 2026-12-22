@@ -10,27 +10,31 @@ qtp_sensitivity(fit, ...)
 
 \method{qtp_sensitivity}{default}(fit, ...)
 
-\method{qtp_sensitivity}{qtp_fit}(fit, thresholds = c(0.01, 0.05, 0.1), ...)
+\method{qtp_sensitivity}{qtp_fit}(fit, error_rates = c(0.01, 0.05, 0.1), ..., thresholds)
 }
 \arguments{
 \item{fit}{A \code{qtp_fit}.}
 
 \item{...}{Passed to methods; unused by the \code{qtp_fit} method.}
 
-\item{thresholds}{Symmetric alternative values for \code{alpha = beta}.}
+\item{error_rates}{Symmetric alternative values for \code{alpha = beta}.}
+
+\item{thresholds}{Deprecated name of \code{error_rates}, removed in version
+1.0.0.}
 }
 \value{
-A data frame with columns \code{policy}, \code{alpha}, \code{beta} and the
-columns of \code{\link[=qtp_aggregate]{qtp_aggregate()}}.
+A data frame with columns \code{holdout}, \code{alpha}, \code{beta} and the
+columns of \code{\link[=qtp_aggregate]{qtp_aggregate()}}. The last column, \code{policy}, repeats
+\code{holdout} under its old name and leaves in version 1.0.0.
 }
 \description{
 Recomputes the program summary for each holdout policy (\code{"none"},
 \code{"source"}, \code{"later"}; see \code{\link[=qtp]{qtp()}}) and each pair of Wald error
-probabilities (the fitted pair plus symmetric \code{thresholds}). Each policy
-row equals the summary of \code{qtp(..., holdout = policy)} with the other
-settings of the fit: \code{tau} and the reference forecasts use all rows with
-usable estimates whatever the policy, so a policy changes only which
-rows are scored. Only the HQ columns depend on the thresholds.
+probabilities (the fitted pair plus symmetric \code{error_rates}). Each row
+equals the summary of \code{qtp(..., holdout = )} with the other settings of
+the fit: \code{tau} and the reference forecasts use all rows with usable
+estimates whatever the holdout, so it changes only which rows are
+scored. Only the HQ columns depend on the error rates.
 }
 \details{
 \code{qtp_sensitivity()} is generic. The method for fits returned by \code{\link[=qtp]{qtp()}}
@@ -40,7 +44,7 @@ is described here; for fits returned by \code{\link[=qtp_reviews]{qtp_reviews()}
 \examples{
 set.seed(1)
 fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
-qtp_sensitivity(fit)[c("policy", "alpha", "scored_sources", "skill_crps", "signed_total")]
+qtp_sensitivity(fit)[c("holdout", "alpha", "scored_sources", "skill_crps", "signed_total")]
 }
 \seealso{
 Other program:

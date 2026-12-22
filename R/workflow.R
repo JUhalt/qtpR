@@ -417,24 +417,47 @@ qtp_template <- function(path = NULL, overwrite = FALSE,
   invisible(path)
 }
 
-#' Plot period totals
+#' Plot yearly totals
 #'
-#' Bar chart of yearly totals from [qtp_periods()] or [qtp_trajectory()].
-#' A cross marks a year with rows but no usable score.
+#' Bar chart of the yearly totals of [qtp_trajectory()] or [qtp_periods()].
+#' The axis names the score of a trajectory. A cross marks a year with rows
+#' but no usable score. For the accumulated score, use
+#' `plot(fit, type = "trajectory")`.
 #'
-#' @param periods Output of [qtp_periods()] or [qtp_trajectory()].
+#' `qtp_plot()` is the deprecated name of this plot and leaves the package
+#' in version 1.0.0.
+#'
+#' @param x,periods Output of [qtp_trajectory()] or [qtp_periods()].
+#' @param ... Unused.
 #' @return A ggplot object.
 #' @family trajectories
-#' @examples
-#' if (requireNamespace("ggplot2", quietly = TRUE)) {
-#'   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
-#'   qtp_plot(periods)
-#' }
+#' @examplesIf requireNamespace("ggplot2", quietly = TRUE)
+#' set.seed(1)
+#' fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
+#' plot(qtp_trajectory(fit))
+#' plot(qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5)))
+#' @export
+plot.qtp_trajectory <- function(x, ...) {
+  if (!requireNamespace("ggplot2", quietly = TRUE))
+    stop("Install ggplot2 to plot yearly totals", call. = FALSE)
+  plot_totals(x)
+}
+
+#' @rdname plot.qtp_trajectory
+#' @export
+plot.qtp_periods <- plot.qtp_trajectory
+
+#' @rdname plot.qtp_trajectory
 #' @export
 qtp_plot <- function(periods) {
-  if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 to use qtp_plot()", call. = FALSE)
+  deprecated("qtp_plot() is deprecated; use plot(). qtpR 1.0.0 will not have it")
+  plot.qtp_trajectory(periods)
+}
+
+plot_totals <- function(periods) {
   if (!all(c("year", "total", "scored") %in% names(periods)))
     stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
+  score <- attr(periods, "score")
   counted <- if ("included" %in% names(periods)) periods$included else periods$rows
   known <- periods[!is.na(periods$total), , drop = FALSE]
   unknown <- periods[is.na(periods$total) & counted > 0, , drop = FALSE]
@@ -444,14 +467,18 @@ qtp_plot <- function(periods) {
                       fill = "#246777", width = 0.8) +
     ggplot2::geom_point(data = unknown, ggplot2::aes(x = .data$year, y = 0),
                         shape = 4, size = 3, colour = "#913E24") +
-    ggplot2::labs(x = "Publication year", y = "Sum of scores",
+    ggplot2::labs(x = "Publication year",
+                  y = paste("Sum of", if (is.null(score)) "scores" else score_label(score)),
                   caption = "Cross: year with rows but no usable score. Blank years have no scored rows.") +
     ggplot2::theme_minimal(base_size = 12)
 }
 
-#' Table of period totals
+#' Table of period totals (deprecated)
 #'
-#' Formats [qtp_periods()] or [qtp_trajectory()] output with knitr.
+#' Formats [qtp_periods()] or [qtp_trajectory()] output with
+#' [knitr::kable()]; call that function on the columns you want to show.
+#' `qtp_table()` still works, with a warning, and leaves the package in
+#' version 1.0.0.
 #'
 #' @param periods Output of [qtp_periods()] or [qtp_trajectory()].
 #' @param digits Decimal places.
@@ -460,11 +487,13 @@ qtp_plot <- function(periods) {
 #' @family trajectories
 #' @examples
 #' if (requireNamespace("knitr", quietly = TRUE)) {
+#'   # In place of qtp_table()
 #'   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
-#'   qtp_table(periods)
+#'   knitr::kable(periods[c("year", "scored", "total", "cumulative")], digits = 3)
 #' }
 #' @export
 qtp_table <- function(periods, digits = 3, ...) {
+  deprecated("qtp_table() is deprecated; use knitr::kable(). qtpR 1.0.0 will not have it")
   if (!requireNamespace("knitr", quietly = TRUE)) stop("Install knitr to use qtp_table()", call. = FALSE)
   columns <- c("year", "rows", "scored", "total", "mean_score", "cumulative")
   if (!all(columns %in% names(periods))) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)

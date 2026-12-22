@@ -266,6 +266,9 @@ Scores are computed for every row that has an estimate, an SE and a
 commitment. The program's figures use the rows with \code{included} equal to
 \code{TRUE}, so select those (and a non-missing \code{crps}) before you summarize
 a column yourself.
+
+These names and their meaning stay the same in all versions 1.x. Later
+versions may add columns, so address columns by name.
 }
 
 \examples{

@@ -67,7 +67,7 @@ check_advice <- c(
   hq_dead_zone = "Many Wald decisions are inconclusive: report HQ/TQ as legacy metrics alongside the accuracy scores.",
   hq_tau_decisions = "HQ ignores heterogeneity, and many decisions change once tau is included: do not base conclusions on HQ/TQ.",
   hq_concentration = "A few rows dominate TQ: report the top contributors, and lead with accuracy scores.",
-  hq_bf_tau = "Some Bayes factors favor the commitment although it is further from the estimate than zero: report the tau-aware Bayes factor (given in the message; per row hq_bayes(estimate, sqrt(se^2 + tau^2), delta, delta_se)) instead.",
+  hq_bf_tau = "Some Bayes factors favor the commitment although it is further from the estimate than zero: report the tau-aware Bayes factor (given in the message; per row qtp_hq(estimate, sqrt(se^2 + tau^2), delta, delta_se)$log_bf) instead.",
   hq_se_rounding = "Rows with rounded SEs carry much of HQ: recompute their SEs from N before reporting HQ.")
 
 # Advice that depends on the fit: by check, one entry per variant, chosen by

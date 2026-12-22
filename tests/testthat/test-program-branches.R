@@ -8,27 +8,27 @@ without_packages <- function(f) {
   f
 }
 
-test_that("hq_original() and hq_signed() give HQ without and with the subtraction", {
+test_that("qtp_hq() gives HQ without and with the subtraction", {
   # With delta = .3 and se = .1 the log likelihood ratio is 30 * y - 4.5, here
   # 4.5, 2.7, 0, -2.7 and -4.5.
   y <- c(.30, .24, .15, .06, 0)
   # alpha = beta = .05: the bounds are log(19) = 2.944 and -2.944.
-  expect_equal(hq_original(y, .1, .3), c(4.5, 0, 0, 0, 0))
-  expect_equal(hq_signed(y, .1, .3), c(4.5, 0, 0, 0, -4.5))
+  expect_equal(qtp_hq(y, .1, .3)$hq_positive, c(4.5, 0, 0, 0, 0))
+  expect_equal(qtp_hq(y, .1, .3)$hq_signed, c(4.5, 0, 0, 0, -4.5))
   # alpha = .10, beta = .05: log(.95 / .10) = 2.251 and log(.05 / .90) = -2.890.
-  expect_equal(hq_original(y, .1, .3, alpha = .10, beta = .05), c(4.5, 2.7, 0, 0, 0))
-  expect_equal(hq_signed(y, .1, .3, alpha = .10, beta = .05), c(4.5, 2.7, 0, 0, -4.5))
+  expect_equal(qtp_hq(y, .1, .3, alpha = .10, beta = .05)$hq_positive, c(4.5, 2.7, 0, 0, 0))
+  expect_equal(qtp_hq(y, .1, .3, alpha = .10, beta = .05)$hq_signed, c(4.5, 2.7, 0, 0, -4.5))
   # alpha = .05, beta = .10: log(.90 / .05) = 2.890 and log(.10 / .95) = -2.251.
-  expect_equal(hq_original(y, .1, .3, alpha = .05, beta = .10), c(4.5, 0, 0, 0, 0))
-  expect_equal(hq_signed(y, .1, .3, alpha = .05, beta = .10), c(4.5, 0, 0, -2.7, -4.5))
-  expect_equal(hq_signed(c(NA, .3), .1, .3), c(NA, 4.5))
+  expect_equal(qtp_hq(y, .1, .3, alpha = .05, beta = .10)$hq_positive, c(4.5, 0, 0, 0, 0))
+  expect_equal(qtp_hq(y, .1, .3, alpha = .05, beta = .10)$hq_signed, c(4.5, 0, 0, -2.7, -4.5))
+  expect_equal(qtp_hq(c(NA, .3), .1, .3)$hq_signed, c(NA, 4.5))
 })
 
 test_that("error rates outside (0, 1), or adding up to 1, stop", {
   text <- "alpha and beta must be probabilities strictly between zero and one"
   for (bad in list(0, 1, -.05, NA_real_, c(.05, .10), ".05")) {
     expect_error(qtp_hq(.3, .1, .3, alpha = bad), text, fixed = TRUE)
-    expect_error(hq_signed(.3, .1, .3, beta = bad), text, fixed = TRUE)
+    expect_error(qtp_hq(.3, .1, .3, beta = bad), text, fixed = TRUE)
   }
   expect_error(qtp(small_program(), commitment = "provided", alpha = 5), text, fixed = TRUE)
   expect_error(qtp_hq(.3, .1, .3, alpha = .5, beta = .5), "alpha + beta must be less than one", fixed = TRUE)
@@ -58,7 +58,7 @@ test_that("qtp_accuracy() scores a blank column as missing and checks the levels
   for (column in setdiff(names(blank), "pred_sd")) expect_true(all(is.na(blank[[column]])), label = column)
   text <- "levels must lie strictly between 0 and 1"
   for (bad in list(95, 0, 1, c(.5, NA), numeric(), ".95"))
-    expect_error(qtp_accuracy(.3, .05, .3, levels = bad), text, fixed = TRUE)
+    expect_error(qtp_accuracy(.3, .05, .3, tau = 0, levels = bad), text, fixed = TRUE)
 })
 
 test_that("qtp_tau() stops when the SEs or groups do not match the estimates in number", {

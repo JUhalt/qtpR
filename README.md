@@ -191,10 +191,10 @@ By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird
 L = [y² − (y − δ)²] / (2s²)
 ```
 
-Its Wald bounds are `U = log((1 − β)/α)` and `D = log(β/(1 − α))`, which are ±2.944 at the default `α = β = .05`. `hq_original()` keeps `L ≥ U`, and `hq_signed()` also keeps `L ≤ D`; otherwise the score is zero. `hq_bayes()` is the log Bayes factor of `N(δ, s² + u²)` against `N(0, s²)`:
+Its Wald bounds are `U = log((1 − β)/α)` and `D = log(β/(1 − α))`, which are ±2.944 at the default `α = β = .05`. In the result of `qtp_hq()`, the column `hq_positive` keeps `L ≥ U`, and `hq_signed` also keeps `L ≤ D`; otherwise the score is zero. The column `log_bf` is the log Bayes factor of `N(δ, s² + u²)` against `N(0, s²)`:
 
 ```r
-hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)   # 3.903426
+qtp_hq(estimate = .30, se = .10, delta = .20, delta_se = .10)$log_bf   # 3.903426
 ```
 
 A wide `u` lets the Bayes factor favor `δ` even when `y` is closer to zero than to `δ`; such rows are flagged in `bf_misleading`.
@@ -202,7 +202,7 @@ A wide `u` lets the Bayes factor favor `δ` even when `y` is closer to zero than
 How this follows Witte (2025):
 
 - `L` is the natural log of his likelihood ratio. Witte and Zenker (2017) print decimal logs, which equal `L / 2.303`. Witte writes the hypotheses for *d*, and on another scale, such as Fisher's z, the values differ.
-- `hq_original()` is his HQ on the natural-log scale: `L` once the likelihood ratio passes the criterion, otherwise zero. `hq_signed()` adds his rule that a refuted hypothesis is subtracted. qtpR applies it to each observation, subtracting the observed log inverse ratio once that passes (1 − α)/β. Subtracting the criterion itself is another reading.
+- The column `hq_positive` is his HQ on the natural-log scale: `L` once the likelihood ratio passes the criterion, otherwise zero. `hq_signed` adds his rule that a refuted hypothesis is subtracted. qtpR applies it to each observation, subtracting the observed log inverse ratio once that passes (1 − α)/β. Subtracting the criterion itself is another reading.
 - The paper prints the aggregate over studies as HQ* = log Σ LR, but it justifies it by noting that likelihood ratios multiply and add only as logs. qtpR follows the justification and sums log ratios. It applies the criterion to each observation before summing. Witte and Zenker (2017) apply it to the accumulated evidence.
 - The headline TQ in `summary()` sums `s²`-scaled scores, as the original analysis scripts did. The scaling is not in Witte (2025). It removes each study's precision from the size of its score, though precision still decides whether the score passes the criterion, whereas his likelihood ratio grows with precision. Witte's TQ, as qtpR reads the paper, is the unscaled sum: the last `cumulative` value of `qtp_trajectory(fit, "hq_signed")` (not available when `evidence = "bayes"`). On the TPB rows it is 123,276, against 17.36 scaled, because a few very precise rows dominate it. The Bayes factor is also an addition of those scripts, and its scaled sum is a descriptive index, not a Bayes factor.
 - Witte asks for α = β, which is the default.
