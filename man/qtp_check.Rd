@@ -146,7 +146,7 @@ because the data contradict themselves.\tabular{lll}{
    \code{cluster_df} \tab serious \tab Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) \cr
    \code{effect_type} \tab serious, warning \tab Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) \cr
    \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
-   \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow}, \code{ref_coverage_wide} \tab warning \tab Simulation: with a known tau, false warnings stay below .025 per direction (\code{studies/sim3-defaults}); with an estimated tau, \code{ref_coverage_narrow} can warn more often (see the limits below) \cr
+   \code{coverage_narrow}, \code{coverage_wide}, \code{ref_coverage_narrow}, \code{ref_coverage_wide} \tab warning \tab Simulation: with a known tau, false warnings stay below .025 per direction (\code{studies/sim3-defaults}); with an estimated tau, \code{ref_coverage_narrow} can warn more often, mostly because that tau is too small (see the limits below) \cr
    \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
    \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most .032 of sound programs (\code{studies/sim8-check-severity}; see "The dependence and calibration rules and their evidence") \cr
    \code{pit_commitment} \tab warning \tab Simulation: chance gives a warning in at most .030 of sound programs (the same study) \cr
@@ -155,12 +155,13 @@ because the data contradict themselves.\tabular{lll}{
 
 \code{icc_z} and \code{pit_commitment} can warn only where they were tested:
 \code{qtp()} fits with the default tau of each relation (\code{tau = "relation"},
-DerSimonian-Laird). For other fits, \code{qtp_reviews()} included, they give at
-most a note.
+DerSimonian-Laird). For other fits, \code{qtp_reviews()} included, and with a
+higher \code{icc_p} or \code{pit_warning} than the default, they give at most a note.
 
 Every other check gives \strong{at most a note}. Its cut-off is a convention or
-a judgment that nobody has tested for this use, so we do not know how
-often it is passed by chance. When a figure is past such a cut-off, the
+a judgment. Nobody has tested it for this use, or a test showed that it
+does not deserve a warning, so chance alone may often pass it (five such
+checks are named below). When a figure is past such a cut-off, the
 finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
 untested cut-off". Read these notes first: some point to real errors, such
 as a block of values copied from one relation to another. The cut-offs are
@@ -652,10 +653,13 @@ The two TPB layouts themselves (12 tested groups) are not blind.
 depend on the estimate. A later simulation of \code{qtp()} fits with the
 default tau (\code{studies/sim8-check-severity}) gives the share of sound
 programs with a warning: \code{ref_coverage_narrow} warned in .088 of
-programs with the TPB layout (Monte Carlo SE .013), more often than it
-should. With uneven SEs, \code{coverage_narrow} warned in .060 and
-\code{ref_coverage_narrow} in .050. In every other layout, each of the four
-checks warned in at most .02.
+programs with the TPB layout (Monte Carlo SE .013). The data were sound
+there, but the estimated tau was not: in 42 of these 44 programs the
+reference's 95\% intervals of that relation really covered less than
+.90, and with the true tau none of them had the warning. So take it as
+a sign that tau is too small. With uneven SEs, \code{coverage_narrow} warned
+in .060 and \code{ref_coverage_narrow} in .050. In every other layout, each
+of the four checks warned in at most .02.
 Groups are independent in the computation (Holm's bound does not need
 it); groups of a \code{qtp_reviews()} fit that share studies are not. Each
 of the four coverage checks is its own family, so the probability of

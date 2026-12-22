@@ -43,7 +43,7 @@ Two of these are judgment calls:
 | `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
 | `tau_influential_row` | stays a note | .994; 1.000 | .846 |
 
-**`ref_coverage_narrow` keeps its warning on thinner ground than the table above says.** With an estimated tau it warned in .088 (SE .013) of sound programs in the TPB layout. Its support comes from simulations with a known tau.
+**`ref_coverage_narrow` keeps its warning on thinner ground than the table above says.** With an estimated tau it warned in .088 (SE .013) of sound programs in the TPB layout. Its support comes from simulations with a known tau. But most of these warnings were right about the fit: in 42 of the 44 programs tau was estimated so small that the reference's 95% intervals really covered less than .90.
 
 ## Checks that change to a note
 

@@ -35,7 +35,7 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: with a known tau, false warnings stay below .025 per direction (`studies/sim3-defaults`); with an estimated tau, `ref_coverage_narrow` can warn more often (see the limits below) |
+#' | `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | warning | Simulation: with a known tau, false warnings stay below .025 per direction (`studies/sim3-defaults`); with an estimated tau, `ref_coverage_narrow` can warn more often, mostly because that tau is too small (see the limits below) |
 #' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
 #' | `icc_z` | warning | Simulation: chance gives a warning in at most .032 of sound programs (`studies/sim8-check-severity`; see "The dependence and calibration rules and their evidence") |
 #' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs (the same study) |
@@ -504,10 +504,13 @@
 #'   depend on the estimate. A later simulation of `qtp()` fits with the
 #'   default tau (`studies/sim8-check-severity`) gives the share of sound
 #'   programs with a warning: `ref_coverage_narrow` warned in .088 of
-#'   programs with the TPB layout (Monte Carlo SE .013), more often than it
-#'   should. With uneven SEs, `coverage_narrow` warned in .060 and
-#'   `ref_coverage_narrow` in .050. In every other layout, each of the four
-#'   checks warned in at most .02.
+#'   programs with the TPB layout (Monte Carlo SE .013). The data were sound
+#'   there, but the estimated tau was not: in 42 of these 44 programs the
+#'   reference's 95% intervals of that relation really covered less than
+#'   .90, and with the true tau none of them had the warning. So take it as
+#'   a sign that tau is too small. With uneven SEs, `coverage_narrow` warned
+#'   in .060 and `ref_coverage_narrow` in .050. In every other layout, each
+#'   of the four checks warned in at most .02.
 #'   Groups are independent in the computation (Holm's bound does not need
 #'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
 #'   of the four coverage checks is its own family, so the probability of
