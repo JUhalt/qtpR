@@ -335,11 +335,15 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
     out$from_shared <- sum(x[in_a & in_b]) / length(x)
     out$from_a_only <- sum(x[in_a & !in_b]) / length(x)
     out$from_b_only <- sum(x[!in_a & in_b]) / length(x)
+    # Rounding error (2.2e-16 times up to 4,500 operations) is relative to the
+    # CRPS behind the skills, which has the units of the estimates; 1 for logs.
+    rounding <- 1e-12 * max(if (score == "skill_crps") d$ref_crps[cand][k] else 1,
+                            abs(skill[[a]][k]), abs(skill[[b]][k]))
     if (g < 2L) {
       out$note <- "fewer than two clusters"
-    } else if (out$se < 1e-12 * max(1, abs(out$difference))) {
+    } else if (out$se <= rounding) {
       out$se <- 0
-      out$note <- if (all(abs(x - mean(x)) < 1e-12)) "identical differences on every observation" else
+      out$note <- if (all(abs(x - mean(x)) <= rounding)) "identical differences on every observation" else
         "zero clustered SE"
     } else {
       out$df <- g - 1
