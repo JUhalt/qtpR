@@ -276,10 +276,12 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 between relations (between groups in a \code{qtp_reviews()} fit) are taken
 out: a warning when p < \code{icc_p}. The design effect of z describes how
 much the dependence matters; above \code{deff_note} it is a note when the F
-test does not warn. When the rows are too few for the F test, the
-message says so. Skipped when a source has several scored rows but each
-relation has only one: dependence within sources then cannot be told
-apart from differences between relations.
+test does not warn. It is too low when most sources report in one
+relation only. An observation stacked for several theory versions
+counts once in the F test. Skipped when a source has several scored
+rows but each relation has only one, or only rows from one source:
+dependence within sources then cannot be told apart from differences
+between relations.
 \item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
 Skipped in the same case.
 \item \code{cluster_df}: smallest Satterthwaite df of the skill means: serious
@@ -502,6 +504,9 @@ with a warning:\tabular{lllll}{
 }
 
 \itemize{
+\item The simulation used \code{B = 1000}, and one violation of one size in each
+program. When a founding study itself is off, tau grows and hides part
+of the miss, so \code{pit_commitment} will find less.
 \item The violation for \code{icc_z}: the total errors of two rows from one
 source correlate .3.
 \item The violation for \code{pit_commitment}: every commitment is too optimistic
@@ -518,9 +523,11 @@ below .05 in up to .063.
 \item Five other checks were tested and stay notes. \code{tails},
 \code{tau_dl_outside_ci}, \code{tau_estimator_ratio} and \code{tau_influential_row}
 were past their cut-offs in .329, .840, .734 and .994 of sound programs
-with the TPB layout, so such a finding describes the data and is no
-sign of an error. \code{pit_reference} found heavy tails in .002 of
-programs.
+with the TPB layout. On such a sheet, this finding describes the data
+and says little about an error. In other designs chance passes the
+cut-offs less often: that of \code{tau_dl_outside_ci} in none of 500
+programs in 16 of the 18 designs. \code{pit_reference} found heavy tails in
+none of 500 programs.
 }
 }
 

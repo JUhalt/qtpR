@@ -388,10 +388,18 @@ test_that("the F test of icc_z is that of two nested linear models", {
   # Rows without a value are left out, and the unit of z does not matter
   d$z[3] <- NA
   expect_equal(chk_cluster_f(d$z * 1e-8, d$s, d$g), chk_cluster_f(d$z[-3], d$s[-3], d$g[-3]))
+  # Sources in one relation each, one of them alone in its relation
+  n <- data.frame(g = rep(c("a", "b", "c"), c(6, 6, 3)), s = rep(1:5, each = 3), z = stats::rnorm(15))
+  a <- stats::anova(stats::lm(z ~ g, n), stats::lm(z ~ g + factor(s), n))
+  expect_equal(unname(chk_cluster_f(n$z, n$s, n$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
   # A source that is the relation cannot be told apart from it, and two rows
   # per source and relation are needed for the error
-  expect_identical(chk_cluster_f(c(1, 2, 3, 5), c(1, 1, 2, 2), c("a", "a", "b", "b"))[["p"]], NA_real_)
-  expect_identical(chk_cluster_f(c(1, 2, 4), 1:3, c("a", "a", "a"))[["p"]], NA_real_)
+  expect_identical(chk_cluster_f(c(1, 2, 3, 5), c(1, 1, 2, 2), c("a", "a", "b", "b"))[c("df1", "p")],
+                   c(df1 = 0, p = NA))
+  expect_identical(chk_cluster_f(c(1, 2, 4), 1:3, c("a", "a", "a"))[c("df2", "p")], c(df2 = 0, p = NA))
+  # Rows of a source that are exact copies leave no error
+  expect_identical(chk_cluster_f(rep(c(.1, .3, .7), each = 2), rep(1:3, each = 2), rep("a", 6))[c("f", "p")],
+                   c(f = Inf, p = 0))
 })
 
 test_that("icc_z warns by the F test, and only for the fits it was tested for", {
@@ -409,11 +417,43 @@ test_that("icc_z warns by the F test, and only for the fits it was tested for", 
   # Past the threshold no longer: what is left is the design effect's note
   expect_identical(word(branch_fit(d), thresholds = list(icc_p = 1e-12)), "note")
   expect_error(word(branch_fit(d), thresholds = list(icc_p = 1)), "probability below 1")
-  # Too few rows for the F test
-  one <- branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"),
-                     relation = c("p", "p", "q", "q"))
-  f <- branch_flags(qtp_check(branch_fit(one), checks = "dependence", B = 0), "icc_z")
+  flag <- function(d, ...) branch_flags(qtp_check(branch_fit(d, ...), checks = "dependence", B = 0), "icc_z")
+  # Each relation has the rows of one source: nothing can be tested
+  f <- flag(branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"), relation = c("p", "p", "q", "q")))
+  expect_identical(f$word, "skipped")
+  expect_match(f$message, "^Within each relation, the scored rows come from one source")
+  # Prequential fits and review fits were not tested
+  expect_identical(flag(rbind(d, transform(d, year = year + 20)), tau = "prequential")$word, "past cut-off")
+  s <- branch_samples(y, paper_id = rep(LETTERS[1:4], each = 3), year = rep(2001:2003, 4))
+  rv <- data.frame(review_id = "R", relation = "x", year = 2000, estimate = .3, se = .02)
+  f <- branch_flags(qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)), checks = "dependence", B = 0), "icc_z")
+  expect_identical(f$word, "past cut-off")
+})
+
+test_that("icc_z counts an observation once when theory versions are stacked", {
+  # Independent rows, one per source: the copies of a row are no dependence
+  y <- c(.35, .22, .41, .28, .33, .19, .38, .30, .26, .44)
+  two <- function(d) rbind(cbind(d, theory_version = "v1"), cbind(transform(d, delta = .4), theory_version = "v2"))
+  f <- branch_flags(qtp_check(branch_fit(two(branch_data(y))), checks = "dependence", B = 0), "icc_z")
   expect_false(f$word %in% c("warning", "past cut-off"))
+  # Two rows per source: the same F test as without the second version
+  d <- branch_data(y, source_id = rep(LETTERS[1:5], 2))
+  f1 <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
+  f2 <- branch_flags(qtp_check(branch_fit(two(d)), checks = "dependence", B = 0), "icc_z")
+  expect_equal(f2$value, f1$value)
+  expect_match(f2$message, "each observation counted once (10 scored rows repeat one for another theory version)", fixed = TRUE)
+})
+
+test_that("icc_z does not call rows independent when it warns", {
+  # Two sources in each relation, no source in two: the design effect is 1
+  y <- c(.10, .12, .50, .52, .10, .12, .50, .52) + rep(c(0, .01), 4)
+  d <- branch_data(y, source_id = rep(c("A", "B", "C", "D"), each = 2), relation = rep(c("p", "q"), each = 4))
+  z <- qtp_check(branch_fit(d), checks = "dependence", B = 0)
+  f <- branch_flags(z, "icc_z")
+  expect_identical(f$word, "warning")
+  low <- z$dependence$deff[z$dependence$score == "z"] <= 1.25
+  expect_identical(grepl("too low when most sources report in one relation only", f$message), low)
+  expect_identical(grepl("carry the information of about", f$message), !low)
 })
 
 test_that("pit_commitment compares twice the median p with its threshold", {
@@ -432,10 +472,18 @@ test_that("pit_commitment compares twice the median p with its threshold", {
   # Another fit gets a note
   other <- qtp_check(branch_fit(branch_data(y), tau = .05), checks = "calibration", B = 20, seed = 1)
   expect_identical(branch_flags(other, "pit_commitment")$word, "past cut-off")
-  # The reference gets one in any fit: estimates that swing around their mean
-  far <- branch_data(.3 + .25 * rep(c(-1, 1), 10), se = .02)
-  chk <- qtp_check(branch_fit(far, tau = 0), checks = "calibration", B = 20, seed = 1)
-  expect_identical(branch_flags(chk, "pit_reference")$word, "past cut-off")
+  s <- branch_samples(y + .3, year = 2001:2010)
+  rv <- data.frame(review_id = "R", relation = "x", year = 2000, estimate = .3, se = .02)
+  other <- qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)), checks = "calibration", B = 20, seed = 1)
+  expect_identical(branch_flags(other, "pit_commitment")$word, "past cut-off")
+  # The reference gets one in any fit, also in one where the commitment warns
+  far <- branch_fit(branch_data(c(rep(.1, 3), rep(.6, 17)), se = .02))
+  chk <- qtp_check(far, checks = "calibration", B = 20, seed = 1)
+  f <- branch_flags(chk, "pit_reference")
+  expect_lt(f$value, .025)
+  expect_identical(f$word, "past cut-off")
+  # The interpretation goes by the same rule
+  expect_identical(branch_flags(chk, "pit_interpretation")$threshold, "twice the median p >= 0.05")
 })
 
 test_that("sources with several rows but one row per relation leave dependence open", {

@@ -147,10 +147,10 @@
         [PASS] tau_estimator_ratio, tau_fallback
       
       3. Independence and dependence: WARN
-        [WARN] Relation-adjusted ICC of z within one source = 0.33, design effect
+        [WARN] F test of sources after relations: F(50, 256) = 3.97, p < 1e-6.
+               Relation-adjusted ICC of z within one source = 0.33, design effect
                5.54: the 341 scored rows carry the information of about 62
-               independent rows. F test of sources after relations: F(50, 256) =
-               3.97, p < 1e-6. Mean z, coverage and the PIT tests on all rows treat
+               independent rows. Mean z, coverage and the PIT tests on all rows treat
                the rows as independent; see the one-row-per-source results below.
                [cluster_p = 2.11e-13; threshold: p >= 0.025; design effect <= 1.25]
                Try: Rows from the same source are correlated: read mean z, coverage
