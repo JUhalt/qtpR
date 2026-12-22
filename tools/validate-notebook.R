@@ -33,10 +33,10 @@ validate_notebook <- function(directory) {
   source(file.path(root,"R","qtp.R"),local=TRUE)
   source(file.path(root,"R","program.R"),local=TRUE)
   with(x, {
-    stopifnot(isTRUE(all.equal(hq_original(effect_size,se,delta_theory),HQ_freq_original,tolerance=1e-10)),
+    stopifnot(isTRUE(all.equal(qtp_hq(effect_size,se,delta_theory)$hq_positive,HQ_freq_original,tolerance=1e-10)),
               isTRUE(all.equal(qtp_hq(effect_size,se,delta_theory)$hq_signed,HQ_freq_extended,tolerance=1e-10)),
               isTRUE(all.equal(qtp_hq(effect_size,se,delta_theory,delta_se)$log_bf,HQ_bayes,tolerance=1e-10)))
   })
-  cat(length(starts),"R chunks executed; four tables and three package HQ functions agree.\n")
+  cat(length(starts),"R chunks executed; four tables and three HQ scores of the package agree.\n")
 }
 validate_notebook(commandArgs(trailingOnly=TRUE)[1L])

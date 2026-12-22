@@ -15,7 +15,8 @@ qtp_sensitivity(fit, ...)
 \arguments{
 \item{fit}{A \code{qtp_fit}.}
 
-\item{...}{Passed to methods; unused by the \code{qtp_fit} method.}
+\item{...}{Passed to methods; the \code{qtp_fit} method takes nothing else and
+stops.}
 
 \item{error_rates}{Symmetric alternative values for \code{alpha = beta}.}
 

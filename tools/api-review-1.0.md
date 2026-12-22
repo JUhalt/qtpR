@@ -93,7 +93,7 @@ No simulation is needed, because the size of the error follows from the model. L
 **Problem.** A user can set them, gets no message, and may think that a check was made stricter or looser. Seen on the TPB fit:
 * `sens_*`: 0 and 100 give the same result as the defaults. No code reads them.
 * `dev_serious`: 0, 2.01 and 100 give the same result. The code first skips every value up to `dev_warning` (line 2416), and both levels then give the same note.
-* `pit_serious` and `flip_serious`: no effect while they are stricter than their `_warning` partner. If they are set looser than it, they do turn "ok" into a note, which the help does not say.
+* `pit_serious`: no effect while it is stricter than `pit_warning`. If it is looser, it does turn "ok" into a note, which the help does not say. (Corrected 2026-12-22: `flip_serious` was named here too, but `flip_warning` must be passed first.)
 
 **Options.**
 * (a) Keep them.

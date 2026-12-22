@@ -944,14 +944,14 @@ fit_issues <- function(fit, mapped = character()) {
 #' qtp_hq(estimate = .30, se = .10, delta = .20, delta_se = .10)$log_bf
 #' @export
 hq_original <- function(estimate, se, delta, alpha = .05, beta = .05) {
-  deprecated("hq_original() is deprecated; use qtp_hq()$hq_positive. qtpR 1.0.0 will not have it")
+  deprecated("hq_original() is deprecated; use qtp_hq()$hq_positive and name alpha and beta there. qtpR 1.0.0 will not have it")
   qtp_hq(estimate, se, delta, alpha = alpha, beta = beta)$hq_positive
 }
 
 #' @rdname hq_original
 #' @export
 hq_signed <- function(estimate, se, delta, alpha = .05, beta = .05) {
-  deprecated("hq_signed() is deprecated; use qtp_hq()$hq_signed. qtpR 1.0.0 will not have it")
+  deprecated("hq_signed() is deprecated; use qtp_hq()$hq_signed and name alpha and beta there. qtpR 1.0.0 will not have it")
   qtp_hq(estimate, se, delta, alpha = alpha, beta = beta)$hq_signed
 }
 
@@ -1287,7 +1287,8 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
 #'
 #' @param fit A `qtp_fit`.
 #' @param error_rates Symmetric alternative values for `alpha = beta`.
-#' @param ... Passed to methods; unused by the `qtp_fit` method.
+#' @param ... Passed to methods; the `qtp_fit` method takes nothing else and
+#'   stops.
 #' @param thresholds Deprecated name of `error_rates`, removed in version
 #'   1.0.0.
 #' @return A data frame with columns `holdout`, `alpha`, `beta` and the
@@ -1309,6 +1310,8 @@ qtp_sensitivity.default <- function(fit, ...) check_fit(fit)
 #' @export
 qtp_sensitivity.qtp_fit <- function(fit, error_rates = c(.01, .05, .10), ..., thresholds) {
   check_fit(fit)
+  if (...length())
+    stop("qtp_sensitivity() has no other settings than error_rates; write its name in full", call. = FALSE)
   d <- fit$rows
   if (!missing(thresholds)) {
     if (!missing(error_rates)) stop("thresholds is the old name of error_rates: give error_rates only", call. = FALSE)

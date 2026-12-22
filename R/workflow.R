@@ -421,14 +421,15 @@ qtp_template <- function(path = NULL, overwrite = FALSE,
 #'
 #' Bar chart of the yearly totals of [qtp_trajectory()] or [qtp_periods()].
 #' The axis names the score of a trajectory. A cross marks a year with rows
-#' but no usable score. For the accumulated score, use
-#' `plot(fit, type = "trajectory")`.
+#' but no usable score. A selection of columns without `year`, `total` and
+#' `scored` is drawn as any data frame. For the accumulated scores of a fit,
+#' see [plot.qtp_fit()].
 #'
 #' `qtp_plot()` is the deprecated name of this plot and leaves the package
 #' in version 1.0.0.
 #'
 #' @param x,periods Output of [qtp_trajectory()] or [qtp_periods()].
-#' @param ... Unused.
+#' @param ... Used only for a selection of columns (see above).
 #' @return A ggplot object.
 #' @family trajectories
 #' @examplesIf requireNamespace("ggplot2", quietly = TRUE)
@@ -438,6 +439,7 @@ qtp_template <- function(path = NULL, overwrite = FALSE,
 #' plot(qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5)))
 #' @export
 plot.qtp_trajectory <- function(x, ...) {
+  if (!is_yearly_totals(x)) return(NextMethod())
   if (!requireNamespace("ggplot2", quietly = TRUE))
     stop("Install ggplot2 to plot yearly totals", call. = FALSE)
   plot_totals(x)
@@ -451,12 +453,13 @@ plot.qtp_periods <- plot.qtp_trajectory
 #' @export
 qtp_plot <- function(periods) {
   deprecated("qtp_plot() is deprecated; use plot(). qtpR 1.0.0 will not have it")
+  if (!is_yearly_totals(periods)) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
   plot.qtp_trajectory(periods)
 }
 
+is_yearly_totals <- function(x) all(c("year", "total", "scored") %in% names(x))
+
 plot_totals <- function(periods) {
-  if (!all(c("year", "total", "scored") %in% names(periods)))
-    stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
   score <- attr(periods, "score")
   counted <- if ("included" %in% names(periods)) periods$included else periods$rows
   known <- periods[!is.na(periods$total), , drop = FALSE]

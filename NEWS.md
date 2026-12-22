@@ -2,7 +2,7 @@
 
 ## Old names and defaults that end
 
-These uses still work and give the same results, with a warning. Version 1.0.0 will not have them.
+These uses still work, with a warning, and give the same results with the two exceptions below. Version 1.0.0 will not have them.
 
 | Old | New |
 |---|---|
@@ -14,6 +14,8 @@ These uses still work and give the same results, with a warning. Version 1.0.0 w
 | `qtp_check(ci_tol = )` | `qtp_check(thresholds = list(ci_tol = ))` |
 | The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They have no effect |
 | `qtp(exclude_founders = )`, deprecated since before 0.1.0 | `holdout =` |
+
+The exceptions: `pit_warning` alone now decides the notes of the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
 
 `?qtp` now promises that the columns of `fit$rows` that it names stay the same in all versions 1.x.
 

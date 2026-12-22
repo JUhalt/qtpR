@@ -15,7 +15,7 @@ qtp_plot(periods)
 \arguments{
 \item{x, periods}{Output of \code{\link[=qtp_trajectory]{qtp_trajectory()}} or \code{\link[=qtp_periods]{qtp_periods()}}.}
 
-\item{...}{Unused.}
+\item{...}{Used only for a selection of columns (see above).}
 }
 \value{
 A ggplot object.
@@ -23,8 +23,9 @@ A ggplot object.
 \description{
 Bar chart of the yearly totals of \code{\link[=qtp_trajectory]{qtp_trajectory()}} or \code{\link[=qtp_periods]{qtp_periods()}}.
 The axis names the score of a trajectory. A cross marks a year with rows
-but no usable score. For the accumulated score, use
-\code{plot(fit, type = "trajectory")}.
+but no usable score. A selection of columns without \code{year}, \code{total} and
+\code{scored} is drawn as any data frame. For the accumulated scores of a fit,
+see \code{\link[=plot.qtp_fit]{plot.qtp_fit()}}.
 }
 \details{
 \code{qtp_plot()} is the deprecated name of this plot and leaves the package

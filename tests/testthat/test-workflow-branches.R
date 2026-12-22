@@ -170,7 +170,11 @@ test_that("period plots and tables check their input and the package they need",
   skip_if_not_installed("knitr")
   expect_error(suppressWarnings(qtp_table(periods[c("year", "rows", "total")])), text)
   skip_if_not_installed("ggplot2")
-  expect_error(plot(periods[c("year", "rows")]), text)
+  expect_error(suppressWarnings(qtp_plot(periods[c("year", "rows")])), text)
+  # A selection of columns is plotted as any data frame.
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  expect_null(plot(periods[c("year", "total")]))
 })
 
 test_that("qtp_fisher_z() keeps a blank column of correlations and stops at other input", {

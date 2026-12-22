@@ -33,6 +33,8 @@ test_that("qtp_sensitivity() takes its old argument and returns its old column",
   expect_deprecated(qtp_sensitivity(fit, thresholds = .01), new, "is now called error_rates")
   expect_identical(new$policy, new$holdout)
   expect_error(qtp_sensitivity(fit, .05, thresholds = .01), "give error_rates only")
+  # A shortened old name no longer matches, so it stops instead of being ignored.
+  expect_error(qtp_sensitivity(fit, threshold = .01), "no other settings than error_rates")
 })
 
 test_that("qtp_plot() and qtp_table() still work", {
@@ -47,7 +49,8 @@ test_that("qtp_plot() and qtp_table() still work", {
 
 test_that("thresholds without an effect and the argument ci_tol give a warning", {
   fit <- suppressWarnings(qtp(small_program(), commitment = "provided", tau = .05))
-  check <- function(...) qtp_check(fit, checks = c("integrity", "influence"), B = 0, ...)
+  check <- function(...) qtp_check(fit, checks = c("integrity", "calibration", "comparability", "heterogeneity",
+                                                      "influence"), B = 0, ...)
   plain <- check()
   for (key in unused_thresholds) {
     old <- stats::setNames(list(4.5), key)
