@@ -12,6 +12,7 @@ Each folder holds one study. The protocols from sim2 on were fixed in a commit b
 | [`sim6-tau-by-size`](sim6-tau-by-size/report/RECORD.md) | Which tau should small relations use when they vary less, or more, than large ones? | None tested is safe as a default (record C-LIMIT). The default stays and its limit is documented |
 | [`sim7-coverage-release`](sim7-coverage-release/report/RECORD.md) | Does the test of the coverage checks (CHA-044 of sim3) hold for the bundled sheet? | Yes, with one more layout in which the check cannot warn. It is a record, not a warrant |
 | [`sim8-check-severity`](sim8-check-severity/report/RECORD.md) | Which checks of `qtp_check()` may give a warning again? | Two of seven, each with a new rule: `pit_commitment` (twice the median p) and `icc_z` (an F test). The other five pass their cut-offs by chance too often or miss what they look for |
+| [`sim9-coverage-uneven`](sim9-coverage-uneven/report/RECORD.md) | With very uneven SEs, how often do the coverage checks warn by chance? | `coverage_narrow` in .066, `ref_coverage_narrow` in .064 of sound programs, when tau is estimated |
 
 ## Which package version a script needs
 
