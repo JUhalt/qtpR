@@ -67,7 +67,9 @@ check could not be run on this fit). Only checks whose rule has been
 tested, or is supported by the literature, can give FAIL or WARN (see
 "Which checks can warn" in \code{\link[=qtp_check]{qtp_check()}}). A figure past the cut-off of
 any other check is a NOTE "past an untested cut-off"; these are printed
-first among the notes and have \code{untested_cutoff = TRUE}. A check's verdict is that of its
+first among the notes and have \code{untested_cutoff = TRUE}. So is a finding
+of a check that can warn where its warning was not tested. Some checks
+have a level that gives an ordinary note. A check's verdict is that of its
 worst finding, and an assumption's verdict is that of its worst check.
 }
 \examples{

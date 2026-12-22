@@ -246,9 +246,10 @@
 #'   `sample_id` or `paper_id` (a paper stands for all its samples), and
 #'   optionally `relation` (blank: every relation of the review), as in
 #'   `qtp_template(type = "membership")`. It is combined with `pooled_in`.
-#'   Without a `pooled_in` column, `NULL` is an error, so that missing
-#'   membership is never mistaken for none: members scored as forecasts of
-#'   themselves would flatter the reviews.
+#'   Without a `pooled_in` column, `NULL` is an error, because members scored
+#'   as forecasts of themselves would flatter the reviews. A `pooled_in`
+#'   column that is blank in every row is read as "no sample was pooled",
+#'   with a warning.
 #' @param commitment `"published"` (default) scores the published estimates;
 #'   `"recomputed"` scores a random-effects pool of each review's members in
 #'   the data. See Commitments.
@@ -711,17 +712,18 @@ review_sheet <- function(data, columns, s) {
 # Validates the reviews sheet, fills cutoff_year, model, kind and corrected,
 # and sorts the rows by relation and date. Column .row keeps the input row.
 # Columns with the name of one that the fit adds are dropped, because the fit
-# computes them. A sheet with all of them is fit$reviews passed back; in any
-# other sheet they are the user's own, and the attribute "not_kept" names them.
+# computes them. A sheet with all of them is fit$reviews passed back (without
+# corrected_supplied if the fit was made before version 0.3.0); in any other
+# sheet they are the user's own, and the attribute "not_kept" names them.
 prepare_reviews <- function(reviews) {
   if (!is.data.frame(reviews) || !nrow(reviews) || anyDuplicated(names(reviews)))
     stop("reviews must be a nonempty data frame with unique column names (see ",
          "qtp_template(type = \"reviews\"))", call. = FALSE)
   rv <- as.data.frame(reviews, stringsAsFactors = FALSE)
   not_kept <- intersect(names(rv), review_fit_columns)
-  passed_back <- length(not_kept) == length(review_fit_columns)
+  passed_back <- all(setdiff(review_fit_columns, "corrected_supplied") %in% not_kept)
   filled <- if (passed_back) as.character(rv$cutoff_supplied) %in% "FALSE"
-  unflagged <- passed_back & as.character(rv[["corrected_supplied"]] %||% NA) %in% "FALSE"
+  unflagged <- passed_back & as.character(rv[["corrected_supplied"]] %||% FALSE) %in% "FALSE"
   rv <- rv[setdiff(names(rv), not_kept)]
   absent <- setdiff(c("review_id", "relation", "year"), names(rv))
   if (length(absent))
@@ -834,13 +836,13 @@ check_review_metrics <- function(s, rv) {
     rows <- which(rv$relation == r & !is.na(rv$metric))
     if (length(union(sm, rv$metric[rows])) < 2L) next
     if (length(sm) == 1L) rows <- rows[rv$metric[rows] != sm]
+    alike <- same_metric_advice(c(sm, rv$metric[rows]))
     stop("Relation '", r, "' mixes effect metrics: the samples use ",
          paste(sm, collapse = ", "), " but the reviews use ",
          describe_rows(rv$.row[rows], paste0(rv$review_id[rows], ": ", rv$metric[rows]), "row"),
-         if (length(unique(tolower(c(sm, rv$metric[rows])))) == 1L)
-           ". The labels differ only in upper and lower case: write them alike." else
-             paste0(". Put the reviews on the samples' analysis scale (for correlations, Fisher z; ",
-                    "see qtp_fisher_z())."), call. = FALSE)
+         if (nzchar(alike)) alike else
+           ". Put the reviews on the samples' analysis scale (for correlations, Fisher z; see qtp_fisher_z())",
+         ".", call. = FALSE)
   }
 }
 
@@ -931,7 +933,9 @@ prepare_membership <- function(membership, s, rv, has_pooled_in) {
     labels <- unique(unknown_review$review_id)
     text <- vapply(labels, function(r) {
       x <- unknown_review[unknown_review$review_id == r, , drop = FALSE]
-      near <- if (r %in% rv$review_id) "" else near_match(r, rv$review_id)
+      parts <- trimws(strsplit(r, ",", fixed = TRUE)[[1L]])
+      near <- if (r %in% rv$review_id) "" else if (length(parts) > 1L && all(parts %in% rv$review_id))
+        "separate review IDs with semicolons" else near_match(r, rv$review_id)
       rels <- unique(stats::na.omit(x$relation))
       known <- if (r %in% rv$review_id) paste0(" for relation ", paste(rels, collapse = ", "))
       paste0("'", r, "'", known, " (", list_items(unique(x$origin), 3L),

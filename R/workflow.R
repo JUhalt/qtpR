@@ -452,7 +452,8 @@ plot.qtp_periods <- plot.qtp_trajectory
 #' @rdname plot.qtp_trajectory
 #' @export
 qtp_plot <- function(periods) {
-  deprecated("qtp_plot() is deprecated; use plot(). qtpR 1.0.0 will not have it")
+  deprecated("qtp_plot() is deprecated; use plot() on the result of qtp_trajectory() or ",
+             "qtp_periods(). qtpR 1.0.0 will not have it")
   if (!is_yearly_totals(periods)) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
   plot.qtp_trajectory(periods)
 }

@@ -167,3 +167,21 @@ test_that("the samples, reviews and membership readers check their own columns",
   unlink(path)
 })
 
+
+test_that("the sensitivity table of the README holds the present numbers", {
+  readme <- test_path("..", "..", "README.md")
+  skip_if_not(file.exists(readme), "the README is not part of the installed package")
+  text <- readLines(readme, encoding = "UTF-8")
+  x <- suppressWarnings(qtp_sensitivity(qtp(tpb_data(), commitment = "provided")))
+  x <- x[x$alpha == .05 & x$beta == .05, ]
+  for (h in c("none", "source", "later")) {
+    row <- grep(paste0("^\\| `\"", h, "\"`"), text, value = TRUE)
+    expect_length(row, 1L)
+    cells <- as.numeric(trimws(strsplit(row, "|", fixed = TRUE)[[1L]][3:8]))
+    y <- x[x$holdout == h, ]
+    expect_identical(cells[1:2], as.numeric(c(y$included, y$accuracy_n)), info = h)
+    expect_equal(cells[3:4], round(c(y$signed_total, y$bayes_total), 3), info = h)
+    expect_equal(cells[5], round(y$mean_crps, 3), info = h)
+    expect_equal(cells[6], round(y$coverage_95, 2), info = h)
+  }
+})

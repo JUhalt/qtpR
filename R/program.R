@@ -616,8 +616,12 @@ stacking_hint <- function(d, mapped = character()) {
 #'   `delta_se`, its stated uncertainty; `anchor_id`, the source or sources
 #'   it comes from; `anchor_year`, their year; `anchor_type`, the kind of
 #'   commitment; `anchor_tau_share`, the share of \eqn{\tau^2} added to the
-#'   commitment's variance (1 divided by the number of source IDs it
-#'   names when it is an estimate from these data, otherwise 0).
+#'   commitment's variance: with `commitment = "earliest"`,
+#'   \eqn{\sum w^2 / (\sum w)^2} over the pooled founding estimates with
+#'   weights \eqn{w = 1/se^2}, which is 1 for a single estimate; with
+#'   `"provided"`, 1/k for a commitment that is not theory-derived and names
+#'   k source IDs, at least one of which reports the relation in the data;
+#'   otherwise 0 (see [qtp_founders()]).
 #' * **Status and holdout**: `founder_status` (`"provided"`,
 #'   `"no_commitment"` or `"unknown_anchor"`; with
 #'   `commitment = "earliest"`, `"resolved"`, `"pooled"`, `"tied"` or
@@ -737,14 +741,15 @@ check_metrics <- function(d) {
   none <- rep(NA_character_, nrow(d))
   if (!"metric" %in% names(d)) d$metric <- none
   if (!"se_metric" %in% names(d)) d$se_metric <- none
-  advice <- function(alike) if (alike)
-    ". The labels differ only in upper and lower case: write them alike" else
-      ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())"
+  # `alike`: what same_metric_advice() says about each set of labels
+  advice <- function(alike) if (all(nzchar(alike))) alike[1L] else
+    ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())"
   scales_disagree <- function(rows, effect, shown = effect) {
     error <- d$se_metric[rows]
     stop("Effect and SE scales disagree (metric and se_metric): ",
          describe_rows(rows, paste(shown, "and", error), "row"),
-         advice(all(tolower(effect) == tolower(error))), call. = FALSE)
+         advice(vapply(seq_along(rows), function(i) same_metric_advice(c(effect[i], error[i])), "")),
+         call. = FALSE)
   }
   rows <- which(d$metric != d$se_metric)
   if (length(rows)) scales_disagree(rows, d$metric[rows])
@@ -756,7 +761,7 @@ check_metrics <- function(d) {
     stop("Multiple ", what, " metrics within a relation: '", mixed[1L], "' has ",
          describe_rows(rows, x[rows], "row"),
          if (length(mixed) > 1L) paste0(" (", length(mixed) - 1L, " more relation(s) mix metrics)"),
-         advice(length(unique(tolower(labels[[mixed[1L]]]))) == 1L), call. = FALSE)
+         advice(same_metric_advice(labels[[mixed[1L]]])), call. = FALSE)
   }
   labels <- one_scale(d$metric, "effect")
   # A blank metric is that of the other rows of the relation
@@ -1544,7 +1549,9 @@ score_label <- function(score) {
 #' @param se Sampling standard error of every observation.
 #' @param drift Change in the true effect per year.
 #' @param tau Between-study SD of true effects around the trend.
-#' @return A data frame ready for `qtp(commitment = "provided")`, including the
+#' @return A data frame with the columns that `qtp(commitment = "provided")`
+#'   reads (`source_id`, `relation`, `year`, `estimate`, `se`, `delta`,
+#'   `delta_se`, `anchor_type`, `anchor_id`, `anchor_year`) and the
 #'   generating `truth`.
 #' @family program
 #' @examples

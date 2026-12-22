@@ -15,12 +15,13 @@ Returns the named list of thresholds used by \code{\link[=qtp_check]{qtp_check()
 with some of these names as \code{qtp_check(thresholds = )} to override them.
 Each threshold is listed, with the checks that use it, in the Thresholds
 section of \code{\link[=qtp_check]{qtp_check()}}. The rule of each check is given in that page's
-sections by group (Group 1 to Group 7), and the evidence for the coverage
-and tau rules in its section "The tau and coverage rules and their
-evidence". Most of these values are conventions without a test of how
-often chance passes them, so most checks give at most a note (see "Which
-checks can warn" there). For such a check, changing its threshold changes
-when a note says "past an untested cut-off", never its severity.
+sections by group (Group 1 to Group 7), and the evidence in its sections
+"The dependence and calibration rules and their evidence" and "The tau
+and coverage rules and their evidence". Most of these values are
+conventions without a test of how often chance passes them, so most checks
+give at most a note (see "Which checks can warn" there). For such a check,
+a threshold decides when it gives a note, or when that note says "past an
+untested cut-off"; no threshold makes it a warning.
 }
 \details{
 The list still holds five names without an effect, so that existing code

@@ -1,6 +1,6 @@
 # Which checks of `qtp_check()` can warn
 
-*2026-12-21, issue 45. For the maintainer to review before the change is merged.*
+*2026-12-21, issue 45; in the package since 0.2.0. Updated 2026-12-22 for 0.3.0.*
 
 **The rule** (accepted 2026-12-20 with the 1.0 plan): a check whose cut-off has no support from the literature or from our own simulation reports a note, not a warning or a failure.
 
@@ -31,13 +31,13 @@ Two of these are judgment calls:
 
 ## Tested since: which notes may warn again (2026-12-22)
 
-`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. So the rows of these two checks in the tables below describe the former rules. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. `pit_reference` uses the new PIT rule too but stays a note. So the rows of these three checks in the tables below describe the former rules. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
 
 | Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
 |---|---|---|---|
 | `pit_commitment`, twice the median p below .05 | may warn | .018; .030 | .978 |
 | `icc_z`, F test of source after relation below .025 | may warn | .015; .032 | .998 |
-| `pit_reference` | stays a note | .000; .064 | .002 |
+| `pit_reference`, twice the median p below .05 | stays a note | .000; .040 | .000 |
 | `tails` | stays a note | .329; .808 | .884 |
 | `tau_dl_outside_ci` | stays a note | .840; .968 | .614 |
 | `tau_estimator_ratio` | stays a note | .734; .794 | .048 |

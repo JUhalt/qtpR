@@ -82,6 +82,10 @@ check_advice_variants <- list(
     unknown = "Primary-study overlap is unknown: list each row's primary studies in a primary_studies column (semicolon-separated IDs), or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     partial = "Overlap is only partly known: list the primary studies of every scored row, or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     known_shared = "Sources share primary studies, so their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources and report results both ways."),
+  icc_z = c(
+    not_shown = "The F test does not show that rows of one {cluster} are correlated, but the estimated design effect is high. If in doubt, use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence."),
+  skill_log_tails = c(
+    sign_only = "The direction of log skill is unclear: lead with CRPS skill, and report the mean and the median log skill."),
   effect_type = c(
     unknown = "Some effect types are not known, so it is open whether the commitments and the rows they are scored against are of one type: fill in the types that the message names."),
   tau_dl_outside_ci = c(
@@ -97,6 +101,15 @@ check_advice_variant <- function(key, x) {
   switch(key,
          se_rounding = , pit_reference = scale,
          overlap = x$overlap$state %||% NA_character_,
+         icc_z = {
+           f <- x$flags[x$flags$check == "icc_z", , drop = FALSE]
+           if (any(f$severity == "note" & f$value >= x$settings$thresholds$icc_p, na.rm = TRUE)) "not_shown" else
+             NA_character_
+         },
+         skill_log_tails = {
+           l <- x$influence[x$influence$score == "skill_log", , drop = FALSE][1L, ]
+           if (isTRUE(abs(l$mean - l$median) > l$se_cr2)) NA_character_ else "sign_only"
+         },
          # A table without a mix or a mismatch: the finding is a missing type
          effect_type = if (is.null(x$effect_type) || any(x$effect_type$mixed | x$effect_type$mismatch))
            NA_character_ else "unknown",
@@ -153,7 +166,9 @@ check_advice_for <- function(check, x = NULL) {
 #' tested, or is supported by the literature, can give FAIL or WARN (see
 #' "Which checks can warn" in [qtp_check()]). A figure past the cut-off of
 #' any other check is a NOTE "past an untested cut-off"; these are printed
-#' first among the notes and have `untested_cutoff = TRUE`. A check's verdict is that of its
+#' first among the notes and have `untested_cutoff = TRUE`. So is a finding
+#' of a check that can warn where its warning was not tested. Some checks
+#' have a level that gives an ordinary note. A check's verdict is that of its
 #' worst finding, and an assumption's verdict is that of its worst check.
 #'
 #' @param x,object A `qtp_check` object.

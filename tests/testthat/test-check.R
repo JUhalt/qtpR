@@ -471,8 +471,10 @@ test_that("TPB calibration checks give the specified values", {
   expect_rounds(cc$p_narrow_holm[1], .027, 3)
   expect_equal(cc$p_narrow_holm[1], min(1, 10 * cc$p_narrow[1]), tolerance = 1e-12)
   expect_identical(severity_by_id(chk, "coverage_narrow"), c(Att_to_Int = "note"))
-  expect_match(chk$flags$message[chk$flags$check == "coverage_narrow"],
-               "a note, not a warning, because the Holm-adjusted p is not below 0.025", fixed = TRUE)
+  # The reason is that tau was estimated, and no p would give a warning
+  expect_match(chk$flags$threshold[chk$flags$check == "coverage_narrow"],
+               "at most a note, because tau was estimated", fixed = TRUE)
+  expect_no_match(chk$flags$message[chk$flags$check == "coverage_narrow"], "Holm-adjusted p is not below")
   expect_identical(worst(chk)[c("pit_commitment", "pit_reference", "tails", "coverage_narrow",
                                 "coverage_wide", "ref_coverage_narrow", "ref_coverage_wide", "scale_bounds")],
                    c(pit_commitment = "note", pit_reference = "note", tails = "past cut-off",

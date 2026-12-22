@@ -25,7 +25,9 @@
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
 #'   vector aligned with `estimate`: an estimate from [qtp_tau()] or from
 #'   other evidence, or 0 to state that there is no heterogeneity. Always
-#'   give it. When it is left out, 0 is used with a warning, and qtpR 1.0.0
+#'   give it. With several relations, use
+#'   `qtp_tau(estimate, se, relation)[relation]`; `qtp_tau()` gives `NA` for
+#'   a relation with fewer than two estimates. When `tau` is left out, 0 is used with a warning, and qtpR 1.0.0
 #'   will stop, as [qtp_compare()] does: with any heterogeneity, 0 makes the
 #'   intervals too narrow.
 #' @param levels Central predictive-interval levels whose coverage is
@@ -46,8 +48,9 @@
 qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
                          levels = c(.50, .80, .95)) {
   if (missing(tau))
-    deprecated("tau was not given, so 0 was used, which assumes no heterogeneity. Give an estimate, for ",
-               "example tau = qtp_tau(estimate, se), or state tau = 0. qtpR 1.0.0 will stop here")
+    deprecated("tau was not given, so 0 was used, which assumes no heterogeneity. Give the between-study SD, ",
+               "for example tau = qtp_tau(estimate, se) for two or more estimates of one relation, or ",
+               "state tau = 0. qtpR 1.0.0 will stop here")
   if (is.logical(estimate) && all(is.na(estimate))) estimate <- as.numeric(estimate)
   n <- length(estimate)
   estimate <- as_score_input(estimate, "estimate", n)

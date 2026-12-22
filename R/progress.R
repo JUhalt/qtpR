@@ -893,14 +893,14 @@ progress_draw_samples <- function(l, size) {
 
 # Null draws of a checkpoint: its weights on its members plus an
 # independent residual, so that its variance is its null variance U. A
-# residual variance that is only rounding error takes its random numbers but
-# adds nothing, so that results at a given seed stay as they were.
+# residual variance that is only rounding error takes no random numbers, so
+# that the results at a given seed do not depend on rounding.
 progress_draw_theta <- function(r, y, size) {
   theta <- r$theta
   out <- if (length(r$members) && any(theta$weight != 0))
     drop(crossprod(theta$weight, y[r$members, , drop = FALSE])) else numeric(size)
-  if (isTRUE(theta$resid_var > 0))
-    out <- out + sqrt(progress_resid_var(theta)) * stats::rnorm(size)
+  resid_var <- progress_resid_var(theta)
+  if (isTRUE(resid_var > 0)) out <- out + sqrt(resid_var) * stats::rnorm(size)
   out
 }
 

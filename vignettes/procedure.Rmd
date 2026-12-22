@@ -351,7 +351,7 @@ For each pair of successive reviews, `qtp_progress()` takes the samples that nei
 4. **Did the pooled estimate itself move?** This compares the two estimates and allows for the samples they share.
 
 ```{r progress}
-progress <- qtp_progress(fit, draws = 200, seed = 1)
+progress <- qtp_progress(fit, seed = 1)
 progress
 ```
 
@@ -361,7 +361,7 @@ rel <- progress$relations
 n_stable <- sum(progress$reviews$p_stable_crps < .05, na.rm = TRUE)
 ```
 
-This page uses 200 draws to stay fast, so the smallest possible p-value is 2/201 ≈ .01 and each p-value carries a Monte Carlo SE (printed); use the default `draws = 2000` for a report. What the example shows:
+The p-values come from 2,000 simulated programs, the default, so the smallest possible one is 2/2001 ≈ .001 and each carries a Monte Carlo SE (printed). What the example shows:
 
 - **One review overshot, and the next corrected it.** On the `r pp("KimHunter1993b", "n")` samples that neither could have pooled, Van den Putte (1993) forecast worse than Kim and Hunter (1993) by `r num(-pp("KimHunter1993b", "crps_gain"))` CRPS per sample, far beyond precision (stable-effect p `r pv(pp("KimHunter1993b", "p_stable_crps"))`). Its estimate was `r num(pp("KimHunter1993b", "change"), 2)` higher on the z scale (z = `r num(pp("KimHunter1993b", "change_z"), 2)`, allowing for an overlap correlation of `r num(pp("KimHunter1993b", "overlap_cor"), 2)`). Randall and Wolff (1994) moved back and gained `r num(pp("VanDenPutte1993", "crps_gain"))`.
 - **No net learning about the magnitude.** Pooled over the `r nw(rel$pairs)` pairs, the later review gained `r sgn(rel$crps_gain, 4)` CRPS per sample (SE `r num(rel$crps_gain_se, 4)`), against `r sgn(rel$expected_crps_gain, 4)` expected from precision (stable-effect p `r pv(rel$p_stable_crps)`). Successive reviews did not forecast new samples better than their predecessors.

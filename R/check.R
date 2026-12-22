@@ -41,7 +41,9 @@
 #' | `icc_z` | warning | Simulation: chance gives a warning in at most .032 of sound programs (`studies/sim8-check-severity`; see "The dependence and calibration rules and their evidence") |
 #' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs (the same study) |
 #'
-#' An estimated tau is any tau but a number that you supply.
+#' An estimated tau is any tau but a number that you supply. A number that you
+#' estimated from the same data, for example with [qtp_tau()], counts as
+#' supplied, but no simulation supports a warning about it: read it as a note.
 #'
 #' `icc_z` and `pit_commitment` can warn only where they were tested:
 #' `qtp()` fits with the default tau of each relation (`tau = "relation"`,
@@ -55,7 +57,11 @@
 #' finding has `untested_cutoff = TRUE`, and the printed result says "past an
 #' untested cut-off". Read these notes first: some point to real errors, such
 #' as a block of values copied from one relation to another. The cut-offs are
-#' listed below under each group.
+#' listed below under each group. Some checks have a lower level, or only one
+#' level, that gives an ordinary note (`untested_cutoff = FALSE`); the group
+#' sections say "note" for these and "past the cut-off" for the others. A
+#' check that can warn also gets `untested_cutoff = TRUE` where its warning
+#' was not tested, for example `coverage_narrow` with an estimated tau.
 #'
 #' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
@@ -155,8 +161,10 @@
 #'   out: a warning when p < `icc_p`. The design effect of z describes how
 #'   much the dependence matters; above `deff_note` it is a note when the F
 #'   test does not warn. It is too low when most sources report in one
-#'   relation only. An observation stacked for several theory versions
-#'   counts once in the F test. Skipped when a source has several scored
+#'   relation only. When observations are stacked for several theory
+#'   versions, each version is tested by itself, and the smallest p, times
+#'   the number of versions tested, is compared with `icc_p` (Bonferroni, so
+#'   chance passes it no more often). Skipped when a source has several scored
 #'   rows but each relation has only one, or only rows from one source:
 #'   dependence within sources then cannot be told apart from differences
 #'   between relations.
@@ -344,9 +352,12 @@
 #' `flip_serious`. Giving one of them a value of its own gives a warning.
 #'
 #' With a known tau, and with the shared forecast error in the null (or
-#' every commitment stated as exact), the PIT rule warns for a calibrated
-#' forecaster in at most `pit_warning` of programs, also when rows are
-#' dependent within sources. The all-row tests then reject too often. With
+#' every commitment stated as exact), twice the median p of a calibrated
+#' forecaster falls below `pit_warning` in at most `pit_warning` of
+#' programs, also when rows are dependent within sources. With a tau that
+#' you supply this is still at most a note, because the rule was tested as a
+#' warning for `tau = "relation"` only. The all-row tests reject too often
+#' when rows are dependent. With
 #' `B = 0` the all-row test treats each
 #' forecast as exact, so for commitments with an uncertainty
 #' (`commitment_sd` > 0) it rejects far too often; it then gives at most a
@@ -430,8 +441,9 @@
 #' repository, under `studies/sim3-defaults/` (report sections `CHB-016`
 #' and `CHA-044` in `report/sections/`); every number below comes from
 #' there. A *false warning* is a warning on data that follow the model the
-#' check assumes. The TPB numbers of CHB-016 describe the bundled sheet
-#' (rerun on it on 2026-12-20, `report/RERUN-RULE5.md`). CHA-044 was
+#' check assumes. The TPB numbers of CHB-016 describe the bundled sheet as
+#' it was on 2026-12-20, with 264 scored rows (`report/RERUN-RULE5.md`);
+#' three more rows gained an SE on 2026-12-21, so it now has 267. CHA-044 was
 #' made for an earlier sheet with ten tested groups. It was repeated for the
 #' twelve groups of the bundled sheet, with the same verdict
 #' (`studies/sim7-coverage-release`, 2026-12-22); its numbers below are those
@@ -539,8 +551,11 @@
 #' one integer is first drawn from the current stream (so an earlier
 #' [set.seed()] reproduces the result) and stored in `x$settings$seed`.
 #' With `B = 0`, or without the calibration checks, no random numbers are
-#' used. The draws take a few seconds for large fits; use `B = 0` for
-#' interactive use.
+#' used. The draws take a few seconds for large fits. The exact coverage
+#' tests take longer when the SEs of a relation differ, about half a minute
+#' for a relation of 100 rows, also with `B = 0`. For interactive use, name
+#' only the groups that you need, for example
+#' `checks = c("integrity", "dependence")`.
 #'
 #' @section Study-level fits:
 #' For fits returned by `qtp_reviews()` the clusters are papers, the
@@ -631,7 +646,8 @@
 #'   `scale`, `influence`, `influence_units`, `effect_type`, `founder`,
 #'   `trend`, `labels`, `duplicates`, `ci`, `sign`, `se_rounding`,
 #'   `implied_n` and `hq` (`NULL` when not computed), and `settings`. Use
-#'   `print()`, `summary()` (one row per check) and `as.data.frame()`.
+#'   `print()`, `summary()` (one row per check) and `as.data.frame()`. The
+#'   columns of the tables are not all described on this page and may change.
 #' @references
 #' Anderson, T. W., & Darling, D. A. (1954). A test of goodness of fit.
 #' *Journal of the American Statistical Association, 49*, 765-769.
@@ -737,12 +753,13 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #' with some of these names as `qtp_check(thresholds = )` to override them.
 #' Each threshold is listed, with the checks that use it, in the Thresholds
 #' section of [qtp_check()]. The rule of each check is given in that page's
-#' sections by group (Group 1 to Group 7), and the evidence for the coverage
-#' and tau rules in its section "The tau and coverage rules and their
-#' evidence". Most of these values are conventions without a test of how
-#' often chance passes them, so most checks give at most a note (see "Which
-#' checks can warn" there). For such a check, changing its threshold changes
-#' when a note says "past an untested cut-off", never its severity.
+#' sections by group (Group 1 to Group 7), and the evidence in its sections
+#' "The dependence and calibration rules and their evidence" and "The tau
+#' and coverage rules and their evidence". Most of these values are
+#' conventions without a test of how often chance passes them, so most checks
+#' give at most a note (see "Which checks can warn" there). For such a check,
+#' a threshold decides when it gives a note, or when that note says "past an
+#' untested cut-off"; no threshold makes it a warning.
 #'
 #' The list still holds five names without an effect, so that existing code
 #' runs: `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and
@@ -925,6 +942,23 @@ chk_require <- function(d, columns, what) {
     stop(what, " lacks column(s) ", paste(absent, collapse = ", "), "; refit the model", call. = FALSE)
 }
 
+# The metric that a label names: "r", "fisher_z", or NA for any other.
+metric_kind <- function(metric) {
+  m <- chk_label_key(metric)
+  ifelse(m %in% c("r", "cor", "corr", "correlation", "pearson", "pearsonr", "pearsonsr"), "r",
+         ifelse(m %in% c("z", "zr", "fz", "fisherz", "fishersz", "fisherrtoz"), "fisher_z", NA_character_))
+}
+
+# How to repair labels that name one metric in several ways, or "" when they
+# are different metrics.
+same_metric_advice <- function(labels) {
+  if (length(unique(tolower(labels))) == 1L)
+    return(". The labels differ only in upper and lower case: write them alike")
+  kind <- unique(metric_kind(labels))
+  if (length(kind) == 1L && !is.na(kind)) return(". These are names of the same metric: write them alike")
+  ""
+}
+
 # Resolves the effect scale for scale = "auto". `why` says for the messages
 # what the scale rests on. The names of the metrics are listed in ?qtp_check
 # (argument scale).
@@ -933,9 +967,8 @@ check_scale <- function(scale, rows, scored) {
     return(list(scale = scale, assumed = FALSE, from_metric = FALSE, why = sprintf("scale = '%s'", scale)))
   if ("metric" %in% names(rows) && any(!is.na(blank_to_na(rows$metric)))) {
     metric <- unique(as.vector(stats::na.omit(blank_to_na(rows$metric))))
-    m <- chk_label_key(metric)
-    kind <- if (all(m %in% c("r", "cor", "corr", "correlation", "pearson", "pearsonr", "pearsonsr"))) "r" else
-      if (all(m %in% c("z", "zr", "fz", "fisherz", "fishersz", "fisherrtoz"))) "fisher_z" else "other"
+    kind <- unique(metric_kind(metric))
+    if (length(kind) > 1L || is.na(kind)) kind <- "other"
     return(list(scale = kind, assumed = FALSE, from_metric = TRUE,
                 why = paste("metric", chk_list(paste0("'", metric, "'")))))
   }
@@ -1150,6 +1183,7 @@ check_frame_review <- function(fit, opt) {
        founder_keys = function() check_founder_keys_review(s),
        overlap = function() check_overlap_review(fit), comma_cells = integer(),
        review_types = function(col) check_review_types(effect_rows, col, d, s, fit$reviews),
+       old_fit = is.null(fit$reviews$corrected_supplied),
        effect_rows = effect_rows, published = fit$reviews)
 }
 
@@ -1285,27 +1319,60 @@ chk_leave_out <- function(x, cluster, unit) {
 # differences between groups are taken out? The same as anova() of the two
 # linear models, by cross-products of the cluster dummies centered on the
 # groups. The p-value is NA when no cluster can be separated from the groups
-# (df1 = 0) or when no degrees of freedom are left (df2 = 0).
+# (df1 = 0) or when no degrees of freedom are left (df2 = 0). The model with
+# both factors does not depend on their order, so the factor with fewer levels
+# comes second: its matrix is the smaller one.
 chk_cluster_f <- function(x, cluster, group) {
   ok <- !is.na(x) & !is.na(cluster) & !is.na(group)
   x <- x[ok]
-  N <- unclass(table(as.character(group[ok]), as.character(cluster[ok])))
-  e <- x - stats::ave(x, as.character(group[ok]))
-  rss0 <- sum(e^2)
-  C <- diag(colSums(N), ncol(N)) - crossprod(N / sqrt(rowSums(N)))
-  R <- suppressWarnings(chol(C, pivot = TRUE, tol = 1e-9 * max(1, diag(C))))
-  df1 <- if (max(diag(C)) > 1e-9) attr(R, "rank") else 0L
-  df2 <- length(x) - nrow(N) - df1
+  cluster <- as.character(cluster[ok])
+  group <- as.character(group[ok])
+  n_groups <- length(unique(group))
+  n_clusters <- length(unique(cluster))
+  rss0 <- sum((x - stats::ave(x, group))^2)
+  if (n_clusters <= n_groups) {
+    second <- chk_ss_after(x, cluster, group)
+    df1 <- second[["df"]]
+    within <- rss0 - second[["ss"]]
+  } else {
+    second <- chk_ss_after(x, group, cluster)
+    df1 <- n_clusters + second[["df"]] - n_groups
+    within <- sum((x - stats::ave(x, cluster))^2) - second[["ss"]]
+  }
+  df2 <- length(x) - n_groups - df1
   out <- c(f = NA_real_, df1 = df1, df2 = df2, p = NA_real_)
   if (df1 < 1 || df2 < 1 || !rss0 > 0) return(out)
-  k <- seq_len(df1)
-  b <- rowsum(e, as.character(cluster[ok]))[colnames(N), 1L][attr(R, "pivot")[k]]
-  between <- sum(backsolve(R[k, k, drop = FALSE], b, transpose = TRUE)^2)
-  within <- rss0 - between
   if (within < 1e-10 * rss0) within <- 0                    # rounding error only
+  between <- max(0, rss0 - within)
   out[["f"]] <- between / df1 / (within / df2)
   out[["p"]] <- stats::pf(out[["f"]], df1, df2, lower.tail = FALSE)
   out
+}
+
+# Degrees of freedom and sum of squares of the factor `a` after the factor `b`.
+chk_ss_after <- function(x, a, b) {
+  N <- unclass(table(b, a))
+  C <- diag(colSums(N), ncol(N)) - crossprod(N / sqrt(rowSums(N)))
+  if (max(diag(C)) <= 1e-9) return(c(df = 0, ss = 0))
+  R <- suppressWarnings(chol(C, pivot = TRUE, tol = 1e-9 * max(1, diag(C))))
+  k <- seq_len(attr(R, "rank"))
+  s <- rowsum(x - stats::ave(x, b), a)[colnames(N), 1L][attr(R, "pivot")[k]]
+  c(df = length(k), ss = sum(backsolve(R[k, k, drop = FALSE], s, transpose = TRUE)^2))
+}
+
+# The F test for observations stacked for several theory versions, whose
+# copies are alike by design: one test per version. The smallest p times the
+# number of tests is below a level at most as often as a single p is
+# (Bonferroni), and does not depend on the order of the rows.
+chk_cluster_f_versions <- function(x, cluster, group, version) {
+  each <- lapply(split(seq_along(x), version), function(i) chk_cluster_f(x[i], cluster[i], group[i]))
+  p <- vapply(each, `[[`, 0, "p")
+  df1 <- vapply(each, `[[`, 0, "df1")
+  best <- if (all(is.na(p))) which.max(df1) else which.min(signif(p, 10))
+  test <- each[[best]]
+  tests <- sum(!is.na(p))
+  test[["p"]] <- min(1, test[["p"]] * tests)
+  list(test = test, version = names(each)[best], tests = tests)
 }
 
 tabulate_sum <- function(x, bin, nbins) {
@@ -1709,21 +1776,23 @@ chk_effect_type_map <- function(x) {
 }
 
 # Weighted least squares with Knapp-Hartung-type residual scaling.
+# With the weights as shares of the largest and x taken from its mean, the
+# result is the same in every unit.
 chk_wls <- function(y, x, w) {
-  X <- unname(cbind(1, x))
   k <- length(y)
   # Estimates that agree to 15 significant digits (all that a double holds)
   # have no slope: what is left of their residuals is rounding error.
   if (length(unique(signif(y, 15))) == 1L)
     return(c(intercept = y[1L], slope = 0, se_slope = 0, t = 0, df = k - 2, p = 1))
-  XtW <- t(X * w)
-  A <- solve(XtW %*% X)
-  b <- as.vector(A %*% (XtW %*% y))
-  res <- y - as.vector(X %*% b)
-  s2 <- sum(w * res^2) / (k - 2)
-  se <- unname(sqrt(diag(A) * s2))
-  t <- b[2L] / se[2L]
-  c(intercept = b[1L], slope = b[2L], se_slope = se[2L], t = t, df = k - 2,
+  w <- w / max(w)
+  mx <- sum(w * x) / sum(w)
+  my <- sum(w * y) / sum(w)
+  sxx <- sum(w * (x - mx)^2)
+  slope <- sum(w * (x - mx) * (y - my)) / sxx
+  res <- y - my - slope * (x - mx)
+  se <- sqrt(sum(w * res^2) / (k - 2) / sxx)
+  t <- slope / se
+  c(intercept = my - slope * mx, slope = slope, se_slope = se, t = t, df = k - 2,
     p = 2 * stats::pt(-abs(t), k - 2))
 }
 
@@ -1921,9 +1990,11 @@ check_review_types <- function(rows, col, d, s, reviews) {
     same <- function(t) t$review_id == v$review_id & t$relation == v$relation
     corrected <- if (is.data.frame(reviews) && !is.null(reviews$corrected)) reviews$corrected[same(reviews)] else NA
     # Without an entry the review counts as observed, but that is no evidence of
-    # a mismatch with rows of another type
+    # a mismatch with rows of another type. A fit made before version 0.3.0 does
+    # not say whether there was an entry.
     blank <- as.character(v$anchor_type %||% "published_review") == "published_review" &&
-      isFALSE(reviews$corrected_supplied[same(reviews)]) && length(own) > 0L && !"observed" %in% own
+      isFALSE(corrected) && !isTRUE(reviews$corrected_supplied[same(reviews)]) &&
+      length(own) > 0L && !"observed" %in% own
     comm <- switch(as.character(v$anchor_type %||% "published_review"),
                    recomputed_review = types(d[same(d) & d$status %in% "pooled", ]),
                    published_review = if (isTRUE(corrected)) "corrected" else
@@ -2001,7 +2072,8 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
     t <- sqrt(tau2_estimate(x$estimate, x$se^2, aux))
     w <- 1 / (x$se^2 + t^2)
     tr <- chk_wls(x$estimate, (x$year - 2000) / 10, w)
-    pet <- if (k >= min_k_pet && length(unique(x$se)) > 2L) chk_wls(x$estimate, x$se, w) else
+    # SEs computed from intervals of one width differ by rounding error only
+    pet <- if (k >= min_k_pet && length(unique(signif(x$se, 10))) > 2L) chk_wls(x$estimate, x$se, w) else
       rep(NA_real_, 6L)
     data.frame(relation = x$relation[1L], k = k, years = paste(range(x$year), collapse = "-"),
                tau_aux = t, trend_per_decade = tr[["slope"]], trend_se = tr[["se_slope"]],
@@ -2069,7 +2141,9 @@ check_influence_tables <- function(s, units) {
       # A mean that does not move has a shift of 0, also when its SE is 0
       inf$shift_se <- ifelse(inf$shift == 0 & !is.na(inf$se_without), 0, inf$shift / inf$se_without)
       inf$t_without <- inf$mean_without / inf$se_without
-      flip <- sign(inf$mean_without) != sign(m) & m != 0
+      # A mean that goes to 0, up to rounding error, does not change its sign
+      flip <- sign(inf$mean_without) == -sign(m) & m != 0 &
+        abs(inf$mean_without) > floating_error * max(abs(x))
       # Without the unit, rows of one cluster have no SE: |m/se| decides alone
       inf$flip_strength <- ifelse(flip, pmax(abs(m / se), abs(inf$t_without), na.rm = TRUE), 0)
       j <- if (all(is.na(inf$shift_se))) which.max(abs(inf$shift)) else which.max(abs(inf$shift_se))
@@ -2166,6 +2240,9 @@ check_result_names <- c("flags", "tau", "tau_sensitivity", "dependence", "overla
 check_run <- function(cf, opt) {
   th <- opt$th
   s <- cf$scored
+  # Skill that is only rounding error is 0: the two forecasts are the same
+  s$skill_crps[which(no_skill(s$skill_crps, s$crps))] <- 0
+  s$skill_log[which(no_skill(s$skill_log, pmax(1, abs(s$log_score %||% 1))))] <- 0
   sk <- s[s$.skill, , drop = FALSE]
   rows <- cf$rows
   w <- cf$words
@@ -2314,8 +2391,10 @@ check_run <- function(cf, opt) {
       po <- stats::ppois(sum(sg$outlier) - 1, ex, lower.tail = FALSE)
       flag(A, "outliers", "program", NA, "rstudent_gt_cut", sum(sg$outlier),
            sprintf("Poisson p >= %s", th$outlier_poisson_p), if (po < th$outlier_poisson_p) "note" else "ok",
-           sprintf("%d estimates lie more than %s SD from the rest of their relation (%.1f expected).",
-                   sum(sg$outlier), th$rstudent, ex))
+           sprintf("%d estimates lie more than %s SD from the rest of their relation (%.1f expected)%s.",
+                   sum(sg$outlier), th$rstudent, ex, if (!any(sg$outlier)) "" else
+                     paste0(": ", chk_list(sprintf("%s %s (%s)", sg$source_id, sg$relation,
+                                                   chk_f(sg$estimate, 2))[sg$outlier], 5L))))
     }
     sr <- se_round
     out$se_rounding <- sr
@@ -2478,13 +2557,16 @@ check_run <- function(cf, opt) {
     } else if (is.na(dz$icc) && dz$largest_cluster > 1) {
       skip(A, "icc_z", no_icc(s$.group, "scored row"))
     } else {
-      # An observation stacked for several theory versions counts once: its
-      # copies are alike by design
-      one <- if (cf$class == "qtp_fit" && "theory_version" %in% names(s))
-        !duplicated(paste(s$relation, s$source_id, s$year, s$estimate, s$se, sep = "\r")) else rep(TRUE, nrow(s))
-      by <- if (all(one)) s$.group else paste(s$.group, s$theory_version, sep = "\r")
+      # An observation with a row for each of several theory versions
+      version <- if (cf$class == "qtp_fit" && "theory_version" %in% names(s)) paste(s$theory_version)
+      stacked <- !is.null(version) && {
+        observation <- paste(s$relation, s$source_id, s$year, s$estimate, s$se, sep = "\r")
+        anyDuplicated(observation[!duplicated(paste(observation, version, sep = "\r"))]) > 0L
+      }
+      fv <- if (stacked) chk_cluster_f_versions(s$z, s$.cluster, s$.group, version)
       # No source with two scored rows: nothing to test
-      ft <- if (is.na(dz$icc)) c(p = NA_real_, df1 = NA) else chk_cluster_f(s$z[one], s$.cluster[one], by[one])
+      ft <- if (is.na(dz$icc)) c(p = NA_real_, df1 = NA) else if (stacked) fv$test else
+        chk_cluster_f(s$z, s$.cluster, s$.group)
       word <- if (is.na(dz$icc)) "ok" else if (ft[["p"]] %in% NA) { if (dz$deff > th$deff_note) "note" else "ok" } else
         if (ft[["p"]] < th$icc_p) "warning" else if (dz$deff > th$deff_note) "note" else "ok"
       unit <- if (cf$class == "qtp_fit") "relation" else "group"
@@ -2501,8 +2583,10 @@ check_run <- function(cf, opt) {
                  sprintf("F test of %s after %s: F(%d, %d) %s, p %s%s.", w$clusters, w$groups,
                          as.integer(ft[["df1"]]), as.integer(ft[["df2"]]),
                          if (ft[["f"]] > 1e6) "> 1e6" else sprintf("= %.2f", ft[["f"]]), chk_pf6(ft[["p"]]),
-                         if (all(one)) "" else sprintf(", with each observation counted once (%d %s repeat one for another theory version)",
-                                                       sum(!one), w$rows)),
+                         if (!stacked) "" else if (fv$tests == 1L)
+                           sprintf(" (theory version '%s'; the others could not be tested)", fv$version) else
+                             sprintf(" (theory version '%s': the smallest p of %d versions, multiplied by %d)",
+                                     fv$version, fv$tests, fv$tests)),
                sprintf(" %s-adjusted ICC of z within one %s = %.2f, design effect %.2f",
                        if (cf$class == "qtp_fit") "Relation" else "Group", w$cluster, dz$icc, dz$deff),
                if (word == "warning" && dz$deff <= th$deff_note)
@@ -2678,19 +2762,22 @@ check_run <- function(cf, opt) {
         }
         p <- if (v == "too wide") x$p_wide50[i] else x$p_narrow[i]
         ph <- if (v == "too wide") x$p_wide_holm[i] else x$p_narrow_holm[i]
-        capped <- x$n[i] >= th$cov_warn_n && !(ph < th$cov_p)
+        # Why a finding with enough rows is not a warning
+        why_note <- if (x$n[i] < th$cov_warn_n) "" else if (!supported && ph < th$cov_p)
+          "; a note, not a warning, because tau was estimated, and an estimated tau is often too small in some relation" else
+            if (supported && !(ph < th$cov_p))
+              sprintf("; a note, not a warning, because the Holm-adjusted p is not below %s", th$cov_p) else ""
         flag(A, chk, scope, g, if (v == "too wide") "cov50" else "cov95",
              if (v == "too wide") x$cov50[i] else x$cov95[i],
-             sprintf("%s p >= %s; a warning needs %d or more rows and a Holm-adjusted p < %s (shared forecast error included)",
-                     if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval",
-                     th$cov_p, th$cov_warn_n, th$cov_p),
-             if (x$n[i] >= th$cov_warn_n && !capped) "warning" else "note", tested = supported,
+             sprintf("%s p >= %s (shared forecast error included); %s",
+                     if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval", th$cov_p,
+                     if (supported) sprintf("a warning needs %d or more rows and a Holm-adjusted p < %s",
+                                            th$cov_warn_n, th$cov_p) else "at most a note, because tau was estimated"),
+             if (x$n[i] >= th$cov_warn_n && ph < th$cov_p) "warning" else "note", tested = supported,
              sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f; p %s, Holm-adjusted over %d tested %s %s%s)%s.",
                      g, if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
                      x$cov95[i], chk_pf(p), m_tested, if (m_tested == 1L) w$group else w$groups,
-                     chk_pf(ph), extra,
-                     if (capped) sprintf("; a note, not a warning, because the Holm-adjusted p is not below %s",
-                                         th$cov_p) else ""))
+                     chk_pf(ph), extra, why_note))
       }
       if (!NROW(x))
         flag(A, chk, "program", NA, "groups", 0, "0", "ok",
@@ -2775,13 +2862,14 @@ check_run <- function(cf, opt) {
       }
       if (length(open)) {
         no_flag <- if (is.null(rt)) rep(FALSE, length(open)) else cm$blank[open]
-        why <- ifelse(is.na(cm$commitment_type[open]), ifelse(no_flag, "corrected is blank", "no type"),
+        why <- ifelse(is.na(cm$commitment_type[open]), ifelse(no_flag, if (cf$old_fit) "corrected may be blank" else "corrected is blank", "no type"),
                       ifelse(cm$commitment_type[open] == "mixed", "several types", "type not recognized"))
         flag(A, "effect_type", "program", NA, "commitment_type", length(open), "0", "note",
              sprintf("The effect type of the commitment is not known in %d of %d %s, so it was not compared with the scored rows: %s. %s",
                      length(open), nrow(cm), w$groups, chk_list(paste0(cm$id[open], " (", why, ")")),
                      if (is.null(rt)) "State it in a column delta_effect_type (observed, corrected or partial)." else
                        paste0(if (any(no_flag)) "Where the column corrected of the reviews sheet is blank, enter TRUE or FALSE. ",
+                              if (any(no_flag) && cf$old_fit) "This fit is from a version before 0.3.0 and does not show whether the column was blank, so fit again. ",
                               if (!all(no_flag)) "The reviews sheet states only whether a published estimate is corrected, and a recomputed one needs members of one type; compare the others yourself.")))
       }
       if ((is.null(et) || !any(cm$mismatch) && !any(et$mixed)) && !any(unrec) && !any(blank) && !length(open))
@@ -2973,11 +3061,13 @@ check_run <- function(cf, opt) {
         "No rows with skill_log.")
     } else {
       sl <- sl[1L, ]
-      tails <- sign(sl$mean) != sign(sl$median) || isTRUE(abs(sl$mean - sl$median) > sl$se_cr2)
+      apart <- isTRUE(abs(sl$mean - sl$median) > sl$se_cr2)
+      tails <- apart || sign(sl$mean) != sign(sl$median)
       flag(A, "skill_log_tails", "program", NA, "mean_minus_median", sl$mean - sl$median,
            "same sign and |mean - median| <= 1 SE", if (tails) "note" else "ok",
            sprintf("skill_log: mean %.3f, median %.3f, 10%% trimmed mean %.3f.%s", sl$mean, sl$median,
-                   sl$trimmed10, if (tails) " Its mean is driven by tails; lead with skill_crps." else ""))
+                   sl$trimmed10, if (apart) " Its mean is driven by tails; lead with skill_crps." else if (tails)
+                     " Mean and median do not have the same sign but are within 1 SE of each other, so the direction of log skill is unclear." else ""))
     }
   }
 
@@ -3074,7 +3164,8 @@ check_se_rounding <- function(rows, s, th) {
   u <- rows[!is.na(rows$estimate) & !is.na(rows$se), , drop = FALSE]
   hit <- Reduce(`|`, lapply(c(3.92, 2 * stats::qnorm(.975)), function(m) {
     x <- u$se * m / .01
-    abs(x - round(x)) < 1e-4
+    # An interval of width 0 is none, so small SEs do not count
+    round(x) >= 1 & abs(x - round(x)) < 1e-4
   }))
   rel <- (.01 / 3.92) / u$se
   big <- hit & rel >= th$se_rel_err

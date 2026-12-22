@@ -393,6 +393,10 @@ test_that("the F test of icc_z is that of two nested linear models", {
   n <- data.frame(g = rep(c("a", "b", "c"), c(6, 6, 3)), s = rep(1:5, each = 3), z = stats::rnorm(15))
   a <- stats::anova(stats::lm(z ~ g, n), stats::lm(z ~ g + factor(s), n))
   expect_equal(unname(chk_cluster_f(n$z, n$s, n$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
+  # More relations than sources
+  m <- data.frame(g = rep(1:10, 3), s = rep(c("a", "b", "c"), each = 10), z = stats::rnorm(30))[-c(2, 13), ]
+  a <- stats::anova(stats::lm(z ~ factor(g), m), stats::lm(z ~ factor(g) + s, m))
+  expect_equal(unname(chk_cluster_f(m$z, m$s, m$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
   # A source that is the relation cannot be told apart from it, and two rows
   # per source and relation are needed for the error
   expect_identical(chk_cluster_f(c(1, 2, 3, 5), c(1, 1, 2, 2), c("a", "a", "b", "b"))[c("df1", "p")],
@@ -431,7 +435,7 @@ test_that("icc_z warns by the F test, and only for the fits it was tested for", 
   expect_identical(f$word, "past cut-off")
 })
 
-test_that("icc_z counts an observation once when theory versions are stacked", {
+test_that("icc_z tests each theory version by itself when they are stacked", {
   # Independent rows, one per source: the copies of a row are no dependence
   y <- c(.35, .22, .41, .28, .33, .19, .38, .30, .26, .44)
   two <- function(d) rbind(cbind(d, theory_version = "v1"), cbind(transform(d, delta = .4), theory_version = "v2"))
@@ -441,8 +445,38 @@ test_that("icc_z counts an observation once when theory versions are stacked", {
   d <- branch_data(y, source_id = rep(LETTERS[1:5], 2))
   f1 <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
   f2 <- branch_flags(qtp_check(branch_fit(two(d)), checks = "dependence", B = 0), "icc_z")
-  expect_equal(f2$value, f1$value)
-  expect_match(f2$message, "each observation counted once (10 scored rows repeat one for another theory version)", fixed = TRUE)
+  # Both versions have the p of the one, so the smallest of the two is doubled
+  expect_equal(f2$value, min(1, 2 * f1$value))
+  expect_match(f2$message, "(theory version 'v1': the smallest p of 2 versions, multiplied by 2)", fixed = TRUE)
+  # Versions that share no observation are tested together, as before
+  apart <- cbind(d, theory_version = rep(c("v1", "v2"), each = 5))
+  expect_equal(branch_flags(qtp_check(branch_fit(apart), checks = "dependence", B = 0), "icc_z")$value, f1$value)
+})
+
+test_that("icc_z of stacked theory versions does not depend on the order of the rows", {
+  set.seed(8)
+  d <- data.frame(source_id = rep(paste0("s", 1:12), 3), relation = rep(c("a", "b", "c"), each = 12),
+                  year = 2010, delta_se = .02, anchor_type = "theory_derived")
+  d$se <- round(stats::runif(36, .03, .12), 3)
+  d$estimate <- .3 + rep(stats::rnorm(12, 0, .06), 3) + stats::rnorm(36, 0, .08)
+  v1 <- cbind(d, delta = .3, theory_version = "v1")
+  v2 <- cbind(d, delta = rep(c(.1, .3, .5), each = 12), theory_version = "v2")
+  icc <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
+  one <- icc(rbind(v1, v2))
+  expect_equal(icc(rbind(v2, v1)), one)
+  expect_equal(icc(rbind(v1, v2)[sample(72), ]), one)
+  fit <- branch_fit(rbind(v1, v2))$rows
+  p <- vapply(split(fit, fit$theory_version),
+              function(x) chk_cluster_f(x$z, x$source_id, x$relation)[["p"]], 0)
+  expect_false(isTRUE(all.equal(p[["v1"]], p[["v2"]])))
+  expect_equal(one$value, min(1, 2 * min(p)))
+  expect_match(one$message, paste0("(theory version '", names(which.min(p)), "': the smallest p of 2"), fixed = TRUE)
+  # A version with too few rows gives no p and does not count
+  few <- icc(rbind(v1, v2[1:2, ]))
+  expect_equal(few$value, p[["v1"]])
+  expect_match(few$message, "(theory version 'v1'; the others could not be tested)", fixed = TRUE)
+  none <- chk_cluster_f_versions(c(1, 2, 1, 2), c("a", "b", "a", "b"), rep("r", 4), c("v1", "v1", "v2", "v2"))
+  expect_identical(c(none$test[["p"]], none$tests), c(NA, 0))
 })
 
 test_that("icc_z does not call rows independent when it warns", {

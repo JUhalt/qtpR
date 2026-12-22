@@ -1102,6 +1102,14 @@ test_that("a review without papers and a review of outliers only each get their 
           "samples included were dropped as outliers), so they are left out of reviews"), fixed = TRUE)
 })
 
+test_that("two names of one metric are named as such", {
+  same <- "These are names of the same metric: write them alike\\.$"
+  expect_error(check_sample_metrics(c("Pearson r", "r"), c("x", "x")), same)
+  expect_error(check_review_metrics(data.frame(relation = "x", metric = "Fisher z"),
+                                    data.frame(relation = "x", review_id = "R1", metric = "fisher_z", .row = 1L)), same)
+  expect_identical(metric_kind(c("correlation", "Fisher's z", "d", NA)), c("r", "fisher_z", NA, NA))
+})
+
 test_that("metric labels that differ only by case are named as such", {
   expect_error(check_sample_metrics(c("fisher_z", "Fisher_z"), c("x", "x")),
                "'x' mixes effect metrics: .*The labels differ only in upper and lower case: write them alike\\.$")
@@ -1110,4 +1118,14 @@ test_that("metric labels that differ only by case are named as such", {
   rv <- function(metric) data.frame(relation = "x", review_id = "R1", metric = metric, .row = 1L)
   expect_error(check_review_metrics(s, rv("Z")), "the samples use z but the reviews use .*write them alike\\.$")
   expect_error(check_review_metrics(s, rv("r")), "Put the reviews on the samples' analysis scale")
+})
+
+test_that("review IDs joined by commas get a hint about semicolons", {
+  s <- transform(x_samples()[1:4, ], sample_id = paste0("k", 1:4), pooled_in = c("R1, R2", "R1;R2", NA, NA))
+  r <- rbind(x_review(), transform(x_review(), review_id = "R2"))
+  issue <- grep("have no row in reviews", quiet_fit(s, r)$issues, value = TRUE)
+  expect_match(issue, "'R1, R2' (pooled_in of k1; separate review IDs with semicolons)", fixed = TRUE)
+  # An ID that contains a comma is not split
+  s$pooled_in <- c("R1, R9", "R1", NA, NA)
+  expect_no_match(grep("have no row in reviews", quiet_fit(s, r)$issues, value = TRUE), "semicolons")
 })

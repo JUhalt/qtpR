@@ -305,11 +305,11 @@ check_constant <- function(x, o, g, rel, sid, what, advice) {
 check_sample_metrics <- function(metric, rel) {
   for (r in unique(rel)) {
     rows <- which(rel == r & !is.na(metric))
-    if (length(unique(metric[rows])) > 1L)
-      stop("Relation '", r, "' mixes effect metrics: ", describe_rows(rows, metric[rows], "row"),
-           if (length(unique(tolower(metric[rows]))) == 1L)
-             ". The labels differ only in upper and lower case: write them alike." else
-               paste0(". Put every sample of a relation on one analysis scale (for correlations, ",
-                      "Fisher z; see qtp_fisher_z())."), call. = FALSE)
+    if (length(unique(metric[rows])) < 2L) next
+    alike <- same_metric_advice(metric[rows])
+    stop("Relation '", r, "' mixes effect metrics: ", describe_rows(rows, metric[rows], "row"),
+         if (nzchar(alike)) alike else
+           ". Put every sample of a relation on one analysis scale (for correlations, Fisher z; see qtp_fisher_z())",
+         ".", call. = FALSE)
   }
 }

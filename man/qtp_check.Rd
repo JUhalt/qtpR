@@ -108,7 +108,8 @@ cut-off that has no warrant yet), \code{message}), the tables \code{tau},
 \code{scale}, \code{influence}, \code{influence_units}, \code{effect_type}, \code{founder},
 \code{trend}, \code{labels}, \code{duplicates}, \code{ci}, \code{sign}, \code{se_rounding},
 \code{implied_n} and \code{hq} (\code{NULL} when not computed), and \code{settings}. Use
-\code{print()}, \code{summary()} (one row per check) and \code{as.data.frame()}.
+\code{print()}, \code{summary()} (one row per check) and \code{as.data.frame()}. The
+columns of the tables are not all described on this page and may change.
 }
 \description{
 Runs about 40 diagnostic checks on a fit returned by \code{\link[=qtp]{qtp()}} (or
@@ -154,7 +155,9 @@ because the data contradict themselves.\tabular{lll}{
 }
 
 
-An estimated tau is any tau but a number that you supply.
+An estimated tau is any tau but a number that you supply. A number that you
+estimated from the same data, for example with \code{\link[=qtp_tau]{qtp_tau()}}, counts as
+supplied, but no simulation supports a warning about it: read it as a note.
 
 \code{icc_z} and \code{pit_commitment} can warn only where they were tested:
 \code{qtp()} fits with the default tau of each relation (\code{tau = "relation"},
@@ -168,7 +171,11 @@ checks are named below). When a figure is past such a cut-off, the
 finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
 untested cut-off". Read these notes first: some point to real errors, such
 as a block of values copied from one relation to another. The cut-offs are
-listed below under each group.
+listed below under each group. Some checks have a lower level, or only one
+level, that gives an ordinary note (\code{untested_cutoff = FALSE}); the group
+sections say "note" for these and "past the cut-off" for the others. A
+check that can warn also gets \code{untested_cutoff = TRUE} where its warning
+was not tested, for example \code{coverage_narrow} with an estimated tau.
 }
 
 \section{Group 1, data integrity (\code{"integrity"})}{
@@ -279,8 +286,10 @@ between relations (between groups in a \code{qtp_reviews()} fit) are taken
 out: a warning when p < \code{icc_p}. The design effect of z describes how
 much the dependence matters; above \code{deff_note} it is a note when the F
 test does not warn. It is too low when most sources report in one
-relation only. An observation stacked for several theory versions
-counts once in the F test. Skipped when a source has several scored
+relation only. When observations are stacked for several theory
+versions, each version is tested by itself, and the smallest p, times
+the number of versions tested, is compared with \code{icc_p} (Bonferroni, so
+chance passes it no more often). Skipped when a source has several scored
 rows but each relation has only one, or only rows from one source:
 dependence within sources then cannot be told apart from differences
 between relations.
@@ -485,9 +494,12 @@ Five more names are accepted until version 1.0.0 and have no effect:
 \code{flip_serious}. Giving one of them a value of its own gives a warning.
 
 With a known tau, and with the shared forecast error in the null (or
-every commitment stated as exact), the PIT rule warns for a calibrated
-forecaster in at most \code{pit_warning} of programs, also when rows are
-dependent within sources. The all-row tests then reject too often. With
+every commitment stated as exact), twice the median p of a calibrated
+forecaster falls below \code{pit_warning} in at most \code{pit_warning} of
+programs, also when rows are dependent within sources. With a tau that
+you supply this is still at most a note, because the rule was tested as a
+warning for \code{tau = "relation"} only. The all-row tests reject too often
+when rows are dependent. With
 \code{B = 0} the all-row test treats each
 forecast as exact, so for commitments with an uncertainty
 (\code{commitment_sd} > 0) it rejects far too often; it then gives at most a
@@ -578,8 +590,9 @@ before they ran. The tests and their joint report are in the source
 repository, under \verb{studies/sim3-defaults/} (report sections \code{CHB-016}
 and \code{CHA-044} in \verb{report/sections/}); every number below comes from
 there. A \emph{false warning} is a warning on data that follow the model the
-check assumes. The TPB numbers of CHB-016 describe the bundled sheet
-(rerun on it on 2026-12-20, \code{report/RERUN-RULE5.md}). CHA-044 was
+check assumes. The TPB numbers of CHB-016 describe the bundled sheet as
+it was on 2026-12-20, with 264 scored rows (\code{report/RERUN-RULE5.md});
+three more rows gained an SE on 2026-12-21, so it now has 267. CHA-044 was
 made for an earlier sheet with ten tested groups. It was repeated for the
 twelve groups of the bundled sheet, with the same verdict
 (\code{studies/sim7-coverage-release}, 2026-12-22); its numbers below are those
@@ -691,8 +704,11 @@ caller's random-number state is restored afterwards. With \code{seed = NULL}
 one integer is first drawn from the current stream (so an earlier
 \code{\link[=set.seed]{set.seed()}} reproduces the result) and stored in \code{x$settings$seed}.
 With \code{B = 0}, or without the calibration checks, no random numbers are
-used. The draws take a few seconds for large fits; use \code{B = 0} for
-interactive use.
+used. The draws take a few seconds for large fits. The exact coverage
+tests take longer when the SEs of a relation differ, about half a minute
+for a relation of 100 rows, also with \code{B = 0}. For interactive use, name
+only the groups that you need, for example
+\code{checks = c("integrity", "dependence")}.
 }
 
 \section{Study-level fits}{

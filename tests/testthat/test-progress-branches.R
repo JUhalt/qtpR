@@ -683,3 +683,21 @@ test_that("the print says when two reviews pooled the same samples", {
   expect_match(pair(c(.25, .24)), paste0("SE 0, so no test.*", text))
   expect_false(grepl(text, pair(c(.25, .25)), fixed = TRUE))
 })
+
+test_that("p-values at a seed do not depend on the unit when tau is back-solved", {
+  # The variance that a back-solved tau leaves over is 0 up to rounding error
+  set.seed(3)
+  x <- qtp_simulate_reviews(years = 2000:2016, papers_per_year = 1, review_years = c(2006, 2012), tau = .1)
+  x$reviews$tau <- NA
+  x$samples$se <- round(x$samples$se, 3)
+  x$samples$estimate <- round(x$samples$estimate, 2)
+  x$reviews$se <- round(x$reviews$se, 3)
+  p <- function(u) {
+    s <- transform(x$samples, estimate = estimate * u, se = se * u)
+    r <- transform(x$reviews, estimate = estimate * u, se = se * u)
+    pr <- qtp_progress(suppressWarnings(qtp_reviews(s, r)), draws = 1500, seed = 1)
+    list(pr$reviews$p_stable_crps, pr$pairs$p_stable_crps, pr$relations$p_stable_crps)
+  }
+  one <- p(1)
+  for (u in c(1000, 1e-3, 7)) expect_equal(p(u), one)
+})
