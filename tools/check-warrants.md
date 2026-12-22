@@ -31,7 +31,7 @@ Two of these are judgment calls:
 
 ## Tested since: which notes may warn again (2026-12-22)
 
-`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule. Nothing changes until the maintainer decides.
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. So the rows of these two checks in the tables below describe the former rules.
 
 | Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
 |---|---|---|---|

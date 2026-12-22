@@ -373,8 +373,63 @@ test_that("a design effect between the two levels is an ordinary note", {
   expect_equal(c(z$icc, z$deff, z$n_eff), c(.6, 1.6, 3.75))
   f <- branch_flags(chk, "icc_z")
   expect_identical(f$word, "note")
-  expect_match(f$message, paste("ICC of z = 0.60, design effect 1.60, so the 6 scored rows carry the information",
-                                "of about 4 independent rows"), fixed = TRUE)
+  expect_match(f$message, paste("ICC of z within one source = 0.60, design effect 1.60: the 6 scored rows carry the",
+                                "information of about 4 independent rows"), fixed = TRUE)
+  # F = MSB / MSW = .02 / .005 = 4 with 2 and 3 df
+  expect_match(f$message, "F(2, 3) = 4.00, p 0.142", fixed = TRUE)
+  expect_equal(f$value, stats::pf(4, 2, 3, lower.tail = FALSE))
+})
+
+test_that("the F test of icc_z is that of two nested linear models", {
+  set.seed(3)
+  d <- data.frame(g = sample(letters[1:4], 40, TRUE), s = sample(1:9, 40, TRUE), z = stats::rnorm(40))
+  a <- stats::anova(stats::lm(z ~ g, d), stats::lm(z ~ g + factor(s), d))
+  expect_equal(unname(chk_cluster_f(d$z, d$s, d$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
+  # Rows without a value are left out, and the unit of z does not matter
+  d$z[3] <- NA
+  expect_equal(chk_cluster_f(d$z * 1e-8, d$s, d$g), chk_cluster_f(d$z[-3], d$s[-3], d$g[-3]))
+  # A source that is the relation cannot be told apart from it, and two rows
+  # per source and relation are needed for the error
+  expect_identical(chk_cluster_f(c(1, 2, 3, 5), c(1, 1, 2, 2), c("a", "a", "b", "b"))[["p"]], NA_real_)
+  expect_identical(chk_cluster_f(c(1, 2, 4), 1:3, c("a", "a", "a"))[["p"]], NA_real_)
+})
+
+test_that("icc_z warns by the F test, and only for the fits it was tested for", {
+  # Four sources far apart, three rows each
+  y <- rep(c(.10, .25, .40, .55), each = 3) + c(-.02, 0, .02)
+  d <- branch_data(y, source_id = rep(LETTERS[1:4], each = 3))
+  word <- function(fit, ...) branch_flags(qtp_check(fit, checks = "dependence", B = 0, ...), "icc_z")$word
+  expect_identical(word(branch_fit(d)), "warning")
+  expect_identical(word(branch_fit(d, tau = .05)), "past cut-off")
+  other <- branch_fit(d)
+  other$tau_method <- "PM"
+  expect_identical(word(other), "past cut-off")
+  # Past the threshold no longer: what is left is the design effect's note
+  expect_identical(word(branch_fit(d), thresholds = list(icc_p = 1e-12)), "note")
+  expect_error(word(branch_fit(d), thresholds = list(icc_p = 1)), "probability below 1")
+  # Too few rows for the F test
+  one <- branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"),
+                     relation = c("p", "p", "q", "q"))
+  f <- branch_flags(qtp_check(branch_fit(one), checks = "dependence", B = 0), "icc_z")
+  expect_false(f$word %in% c("warning", "past cut-off"))
+})
+
+test_that("pit_commitment compares twice the median p with its threshold", {
+  y <- c(.35, .33, .40, .30, .38, .46, .27, .42, .34, .49)
+  fit <- branch_fit(branch_data(y))
+  at <- function(x) branch_flags(qtp_check(fit, checks = "calibration", B = 20, seed = 1,
+                                           thresholds = list(pit_warning = x)), "pit_commitment")
+  p <- at(.05)$value
+  expect_lt(p, .4)
+  expect_identical(at(2 * p + 1e-6)$word, "warning")
+  # Between the median and twice the median: the former rule warned here
+  expect_false(at(1.5 * p)$word %in% c("warning", "past cut-off"))
+  # Another fit, and the reference in any fit, get a note
+  words <- function(fit) branch_flags(qtp_check(fit, checks = "calibration", B = 20, seed = 1,
+                                                thresholds = list(pit_warning = .999)),
+                                      c("pit_commitment", "pit_reference"))$word
+  expect_identical(words(fit)[1], "warning")
+  expect_false("warning" %in% c(words(fit)[2], words(branch_fit(branch_data(y), tau = .05))))
 })
 
 test_that("sources with several rows but one row per relation leave dependence open", {
