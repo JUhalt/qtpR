@@ -88,8 +88,8 @@ normal_crps <- function(y, mean, sd) {
 #' @param group Optional grouping vector; one estimate is returned per group.
 #' @return A named numeric vector of \eqn{\tau} estimates (`NA` for groups
 #'   with fewer than two usable observations). Observations with a missing
-#'   estimate or SE are left out. So are those with an SE of 0 or less, with
-#'   a warning.
+#'   estimate or SE are left out. So are those with an SE of 0 or less and
+#'   those with a missing `group`, with a warning.
 #' @references DerSimonian, R., & Laird, N. (1986). Meta-analysis in
 #'   clinical trials. *Controlled Clinical Trials, 7*(3), 177-188.
 #'   \doi{10.1016/0197-2456(86)90046-2}
@@ -106,7 +106,9 @@ qtp_tau <- function(estimate, se, group = NULL) {
     stop("estimate and se must be numeric", call. = FALSE)
   bad <- sum(!is.na(estimate) & !is.na(se) & se <= 0)
   if (bad) warning(bad, " observation(s) with an SE of 0 or less were left out", call. = FALSE)
-  sapply(split(seq_along(estimate), as.character(group)), function(i) {
+  ungrouped <- sum(is.na(group) & !is.na(estimate) & !is.na(se))
+  if (ungrouped) warning(ungrouped, " observation(s) with a missing group were left out", call. = FALSE)
+  vapply(split(seq_along(estimate), as.character(group)), function(i) {
     ok <- i[!is.na(estimate[i]) & !is.na(se[i]) & se[i] > 0]
     if (length(ok) < 2L) return(NA_real_)
     w <- 1 / se[ok]^2
@@ -114,7 +116,7 @@ qtp_tau <- function(estimate, se, group = NULL) {
     q <- sum(w * (estimate[ok] - mu)^2)
     denominator <- sum(w) - sum(w^2) / sum(w)
     sqrt(max(0, (q - (length(ok) - 1)) / denominator))
-  })
+  }, numeric(1))
 }
 
 # Reference forecast: for every row, a random-effects pooled estimate of the
