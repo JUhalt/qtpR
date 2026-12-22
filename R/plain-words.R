@@ -70,6 +70,10 @@ plain_words <- function(x, words, skill = TRUE, digits = 3, caution = NULL) {
         sprintf("%s %s, %s. The %s excludes zero.", lead, than, by, range) else
           sprintf("%s %s, %s, but the uncertainty includes zero (%s): these data do not show which forecasts better.",
                   lead, than, by, range))
+      # studies/skill-interval: right for the scored commitments, too narrow
+      # for commitments of their kind
+      out[length(out)] <- paste(out[length(out)], sprintf(
+        "The CI is about these %s only, not about others of their kind.", words[["forecasts"]]))
     }
     if (isTRUE(x$skill_log * s < 0) && x$skill_sources >= 10L &&
         (beyond(s, x$skill_crps_se) || beyond(x$skill_log, x$skill_log_se)))

@@ -30,6 +30,7 @@
 - `did you mean` suggestions ignored letters outside a-z, so different names in other scripts or with different accents looked alike.
 - `qtp_tau()` returned a list for empty input, and left out observations with a missing group without saying so. It now returns a numeric vector and warns.
 - `qtp_template()` with a folder as its path and `overwrite = TRUE` wrote a file into the folder. `qtp_template()` and `qtp_read()` now ask for the name of one file, and `qtp_read()` recognizes membership sheets.
+- The printed summary now says that the 95% CI of the skill is about the scored commitments only. A calculation (`studies/skill-interval`) shows that it is right for them, and far too narrow for commitments of their kind in general: with the layout of the TPB sheet it misses their average in 50% of programs instead of 5%.
 - Printed summaries showed a small skill as 0.000 in their plain words, and a checkpoint that equals its reference as `skill -0.0000`. Printing part of a decomposition ignored `digits`.
 - Tests now run nearly every line of the package. They found most of the errors above.
 - Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.
