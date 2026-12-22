@@ -39,7 +39,8 @@ reported.}
 \value{
 A data frame with columns \code{pred_sd}, \code{z}, \code{pit} (probability
 integral transform), \code{log_score}, \code{crps}, and one \verb{covered_<level>}
-indicator per level (for example \code{covered_95}).
+indicator per level (for example \code{covered_95}, or \code{covered_97.5} for
+the level .975).
 }
 \description{
 Treats each commitment as a forecast of the next observed effect and

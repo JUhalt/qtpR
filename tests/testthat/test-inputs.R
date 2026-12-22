@@ -131,3 +131,24 @@ test_that("an infinite value does not hide the other values of the printed traje
   shown <- capture.output(print(tr))
   expect_true(any(grepl("0.014", shown, fixed = TRUE)))
 })
+
+test_that("messages name the argument that solves the problem", {
+  d <- data.frame(source_id = c("A", "B"), relation = "x", year = 2000:2001, r = c(.2, .3), se = .1)
+  expect_error(qtp(d, commitment = "earliest"), "effect = \"its name\"", fixed = TRUE)
+  expect_s3_class(suppressWarnings(qtp(d, effect = "r", commitment = "earliest")), "qtp_fit")
+  names(d)[c(1, 4)] <- c("study", "estimate")
+  expect_error(qtp_prepare(d), "source = \"its name\"", fixed = TRUE)
+  expect_error(qtp_aggregate(d), "qtp() or qtp_reviews()", fixed = TRUE)
+})
+
+test_that("a type of sheet given in the wrong place stops", {
+  dir <- tempfile("type")
+  dir.create(dir)
+  old <- setwd(dir)
+  on.exit({ setwd(old); unlink(dir, recursive = TRUE) })
+  expect_error(qtp_template("samples"), "use type = \"samples\"", fixed = TRUE)
+  expect_length(list.files(), 0L)
+  qtp_template("samples.csv", type = "samples")
+  expect_error(qtp_read("samples.csv", "samples"), "use type = \"samples\"", fixed = TRUE)
+  expect_error(qtp_read("samples.csv", "utf8"), "should be one of")
+})

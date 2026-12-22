@@ -99,9 +99,14 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
   if (anyNA(fields) || !all(vapply(fields, is.character, logical(1))))
     stop("Specify one column name for each field", call. = FALSE)
   absent <- fields[!fields %in% names(data)]
-  if (length(absent))
-    stop("Column(s) not found: ", paste0(names(absent), " (looked for '", absent, "')",
-                                         collapse = ", "), call. = FALSE)
+  if (length(absent)) {
+    # the arguments that name the columns `estimate` and `source_id` are
+    # called `effect` and `source`
+    argument <- c(estimate = "effect", source_id = "source")[names(absent)]
+    argument <- ifelse(is.na(argument), names(absent), argument)
+    stop("Column(s) not found: ", paste0(names(absent), " (looked for '", absent, "'; to use another column: ",
+                                         argument, " = \"its name\")", collapse = ", "), call. = FALSE)
+  }
   optional <- c(delta = delta, delta_se = delta_se)
   defaults <- c(delta = "delta", delta_se = "delta_se")
   missing_optional <- !optional %in% names(data) & optional != defaults
@@ -926,7 +931,7 @@ qtp_aggregate <- function(fit, by = "program") {
 }
 
 check_fit <- function(fit) {
-  if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp()", call. = FALSE)
+  if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp() or qtp_reviews()", call. = FALSE)
 }
 
 skill_scores <- c("skill_log", "skill_crps")

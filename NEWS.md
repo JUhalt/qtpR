@@ -1,6 +1,9 @@
 # qtpR (development version)
 
 - Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.
+- Error messages name the argument to use: when `qtp()` or `qtp_prepare()` does not find a column, the message says, for example, `effect = "its name"`. `qtp_template("samples")` and `qtp_read(path, "samples")` stop and point to `type =`; the first used to write the effects template to a file called "samples".
+- `qtp_tau()` warns when it leaves out observations with an SE of 0 or less, and stops for text input. It did both without a message.
+- `qtp_accuracy()` names coverage columns after the level as given: `covered_97.5` for .975 (`covered_98` before). Two close levels now give two columns.
 - Folder paths of the maintainer's computer were removed from three archived extraction scripts and one review record. No result changes.
 
 # qtpR 0.2.0

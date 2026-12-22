@@ -15,7 +15,9 @@ qtp_tau(estimate, se, group = NULL)
 }
 \value{
 A named numeric vector of \eqn{\tau} estimates (\code{NA} for groups
-with fewer than two usable observations).
+with fewer than two usable observations). Observations with a missing
+estimate or SE are left out. So are those with an SE of 0 or less, with
+a warning.
 }
 \description{
 DerSimonian-Laird estimate of the between-study SD \eqn{\tau} of true

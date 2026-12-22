@@ -31,7 +31,8 @@
 #'   reported.
 #' @return A data frame with columns `pred_sd`, `z`, `pit` (probability
 #'   integral transform), `log_score`, `crps`, and one `covered_<level>`
-#'   indicator per level (for example `covered_95`).
+#'   indicator per level (for example `covered_95`, or `covered_97.5` for
+#'   the level .975).
 #' @references Gneiting, T., & Raftery, A. E. (2007). Strictly proper
 #'   scoring rules, prediction, and estimation. *Journal of the American
 #'   Statistical Association, 102*(477), 359-378.
@@ -66,7 +67,9 @@ qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
                     log_score = stats::dnorm(estimate, delta, sd, log = TRUE),
                     crps = normal_crps(estimate, delta, sd))
   for (level in levels) {
-    out[[paste0("covered_", round(100 * level))]] <- abs(z) <= stats::qnorm(.5 + level / 2)
+    # the level as given: rounding would name .975 "covered_98" and give two
+    # close levels one column
+    out[[paste0("covered_", format(100 * level, digits = 10, trim = TRUE, scientific = FALSE))]] <- abs(z) <= stats::qnorm(.5 + level / 2)
   }
   out
 }
@@ -84,7 +87,9 @@ normal_crps <- function(y, mean, sd) {
 #' @inheritParams qtp_hq
 #' @param group Optional grouping vector; one estimate is returned per group.
 #' @return A named numeric vector of \eqn{\tau} estimates (`NA` for groups
-#'   with fewer than two usable observations).
+#'   with fewer than two usable observations). Observations with a missing
+#'   estimate or SE are left out. So are those with an SE of 0 or less, with
+#'   a warning.
 #' @references DerSimonian, R., & Laird, N. (1986). Meta-analysis in
 #'   clinical trials. *Controlled Clinical Trials, 7*(3), 177-188.
 #'   \doi{10.1016/0197-2456(86)90046-2}
@@ -97,6 +102,10 @@ qtp_tau <- function(estimate, se, group = NULL) {
   if (length(se) == 1L) se <- rep(se, length(estimate))
   if (length(se) != length(estimate) || length(group) != length(estimate))
     stop("estimate, se and group must be aligned", call. = FALSE)
+  for (x in list(estimate, se)) if (!is.numeric(x) && !all(is.na(x)))
+    stop("estimate and se must be numeric", call. = FALSE)
+  bad <- sum(!is.na(estimate) & !is.na(se) & se <= 0)
+  if (bad) warning(bad, " observation(s) with an SE of 0 or less were left out", call. = FALSE)
   sapply(split(seq_along(estimate), as.character(group)), function(i) {
     ok <- i[!is.na(estimate[i]) & !is.na(se[i]) & se[i] > 0]
     if (length(ok) < 2L) return(NA_real_)

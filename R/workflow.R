@@ -69,6 +69,9 @@
 #' @export
 qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1"),
                      type = c("effects", "samples", "reviews", "membership")) {
+  types <- eval(formals()$type)
+  if (missing(type) && !missing(encoding) && is.character(encoding) && length(encoding) == 1L && encoding %in% types)
+    stop("'", encoding, "' is a type of sheet: use type = \"", encoding, "\"", call. = FALSE)
   encoding <- match.arg(encoding)
   type <- match.arg(type)
   required <- switch(type, effects = c("source_id", "relation", "year", "estimate", "se"),
@@ -371,6 +374,8 @@ check_membership_sheet <- function(d) {
 #' @export
 qtp_template <- function(path = NULL, overwrite = FALSE,
                          type = c("effects", "samples", "reviews", "membership")) {
+  if (is.character(path) && length(path) == 1L && path %in% eval(formals()$type))
+    stop("path is '", path, "', a type of sheet: use type = \"", path, "\"", call. = FALSE)
   type <- match.arg(type)
   name <- c(effects = "qtp-template.csv", samples = "qtp-samples-template.csv",
             reviews = "qtp-reviews-template.csv",
