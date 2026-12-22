@@ -732,21 +732,21 @@ test_that("as.data.frame(), summary() and print() work", {
 
 test_that("check groups and thresholds can be chosen", {
   fit <- check_tpb_fit()
-  chk <- qtp_check(fit, checks = c("comparability", "integrity"), B = 0, aux_tau = "REML", ci_tol = .01,
-                   thresholds = list(dev_serious = 6))
+  chk <- qtp_check(fit, checks = c("comparability", "integrity"), B = 0, aux_tau = "REML",
+                   thresholds = list(ci_tol = .01, dev_warning = 1.9))
   expect_setequal(as.character(unique(chk$flags$assumption)), c("integrity", "comparability"))
   expect_null(chk$tau)
   expect_identical(chk$settings$checks, c("integrity", "comparability"))
   expect_identical(chk$settings$aux_tau, "REML")
   expect_identical(chk$settings$thresholds$ci_tol, .01)
-  expect_identical(chk$settings$thresholds$dev_serious, 6)
+  expect_identical(chk$settings$thresholds$dev_warning, 1.9)
   f <- chk$flags[chk$flags$check == "founder_deviation", ]
   expect_identical(nrow(f), 3L)
   expect_true(all(f$severity == "note" & f$untested_cutoff))
   th <- qtp_check_thresholds()
   expect_type(th, "list")
   expect_true(all(vapply(th, is.numeric, logical(1))))
-  expect_true(all(c("pit_warning", "pit_serious", "dev_warning", "dev_serious", "tau_ratio") %in% names(th)))
+  expect_true(all(c("pit_warning", "dev_warning", "tau_ratio", unused_thresholds) %in% names(th)))
 })
 
 test_that("arguments are validated", {
@@ -766,7 +766,7 @@ test_that("arguments are validated", {
   expect_error(q(effect_type = "nope"), "Column 'nope' \\(effect_type\\) not found")
   expect_error(q(ci = "a"), "ci must name two columns")
   expect_error(q(ci = c("lo", "hi")), "CI column\\(s\\) not found")
-  expect_error(q(ci_tol = -1), "ci_tol must be")
+  expect_error(suppressWarnings(q(ci_tol = -1)), "ci_tol must be")
   expect_error(q(n = 5), "n must be")
   expect_error(q(n = "nn"), "Column 'nn' \\(n\\) not found")
   expect_error(q(thresholds = list(1)), "named list")
@@ -1034,11 +1034,9 @@ test_that("coverage findings are warnings only under the Holm cap", {
   expect_identical(severity_word(x), "past cut-off")
 })
 
-test_that("tau_sensitivity and tau_hindsight are notes whatever their thresholds", {
+test_that("tau_sensitivity and tau_hindsight are notes", {
   fit <- check_tpb_fit()
   a <- qtp_check(fit, checks = "heterogeneity", B = 0)
-  b <- qtp_check(fit, checks = "heterogeneity", B = 0, thresholds = list(sens_coverage = 0, sens_skill_se = 0))
-  expect_identical(a$flags, b$flags)
   sev <- worst(a)[c("tau_sensitivity", "tau_hindsight")]
   expect_identical(unname(sev), c("note", "note"))
   # Not counted among the warnings of print() or summary().

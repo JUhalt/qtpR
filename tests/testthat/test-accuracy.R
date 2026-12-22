@@ -7,24 +7,24 @@ test_that("CRPS matches numerical integration and reduces to absolute error", {
   expect_equal(a$pred_sd, sd)
   expect_equal(a$z, .15 / sd)
   expect_equal(a$log_score, dnorm(.45, .3, sd, log = TRUE))
-  tiny <- qtp_accuracy(c(.2, .5), se = 1e-8, delta = .3)
+  tiny <- qtp_accuracy(c(.2, .5), se = 1e-8, delta = .3, tau = 0)
   expect_equal(tiny$crps, c(.1, .2), tolerance = 1e-6)
 })
 
 test_that("coverage indicators follow the predictive interval", {
-  a <- qtp_accuracy(c(.3, .3 + 1.9 * .1, .3 + 2 * .1), se = .1, delta = .3)
+  a <- qtp_accuracy(c(.3, .3 + 1.9 * .1, .3 + 2 * .1), se = .1, delta = .3, tau = 0)
   expect_identical(a$covered_95, c(TRUE, TRUE, FALSE))
   expect_true(all(c("covered_50", "covered_80") %in% names(a)))
 })
 
 test_that("a missing commitment uncertainty gives NA scores; a stated 0 is a point prediction", {
-  one <- qtp_accuracy(.4, .1, .3, NA)
+  one <- qtp_accuracy(.4, .1, .3, NA, tau = 0)
   expect_true(all(is.na(unlist(one))))
   x3 <- qtp_accuracy(c(.4, .2, .3), .1, .3, c(.05, NA, NA), tau = .05)
   expect_true(all(is.na(unlist(x3[2:3, ]))))
   expect_equal(x3[1, ], qtp_accuracy(.4, .1, .3, .05, tau = .05))
-  expect_false(isTRUE(all.equal(qtp_accuracy(.4, .1, .3, NA)$crps, qtp_accuracy(.4, .1, .3, 0)$crps)))
-  point <- qtp_accuracy(.4, .1, .3, 0)
+  expect_false(isTRUE(all.equal(qtp_accuracy(.4, .1, .3, NA, 0)$crps, qtp_accuracy(.4, .1, .3, 0, 0)$crps)))
+  point <- qtp_accuracy(.4, .1, .3, 0, tau = 0)
   expect_equal(point$pred_sd, .1)
   expect_equal(point$crps, normal_crps(.4, .3, .1))
   # Elements that are not scored may be missing, and keep their former values.

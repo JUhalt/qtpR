@@ -45,7 +45,7 @@ test_that("overlap advice follows the overlap state", {
   expect_match(det, "Try: Sources share primary studies, so their rows are not independent", fixed = TRUE)
   expect_false(grepl("overlap is unknown", det, ignore.case = TRUE))
 
-  partial <- print_overlap_check(replace(studies, 5L, NA))
+  partial <- print_overlap_check(replace(letters[1:12], 5L, NA))
   expect_identical(partial$overlap$state, "partial")
   expect_match(print_advice(partial, "overlap"), "^Overlap is only partly known: list the primary studies of every scored row")
 
@@ -131,9 +131,9 @@ test_that("hq_bf_tau advice gives a computation that reproduces the check", {
   fit <- print_tpb_fit()
   chk <- qtp_check(fit, checks = "hq", B = 0)
   a <- print_advice(chk, "hq_bf_tau")
-  expect_match(a, "hq_bayes(estimate, sqrt(se^2 + tau^2), delta, delta_se)", fixed = TRUE)
+  expect_match(a, "qtp_hq(estimate, sqrt(se^2 + tau^2), delta, delta_se)$log_bf", fixed = TRUE)
   r <- fit$rows[fit$rows$included & !is.na(fit$rows$crps), ]
-  bf <- hq_bayes(r$estimate, sqrt(r$se^2 + r$tau^2), r$delta, r$delta_se)
+  bf <- qtp_hq(r$estimate, sqrt(r$se^2 + r$tau^2), r$delta, r$delta_se)$log_bf
   expect_equal(stats::median(bf, na.rm = TRUE), chk$hq$median_log_bf_tau)
   expect_identical(sum(!is.na(bf) & bf > 0 & abs(r$estimate - r$delta) > abs(r$estimate)),
                    as.integer(chk$hq$bf_tau_misleading))
@@ -142,7 +142,7 @@ test_that("hq_bf_tau advice gives a computation that reproduces the check", {
 test_that("every function and table named in the advice exists", {
   texts <- c(check_advice, unlist(check_advice_variants))
   calls <- unique(unlist(regmatches(texts, gregexpr("[A-Za-z_.][A-Za-z0-9_.]*(?=\\()", texts, perl = TRUE))))
-  expect_true(all(c("qtp_fisher_z", "qtp_aggregate", "qtp_se_from_ci", "hq_bayes", "qtp_samples",
+  expect_true(all(c("qtp_fisher_z", "qtp_aggregate", "qtp_se_from_ci", "qtp_hq", "qtp_samples",
                     "qtp_reviews") %in% calls))
   ns <- asNamespace("qtpR")
   found <- vapply(calls, function(f) exists(f, envir = ns, mode = "function"), logical(1))

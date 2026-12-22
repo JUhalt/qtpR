@@ -2,7 +2,7 @@ test_that("the archived TPB calculation is reproduced under each holdout policy"
   # The archived calculation used the data before the corrections of issue #8.
   fit <- suppressWarnings(qtp(tpb_original(), commitment = "provided"))
   policy <- subset(qtp_sensitivity(fit), alpha == .05 & beta == .05)
-  expect_identical(policy$policy, c("none", "source", "later"))
+  expect_identical(policy$holdout, c("none", "source", "later"))
   expect_identical(policy$signed_scored, c(478L, 341L, 339L))
   expect_equal(round(policy$signed_total, 5), c(32.06845, 20.11276, 19.91345))
   expect_equal(round(policy$bayes_total, 5), c(35.89686, 23.82790, 23.59609))
@@ -148,15 +148,15 @@ test_that("sensitivity rows equal refits under each holdout policy", {
                "skill_crps", "signed_total", "bayes_total")
   for (policy in c("none", "source", "later")) {
     direct <- summary(suppressWarnings(qtp(tpb_data(), commitment = "provided", holdout = policy)))
-    expect_equal(unlist(s[s$policy == policy, columns]), unlist(direct[columns]))
+    expect_equal(unlist(s[s$holdout == policy, columns]), unlist(direct[columns]))
   }
 })
 
 test_that("sensitivity re-scores every threshold-dependent column", {
   fit <- qtp(small_program(), commitment = "provided")
-  s <- qtp_sensitivity(fit, thresholds = .01)
+  s <- qtp_sensitivity(fit, error_rates = .01)
   strict <- qtp_hq(small_program()$estimate, .05, .30, .02, .01, .01)
-  expect_equal(s$signed_total[s$alpha == .01 & s$policy == "source"], sum(strict$signed_scaled))
+  expect_equal(s$signed_total[s$alpha == .01 & s$holdout == "source"], sum(strict$signed_scaled))
 })
 
 test_that("diagnostics report founder status and later sources honestly", {
@@ -478,7 +478,7 @@ test_that("diagnostics and sensitivity are generics, and summaries guard other f
   fit <- qtp(small_program(), commitment = "provided")
   expect_error(qtp_diagnostics(list()), "Supply a fit returned by qtp()", fixed = TRUE)
   expect_error(qtp_sensitivity(data.frame()), "Supply a fit returned by qtp()", fixed = TRUE)
-  expect_identical(qtp_sensitivity(fit, .05), qtp_sensitivity(fit, thresholds = .05))
+  expect_identical(qtp_sensitivity(fit, .05), qtp_sensitivity(fit, error_rates = .05))
   expect_identical(qtp_diagnostics(fit), qtp_diagnostics.qtp_fit(fit))
   other <- fit
   other$evidence <- "none"

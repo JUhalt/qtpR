@@ -1,5 +1,24 @@
 # qtpR (development version)
 
+## Old names and defaults that end
+
+These uses still work, with a warning, and give the same results with the two exceptions below. Version 1.0.0 will not have them.
+
+| Old | New |
+|---|---|
+| `qtp_accuracy()` without `tau` | Give `tau`; `tau = 0` states that there is no heterogeneity. Left out, it made the intervals too narrow: .434 of the scored TPB rows lay inside their 95% interval, against .888 with the fitted tau |
+| `qtp_founders()` without `commitment` | Choose `"provided"` or `"earliest"`, as in `qtp()` |
+| `qtp_sensitivity(thresholds = )` and its column `policy` | `error_rates =` and the column `holdout`, the name that `qtp()` and `qtp_reviews()` use. Both columns are there until 1.0.0; the column gives no warning |
+| `hq_original()`, `hq_signed()`, `hq_bayes()` | The columns `hq_positive`, `hq_signed` and `log_bf` of `qtp_hq()` |
+| `qtp_plot()`, `qtp_table()` | `plot()` on the result of `qtp_trajectory()` or `qtp_periods()`, which now names the score on its axis; `knitr::kable()` |
+| `qtp_check(ci_tol = )` | `qtp_check(thresholds = list(ci_tol = ))` |
+| The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They have no effect |
+| `qtp(exclude_founders = )`, deprecated since before 0.1.0 | `holdout =` |
+
+The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
+
+`?qtp` now promises that the columns of `fit$rows` that it names stay the same in all versions 1.x.
+
 ## Results that were wrong
 
 - `qtp()`, `qtp_prepare()`, `qtp_samples()` and `qtp_reviews()` ignored a column name given as a named string, such as `se = cols["se"]`, and used the default column without a message. If you passed names this way, fit again: the scores may be wrong.
@@ -24,6 +43,13 @@
 - More names of metrics are recognized, such as `Pearson r` and `Fisher's z`; `r2` is no longer read as a correlation.
 - Several messages were wrong, among them the formula for implied N, the level of the Q-profile interval and the clustering of skill.
 
+## Input rules
+
+- When `k` is blank in the reviews sheet, `qtp_reviews()` now uses the number of members listed in the data, also those without an estimate or SE. It used the number with both, which made the back-solved tau too small and, for a review whose members are alike, the commitment look less certain than it was. As with a given `k`, the members with an estimate and SE stand in for all. If the missing ones are much less precise, the commitment now looks too certain. Reviews with `k`, reviews without any usable member, and the bundled examples do not change.
+- `qtp()` stops when the SE of a row with a blank `metric` is on another scale than its relation (`se_metric`), and when the SEs of a relation are on several scales. Both were scored without a message.
+- `qtp_check()` warns about shared primary studies also when other rows leave `primary_studies` blank. Before, one blank cell turned the warning into a note.
+- The print of `qtp_progress()` says when two reviews pooled the same samples (counting those with an estimate and SE), because the change between them then comes from the analysis, or from other samples.
+
 ## Messages and small fixes
 
 - A review whose SE equals the fixed-effect SE of its members, up to the rounding of the printed SE, is no longer reported as having an SE that is too small.
@@ -32,6 +58,7 @@
 - `did you mean` suggestions ignored letters outside a-z, so different names in other scripts or with different accents looked alike.
 - `qtp_tau()` returned a list for empty input, and left out observations with a missing group without saying so. It now returns a numeric vector and warns.
 - `qtp_template()` with a folder as its path and `overwrite = TRUE` wrote a file into the folder. `qtp_template()` and `qtp_read()` now ask for the name of one file, and `qtp_read()` recognizes membership sheets.
+- The printed summary now says that the 95% CI of the skill is about the scored commitments only. A calculation (`studies/skill-interval`) shows that it is right for them, and far too narrow for commitments of their kind in general: with the layout of the TPB sheet it misses their average in 50% of programs instead of 5%.
 - Printed summaries showed a small skill as 0.000 in their plain words, and a checkpoint that equals its reference as `skill -0.0000`. Printing part of a decomposition ignored `digits`.
 - Tests now run nearly every line of the package. They found most of the errors above.
 - Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.

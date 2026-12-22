@@ -73,7 +73,8 @@ test_that("ci_tol works for review fits and wins over the threshold of that name
   # s2 lies .02 below its interval, whose width fits its SE (.18 / 3.92 = .046)
   s <- branch_samples(c(.30, .30, .30, .30), ci_lower = c(.20, .32, .20, .20), ci_upper = c(.40, .50, .40, .40))
   fit <- branch_review_fit(s, branch_reviews("R1"), membership = FALSE)
-  ci <- function(...) branch_flags(qtp_check(fit, checks = "integrity", B = 0, ...), "ci_consistency")
+  ci <- function(...) suppressWarnings(branch_flags(qtp_check(fit, checks = "integrity", B = 0, ...), "ci_consistency"),
+                                      classes = "deprecatedWarning")
   expect_identical(ci()$id, "s02 x")
   expect_identical(ci(ci_tol = .01)$id, "s02 x")
   expect_identical(ci()$word, "past cut-off")
@@ -559,6 +560,11 @@ test_that("the overlap table and message cover blank, undeclared and unchecked s
                                     "primary_studies hold a comma but no semicolon and were read as one ID each",
                                     "(row(s) 1, 2); separate several IDs with semicolons."))
   expect_identical(studies(c("Li, 2001; Wu, 2003", "b", "d"))$word, "ok")
+  # A shared study is known to be shared, also when another row lists nothing
+  f <- studies(c("a;b", "b;c", NA))
+  expect_identical(f$word, "warning")
+  expect_match(f$message, "2 of 3 scored rows list primary studies; 1 studies appear under more than one source")
+  expect_identical(studies(c("a;b", "c", NA))$word, "note")
   chk <- qtp_check(branch_fit(branch_data(c(.30, .28, .35))), checks = "comparability", B = 0)
   expect_identical(branch_error(as.data.frame(chk, what = "overlap")),
                    "x$overlap is empty: its check was skipped or not run (see x$flags)")

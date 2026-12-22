@@ -86,10 +86,10 @@ of each estimate's 95\% confidence interval, on the scale of the
 estimate. For \code{qtp_reviews()} fits, columns of the samples sheet, the
 reviews sheet or both (see Study-level fits).}
 
-\item{ci_tol}{Tolerance for an estimate outside its interval (half a
-unit of the last reported decimal). The same as
-\code{thresholds = list(ci_tol = )}; when both are given, this argument is
-used.}
+\item{ci_tol}{Deprecated; use \code{thresholds = list(ci_tol = )}, the
+tolerance for an estimate outside its interval (half a unit of the last
+reported decimal). The argument still works, with a warning, and leaves
+in version 1.0.0. When both are given, the argument is used.}
 
 \item{n}{Name of an optional sample-size column. \code{NULL} looks for \code{n},
 \code{N} and \code{N_effective}; \code{FALSE} skips the comparison. For
@@ -168,8 +168,7 @@ checks are named below). When a figure is past such a cut-off, the
 finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
 untested cut-off". Read these notes first: some point to real errors, such
 as a block of values copied from one relation to another. The cut-offs are
-listed below under each group. Two levels of cut-off in one check
-(\code{dev_warning} and \code{dev_serious}) now lead to the same note.
+listed below under each group.
 }
 
 \section{Group 1, data integrity (\code{"integrity"})}{
@@ -294,9 +293,9 @@ below \code{df_serious}; a note below \code{df_note}, past the cut-off below
 than \code{few_clusters} sources; note.
 \item \code{overlap}: whether sources share primary studies (column
 \code{primary_studies}, with several IDs in a cell separated by semicolons):
-unknown is a note, and so is partly known (some scored rows list no
-studies), also when the listed studies show an overlap; shared studies
-are a warning when every scored row lists its studies. A cell with a
+shared studies are a warning, also when other scored rows list no
+studies; unknown is a note, and so is partly known (some scored rows
+list no studies, and the listed ones show no overlap). A cell with a
 comma but no semicolon is read as one ID; if no study is shared, such
 cells are a note.
 }
@@ -465,23 +464,25 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
    \code{se_rounded_share}, \code{se_rel_err}, \code{se_hq_share} \tab .20, .25, .25 \tab se_rounding, hq_se_rounding \cr
    \code{implied_n_min}, \code{implied_n_ratio} \tab 10, 2 \tab implied_n \cr
    \code{tau_ratio}, \code{tau_min_k_ci}, \code{min_k_loo} \tab [2/3, 3/2], 3, 5 \tab tau checks \cr
-   \code{sens_coverage}, \code{sens_skill_se} \tab .05, 1 \tab no effect: tau_sensitivity and tau_hindsight are notes since 2026-12-19; kept so that existing code runs \cr
    \code{icc_p} \tab .025 \tab icc_z (F test) \cr
    \code{deff_note} \tab 1.25 \tab icc_z (note) \cr
    \code{deff_warning} \tab 2 \tab icc_skill \cr
    \code{df_note}, \code{df_warning}, \code{df_serious} \tab 30, 10, 4 \tab cluster_df \cr
    \code{few_clusters} \tab 10 \tab few_clusters_relation \cr
    \code{pit_warning} \tab .05 \tab pit_commitment, pit_reference (twice the median p) \cr
-   \code{pit_serious} \tab .01 \tab no effect: a PIT check gives no FAIL; kept so that existing code runs \cr
    \code{tail_ratio}, \code{tail_min}, \code{z3_ratio} \tab 2, 5, 3 \tab tails \cr
    \code{cov_p}, \code{cov_min_n}, \code{cov_warn_n} \tab .025, 5, 10 \tab coverage checks (level of the joint test and of the Holm cap; groups tested; groups that can warn) \cr
    \code{scale_mass}, \code{scale_share} \tab .05, .10 \tab scale_bounds \cr
-   \code{dev_warning}, \code{dev_serious} \tab 2, 3 \tab founder_deviation \cr
+   \code{dev_warning} \tab 2 \tab founder_deviation \cr
    \code{trend_p}, \code{min_k_trend}, \code{min_k_trend_flag}, \code{min_k_pet}, \code{min_k_sign} \tab .05, 5, 10, 10, 4 \tab trend, pet, sign checks \cr
-   \code{infl_se}, \code{flip_warning}, \code{flip_serious} \tab 1, 1, 1.96 \tab influence checks \cr
+   \code{infl_se}, \code{flip_warning} \tab 1, 1 \tab influence checks \cr
    \code{hq_dead}, \code{hq_changed}, \code{hq_top5_note}, \code{hq_top5_warning} \tab .25, .20, .25, .50 \tab hq checks \cr
 }
 
+
+Five more names are accepted until version 1.0.0 and have no effect:
+\code{sens_coverage}, \code{sens_skill_se}, \code{pit_serious}, \code{dev_serious} and
+\code{flip_serious}. Giving one of them a value of its own gives a warning.
 
 With a known tau, and with the shared forecast error in the null (or
 every commitment stated as exact), the PIT rule warns for a calibrated
@@ -570,8 +571,7 @@ although they can give only notes.
 tau, and \code{tau_hindsight} with each scored row left out of its own
 relation's tau. Both are always notes that give the 95\% coverage, mean
 z^2 and mean skill of the fit and of the rescored model; no threshold
-decides them, and the thresholds \code{sens_coverage} and \code{sens_skill_se}
-have no effect.
+decides them.
 
 \strong{Evidence.} Both rules were tested by simulations whose decision rules were frozen
 before they ran. The tests and their joint report are in the source

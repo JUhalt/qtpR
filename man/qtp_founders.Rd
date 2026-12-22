@@ -14,7 +14,9 @@ qtp_founders(
 \item{data}{A data frame prepared by \code{\link[=qtp_prepare]{qtp_prepare()}} (or using its
 default column names).}
 
-\item{commitment}{\code{"provided"} or \code{"earliest"}; see Details.}
+\item{commitment}{\code{"provided"} or \code{"earliest"}; see Details. Always give
+it, as in \code{\link[=qtp]{qtp()}}. When it is left out, \code{"provided"} is used with a
+warning, and qtpR 1.0.0 will stop.}
 
 \item{ties}{How tied earliest estimates from different sources are
 handled when \code{commitment = "earliest"}.}

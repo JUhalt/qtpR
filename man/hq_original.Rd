@@ -4,7 +4,7 @@
 \alias{hq_original}
 \alias{hq_signed}
 \alias{hq_bayes}
-\title{Hypothesis-quality scores (wrappers)}
+\title{Hypothesis-quality scores (deprecated wrappers)}
 \usage{
 hq_original(estimate, se, delta, alpha = 0.05, beta = 0.05)
 
@@ -28,14 +28,25 @@ hq_bayes(estimate, se, delta, delta_se)
 A numeric vector.
 }
 \description{
-Convenience wrappers returning one column of \code{\link[=qtp_hq]{qtp_hq()}}: Witte's HQ
-without (\code{hq_original()}) and with (\code{hq_signed()}) his subtraction for
-refuted hypotheses, and the informed log Bayes factor (\code{hq_bayes()}),
-which is not part of Witte (2025).
+Each returns one column of \code{\link[=qtp_hq]{qtp_hq()}}; use that column. They still work,
+with a warning, and leave the package in version 1.0.0.
+}
+\details{
+\tabular{ll}{
+   Deprecated \tab Use \cr
+   \code{hq_original()}, Witte's HQ without his subtraction for refuted hypotheses \tab \code{qtp_hq()$hq_positive} \cr
+   \code{hq_signed()}, with that subtraction \tab \code{qtp_hq()$hq_signed} \cr
+   \code{hq_bayes()}, the informed log Bayes factor, which is not part of Witte (2025) \tab \code{qtp_hq()$log_bf} \cr
+}
+
+
+In \code{\link[=qtp_hq]{qtp_hq()}} the fourth argument is \code{delta_se}, so name \code{alpha} and
+\code{beta} there.
 }
 \examples{
-hq_signed(estimate = c(.3, 0), se = .05, delta = .3)
-hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)
+# In place of hq_signed() and hq_bayes()
+qtp_hq(estimate = c(.3, 0), se = .05, delta = .3)$hq_signed
+qtp_hq(estimate = .30, se = .10, delta = .20, delta_se = .10)$log_bf
 }
 \seealso{
 Other scoring:

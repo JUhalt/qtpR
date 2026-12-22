@@ -20,9 +20,12 @@ and tau rules in its section "The tau and coverage rules and their
 evidence". Most of these values are conventions without a test of how
 often chance passes them, so most checks give at most a note (see "Which
 checks can warn" there). For such a check, changing its threshold changes
-when a note says "past an untested cut-off", never its severity. The
-higher of two levels (\code{pit_serious}, \code{dev_serious}, \code{flip_serious}) then
-has no effect; it is kept so that existing code runs.
+when a note says "past an untested cut-off", never its severity.
+}
+\details{
+The list still holds five names without an effect, so that existing code
+runs: \code{sens_coverage}, \code{sens_skill_se}, \code{pit_serious}, \code{dev_serious} and
+\code{flip_serious}. They leave in version 1.0.0.
 }
 \examples{
 str(qtp_check_thresholds())

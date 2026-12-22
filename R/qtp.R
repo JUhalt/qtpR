@@ -143,9 +143,10 @@ qtp_hq <- function(estimate, se, delta, delta_se = NA_real_, alpha = .05, beta =
 #'   many rows were unscored in each year. `"propagate"` makes the
 #'   cumulative value missing from the first year containing an unscored row
 #'   onwards, which is appropriate only when every row should be scorable.
-#' @return A data frame with columns `year`, `rows`, `scored`, `unscored`,
-#'   `total` (`NA` when no row in the year was scored), `mean_score` and
-#'   `cumulative` (`NA` before the first year with a score).
+#' @return A data frame of class `qtp_periods` with columns `year`, `rows`,
+#'   `scored`, `unscored`, `total` (`NA` when no row in the year was scored),
+#'   `mean_score` and `cumulative` (`NA` before the first year with a score).
+#'   [plot()][plot.qtp_trajectory] draws the yearly totals.
 #' @family trajectories
 #' @examples
 #' qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
@@ -167,6 +168,7 @@ qtp_periods <- function(year, score, missing = c("skip", "propagate")) {
   })
   out <- do.call(rbind, rows)
   out$cumulative <- accumulate(out$total, out$unscored > 0, missing)
+  class(out) <- c("qtp_periods", "data.frame")
   out
 }
 

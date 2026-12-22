@@ -129,7 +129,12 @@ error for most commitments; see "Missing commitment uncertainty" below.
 
 The skill standard errors, clustered by source (see \code{\link[=qtp_aggregate]{qtp_aggregate()}}),
 are conditional on the commitments: exact for fixed theory values,
-conditional for estimated benchmarks. For study-level data, where each
+conditional for estimated benchmarks. A 95\% interval from them says how
+well these commitments forecast, not how well commitments of their kind
+do. In a calculation with the layout of the bundled TPB sheet, a known tau
+and honest commitments, it missed the first in 4\% of programs and the
+second in 50\% (\code{studies/skill-interval} in the package's repository).
+For study-level data, where each
 review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{qtp_reviews()}};
 \code{\link[=qtp_progress]{qtp_progress()}} gives unconditional tests of estimated checkpoints.
 }
@@ -266,6 +271,9 @@ Scores are computed for every row that has an estimate, an SE and a
 commitment. The program's figures use the rows with \code{included} equal to
 \code{TRUE}, so select those (and a non-missing \code{crps}) before you summarize
 a column yourself.
+
+These names and their meaning stay the same in all versions 1.x. Later
+versions may add columns, so address columns by name.
 }
 
 \examples{

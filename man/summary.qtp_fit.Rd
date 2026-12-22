@@ -23,8 +23,9 @@ The printed summary has a part "In plain words". It says how far later
 estimates fell from the commitments, and whether the commitments forecast
 them better or worse than the running meta-analysis. The interval is the
 mean CRPS skill plus or minus its clustered SE times the 97.5\% quantile
-of a t distribution with (sources - 1) degrees of freedom. With fewer
-than 10 sources no interval is given. It also counts the scored rows in
+of a t distribution with (sources - 1) degrees of freedom. It is about
+the scored commitments only, not about others of their kind (see
+\code{\link[=qtp]{qtp()}}). With fewer than 10 sources no interval is given. It also counts the scored rows in
 relations with fewer than 10 estimates, where coverage says little (see
 "Relations with few rows" in \code{\link[=qtp]{qtp()}}). The sentences state a direction and
 its uncertainty. They do not grade the size of a difference or call a

@@ -55,8 +55,7 @@
 #' finding has `untested_cutoff = TRUE`, and the printed result says "past an
 #' untested cut-off". Read these notes first: some point to real errors, such
 #' as a block of values copied from one relation to another. The cut-offs are
-#' listed below under each group. Two levels of cut-off in one check
-#' (`dev_warning` and `dev_serious`) now lead to the same note.
+#' listed below under each group.
 #'
 #' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
@@ -170,9 +169,9 @@
 #'   than `few_clusters` sources; note.
 #' * `overlap`: whether sources share primary studies (column
 #'   `primary_studies`, with several IDs in a cell separated by semicolons):
-#'   unknown is a note, and so is partly known (some scored rows list no
-#'   studies), also when the listed studies show an overlap; shared studies
-#'   are a warning when every scored row lists its studies. A cell with a
+#'   shared studies are a warning, also when other scored rows list no
+#'   studies; unknown is a note, and so is partly known (some scored rows
+#'   list no studies, and the listed ones show no overlap). A cell with a
 #'   comma but no semicolon is read as one ID; if no study is shared, such
 #'   cells are a note.
 #'
@@ -326,21 +325,23 @@
 #' | `se_rounded_share`, `se_rel_err`, `se_hq_share` | .20, .25, .25 | se_rounding, hq_se_rounding |
 #' | `implied_n_min`, `implied_n_ratio` | 10, 2 | implied_n |
 #' | `tau_ratio`, `tau_min_k_ci`, `min_k_loo` | \[2/3, 3/2\], 3, 5 | tau checks |
-#' | `sens_coverage`, `sens_skill_se` | .05, 1 | no effect: tau_sensitivity and tau_hindsight are notes since 2026-12-19; kept so that existing code runs |
 #' | `icc_p` | .025 | icc_z (F test) |
 #' | `deff_note` | 1.25 | icc_z (note) |
 #' | `deff_warning` | 2 | icc_skill |
 #' | `df_note`, `df_warning`, `df_serious` | 30, 10, 4 | cluster_df |
 #' | `few_clusters` | 10 | few_clusters_relation |
 #' | `pit_warning` | .05 | pit_commitment, pit_reference (twice the median p) |
-#' | `pit_serious` | .01 | no effect: a PIT check gives no FAIL; kept so that existing code runs |
 #' | `tail_ratio`, `tail_min`, `z3_ratio` | 2, 5, 3 | tails |
 #' | `cov_p`, `cov_min_n`, `cov_warn_n` | .025, 5, 10 | coverage checks (level of the joint test and of the Holm cap; groups tested; groups that can warn) |
 #' | `scale_mass`, `scale_share` | .05, .10 | scale_bounds |
-#' | `dev_warning`, `dev_serious` | 2, 3 | founder_deviation |
+#' | `dev_warning` | 2 | founder_deviation |
 #' | `trend_p`, `min_k_trend`, `min_k_trend_flag`, `min_k_pet`, `min_k_sign` | .05, 5, 10, 10, 4 | trend, pet, sign checks |
-#' | `infl_se`, `flip_warning`, `flip_serious` | 1, 1, 1.96 | influence checks |
+#' | `infl_se`, `flip_warning` | 1, 1 | influence checks |
 #' | `hq_dead`, `hq_changed`, `hq_top5_note`, `hq_top5_warning` | .25, .20, .25, .50 | hq checks |
+#'
+#' Five more names are accepted until version 1.0.0 and have no effect:
+#' `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and
+#' `flip_serious`. Giving one of them a value of its own gives a warning.
 #'
 #' With a known tau, and with the shared forecast error in the null (or
 #' every commitment stated as exact), the PIT rule warns for a calibrated
@@ -422,8 +423,7 @@
 #' tau, and `tau_hindsight` with each scored row left out of its own
 #' relation's tau. Both are always notes that give the 95% coverage, mean
 #' z^2 and mean skill of the fit and of the rescored model; no threshold
-#' decides them, and the thresholds `sens_coverage` and `sens_skill_se`
-#' have no effect.
+#' decides them.
 #'
 #' **Evidence.** Both rules were tested by simulations whose decision rules were frozen
 #' before they ran. The tests and their joint report are in the source
@@ -612,10 +612,10 @@
 #'   of each estimate's 95% confidence interval, on the scale of the
 #'   estimate. For `qtp_reviews()` fits, columns of the samples sheet, the
 #'   reviews sheet or both (see Study-level fits).
-#' @param ci_tol Tolerance for an estimate outside its interval (half a
-#'   unit of the last reported decimal). The same as
-#'   `thresholds = list(ci_tol = )`; when both are given, this argument is
-#'   used.
+#' @param ci_tol Deprecated; use `thresholds = list(ci_tol = )`, the
+#'   tolerance for an estimate outside its interval (half a unit of the last
+#'   reported decimal). The argument still works, with a warning, and leaves
+#'   in version 1.0.0. When both are given, the argument is used.
 #' @param n Name of an optional sample-size column. `NULL` looks for `n`,
 #'   `N` and `N_effective`; `FALSE` skips the comparison. For
 #'   `qtp_reviews()` fits, a column of the samples sheet (see Study-level
@@ -742,9 +742,11 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #' evidence". Most of these values are conventions without a test of how
 #' often chance passes them, so most checks give at most a note (see "Which
 #' checks can warn" there). For such a check, changing its threshold changes
-#' when a note says "past an untested cut-off", never its severity. The
-#' higher of two levels (`pit_serious`, `dev_serious`, `flip_serious`) then
-#' has no effect; it is kept so that existing code runs.
+#' when a note says "past an untested cut-off", never its severity.
+#'
+#' The list still holds five names without an effect, so that existing code
+#' runs: `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and
+#' `flip_serious`. They leave in version 1.0.0.
 #'
 #' @return A named list. Two-element entries (`se_ci_ratio`, `tau_ratio`)
 #'   give a lower and an upper bound.
@@ -753,6 +755,7 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #' str(qtp_check_thresholds())
 #' @export
 qtp_check_thresholds <- function() {
+  # `unused_thresholds` lists the names without an effect
   list(dup_serious_shared = 3, dup_serious_share = .5,
        ci_tol = .005, se_ci_ratio = c(.75, 4 / 3),
        rstudent = 3, outlier_poisson_p = .01,
@@ -772,6 +775,8 @@ qtp_check_thresholds <- function() {
        infl_se = 1, flip_warning = 1, flip_serious = 1.96,
        hq_dead = .25, hq_changed = .20, hq_top5_note = .25, hq_top5_warning = .50)
 }
+
+unused_thresholds <- c("sens_coverage", "sens_skill_se", "pit_serious", "dev_serious", "flip_serious")
 
 check_assumption_labels <- c(
   integrity = "Data integrity", heterogeneity = "Heterogeneity (tau)",
@@ -849,9 +854,13 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
         any(value < 0))
       stop("Threshold '", key, "' must be ", length(th[[key]]), " nonnegative number(s)",
            call. = FALSE)
+    if (key %in% unused_thresholds && !identical(as.numeric(value), as.numeric(th[[key]])))
+      deprecated("Threshold '", key, "' has no effect. qtpR 1.0.0 will not have it")
     th[[key]] <- as.vector(value)
   }
   if (!is.null(ci_tol)) {
+    deprecated("The argument ci_tol of qtp_check() is deprecated; use thresholds = list(ci_tol = ). qtpR 1.0.0 ",
+               "will not have it")
     if (!is.numeric(ci_tol) || length(ci_tol) != 1L || !is.finite(ci_tol) || ci_tol < 0)
       stop("ci_tol must be a single nonnegative number", call. = FALSE)
     th$ci_tol <- ci_tol
@@ -861,7 +870,7 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
   for (key in c("min_k_sign", "min_k_loo", "min_k_trend", "min_k_pet", "min_k_trend_flag",
                 "tau_min_k_ci"))
     if (th[[key]] < 3) stop("Threshold '", key, "' must be at least 3", call. = FALSE)
-  for (key in c("pit_warning", "pit_serious", "icc_p", "cov_p", "trend_p", "outlier_poisson_p"))
+  for (key in c("pit_warning", "icc_p", "cov_p", "trend_p", "outlier_poisson_p"))
     if (th[[key]] >= 1) stop("Threshold '", key, "' must be a probability below 1", call. = FALSE)
   list(checks = checks, B = as.integer(B), seed = seed, aux_tau = aux_tau, level = level,
        scale = scale, effect_type = effect_type, ci = ci, n = n, th = th)
@@ -1055,7 +1064,8 @@ check_overlap_fit <- function(s) {
   pairs <- unique(data.frame(cluster = rep(s$.cluster, lengths(ids)), study = unlist(ids),
                              stringsAsFactors = FALSE))
   shared <- unique(pairs$study[duplicated(pairs$study)])
-  state <- if (!all(listed)) "partial" else if (length(shared)) "known_shared" else "known_none"
+  # Sharing that is known stays known when other rows list nothing
+  state <- if (length(shared)) "known_shared" else if (!all(listed)) "partial" else "known_none"
   list(state = state, detail = sprintf(
     "%d of %d scored rows list primary studies; %d studies appear under more than one source",
     sum(listed), length(listed), length(shared)))
@@ -2790,7 +2800,7 @@ check_run <- function(cf, opt) {
         if (a <= th$dev_warning) next
         flag(A, "founder_deviation", scope, fd$relation[i], "dev_z", fd$dev_z[i],
              sprintf("|dev_z| <= %s", th$dev_warning),
-             if (theory[i]) "note" else if (a > th$dev_serious) "serious" else "warning",
+             if (theory[i]) "note" else "warning",
              sprintf("%s: the commitment (%.3f, from %s) lies %.1f predictive SDs %s the random-effects mean of the %d %s (%.3f; %s).%s",
                      fd$relation[i], fd$delta[i],
                      if (!is.na(fd$anchor[i])) fd$anchor[i] else if (theory[i]) "theory" else "an unnamed source",
@@ -2942,8 +2952,7 @@ check_run <- function(cf, opt) {
                                  sc, u, only, x$mean, range, flips))
           next
         }
-        sev <- if (strong_flip && strong >= th$flip_serious) "serious" else
-          if (big || strong_flip) "warning" else "ok"
+        sev <- if (big || strong_flip) "warning" else "ok"
         if (u == cf$group_unit && sev != "ok") sev <- "note"
         # A pass needs the largest shift to have been judged
         if (sev == "ok" && any(no_se) && max(abs(ut$shift[no_se])) > max(abs(ut$shift[!no_se]))) sev <- "note"

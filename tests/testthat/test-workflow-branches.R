@@ -152,23 +152,29 @@ test_that("the period plot of a trajectory marks included rows only", {
   d$estimate[3] <- NA
   fit <- suppressWarnings(qtp(d, commitment = "provided", tau = .05))
   shown <- function(p, layer) ggplot2::layer_data(p, layer)[c("x", "y")]
-  p <- qtp_plot(qtp_trajectory(fit, "signed_scaled"))
+  p <- plot(qtp_trajectory(fit, "signed_scaled"))
+  expect_identical(p$labels$y, "Sum of scaled signed HQ (TQ)")
   expect_equal(shown(p, 2), data.frame(x = c(2011, 2013), y = c(.039, .030)), ignore_attr = TRUE)
   expect_equal(shown(p, 3), data.frame(x = 2012, y = 0), ignore_attr = TRUE)
   # qtp_periods() knows nothing of the holdout: the founding year has a row and no score.
-  p <- qtp_plot(qtp_periods(d$year, fit$rows$signed_scaled))
+  p <- plot(qtp_periods(d$year, fit$rows$signed_scaled))
+  expect_identical(p$labels$y, "Sum of scores")
   expect_equal(shown(p, 3), data.frame(x = c(2010, 2012), y = 0), ignore_attr = TRUE)
 })
 
 test_that("period plots and tables check their input and the package they need", {
   text <- "^Supply qtp_periods\\(\\) or qtp_trajectory\\(\\) output$"
   periods <- qtp_periods(2001:2002, c(1, 2))
-  expect_error(without_packages(qtp_plot)(periods), "^Install ggplot2 to use qtp_plot\\(\\)$")
-  expect_error(without_packages(qtp_table)(periods), "^Install knitr to use qtp_table\\(\\)$")
+  expect_error(without_packages(plot.qtp_periods)(periods), "^Install ggplot2 to plot yearly totals$")
+  expect_error(suppressWarnings(without_packages(qtp_table)(periods)), "^Install knitr to use qtp_table\\(\\)$")
   skip_if_not_installed("knitr")
-  expect_error(qtp_table(periods[c("year", "rows", "total")]), text)
+  expect_error(suppressWarnings(qtp_table(periods[c("year", "rows", "total")])), text)
   skip_if_not_installed("ggplot2")
-  expect_error(qtp_plot(periods[c("year", "rows")]), text)
+  expect_error(suppressWarnings(qtp_plot(periods[c("year", "rows")])), text)
+  # A selection of columns is plotted as any data frame.
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off())
+  expect_null(plot(periods[c("year", "total")]))
 })
 
 test_that("qtp_fisher_z() keeps a blank column of correlations and stops at other input", {

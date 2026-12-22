@@ -19,9 +19,10 @@ cumulative value missing from the first year containing an unscored row
 onwards, which is appropriate only when every row should be scorable.}
 }
 \value{
-A data frame with columns \code{year}, \code{rows}, \code{scored}, \code{unscored},
-\code{total} (\code{NA} when no row in the year was scored), \code{mean_score} and
-\code{cumulative} (\code{NA} before the first year with a score).
+A data frame of class \code{qtp_periods} with columns \code{year}, \code{rows},
+\code{scored}, \code{unscored}, \code{total} (\code{NA} when no row in the year was scored),
+\code{mean_score} and \code{cumulative} (\code{NA} before the first year with a score).
+\link[=plot.qtp_trajectory]{plot()} draws the yearly totals.
 }
 \description{
 Sums scores within each year and accumulates them over years.
@@ -31,7 +32,7 @@ qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
 }
 \seealso{
 Other trajectories:
-\code{\link[=qtp_plot]{qtp_plot()}},
+\code{\link[=plot.qtp_trajectory]{plot.qtp_trajectory()}},
 \code{\link[=qtp_table]{qtp_table()}},
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}
 }

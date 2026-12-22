@@ -15,10 +15,12 @@ test_that("the sentences give the direction and whether it is beyond its uncerta
   worse <- say(-.021, .002)
   expect_match(worse[1], "differed from the commitments by 0.118 on average, and 96% fell inside", fixed = TRUE)
   expect_match(worse[2], "forecast worse than the average, by 0.021 per estimate", fixed = TRUE)
-  expect_match(worse[2], "95% CI 0.017 to 0.025 excludes zero", fixed = TRUE)
+  expect_match(worse[2], paste("95% CI 0.017 to 0.025 excludes zero. The CI is about these commitments only,",
+                               "not about others of their kind."), fixed = TRUE)
   expect_match(say(.021, .002)[2], "forecast better than", fixed = TRUE)
   unsure <- say(.002, .004)
   expect_match(unsure[2], "better than .*uncertainty includes zero .*do not show which forecasts better")
+  expect_match(unsure[2], "about these commitments only", fixed = TRUE)
   expect_length(worse, 3L)
   expect_match(worse[3], "not whether a theory is true or a program is progressive", fixed = TRUE)
 })

@@ -76,7 +76,8 @@ In plain words
     little (see "Relations with few rows" in ?qtp).
   On average, the commitments forecast worse than a running meta-analysis of
     the earlier estimates, by 0.021 per estimate (CRPS, in the units of the
-    estimates). The 95% CI 0.016 to 0.026 excludes zero.
+    estimates). The 95% CI 0.016 to 0.026 excludes zero. The CI is about these
+    commitments only, not about others of their kind.
   This says how well the stated numbers forecast, not whether a theory is true
     or a program is progressive.
 
@@ -91,7 +92,7 @@ A row counts as a test of its commitment only if it comes from another source an
 
 The 93 rows that are levels of a moderator (one type of behavior, for example, or one category of a review) are set apart, because a level is not an estimate over all of a review's studies and a simulation found that scoring levels as tests of an overall benchmark makes the stated SE of the skill too small ([`studies/sim4-moderator-levels`](https://github.com/JUhalt/qtpR/blob/main/studies/sim4-moderator-levels/README.md)). Each sits alone under its own label and is its own commitment, so it stays in the data and is never scored: the 81 with an SE count among the founding rows above, and the 12 without one among the rows without a commitment.
 
-Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
+Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source; this SE is about these benchmarks, and says nothing on how early benchmarks forecast in general, see [`studies/skill-interval`](https://github.com/JUhalt/qtpR/blob/main/studies/skill-interval/README.md)). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
 
 ```r
 plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis
@@ -191,10 +192,10 @@ By default `τ` is estimated once per relation (`qtp_tau()`, DerSimonian–Laird
 L = [y² − (y − δ)²] / (2s²)
 ```
 
-Its Wald bounds are `U = log((1 − β)/α)` and `D = log(β/(1 − α))`, which are ±2.944 at the default `α = β = .05`. `hq_original()` keeps `L ≥ U`, and `hq_signed()` also keeps `L ≤ D`; otherwise the score is zero. `hq_bayes()` is the log Bayes factor of `N(δ, s² + u²)` against `N(0, s²)`:
+Its Wald bounds are `U = log((1 − β)/α)` and `D = log(β/(1 − α))`, which are ±2.944 at the default `α = β = .05`. In the result of `qtp_hq()`, the column `hq_positive` keeps `L ≥ U`, and `hq_signed` also keeps `L ≤ D`; otherwise the score is zero. The column `log_bf` is the log Bayes factor of `N(δ, s² + u²)` against `N(0, s²)`:
 
 ```r
-hq_bayes(estimate = .30, se = .10, delta = .20, delta_se = .10)   # 3.903426
+qtp_hq(estimate = .30, se = .10, delta = .20, delta_se = .10)$log_bf   # 3.903426
 ```
 
 A wide `u` lets the Bayes factor favor `δ` even when `y` is closer to zero than to `δ`; such rows are flagged in `bf_misleading`.
@@ -202,7 +203,7 @@ A wide `u` lets the Bayes factor favor `δ` even when `y` is closer to zero than
 How this follows Witte (2025):
 
 - `L` is the natural log of his likelihood ratio. Witte and Zenker (2017) print decimal logs, which equal `L / 2.303`. Witte writes the hypotheses for *d*, and on another scale, such as Fisher's z, the values differ.
-- `hq_original()` is his HQ on the natural-log scale: `L` once the likelihood ratio passes the criterion, otherwise zero. `hq_signed()` adds his rule that a refuted hypothesis is subtracted. qtpR applies it to each observation, subtracting the observed log inverse ratio once that passes (1 − α)/β. Subtracting the criterion itself is another reading.
+- The column `hq_positive` is his HQ on the natural-log scale: `L` once the likelihood ratio passes the criterion, otherwise zero. `hq_signed` adds his rule that a refuted hypothesis is subtracted. qtpR applies it to each observation, subtracting the observed log inverse ratio once that passes (1 − α)/β. Subtracting the criterion itself is another reading.
 - The paper prints the aggregate over studies as HQ* = log Σ LR, but it justifies it by noting that likelihood ratios multiply and add only as logs. qtpR follows the justification and sums log ratios. It applies the criterion to each observation before summing. Witte and Zenker (2017) apply it to the accumulated evidence.
 - The headline TQ in `summary()` sums `s²`-scaled scores, as the original analysis scripts did. The scaling is not in Witte (2025). It removes each study's precision from the size of its score, though precision still decides whether the score passes the criterion, whereas his likelihood ratio grows with precision. Witte's TQ, as qtpR reads the paper, is the unscaled sum: the last `cumulative` value of `qtp_trajectory(fit, "hq_signed")` (not available when `evidence = "bayes"`). On the TPB rows it is 123,276, against 17.36 scaled, because a few very precise rows dominate it. The Bayes factor is also an addition of those scripts, and its scaled sum is a descriptive index, not a Bayes factor.
 - Witte asks for α = β, which is the default.
