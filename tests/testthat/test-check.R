@@ -323,7 +323,7 @@ test_that("TPB integrity checks give the specified values", {
   sr <- chk$se_rounding
   expect_identical(c(sr$rows, sr$rounded, sr$rel_err_25, sr$scored_rel_err_25), c(478L, 289L, 32L, 25L))
   expect_rounds(sr$share, .6046, 4)
-  expect_rounds(sr$hq_share, .066, 3)
+  expect_rounds(sr$hq_share, .397, 3)
 
   im <- chk$implied_n
   expect_rounds(im$q0, 7.45, 2)
@@ -334,7 +334,7 @@ test_that("TPB integrity checks give the specified values", {
   expect_identical(sev[c("duplicate_values", "ci_consistency", "sign_suspect", "outliers", "se_rounding",
                          "implied_n", "within_relation_duplicates")],
                    c(duplicate_values = "past cut-off", ci_consistency = "skipped", sign_suspect = "past cut-off",
-                     outliers = "note", se_rounding = "note", implied_n = "past cut-off",
+                     outliers = "note", se_rounding = "past cut-off", implied_n = "past cut-off",
                      within_relation_duplicates = "ok"))
 })
 
@@ -587,6 +587,7 @@ test_that("TPB HQ checks give the specified values", {
   expect_identical(h$corroborate_but_z_gt_1.96, 21L)
   expect_rounds(h$tq_signed, 20.11, 2)
   expect_rounds(c(h$top5_share, h$hq_unscaled_top5_share), c(.057, .392), 3)
+  expect_rounds(c(h$top5_abs_share, h$hq_unscaled_top5_abs_share), c(.048, .258), 3)
   expect_rounds(h$n_eff_tq, 236, 0)
   expect_rounds(h$hq_unscaled_total, 126970, 0)
   expect_identical(c(h$bf_misleading, h$bf_tau_misleading), c(13L, 0L))
@@ -594,7 +595,7 @@ test_that("TPB HQ checks give the specified values", {
   expect_identical(worst(check_tpb())[c("hq_dead_zone", "hq_tau_decisions", "hq_concentration", "hq_bf_tau",
                                         "hq_se_rounding")],
                    c(hq_dead_zone = "ok", hq_tau_decisions = "past cut-off", hq_concentration = "note",
-                     hq_bf_tau = "note", hq_se_rounding = "ok"))
+                     hq_bf_tau = "note", hq_se_rounding = "past cut-off"))
 })
 
 test_that("the corrected bundled TPB data no longer fail the checks that found the errors of issue #8", {

@@ -31,8 +31,10 @@ Columns:
 \code{coverage} (\code{members_in_data / k}; \code{NA} when \code{k} is blank).
 \item \code{tau_star} (the review's own heterogeneity used for its published
 commitment), \code{tau_star_source} (\code{published}, \code{back-solved}, \code{fixed},
-\code{k = 1}, \code{theory} or an "as stated" reason), \code{h_published} and
-\code{g_published} (the weight factors of the published variance).
+\code{k = 1}, \code{theory}, an "as stated" reason, or
+\verb{0 (SE below the members' fixed-effect SE)} when no tau gives the
+published SE), \code{h_published} and \code{g_published} (the weight factors of
+the published variance).
 \item \code{rec_estimate} (the random-effects pool of the members in the data),
 \code{discrepancy} (published minus recomputed) and
 \code{discrepancy_se_units} (in published SEs).
@@ -42,11 +44,11 @@ commitment), \code{tau_star_source} (\code{published}, \code{back-solved}, \code
 \item \code{members_after_cutoff} (members published after the cutoff year, up
 to the review's year: in press at the search?), \code{members_after_review}
 (members published after the review: likely a year or membership
-error) and \code{candidate_unrecorded}: when fewer members are in the data
-than the review pooled (or \code{k} is blank), the \verb{;}-separated IDs of the
+error) and \code{candidate_unrecorded}: when fewer members are listed than
+the review pooled (or \code{k} is blank), the \verb{;}-separated IDs of the
 samples published before the cutoff that the review did not pool
-(missed or same paper), which may be unrecorded members; \code{""} when
-coverage is complete, \code{NA} for theory values.
+(missed or same paper), which may be unrecorded members; \code{""} when all
+members are listed, \code{NA} for theory values.
 \item \code{included}, \code{scored} (included with an estimate and SE),
 \code{scored_papers}, and \code{no_reference} (scored rows without a comparable
 reference, so without skill; \code{NA} with \code{reference = "none"}).

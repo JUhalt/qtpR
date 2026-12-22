@@ -5,13 +5,13 @@
 # outside service, so the workflow needs no token and works in a private
 # repository.
 #
-# The job reports; it does not judge. There is no minimum that fails it,
-# because no figure for a minimum has a warrant. It fails only if the tests
-# themselves fail when run under covr.
+# The job fails when the tests fail under covr, or when they run less than 85%
+# of the lines (decision D10 in tools/decisions-v0.1.0.md). The 85% is a
+# convention that guards against new code without tests. It says nothing about
+# how good the tests are.
 #
 # It runs only when started by hand (Actions > test-coverage.yaml > Run
-# workflow, or `gh workflow run test-coverage.yaml`), because the Actions
-# minutes of a private repository are limited.
+# workflow, or `gh workflow run test-coverage.yaml`).
 on:
   workflow_dispatch:
 
@@ -53,6 +53,11 @@ jobs:
         run: |
           cov <- covr::package_coverage(type = "tests", quiet = FALSE)
           print(cov)
+          # the lines that no test runs, as file:line
+          missed <- covr::zero_coverage(cov)
+          missed <- unique(paste0(missed$filename, ":", missed$line))
+          cat("Lines that no test runs:", length(missed), "\n")
+          cat(missed, sep = "\n")
           shares <- covr::coverage_to_list(cov)
           by_file <- sort(shares$filecoverage)
           report <- c(
@@ -68,3 +73,4 @@ jobs:
           if (nzchar(summary_file)) {
             cat(report, sep = "\n", file = summary_file, append = TRUE)
           }
+          if (shares$totalcoverage < 85) stop("The tests run less than 85% of the lines", call. = FALSE)

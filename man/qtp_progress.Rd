@@ -63,8 +63,8 @@ the data), \code{overlap_cor} and \code{overlap_known}; the gains \code{crps_gai
 \code{excess_crps_gain}, \code{excess_log_gain}, \code{null_mean_crps},
 \code{null_mean_log}; and the tests \code{p_stable_crps}, \code{p_stable_log},
 \code{change}, \code{change_se}, \code{change_z}, \code{change_p}, \code{change_se_min} and
-\code{change_p_max} (\code{NA} when the overlap is known). Positive gains
-favor \code{review_b}.
+\code{change_p_max} (\code{NA} when the overlap is known; \code{change_p_max} also
+when \code{change_se_min} is 0). Positive gains favor \code{review_b}.
 \item \code{reviews}: one row per checkpoint (in the order of \code{fit$reviews})
 with its skill against the reference on its scored samples that have
 one (\code{ref_status == "ok"}): \code{relation}, \code{review_id}, \code{kind}, \code{n},
@@ -162,7 +162,8 @@ the log score), where checkpoint \eqn{c} predicts
 \code{\link[=qtp_compare]{qtp_compare()}} with the heterogeneity folded into the commitments' SDs.
 The mean gain gets a standard error clustered by paper, and
 \code{crps_gain_p} uses a t distribution with \eqn{G - 1} degrees of freedom
-for \eqn{G} papers (none for one paper). It takes both published values
+for \eqn{G} papers (none for one paper, or when every paper has the same
+mean gain, so that the SE is 0). It takes both published values
 as fixed (Diebold & Mariano, 1995). Checkpoints estimated from
 overlapping data are not fixed, and ignoring their estimation error
 distorts such tests (West, 1996; Clark & McCracken, 2001); test 3 allows
@@ -214,8 +215,13 @@ Monte Carlo SE, printed as \verb{MC SE}, is about \eqn{2\sqrt{q(1-q)/D} =
 there is no test and \verb{p_stable_*} is \code{NA}. This happens for a pair of theory values
 with SE 0: the null takes each to equal the stable effect exactly, so both
 forecast every simulated sample identically and the null gain is always 0,
-whatever the two values are. Use the conditional gain (answer 1) for such
-pairs.
+whatever the two values are. It also happens for two reviews that the model
+takes to be the same weighted mean of the same samples: two recomputed
+reviews with the same members and weights, or two published ones that also
+have the same SE, when their members imply at least that SE. Use the
+conditional gain (answer 1) for such pairs. Draws that differ by less than
+1e-12 of the predictive SDs (of 1 for the log score) count as equal, because
+such differences are rounding error.
 \verb{null_mean_*} is the mean of the draws, which equals the precision-only
 expectation when the scoring \eqn{\tau} is the generating one.
 
@@ -229,7 +235,13 @@ the normalized weights for a recomputed one, 0 without members) and
 \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
 \code{change_z} is the change divided by this SE, and \code{change_p}
-\eqn{= 2 \Phi(-|z|)}. \code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+\eqn{= 2 \Phi(-|z|)}; both are \code{NA} when the SE is 0, as for the pairs
+without a test under 3. When two published reviews pooled the same samples
+and their members imply at least their SEs, only the difference between the
+two SEs is left: SEs of .030 and .031 then give the change a very small SE
+and a very small p-value. Read this as a sign that the two reviews analyzed
+the same data differently, not as evidence of change.
+\code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
 review has no members in the data its overlap is unknown
 (\code{overlap_known = FALSE}) and taken as 0, which gives the largest SE.
 \code{change_se_min} \eqn{= \sqrt{|U_a - U_b|}} and \code{change_p_max} give the

@@ -7,14 +7,25 @@ checkpoint_ids <- function(x, label, empty = FALSE) {
   trimws(x)
 }
 
-checkpoint_values <- function(x, ids, label, positive = FALSE) {
-  if (!is.numeric(x) || is.null(names(x))) stop(label, " needs a named value for every relevant sample",
-                                                call. = FALSE)
+# The values of the samples `ids` in the argument `label`, a vector named by
+# sample ID; `whose` says in errors which samples these are.
+checkpoint_values <- function(x, ids, label, whose, positive = FALSE) {
+  if (!is.numeric(x) || is.null(names(x)))
+    stop(label, " must be a numeric vector with the sample IDs as names", call. = FALSE)
   names(x) <- trimws(names(x))
-  if (anyDuplicated(names(x)) || !all(ids %in% names(x)))
-    stop(label, " needs a named value for every relevant sample", call. = FALSE)
+  samples <- function(id) list_items(paste0("'", id, "'"))
+  twice <- unique(names(x)[duplicated(names(x))])
+  if (length(twice))
+    stop(label, " must name each sample once (repeated: ", samples(twice), ")", call. = FALSE)
+  absent <- setdiff(ids, names(x))
+  if (length(absent))
+    stop(label, " must have a value for every sample of ", whose, " (missing: ",
+         samples(absent), ")", call. = FALSE)
   y <- x[ids]
-  if (any(!is.finite(y)) || (positive && any(y <= 0))) stop("Invalid ", label, call. = FALSE)
+  bad <- !is.finite(y) | (positive & y <= 0)
+  if (any(bad))
+    stop(label, " must be finite", if (positive) " and positive", " (check: ",
+         samples(ids[bad]), ")", call. = FALSE)
   y
 }
 
@@ -77,22 +88,23 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
       stop("Supply sampling variances for quantitative calculations", call. = FALSE)
     return(out)
   }
-  v <- checkpoint_values(variances, ids, "variances", TRUE)
-  weights <- function(w, members) {
-    selected <- if (is.null(w)) 1 / v[members] else checkpoint_values(w, members, "weights", TRUE)
+  v <- checkpoint_values(variances, ids, "variances", "previous and current", TRUE)
+  weights <- function(w, members, whose) {
+    selected <- if (is.null(w)) 1 / v[members] else
+      checkpoint_values(w, members, paste0(whose, "_weights"), whose, TRUE)
     full <- stats::setNames(numeric(length(ids)), ids)
     full[members] <- selected / sum(selected)
     full
   }
-  w1 <- weights(previous_weights, previous)
-  w2 <- weights(current_weights, current)
+  w1 <- weights(previous_weights, previous, "previous")
+  w2 <- weights(current_weights, current, "current")
   covariance <- sum(w1 * w2 * v)
   var1 <- sum(w1^2 * v)
   var2 <- sum(w2^2 * v)
   out$sampling <- c(previous_variance = var1, current_variance = var2, covariance = covariance,
                     correlation = covariance / sqrt(var1 * var2), change_se = sqrt(sum((w2 - w1)^2 * v)))
   if (!is.null(effects)) {
-    y <- checkpoint_values(effects, ids, "effects")
+    y <- checkpoint_values(effects, ids, "effects", "previous and current")
     out$pooled <- c(previous = sum(w1 * y), current = sum(w2 * y), change = sum((w2 - w1) * y))
     out$first_seen_summary <- c(estimate = NA_real_, se = NA_real_)
     if (length(fresh)) {
@@ -212,7 +224,9 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'   observation and columns `estimate`, `predecessor`, `revised`,
 #'   `absolute_error_gain`, `squared_error_gain`,
 #'   `log_lr_revised_vs_predecessor`, `log_score_gain`, `crps_gain` and
-#'   `cluster`.
+#'   `cluster`. `summary()` gives one row per gain: `measure`, `n`
+#'   observations, `clusters`, the `mean` gain, its clustered `se`, and the
+#'   `total`.
 #' @family checkpoints
 #' @examples
 #' # tau = .05 is assumed here for illustration; with real data, estimate it

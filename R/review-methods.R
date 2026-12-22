@@ -155,6 +155,9 @@ print.qtp_review_summary <- function(x, ...) {
   program <- is.na(x$review_id)
   whole <- function(v) ifelse(is.na(v), "", formatC(v, format = "d", big.mark = ""))
   fixed <- function(v, digits) ifelse(is.na(v), "", formatC(v, digits = digits, format = "f"))
+  # Scores in the units of the samples, which may be very small. A skill of
+  # zero but for floating-point error prints as zero.
+  in_units <- function(v) ifelse(is.na(v), "", decimals(ifelse(no_skill(v, x$mean_crps), 0, v), 4))
   label <- ifelse(program, "all", x$review_id)
   columns <- list(review = label)
   if (length(unique(x$relation[!program])) > 1L)
@@ -164,14 +167,14 @@ print.qtp_review_summary <- function(x, ...) {
     year = whole(x$year), cutoff = whole(x$cutoff_year), k = whole(x$k),
     in_data = ifelse(program | x$kind %in% "theory", "", whole(x$members_in_data)),
     scored = whole(x$accuracy_n), papers = whole(x$scored_sources),
-    CRPS = fixed(x$mean_crps, 4), log = fixed(x$mean_log_score, 3),
+    CRPS = in_units(x$mean_crps), log = fixed(x$mean_log_score, 3),
     cover95 = fixed(x$coverage_95, 2), mean_z = fixed(x$mean_z, 2)))
   skill <- s$reference != "none"
   if (skill) {
-    se <- ifelse(is.na(x$skill_crps_se), "NA", fixed(x$skill_crps_se, 4))
+    se <- ifelse(is.na(x$skill_crps_se), "NA", in_units(x$skill_crps_se))
     columns[["skill CRPS (SE)"]] <- ifelse(is.na(x$skill_crps), "",
-                                           paste0(fixed(x$skill_crps, 4), " (", se, ")"))
-    columns$expected <- fixed(x$expected_skill_crps, 4)
+                                           paste0(in_units(x$skill_crps), " (", se, ")"))
+    columns$expected <- in_units(x$expected_skill_crps)
   }
   reference <- switch(s$reference, cumulative = "reference = cumulative meta-analysis",
                       available = "reference = the samples available to each review",
@@ -310,8 +313,10 @@ qtp_membership <- function(fit, relation = NULL) {
 #'   `coverage` (`members_in_data / k`; `NA` when `k` is blank).
 #' * `tau_star` (the review's own heterogeneity used for its published
 #'   commitment), `tau_star_source` (`published`, `back-solved`, `fixed`,
-#'   `k = 1`, `theory` or an "as stated" reason), `h_published` and
-#'   `g_published` (the weight factors of the published variance).
+#'   `k = 1`, `theory`, an "as stated" reason, or
+#'   `0 (SE below the members' fixed-effect SE)` when no tau gives the
+#'   published SE), `h_published` and `g_published` (the weight factors of
+#'   the published variance).
 #' * `rec_estimate` (the random-effects pool of the members in the data),
 #'   `discrepancy` (published minus recomputed) and
 #'   `discrepancy_se_units` (in published SEs).
@@ -321,11 +326,11 @@ qtp_membership <- function(fit, relation = NULL) {
 #' * `members_after_cutoff` (members published after the cutoff year, up
 #'   to the review's year: in press at the search?), `members_after_review`
 #'   (members published after the review: likely a year or membership
-#'   error) and `candidate_unrecorded`: when fewer members are in the data
-#'   than the review pooled (or `k` is blank), the `;`-separated IDs of the
+#'   error) and `candidate_unrecorded`: when fewer members are listed than
+#'   the review pooled (or `k` is blank), the `;`-separated IDs of the
 #'   samples published before the cutoff that the review did not pool
-#'   (missed or same paper), which may be unrecorded members; `""` when
-#'   coverage is complete, `NA` for theory values.
+#'   (missed or same paper), which may be unrecorded members; `""` when all
+#'   members are listed, `NA` for theory values.
 #' * `included`, `scored` (included with an estimate and SE),
 #'   `scored_papers`, and `no_reference` (scored rows without a comparable
 #'   reference, so without skill; `NA` with `reference = "none"`).
@@ -365,7 +370,7 @@ qtp_diagnostics.qtp_review_fit <- function(fit, ...) {
   pooled <- d$status == "pooled"
   out$members_after_cutoff <- count(pooled & d$year > d$cutoff_year & d$year <= d$review_year)
   out$members_after_review <- count(pooled & d$year > d$review_year)
-  incomplete <- rv$kind == "review" & (is.na(rv$k) | rv$members_in_data < rv$k)
+  incomplete <- rv$kind == "review" & (is.na(rv$k) | rv$n_pooled < rv$k)
   candidate <- d$status %in% c("missed", "same_paper") & d$year < d$cutoff_year
   out$candidate_unrecorded <- vapply(seq_len(nrow(rv)), function(c) {
     if (rv$kind[c] == "theory") return(NA_character_)

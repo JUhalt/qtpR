@@ -2,7 +2,7 @@
 import csv, json, math, os, sys
 from collections import Counter, defaultdict
 
-OUT = 'C:/Users/TheGr/AppData/Local/Temp/claude/s/374784564941/scratchpad/chain/build/tpb'
+OUT = 'chain/build/tpb'  # relative to the scratch folder of the original run; adjust before running
 sys.stdout.reconfigure(encoding='utf-8')
 NUM = json.load(open(f'{OUT}/work/numbers.json', encoding='utf-8'))
 V = NUM['validation']

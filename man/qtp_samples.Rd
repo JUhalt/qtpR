@@ -30,7 +30,9 @@ strings, as variables holding strings, or as bare names, as in
 \code{\link[=qtp]{qtp()}}. \code{paper} and \code{pooled_in} are optional: when no column has
 their default name, each sample is its own paper and no review
 membership is recorded. A blank paper cell also makes the sample its
-own paper (its \code{sample_id} is used as \code{paper_id}).}
+own paper: its \code{sample_id} is used as \code{paper_id}. If other samples give
+that ID as their paper (possible when samples and papers are both
+numbered from 1), they all count as one paper, and an issue names them.}
 
 \item{moderators}{Optional character vector naming further columns to
 keep, for example a method or measure used to split results. Each must
@@ -76,7 +78,8 @@ it is listed, but never scored or pooled. \code{pooled_in} becomes the union of
 the review IDs listed on the sample's rows.
 
 Problems that do not stop the preparation (composites were averaged;
-\code{pooled_in} differs across the rows of a sample) are stored in
+\code{pooled_in} differs across the rows of a sample; a blank paper cell links
+a sample to the paper of others) are stored in
 \code{attr(x, "issues")} and raised as one warning. Errors name the samples
 and their rows in \code{data}; for a file read with \code{\link[=qtp_read]{qtp_read()}}, these are
 the data rows below the header, not counting empty rows.

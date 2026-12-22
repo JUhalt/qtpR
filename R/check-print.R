@@ -3,7 +3,7 @@
 check_collapse_labels <- function(x) {
   st <- x$settings
   method <- st$tau_method %||% "DL"
-  c(tau_dl_outside_ci = sprintf("%s tau lies outside its Q-profile %d%% CI", method, round(100 * st$level)),
+  c(tau_dl_outside_ci = sprintf("%s tau lies outside its Q-profile %s%% CI", method, format(100 * st$level)),
     tau_estimator_ratio = sprintf("PM tau differs from DL tau by more than a factor of %.2f",
                                   st$thresholds$tau_ratio[2L]),
     tau_influential_row = sprintf("one estimate moves %s tau by more than a factor of %.2f", method,
@@ -82,6 +82,8 @@ check_advice_variants <- list(
     unknown = "Primary-study overlap is unknown: list each row's primary studies in a primary_studies column (semicolon-separated IDs), or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     partial = "Overlap is only partly known: list the primary studies of every scored row, or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     known_shared = "Sources share primary studies, so their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources and report results both ways."),
+  effect_type = c(
+    unknown = "Some effect types are not known, so it is open whether the commitments and the rows they are scored against are of one type: fill in the types that the message names."),
   tau_dl_outside_ci = c(
     no_sensitivity = "DL tau is unreliable in these relations (often one row with a tiny SE dominates). Compare it with PM and REML tau in x$tau, and check the most influential row; to see the scores under another tau, refit with tau set to those values (a named vector with one value per relation)."),
   tau_estimator_ratio = c(
@@ -95,6 +97,9 @@ check_advice_variant <- function(key, x) {
   switch(key,
          se_rounding = , pit_reference = scale,
          overlap = x$overlap$state %||% NA_character_,
+         # A table without a mix or a mismatch: the finding is a missing type
+         effect_type = if (is.null(x$effect_type) || any(x$effect_type$mixed | x$effect_type$mismatch))
+           NA_character_ else "unknown",
          tau_dl_outside_ci = , tau_estimator_ratio =
            if (is.null(x$tau_sensitivity)) "no_sensitivity" else NA_character_,
          NA_character_)

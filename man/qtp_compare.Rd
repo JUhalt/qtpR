@@ -53,7 +53,9 @@ A data frame of class \code{qtp_comparison} with one row per
 observation and columns \code{estimate}, \code{predecessor}, \code{revised},
 \code{absolute_error_gain}, \code{squared_error_gain},
 \code{log_lr_revised_vs_predecessor}, \code{log_score_gain}, \code{crps_gain} and
-\code{cluster}.
+\code{cluster}. \code{summary()} gives one row per gain: \code{measure}, \code{n}
+observations, \code{clusters}, the \code{mean} gain, its clustered \code{se}, and the
+\code{total}.
 }
 \description{
 Scores two fixed commitments on exactly the same observations, which

@@ -2,10 +2,12 @@
 # holding a string, or a bare column name. The expression is evaluated
 # first, so a wrapper such as function(data, se) qtp(data, se = se) uses the
 # column named by its argument even when a column called "se" also exists.
+# The string is returned without names: in c(se = cols["se"]) they would turn
+# the field into "se.se", and the default column would be used instead.
 column_arg <- function(expr, env, data, label, caller = "qtp()") {
-  if (is.character(expr) && length(expr) == 1L && !is.na(expr)) return(expr)
+  if (is.character(expr) && length(expr) == 1L && !is.na(expr)) return(unname(expr))
   value <- tryCatch(eval(expr, env), error = function(e) NULL)
-  if (is.character(value) && length(value) == 1L && !is.na(value)) return(value)
+  if (is.character(value) && length(value) == 1L && !is.na(value)) return(unname(value))
   if (is.symbol(expr) && as.character(expr) %in% names(data)) return(as.character(expr))
   if (is.numeric(value))
     stop(caller, " takes column names, not values: give ", label, " as the name of a column ",
@@ -40,7 +42,10 @@ as_numeric_column <- function(x, label) {
     if (any(bad)) stop(label, " has a non-numeric value at row ", which(bad)[1L], call. = FALSE)
     x <- value
   }
-  if (!is.numeric(x) || any(is.infinite(x))) stop(label, " must be numeric", call. = FALSE)
+  if (!is.numeric(x)) stop(label, " must be numeric", call. = FALSE)
+  if (any(is.infinite(x)))
+    stop(label, " has an infinite value at row ", which(is.infinite(x))[1L],
+         ": enter a finite number (a blank cell or NA counts as missing)", call. = FALSE)
   as.numeric(x)
 }
 
@@ -83,7 +88,7 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
   # otherwise the argument is taken as a bare column name.
   pick <- function(expr, forced, label) {
     value <- tryCatch(forced(), error = function(e) NULL)
-    if (is.character(value) && length(value) == 1L && !is.na(value)) return(value)
+    if (is.character(value) && length(value) == 1L && !is.na(value)) return(unname(value))
     column_arg(expr, env, data, label, caller = "qtp_prepare()")
   }
   given <- list(relation = pick(substitute(relation), function() relation, "relation"),
@@ -99,9 +104,14 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
   if (anyNA(fields) || !all(vapply(fields, is.character, logical(1))))
     stop("Specify one column name for each field", call. = FALSE)
   absent <- fields[!fields %in% names(data)]
-  if (length(absent))
-    stop("Column(s) not found: ", paste0(names(absent), " (looked for '", absent, "')",
-                                         collapse = ", "), call. = FALSE)
+  if (length(absent)) {
+    # the arguments that name the columns `estimate` and `source_id` are
+    # called `effect` and `source`
+    argument <- c(estimate = "effect", source_id = "source")[names(absent)]
+    argument <- ifelse(is.na(argument), names(absent), argument)
+    stop("Column(s) not found: ", paste0(names(absent), " (looked for '", absent, "'; to use another column: ",
+                                         argument, " = \"its name\")", collapse = ", "), call. = FALSE)
+  }
   optional <- c(delta = delta, delta_se = delta_se)
   defaults <- c(delta = "delta", delta_se = "delta_se")
   missing_optional <- !optional %in% names(data) & optional != defaults
@@ -137,7 +147,11 @@ split_ids <- function(x) {
   })
 }
 
-normalized_id <- function(x) gsub("[^a-z0-9.]", "", tolower(x))
+# IDs without case, spaces and punctuation (dots stay). Letters of every script
+# are kept, with their marks: two IDs that differ only in such letters would
+# otherwise look alike. Unlike [:alnum:], \p does not depend on the locale.
+normalized_id <- function(x)
+  gsub("[^\\p{L}\\p{M}\\p{N}.]", "", tolower(enc2utf8(as.character(x))), perl = TRUE)
 
 #' Attach founding commitments to every observation
 #'
@@ -582,8 +596,51 @@ stacking_hint <- function(d, mapped = character()) {
 #'   column with the variable's own name.
 #' @param exclude_founders Deprecated. `TRUE` corresponds to
 #'   `holdout = "source"` and `FALSE` to `holdout = "none"`.
+#' @section Columns of `rows`:
+#' `fit$rows` holds one row per row of `data`, with the columns of `data`
+#' and the ones below. A column of `data` with one of these names is
+#' overwritten, except those marked "read".
+#'
+#' * **Commitment** (from [qtp_founders()]; with `commitment = "provided"`
+#'   the first five are read from the data): `delta`, the committed value;
+#'   `delta_se`, its stated uncertainty; `anchor_id`, the source or sources
+#'   it comes from; `anchor_year`, their year; `anchor_type`, the kind of
+#'   commitment; `anchor_tau_share`, the share of \eqn{\tau^2} added to the
+#'   commitment's variance (1 divided by the number of source IDs it
+#'   names when it is an estimate from these data, otherwise 0).
+#' * **Status and holdout**: `founder_status` (`"provided"`,
+#'   `"no_commitment"` or `"unknown_anchor"`; with
+#'   `commitment = "earliest"`, `"resolved"`, `"pooled"`, `"tied"` or
+#'   `"no_scorable_estimate"`); `ambiguous_founder`, `TRUE` for tied
+#'   earliest estimates; `same_source`, whether the row comes from the
+#'   commitment's own source (`NA` when that source is unknown);
+#'   `before_anchor` and `later`, whether the row's year is before or
+#'   after `anchor_year`; and `included`, whether the row counts as a test
+#'   of its commitment under `holdout`.
+#' * **Accuracy**: `signed_error` (`estimate - delta`), `absolute_error`;
+#'   `tau`, the between-study SD used for the row, and `tau_source`
+#'   (`"relation"`, `"other relations"`, `"none (0)"` or `"supplied"`);
+#'   `commitment_sd`, the commitment's predictive SD; and the columns of
+#'   [qtp_accuracy()]: `pred_sd`, `z`, `pit`, `log_score`, `crps`,
+#'   `covered_50`, `covered_80` and `covered_95`.
+#' * **Reference and skill**: `ref_delta` and `ref_delta_se`, the pooled
+#'   estimate of the relation's rows from earlier years and its SE;
+#'   `ref_log_score` and `ref_crps`, its scores; `skill_log`
+#'   (`log_score - ref_log_score`) and `skill_crps` (`ref_crps - crps`).
+#'   All six are `NA` without earlier evidence.
+#' * **Evidence against zero** (from [qtp_hq()]): `log_lr`, `hq_positive`,
+#'   `hq_signed`, `log_bf`, `positive_scaled`, `signed_scaled`, `bf_scaled`
+#'   and `bf_misleading`.
+#'
+#' Scores are computed for every row that has an estimate, an SE and a
+#' commitment. The program's figures use the rows with `included` equal to
+#' `TRUE`, so select those (and a non-missing `crps`) before you summarize
+#' a column yourself.
 #' @return An object of class `qtp_fit`: a list holding `rows` (the data
-#'   with commitments, inclusion flags and all scores) and the settings.
+#'   with commitments, inclusion flags and all scores; see "Columns of
+#'   `rows`") and the settings `commitment`, `holdout`, `evidence`, `tau`,
+#'   `reference`, `ties`, `alpha` and `beta`, and `issues`, the texts of
+#'   the points to review.
 #'   Use [summary()][summary.qtp_fit], [qtp_aggregate()],
 #'   [qtp_trajectory()], [qtp_diagnostics()], [qtp_sensitivity()] and
 #'   [plot()][plot.qtp_fit] on it.
@@ -625,11 +682,7 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
   d <- do.call(qtp_prepare, c(list(data), columns))
   d <- qtp_founders(d, commitment, ties)
   for (key in intersect(c("metric", "se_metric"), names(d))) d[[key]] <- blank_to_na(d[[key]])
-  if (all(c("metric", "se_metric") %in% names(d)) && any(d$metric != d$se_metric, na.rm = TRUE))
-    stop("Effect and SE scales disagree; harmonize them before scoring", call. = FALSE)
-  if ("metric" %in% names(d) && any(tapply(d$metric, d$relation, function(x)
-      length(unique(stats::na.omit(x))) > 1L)))
-    stop("Multiple effect metrics within a relation; harmonize them before scoring", call. = FALSE)
+  check_metrics(d)
   d$included <- holdout_rows(d, holdout)
   if (!any(d$included & !is.na(d$estimate) & !is.na(d$se)))
     stop(no_rows_message(d, holdout), call. = FALSE)
@@ -664,6 +717,33 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
   fit
 }
 
+# Stops when an effect and its SE, or the effects of one relation, are
+# labeled with different scales. Labels are compared as written.
+check_metrics <- function(d) {
+  if (!"metric" %in% names(d)) return(invisible())
+  advice <- function(alike) if (alike)
+    ". The labels differ only in upper and lower case: write them alike" else
+      ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())"
+  if ("se_metric" %in% names(d)) {
+    rows <- which(d$metric != d$se_metric)
+    if (length(rows)) {
+      effect <- d$metric[rows]
+      error <- d$se_metric[rows]
+      stop("Effect and SE scales disagree (metric and se_metric): ",
+           describe_rows(rows, paste(effect, "and", error), "row"),
+           advice(all(tolower(effect) == tolower(error))), call. = FALSE)
+    }
+  }
+  labels <- lapply(split(d$metric, d$relation), function(x) unique(stats::na.omit(x)))
+  mixed <- names(labels)[lengths(labels) > 1L]
+  if (!length(mixed)) return(invisible())
+  rows <- which(d$relation == mixed[1L] & !is.na(d$metric))
+  stop("Multiple effect metrics within a relation: '", mixed[1L], "' has ",
+       describe_rows(rows, d$metric[rows], "row"),
+       if (length(mixed) > 1L) paste0(" (", length(mixed) - 1L, " more relation(s) mix metrics)"),
+       advice(length(unique(tolower(labels[[mixed[1L]]]))) == 1L), call. = FALSE)
+}
+
 # Rows whose blank delta_se is not read as 0 (test SCO-016 of
 # studies/sim3-defaults): scored rows (included, with an estimate, an SE
 # and a commitment) whose commitment is not theory-derived and carries no
@@ -691,9 +771,24 @@ stop_blank_commitment_se <- function(rows) {
 no_rows_message <- function(d, holdout) {
   ex <- exclusion_counts(d)
   lacking <- sum(d$included & (is.na(d$estimate) | is.na(d$se)))
+  # Why rows have no commitment: a blank delta ("provided"), or first
+  # estimates that are tied or missing ("earliest").
+  status <- d$founder_status[is.na(d$delta)]
+  # Pooling the ties helps only when it leaves an estimate to score.
+  poolable <- "tied" %in% status && {
+    p <- qtp_founders(d[d$founder_status %in% "tied", , drop = FALSE], "earliest", "pool")
+    any(holdout_rows(p, holdout) & !is.na(p$estimate) & !is.na(p$se))
+  }
   advice <- c(
-    if (ex[["no commitment"]] > 0L)
+    if ("no_commitment" %in% status)
       "fill in delta (commitment = 'provided') or use commitment = 'earliest'",
+    if ("tied" %in% status)
+      paste0(if (poolable) "use ties = 'pool' or ", "supply commitments (commitment = ",
+             "'provided'), because the earliest estimates are tied",
+             if (!poolable) " and there are no later ones from other sources to score"),
+    if ("no_scorable_estimate" %in% status)
+      paste("supply estimate and se in each relation (its first estimate becomes the commitment,",
+            "and estimates from other sources are scored against it)"),
     if (ex[["unknown anchor"]] > 0L)
       paste("supply anchor_id (give commitments not taken from these data a distinct ID such as",
             "'external') or mark theory-derived commitments with anchor_type = 'theory_derived'"),
@@ -865,7 +960,9 @@ hq_bayes <- function(estimate, se, delta, delta_se) {
 #' sources. Evidence-against-zero columns: `signed_scored`, `signed_total`
 #' (variance-scaled signed TQ), `bayes_scored` and `bayes_total` (sum of
 #' variance-scaled log Bayes factors, a descriptive index rather than a
-#' Bayes factor).
+#' Bayes factor). `skill_log_se` and `skill_crps_se` are the standard
+#' errors named above, and `anchor_type` lists the kinds of commitment in
+#' the group.
 #'
 #' @param fit A `qtp_fit`.
 #' @param by `"program"` for one row, or the name of any column of
@@ -882,7 +979,7 @@ hq_bayes <- function(estimate, se, delta, delta_se) {
 qtp_aggregate <- function(fit, by = "program") {
   check_fit(fit)
   d <- fit$rows
-  if (!is.character(by) || length(by) != 1L) stop("by must be a single string", call. = FALSE)
+  if (!is.character(by) || length(by) != 1L || is.na(by)) stop("by must be a single string", call. = FALSE)
   groups <- if (by == "program") list(program = seq_len(nrow(d))) else {
     if (!by %in% names(d)) stop("Column '", by, "' not found in fit$rows", call. = FALSE)
     key <- as.character(d[[by]])
@@ -926,7 +1023,7 @@ qtp_aggregate <- function(fit, by = "program") {
 }
 
 check_fit <- function(fit) {
-  if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp()", call. = FALSE)
+  if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp() or qtp_reviews()", call. = FALSE)
 }
 
 skill_scores <- c("skill_log", "skill_crps")
@@ -1333,8 +1430,8 @@ plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "
   type <- match.arg(type)
   if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 to plot fits", call. = FALSE)
   if (type == "calibration") {
-    d <- x$rows[x$rows$included & stats::complete.cases(x$rows[c("estimate", "delta")]), , drop = FALSE]
-    covered <- mean(d$covered_95, na.rm = TRUE)
+    d <- x$rows[x$rows$included & !is.na(x$rows$crps), , drop = FALSE]
+    covered <- mean(d$covered_95)
     return(ggplot2::ggplot(d, ggplot2::aes(x = .data$delta, y = .data$estimate)) +
       ggplot2::geom_abline(slope = 1, intercept = 0, colour = "grey45") +
       ggplot2::geom_point(alpha = .45, colour = "#246777") + ggplot2::coord_equal() +

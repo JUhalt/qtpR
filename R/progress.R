@@ -67,7 +67,8 @@
 #' [qtp_compare()] with the heterogeneity folded into the commitments' SDs.
 #' The mean gain gets a standard error clustered by paper, and
 #' `crps_gain_p` uses a t distribution with \eqn{G - 1} degrees of freedom
-#' for \eqn{G} papers (none for one paper). It takes both published values
+#' for \eqn{G} papers (none for one paper, or when every paper has the same
+#' mean gain, so that the SE is 0). It takes both published values
 #' as fixed (Diebold & Mariano, 1995). Checkpoints estimated from
 #' overlapping data are not fixed, and ignoring their estimation error
 #' distorts such tests (West, 1996; Clark & McCracken, 2001); test 3 allows
@@ -119,8 +120,13 @@
 #' there is no test and `p_stable_*` is `NA`. This happens for a pair of theory values
 #' with SE 0: the null takes each to equal the stable effect exactly, so both
 #' forecast every simulated sample identically and the null gain is always 0,
-#' whatever the two values are. Use the conditional gain (answer 1) for such
-#' pairs.
+#' whatever the two values are. It also happens for two reviews that the model
+#' takes to be the same weighted mean of the same samples: two recomputed
+#' reviews with the same members and weights, or two published ones that also
+#' have the same SE, when their members imply at least that SE. Use the
+#' conditional gain (answer 1) for such pairs. Draws that differ by less than
+#' 1e-12 of the predictive SDs (of 1 for the log score) count as equal, because
+#' such differences are rounding error.
 #' `null_mean_*` is the mean of the draws, which equals the precision-only
 #' expectation when the scoring \eqn{\tau} is the generating one.
 #'
@@ -134,7 +140,13 @@
 #' \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
 #'   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
 #' `change_z` is the change divided by this SE, and `change_p`
-#' \eqn{= 2 \Phi(-|z|)}. `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+#' \eqn{= 2 \Phi(-|z|)}; both are `NA` when the SE is 0, as for the pairs
+#' without a test under 3. When two published reviews pooled the same samples
+#' and their members imply at least their SEs, only the difference between the
+#' two SEs is left: SEs of .030 and .031 then give the change a very small SE
+#' and a very small p-value. Read this as a sign that the two reviews analyzed
+#' the same data differently, not as evidence of change.
+#' `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
 #' review has no members in the data its overlap is unknown
 #' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE.
 #' `change_se_min` \eqn{= \sqrt{|U_a - U_b|}} and `change_p_max` give the
@@ -295,8 +307,8 @@
 #'     `excess_crps_gain`, `excess_log_gain`, `null_mean_crps`,
 #'     `null_mean_log`; and the tests `p_stable_crps`, `p_stable_log`,
 #'     `change`, `change_se`, `change_z`, `change_p`, `change_se_min` and
-#'     `change_p_max` (`NA` when the overlap is known). Positive gains
-#'     favor `review_b`.
+#'     `change_p_max` (`NA` when the overlap is known; `change_p_max` also
+#'     when `change_se_min` is 0). Positive gains favor `review_b`.
 #'   * `reviews`: one row per checkpoint (in the order of `fit$reviews`)
 #'     with its skill against the reference on its scored samples that have
 #'     one (`ref_status == "ok"`): `relation`, `review_id`, `kind`, `n`,
@@ -392,7 +404,8 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
     stop("The fit has no relation with both usable samples and reviews, so there is nothing ",
          "to compare", call. = FALSE)
 
-  plan <- lapply(fit$linear, progress_plan, d = d, pairs = pairs)
+  plan <- lapply(fit$linear, progress_plan, d = d, pairs = pairs,
+                 recomputed = fit$commitment == "recomputed")
   parts <- lapply(plan, progress_relation, d = d, reference = fit$reference, by = by)
 
   # The stable-effect null draws, under the seed; the caller's state is restored.
@@ -441,7 +454,7 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
 
 # The checkpoints of one relation (element l of fit$linear): their scored
 # rows in sample order, and the pairs to compare.
-progress_plan <- function(l, d, pairs) {
+progress_plan <- function(l, d, pairs, recomputed) {
   scored <- d$included & !is.na(d$estimate) & !is.na(d$se)
   reviews <- lapply(l$reviews, function(x) {
     rows <- which(scored & d$relation == l$relation & d$review_id == x$review_id)
@@ -452,7 +465,7 @@ progress_plan <- function(l, d, pairs) {
          members = x$members, theta = x$theta, pool = x$avail$pool, rows = rows, pos = pos[o],
          ok = !is.na(d$skill_crps[rows]))
   })
-  list(l = l, reviews = reviews, pairs = progress_pairs(reviews, pairs))
+  list(l = l, reviews = reviews, pairs = progress_pairs(reviews, pairs), recomputed = recomputed)
 }
 
 # Pairs (a, b) of positions in `reviews`, by block. Checkpoints without a
@@ -503,19 +516,28 @@ progress_relation <- function(x, d, reference, by) {
     which(vapply(reviews, function(r) any(r$ok), logical(1)))
   skill <- lapply(tested_reviews, function(i) {
     rows <- reviews[[i]]$rows[reviews[[i]]$ok]
-    c(crps = mean(d$skill_crps[rows]), log = mean(d$skill_log[rows]))
+    ref_sd <- sqrt(d$se[rows]^2 + d$ref_delta_se[rows]^2 + d$tau[rows]^2)
+    c(crps = mean(d$skill_crps[rows]), log = mean(d$skill_log[rows]),
+      scale = max(d$pred_sd[rows], ref_sd))
   })
   tested_pairs <- which(pair_rows$n > 0L)
   chain <- intersect(tested_pairs, which(pair_rows$block == "reviews"))
   chain_gains <- do.call(rbind, lapply(out[chain], `[[`, "gains"))
+  # What rounding error is relative to: for the CRPS, which has the units of the
+  # estimates, the largest predictive SD behind a statistic; 1 for the log score.
+  pair_scale <- vapply(out[tested_pairs], `[[`, 0, "scale")
+  chain_scale <- if (length(chain)) max(pair_scale[match(chain, tested_pairs)])
   pooled <- if (length(chain))
-    c(crps = mean(chain_gains$crps_gain), log = mean(chain_gains$log_score_gain))
+    c(crps = progress_zero(mean(chain_gains$crps_gain), chain_scale),
+      log = progress_zero(mean(chain_gains$log_score_gain), 1))
   obs_crps <- c(vapply(skill, `[[`, 0, "crps"), pair_rows$crps_gain[tested_pairs], pooled["crps"])
   obs_log <- c(vapply(skill, `[[`, 0, "log"), pair_rows$log_gain[tested_pairs], pooled["log"])
+  scale <- c(vapply(skill, `[[`, 0, "scale"), pair_scale, chain_scale)
   tests <- list(reviews = tested_reviews, pairs = tested_pairs, chain = chain,
                 a = x$pairs$a[tested_pairs], b = x$pairs$b[tested_pairs],
                 common = lapply(out[tested_pairs], `[[`, "common"),
-                n = pair_rows$n[tested_pairs], obs = unname(c(obs_crps, obs_log)))
+                n = pair_rows$n[tested_pairs], obs = unname(c(obs_crps, obs_log)),
+                scale = c(scale, rep(1, length(scale))))
 
   relation <- progress_relation_template()
   relation[1L, "relation"] <- l$relation
@@ -525,11 +547,12 @@ progress_relation <- function(x, d, reference, by) {
   if (length(chain)) {
     expected <- do.call(rbind, lapply(out[chain], `[[`, "expected"))
     relation$crps_gain <- pooled[["crps"]]
-    relation$crps_gain_se <- cluster_se(chain_gains$crps_gain, chain_gains$cluster)
-    relation$expected_crps_gain <- mean(expected[, "crps"])
+    relation$crps_gain_se <- progress_zero(cluster_se(chain_gains$crps_gain, chain_gains$cluster),
+                                           chain_scale)
+    relation$expected_crps_gain <- progress_zero(mean(expected[, "crps"]), chain_scale)
     relation$log_gain <- pooled[["log"]]
-    relation$log_gain_se <- cluster_se(chain_gains$log_score_gain, chain_gains$cluster)
-    relation$expected_log_gain <- mean(expected[, "log"])
+    relation$log_gain_se <- progress_zero(cluster_se(chain_gains$log_score_gain, chain_gains$cluster), 1)
+    relation$expected_log_gain <- progress_zero(mean(expected[, "log"]), 1)
   }
   review_rows <- lapply(seq_along(reviews), function(i) {
     r <- reviews[[i]]
@@ -598,14 +621,18 @@ progress_pair <- function(x, d, block, a, b, by) {
   tb <- rb$theta
   covariance <- progress_covariance(l, ra$members, ta$weight, rb$members, tb$weight)
   row$change <- tb$delta - ta$delta
-  row$change_se <- sqrt(max(0, ta$var + tb$var - 2 * covariance))
+  row$change_se <- sqrt(progress_change_var(l, ra$members, ta, rb$members, tb))
+  # Recomputed reviews with the same weights on the same samples are one
+  # forecast; their values and SDs can still differ by rounding.
+  same <- x$recomputed && block == "reviews" && row$change_se == 0
+  if (same) row$change <- 0
   if (row$change_se > 0) {
     row$change_z <- row$change / row$change_se
     row$change_p <- 2 * stats::pnorm(-abs(row$change_z))
   }
   if (ta$var > 0 && tb$var > 0) row$overlap_cor <- covariance / sqrt(ta$var * tb$var)
   if (!row$overlap_known) {
-    row$change_se_min <- sqrt(abs(ta$var - tb$var))
+    row$change_se_min <- sqrt(progress_zero(abs(ta$var - tb$var), ta$var + tb$var))
     if (row$change_se_min > 0)
       row$change_p_max <- 2 * stats::pnorm(-abs(row$change) / row$change_se_min)
   }
@@ -613,11 +640,13 @@ progress_pair <- function(x, d, block, a, b, by) {
   if (!length(common)) return(result)
 
   # 1. Conditional gains (both values fixed) and 2. precision-only expectations.
-  gains <- progress_compare(d, rows_a, rows_b)
+  forecast_b <- if (same) rows_a else rows_b
+  gains <- progress_compare(d, rows_a, forecast_b)
   p_a <- d$pred_sd[rows_a]^2
-  p_b <- d$pred_sd[rows_b]^2
+  p_b <- d$pred_sd[forecast_b]^2
   expected <- cbind(crps = (sqrt(p_a) - sqrt(p_b)) / sqrt(pi), log = 0.5 * log(p_a / p_b))
-  stats <- progress_gain_stats(gains, expected)
+  result$scale <- sqrt(max(p_a, p_b))
+  stats <- progress_gain_stats(gains, expected, result$scale)
   row[names(stats)] <- stats
   row$excess_crps_gain <- row$crps_gain - row$expected_crps_gain
   row$excess_log_gain <- row$log_gain - row$expected_log_gain
@@ -633,7 +662,8 @@ progress_pair <- function(x, d, block, a, b, by) {
     keys <- sort(unique(value), method = "radix")
     result$strata <- do.call(rbind, lapply(keys, function(k) {
       i <- value == k
-      s <- progress_gain_stats(gains[i, , drop = FALSE], expected[i, , drop = FALSE])
+      s <- progress_gain_stats(gains[i, , drop = FALSE], expected[i, , drop = FALSE],
+                               sqrt(max(p_a[i], p_b[i])))
       cbind(data.frame(relation = l$relation, block = block, review_a = ra$review_id,
                        review_b = rb$review_id, stratum = k, stringsAsFactors = FALSE),
             as.data.frame(s[c("n", "clusters", "crps_gain", "crps_gain_se", "crps_gain_p",
@@ -653,19 +683,58 @@ progress_compare <- function(d, rows_a, rows_b) {
               cluster = d$paper_id[rows_a])
 }
 
-# Mean gains with paper-clustered SEs and t p-values on G - 1 df.
-progress_gain_stats <- function(gains, expected) {
+# Mean gains with paper-clustered SEs and t p-values on G - 1 df. Rounding error
+# counts as 0: the gain and the expected gain of two equal forecasts, and the SE
+# when every paper has the same mean gain. With an SE of 0 there is no test.
+# `sd` is the largest predictive SD, the size of the terms of the CRPS.
+progress_gain_stats <- function(gains, expected, sd) {
   paper <- gains$cluster
   g <- length(unique(paper))
   t_p <- function(estimate, se) if (g >= 2L && !is.na(se) && se > 0)
     2 * stats::pt(-abs(estimate / se), g - 1L) else NA_real_
-  crps_se <- cluster_se(gains$crps_gain, paper)
-  log_se <- cluster_se(gains$log_score_gain, paper)
-  list(n = nrow(gains), clusters = g, crps_gain = mean(gains$crps_gain), crps_gain_se = crps_se,
-       crps_gain_p = t_p(mean(gains$crps_gain), crps_se),
-       log_gain = mean(gains$log_score_gain), log_gain_se = log_se,
-       log_gain_p = t_p(mean(gains$log_score_gain), log_se),
-       expected_crps_gain = mean(expected[, "crps"]), expected_log_gain = mean(expected[, "log"]))
+  crps <- progress_zero(mean(gains$crps_gain), sd)
+  crps_se <- progress_zero(cluster_se(gains$crps_gain, paper), sd)
+  log <- progress_zero(mean(gains$log_score_gain), 1)
+  log_se <- progress_zero(cluster_se(gains$log_score_gain, paper), 1)
+  list(n = nrow(gains), clusters = g, crps_gain = crps, crps_gain_se = crps_se,
+       crps_gain_p = t_p(crps, crps_se), log_gain = log, log_gain_se = log_se,
+       log_gain_p = t_p(log, log_se),
+       expected_crps_gain = progress_zero(mean(expected[, "crps"]), sd),
+       expected_log_gain = progress_zero(mean(expected[, "log"]), 1))
+}
+
+# A difference smaller than this share of the terms it is computed from is
+# rounding error: double precision (2.2e-16) times up to 4,500 operations.
+progress_rounding <- 1e-12
+
+# x, with 0 for values that are only rounding error of terms of the size `size`.
+progress_zero <- function(x, size) {
+  x[abs(x) <= progress_rounding * size] <- 0
+  x
+}
+
+# Variance of the independent residual of a checkpoint, U - pi^2 Q. It is 0 in
+# exact arithmetic when the members imply all of U, and then rounding error.
+progress_resid_var <- function(theta) progress_zero(theta$resid_var, theta$var)
+
+# Variance of the change from checkpoint a to b (members ma and mb, linear
+# forms ta and tb) under the generating model. It equals Ua + Ub - 2 Cab, but is
+# computed from the differences of the weights: a sum of squares, so that a
+# small variance is not lost in the rounding error of three large terms.
+progress_change_var <- function(l, ma, ta, mb, tb) {
+  v <- progress_resid_var(ta) + progress_resid_var(tb)
+  ids <- union(ma, mb)
+  if (length(ids)) {
+    w <- numeric(length(ids))
+    w[match(mb, ids)] <- tb$weight
+    at <- match(ma, ids)
+    w[at] <- w[at] - ta$weight
+    shared <- l$paper_cor * l$tau_gen^2
+    v <- v + sum(w^2 * (l$se[ids]^2 + l$tau_gen^2 - shared)) +
+      shared * sum(rowsum(w, l$paper[ids])^2)
+  }
+  # v is made of squares of the weights' differences, so its share is squared too.
+  if (v > progress_rounding^2 * (ta$var + tb$var)) v else 0
 }
 
 # Covariance of two checkpoints drawn as linear forms wa' y* and wb' y* over
@@ -743,7 +812,7 @@ progress_null <- function(x, tests, d, reference, draws) {
     prep[[i]] <- p
   }
   obs <- matrix(tests$obs, k, 2L)
-  tol <- 1e-12 * pmax(abs(obs), 1)
+  tol <- progress_rounding * pmax(abs(obs), tests$scale)
   acc <- list(ge = matrix(0, k, 2L), le = matrix(0, k, 2L), sum = matrix(0, k, 2L),
               sq = matrix(0, k, 2L), lo = matrix(Inf, k, 2L), hi = matrix(-Inf, k, 2L))
   done <- 0
@@ -821,12 +890,15 @@ progress_draw_samples <- function(l, size) {
 }
 
 # Null draws of a checkpoint: its weights on its members plus an
-# independent residual, so that its variance is its null variance U.
+# independent residual, so that its variance is its null variance U. A
+# residual variance that is only rounding error takes its random numbers but
+# adds nothing, so that results at a given seed stay as they were.
 progress_draw_theta <- function(r, y, size) {
   theta <- r$theta
   out <- if (length(r$members) && any(theta$weight != 0))
     drop(crossprod(theta$weight, y[r$members, , drop = FALSE])) else numeric(size)
-  if (isTRUE(theta$resid_var > 0)) out <- out + sqrt(theta$resid_var) * stats::rnorm(size)
+  if (isTRUE(theta$resid_var > 0))
+    out <- out + sqrt(progress_resid_var(theta)) * stats::rnorm(size)
   out
 }
 
@@ -869,10 +941,11 @@ progress_fill <- function(part, null, draws) {
   n_pair <- length(tests$pairs)
   p <- pmin(2 * pmin((1 + null$ge) / (draws + 1), (1 + null$le) / (draws + 1)), 1)
   # A statistic whose null draws never vary (two theory values with SE 0, which the
-  # null takes to equal the stable effect exactly) has no test: its p-value would be
-  # the minimum for any nonzero difference. A single draw cannot vary, so the
-  # rule needs two or more.
-  if (draws > 1) p[null$hi - null$lo <= 1e-12 * pmax(1, abs(null$hi))] <- NA_real_
+  # null takes to equal the stable effect exactly, or two reviews with the same
+  # weights on the same samples) has no test: its p-value would be the minimum for
+  # any nonzero difference. A single draw cannot vary, so the rule needs two or more.
+  if (draws > 1)
+    p[null$hi - null$lo <= progress_rounding * pmax(abs(null$hi), tests$scale)] <- NA_real_
   mean <- null$sum / draws
   sd <- if (draws > 1) sqrt(pmax((null$sq - null$sum^2 / draws) / (draws - 1), 0)) else
     matrix(NA_real_, nrow(p), 2L)
@@ -997,6 +1070,10 @@ print.qtp_progress <- function(x, ...) {
 # "1 paper", "2 papers".
 progress_count <- function(n, word) paste0(n, " ", word, if (n != 1L) "s")
 
+# Skill with its sign and four decimals; zero is +0.0000 also when rounding
+# error or rounding to four decimals leaves a minus.
+progress_skill <- function(x) sub("^-(0\\.0+)$", "+\\1", sprintf("%+.4f", x))
+
 # "2000 null draws, seed 1", or "no null draws" when none were made (the seed
 # is then NA, also with draws > 0 when nothing could be tested).
 progress_draws <- function(s) {
@@ -1110,8 +1187,8 @@ progress_review_lines <- function(r, s, several) {
     } else
       paste0(progress_p(r$p_stable_crps[i]), " (MC SE ",
              progress_mc_se(r$p_stable_crps[i], s$draws), ")")
-    cat("  ", label[i], ": skill ", sprintf("%+.4f", r$skill_crps[i]), ", expected ",
-        sprintf("%+.4f", r$expected_skill_crps[i]), ", ", test, "; ",
+    cat("  ", label[i], ": skill ", progress_skill(r$skill_crps[i]), ", expected ",
+        progress_skill(r$expected_skill_crps[i]), ", ", test, "; ",
         progress_count(r$n[i], "sample"), " from ", progress_count(r$clusters[i], "paper"),
         "\n", sep = "")
   }

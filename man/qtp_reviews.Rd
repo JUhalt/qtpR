@@ -32,7 +32,12 @@ sample (passed to \code{\link[=qtp_samples]{qtp_samples()}} with the column argu
 columns are kept as moderators unless \code{moderators} names some).}
 
 \item{reviews}{A data frame with one row per review and relation and the
-columns of \code{qtp_template(type = "reviews")}; see Data.}
+columns of \code{qtp_template(type = "reviews")}; see Data. Further columns
+are kept in \code{fit$reviews}, unless they have the name of a column that
+the fit adds there (for example \code{included} or \code{coverage}; see Value):
+these are computed anew, and an issue names them. \code{fit$reviews} itself
+can be edited and passed back. It shows a blank \code{cutoff_year} as the
+publication year, so change both when you change \code{year} there.}
 
 \item{membership}{\code{NULL} (default) to read membership from the samples'
 \code{pooled_in} column; \code{FALSE} to declare that no sample in the data was
@@ -96,7 +101,8 @@ and log score of every forecaster: \verb{pub_*} (published), \verb{rec_*}
 \item \code{samples}: the samples table with \code{tau}, \code{tau_source}, \code{cum_delta}
 and \code{cum_sd}.
 \item \code{reviews}: the reviews with \code{cutoff_year}, \code{model}, \code{kind} and
-\code{corrected} filled in, plus \code{cutoff_supplied}, \code{members_in_data},
+\code{corrected} filled in, plus \code{cutoff_supplied} and \code{corrected_supplied}
+(\code{FALSE} where the cell was blank), \code{members_in_data},
 \code{k_used}, \code{coverage} (\code{members_in_data / k}, \code{NA} when \code{k} is blank),
 \code{tau_star}, \code{tau_star_source}, \code{h_published}, \code{g_published},
 \code{rec_estimate}, \code{rec_se}, \code{rec_tau}, \code{discrepancy} (published minus
@@ -227,7 +233,8 @@ The review's own heterogeneity \eqn{\tau_*} is 0 for \code{model = "fixed"} or
 \eqn{k_c = 1}, the published \code{tau} when given, and otherwise the
 \eqn{t \ge 0} that solves
 \eqn{m_c / (k_c \sum_{i \in M_c} 1 / (s_i^2 + t^2)) = SE_c^2}
-(back-solved from the published SE). With \eqn{w_i = 1/(s_i^2 + \tau_*^2)}
+(back-solved from the published SE; 0 when the SE is not above that of
+\eqn{t = 0}, the fixed-effect SE). With \eqn{w_i = 1/(s_i^2 + \tau_*^2)}
 over \eqn{M_c},
 \deqn{h_c = \min\left(1, \frac{m_c}{k_c} \frac{\sum w_i^2}{W^2}\right), \quad
   g_c = \min\left(\frac{m_c}{k_c} \frac{X(w)}{W^2}, 1 - h_c\right)}

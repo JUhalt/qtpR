@@ -13,7 +13,9 @@ qtp_se_from_ci(
 )
 }
 \arguments{
-\item{lower, upper}{Lower and upper confidence limits, as reported.}
+\item{lower, upper}{Lower and upper confidence limits, as reported. Both
+must be finite: an interval that is open on one side gives no SE. Enter
+\code{NA} for a limit that is not reported.}
 
 \item{level}{Confidence level, strictly between 0 and 1.}
 

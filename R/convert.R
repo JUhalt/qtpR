@@ -15,9 +15,9 @@
 #'
 #' @param r Correlations, strictly between -1 and 1. Missing values are
 #'   kept.
-#' @param n Optional sample sizes, greater than 3: one value, or one per
-#'   correlation. Missing values (also an all-`NA` column) give a missing
-#'   `se`.
+#' @param n Optional sample sizes, finite and greater than 3: one value, or
+#'   one per correlation. Missing values (also an all-`NA` column) give a
+#'   missing `se`.
 #' @return A data frame with columns `estimate` (Fisher z) and `se` (`NA`
 #'   when `n` is not given or missing).
 #' @references Borenstein, M., Hedges, L. V., Higgins, J. P. T., &
@@ -43,6 +43,9 @@ qtp_fisher_z <- function(r, n = NULL) {
     if (any(n <= 3, na.rm = TRUE))
       stop("Sample sizes must exceed 3 for the Fisher z standard error (positions ",
            paste(utils::head(which(n <= 3), 5L), collapse = ", "), ")", call. = FALSE)
+    if (any(is.infinite(n)))
+      stop("Sample sizes must be finite (positions ",
+           paste(utils::head(which(is.infinite(n)), 5L), collapse = ", "), ")", call. = FALSE)
     se <- 1 / sqrt(rep_len(n, length(r)) - 3)
   }
   data.frame(estimate = atanh(r), se = se)
@@ -93,7 +96,9 @@ qtp_fisher_z <- function(r, n = NULL) {
 #' record or check how each SE was obtained; [qtp_check()] only looks for
 #' signs of trouble (`ci_consistency`, `se_rounding`, `implied_n`).
 #'
-#' @param lower,upper Lower and upper confidence limits, as reported.
+#' @param lower,upper Lower and upper confidence limits, as reported. Both
+#'   must be finite: an interval that is open on one side gives no SE. Enter
+#'   `NA` for a limit that is not reported.
 #' @param level Confidence level, strictly between 0 and 1.
 #' @param df Degrees of freedom of the t quantile; `Inf` (default) uses the
 #'   normal quantile. One value, or one per interval, never missing (missing
@@ -142,6 +147,10 @@ qtp_se_from_ci <- function(lower, upper, level = .95, df = Inf,
   if (transform == "log" && any(nonpositive))
     stop("Ratio limits must be positive for transform = 'log' (position(s) ",
          positions(nonpositive), ")", call. = FALSE)
+  open <- either(is.infinite)
+  if (any(open))
+    stop("An interval with an infinite limit gives no SE (position(s) ", positions(open),
+         "): enter NA for its limits", call. = FALSE)
   g <- switch(transform, identity = identity, fisher_z = atanh, log = log)
   (g(upper) - g(lower)) / (2 * stats::qt(.5 + level / 2, rep_len(df, n)))
 }

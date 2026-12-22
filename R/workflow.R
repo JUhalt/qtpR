@@ -69,12 +69,12 @@
 #' @export
 qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1"),
                      type = c("effects", "samples", "reviews", "membership")) {
+  types <- eval(formals()$type)
+  if (missing(type) && !missing(encoding) && is.character(encoding) && length(encoding) == 1L && encoding %in% types)
+    stop("'", encoding, "' is a type of sheet: use type = \"", encoding, "\"", call. = FALSE)
   encoding <- match.arg(encoding)
   type <- match.arg(type)
-  required <- switch(type, effects = c("source_id", "relation", "year", "estimate", "se"),
-                     samples = c("sample_id", "relation", "year", "estimate", "se"),
-                     reviews = c("review_id", "relation", "year"), membership = "review_id")
-  sheet <- read_sheet(path, encoding, required,
+  sheet <- read_sheet(path, encoding, required_columns[[type]],
                       if (type == "effects") "qtp_template()" else
                         paste0("qtp_template(type = \"", type, "\")"))
   d <- sheet$data
@@ -87,6 +87,20 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
   d
 }
 
+# The columns that a sheet of each type must have.
+required_columns <- list(effects = c("source_id", "relation", "year", "estimate", "se"),
+                         samples = c("sample_id", "relation", "year", "estimate", "se"),
+                         reviews = c("review_id", "relation", "year"), membership = "review_id")
+
+# Stops unless `path` is one file name; a folder is not one.
+check_path <- function(path) {
+  if (!is.character(path) || length(path) != 1L || is.na(path) || !nzchar(path))
+    stop("path must be one file name, as text (for example \"sheet.csv\")", call. = FALSE)
+  if (dir.exists(path))
+    stop("path is a folder: ", path, ". Give the name of a file, for example ",
+         file.path(path, "sheet.csv"), call. = FALSE)
+}
+
 # Warns about columns that look like a misspelled template column while that
 # template column is absent: the same letters apart from case, spaces, dots
 # and underscores, or, for names of four or five letters, one letter off
@@ -95,7 +109,7 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
 # columns such as n. Such columns are kept but not used, so without the
 # warning a misspelled optional column would silently count as absent.
 near_miss_columns <- function(have, known) {
-  norm <- function(x) gsub("[^a-z0-9]", "", tolower(x))
+  norm <- function(x) gsub(".", "", normalized_id(x), fixed = TRUE)
   absent <- setdiff(known, have)
   extra <- setdiff(have, known)
   extra <- extra[nzchar(norm(extra))]
@@ -124,8 +138,8 @@ near_miss_columns <- function(have, known) {
 # names (`template` is the call suggested for the expected layout) and drops
 # empty rows. Returns the data and whether decimal commas are expected.
 read_sheet <- function(path, encoding, required, template = "qtp_template()") {
-  if (!is.character(path) || length(path) != 1L || !file.exists(path))
-    stop("File not found: ", path, call. = FALSE)
+  check_path(path)
+  if (!file.exists(path)) stop("File not found: ", path, call. = FALSE)
   bytes <- readBin(path, "raw", file.info(path)$size)
   if (length(bytes) >= 2L && (identical(bytes[1:2], as.raw(c(0xFF, 0xFE))) ||
                               identical(bytes[1:2], as.raw(c(0xFE, 0xFF)))))
@@ -184,17 +198,33 @@ read_sheet <- function(path, encoding, required, template = "qtp_template()") {
   missing <- setdiff(required, names(d))
   if (length(missing)) {
     # Only the wording depends on the hint; any missing column is an error.
-    hint <- if (template != "qtp_template()") "" else if ("sample_id" %in% names(d))
-      " This looks like a samples sheet: read it with qtp_read(path, type = \"samples\")." else
-      if ("review_id" %in% names(d))
-        " This looks like a reviews sheet: read it with qtp_read(path, type = \"reviews\")." else
-        paste0(" If your columns have other names, rename them in the sheet, or read the file ",
-               "with read.csv() and name your columns in qtp() (for example effect = \"r\").")
     stop("Missing column(s): ", paste(missing, collapse = ", "), ". See ", template,
-         " for the expected layout.", hint, call. = FALSE)
+         " for the expected layout.",
+         if (template == "qtp_template()") paste0(" ", missing_column_hint(names(d))), call. = FALSE)
   }
   empty <- rowSums(!is.na(d)) == 0L
   list(data = d[!empty, , drop = FALSE], decimal_comma = sep == ";")
+}
+
+# What to do about an effects sheet that lacks columns. Without source_id, the
+# ID column it does have shows which other type it probably is. That type is
+# suggested only with the columns that it lacks in turn.
+missing_column_hint <- function(have) {
+  has <- function(...) any(c(...) %in% have)
+  # A membership sheet pairs reviews with samples or papers and has no
+  # estimates; a reviews sheet may name the paper of each review, with a year.
+  pairs <- has("sample_id") || (has("paper_id") && !has("year"))
+  type <- if (has("source_id")) NULL else
+    if (has("review_id") && pairs && !has("estimate", "se")) "membership" else
+      if (has("sample_id")) "samples" else if (has("review_id")) "reviews"
+  if (is.null(type))
+    return(paste0("If your columns have other names, rename them in the sheet, or read the file ",
+                  "with read.csv() and name your columns in qtp() (for example effect = \"r\")."))
+  lacking <- setdiff(required_columns[[type]], have)
+  paste0("This looks like a ", type, " sheet: ",
+         if (length(lacking)) paste0("name its column(s) as in qtp_template(type = \"", type, "\") (missing: ",
+                                     paste(lacking, collapse = ", "), ") and "),
+         "read it with qtp_read(path, type = \"", type, "\").")
 }
 
 # Converts the named text columns that are present to numbers, reading
@@ -213,11 +243,13 @@ sheet_numbers <- function(d, columns, decimal_comma, ids = NULL) {
 }
 
 # Names offending rows for error messages: "data rows 2, 5", or with IDs
-# "'R1' (data row 2), 'R3' (data rows 5, 6)". Shows at most `max` entries.
+# "'R1' (data row 2), 'R3' (data rows 5, 6)". Shows at most `max` entries, each
+# with at most `max` rows: R cuts an error message after 1000 characters.
 describe_rows <- function(rows, ids = NULL, label = "data row", max = 5L) {
-  listed <- function(r) paste0(label, if (length(r) > 1L) "s", " ", paste(r, collapse = ", "))
   more <- function(n) if (n > max) paste0(" and ", n - max, " more") else ""
-  if (is.null(ids)) return(paste0(listed(utils::head(rows, max)), more(length(rows))))
+  listed <- function(r) paste0(label, if (length(r) > 1L) "s", " ",
+                               paste(utils::head(r, max), collapse = ", "), more(length(r)))
+  if (is.null(ids)) return(listed(rows))
   ids <- as.character(ids)
   ids[is.na(ids)] <- "(blank)"
   groups <- split(rows, factor(ids, unique(ids)))
@@ -371,12 +403,15 @@ check_membership_sheet <- function(d) {
 #' @export
 qtp_template <- function(path = NULL, overwrite = FALSE,
                          type = c("effects", "samples", "reviews", "membership")) {
+  if (is.character(path) && length(path) == 1L && path %in% eval(formals()$type))
+    stop("path is '", path, "', a type of sheet: use type = \"", path, "\"", call. = FALSE)
   type <- match.arg(type)
   name <- c(effects = "qtp-template.csv", samples = "qtp-samples-template.csv",
             reviews = "qtp-reviews-template.csv",
             membership = "qtp-membership-template.csv")[[type]]
   file <- system.file("extdata", name, package = "qtpR", mustWork = TRUE)
   if (is.null(path)) return(utils::read.csv(file, colClasses = "character", check.names = FALSE))
+  check_path(path)
   if (file.exists(path) && !overwrite) stop(path, " exists; use overwrite = TRUE", call. = FALSE)
   if (!file.copy(file, path, overwrite = overwrite)) stop("Could not write ", path, call. = FALSE)
   invisible(path)

@@ -521,3 +521,24 @@ test_that("evidence = 'signed' and 'bayes' keep only their own series", {
   }
   expect_error(qtp(small_program(), commitment = "provided", evidence = "frequentist"))
 })
+
+test_that("the columns of a fit are fixed and every one is named in ?qtp", {
+  d <- data.frame(source_id = letters[1:4], relation = "x", year = 2000:2003,
+                  estimate = c(.2, .3, .25, .4), se = .1)
+  fit <- suppressWarnings(qtp(d, commitment = "earliest"))
+  added <- c("anchor_type", "anchor_year", "delta_se", "delta", "anchor_id", "anchor_tau_share",
+             "founder_status", "ambiguous_founder", "same_source", "before_anchor", "later", "included",
+             "log_lr", "hq_positive", "hq_signed", "log_bf", "positive_scaled", "signed_scaled", "bf_scaled",
+             "signed_error", "absolute_error", "bf_misleading", "tau", "tau_source", "commitment_sd",
+             "pred_sd", "z", "pit", "log_score", "crps", "covered_50", "covered_80", "covered_95",
+             "ref_delta", "ref_delta_se", "ref_log_score", "ref_crps", "skill_log", "skill_crps")
+  expect_setequal(setdiff(names(fit$rows), names(d)), added)
+  # man/ when the sources are loaded, else the installed help
+  file <- test_path("..", "..", "man", "qtp.Rd")
+  text <- if (file.exists(file)) readLines(file, warn = FALSE) else
+    as.character(tools::Rd_db("qtpR")[["qtp.Rd"]])
+  text <- paste(text, collapse = "")
+  expect_gt(nchar(text), 5000)
+  named <- vapply(c(added, names(fit)), function(x) grepl(paste0("(^|[^A-Za-z_])", x, "([^A-Za-z_0-9]|$)"), text), logical(1))
+  expect_identical(names(named)[!named], character())
+})

@@ -10,9 +10,9 @@ qtp_fisher_z(r, n = NULL)
 \item{r}{Correlations, strictly between -1 and 1. Missing values are
 kept.}
 
-\item{n}{Optional sample sizes, greater than 3: one value, or one per
-correlation. Missing values (also an all-\code{NA} column) give a missing
-\code{se}.}
+\item{n}{Optional sample sizes, finite and greater than 3: one value, or
+one per correlation. Missing values (also an all-\code{NA} column) give a
+missing \code{se}.}
 }
 \value{
 A data frame with columns \code{estimate} (Fisher z) and \code{se} (\code{NA}
