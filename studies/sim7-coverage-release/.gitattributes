@@ -1,0 +1,3 @@
+# Store every file of this folder byte for byte, so that the checksums in the manifest
+# and in FREEZE.md can be compared with a checkout on any system.
+* -text

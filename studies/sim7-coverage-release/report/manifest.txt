@@ -1,0 +1,32 @@
+--- sim7 run: started ---
+mode: full
+started: 2026-12-21 20:33:10 EST
+cores: 8
+arguments: --out=<out> --mode=full --cores=8
+code stamp (in every cell file): run:2c79ce1c3f4847973aaaa263adc6aead pkg:24290368ebc596cc54d53ed6ef371a7e
+md5 run.R: 2c79ce1c3f4847973aaaa263adc6aead
+md5 verdict.R (next to run.R): cd0438c5417b6f38a309c80b5c1ebe36
+md5 protocol.md (next to run.R): e048baf59eaf02fff5a0005603a1fefc
+package files hashed: 22 (DESCRIPTION, NAMESPACE, R/, data/, inst/extdata/tpb.csv; list in package_md5.txt)
+package stamp of repo: 24290368ebc596cc54d53ed6ef371a7e (pinned, repository at 1d9a567: 24290368ebc596cc54d53ed6ef371a7e; same)
+md5 inst/extdata/tpb.csv of repo (the TPB sheet): 7b26e1ad2c1bf1606216d6fd38805517 (pinned, release sheet: 7b26e1ad2c1bf1606216d6fd38805517; same)
+R: R version 4.6.2 (2026-10-29 ucrt)
+package: qtpR 0.2.0
+repo: <repo>
+git commit of repo: 8928387186f74566f9178bb18dc2ed2c929ffd20
+uncommitted changes under R/, inst/, DESCRIPTION, NAMESPACE: none
+replications per simulated cell: 50000
+seed scheme: RNGkind L'Ecuyer-CMRG, Inversion, Rejection; set.seed(4404401); cell c uses nextRNGStream() applied c times; chunk k of a cell uses nextRNGSubStream() applied k times; chunk size = floor(1e+06 / rows per program) programs; replications are generated in order within chunks; --reseed uses set.seed(4404402)
+
+--- sim7 run: ended ---
+mode: full
+started: 2026-12-21 20:33:10 EST
+ended: 2026-12-22 01:15:29 EST
+elapsed seconds: 16938.7
+code stamp: run:2c79ce1c3f4847973aaaa263adc6aead pkg:24290368ebc596cc54d53ed6ef371a7e
+cells: 3044 in the design; 3044 requested; 0 finished before this invocation; 0 files with another stamp, mode, size or seed (recomputed if requested); 3044 computed by this invocation; 0 failures
+package files unchanged since the start: TRUE
+cells.csv and timing.csv written: TRUE (md5 cells.csv: 0312b3ac5fd094f97af4d6412ab75a09)
+TPB layouts: commitment 267 rows, 35 groups, 12 tested; reference 266 rows, 35 groups, 12 tested
+TPB sheet read by the TPB layouts: <repo>/inst/extdata/tpb.csv, md5 7b26e1ad2c1bf1606216d6fd38805517 (pinned: 7b26e1ad2c1bf1606216d6fd38805517)
+
