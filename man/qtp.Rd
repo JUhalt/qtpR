@@ -85,7 +85,10 @@ column with the variable's own name.}
 }
 \value{
 An object of class \code{qtp_fit}: a list holding \code{rows} (the data
-with commitments, inclusion flags and all scores) and the settings.
+with commitments, inclusion flags and all scores; see "Columns of
+\code{rows}") and the settings \code{commitment}, \code{holdout}, \code{evidence}, \code{tau},
+\code{reference}, \code{ties}, \code{alpha} and \code{beta}, and \code{issues}, the texts of
+the points to review.
 Use \link[=summary.qtp_fit]{summary()}, \code{\link[=qtp_aggregate]{qtp_aggregate()}},
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}, \code{\link[=qtp_diagnostics]{qtp_diagnostics()}}, \code{\link[=qtp_sensitivity]{qtp_sensitivity()}} and
 \link[=plot.qtp_fit]{plot()} on it.
@@ -219,6 +222,50 @@ For these rows the former reading stays. Theory-derived commitments
 were among the simulated programs, and the silent 0 distorted their
 scores as well, but the test's rule was written for the other
 commitments and does not settle whether the error should cover them.
+}
+
+\section{Columns of \code{rows}}{
+
+\code{fit$rows} holds one row per row of \code{data}, with the columns of \code{data}
+and the ones below. A column of \code{data} with one of these names is
+overwritten, except those marked "read".
+\itemize{
+\item \strong{Commitment} (from \code{\link[=qtp_founders]{qtp_founders()}}; with \code{commitment = "provided"}
+the first five are read from the data): \code{delta}, the committed value;
+\code{delta_se}, its stated uncertainty; \code{anchor_id}, the source or sources
+it comes from; \code{anchor_year}, their year; \code{anchor_type}, the kind of
+commitment; \code{anchor_tau_share}, the share of \eqn{\tau^2} added to the
+commitment's variance (1 divided by the number of source IDs it
+names when it is an estimate from these data, otherwise 0).
+\item \strong{Status and holdout}: \code{founder_status} (\code{"provided"},
+\code{"no_commitment"} or \code{"unknown_anchor"}; with
+\code{commitment = "earliest"}, \code{"resolved"}, \code{"pooled"}, \code{"tied"} or
+\code{"no_scorable_estimate"}); \code{ambiguous_founder}, \code{TRUE} for tied
+earliest estimates; \code{same_source}, whether the row comes from the
+commitment's own source (\code{NA} when that source is unknown);
+\code{before_anchor} and \code{later}, whether the row's year is before or
+after \code{anchor_year}; and \code{included}, whether the row counts as a test
+of its commitment under \code{holdout}.
+\item \strong{Accuracy}: \code{signed_error} (\code{estimate - delta}), \code{absolute_error};
+\code{tau}, the between-study SD used for the row, and \code{tau_source}
+(\code{"relation"}, \code{"other relations"}, \code{"none (0)"} or \code{"supplied"});
+\code{commitment_sd}, the commitment's predictive SD; and the columns of
+\code{\link[=qtp_accuracy]{qtp_accuracy()}}: \code{pred_sd}, \code{z}, \code{pit}, \code{log_score}, \code{crps},
+\code{covered_50}, \code{covered_80} and \code{covered_95}.
+\item \strong{Reference and skill}: \code{ref_delta} and \code{ref_delta_se}, the pooled
+estimate of the relation's rows from earlier years and its SE;
+\code{ref_log_score} and \code{ref_crps}, its scores; \code{skill_log}
+(\code{log_score - ref_log_score}) and \code{skill_crps} (\code{ref_crps - crps}).
+All six are \code{NA} without earlier evidence.
+\item \strong{Evidence against zero} (from \code{\link[=qtp_hq]{qtp_hq()}}): \code{log_lr}, \code{hq_positive},
+\code{hq_signed}, \code{log_bf}, \code{positive_scaled}, \code{signed_scaled}, \code{bf_scaled}
+and \code{bf_misleading}.
+}
+
+Scores are computed for every row that has an estimate, an SE and a
+commitment. The program's figures use the rows with \code{included} equal to
+\code{TRUE}, so select those (and a non-missing \code{crps}) before you summarize
+a column yourself.
 }
 
 \examples{

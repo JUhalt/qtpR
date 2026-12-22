@@ -99,3 +99,11 @@ test_that("summary() counts the scored rows in small relations", {
   expect_output(print(summary(fit(holdout = "none"))), "not all are later")
   expect_output(print(summary(fit())), "Later estimates differed")
 })
+
+test_that("the caution about few rows is right for a single row", {
+  text <- function(small, scored) tau_caution("relation", c(small = small, scored = scored))
+  expect_match(text(1, 1), "^The one scored row comes from relations with fewer than 10 estimates\\.")
+  expect_match(text(1, 5), "^1 of the 5 rows comes from relations")
+  expect_match(text(3, 3), "^All 3 rows come from relations")
+  expect_match(text(2, 5), "^2 of the 5 rows come from relations")
+})

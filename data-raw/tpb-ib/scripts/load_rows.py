@@ -1,7 +1,7 @@
 """Load every intention-behaviour row from the seven per-study tables into one list."""
 import csv, re, unicodedata, os
 
-EX = 'C:/Users/TheGr/AppData/Local/Temp/claude/s/374784564941/scratchpad/chain/extract'
+EX = 'chain/extract'  # relative to the scratch folder of the original run; adjust before running
 
 def rd(path):
     with open(path, encoding='utf-8') as f:

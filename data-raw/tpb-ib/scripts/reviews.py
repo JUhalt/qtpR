@@ -8,7 +8,7 @@ from collections import OrderedDict, defaultdict, Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from load_rows import load, rd, EX  # noqa: E402
 
-OUT = 'C:/Users/TheGr/AppData/Local/Temp/claude/s/374784564941/scratchpad/chain/build/tpb'
+OUT = 'chain/build/tpb'  # relative to the scratch folder of the original run; adjust before running
 REL = 'Int_to_Beh'
 sys.stdout.reconfigure(encoding='utf-8')
 

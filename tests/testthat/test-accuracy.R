@@ -62,3 +62,17 @@ test_that("cluster-robust SE treats rows from one cluster as one unit", {
   expect_equal(qtpR:::cluster_se(x, factor(g, levels = c("a", "b", "c", "d"))), qtpR:::cluster_se(x, g))
   expect_equal(qtpR:::cluster_se(c(x, 9), c(g, NA)), qtpR:::cluster_se(x, g))
 })
+
+test_that("coverage columns carry the level as given", {
+  a <- qtp_accuracy(.3, .1, .2, tau = 0, levels = c(.5, .95, .954, .975, .995))
+  expect_identical(grep("^covered_", names(a), value = TRUE),
+                   paste0("covered_", c("50", "95", "95.4", "97.5", "99.5")))
+})
+
+test_that("qtp_tau() says what it leaves out", {
+  x <- c(.2, .35, .5, .3)
+  expect_warning(t0 <- qtp_tau(x, c(.05, .05, 0, -.1)), "2 observation(s) with an SE of 0 or less", fixed = TRUE)
+  expect_equal(t0, qtp_tau(x[1:2], .05))
+  expect_silent(qtp_tau(c(x, NA), .05))
+  expect_error(qtp_tau(as.character(x), .05), "must be numeric")
+})

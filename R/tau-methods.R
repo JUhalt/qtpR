@@ -9,9 +9,11 @@ tau_q_gen <- function(y, v, t2) {
 }
 
 # The t2 >= 0 that solves Q(t2) = target (0 when Q(0) is already at or below it).
+# Starting values and tolerances are shares of the variances (mean(v) is positive),
+# here and in tau_reml(), so the units of the effects do not matter.
 tau_q_solve <- function(y, v, target) {
   if (tau_q_gen(y, v, 0) <= target) return(0)
-  hi <- max(stats::var(y), mean(v), 1e-12)
+  hi <- max(stats::var(y), mean(v))
   for (i in seq_len(200L)) if (tau_q_gen(y, v, hi) > target) hi <- 2 * hi else break
   stats::uniroot(function(t) tau_q_gen(y, v, t) - target, c(0, hi), tol = 1e-10 * hi,
                  maxiter = 1000L)$root
@@ -27,7 +29,7 @@ tau_reml_ll <- function(y, v, t2) {
 
 tau_reml <- function(y, v) {
   ll <- function(t2) tau_reml_ll(y, v, t2)
-  U <- 10 * max(stats::var(y), mean(v), 1e-12)
+  U <- 10 * max(stats::var(y), mean(v))
   for (i in seq_len(50L)) if (ll(U) > ll(U / 2)) U <- 2 * U else break
   grid <- U * ((0:40) / 40)^2
   j <- which.max(vapply(grid, ll, numeric(1)))

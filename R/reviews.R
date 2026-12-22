@@ -150,7 +150,8 @@
 #' \eqn{k_c = 1}, the published `tau` when given, and otherwise the
 #' \eqn{t \ge 0} that solves
 #' \eqn{m_c / (k_c \sum_{i \in M_c} 1 / (s_i^2 + t^2)) = SE_c^2}
-#' (back-solved from the published SE). With \eqn{w_i = 1/(s_i^2 + \tau_*^2)}
+#' (back-solved from the published SE; 0 when the SE is not above that of
+#' \eqn{t = 0}, the fixed-effect SE). With \eqn{w_i = 1/(s_i^2 + \tau_*^2)}
 #' over \eqn{M_c},
 #' \deqn{h_c = \min\left(1, \frac{m_c}{k_c} \frac{\sum w_i^2}{W^2}\right), \quad
 #'   g_c = \min\left(\frac{m_c}{k_c} \frac{X(w)}{W^2}, 1 - h_c\right)}
@@ -229,7 +230,12 @@
 #'   (the column arguments and `effect_cor` are then ignored, and its extra
 #'   columns are kept as moderators unless `moderators` names some).
 #' @param reviews A data frame with one row per review and relation and the
-#'   columns of `qtp_template(type = "reviews")`; see Data.
+#'   columns of `qtp_template(type = "reviews")`; see Data. Further columns
+#'   are kept in `fit$reviews`, unless they have the name of a column that
+#'   the fit adds there (for example `included` or `coverage`; see Value):
+#'   these are computed anew, and an issue names them. `fit$reviews` itself
+#'   can be edited and passed back. It shows a blank `cutoff_year` as the
+#'   publication year, so change both when you change `year` there.
 #' @param membership `NULL` (default) to read membership from the samples'
 #'   `pooled_in` column; `FALSE` to declare that no sample in the data was
 #'   pooled by any review; or a data frame with columns `review_id`, either
@@ -282,7 +288,8 @@
 #'   * `samples`: the samples table with `tau`, `tau_source`, `cum_delta`
 #'     and `cum_sd`.
 #'   * `reviews`: the reviews with `cutoff_year`, `model`, `kind` and
-#'     `corrected` filled in, plus `cutoff_supplied`, `members_in_data`,
+#'     `corrected` filled in, plus `cutoff_supplied` and `corrected_supplied`
+#'     (`FALSE` where the cell was blank), `members_in_data`,
 #'     `k_used`, `coverage` (`members_in_data / k`, `NA` when `k` is blank),
 #'     `tau_star`, `tau_star_source`, `h_published`, `g_published`,
 #'     `rec_estimate`, `rec_se`, `rec_tau`, `discrepancy` (published minus
@@ -474,8 +481,8 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
       !any(info$members_in_data[rv$kind == "review"] > 0L))
     stop("commitment = 'recomputed' pools each review's members in the data, but no review has ",
          "a usable member among the samples (", list_items(paste0("'", rv$review_id, "'")), "). ",
-         "Record which samples each review pooled (pooled_in or membership =), or use ",
-         "commitment = 'published'.", call. = FALSE)
+         "Record which samples each review pooled (pooled_in or membership =), with their estimate ",
+         "and se, or use commitment = 'published'.", call. = FALSE)
   if (!any(d$included & usable_row))
     stop(no_review_rows_message(d, rv, info, s, holdout, commitment), call. = FALSE)
 
@@ -522,7 +529,8 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
                         effect_cor = prepared$effect_cor, moderators = moderators,
                         evidence = "none"),
                    class = c("qtp_review_fit", "qtp_fit"))
-  fit$issues <- c(prepared$issues, review_issues(fit, mem$issues, rv))
+  fit$issues <- c(prepared$issues, review_issues(fit, mem$issues, attr(rv, "not_kept"),
+                                                 declared_none = isFALSE(membership)))
   if (length(fit$issues))
     warning("qtp_reviews() found ", length(fit$issues), " issue(s) to review ",
             "(see qtp_diagnostics(fit)):\n", paste0("* ", fit$issues, collapse = "\n"),
@@ -587,6 +595,13 @@ review_row_columns <- c(
 # Columns added to the samples table by qtp_reviews().
 sample_fit_columns <- c("tau", "tau_source", "cum_delta", "cum_sd")
 
+# Columns added to the reviews sheet by qtp_reviews().
+review_fit_columns <- c(
+  "cutoff_supplied", "corrected_supplied", "members_in_data", "k_used", "coverage",
+  "tau_star", "tau_star_source", "h_published", "g_published", "rec_estimate", "rec_se", "rec_tau", "discrepancy",
+  "discrepancy_se_units", "commitment_status", paste0("n_", review_statuses), "included",
+  "scored", "scored_papers")
+
 check_unit_interval <- function(x, name, alternative = "") {
   if (!is.numeric(x) || length(x) != 1L || !is.finite(x) || x < 0 || x > 1)
     stop(name, " must be ", alternative, "a single number between 0 and 1", call. = FALSE)
@@ -601,7 +616,6 @@ review_samples <- function(samples, columns, moderators, effect_cor) {
       stop("samples lacks column(s) ", paste(absent, collapse = ", "), " of a qtp_samples ",
            "table; recreate it with qtp_samples()", call. = FALSE)
     issues <- attr(samples, "issues")
-    has_pooled_in <- attr(samples, "has_pooled_in")
     used_cor <- attr(samples, "effect_cor")
     s <- as.data.frame(samples, stringsAsFactors = FALSE)
     if (is.null(moderators)) {
@@ -615,17 +629,36 @@ review_samples <- function(samples, columns, moderators, effect_cor) {
         stop("Moderator column(s) not found in samples: ", paste0("'", absent, "'", collapse = ", "),
              call. = FALSE)
     }
+    # The checks of build_samples(), for a table that was changed since.
+    stop_rows <- function(bad, text, ids = s$sample_id[bad]) if (length(bad))
+      stop(text, ": ", describe_rows(bad, ids, "row"), "; recreate it with qtp_samples()",
+           call. = FALSE)
+    for (col in c("relation", "sample_id")) {
+      s[[col]] <- blank_to_na(s[[col]])
+      stop_rows(which(is.na(s[[col]])), paste("samples has a blank", col), NULL)
+    }
+    for (col in c("year", "estimate", "se"))
+      s[[col]] <- as_numeric_column(s[[col]], paste0("samples: column '", col, "'"))
+    stop_rows(which(is.na(s$year) | s$year != trunc(s$year)),
+              "samples needs a whole year in every row")
+    stop_rows(which(s$se <= 0),
+              "samples has an se that is not positive (use NA if the SE is unknown)")
+    if ("metric" %in% names(s)) {
+      s$metric <- blank_to_na(s$metric)
+      check_sample_metrics(s$metric, s$relation)
+    }
     s$paper_id <- blank_to_na(s$paper_id)
+    issues <- c(issues, blank_paper_issue(s$relation, s$sample_id, s$paper_id))
     s$paper_id[is.na(s$paper_id)] <- s$sample_id[is.na(s$paper_id)]
+    s$pooled_in <- blank_to_na(s$pooled_in)
     s$pooled_in[is.na(s$pooled_in)] <- ""
     s$usable <- !is.na(s$estimate) & !is.na(s$se)
     key <- paste(s$relation, s$sample_id, sep = "\r")
-    dup <- which(duplicated(key) | duplicated(key, fromLast = TRUE))
-    if (length(dup))
-      stop("samples has several rows for one sample and relation: ",
-           describe_rows(dup, s$sample_id[dup], "row"), "; recreate it with qtp_samples()",
-           call. = FALSE)
-    if (is.null(has_pooled_in)) has_pooled_in <- any(nzchar(s$pooled_in))
+    stop_rows(which(duplicated(key) | duplicated(key, fromLast = TRUE)),
+              "samples has several rows for one sample and relation")
+    # Review IDs that were filled in after qtp_samples() count as well.
+    has_pooled_in <- isTRUE(attr(samples, "has_pooled_in")) ||
+      any(lengths(split_ids(s$pooled_in)) > 0L)
     if (is.null(used_cor)) used_cor <- effect_cor
     sheet <- NULL
   } else if (is.data.frame(samples)) {
@@ -673,11 +706,19 @@ review_sheet <- function(data, columns, s) {
 
 # Validates the reviews sheet, fills cutoff_year, model, kind and corrected,
 # and sorts the rows by relation and date. Column .row keeps the input row.
+# Columns with the name of one that the fit adds are dropped, because the fit
+# computes them. A sheet with all of them is fit$reviews passed back; in any
+# other sheet they are the user's own, and the attribute "not_kept" names them.
 prepare_reviews <- function(reviews) {
   if (!is.data.frame(reviews) || !nrow(reviews) || anyDuplicated(names(reviews)))
     stop("reviews must be a nonempty data frame with unique column names (see ",
          "qtp_template(type = \"reviews\"))", call. = FALSE)
   rv <- as.data.frame(reviews, stringsAsFactors = FALSE)
+  not_kept <- intersect(names(rv), review_fit_columns)
+  passed_back <- length(not_kept) == length(review_fit_columns)
+  filled <- if (passed_back) as.character(rv$cutoff_supplied) %in% "FALSE"
+  unflagged <- passed_back & as.character(rv[["corrected_supplied"]] %||% NA) %in% "FALSE"
+  rv <- rv[setdiff(names(rv), not_kept)]
   absent <- setdiff(c("review_id", "relation", "year"), names(rv))
   if (length(absent))
     stop("reviews is missing column(s): ", paste(absent, collapse = ", "),
@@ -728,19 +769,26 @@ prepare_reviews <- function(reviews) {
     value[is.na(value)] <- allowed[1L]
     rv[[col]] <- value
   }
-  rv$corrected <- review_flag(rv$corrected, id)
+  stated <- if (is.null(rv[["corrected"]])) logical(nrow(rv)) else
+    !is.na(blank_to_na(rv[["corrected"]]))
+  rv$corrected <- review_flag(rv[["corrected"]], id)
+  rv$corrected_supplied <- stated & !(unflagged & !rv$corrected)
   for (col in c("metric", "label"))
     rv[[col]] <- if (col %in% names(rv)) blank_to_na(rv[[col]]) else NA_character_
+  # A blank cutoff year that the earlier fit filled in stays marked as blank,
+  # like a blank flag above.
+  if (passed_back) rv$cutoff_year[which(filled & rv$cutoff_year == rv$year)] <- NA
   rv$cutoff_supplied <- !is.na(rv$cutoff_year)
   rv$cutoff_year[!rv$cutoff_supplied] <- rv$year[!rv$cutoff_supplied]
   rv$.row <- rows
   standard <- c("review_id", "relation", "year", "cutoff_year", "estimate", "se", "tau", "k",
                 "model", "kind", "corrected", "metric", "label")
-  rv <- rv[c(standard, setdiff(names(rv), c(standard, "cutoff_supplied", ".row")),
-             "cutoff_supplied", ".row")]
+  added <- c("cutoff_supplied", "corrected_supplied", ".row")
+  rv <- rv[c(standard, setdiff(names(rv), c(standard, added)), added)]
   rv <- rv[order(rv$relation, rv$cutoff_year, rv$year, rv$review_id, method = "radix"), ,
            drop = FALSE]
   rownames(rv) <- NULL
+  attr(rv, "not_kept") <- if (!passed_back) not_kept
   rv
 }
 
@@ -785,8 +833,10 @@ check_review_metrics <- function(s, rv) {
     stop("Relation '", r, "' mixes effect metrics: the samples use ",
          paste(sm, collapse = ", "), " but the reviews use ",
          describe_rows(rv$.row[rows], paste0(rv$review_id[rows], ": ", rv$metric[rows]), "row"),
-         ". Put the reviews on the samples' analysis scale (for correlations, Fisher z; see ",
-         "qtp_fisher_z()).", call. = FALSE)
+         if (length(unique(tolower(c(sm, rv$metric[rows])))) == 1L)
+           ". The labels differ only in upper and lower case: write them alike." else
+             paste0(". Put the reviews on the samples' analysis scale (for correlations, Fisher z; ",
+                    "see qtp_fisher_z())."), call. = FALSE)
   }
 }
 
@@ -1002,14 +1052,30 @@ paper_correlation <- function(s, tau_gen, paper_cor) {
 
 # The tau t >= 0 at which a random-effects pool of the members (SEs s),
 # extrapolated to k samples, has the published SE: m / (k sum 1/(s^2 + t^2))
-# = se^2. NA when even t = 0 gives an SE at or above the published one.
+# = se^2. It is solved in units of se, so the units of the effects do not
+# matter. The left side is at least t^2 / k, so the root is at most
+# sqrt(k) * se. 0 when se is the SE at t = 0 (the fixed-effect SE) up to its
+# rounding, or above it by floating-point error only; NA when it is smaller.
 backsolve_tau <- function(se, s, k) {
+  if (se == 0) return(NA_real_)
   m <- length(s)
-  f <- function(t) m / (k * sum(1 / (s^2 + t^2))) - se^2
-  if (f(0) >= 0) return(NA_real_)
-  upper <- 1
-  while (f(upper) < 0 && upper < 1e8) upper <- upper * 2
-  stats::uniroot(f, c(0, upper), tol = 1e-12)$root
+  f <- function(t) m / (k * sum(1 / ((s / se)^2 + t^2))) - 1
+  below <- sqrt(f(0) + 1) * se - se
+  if (below > rounding_error(se)) return(NA_real_)
+  if (below >= -floating_error * se) return(0)
+  se * stats::uniroot(f, c(0, 2 * sqrt(k)), tol = 1e-12)$root
+}
+
+# How far a positive number read from a sheet can be from the number meant:
+# half a unit in its last printed decimal place, plus floating-point error. A
+# number carries 15 significant digits; the zeros at its end are not known to
+# have been printed (.050 is read as .05), but those before the decimal point
+# are.
+rounding_error <- function(x) {
+  text <- formatC(x, digits = 14L, format = "e", decimal.mark = ".")
+  text <- strsplit(text, "e", fixed = TRUE)[[1L]]
+  places <- nchar(sub("0+$", "", sub("^[^.]*\\.", "", text[1L]))) - as.integer(text[2L])
+  .5 * 10^-max(0, places) + floating_error * x
 }
 
 # The published commitment of review row x (section 5.5), given its usable
@@ -1198,19 +1264,32 @@ no_review_rows_message <- function(d, rv, info, s, holdout, commitment) {
   counts <- table(factor(reason[!d$included], reasons))
   lacking <- sum(d$included & !usable)
   status <- table(info$commitment_status[info$commitment_status != "ok"])
+  # Reviews and theory rows without a commitment, among those with samples
+  blank <- info$commitment_status != "ok" & rv$relation %in% d$relation
+  theory <- rv$kind == "theory"
+  listed <- paste(rv$review_id, rv$relation, sep = "\r") %in%
+    paste(d$review_id, d$relation, sep = "\r")[d$status == "pooled"]
+  # Another holdout helps only for pairs with a commitment, an estimate and an SE.
+  scorable <- function(statuses) any(d$status %in% statuses & !is.na(d$delta) & usable)
   advice <- c(
-    if (any(is.na(d$delta)) && commitment == "published")
-      "fill in each review's estimate and se, or use commitment = 'recomputed'",
-    if (any(is.na(d$delta)) && commitment == "recomputed")
+    if (any(blank & !theory) && commitment == "published")
+      paste0("fill in each review's estimate and se",
+             if (any(blank & !theory & info$members_in_data > 0L))
+               ", or use commitment = 'recomputed'"),
+    if (any(blank & !theory & !listed) && commitment == "recomputed")
       "record which samples each review pooled (pooled_in or membership =)",
-    if (holdout == "after_review" && any(d$status == "after_cutoff"))
+    if (any(blank & theory)) "fill in the estimate of the theory rows",
+    if (holdout == "after_review" && scorable("after_cutoff"))
       "use holdout = 'after_cutoff' to also score samples published between the cutoff and the review",
     if (holdout %in% c("after_cutoff", "after_review") &&
-        any(d$status %in% c("missed", "retrodiction", "cutoff_year")))
+        scorable(c("missed", "retrodiction", "cutoff_year")))
       "use holdout = 'outside' to score samples the reviews did not pool (retrodictions)",
-    if (holdout != "none" && any(d$status %in% c("pooled", "same_paper")))
-      "holdout = 'none' scores members in-sample (not a test of forecasts)",
-    if (lacking) "supply estimate and se for the samples")
+    if (holdout != "none" && scorable(c("pooled", "same_paper")))
+      "holdout = 'none' scores members in-sample (not a test of forecasts)")
+  # A review can be recomputed once its listed members have an estimate and SE.
+  if (lacking || (commitment == "recomputed" && any(blank & !theory & listed)) ||
+      (!length(advice) && !all(usable)))
+    advice <- c(advice, "supply estimate and se for the samples")
   paste0(start, ". Excluded review-sample pairs: ",
          format_counts(stats::setNames(as.integer(counts), reasons)),
          if (lacking) paste0("; included pairs lacking an estimate or SE: ", lacking),
@@ -1252,8 +1331,10 @@ review_linear <- function(s, d, lin, tau_gen, paper_cor_used) {
 
 # The issues of section 6.5 raised by the reviews, the membership and the
 # scored rows, in the order of that section (the samples' own issues come
-# first and are added by the caller).
-review_issues <- function(fit, membership_issues, rv) {
+# first and are added by the caller). `not_kept` names the user's columns of
+# the reviews sheet that the fit computes; `declared_none` is TRUE for
+# membership = FALSE.
+review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   d <- fit$rows
   s <- fit$samples
   info <- fit$reviews
@@ -1288,12 +1369,25 @@ review_issues <- function(fit, membership_issues, rv) {
       paste0(quoted(r), if (nzchar(near)) paste0(" (", near, ")"))
     }, character(1)))))
   issues <- c(issues, membership_issues$papers, membership_issues$theory, membership_issues$ignored)
+  add(length(not_kept) > 0L, paste0(
+    length(not_kept), " column(s) of reviews have the name of a column that qtp_reviews() ",
+    "computes, so fit$reviews holds the computed values and not yours; rename them to keep them: ",
+    list_items(quoted(not_kept), 10L)))
 
   blank_cutoff <- !info$cutoff_supplied
   add(any(blank_cutoff), paste0(
     "cutoff_year is blank for ", sum(blank_cutoff), " review(s), so their publication year was ",
     "used as the last year searched (samples published between the search and the publication ",
     "then count as missed): ", list_items(label[blank_cutoff])))
+
+  # Listed members that lack an estimate or SE count as pooled, but not as
+  # members in the data.
+  unusable <- d$status == "pooled" & !usable_row
+  lacks <- info$n_pooled > info$members_in_data
+  add(any(unusable), paste0(
+    sum(unusable), " listed member(s) have no estimate or SE in samples, so their reviews are ",
+    "computed without them: ",
+    list_items(paste0(quoted(d$sample_id[unusable]), " (", row_review[unusable], ")"))))
 
   # Coverage, with candidate unrecorded members: samples published before the
   # cutoff that the review did not pool.
@@ -1306,53 +1400,71 @@ review_issues <- function(fit, membership_issues, rv) {
       rows <- d$review_id == x$review_id & d$relation == x$relation
       candidates <- d$sample_id[rows & d$status %in% c("missed", "same_paper") &
                                   d$year < x$cutoff_year]
+      complete <- if (lacks[c]) " with an estimate and SE"
       lead <- if (is.na(x$k)) {
-        paste0(name[c], ": k is blank, so its ", x$members_in_data, " members in the data ",
-               "were used as k")
+        paste0(name[c], ": k is blank, so its ", x$members_in_data, " members in the data",
+               complete, " were used as k")
       } else {
-        paste0(name[c], ": ", x$members_in_data, " of ", x$k, " members in the data",
+        paste0(name[c], ": ", x$members_in_data, " of ", x$k, " members in the data", complete,
                if (x$members_in_data > x$k) ", more than k (check k and the membership)")
       }
-      show <- length(candidates) > 0L && (is.na(x$k) || x$members_in_data < x$k)
+      # With all k members listed, none is unrecorded.
+      show <- length(candidates) > 0L && (is.na(x$k) || x$n_pooled < x$k)
       paste0(lead, if (show)
         paste0(" (earlier unpooled samples ", list_items(candidates), ": if ", x$review_id,
-               " pooled them, add ", x$review_id, " to their pooled_in",
-               if (sheet) " or to membership", ")"))
+               " pooled them, ", if (declared_none) "leave out membership = FALSE and ", "add ",
+               x$review_id, " to their pooled_in",
+               if (sheet || declared_none) " or to membership", ")"))
     }, character(1))
     issues <- c(issues, paste0("Partial coverage (the members in the data stand in for all k ",
                                "samples a review pooled): ",
                                paste(utils::head(text, 5L), collapse = "; "),
                                if (length(text) > 5L) paste0("; and ", length(text) - 5L, " more")))
   }
-  none <- review & info$members_in_data == 0L
+  none <- review & info$members_in_data == 0L & !lacks
   add(any(none), paste0(
     sum(none), " review(s) have no members in the data: they cannot be recomputed, their ",
     "overlap with other reviews is unknown, and the null model of qtp_progress() treats them ",
     "as independent of the samples: ", list_items(label[none])))
+  none <- review & info$members_in_data == 0L & lacks
+  add(any(none), paste0(
+    sum(none), " review(s) have only members without an estimate or SE: they cannot be ",
+    "recomputed, and the null model of qtp_progress() treats them as independent of the ",
+    "samples: ", list_items(label[none])))
   solved <- which(info$tau_star_source %in% "back-solved")
   add(length(solved) > 0L, paste0(
     "tau was back-solved from the published SE for ", length(solved), " random-effects ",
-    "review(s) without a tau: ", list_items(paste0(label[solved],
-                                                   sprintf(" (%.4f)", info$tau_star[solved])))))
+    "review(s) without a tau: ",
+    list_items(paste0(label[solved], " (", decimals(info$tau_star[solved], 4), ")"))))
   stated <- which(info$tau_star_source %in% c("as stated (no tau, no members)",
                                               "as stated (k unknown)"))
   add(length(stated) > 0L, paste0(
-    length(stated), " review(s) have no tau and no members in the data (or no k), so their SE ",
-    "was used as stated and may omit heterogeneity: ",
+    length(stated), " review(s) have no tau and no members with an estimate and SE in the data ",
+    "(or no k), so their SE was used as stated and may omit heterogeneity: ",
     list_items(label[stated])))
   small <- which(grepl("^0 \\(SE below", info$tau_star_source))
+  fixed_se <- function(c) {
+    l <- fit$linear[[info$relation[c]]]
+    r <- l$reviews[[info$review_id[c]]]
+    sqrt(r$m / (r$k * sum(1 / l$se[r$members]^2)))
+  }
   add(length(small) > 0L, paste0(
     length(small), " review(s) report an SE smaller than the fixed-effect SE of their members ",
-    "in the data, so tau* = 0 was used; check the scale and the membership: ",
-    list_items(label[small])))
+    "in the data, so tau* = 0 was used; check the scale and the membership, unless rounding ",
+    "explains the difference: ", list_items(vapply(small, function(c) {
+      se <- decimals_pair(info$se[c], fixed_se(c), 4)
+      paste0(label[c], " (SE ", se[1L], ", fixed-effect SE ", se[2L], ")")
+    }, character(1)))))
   coverage <- info$members_in_data / info$k_used
   off <- which(review & !is.na(info$discrepancy_se_units) & abs(info$discrepancy_se_units) > 2 &
                  coverage >= .8)
   add(length(off) > 0L, paste0(
     length(off), " review(s) differ from the random-effects pool of their members in the data ",
     "by more than 2 published SEs (check the scale, corrections and membership): ",
-    list_items(paste0(label[off], sprintf(" (published %.3f, recomputed %.3f)",
-                                          info$estimate[off], info$rec_estimate[off])))))
+    list_items(vapply(off, function(c) {
+      values <- decimals_pair(info$estimate[c], info$rec_estimate[c], 3)
+      paste0(label[c], " (published ", values[1L], ", recomputed ", values[2L], ")")
+    }, character(1)))))
   corrected <- review & info$corrected
   add(any(corrected), paste0(
     sum(corrected), " review(s) report artifact-corrected estimates (corrected = TRUE), which ",
@@ -1373,13 +1485,19 @@ review_issues <- function(fit, membership_issues, rv) {
   add(any(one), paste0(
     sum(one), " review(s) pooled a single sample (k = 1), so they forecast with that sample's ",
     "SE plus tau: ", list_items(label[one])))
-  missing <- info$commitment_status == "no_published_estimate" &
-    (fit$commitment == "published" | !review)
-  add(any(missing), paste0(
-    sum(missing), " review(s) have no published estimate or SE and were not scored",
-    if (fit$commitment == "published" && any(missing & review))
-      "; use commitment = 'recomputed' to score the pool of their members", ": ",
-    list_items(label[missing])))
+  missing <- info$commitment_status == "no_published_estimate"
+  pool <- info$members_in_data > 0L
+  add(any(missing & review & pool), paste0(
+    sum(missing & review & pool), " review(s) have no published estimate or SE and were not ",
+    "scored; use commitment = 'recomputed' to score the pool of their members: ",
+    list_items(label[missing & review & pool])))
+  add(any(missing & review & !pool), paste0(
+    sum(missing & review & !pool), " review(s) have no published estimate or SE, and no members ",
+    "with an estimate and SE in the data, and were not scored: ",
+    list_items(label[missing & review & !pool])))
+  add(any(missing & !review), paste0(
+    sum(missing & !review), " theory row(s) have no estimate and were not scored: ",
+    list_items(label[missing & !review])))
   blank_se <- !review & is.na(info$se) & !is.na(info$estimate)
   add(any(blank_se), paste0(
     sum(blank_se), " theory row(s) have a blank se, read as 0 (an exact prediction): ",

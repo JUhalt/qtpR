@@ -134,6 +134,12 @@ no_decomposition_message <- function(d, later, holdout) {
 print.qtp_decomposition <- function(x, digits = 5, ...) {
   columns <- c("group", "component", "n", "clusters", "crps", "log")
   table <- structure(as.data.frame(x), by = NULL)
+  scores <- intersect(c("crps", "crps_se", "expected_crps", "log", "log_se", "expected_log"),
+                      names(table))
+  for (column in scores) {
+    v <- table[[column]]
+    table[[column]] <- ifelse(is.na(v), "NA", formatC(v, digits = digits, format = "f"))
+  }
   if (!nrow(x) || !all(columns %in% names(x))) {
     print(table, ...)
     return(invisible(x))
@@ -147,12 +153,6 @@ print.qtp_decomposition <- function(x, digits = 5, ...) {
   cat("  S is minus the CRPS (crps columns) or the log score (log columns): positive values\n")
   cat("  favor the first-named forecaster. expected_*: the value from precision alone if the\n")
   cat("  effect were stable. SEs are clustered by paper.\n\n")
-  scores <- intersect(c("crps", "crps_se", "expected_crps", "log", "log_se", "expected_log"),
-                      names(table))
-  for (column in scores) {
-    v <- table[[column]]
-    table[[column]] <- ifelse(is.na(v), "NA", formatC(v, digits = digits, format = "f"))
-  }
   print(table, row.names = FALSE, ...)
   invisible(x)
 }
