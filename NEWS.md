@@ -1,3 +1,7 @@
+# qtpR (development version)
+
+- Folder paths of the maintainer's computer were removed from three archived extraction scripts and one review record. No result changes.
+
 # qtpR 0.2.0
 
 The version prepared for the public release on R-universe. It fixes the flaws that the 1.0 plan (issue #48, phase A) lists as blocking that release: a page on when qtpR applies (`vignette("when-to-use")`), a statement of what the scores measure and what they do not, results in plain words, warnings for inputs that were silently ignored, notes in place of warnings for checks without a tested cut-off, a caution for relations with few rows (tested by simulation, `studies/sim5-fitted-tau` and `studies/sim6-tau-by-size`), the reporting table `qtp_report()`, and the last data points of the TPB re-read. The bundled TPB sheet is final for this version (md5 7b26e1ad2c1bf1606216d6fd38805517). The sections below list the changes since 0.1.0.
