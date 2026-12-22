@@ -1,5 +1,6 @@
 # qtpR (development version)
 
+- Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.
 - Folder paths of the maintainer's computer were removed from three archived extraction scripts and one review record. No result changes.
 
 # qtpR 0.2.0

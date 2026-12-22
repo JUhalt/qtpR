@@ -2,7 +2,7 @@ test_that("qtp_report() fills the checklist from a qtp() fit", {
   set.seed(1)
   fit <- suppressWarnings(qtp(qtp_simulate(years = 2000:2006, tau = .05), commitment = "provided"))
   r <- qtp_report(fit)
-  expect_match(r$report[2], "^1 scored commitments in 1 relations")
+  expect_match(r$report[2], "^1 scored commitment in 1 relation\\.")
   expect_s3_class(r, "data.frame")
   expect_identical(names(r), c("item", "topic", "report", "from"))
   expect_identical(r$item, 1:12)
@@ -23,10 +23,27 @@ test_that("qtp_report() works on review fits and refuses other input", {
   ex <- function(f) system.file("extdata", f, package = "qtpR")
   fit <- suppressWarnings(qtp_reviews(utils::read.csv(ex("itt-samples.csv")), utils::read.csv(ex("itt-reviews.csv")),
                                       membership = utils::read.csv(ex("itt-membership.csv"))))
-  r <- qtp_report(fit)
-  expect_match(r$report[2], sprintf("^%d reviews", nrow(fit$reviews)))
+  # two relations: each has its own within-paper correlation (0.2.0 returned a
+  # fifth column here, with a warning)
+  expect_silent(r <- qtp_report(fit))
+  expect_identical(names(r), c("item", "topic", "report", "from"))
+  expect_identical(r$from[5], "print(fit)")
+  expect_match(r$report[2], "^6 commitments from 3 reviews in 2 relations\\.")
+  expect_match(r$report[5], "within-paper correlation 0.80 (RealisticThreat_to_Attitudes), 0.70 (SymbolicThreat_to_Attitudes)", fixed = TRUE)
   expect_match(r$report[3], "review-sample pairs scored")
   expect_match(r$report[8], "^Add:")
   expect_error(qtp_report(data.frame()), "qtp\\(\\) or qtp_reviews\\(\\)")
   expect_error(qtp_report(fit, check = list()), "qtp_check")
+})
+
+test_that("qtp_report() names no relation when a review fit has one correlation", {
+  ex <- function(f) utils::read.csv(system.file("extdata", f, package = "qtpR"))
+  one <- function(d) d[d$relation == "RealisticThreat_to_Attitudes", ]
+  samples <- one(ex("itt-samples.csv"))
+  m <- ex("itt-membership.csv")
+  if ("relation" %in% names(m)) m <- one(m)
+  fit <- suppressWarnings(qtp_reviews(samples, one(ex("itt-reviews.csv")), membership = m))
+  r <- qtp_report(fit)
+  expect_identical(dim(r), c(12L, 4L))
+  expect_match(r$report[5], "within-paper correlation 0\\.[0-9]{2}\\.$")
 })
