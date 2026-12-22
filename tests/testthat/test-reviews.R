@@ -433,8 +433,8 @@ test_that("issues name the relation of a review that has rows for several relati
   rv <- data.frame(review_id = c("R1", "R1", "R2"), relation = c("x", "y", "y"), year = 2004,
                    cutoff_year = 2003, estimate = c(.25, .5, .47), se = .06, tau = .05, k = NA)
   issues <- suppressWarnings(qtp_reviews(s, rv, tau = .05))$issues
-  expect_match(issues, paste0("R1 \\(x\\): k is blank, so its 1 members in the data were used as ",
-                              "k \\(earlier unpooled samples x2, x3: if R1 pooled them, add R1 to ",
+  expect_match(issues, paste0("R1 \\(x\\): k is blank, so the number of its members in the data ",
+                              "was used, 1 \\(earlier unpooled samples x2, x3: if R1 pooled them, add R1 to ",
                               "their pooled_in\\); R2: k is blank"), all = FALSE)
   expect_match(issues, "have no members in the data: .*: 'R1' \\(y\\)$", all = FALSE)
   expect_match(issues, "pooled a single sample \\(k = 1\\).*: 'R1' \\(x\\)$", all = FALSE)

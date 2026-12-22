@@ -450,6 +450,11 @@ test_that("the overlap table and message cover blank, undeclared and unchecked s
                                     "primary_studies hold a comma but no semicolon and were read as one ID each",
                                     "(row(s) 1, 2); separate several IDs with semicolons."))
   expect_identical(studies(c("Li, 2001; Wu, 2003", "b", "d"))$word, "ok")
+  # A shared study is known to be shared, also when another row lists nothing
+  f <- studies(c("a;b", "b;c", NA))
+  expect_identical(f$word, "warning")
+  expect_match(f$message, "2 of 3 scored rows list primary studies; 1 studies appear under more than one source")
+  expect_identical(studies(c("a;b", "c", NA))$word, "note")
   chk <- qtp_check(branch_fit(branch_data(c(.30, .28, .35))), checks = "comparability", B = 0)
   expect_identical(branch_error(as.data.frame(chk, what = "overlap")),
                    "x$overlap is empty: its check was skipped or not run (see x$flags)")

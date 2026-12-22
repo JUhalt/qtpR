@@ -240,7 +240,9 @@ without a test under 3. When two published reviews pooled the same samples
 and their members imply at least their SEs, only the difference between the
 two SEs is left: SEs of .030 and .031 then give the change a very small SE
 and a very small p-value. Read this as a sign that the two reviews analyzed
-the same data differently, not as evidence of change.
+the same data differently, not as evidence of change. The print says so for
+reviews with the same members in the data (counting those with an estimate
+and SE).
 \code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
 review has no members in the data its overlap is unknown
 (\code{overlap_known = FALSE}) and taken as 0, which gives the largest SE.

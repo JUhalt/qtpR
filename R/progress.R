@@ -145,7 +145,9 @@
 #' and their members imply at least their SEs, only the difference between the
 #' two SEs is left: SEs of .030 and .031 then give the change a very small SE
 #' and a very small p-value. Read this as a sign that the two reviews analyzed
-#' the same data differently, not as evidence of change.
+#' the same data differently, not as evidence of change. The print says so for
+#' reviews with the same members in the data (counting those with an estimate
+#' and SE).
 #' `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
 #' review has no members in the data its overlap is unknown
 #' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE.
@@ -1128,6 +1130,10 @@ progress_pair_lines <- function(p, s) {
                              progress_num(p$change_se_min), ", ", progress_p(p$change_p_max)))
     text
   }
+  # The same usable members: the change compares two analyses of the same samples
+  if (p$block == "reviews" && p$jaccard %in% 1 && p$change != 0)
+    change <- c(change, paste0("     all samples with an estimate and SE that one of them pooled, the other pooled ",
+                               "too: the difference comes from the analysis or from other samples"))
   if (p$n == 0L)
     return(c(paste0(head, "no sample is scored for both"),
              "  1-3. No forecasts to compare.", paste0("  ", change)))

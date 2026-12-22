@@ -309,6 +309,20 @@ test_that("qtp() takes a data frame and stops when scales are mixed", {
                fixed = TRUE)
   d$se_metric <- "fisher z"
   expect_error(qtp(d, commitment = "provided"), paste0("'Fisher z and fisher z' (row 1)", advice), fixed = TRUE)
+  # A blank metric is that of the relation, so an SE on another scale stops too.
+  d$metric <- c("z", "z", "z", NA)
+  d$se_metric <- c("z", "z", "z", "r")
+  expect_error(qtp(d, commitment = "provided"), "'(blank, the relation has z) and r' (row 4)", fixed = TRUE)
+  d$se_metric[4] <- "Z"
+  expect_error(qtp(d, commitment = "provided"), paste0("'(blank, the relation has z) and Z' (row 4)", advice),
+               fixed = TRUE)
+  d$se_metric[4] <- "r"
+  d$metric <- NULL
+  expect_error(qtp(d, commitment = "provided"), fixed = TRUE,
+               "Multiple SE metrics within a relation: 'r' has 'z' (rows 1, 2, 3), 'r' (row 4)")
+  # Without a metric of the effects, one scale of the SEs is no disagreement.
+  d$se_metric[4] <- NA
+  expect_no_error(qtp(d, commitment = "provided"))
   # Two metrics in two relations are fine.
   two <- rbind(transform(small_program(), metric = "z"), transform(small_program(), relation = "s", metric = "d"))
   expect_identical(qtp_diagnostics(qtp(two, commitment = "provided"))$mixed_metrics, c(FALSE, FALSE))
