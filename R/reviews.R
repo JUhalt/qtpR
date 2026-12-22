@@ -35,7 +35,8 @@
 #               members M_c, in sample order (integer(0) for none).
 #     m, k      m_c = length(members) and the k used: k_c or, when k is
 #               blank, the number of members in the data, also those without
-#               an estimate or SE (NA when there are none or for theory rows).
+#               an estimate or SE (NA when no member has both, or for theory
+#               rows).
 #     published list(defined, delta, a, U, Q, pi): normalized weights a over
 #               the members (tau* weights; the recomputation weights for
 #               model = "other"; numeric(0) without members), U = U_c, the
@@ -138,7 +139,9 @@
 #' \eqn{s_i} and paper \eqn{p_i}; \eqn{M_c} the usable members of review
 #' \eqn{c} in the data, \eqn{m_c} their number, \eqn{k_c} the number of
 #' samples it pooled (when `k` is blank, the number of its members in the
-#' data, also those without an estimate or SE); \eqn{W = \sum w} for
+#' data, also those without an estimate or SE, as long as one member has
+#' both; as with a given `k`, the \eqn{m_c} usable members then stand in for
+#' all, so \eqn{u} is right only if their SEs are typical); \eqn{W = \sum w} for
 #' weights \eqn{w}; and the paper cross term
 #' \deqn{X(a) = \sum_p \left(\sum_{i \in p} a_i\right)^2 - \sum_i a_i^2.}
 #' A forecaster with mean \eqn{\delta} and uncertainty \eqn{u} predicts
@@ -417,7 +420,7 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
     status <- sample_status(listed, s$paper_id[idx], s$year[idx], x$cutoff_year, x$year, theory)
     M <- idx[listed & s$usable[idx]]
     m <- length(M)
-    k <- if (theory) NA_real_ else if (!is.na(x$k)) x$k else if (any(listed)) sum(listed) else NA_real_
+    k <- if (theory) NA_real_ else if (!is.na(x$k)) x$k else if (m) sum(listed) else NA_real_
     tau_j <- s$tau[idx]
     tau_w <- if (!m || theory) NA_real_ else if (identical(tau, "prequential"))
       tau_from(s$usable & s$year <= x$cutoff_year, s, idx[1L])$tau else s$tau[idx[1L]]

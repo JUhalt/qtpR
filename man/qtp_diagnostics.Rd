@@ -44,7 +44,7 @@ an observation stacked once per theory version, with a different
 \code{theory_version} label in each copy, counts once); and \code{known_overlap}
 (scored sources share primary studies listed
 in an optional \code{primary_studies} column of semicolon-separated IDs;
-\code{NA} when membership is incomplete). When the primary studies are
+\code{NA} when none is known to be shared and membership is incomplete). When the primary studies are
 known, scoring reviews against the samples they did not pool avoids the
 overlap altogether: see \code{\link[=qtp_reviews]{qtp_reviews()}} for study-level data.
 

@@ -674,7 +674,12 @@ test_that("the print says when two reviews pooled the same samples", {
   same <- review_rows(c("R1", "R2"), c(2005, 2010), c(.25, .24), c(.031, .030), 2)
   s <- rbind(sample_rows(c("a", "b"), c(2001, 2003), c(.30, .20), "R1;R2"), new_samples)
   x <- qtp_progress(suppressWarnings(qtp_reviews(s, same, tau = 0, paper_cor = 0)), draws = 0)
-  text <- "both pooled the same samples in the data, so this difference comes from how they were analyzed"
+  text <- "that one of them pooled, the other pooled too: the difference comes from the analysis"
   expect_true(x$pairs$change_p < .25 && grepl(text, printed(x), fixed = TRUE))
   expect_false(grepl(text, printed(qtp_progress(exact_tau_fit(new_samples), draws = 0)), fixed = TRUE))
+  # Also when equal SEs leave no test, but not when nothing changed.
+  pair <- function(estimates) printed(qtp_progress(suppressWarnings(qtp_reviews(
+    s, review_rows(c("R1", "R2"), c(2005, 2010), estimates, .030, 2), tau = 0, paper_cor = 0)), draws = 0))
+  expect_match(pair(c(.25, .24)), paste0("SE 0, so no test.*", text))
+  expect_false(grepl(text, pair(c(.25, .25)), fixed = TRUE))
 })

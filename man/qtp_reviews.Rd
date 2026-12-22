@@ -221,7 +221,9 @@ Notation: usable samples \eqn{i} with estimate \eqn{y_i}, sampling SE
 \eqn{s_i} and paper \eqn{p_i}; \eqn{M_c} the usable members of review
 \eqn{c} in the data, \eqn{m_c} their number, \eqn{k_c} the number of
 samples it pooled (when \code{k} is blank, the number of its members in the
-data, also those without an estimate or SE); \eqn{W = \sum w} for
+data, also those without an estimate or SE, as long as one member has
+both; as with a given \code{k}, the \eqn{m_c} usable members then stand in for
+all, so \eqn{u} is right only if their SEs are typical); \eqn{W = \sum w} for
 weights \eqn{w}; and the paper cross term
 \deqn{X(a) = \sum_p \left(\sum_{i \in p} a_i\right)^2 - \sum_i a_i^2.}
 A forecaster with mean \eqn{\delta} and uncertainty \eqn{u} predicts

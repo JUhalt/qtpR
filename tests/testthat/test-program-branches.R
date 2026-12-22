@@ -313,6 +313,10 @@ test_that("qtp() takes a data frame and stops when scales are mixed", {
   d$metric <- c("z", "z", "z", NA)
   d$se_metric <- c("z", "z", "z", "r")
   expect_error(qtp(d, commitment = "provided"), "'(blank, the relation has z) and r' (row 4)", fixed = TRUE)
+  d$se_metric[4] <- "Z"
+  expect_error(qtp(d, commitment = "provided"), paste0("'(blank, the relation has z) and Z' (row 4)", advice),
+               fixed = TRUE)
+  d$se_metric[4] <- "r"
   d$metric <- NULL
   expect_error(qtp(d, commitment = "provided"), fixed = TRUE,
                "Multiple SE metrics within a relation: 'r' has 'z' (rows 1, 2, 3), 'r' (row 4)")

@@ -480,6 +480,12 @@ test_that("a blank k counts the listed members that lack an estimate or SE", {
   expect_identical(blank$reviews$k_used, 10L)
   expect_equal(blank$reviews$tau_star, .2, tolerance = 1e-8)
   expect_equal(blank$rows$commitment_sd, given$rows$commitment_sd)
+  # Without a usable member nothing stands in for the others: k stays unknown,
+  # and the published SE and tau are taken as they are.
+  none <- transform(s, se = c(rep(NA, 10), .1, .1))
+  alone <- quiet_fit(none, x_review(estimate = .3, se = .03, tau = .15, k = NA), tau = .15)
+  expect_true(is.na(alone$reviews$k_used))
+  expect_equal(unique(alone$rows$commitment_sd), .03)
   # With the 6 usable members as k, tau* would be too small: sqrt(6 * SE^2 - s^2).
   expect_equal(quiet_fit(s, review(6), tau = .05)$reviews$tau_star, sqrt(6 * .005 - .01), tolerance = 1e-8)
 })

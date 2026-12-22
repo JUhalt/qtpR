@@ -24,10 +24,10 @@
 
 ## Input rules
 
-- When `k` is blank in the reviews sheet, `qtp_reviews()` now uses the number of members listed in the data, also those without an estimate or SE. It used the number with both, which made the back-solved tau too small and the commitment look too certain. Reviews with `k`, and the bundled examples, do not change.
+- When `k` is blank in the reviews sheet, `qtp_reviews()` now uses the number of members listed in the data, also those without an estimate or SE. It used the number with both, which made the back-solved tau too small and, for a review whose members are alike, the commitment look less certain than it was. As with a given `k`, the members with an estimate and SE stand in for all. If the missing ones are much less precise, the commitment now looks too certain. Reviews with `k`, reviews without any usable member, and the bundled examples do not change.
 - `qtp()` stops when the SE of a row with a blank `metric` is on another scale than its relation (`se_metric`), and when the SEs of a relation are on several scales. Both were scored without a message.
 - `qtp_check()` warns about shared primary studies also when other rows leave `primary_studies` blank. Before, one blank cell turned the warning into a note.
-- The print of `qtp_progress()` says when two reviews pooled the same samples in the data, because the change between them then comes from the analysis, or from samples that the data lack.
+- The print of `qtp_progress()` says when two reviews pooled the same samples (counting those with an estimate and SE), because the change between them then comes from the analysis, or from other samples.
 
 ## Messages and small fixes
 

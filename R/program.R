@@ -727,10 +727,10 @@ check_metrics <- function(d) {
   advice <- function(alike) if (alike)
     ". The labels differ only in upper and lower case: write them alike" else
       ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())"
-  scales_disagree <- function(rows, effect) {
+  scales_disagree <- function(rows, effect, shown = effect) {
     error <- d$se_metric[rows]
     stop("Effect and SE scales disagree (metric and se_metric): ",
-         describe_rows(rows, paste(effect, "and", error), "row"),
+         describe_rows(rows, paste(shown, "and", error), "row"),
          advice(all(tolower(effect) == tolower(error))), call. = FALSE)
   }
   rows <- which(d$metric != d$se_metric)
@@ -749,7 +749,7 @@ check_metrics <- function(d) {
   # A blank metric is that of the other rows of the relation
   stated <- vapply(labels, function(v) if (length(v)) v else NA_character_, "")[as.character(d$relation)]
   rows <- which(is.na(d$metric) & stated != d$se_metric)
-  if (length(rows)) scales_disagree(rows, paste("(blank, the relation has", paste0(stated[rows], ")")))
+  if (length(rows)) scales_disagree(rows, stated[rows], paste0("(blank, the relation has ", stated[rows], ")"))
   one_scale(d$se_metric, "SE")
   invisible()
 }
@@ -1173,7 +1173,7 @@ print.qtp_trajectory <- function(x, ...) {
 #' `theory_version` label in each copy, counts once); and `known_overlap`
 #' (scored sources share primary studies listed
 #' in an optional `primary_studies` column of semicolon-separated IDs;
-#' `NA` when membership is incomplete). When the primary studies are
+#' `NA` when none is known to be shared and membership is incomplete). When the primary studies are
 #' known, scoring reviews against the samples they did not pool avoids the
 #' overlap altogether: see [qtp_reviews()] for study-level data.
 #'
