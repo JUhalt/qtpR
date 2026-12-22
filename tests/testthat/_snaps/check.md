@@ -6,11 +6,11 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 3 WARN, 35 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
-                implied_n; note: outliers, se_rounding
+                se_rounding, implied_n; note: outliers
         NOTE  2. Heterogeneity (tau) (7 checks)
               note past an untested cut-off: tau_dl_outside_ci, tau_influential_row;
                 note: tau_k_small, tau_sensitivity, tau_hindsight
@@ -29,7 +29,7 @@
               note past an untested cut-off: influence_row, influence_source; note:
                 influence_relation, skill_log_tails
         NOTE  7. Legacy HQ/TQ and Bayes factor assumptions (5 checks)
-              note past an untested cut-off: hq_tau_decisions; note:
+              note past an untested cut-off: hq_tau_decisions, hq_se_rounding; note:
                 hq_concentration, hq_bf_tau
       
       FAIL = assumption likely violated; WARN = possible problem; NOTE = worth
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 3 WARN, 35 NOTE, 6 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -73,9 +73,18 @@
                Try: Check the primary study for a reverse-coded scale or a lost minus
                     sign, and correct it from the source. If it is genuine, report
                     results with and without the row.
-        [NOTE] Implied N from (1 - r^2)/SE: median 667, 95th percentile 22592. 1
-               row(s) imply fewer than 10 participants: Trafimow2002 Att_to_Int.
-               [rows_N_lt_min = 1; untested cut-off: implied N >= 10]
+        [NOTE] 60.5% of SEs look back-computed from 2-decimal CIs (SE x 3.92 is a
+               multiple of .01); 32 of them (25 scored) could be off by 25% or more.
+               They hold 39.7% of unscaled HQ (absolute values). [share_rounded =
+               0.605; untested cut-off: >= 20% with errors >= 25%]
+               Try: Where the source gives N, recompute the SE of r as (1 -
+                    r^2)/sqrt(N - 1) instead of from a rounded interval, or move the
+                    whole analysis to Fisher z (qtp_fisher_z(r, n) converts estimates
+                    and SEs; convert the commitments too); treat log scores and HQ of
+                    these rows with caution.
+        [NOTE] Implied N from ((1 - r^2)/SE)^2 + 1: median 667, 95th percentile
+               22592. 1 row(s) imply fewer than 10 participants: Trafimow2002
+               Att_to_Int. [rows_N_lt_min = 1; untested cut-off: implied N >= 10]
                Try: An SE implying implausibly few participants (or far more than
                     reported) is usually an extraction error or a different metric:
                     check the source and recompute the SE.
@@ -84,15 +93,6 @@
                Try: Inspect the listed rows in the source; if they are genuine,
                     report the scores with and without them (see the influence
                     checks).
-        [NOTE] 60.5% of SEs look back-computed from 2-decimal CIs (SE x 3.92 is a
-               multiple of .01); 32 of them (25 scored) could be off by 25% or more.
-               They hold 6.6% of unscaled HQ. [share_rounded = 0.605; threshold: >=
-               20% with errors >= 25%]
-               Try: Where the source gives N, recompute the SE of r as (1 -
-                    r^2)/sqrt(N - 1) instead of from a rounded interval, or move the
-                    whole analysis to Fisher z (qtp_fisher_z(r, n) converts estimates
-                    and SEs; convert the commitments too); treat log scores and HQ of
-                    these rows with caution.
         [PASS] within_relation_duplicates
         [N/A]  No CI columns: estimates were not checked against their intervals.
       
@@ -156,9 +156,10 @@
                     and the PIT tests on all rows as optimistic. Use the
                     cluster-robust (CR2) SEs and p-values for mean z and coverage in
                     x$dependence, or analyze one row per source.
-        [NOTE] Skill differences are less clustered (ICC 0.044 for skill_crps, 0.090
-               for skill_log; design effects 1.61, 2.25); summary() already clusters
-               their SEs by source. [deff_max = 2.25; threshold: <= 2]
+        [NOTE] Clustering of the skill differences by source: ICC 0.044 for
+               skill_crps, 0.090 for skill_log (design effects 1.61, 2.25); summary()
+               already clusters their SEs by source. [deff_max = 2.25; threshold: <=
+               2]
                Try: The skill SEs of summary(fit) are already clustered by source;
                     report the effective sample size alongside n.
         [NOTE] 51 sources, but the largest holds 50 of 339 skill rows: they act like
@@ -251,11 +252,11 @@
                     3, suspect the shared model (tau, SEs, normality) or outliers.
         [NOTE] Treated as correlations because every estimate and commitment lies in
                (-1, 1): in 168 of 341 scored rows (49%) the commitment's normal
-               predictive puts more than 5% of its mass outside [-1, 1] (maximum 35%,
-               Att_to_Beh); 73 rows have |r| > .5. Consider refitting on the Fisher z
-               scale (qtp_fisher_z()); skill_log changes with the scale.
-               [share_mass_gt = 0.493; untested cut-off: < 10% of rows with > 5% mass
-               outside [-1, 1]]
+               predictive puts more than 5% of its mass outside [-1, 1] (more than 1%
+               in 175 rows; maximum 35%, Att_to_Beh); 73 rows have |r| > .5. Consider
+               refitting on the Fisher z scale (qtp_fisher_z()); skill_log changes
+               with the scale. [share_mass_gt = 0.493; untested cut-off: < 10% of
+               rows with > 5% mass outside [-1, 1]]
                Try: Predictive intervals extend past |r| = 1: analyze correlations on
                     the Fisher z scale (convert estimates and SEs with
                     qtp_fisher_z(r, n), and the commitments with atanh()); forecasts
@@ -409,9 +410,15 @@
                1.96. [changed_share = 0.487; untested cut-off: <= 0.2]
                Try: HQ ignores heterogeneity, and many decisions change once tau is
                     included: do not base conclusions on HQ/TQ.
-        [NOTE] The 5 largest rows hold 5.7% of variance-scaled signed TQ (20.11) and
-               39.2% of unscaled HQ. [top5_share = 0.392; threshold: <= 0.25 ok, <=
-               0.5 note]
+        [NOTE] Rows whose SE could be off by 25% or more from CI rounding hold 39.7%
+               of unscaled HQ (absolute values). [hq_share = 0.397; untested cut-off:
+               <= 0.25]
+               Try: Rows with rounded SEs carry much of HQ: recompute their SEs from
+                    N before reporting HQ.
+        [NOTE] The 5 largest of the 325 rows with an HQ other than 0 hold 4.8% of
+               variance-scaled TQ and 25.8% of unscaled HQ (absolute values; 5 equal
+               rows would hold 1.5%). Signed TQ is 20.11. [top5_abs_share = 0.258;
+               threshold: <= 0.25 ok, <= 0.5 note]
                Try: A few rows dominate TQ: report the top contributors, and lead
                     with accuracy scores.
         [NOTE] 13 Bayes factors favor delta although the estimate is closer to zero;
@@ -421,7 +428,7 @@
                     from the estimate than zero: report the tau-aware Bayes factor
                     (given in the message; per row hq_bayes(estimate, sqrt(se^2 +
                     tau^2), delta, delta_se)) instead.
-        [PASS] hq_dead_zone, hq_se_rounding
+        [PASS] hq_dead_zone
       
       Tables: x$tau, x$tau_sensitivity, x$dependence, x$calibration, x$coverage,
         x$scale, x$influence, x$founder, x$trend, x$labels, x$duplicates, x$sign,

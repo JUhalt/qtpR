@@ -69,7 +69,12 @@ checked.}
 \item{scale}{The effect scale: \code{"auto"} (correlations when a \code{metric}
 column says so or, without one, when every estimate and commitment
 lies in (-1, 1); Fisher z when \code{metric} says so), \code{"r"}, \code{"fisher_z"}
-or \code{"other"}. Used by \code{implied_n} and \code{scale_bounds}.}
+or \code{"other"}. Used by \code{implied_n} and \code{scale_bounds}. \code{"auto"} reads
+the metrics \code{r}, \code{cor}, \code{corr}, \code{correlation}, \code{Pearson}, \verb{Pearson r}
+and \verb{Pearson's r} as correlations, and \code{z}, \code{zr}, \code{fz}, \verb{Fisher z},
+\verb{Fisher's z} and \verb{Fisher r-to-z} as Fisher z. Case, spaces and
+punctuation do not matter. Any other metric, or a mix of the two, is
+\code{"other"}.}
 
 \item{effect_type}{Name of an optional column classifying each
 estimate as observed, corrected or partial; \code{NULL} skips the check.
@@ -170,7 +175,8 @@ other links are one note.
 \item \code{ci_consistency} (only with both \code{ci} columns): a reversed interval is
 serious; an estimate outside [lower - \code{ci_tol}, upper + \code{ci_tol}]
 (columns may be shifted; \code{ci_tol} assumes two reported decimals), a
-single bound, and an SE that does not match the width of a 95\% interval,
+single bound, a bound that is not a number (such as \code{(.2)}), and an SE
+that does not match the width of a 95\% interval,
 \eqn{s / ((U - L) / (2 \times 1.96))} outside \code{se_ci_ratio}, are notes.
 \item \code{sign_suspect} and \code{outliers} (relations with at least \code{min_k_sign}
 evidence rows): the externally standardized residual
@@ -187,12 +193,14 @@ of \eqn{|r_i| >} \code{rstudent} against a Poisson count with mean
 (back-computed from a 2-decimal CI). Its possible relative error is
 \eqn{(.01/3.92)/s}. Note when hits are at least \code{se_rounded_share} of
 the rows and some have an error of \code{se_rel_err} or more; past the
-cut-off when those rows also hold \code{se_hq_share} of unscaled HQ.
+cut-off when those rows also hold \code{se_hq_share} of unscaled HQ (sum of
+absolute values, see Group 7).
 \item \code{implied_n}: the sample size an SE implies, \eqn{((1 - y^2)/s)^2 + 1}
 for correlations and \eqn{1/s^2 + 3} for Fisher z. Past the cut-off: rows
 implying fewer than \code{implied_n_min} participants and, with a sample
 size column, for rows implying more than \code{implied_n_ratio} times the
-reported N.
+reported N. A reported N that is not a number (such as \verb{1,200}) is a
+note.
 \item \code{within_relation_duplicates}: rows repeated exactly within a relation
 (counted once as evidence, but every copy is scored); note. Copies of
 an observation stacked once per theory version (a \code{theory_version}
@@ -258,16 +266,23 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 2018).
 \itemize{
 \item \code{icc_z}: design effect of z above \code{deff_note}; past the cut-off above
-\code{deff_warning}.
+\code{deff_warning}. Skipped when a source has several scored rows but each
+relation has only one: dependence within sources then cannot be told
+apart from differences between relations.
 \item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
+Skipped in the same case.
 \item \code{cluster_df}: smallest Satterthwaite df of the skill means: serious
 below \code{df_serious}; a note below \code{df_note}, past the cut-off below
 \code{df_warning}.
 \item \code{few_clusters_relation}: relations whose skill rows come from fewer
 than \code{few_clusters} sources; note.
 \item \code{overlap}: whether sources share primary studies (column
-\code{primary_studies}): unknown or partly known is a note, shared studies
-a warning.
+\code{primary_studies}, with several IDs in a cell separated by semicolons):
+unknown is a note, and so is partly known (some scored rows list no
+studies), also when the listed studies show an overlap; shared studies
+are a warning when every scored row lists its studies. A cell with a
+comma but no semicolon is read as one ID; if no study is shared, such
+cells are a note.
 }
 }
 
@@ -321,7 +336,8 @@ defined in "The tau and coverage rules and their evidence" below.
 \item \code{scale_bounds} (correlations): the normal predictive mass outside
 [-1, 1], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
 past the cut-off when at least \code{scale_share} of the rows put more than
-\code{scale_mass} there.
+\code{scale_mass} there; otherwise an ordinary note when any row puts more
+than 1\% there.
 }
 }
 
@@ -330,9 +346,13 @@ past the cut-off when at least \code{scale_share} of the rows put more than
 \itemize{
 \item \code{effect_type}: observed, corrected and partial correlations in one
 relation (column \code{effect_type}; the commitment's type from
-\code{delta_effect_type} or from the founding source's rows). A commitment
-of another type than its scored rows is serious; mixed types a
-warning; no column, or a label that is not recognized, a note.
+\code{delta_effect_type} or, where that is blank, from the founding source's
+rows). A commitment of another type than its scored rows is serious;
+mixed types a warning; no column, a blank type, or a label that is not
+recognized, a note. A commitment whose type is not known is also a note,
+because it was not compared: an external commitment without
+\code{delta_effect_type}, or a founding source with several types. For
+\code{qtp_reviews()} fits see Study-level fits.
 \item \code{founder_deviation}: each commitment's position in the predictive
 distribution of its later evidence (other sources, not before it),
 \eqn{dev_z = (\delta - \mu_L)/\sqrt{\tau_L^2 + V_L + u^2}}, with
@@ -346,12 +366,21 @@ normal distribution suggests.
 publication decade, with residual scaling
 \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
 when p < \code{trend_p} / R for the R relations with at least
-\code{min_k_trend_flag} rows, note when p < \code{trend_p}.
-\item \code{pet}: the same regression on the SE (descriptive).
+\code{min_k_trend_flag} rows from 3 or more years, note when p < \code{trend_p}.
+Estimates that are all equal have no trend (p = 1).
+\item \code{pet}: the same regression on the SE (descriptive), for relations with
+at least \code{min_k_pet} rows from 3 or more years and 3 or more different
+SEs. The table \code{trend} lists every relation with at least the smallest
+of \code{min_k_trend}, \code{min_k_trend_flag} and \code{min_k_pet} rows.
 \item \code{labels_case}, \code{labels_variants}, \code{labels_single}: relation labels
-differing only in case or punctuation, labels that extend another
-label (subgroups or moderators) and single-row labels.
+differing only in case, or in punctuation (periods included) and
+spacing, labels that extend another label (subgroups or moderators) and
+single-row labels.
 \item \code{converted_rows}: scored rows converted from d, g or odds ratios.
+\item \code{published_vs_recomputed} (\code{qtp_reviews()} fits): a published estimate
+more than 2 of its SEs from the pool of its members in the data is past
+the cut-off. Reviews without members in the data are not compared, and
+the message names them.
 }
 }
 
@@ -363,8 +392,14 @@ full mean \eqn{m}, and the shift in units of the CR2 SE computed without
 the unit (DFBETAS with the deleted-unit scale; Belsley, Kuh & Welsch
 1980). Past the cut-off when a shift exceeds \code{infl_se} SE or the sign
 flips with strength \eqn{\max(|m|/SE, |m_{-u}|/SE_{-u}) \ge}
-\code{flip_warning}; relation units give an ordinary note. \code{skill_log_tails} notes a log-score skill whose mean and
-median differ in sign or by more than one SE.
+\code{flip_warning}; relation units give an ordinary note. The mean of rows
+from one source has no CR2 SE. A unit without which only one source is left
+is therefore judged by the sign flip and \eqn{|m|/SE} alone, and the
+message names it: a note when it moves the mean more than every other
+unit. When this holds for all units, as for the sources of a program with
+two sources, the check is skipped unless the sign flips past the cut-off.
+\code{skill_log_tails} notes a log-score skill whose mean and median differ in
+sign or by more than one SE.
 }
 
 \section{Group 7, legacy HQ/TQ and Bayes factor (\code{"hq"})}{
@@ -380,12 +415,22 @@ The tau-aware version uses \eqn{s^2 + \tau^2}.
 \code{hq_changed}; past the cut-off.
 \item \code{hq_concentration}: the share of TQ (or unscaled HQ) held by the 5
 largest rows above \code{hq_top5_note} (note) or \code{hq_top5_warning} (past the
-cut-off).
+cut-off). The 5 largest of n rows with an HQ other than 0 hold at least
+5/n, whatever their values, so a cut-off of 5/n or less is not applied:
+with the defaults the check is skipped up to 10 such rows, and the note
+needs more than 20.
 \item \code{hq_bf_tau}: Bayes factors favoring \eqn{\delta} although the
 estimate is closer to zero; note.
 \item \code{hq_se_rounding}: rows whose SE may be off by \code{se_rel_err} hold more
 than \code{se_hq_share} of unscaled HQ; past the cut-off.
 }
+
+The shares of TQ and HQ are shares of the sum of absolute values, because
+positive (corroborating) and negative (disconfirming) values can cancel.
+Both checks of a share are skipped when HQ is 0 in every scored row. In
+\code{x$hq}, \code{top5_share} and \code{hq_unscaled_top5_share} are shares of the signed
+sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
+\code{hq_unscaled_top5_abs_share}.
 }
 
 \section{Thresholds}{
@@ -596,7 +641,14 @@ effect's own SE (the composite's SE would imply too large an N); the
 implied-N range and the rows implying fewer than \code{implied_n_min}
 participants are those of the samples table.
 \item \code{effect_type} classifies the usable effect rows of the samples scored
-in at least one review.
+in at least one review. The type of a published estimate comes from the
+column \code{corrected} of the reviews sheet: \code{TRUE} is corrected and \code{FALSE}
+is observed (not known when its scored rows are partial, because the
+column does not tell these two apart). A blank or a missing column
+counts as \code{FALSE}, but where no scored row is observed it gives a note
+that asks for the entry, not a mismatch. A recomputed commitment has the type of its members, and the type
+of a theory value is not known. A review is a mismatch when none of its
+scored rows has its type.
 }
 
 A column missing from the sheet is looked for in \code{fit$samples} and
