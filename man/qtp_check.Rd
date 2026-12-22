@@ -468,10 +468,11 @@ repository, under \verb{studies/sim3-defaults/} (report sections \code{CHB-016}
 and \code{CHA-044} in \verb{report/sections/}); every number below comes from
 there. A \emph{false warning} is a warning on data that follow the model the
 check assumes. The TPB numbers of CHB-016 describe the bundled sheet
-(rerun on it on 2026-12-20, \code{report/RERUN-RULE5.md}). Those of CHA-044
-describe the sheet before its relation labels were merged: the frozen
-design of that test fixes the ten tested groups of that sheet, and the
-bundled sheet has twelve.
+(rerun on it on 2026-12-20, \code{report/RERUN-RULE5.md}). CHA-044 was
+made for an earlier sheet with ten tested groups. It was repeated for the
+twelve groups of the bundled sheet, with the same verdict
+(\code{studies/sim7-coverage-release}, 2026-12-22); its numbers below are those
+of the repetition.
 
 \strong{\code{tau_sensitivity} and \code{tau_hindsight} (test CHB-016).} Under a
 correctly specified normal random-effects model, the former rule (a
@@ -502,21 +503,22 @@ variance r^2 (\code{shared_r2} in \code{x$coverage}) of 0, .25, .50, .64 or .80,
 and the two layouts of the TPB fit.
 \itemize{
 \item Within a group. The largest null probability of "too narrow" under the
-joint test is .024991, and of "too wide" .024997 (bound \code{cov_p} = .025).
+joint test is .024991, and of "too wide" .024909 (bound \code{cov_p} = .025).
 The former rule reached .0449 (83 independent rows) and exceeded .025
 in 316 of 482 cases.
 \item Across groups. Without an adjustment, the probability that a program
 gets at least one false warning in a direction reached .716 (50 groups
 of 100 rows). Under the cap its exact upper bound is at most .0247 in
 the 276 layouts and scenarios computed.
-\item Cost. The cap removes correct warnings too. With 2 of the 10 tested
+\item Cost. The cap removes correct warnings too. With 3 of the 12 tested
 relations of the TPB commitment layout 40\% too narrow, the probability
-that such a relation gets a warning falls from .195 to .043 (simulated;
-Monte Carlo SE at most .0012), and in the TPB reference layout from
-.699 to .573 (at most .0014). Over the 77 layouts in which the uncapped rule can warn,
+that such a relation gets a warning falls from .168 to .034 (simulated;
+Monte Carlo SE at most .0010), and in the TPB reference layout from
+.564 to .357 (at most .0012). So the absence of a warning is no evidence
+that the intervals are right. Over the 77 layouts in which the uncapped rule can warn,
 the mean share of groups with 10 or more rows that can reach a narrow
 warning at all falls from 1.00 to .88, and for a wide warning from .95
-to .77.
+to .75.
 \item Where the cap cannot warn. With m tested groups, Holm's method rejects
 nothing unless some group has a p-value below \code{cov_p}/m. The smallest
 \code{p_wide50} a group can reach is the null probability that all its rows
@@ -530,7 +532,7 @@ Blindness comes with many groups, few rows per group, or a high r^2.
 18 of the 92 layouts computed are blind (W: in the "too wide"
 direction; N: "too narrow"). In each, every group has n rows and one
 forecast, and every row has the same r^2; "TPB sizes" draws the group
-sizes from those of the TPB fit (9 to 45 rows).\tabular{llll}{
+sizes from those of the TPB fit (5 to 35 rows).\tabular{llll}{
    Rows per group \tab r^2 \tab Tested groups \tab Blind \cr
    10 \tab 0 \tab 50 \tab W \cr
    10 \tab .25 \tab 20, 50 \tab W \cr
@@ -541,11 +543,12 @@ sizes from those of the TPB fit (9 to 45 rows).\tabular{llll}{
    20 \tab .80 \tab 5 \tab W \cr
    20 \tab .80 \tab 20, 50 \tab N, W \cr
    50, 100 \tab .80 \tab 50 \tab N \cr
-   TPB sizes \tab .80 \tab 20, 50 \tab N \cr
+   TPB sizes \tab .80 \tab 20 \tab N \cr
+   TPB sizes \tab .80 \tab 50 \tab N, W \cr
 }
 
 
-The two TPB layouts themselves (10 tested groups) are not blind.
+The two TPB layouts themselves (12 tested groups) are not blind.
 \item Scope. Known loadings only: for programs with a fitted tau, in which
 the loadings and z depend on the estimate, neither rule was tested.
 Groups are independent in the computation (Holm's bound does not need
