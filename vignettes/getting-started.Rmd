@@ -76,11 +76,11 @@ Years whose included rows all lack an estimate or SE are marked with a cross. By
 
 ```{r sensitivity}
 s <- qtp_sensitivity(fit)
-s[s$alpha == .05, c("policy", "included", "mean_crps", "coverage_95", "skill_crps",
+s[s$alpha == .05, c("holdout", "included", "mean_crps", "coverage_95", "skill_crps",
                     "signed_total", "bayes_total")]
 ```
 
-Scoring the founding estimates against themselves (`policy = "none"`) raises TQ by about `r s5 <- s[s$alpha == .05, ]; round(100 * (s5$signed_total[s5$policy == "none"] / s5$signed_total[s5$policy == "source"] - 1))` percent (`r sprintf("%.2f", s5$signed_total[s5$policy == "none"])` against `r sprintf("%.2f", s5$signed_total[s5$policy == "source"])`) and makes the commitments look more accurate (lower mean CRPS). Skill does not change, because founding rows have no earlier evidence to compare with.
+Scoring the founding estimates against themselves (`holdout = "none"`) raises TQ by about `r s5 <- s[s$alpha == .05, ]; round(100 * (s5$signed_total[s5$holdout == "none"] / s5$signed_total[s5$holdout == "source"] - 1))` percent (`r sprintf("%.2f", s5$signed_total[s5$holdout == "none"])` against `r sprintf("%.2f", s5$signed_total[s5$holdout == "source"])`) and makes the commitments look more accurate (lower mean CRPS). Skill does not change, because founding rows have no earlier evidence to compare with.
 
 ## 5. Your own data
 

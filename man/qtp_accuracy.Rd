@@ -28,10 +28,11 @@ applies to theory values too, since the function cannot tell where a
 commitment came from. See "Missing commitment uncertainty" in \code{\link[=qtp]{qtp()}}.}
 
 \item{tau}{Between-study SD of true effects: a nonnegative scalar or a
-vector aligned with \code{estimate}. See \code{\link[=qtp_tau]{qtp_tau()}}. The default 0 assumes
-no heterogeneity; with real data, replace it by an estimate from
-\code{\link[=qtp_tau]{qtp_tau()}} or from other evidence (unlike \code{\link[=qtp_compare]{qtp_compare()}}, this
-function still has a default).}
+vector aligned with \code{estimate}: an estimate from \code{\link[=qtp_tau]{qtp_tau()}} or from
+other evidence, or 0 to state that there is no heterogeneity. Always
+give it. When it is left out, 0 is used with a warning, and qtpR 1.0.0
+will stop, as \code{\link[=qtp_compare]{qtp_compare()}} does: with any heterogeneity, 0 makes the
+intervals too narrow.}
 
 \item{levels}{Central predictive-interval levels whose coverage is
 reported.}

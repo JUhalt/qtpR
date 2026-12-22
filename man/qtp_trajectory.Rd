@@ -31,6 +31,7 @@ contribute nothing. Its print method shows as 0 the values of
 \code{total}, \code{mean_score} and \code{cumulative} that differ from 0 only by
 rounding error (for example a skill of 3e-17 where the commitment and
 the reference forecaster coincide); the stored values are unchanged.
+\link[=plot.qtp_trajectory]{plot()} draws the yearly totals.
 }
 \description{
 Sums a row-level score of the scored rows within each publication year
@@ -64,8 +65,8 @@ qtp_trajectory(fit, "signed_scaled")[c("year", "cumulative")]
 }
 \seealso{
 Other trajectories:
+\code{\link[=plot.qtp_trajectory]{plot.qtp_trajectory()}},
 \code{\link[=qtp_periods]{qtp_periods()}},
-\code{\link[=qtp_plot]{qtp_plot()}},
 \code{\link[=qtp_table]{qtp_table()}}
 }
 \concept{trajectories}

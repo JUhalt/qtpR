@@ -1,5 +1,24 @@
 # qtpR (development version)
 
+## Old names and defaults that end
+
+These uses still work, with a warning, and give the same results with the two exceptions below. Version 1.0.0 will not have them.
+
+| Old | New |
+|---|---|
+| `qtp_accuracy()` without `tau` | Give `tau`; `tau = 0` states that there is no heterogeneity. Left out, it made the intervals too narrow: .434 of the scored TPB rows lay inside their 95% interval, against .888 with the fitted tau |
+| `qtp_founders()` without `commitment` | Choose `"provided"` or `"earliest"`, as in `qtp()` |
+| `qtp_sensitivity(thresholds = )` and its column `policy` | `error_rates =` and the column `holdout`, the name that `qtp()` and `qtp_reviews()` use. Both columns are there until 1.0.0; the column gives no warning |
+| `hq_original()`, `hq_signed()`, `hq_bayes()` | The columns `hq_positive`, `hq_signed` and `log_bf` of `qtp_hq()` |
+| `qtp_plot()`, `qtp_table()` | `plot()` on the result of `qtp_trajectory()` or `qtp_periods()`, which now names the score on its axis; `knitr::kable()` |
+| `qtp_check(ci_tol = )` | `qtp_check(thresholds = list(ci_tol = ))` |
+| The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They have no effect |
+| `qtp(exclude_founders = )`, deprecated since before 0.1.0 | `holdout =` |
+
+The exceptions: `pit_warning` alone now decides the notes of the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
+
+`?qtp` now promises that the columns of `fit$rows` that it names stay the same in all versions 1.x.
+
 ## Results that were wrong
 
 - `qtp()`, `qtp_prepare()`, `qtp_samples()` and `qtp_reviews()` ignored a column name given as a named string, such as `se = cols["se"]`, and used the default column without a message. If you passed names this way, fit again: the scores may be wrong.

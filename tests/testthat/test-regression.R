@@ -25,7 +25,11 @@ recompute_fit <- function(fit) {
     trajectory_skill_log = plain_trajectory(qtp_trajectory(fit, "skill_log")),
     trajectory_signed = plain_trajectory(qtp_trajectory(fit, "signed_scaled")),
     diagnostics = qtp_diagnostics(fit),
-    sensitivity = qtp_sensitivity(fit),
+    # the column holdout, the new name of policy, was added after the snapshot
+    sensitivity = local({
+      s <- qtp_sensitivity(fit)
+      s[c("policy", setdiff(names(s), c("policy", "holdout")))]
+    }),
     # the count of scored rows in small relations was added after the snapshot
     summary = structure(summary(fit), small_relation_rows = NULL)
   )

@@ -23,10 +23,11 @@
 #'   applies to theory values too, since the function cannot tell where a
 #'   commitment came from. See "Missing commitment uncertainty" in [qtp()].
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
-#'   vector aligned with `estimate`. See [qtp_tau()]. The default 0 assumes
-#'   no heterogeneity; with real data, replace it by an estimate from
-#'   [qtp_tau()] or from other evidence (unlike [qtp_compare()], this
-#'   function still has a default).
+#'   vector aligned with `estimate`: an estimate from [qtp_tau()] or from
+#'   other evidence, or 0 to state that there is no heterogeneity. Always
+#'   give it. When it is left out, 0 is used with a warning, and qtpR 1.0.0
+#'   will stop, as [qtp_compare()] does: with any heterogeneity, 0 makes the
+#'   intervals too narrow.
 #' @param levels Central predictive-interval levels whose coverage is
 #'   reported.
 #' @return A data frame with columns `pred_sd`, `z`, `pit` (probability
@@ -44,6 +45,9 @@
 #' @export
 qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
                          levels = c(.50, .80, .95)) {
+  if (missing(tau))
+    deprecated("tau was not given, so 0 was used, which assumes no heterogeneity. Give an estimate, for ",
+               "example tau = qtp_tau(estimate, se), or state tau = 0. qtpR 1.0.0 will stop here")
   if (is.logical(estimate) && all(is.na(estimate))) estimate <- as.numeric(estimate)
   n <- length(estimate)
   estimate <- as_score_input(estimate, "estimate", n)
@@ -72,6 +76,12 @@ qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
     out[[paste0("covered_", format(100 * level, digits = 10, trim = TRUE, scientific = FALSE))]] <- abs(z) <= stats::qnorm(.5 + level / 2)
   }
   out
+}
+
+# The warning of a use that ends in qtpR 1.0.0. It has the class of base R's
+# .Deprecated(), so that code can catch it.
+deprecated <- function(...) {
+  warning(warningCondition(paste0(...), class = "deprecatedWarning"))
 }
 
 normal_crps <- function(y, mean, sd) {

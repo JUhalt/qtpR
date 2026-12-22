@@ -72,9 +72,9 @@ test_that("period plots and tables are produced", {
   p <- qtp_periods(x$year, qtp_hq(x$estimate, x$se, x$delta, x$delta_se)$signed_scaled)
   expect_equal(round(sum(p$total, na.rm = TRUE), 5), 32.06845)
   expect_true(is.na(p$total[p$year == 1996]))
-  expect_s3_class(qtp_table(p), "knitr_kable")
+  expect_s3_class(suppressWarnings(qtp_table(p)), "knitr_kable")
   skip_if_not_installed("ggplot2")
-  expect_length(ggplot2::ggplot_build(qtp_plot(p))$data, 3L)
+  expect_length(ggplot2::ggplot_build(plot(p))$data, 3L)
 })
 
 test_that("each sheet type round-trips through its template and the example files are read", {

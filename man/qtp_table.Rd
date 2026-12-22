@@ -2,7 +2,7 @@
 % Please edit documentation in R/workflow.R
 \name{qtp_table}
 \alias{qtp_table}
-\title{Table of period totals}
+\title{Table of period totals (deprecated)}
 \usage{
 qtp_table(periods, digits = 3, ...)
 }
@@ -17,18 +17,22 @@ qtp_table(periods, digits = 3, ...)
 A \code{knitr_kable} table.
 }
 \description{
-Formats \code{\link[=qtp_periods]{qtp_periods()}} or \code{\link[=qtp_trajectory]{qtp_trajectory()}} output with knitr.
+Formats \code{\link[=qtp_periods]{qtp_periods()}} or \code{\link[=qtp_trajectory]{qtp_trajectory()}} output with
+\code{\link[knitr:kable]{knitr::kable()}}; call that function on the columns you want to show.
+\code{qtp_table()} still works, with a warning, and leaves the package in
+version 1.0.0.
 }
 \examples{
 if (requireNamespace("knitr", quietly = TRUE)) {
+  # In place of qtp_table()
   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
-  qtp_table(periods)
+  knitr::kable(periods[c("year", "scored", "total", "cumulative")], digits = 3)
 }
 }
 \seealso{
 Other trajectories:
+\code{\link[=plot.qtp_trajectory]{plot.qtp_trajectory()}},
 \code{\link[=qtp_periods]{qtp_periods()}},
-\code{\link[=qtp_plot]{qtp_plot()}},
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}
 }
 \concept{trajectories}

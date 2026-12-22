@@ -28,7 +28,11 @@ snapshot_fit <- function(fit) {
     trajectory_skill_log = plain(qtp_trajectory(fit, "skill_log")),
     trajectory_signed = plain(qtp_trajectory(fit, "signed_scaled")),
     diagnostics = qtp_diagnostics(fit),
-    sensitivity = qtp_sensitivity(fit),
+    # as in test-regression.R: policy is the old name of the column holdout
+    sensitivity = local({
+      s <- qtp_sensitivity(fit)
+      s[c("policy", setdiff(names(s), c("policy", "holdout")))]
+    }),
     summary = structure(summary(fit), small_relation_rows = NULL)
   )
 }
