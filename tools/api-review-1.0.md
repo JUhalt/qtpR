@@ -36,6 +36,8 @@ The simulated rows are one seeded run, as an illustration. (`qtp()` itself gives
 
 **Warrant.** Row SCO-017 of `tools/decision-register.csv` finds no warrant for the default. It cites Higgins, Thompson and Spiegelhalter (2009), who put tau² into the predictive distribution, and derives that coverage falls below .95 whenever tau > 0. It proposes a required argument, or an estimate with a message. The simulation REV-056 led to the removal of the same default in `qtp_compare()`; it did not test `qtp_accuracy()`.
 
+No simulation is needed, because the size of the error follows from the model. Let v be the variance that the interval uses (se² + `delta_se`²) and τ² the true between-study variance. The true predictive variance is v + τ², so a nominal 95% interval covers 2Φ(1.96·√(v / (v + τ²))) − 1. This is .95 when τ = 0, lower for every τ > 0, and falls as τ grows: .87 when τ is .8 times √v, .83 when they are equal, .62 when τ is twice √v.
+
 **Options.**
 * (a) No default: stop with the message that `qtp_compare()` gives.
 * (b) Default to `qtp_tau(estimate, se)` with a message. The function would then depend on which rows are passed together, and one row gives `NA`.

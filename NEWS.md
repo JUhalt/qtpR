@@ -1,5 +1,37 @@
 # qtpR (development version)
 
+## Results that were wrong
+
+- `qtp()`, `qtp_prepare()`, `qtp_samples()` and `qtp_reviews()` ignored a column name given as a named string, such as `se = cols["se"]`, and used the default column without a message. If you passed names this way, fit again: the scores may be wrong.
+- `qtp_progress()` could report p < .001 for the change and for the stable-effect test when two published reviews had pooled the same samples and had the same SE. The SE of the change is 0 then, and rounding error was read as a tiny SE. Such pairs have no test now, also in the pooled and Holm-adjusted results. The SE of the change between two reviews that are almost the same is now exact. The conditional test had the same fault: a gain that was the same in every paper gave p < .001 from an SE of 1e-18, and now has no test.
+- Effects in very small units (below about 1e-6, such as physical constants in SI units) gave wrong values: `tau_star` and the scores of `qtp_reviews()`, the p-values of `qtp_progress()` and `qtp_versions()`, and the Paule-Mandel and REML estimates of tau and the interval for tau in `qtp_check()`. Results no longer depend on the unit. Results in ordinary units do not change.
+- `qtp_reviews()` read a column such as `corrected_rho` as the flag `corrected` when the sheet had no column of that name. A column of the sheet with the name of a computed column, such as `included`, appeared twice in `fit$reviews`, and the issues read the user's values. `fit$reviews` now holds the computed values and can be edited and passed back.
+- `qtp_se_from_ci()` returned `Inf` or `NaN` for an infinite confidence limit, and `qtp_fisher_z()` an SE of 0 for an infinite sample size. Both now stop and name the positions.
+- `plot(fit, type = "calibration")` showed rows without an SE and counted them as scored rows. For the TPB example it said 291; it now says 267, as `summary()` does.
+- `qtp_report()` counted reviews without a published estimate, and theory values, as commitments from reviews, and could leave out the years of some samples.
+
+## `qtp_check()`
+
+- The HQ shares in `hq_concentration`, `hq_se_rounding` and `se_rounding` divided by a signed sum, so rows for and against the theory cancelled out, and the shares could be negative or above 100%. They are now shares of absolute values. **On the bundled TPB data, rows with rounded SEs hold 45.7% of unscaled HQ (17.6% before), so `hq_se_rounding` is now a note.** No score changes. `x$hq` has a new column, `hq_unscaled_top5_abs_share`. `hq_concentration` no longer applies a cut-off that so few rows would pass whatever their values.
+- `qtp_check()` stopped with an error when the HQ or TQ of the scored rows summed to 0, for example when every row was in the dead zone.
+- `effect_type` passed although nothing was compared. Blank, unknown and unrecognized types are now notes. For `qtp_reviews()` fits the check uses the column `corrected` of the reviews sheet, so a stated type that does not match can now give FAIL; a blank gives a note. `fit$reviews` has a new column, `corrected_supplied`, like `cutoff_supplied`.
+- Other checks passed, or gave a wrong reason, when they could not judge: the influence checks when only one source is left, `published_vs_recomputed` for reviews without members in the data, and `icc_z` and `icc_skill` when each relation has one row. They now say what was not judged.
+- CI bounds and sample sizes stored as factors were read as level codes. Entries that are not numbers, such as `1,200`, are now named, and so are cells of `primary_studies` with commas instead of semicolons.
+- `labels_case` treated unrelated labels in other scripts as duplicates and missed labels that differ only in a period. Reviews and relations whose joined names are equal are no longer merged.
+- `trend` could warn about identical estimates because of rounding error, and `min_k_trend_flag` and `min_k_pet` had no effect below `min_k_trend`.
+- More names of metrics are recognized, such as `Pearson r` and `Fisher's z`; `r2` is no longer read as a correlation.
+- Several messages were wrong, among them the formula for implied N, the level of the Q-profile interval and the clustering of skill.
+
+## Messages and small fixes
+
+- A review whose SE equals the fixed-effect SE of its members, up to the rounding of the printed SE, is no longer reported as having an SE that is too small.
+- `qtp_reviews()` checks a table from `qtp_samples()` that was changed by hand. `qtp_samples()` and `qtp_reviews()` raise an issue when a sample with a blank paper cell is linked to the paper of other samples because its `sample_id` is their `paper_id`.
+- Messages of `qtp()`, `qtp_reviews()` and `qtp_overlap()` that gave advice that could not work, or did not say which rows or samples to look at, were corrected. Metric labels that differ only in upper and lower case are named as such. Long lists of rows are cut after five rows per entry, so that the end of a message is shown.
+- `did you mean` suggestions ignored letters outside a-z, so different names in other scripts or with different accents looked alike.
+- `qtp_tau()` returned a list for empty input, and left out observations with a missing group without saying so. It now returns a numeric vector and warns.
+- `qtp_template()` with a folder as its path and `overwrite = TRUE` wrote a file into the folder. `qtp_template()` and `qtp_read()` now ask for the name of one file, and `qtp_read()` recognizes membership sheets.
+- Printed summaries showed a small skill as 0.000 in their plain words, and a checkpoint that equals its reference as `skill -0.0000`. Printing part of a decomposition ignored `digits`, and `print()` of a trajectory showed effects in very small units as 0.
+- Tests now run nearly every line of the package. They found most of the errors above.
 - Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.
 - Error messages name the argument to use: when `qtp()` or `qtp_prepare()` does not find a column, the message says, for example, `effect = "its name"`. `qtp_template("samples")` and `qtp_read(path, "samples")` stop and point to `type =`; the first used to write the effects template to a file called "samples".
 - `qtp_tau()` warns when it leaves out observations with an SE of 0 or less, and stops for text input. It did both without a message.

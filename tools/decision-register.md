@@ -1,5 +1,17 @@
 # Decision register (2026-12-11)
 
+*Note, 2026-12-22:* this register describes the code of version 0.2.0 and earlier, with the line numbers of that time. Corrections made since then changed what these rows describe; `NEWS.md` says how.
+
+| Rows | What changed |
+|---|---|
+| CHA-056, CHA-092, CHA-093, CHB-043, CHB-044, CHB-046 | HQ shares are shares of absolute values, as CHB-043 proposed. A cut-off that so few rows pass whatever their values is not applied. |
+| CHB-030, CHB-055 | `effect_type` passes only when every commitment and row was compared; review fits use the column `corrected`. |
+| CHB-018, CHB-038, CHB-039 | Checks that cannot judge say so. |
+| CHA-006, CHB-022, CHB-036, CHB-047, CHB-053 | More names of metrics; commas in `primary_studies`; labels in every script; the formula for implied N; the printed level of an interval. |
+| CHA-046, CHB-028, CHB-033 | The 1% note of `scale_bounds` is in the help; reviews and relations are not told apart by their joined names; `trend` and `pet` follow their own minimums. |
+| CHB-010, PRO-007, PRO-017, PRO-018, PRO-020, PRO-021, SCO-056, VWS-017 | Numerical tolerances are relative to the units of the estimates. The variance of a change is computed from the differences of the weights. |
+| REV-025, REV-041, SCO-022, VWS-025 | An SE equal to the fixed-effect SE up to rounding raises no issue; members count as listed; `qtp_tau()` warns about missing groups; an issue names samples linked by a coinciding ID. |
+
 *Note, 2026-12-21:* since issue 45, a check of `qtp_check()` without support from the literature or from our own simulation gives at most a note. `tools/check-warrants.md` lists the checks that changed. The CHA and CHB rows below describe the severities as they were before that change.
 
 *Note, 2026-12-19:* the six high-priority rows CHB-016, CHA-044, REV-056, SIM-012, SCO-016 and SIM-028 were tested by the frozen simulations of `studies/sim3-defaults/`. Each row now gives its record under PROTOCOL.md, section 5 (W: warrant; C: the default is to change; U: unresolved, no warrant), the behavior after the changes accepted on 2026-12-19, the evidence, the scope and what stays untested. The run is cited as evidence for the record, not as a warrant: the warrant type of the six rows stays "none", so the counts below are unchanged. SIM-028 has records per path and no combined warrant. The decisions are in `tools/decisions-v0.1.0.md` and `studies/sim3-defaults/report/DECISIONS.md`.
