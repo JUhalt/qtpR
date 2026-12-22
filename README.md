@@ -76,7 +76,8 @@ In plain words
     little (see "Relations with few rows" in ?qtp).
   On average, the commitments forecast worse than a running meta-analysis of
     the earlier estimates, by 0.021 per estimate (CRPS, in the units of the
-    estimates). The 95% CI 0.016 to 0.026 excludes zero.
+    estimates). The 95% CI 0.016 to 0.026 excludes zero. The CI is about these
+    commitments only, not about others of their kind.
   This says how well the stated numbers forecast, not whether a theory is true
     or a program is progressive.
 
@@ -91,7 +92,7 @@ A row counts as a test of its commitment only if it comes from another source an
 
 The 93 rows that are levels of a moderator (one type of behavior, for example, or one category of a review) are set apart, because a level is not an estimate over all of a review's studies and a simulation found that scoring levels as tests of an overall benchmark makes the stated SE of the skill too small ([`studies/sim4-moderator-levels`](https://github.com/JUhalt/qtpR/blob/main/studies/sim4-moderator-levels/README.md)). Each sits alone under its own label and is its own commitment, so it stays in the data and is never scored: the 81 with an SE count among the founding rows above, and the 12 without one among the rows without a commitment.
 
-Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
+Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source; this SE is about these benchmarks, and says nothing on how early benchmarks forecast in general, see [`studies/skill-interval`](https://github.com/JUhalt/qtpR/blob/main/studies/skill-interval/README.md)). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
 
 ```r
 plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis

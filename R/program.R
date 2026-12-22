@@ -463,7 +463,12 @@ stacking_hint <- function(d, mapped = character()) {
 #'
 #' The skill standard errors, clustered by source (see [qtp_aggregate()]),
 #' are conditional on the commitments: exact for fixed theory values,
-#' conditional for estimated benchmarks. For study-level data, where each
+#' conditional for estimated benchmarks. A 95% interval from them says how
+#' well these commitments forecast, not how well commitments of their kind
+#' do. In a calculation with the layout of the bundled TPB sheet, a known tau
+#' and honest commitments, it missed the first in 4% of programs and the
+#' second in 50% (`studies/skill-interval` in the package's repository).
+#' For study-level data, where each
 #' review is scored on the samples it did not pool, see [qtp_reviews()];
 #' [qtp_progress()] gives unconditional tests of estimated checkpoints.
 #'
@@ -1331,8 +1336,9 @@ print.qtp_fit <- function(x, ...) {
 #' estimates fell from the commitments, and whether the commitments forecast
 #' them better or worse than the running meta-analysis. The interval is the
 #' mean CRPS skill plus or minus its clustered SE times the 97.5% quantile
-#' of a t distribution with (sources - 1) degrees of freedom. With fewer
-#' than 10 sources no interval is given. It also counts the scored rows in
+#' of a t distribution with (sources - 1) degrees of freedom. It is about
+#' the scored commitments only, not about others of their kind (see
+#' [qtp()]). With fewer than 10 sources no interval is given. It also counts the scored rows in
 #' relations with fewer than 10 estimates, where coverage says little (see
 #' "Relations with few rows" in [qtp()]). The sentences state a direction and
 #' its uncertainty. They do not grade the size of a difference or call a

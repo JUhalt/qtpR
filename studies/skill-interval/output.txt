@@ -1,0 +1,37 @@
+programs: 6000 ; Monte Carlo SE of a rate of .05: 0.0028 
+
+TPB layout: 266 scored rows, 47 sources, 35 relations; expected skill -0.0248, SD of the target over commitments 0.0124, SD of the mean 0.0131, mean SE by source 0.0044
+         these  kind
+source   0.041 0.501
+relation 0.005 0.178
+two-way  0.003 0.176
+
+6 relations of 20 rows, one row per source, commitments with SD .10: 114 scored rows, 114 sources, 6 relations; expected skill -0.0132, SD of the target over commitments 0.0100, SD of the mean 0.0112, mean SE by source 0.0054
+         these  kind
+source   0.026 0.346
+relation 0.016 0.147
+two-way  0.001 0.128
+
+12 relations of 10 rows, one row per source, commitments with SD .10: 108 scored rows, 108 sources, 12 relations; expected skill -0.0092, SD of the target over commitments 0.0071, SD of the mean 0.0089, mean SE by source 0.0061
+         these  kind
+source   0.027 0.179
+relation 0.017 0.106
+two-way  0.006 0.080
+
+35 relations of 8 rows, one row per source, commitments with SD .10: 245 scored rows, 245 sources, 35 relations; expected skill -0.0074, SD of the target over commitments 0.0041, SD of the mean 0.0055, mean SE by source 0.0042
+         these  kind
+source   0.022 0.133
+relation 0.011 0.069
+two-way  0.008 0.061
+
+6 relations of 20 rows, exact and right commitments: 114 scored rows, 114 sources, 6 relations; expected skill 0.0062, SD of the target over commitments 0.0000, SD of the mean 0.0019, mean SE by source 0.0028
+         these  kind
+source   0.004 0.004
+relation 0.042 0.042
+two-way  0.000 0.000
+
+12 relations, 20 sources that each report all of them, commitments with SD .10: 228 scored rows, 19 sources, 12 relations; expected skill -0.0133, SD of the target over commitments 0.0071, SD of the mean 0.0079, mean SE by source 0.0039
+         these  kind
+source   0.023 0.311
+relation 0.007 0.118
+two-way  0.002 0.102
