@@ -258,6 +258,36 @@ describe_rows <- function(rows, ids = NULL, label = "data row", max = 5L) {
   paste0(paste(text, collapse = ", "), more(length(groups)))
 }
 
+# The issue for correlations outside [-1, 1] (NULL when there are none). The
+# usual reasons are a percentage and a missing decimal point; only a
+# correlation corrected for attenuation can be right. `metric` holds the
+# metric of each value and `ids` what to call it; `label` = NULL leaves out
+# the rows.
+outside_r_issue <- function(values, metric, ids, what, label = "data row") {
+  bad <- which(metric_kind(metric) %in% "r" & abs(values) > 1)
+  if (!length(bad)) return(NULL)
+  paste0(length(bad), " ", what, " with the metric r lie(s) outside [-1, 1], where only a correlation ",
+         "corrected for attenuation can be; check for a percentage or a missing decimal point: ",
+         name_values(bad, ids, values, label))
+}
+
+# The issue for years that are probably typing errors, such as 20115, 15 for
+# 2015 or a date that a spreadsheet stored as a number (NULL when there are
+# none). Short years count only beside years with four digits, so that a sheet
+# may number its waves 1, 2, 3.
+odd_year_issue <- function(year, ids, what, label = "data row") {
+  bad <- which(year > 2100 | year < 1000 & any(year >= 1000, na.rm = TRUE))
+  if (!length(bad)) return(NULL)
+  paste0(length(bad), " ", what, " value(s) are later than 2100 or have fewer than four digits; they decide ",
+         "which rows come first, so check them: ",
+         name_values(bad, ids, year, label))
+}
+
+name_values <- function(rows, ids, values, label) {
+  text <- paste0(ids[rows], ": ", values[rows])
+  if (is.null(label)) list_items(paste0("'", text, "'")) else describe_rows(rows, text, label)
+}
+
 # Stops when a column that every row needs has blank cells.
 require_cells <- function(d, columns) {
   for (col in columns) {

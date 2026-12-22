@@ -152,3 +152,61 @@ test_that("a type of sheet given in the wrong place stops", {
   expect_error(qtp_read("samples.csv", "samples"), "use type = \"samples\"", fixed = TRUE)
   expect_error(qtp_read("samples.csv", "utf8"), "should be one of")
 })
+
+test_that("correlations outside [-1, 1] raise an issue that names them", {
+  d <- data.frame(source_id = paste0("s", 1:5), relation = "x", year = 2001:2005, estimate = c(.2, .3, 18, .28, .25),
+                  se = .05, delta = .3, delta_se = .02, anchor_id = "external", anchor_year = 2000, metric = "Pearson r")
+  issues <- function(d, ...) suppressWarnings(qtp(d, ...))$issues
+  r <- function(x) grep("outside [-1, 1]", x, fixed = TRUE, value = TRUE)
+  found <- r(issues(d, commitment = "provided"))
+  expect_length(found, 1L)
+  expect_match(found, "^1 estimate\\(s\\) with the metric r .*: 's3: 18' \\(data row 3\\)$")
+  expect_warning(qtp(d, commitment = "provided"), "missing decimal point")
+  # The value is scored as entered
+  expect_equal(suppressWarnings(qtp(d, commitment = "provided"))$rows$estimate[3], 18)
+  # A commitment as a percentage, reported only where it was provided
+  p <- transform(d, estimate = .3, delta = 30)
+  expect_match(r(issues(p, commitment = "provided")), "^5 commitment.*'x: 30' \\(data rows 1, 2, 3, 4, 5\\)$")
+  expect_length(r(issues(p, commitment = "earliest")), 0L)
+  # Other metrics, and sheets that name none, have no such bound
+  expect_length(r(issues(transform(d, metric = "d"), commitment = "provided")), 0L)
+  expect_length(r(issues(d[names(d) != "metric"], commitment = "provided")), 0L)
+  expect_length(r(issues(transform(d, estimate = c(1, -1, 0, NA, .2)), commitment = "provided")), 0L)
+})
+
+test_that("years that are probably typing errors raise an issue", {
+  d <- data.frame(source_id = paste0("s", 1:5), relation = "x", year = 2001:2005, estimate = .3, se = .05,
+                  delta = .3, delta_se = .02, anchor_id = "external", anchor_year = 2000)
+  y <- function(...) grep("fewer than four digits", suppressWarnings(qtp(transform(d, ...), "provided"))$issues,
+                          value = TRUE)
+  expect_length(y(), 0L)
+  expect_match(y(year = c(2001:2004, 20055)), "^1 year value.*: 's5: 20055' \\(data row 5\\)$")
+  expect_match(y(year = c(1, 2002:2005)), "'s1: 1' (data row 1)", fixed = TRUE)
+  expect_match(y(anchor_year = c(99, rep(2000, 4))), "^1 anchor_year value.*'x: 99' \\(data row 1\\)$")
+  # Waves numbered 1, 2, 3
+  expect_length(y(year = 1:5, anchor_year = 0), 0L)
+  # A date stored as a number makes every row a retrodiction
+  expect_error(qtp(transform(d, anchor_year = 39569), "provided"), "check anchor_year")
+})
+
+test_that("samples and reviews raise the same issues", {
+  set.seed(1)
+  x <- qtp_simulate_reviews()
+  x$samples$metric <- "r"
+  x$samples$estimate[3] <- 12
+  x$samples$year[5] <- 20055
+  x$reviews$estimate[2] <- 25
+  x$reviews$cutoff_year[1] <- 8
+  expect_warning(s <- qtp_samples(x$samples), "outside [-1, 1]", fixed = TRUE)
+  issues <- suppressWarnings(qtp_reviews(x$samples, x$reviews))$issues
+  has <- function(text) sum(grepl(text, issues, fixed = TRUE))
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12' (row 3)")), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[5], ": 20055' (row 5)")), 1L)
+  expect_identical(has(paste0("1 published estimate(s) with the metric r")), 1L)
+  expect_identical(has(paste0("'", x$reviews$review_id[2], ": 25'")), 1L)
+  expect_identical(has(paste0("'", x$reviews$review_id[1], ": 8'")), 1L)
+  # An artifact-corrected estimate can lie outside
+  x$reviews$corrected <- TRUE
+  expect_false(any(grepl("published estimate(s) with the metric r", fixed = TRUE,
+                         suppressWarnings(qtp_reviews(x$samples, x$reviews))$issues)))
+})

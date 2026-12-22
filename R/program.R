@@ -823,7 +823,8 @@ no_rows_message <- function(d, holdout) {
     if (ex[["not after the commitment year"]] > 0L)
       "supply anchor_year for each commitment or use holdout = 'source'",
     if (ex[["founding source"]] + ex[["retrodiction"]] > 0L)
-      "use holdout = 'none' to score founding rows and retrodictions anyway",
+      paste0(if (ex[["retrodiction"]] > 0L) "check anchor_year (a row published before it is a retrodiction) or ",
+             "use holdout = 'none' to score founding rows and retrodictions anyway"),
     if (lacking > 0L) "supply estimate and se for the included rows")
   paste0("No observation can be scored with holdout = '", holdout, "'. Excluded rows: ",
          format_counts(ex), if (lacking) paste0("; included rows lacking an estimate or SE: ", lacking),
@@ -894,6 +895,12 @@ fit_issues <- function(fit, mapped = character()) {
   ex <- exclusion_counts(d)
   issues <- character()
   add <- function(condition, text) if (isTRUE(condition)) issues <<- c(issues, text)
+  metric <- if ("metric" %in% names(d)) d$metric else rep(NA_character_, nrow(d))
+  provided <- fit$commitment == "provided"
+  issues <- c(outside_r_issue(d$estimate, metric, d$source_id, "estimate(s)"),
+              if (provided) outside_r_issue(d$delta, metric, d$relation, "commitment(s)"),
+              odd_year_issue(d$year, d$source_id, "year"),
+              if (provided) odd_year_issue(d$anchor_year, d$relation, "anchor_year"))
   tied <- sum(diag$founder_status == "tied")
   add(tied > 0L, paste0(tied, " relation(s) have tied earliest estimates and no commitment ",
                         "(use ties = 'pool' or supply commitments)"))

@@ -1361,7 +1361,14 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   multi_row <- d$review_id %in% info$review_id[multi]
   row_review <- ifelse(multi_row, paste0(d$review_id, ", relation ", d$relation), d$review_id)
 
-  issues <- c(issues, membership_issues$unknown_sample, membership_issues$unknown_review)
+  # A blank metric is that of the relation's samples
+  metric <- if ("metric" %in% names(s)) s$metric[match(info$relation, s$relation)] else rep(NA_character_, nrow(info))
+  metric <- ifelse(is.na(info$metric), metric, info$metric)
+  metric[info$corrected %in% TRUE] <- NA
+  issues <- c(outside_r_issue(info$estimate, metric, name, "published estimate(s)", NULL),
+              odd_year_issue(info$year, name, "review year", NULL),
+              odd_year_issue(ifelse(info$cutoff_supplied, info$cutoff_year, NA), name, "cutoff_year", NULL),
+              membership_issues$unknown_sample, membership_issues$unknown_review)
   only_reviews <- setdiff(unique(info$relation), s$relation)
   add(length(only_reviews) > 0L, paste0(
     length(only_reviews), " relation(s) of the reviews have no samples, so their reviews were ",
