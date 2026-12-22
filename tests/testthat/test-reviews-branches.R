@@ -370,8 +370,8 @@ test_that("listed members without an estimate or SE are named", {
     paste0("Partial coverage (the members in the data stand in for all k samples a review pooled): ",
            "R1: 1 of 3 members in the data with an estimate and SE")))
   blank_k <- quiet_fit(s, x_review(k = NA), tau = .05)$issues
-  expect_match(blank_k, "R1: k is blank, so its 1 members in the data with an estimate and SE were used",
-               fixed = TRUE, all = FALSE)
+  expect_match(blank_k, paste("R1: k is blank, so the number of its members in the data was used, 3",
+                              "(1 of them with an estimate and SE)"), fixed = TRUE, all = FALSE)
   # All 3 members are listed, so the other earlier sample is no candidate for a
   # member that was not recorded. With k = 4 it is one.
   four <- x_samples(se = c(.1, NA, .1, .1, .1, .1), year = c(2000, 2001, 2002, 2002, 2007, 2008))
@@ -467,6 +467,21 @@ test_that("a back-solved tau does not depend on the units of the effects", {
   s$se[1:3] <- 1e-9
   expect_equal(scaled(1)$reviews$tau_star, sqrt(3) * .09, tolerance = 1e-10)
   expect_equal(scaled(1, k = 50)$reviews$tau_star, sqrt(50) * .09, tolerance = 1e-10)
+})
+
+test_that("a blank k counts the listed members that lack an estimate or SE", {
+  # A review of K samples with SE s has SE^2 = (s^2 + tau^2) / K. Here K = 10,
+  # s = .1 and tau = .2, and the sheet has the SE of 6 of the 10 samples.
+  s <- data.frame(sample_id = paste0("s", 1:12), relation = "x", year = c(rep(2000, 10), 2006, 2007),
+                  estimate = .3, se = c(rep(.1, 6), rep(NA, 4), .1, .1), pooled_in = c(rep("R1", 10), "", ""))
+  review <- function(k) x_review(estimate = .3, se = sqrt((.1^2 + .2^2) / 10), tau = NA, k = k)
+  blank <- quiet_fit(s, review(NA), tau = .05)
+  given <- quiet_fit(s, review(10), tau = .05)
+  expect_identical(blank$reviews$k_used, 10L)
+  expect_equal(blank$reviews$tau_star, .2, tolerance = 1e-8)
+  expect_equal(blank$rows$commitment_sd, given$rows$commitment_sd)
+  # With the 6 usable members as k, tau* would be too small: sqrt(6 * SE^2 - s^2).
+  expect_equal(quiet_fit(s, review(6), tau = .05)$reviews$tau_star, sqrt(6 * .005 - .01), tolerance = 1e-8)
 })
 
 test_that("the back-solved tau of the bundled reviews gives their published SEs", {

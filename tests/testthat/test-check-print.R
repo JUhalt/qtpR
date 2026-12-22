@@ -45,7 +45,7 @@ test_that("overlap advice follows the overlap state", {
   expect_match(det, "Try: Sources share primary studies, so their rows are not independent", fixed = TRUE)
   expect_false(grepl("overlap is unknown", det, ignore.case = TRUE))
 
-  partial <- print_overlap_check(replace(studies, 5L, NA))
+  partial <- print_overlap_check(replace(letters[1:12], 5L, NA))
   expect_identical(partial$overlap$state, "partial")
   expect_match(print_advice(partial, "overlap"), "^Overlap is only partly known: list the primary studies of every scored row")
 

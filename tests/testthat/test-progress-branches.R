@@ -667,3 +667,14 @@ test_that("the paired tests of versions do not depend on the units of the effect
     }
   }
 })
+
+test_that("the print says when two reviews pooled the same samples", {
+  # The same two samples with published SEs of .030 and .031, below what they
+  # imply (.035): the change has an SE of sqrt(.031^2 - .030^2) only.
+  same <- review_rows(c("R1", "R2"), c(2005, 2010), c(.25, .24), c(.031, .030), 2)
+  s <- rbind(sample_rows(c("a", "b"), c(2001, 2003), c(.30, .20), "R1;R2"), new_samples)
+  x <- qtp_progress(suppressWarnings(qtp_reviews(s, same, tau = 0, paper_cor = 0)), draws = 0)
+  text <- "both pooled the same samples in the data, so this difference comes from how they were analyzed"
+  expect_true(x$pairs$change_p < .25 && grepl(text, printed(x), fixed = TRUE))
+  expect_false(grepl(text, printed(qtp_progress(exact_tau_fit(new_samples), draws = 0)), fixed = TRUE))
+})

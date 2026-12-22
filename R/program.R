@@ -717,31 +717,41 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
   fit
 }
 
-# Stops when an effect and its SE, or the effects of one relation, are
-# labeled with different scales. Labels are compared as written.
+# Stops when an effect and its SE, or the effects or SEs of one relation, are
+# labeled with different scales. Labels are compared as written, because case
+# can tell two statistics apart (r and the multiple R, d and the raw D).
 check_metrics <- function(d) {
-  if (!"metric" %in% names(d)) return(invisible())
+  none <- rep(NA_character_, nrow(d))
+  if (!"metric" %in% names(d)) d$metric <- none
+  if (!"se_metric" %in% names(d)) d$se_metric <- none
   advice <- function(alike) if (alike)
     ". The labels differ only in upper and lower case: write them alike" else
       ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())"
-  if ("se_metric" %in% names(d)) {
-    rows <- which(d$metric != d$se_metric)
-    if (length(rows)) {
-      effect <- d$metric[rows]
-      error <- d$se_metric[rows]
-      stop("Effect and SE scales disagree (metric and se_metric): ",
-           describe_rows(rows, paste(effect, "and", error), "row"),
-           advice(all(tolower(effect) == tolower(error))), call. = FALSE)
-    }
+  scales_disagree <- function(rows, effect) {
+    error <- d$se_metric[rows]
+    stop("Effect and SE scales disagree (metric and se_metric): ",
+         describe_rows(rows, paste(effect, "and", error), "row"),
+         advice(all(tolower(effect) == tolower(error))), call. = FALSE)
   }
-  labels <- lapply(split(d$metric, d$relation), function(x) unique(stats::na.omit(x)))
-  mixed <- names(labels)[lengths(labels) > 1L]
-  if (!length(mixed)) return(invisible())
-  rows <- which(d$relation == mixed[1L] & !is.na(d$metric))
-  stop("Multiple effect metrics within a relation: '", mixed[1L], "' has ",
-       describe_rows(rows, d$metric[rows], "row"),
-       if (length(mixed) > 1L) paste0(" (", length(mixed) - 1L, " more relation(s) mix metrics)"),
-       advice(length(unique(tolower(labels[[mixed[1L]]]))) == 1L), call. = FALSE)
+  rows <- which(d$metric != d$se_metric)
+  if (length(rows)) scales_disagree(rows, d$metric[rows])
+  one_scale <- function(x, what) {
+    labels <- lapply(split(x, d$relation), function(v) unique(stats::na.omit(v)))
+    mixed <- names(labels)[lengths(labels) > 1L]
+    if (!length(mixed)) return(labels)
+    rows <- which(d$relation == mixed[1L] & !is.na(x))
+    stop("Multiple ", what, " metrics within a relation: '", mixed[1L], "' has ",
+         describe_rows(rows, x[rows], "row"),
+         if (length(mixed) > 1L) paste0(" (", length(mixed) - 1L, " more relation(s) mix metrics)"),
+         advice(length(unique(tolower(labels[[mixed[1L]]]))) == 1L), call. = FALSE)
+  }
+  labels <- one_scale(d$metric, "effect")
+  # A blank metric is that of the other rows of the relation
+  stated <- vapply(labels, function(v) if (length(v)) v else NA_character_, "")[as.character(d$relation)]
+  rows <- which(is.na(d$metric) & stated != d$se_metric)
+  if (length(rows)) scales_disagree(rows, paste("(blank, the relation has", paste0(stated[rows], ")")))
+  one_scale(d$se_metric, "SE")
+  invisible()
 }
 
 # Rows whose blank delta_se is not read as 0 (test SCO-016 of

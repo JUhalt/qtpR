@@ -154,9 +154,9 @@
 #'   than `few_clusters` sources; note.
 #' * `overlap`: whether sources share primary studies (column
 #'   `primary_studies`, with several IDs in a cell separated by semicolons):
-#'   unknown is a note, and so is partly known (some scored rows list no
-#'   studies), also when the listed studies show an overlap; shared studies
-#'   are a warning when every scored row lists its studies. A cell with a
+#'   shared studies are a warning, also when other scored rows list no
+#'   studies; unknown is a note, and so is partly known (some scored rows
+#'   list no studies, and the listed ones show no overlap). A cell with a
 #'   comma but no semicolon is read as one ID; if no study is shared, such
 #'   cells are a note.
 #'
@@ -973,7 +973,8 @@ check_overlap_fit <- function(s) {
   pairs <- unique(data.frame(cluster = rep(s$.cluster, lengths(ids)), study = unlist(ids),
                              stringsAsFactors = FALSE))
   shared <- unique(pairs$study[duplicated(pairs$study)])
-  state <- if (!all(listed)) "partial" else if (length(shared)) "known_shared" else "known_none"
+  # Sharing that is known stays known when other rows list nothing
+  state <- if (length(shared)) "known_shared" else if (!all(listed)) "partial" else "known_none"
   list(state = state, detail = sprintf(
     "%d of %d scored rows list primary studies; %d studies appear under more than one source",
     sum(listed), length(listed), length(shared)))

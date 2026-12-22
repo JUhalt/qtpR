@@ -278,9 +278,9 @@ below \code{df_serious}; a note below \code{df_note}, past the cut-off below
 than \code{few_clusters} sources; note.
 \item \code{overlap}: whether sources share primary studies (column
 \code{primary_studies}, with several IDs in a cell separated by semicolons):
-unknown is a note, and so is partly known (some scored rows list no
-studies), also when the listed studies show an overlap; shared studies
-are a warning when every scored row lists its studies. A cell with a
+shared studies are a warning, also when other scored rows list no
+studies; unknown is a note, and so is partly known (some scored rows
+list no studies, and the listed ones show no overlap). A cell with a
 comma but no semicolon is read as one ID; if no study is shared, such
 cells are a note.
 }
