@@ -10,7 +10,8 @@ Each folder holds one study. The protocols from sim2 on were fixed in a commit b
 | [`sim4-moderator-levels`](sim4-moderator-levels/report/RECORD.md) | May the levels of a moderator be scored as tests of an overall benchmark? | No (record C). The sheet now sets 93 such rows apart. The frozen README of this folder predates the run: see [the correction](sim4-moderator-levels/report/README-CORRECTION.md) |
 | [`sim5-fitted-tau`](sim5-fitted-tau/report/RECORD.md) | How many rows does a relation need before the default tau works? | About 10; 20 by the frozen rule. With 2 or 3 rows coverage says nothing. One tau for all relations did better, but see sim6 |
 | [`sim6-tau-by-size`](sim6-tau-by-size/report/RECORD.md) | Which tau should small relations use when they vary less, or more, than large ones? | None tested is safe as a default (record C-LIMIT). The default stays and its limit is documented |
-| [`sim8-check-severity`](sim8-check-severity/protocol.md) | Which checks of `qtp_check()` may give a warning again? | Frozen on 2026-12-21; the result will be in `report/` |
+| [`sim7-coverage-release`](sim7-coverage-release/report/RECORD.md) | Does the test of the coverage checks (CHA-044 of sim3) hold for the bundled sheet? | Yes, with one more layout in which the check cannot warn. It is a record, not a warrant |
+| [`sim8-check-severity`](sim8-check-severity/report/RECORD.md) | Which checks of `qtp_check()` may give a warning again? | Two of seven, each with a new rule: `pit_commitment` (twice the median p) and `icc_z` (an F test). The other five pass their cut-offs by chance too often or miss what they look for |
 
 ## Which package version a script needs
 

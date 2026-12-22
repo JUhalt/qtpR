@@ -21,13 +21,29 @@ A scratch calculation made for the register is not enough, since the register ca
 | `effect_type`: commitment and scored rows of different types | FAIL | Schmidt & Hunter (2015); Roth et al. (2018); no cut-off involved | CHB-030, CHA-047 |
 | `effect_type`: mixed types | WARN | same | CHB-030 |
 | `overlap`: sources known to share primary studies | WARN | `studies/sim2-validation`: false positives of .19 to .38 instead of .05 | CHB-022 |
-| `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | WARN | `studies/sim3-defaults`: false warnings at most .0247 per direction | CHA-044 |
+| `coverage_narrow`, `coverage_wide`, `ref_coverage_narrow`, `ref_coverage_wide` | WARN | `studies/sim3-defaults`, repeated for the bundled sheet in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
 | `trend` | WARN | Knapp & Hartung (2003) for the test; .05 divided by the number of relations | CHB-033, CHB-034 |
 
 Two of these are judgment calls:
 
 - **Coverage.** The frozen test ended in record C, which is not a warrant for the rule as a default. It did measure the false-warning rate, and the maintainer chose the rule on 2026-12-19 with that rate in view, so it keeps WARN. It was tested with known tau only.
 - **Trend.** The literature supports the test. The level .05 and the minimum of 10 estimates are conventions.
+
+## Tested since: which notes may warn again (2026-12-22)
+
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule. Nothing changes until the maintainer decides.
+
+| Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
+|---|---|---|---|
+| `pit_commitment`, twice the median p below .05 | may warn | .018; .030 | .978 |
+| `icc_z`, F test of source after relation below .025 | may warn | .015; .032 | .998 |
+| `pit_reference` | stays a note | .000; .064 | .002 |
+| `tails` | stays a note | .329; .808 | .884 |
+| `tau_dl_outside_ci` | stays a note | .840; .968 | .614 |
+| `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
+| `tau_influential_row` | stays a note | .994; 1.000 | .846 |
+
+**`ref_coverage_narrow` keeps its warning on thinner ground than the table above says.** With an estimated tau it warned in .088 (SE .013) of sound programs in the TPB layout. Its support comes from simulations with a known tau.
 
 ## Checks that change to a note
 

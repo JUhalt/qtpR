@@ -1,0 +1,205 @@
+sim7-coverage-release verdict | <out>/cells.csv
+md5 cells.csv: 0312b3ac5fd094f97af4d6412ab75a09
+md5 verdict.R: cd0438c5417b6f38a309c80b5c1ebe36
+code stamp of every cell: run:2c79ce1c3f4847973aaaa263adc6aead pkg:24290368ebc596cc54d53ed6ef371a7e
+run.R next to this script: md5 2c79ce1c3f4847973aaaa263adc6aead (the run.R of the stamp)
+package stamp of the cells: 24290368ebc596cc54d53ed6ef371a7e (the repository's at 1d9a567, as pinned in run.R)
+TPB sheet described by the TPB cells (tpb_commitment, tpb_reference): inst/extdata/tpb.csv with md5 7b26e1ad2c1bf1606216d6fd38805517 (the release sheet, as pinned in run.R)
+
+Gates. G0 full design, one code stamp: ok. G1 package path: 5,442,610 count pairs through chk_verdict() and chk_verdict_joint(); 64512 group verdicts recomputed, 0 programs with a mismatch.
+G2 numerical: largest quadrature error 4.91e-12, largest marginal error 7.68e-14 (limit 1e-08).
+G3 consistency: 10764 comparisons (protocol: 10764), limit 9.29e-07, smallest tail probability 9.35e-05.
+   The five smallest:
+ cell                    metric      sim    exact          p
+ 2873 p_null_narrow_warn_B_none 0.198520 0.191605 9.3544e-05
+ 2873           g_null_narrow_B 0.013684 0.013206 2.0101e-04
+ 3021           g_null_narrow_D 0.023760 0.023384 4.4864e-04
+ 2520           g_alt_correct_J 0.079691 0.080288 5.1064e-04
+ 2735           g_alt_correct_D 0.669136 0.666019 9.4962e-04
+
+Step 1. Per-group rate of "too narrow" under the null, known loadings (exact; 482 cells; bound cov_p = .025).
+  D: largest 0.0448839 at n = 83, loading r^2 = 0; above the bound in 316 of 482 cells
+  B: largest 0.0235384 at n = 39, loading r^2 = 0; above the bound in 0 of 482 cells
+  J: largest 0.0249906 at n = 91, loading r^2 = 0.8; above the bound in 0 of 482 cells
+  S: largest 0.0249981 at n = 95, loading r^2 = 0.25; above the bound in 0 of 482 cells (reported only)
+  Per-group rate of "too wide" for B: largest 0.0249090 at n = 32, loading r^2 = 0.25.
+  Per-group rate of "too wide" for J: largest 0.0249090 at n = 32, loading r^2 = 0.25.
+  OUTCOME: 1-EITHER
+  The rule says: a remedy is required. Both remedies of the register, cov_p/2 for each narrow test (B) and one test of the joint count (J), hold the per-group rate at cov_p. The test does not choose between them: the maintainer chooses.
+  Scope: the rates are certified for the check's own null with known loadings. In a fitted program tau is estimated from the same rows; the rate there is not tested here (register entry PRG-019).
+  For the maintainer's choice between B and J (not deciding):
+    Mean power of the verdict against intervals 20% and 40% too narrow (960 exact cells): D 0.2914, B 0.2196, J 0.2665, S 0.2877. J - B: 0.0468.
+    J - B in the 576 exact cells with loading r^2 <= .5: 0.0473. In the two TPB layouts (4 cells): 0.0431.
+    J - B in the per-group probability of a correct WARNING, simulated, mean over the 276 cells with too-narrow groups: without adjustment 0.0415, under the Holm cap 0.0110.
+    tpb_commitment, 3 of 12 relations 40% too narrow: correct warning per group, B 0.1172 -> 0.0192 under the cap, J 0.1684 -> 0.0341 (Monte Carlo SE at most 0.0010).
+    tpb_reference, 3 of 12 relations 40% too narrow: correct warning per group, B 0.5284 -> 0.3333 under the cap, J 0.5638 -> 0.3565 (Monte Carlo SE at most 0.0012).
+
+Step 2, procedure B. Probability of at least one false warning per direction (exact).
+  Without adjustment: largest W = 0.7155 at equal, n = 50, G = 50, loading r^2 = 0.64, null; above cov_p in 77 of 92 null cells.
+  With the Holm cap (H1): largest upper bound U = 0.02385 at equal, n = 100, G = 5, loading r^2 = 0, mixed_narrow (276 null and mixed cells; bound .025).
+  Layouts (of 92) in which the uncapped rule can warn and, under the cap, no data can produce a warning: narrow 14, wide 13.
+    equal n=10 G=50 r2=0.00; equal n=10 G=20 r2=0.25; equal n=10 G=50 r2=0.25; equal n=10 G=5 r2=0.50; equal n=10 G=20 r2=0.50; equal n=10 G=50 r2=0.50; equal n=10 G=5 r2=0.64; equal n=10 G=20 r2=0.64; equal n=10 G=50 r2=0.64; equal n=20 G=50 r2=0.64; equal n=10 G=5 r2=0.80; equal n=20 G=5 r2=0.80; equal n=10 G=20 r2=0.80; equal n=20 G=20 r2=0.80; equal n=50 G=20 r2=0.80; equal n=100 G=20 r2=0.80; equal n=10 G=50 r2=0.80; equal n=20 G=50 r2=0.80; equal n=50 G=50 r2=0.80; equal n=100 G=50 r2=0.80; tpbsizes G=20 r2=0.80; tpbsizes G=50 r2=0.80
+  Layouts in which no group with n >= 10 can reach a capped warning on its own evidence (another group must be rejected first): narrow 14, wide 13.
+  OUTCOME: 2-CAP-BLIND
+  The rule says: an adjustment across groups is required to hold the program-level rate of false warnings at cov_p. The Holm cap (H1) holds it, but in the layouts listed no data can produce a warning: there the cap as the register words it switches the warning off. The maintainer decides (report only; a cap with another family or level, which needs its own entry; or the cap with a documented blind region).
+
+Step 2, procedure J. Probability of at least one false warning per direction (exact).
+  Without adjustment: largest W = 0.7162 at equal, n = 100, G = 50, loading r^2 = 0.8, null; above cov_p in 77 of 92 null cells.
+  With the Holm cap (H1): largest upper bound U = 0.02467 at equal, n = 100, G = 5, loading r^2 = 0.64, mixed_narrow (276 null and mixed cells; bound .025).
+  Layouts (of 92) in which the uncapped rule can warn and, under the cap, no data can produce a warning: narrow 9, wide 13.
+    equal n=10 G=50 r2=0.00; equal n=10 G=20 r2=0.25; equal n=10 G=50 r2=0.25; equal n=10 G=5 r2=0.50; equal n=10 G=20 r2=0.50; equal n=10 G=50 r2=0.50; equal n=10 G=5 r2=0.64; equal n=10 G=20 r2=0.64; equal n=10 G=50 r2=0.64; equal n=20 G=5 r2=0.80; equal n=10 G=20 r2=0.80; equal n=20 G=20 r2=0.80; equal n=10 G=50 r2=0.80; equal n=20 G=50 r2=0.80; equal n=50 G=50 r2=0.80; equal n=100 G=50 r2=0.80; tpbsizes G=20 r2=0.80; tpbsizes G=50 r2=0.80
+  Layouts in which no group with n >= 10 can reach a capped warning on its own evidence (another group must be rejected first): narrow 9, wide 13.
+  OUTCOME: 2-CAP-BLIND
+  The rule says: an adjustment across groups is required to hold the program-level rate of false warnings at cov_p. The Holm cap (H1) holds it, but in the layouts listed no data can produce a warning: there the cap as the register words it switches the warning off. The maintainer decides (report only; a cap with another family or level, which needs its own entry; or the cap with a documented blind region).
+
+VERDICT: 1-EITHER ; B: 2-CAP-BLIND ; J: 2-CAP-BLIND
+INDICATION, not deciding (the tie-breaks written on 2026-12-11: J over B when its mean power is higher by .02; the cap when W is above .0375): 1-JOINT ; 2-CAP with procedure J
+
+Coverage reading (protocol.md, section 11): does the record of CHA-044 cover the bundled sheet?
+  C1. Verdict line of CHA-044: 1-EITHER ; B: 2-CAP-BLIND ; J: 2-CAP-BLIND. This run: 1-EITHER ; B: 2-CAP-BLIND ; J: 2-CAP-BLIND. Same.
+  C2, B. Layouts that depend on the sheet and are blind under the cap: narrow: tpbsizes G=20 r2=0.8; narrow: tpbsizes G=50 r2=0.8; wide: tpbsizes G=50 r2=0.8. CHA-044: narrow: tpbsizes G=20 r2=0.8; narrow: tpbsizes G=50 r2=0.8. DIFFERENT: blind now, not in CHA-044: wide: tpbsizes G=50 r2=0.8. 
+  C2, J. Layouts that depend on the sheet and are blind under the cap: narrow: tpbsizes G=20 r2=0.8; narrow: tpbsizes G=50 r2=0.8; wide: tpbsizes G=50 r2=0.8. CHA-044: narrow: tpbsizes G=20 r2=0.8; narrow: tpbsizes G=50 r2=0.8. DIFFERENT: blind now, not in CHA-044: wide: tpbsizes G=50 r2=0.8. 
+  Reported, not deciding: the same rule applied to a part of the cells.
+    Cells that do not depend on the sheet (Step 1: 480 exact cells; Step 2: 75 `equal` layouts): 1-EITHER ; B: 2-CAP-BLIND ; J: 2-CAP-BLIND
+    Cells that depend on the sheet (Step 1: 2 TPB cells; Step 2: 15 `tpbsizes` and 2 TPB layouts): 1-EITHER ; B: 2-CAP-BLIND ; J: 2-CAP-BLIND
+    The two TPB layouts alone: 1-EITHER ; B: 2-CAP-HOLDS ; J: 2-CAP-HOLDS
+    In the cells that depend on the sheet: D's largest rate of "too narrow" is 0.03943, above cov_p in 2 of the 2 TPB cells.
+      B: largest per-group rate 0.02471; largest probability of a false warning without adjustment 0.52917; largest bound under the cap 0.01391; blind layouts 2 of 17, TPB layouts among them 0.
+      J: largest per-group rate 0.02479; largest probability of a false warning without adjustment 0.62293; largest bound under the cap 0.02051; blind layouts 2 of 17, TPB layouts among them 0.
+COVERAGE: COVERED, BLIND LIST CHANGED
+  The reading says: with the release sheet's groups in the three layouts that depend on the sheet, the verdict line of the whole design is the same, so the record of CHA-044 (C) covers the bundled sheet; but the layouts that depend on the sheet and are blind under the cap differ for B and J, as listed. The list of the rule in use (J with the cap) changes, and so must the table in ?qtp_check.
+  The cells that do not depend on the sheet already give this verdict line; the cells that depend on it could only have broken it. COVERED carries a record C to the bundled sheet. It is not a warrant W for the joint test or for the cap.
+  Scope, as for CHA-044: the check's own null with known loadings; fitted programs, in which tau is estimated from the same rows, are not covered (register entry PRG-019).
+
+What to do next (proposals of protocol.md, section 12; the maintainer decides):
+  COVERED, BLIND LIST CHANGED: As for COVERED, and change the count and the table of blind layouts in ?qtp_check as listed above for J. If a TPB layout of the bundled sheet is blind for J, check the computation first (protocol.md, section 14); if it is right, ?qtp_check must say that this coverage check cannot warn in that direction on the bundled sheet. No code change follows from this test; a cap with another family or level is a new choice with its own register entry.
+
+The two TPB layouts of the bundled sheet under the current rule (procedure J with the cap H1), reported, not deciding
+  tpb_commitment (12 tested groups): largest per-group null rate narrow 0.02479, wide 0.02471 (exact). At least one false warning without adjustment: narrow 0.1958, wide 0.1619 (exact). Upper bound under the cap: narrow 0.01846, wide 0.01145 (exact, largest over the null and mixed cells). Simulated: at least one false warning under the cap 0.0288 (Monte Carlo SE 0.0007). Blind under the cap: narrow no, wide no. Share of groups with n >= 10 that can reach a warning, without -> with the cap: narrow 1.000 -> 1.000, wide 1.000 -> 1.000.
+  tpb_reference (12 tested groups): largest per-group null rate narrow 0.02265, wide 0.02055 (exact). At least one false warning without adjustment: narrow 0.1789, wide 0.1436 (exact). Upper bound under the cap: narrow 0.01795, wide 0.01010 (exact, largest over the null and mixed cells). Simulated: at least one false warning under the cap 0.0207 (Monte Carlo SE 0.0006). Blind under the cap: narrow no, wide no. Share of groups with n >= 10 that can reach a warning, without -> with the cap: narrow 1.000 -> 1.000, wide 1.000 -> 1.000.
+
+--- Reported, not deciding ---
+
+Per-group rate of "too narrow" under the null by loading (exact, n = 5..100): largest / mean
+     loading  D_max D_mean  B_max B_mean  J_max J_mean S_max S_mean
+[1,]    0.00 0.0449 0.0304 0.0235 0.0151 0.0250 0.0196 0.025 0.0235
+[2,]    0.25 0.0377 0.0296 0.0187 0.0147 0.0249 0.0223 0.025 0.0244
+[3,]    0.50 0.0341 0.0277 0.0174 0.0137 0.0250 0.0229 0.025 0.0244
+[4,]    0.64 0.0319 0.0262 0.0163 0.0125 0.0250 0.0230 0.025 0.0243
+[5,]    0.80 0.0250 0.0238 0.0125 0.0117 0.0250 0.0238 0.025 0.0238
+
+Per-group rate of "too wide" under the null by loading (exact): largest / mean
+     loading  D_max D_mean  B_max B_mean  J_max J_mean  S_max S_mean
+[1,]    0.00 0.0249 0.0171 0.0249 0.0171 0.0249 0.0171 0.0249 0.0171
+[2,]    0.25 0.0249 0.0172 0.0249 0.0172 0.0249 0.0172 0.0249 0.0172
+[3,]    0.50 0.0248 0.0174 0.0248 0.0174 0.0248 0.0174 0.0248 0.0174
+[4,]    0.64 0.0248 0.0171 0.0248 0.0171 0.0248 0.0171 0.0248 0.0171
+[5,]    0.80 0.0246 0.0151 0.0246 0.0151 0.0246 0.0151 0.0246 0.0151
+
+Per-group rate of any verdict ("too narrow" or "too wide") under the null by loading (exact): largest / mean
+     loading  D_max D_mean  B_max B_mean  J_max J_mean  S_max S_mean
+[1,]    0.00 0.0686 0.0475 0.0439 0.0322 0.0489 0.0366 0.0492 0.0406
+[2,]    0.25 0.0590 0.0468 0.0405 0.0318 0.0485 0.0395 0.0492 0.0416
+[3,]    0.50 0.0557 0.0451 0.0400 0.0311 0.0494 0.0403 0.0497 0.0418
+[4,]    0.64 0.0547 0.0433 0.0390 0.0296 0.0492 0.0400 0.0496 0.0414
+[5,]    0.80 0.0490 0.0388 0.0370 0.0268 0.0490 0.0388 0.0495 0.0389
+
+TPB layouts, largest per-group rate over the 12 tested groups under the null (exact): narrow / wide
+  tpb_commitment: D 0.0338 / 0.0247; B 0.0168 / 0.0247; J 0.0248 / 0.0247; S 0.0250 / 0.0247
+  tpb_reference: D 0.0394 / 0.0205; B 0.0181 / 0.0205; J 0.0227 / 0.0205; S 0.0249 / 0.0206
+
+Mean per-group power of the correct verdict by scenario and loading (exact, n = 5..100)
+ loading   scenario      D      B      J      S B_minus_D J_minus_D
+    0.00 narrow_125 0.4688 0.3746 0.4043 0.5065 -9.43e-02 -6.45e-02
+    0.25 narrow_125 0.1314 0.0739 0.1040 0.1188 -5.75e-02 -2.74e-02
+    0.50 narrow_125 0.0834 0.0470 0.0726 0.0794 -3.63e-02 -1.08e-02
+    0.64 narrow_125 0.0746 0.0414 0.0683 0.0740 -3.32e-02 -6.29e-03
+    0.80 narrow_125 0.0679 0.0369 0.0679 0.0680 -3.10e-02  0.00e+00
+    0.00 narrow_167 0.8937 0.8627 0.8785 0.9138 -3.10e-02 -1.52e-02
+    0.25 narrow_167 0.6021 0.3941 0.5146 0.5584 -2.08e-01 -8.75e-02
+    0.50 narrow_167 0.2347 0.1481 0.2104 0.2113 -8.66e-02 -2.44e-02
+    0.64 narrow_167 0.1927 0.1192 0.1796 0.1825 -7.34e-02 -1.30e-02
+    0.80 narrow_167 0.1645 0.0985 0.1645 0.1638 -6.60e-02  0.00e+00
+    0.00   wide_060 0.8007 0.8007 0.8007 0.8007  1.37e-11  8.82e-12
+    0.25   wide_060 0.6823 0.6823 0.6823 0.6823  2.22e-16  1.11e-16
+    0.50   wide_060 0.5422 0.5422 0.5422 0.5422  0.00e+00  0.00e+00
+    0.64   wide_060 0.4652 0.4652 0.4652 0.4652  0.00e+00  0.00e+00
+    0.80   wide_060 0.3593 0.3593 0.3593 0.3593  0.00e+00  0.00e+00
+    0.00   wide_080 0.2601 0.2602 0.2602 0.2602  1.72e-07  1.40e-07
+    0.25   wide_080 0.2211 0.2211 0.2211 0.2211  5.33e-12  4.79e-12
+    0.50   wide_080 0.1940 0.1940 0.1940 0.1940  0.00e+00  0.00e+00
+    0.64   wide_080 0.1752 0.1752 0.1752 0.1752  0.00e+00  0.00e+00
+    0.80   wide_080 0.1361 0.1361 0.1361 0.1361  0.00e+00  0.00e+00
+
+TPB layouts, per-group power of the correct verdict, all 12 relations miscalibrated (exact)
+  tpb_commitment, narrow_125: D 0.0758; B 0.0420; J 0.0648; S 0.0750
+  tpb_reference, narrow_125: D 0.2184; B 0.1307; J 0.1665; S 0.2454
+  tpb_commitment, narrow_167: D 0.2139; B 0.1332; J 0.1909; S 0.2058
+  tpb_reference, narrow_167: D 0.6642; B 0.5439; J 0.6001; S 0.7094
+  tpb_commitment, wide_080: D 0.0921; B 0.0921; J 0.0921; S 0.0921
+  tpb_reference, wide_080: D 0.0929; B 0.0929; J 0.0929; S 0.0929
+  tpb_commitment, wide_060: D 0.3490; B 0.3490; J 0.3490; S 0.3490
+  tpb_reference, wide_060: D 0.4411; B 0.4411; J 0.4411; S 0.4411
+
+The price of the cap for procedure B: power of a correct WARNING by layer (simulated; mean over cells; Monte Carlo SE of each cell at most .0023)
+  G                  kind    dir g_alt_warn_none g_alt_warn_H1 g_alt_warn_H2 p_alt_warn_none p_alt_warn_H1 p_alt_warn_H2
+  5            all groups narrow           0.157        0.0890        0.0690           0.389         0.204         0.158
+ 12            all groups narrow           0.203        0.1027        0.0808           0.743         0.386         0.338
+ 20            all groups narrow           0.157        0.0592        0.0502           0.665         0.227         0.180
+ 50            all groups narrow           0.157        0.0494        0.0427           0.790         0.239         0.189
+  5 mixed (20% of groups) narrow           0.233        0.1328        0.1131           0.233         0.133         0.113
+ 12 mixed (20% of groups) narrow           0.323        0.1762        0.1481           0.611         0.381         0.338
+ 20 mixed (20% of groups) narrow           0.233        0.0965        0.0849           0.481         0.173         0.144
+ 50 mixed (20% of groups) narrow           0.233        0.0825        0.0743           0.669         0.194         0.170
+  5            all groups   wide           0.250        0.1703        0.1364           0.555         0.367         0.315
+ 12            all groups   wide           0.244        0.0922        0.0630           0.849         0.521         0.437
+ 20            all groups   wide           0.250        0.1250        0.1009           0.743         0.444         0.376
+ 50            all groups   wide           0.250        0.0992        0.0849           0.790         0.441         0.393
+  5 mixed (20% of groups)   wide           0.376        0.2628        0.2300           0.376         0.263         0.230
+ 12 mixed (20% of groups)   wide           0.395        0.1601        0.1168           0.783         0.405         0.312
+ 20 mixed (20% of groups)   wide           0.377        0.2110        0.1807           0.674         0.409         0.358
+ 50 mixed (20% of groups)   wide           0.377        0.1746        0.1540           0.776         0.451         0.412
+  g_alt_warn: per-group probability of a correct warning. p_alt_warn: probability of at least one correct warning. none: no adjustment; H1: the cap; H2: Holm across both directions.
+  tpb_commitment, mixed_narrow: per group 0.1172 -> 0.0192 under the cap; at least one correct warning 0.3136 -> 0.0562 (Monte Carlo SE 0.0021, 0.0010).
+  tpb_reference, mixed_narrow: per group 0.5284 -> 0.3333 under the cap; at least one correct warning 0.9079 -> 0.7058 (Monte Carlo SE 0.0013, 0.0020).
+  tpb_commitment, mixed_wide: per group 0.3493 -> 0.1457 under the cap; at least one correct warning 0.7306 -> 0.3799 (Monte Carlo SE 0.0020, 0.0022).
+  tpb_reference, mixed_wide: per group 0.4409 -> 0.1745 under the cap; at least one correct warning 0.8363 -> 0.4294 (Monte Carlo SE 0.0017, 0.0022).
+  Share of the groups with n >= 10 that can reach a warning at all, mean over the 77 layouts where the uncapped rule can warn: narrow 1.000 -> 0.800 under the cap; wide 0.949 -> 0.747.
+
+The price of the cap for procedure J: power of a correct WARNING by layer (simulated; mean over cells; Monte Carlo SE of each cell at most .0023)
+  G                  kind    dir g_alt_warn_none g_alt_warn_H1 g_alt_warn_H2 p_alt_warn_none p_alt_warn_H1 p_alt_warn_H2
+  5            all groups narrow           0.193        0.1061        0.0796           0.475         0.257         0.195
+ 12            all groups narrow           0.236        0.1238        0.0902           0.822         0.452         0.367
+ 20            all groups narrow           0.193        0.0655        0.0538           0.745         0.282         0.217
+ 50            all groups narrow           0.193        0.0540        0.0452           0.822         0.287         0.231
+  5 mixed (20% of groups) narrow           0.284        0.1586        0.1286           0.284         0.159         0.129
+ 12 mixed (20% of groups) narrow           0.366        0.1953        0.1541           0.678         0.420         0.352
+ 20 mixed (20% of groups) narrow           0.285        0.1060        0.0942           0.571         0.196         0.167
+ 50 mixed (20% of groups) narrow           0.284        0.0876        0.0776           0.754         0.221         0.190
+  5            all groups   wide           0.250        0.1703        0.1364           0.555         0.367         0.315
+ 12            all groups   wide           0.244        0.0922        0.0630           0.849         0.521         0.437
+ 20            all groups   wide           0.250        0.1250        0.1009           0.743         0.444         0.376
+ 50            all groups   wide           0.250        0.0992        0.0849           0.790         0.441         0.393
+  5 mixed (20% of groups)   wide           0.376        0.2628        0.2300           0.376         0.263         0.230
+ 12 mixed (20% of groups)   wide           0.395        0.1601        0.1168           0.783         0.405         0.312
+ 20 mixed (20% of groups)   wide           0.377        0.2110        0.1807           0.674         0.409         0.358
+ 50 mixed (20% of groups)   wide           0.377        0.1746        0.1540           0.776         0.451         0.412
+  g_alt_warn: per-group probability of a correct warning. p_alt_warn: probability of at least one correct warning. none: no adjustment; H1: the cap; H2: Holm across both directions.
+  tpb_commitment, mixed_narrow: per group 0.1684 -> 0.0341 under the cap; at least one correct warning 0.4266 -> 0.0989 (Monte Carlo SE 0.0022, 0.0013).
+  tpb_reference, mixed_narrow: per group 0.5638 -> 0.3565 under the cap; at least one correct warning 0.9289 -> 0.7412 (Monte Carlo SE 0.0011, 0.0020).
+  tpb_commitment, mixed_wide: per group 0.3493 -> 0.1457 under the cap; at least one correct warning 0.7306 -> 0.3799 (Monte Carlo SE 0.0020, 0.0022).
+  tpb_reference, mixed_wide: per group 0.4409 -> 0.1745 under the cap; at least one correct warning 0.8363 -> 0.4294 (Monte Carlo SE 0.0017, 0.0022).
+  Share of the groups with n >= 10 that can reach a warning at all, mean over the 77 layouts where the uncapped rule can warn: narrow 1.000 -> 0.879 under the cap; wide 0.949 -> 0.747.
+
+Simulated rate of at least one false warning (either direction), null cells: largest over cells
+  D: none 0.9454, H1 0.0645, H2 0.0292; any false finding of any severity 0.9454
+  B: none 0.8621, H1 0.0397, H2 0.0192; any false finding of any severity 0.8621
+  J: none 0.9179, H1 0.0466, H2 0.0238; any false finding of any severity 0.9179
+  S: none 0.9209, H1 0.0474, H2 0.0241; any false finding of any severity 0.9209
+
+Mean number of false warnings per program for B, null cells, by G: G = 5: none 0.113, H1 0.018; G = 12: none 0.289, H1 0.018; G = 20: none 0.452, H1 0.016; G = 50: none 1.129, H1 0.013; 
+Mean number of false warnings per program for J, null cells, by G: G = 5: none 0.147, H1 0.026; G = 12: none 0.370, H1 0.025; G = 20: none 0.589, H1 0.022; G = 50: none 1.471, H1 0.018; 
+
+Step 2 numbers for the default D: W = 0.8346 at equal, n = 20, G = 50, loading r^2 = 0, null; U = 0.04389 at equal, n = 100, G = 50, loading r^2 = 0, null; would be 2-CAP-UNCONFIRMED.
+
+Cells 1-2925 (exact arm and `equal`, which do not depend on the sheet) against the CHA-044 run: md5 8e58a1e29076584a4a68d617481308e5 (the CHA-044 run); 284 columns compared (all but the code stamp); every value is the same.
