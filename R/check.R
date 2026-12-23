@@ -38,7 +38,7 @@
 #' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`) |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
-#' | `icc_z` | warning | Simulation: chance gives a warning in at most .036 of sound programs in the designs tested (`studies/sim10-dependence-test`; see "The dependence and calibration rules and their evidence") |
+#' | `icc_z` | warning | Simulation: chance gives a warning in at most about .05 of sound programs in the designs tested (`studies/sim10-dependence-test`, `studies/sim11-small-relations`; see "The dependence and calibration rules and their evidence") |
 #' | `pit_commitment` | warning | Simulation: chance gives a warning in at most .030 of sound programs in the designs tested (`studies/sim8-check-severity`) |
 #'
 #' An estimated tau is any tau but a number that you supply. A number that you
@@ -162,7 +162,9 @@
 #'   \eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
 #'   \eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
 #'   \eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
-#'   source. No commitment enters, so a commitment that is off cannot look
+#'   source. Relations whose tau rests on fewer than five estimates are left
+#'   out, because such a tau fits its few estimates too closely for the
+#'   test. No commitment enters, so a commitment that is off cannot look
 #'   like dependence, and an observation that is scored for several theory
 #'   versions or reviews counts once. The design effect of z describes how
 #'   much the scored rows depend on each other; above `deff_note` it is a
@@ -372,7 +374,8 @@
 #' `icc_z` and `pit_commitment` were tested by simulations whose decision
 #' rules were frozen before they ran: `studies/sim8-check-severity` (60,000
 #' programs in 30 designs) and, for the F test that `icc_z` uses,
-#' `studies/sim10-dependence-test` (490,000 programs in 53 designs), both in
+#' `studies/sim10-dependence-test` (490,000 programs in 53 designs) and
+#' `studies/sim11-small-relations` (869,000 programs in 216 designs), all in
 #' the source repository. A check may warn when chance alone gives a warning
 #' in at most .05 of sound programs in every design, and when it finds the
 #' violation it is for in at least .80 of programs with the layout of the
@@ -380,7 +383,7 @@
 #'
 #' | Check | Sound, TPB layout | Sound, worst design | With its violation, TPB layout | With its violation, 4 relations of 12 rows |
 #' |---|---|---|---|---|
-#' | `icc_z` | .019 | .036 | .989 | .516 |
+#' | `icc_z` | .018 | .041 | .991 | .516 |
 #' | `pit_commitment` | .018 | .030 | .978 | .558 |
 #'
 #' * The simulations used one violation of one size in each program, and
@@ -400,7 +403,16 @@
 #' * The F test of `icc_z` takes the estimates, not z. When commitments are
 #'   off and SEs differ between sources, z is alike within a source although
 #'   the rows are independent: an F test of z gave p < .025 in up to .874 of
-#'   such programs, that of the estimates in at most .036.
+#'   such programs, that of the estimates in at most .036. When imprecise
+#'   studies give larger estimates (each estimate raised by its SE), the test
+#'   of the estimates gave p < .025 in up to .051 of programs with
+#'   independent rows.
+#' * `icc_z` uses the relations with at least five estimates. With all
+#'   relations, chance gave p < .025 in up to .152 of programs whose
+#'   relations have two or three estimates, and in up to .083 with four.
+#'   With five or more it was at most .041 in the study. In a check made
+#'   afterwards it rose to .051 for 32 relations of exactly five estimates,
+#'   without heterogeneity and with one SE per source.
 #' * The former rules were passed by chance too often in some designs: a
 #'   design effect above 2 in up to .158 of sound programs, and a median p
 #'   below .05 in up to .063.
@@ -408,10 +420,11 @@
 #'   `tau_dl_outside_ci`, `tau_estimator_ratio` and `tau_influential_row`
 #'   were past their cut-offs in .329, .840, .734 and .994 of sound programs
 #'   with the TPB layout. On such a sheet, this finding describes the data
-#'   and says little about an error. In other designs chance passes the
-#'   cut-offs less often: that of `tau_dl_outside_ci` in none of 500
-#'   programs in 16 of the 18 designs. `pit_reference` found heavy tails in
-#'   none of 500 programs.
+#'   and says little about an error. In the other designs the shares differ
+#'   widely: .000 to .808, .000 (in 16 of the 18 designs) to .968, .000 to
+#'   .794 and .082 to 1.000. With very uneven SEs all four are higher than
+#'   with the TPB layout. `pit_reference` found heavy tails in none of 500
+#'   programs.
 #'
 #' @section The tau and coverage rules and their evidence:
 #' **The coverage rule.** A *group* is a relation (in a `qtp_reviews()` fit,
@@ -1325,6 +1338,12 @@ chk_leave_out <- function(x, cluster, unit) {
   data.frame(unit = units, n_unit = lengths(idx, use.names = FALSE), mean_without = res[1L, ],
              se_without = res[2L, ], stringsAsFactors = FALSE)
 }
+
+# icc_z tests relations whose tau rests on at least this many estimates. With
+# two, the DerSimonian-Laird tau makes their standardized difference exactly 1
+# whatever the data, and the F test rejects too often
+# (studies/sim11-small-relations).
+icc_min_k <- 5L
 
 # F test of whether clusters differ, when each group has a mean of its own:
 # y = mean of the group + sd * (effect of the cluster + e), with e normal and
@@ -2554,13 +2573,26 @@ check_run <- function(cf, opt) {
       # theory versions or reviews counts once.
       once <- if (cf$class == "qtp_fit") evidence_rows(s) else !duplicated(s$.sample)
       o <- s[once, , drop = FALSE]
-      single <- !anyDuplicated(o$.cluster)
-      ft <- if (single) c(p = NA_real_, df1 = NA) else
-        chk_source_f(o$estimate, sqrt(o$se^2 + o$tau^2), o$.cluster, o$relation)
       observation <- if (cf$class == "qtp_fit") "observation" else "sample"
+      single <- function(o) !anyDuplicated(o$.cluster)
+      # With the rows of one source in each relation, the test would compare how
+      # the estimates change with their SE: that says nothing about sources.
+      one_source <- function(o) !anyDuplicated(unique(o[c("relation", ".cluster")])$relation)
+      # The tau of a small relation fits its few estimates too closely
+      u <- o[as.vector(table(cf$evidence$relation)[as.character(o$relation)]) >= icc_min_k, , drop = FALSE]
+      large <- sprintf("%d or more estimates", icc_min_k)
+      left_out <- nrow(u) < nrow(o)
+      why <- if (!nrow(u)) paste("no relation has", large) else
+        if (single(u)) sprintf("each %s has one %s%s", w$cluster, observation,
+                               if (left_out) paste(" in the relations with", large) else "") else
+          if (one_source(u)) sprintf("each relation with %s has the rows of one %s", large, w$cluster)
+      ft <- if (is.null(why)) chk_source_f(u$estimate, sqrt(u$se^2 + u$tau^2), u$.cluster, u$relation) else
+        c(p = NA_real_, df1 = NA)
+      if (is.null(why)) why <- if (ft[["df2"]] < 1) paste0("too few ", observation, "s") else
+        "the estimates do not vary within relations"
       word <- if (is.na(dz$icc)) "ok" else if (ft[["p"]] %in% NA) { if (dz$deff > th$deff_note) "note" else "ok" } else
         if (ft[["p"]] < th$icc_p) "warning" else if (dz$deff > th$deff_note) "note" else "ok"
-      if (ft[["df1"]] %in% 0) skip(A, "icc_z", if (!anyDuplicated(unique(o[c("relation", ".cluster")])$relation))
+      if (!single(o) && (one_source(o) || ft[["df1"]] %in% 0)) skip(A, "icc_z", if (one_source(o))
         sprintf("Within each relation, the scored rows come from one %s, so differences between %s cannot be separated from differences between relations.",
                 w$cluster, w$clusters) else
           sprintf("Too few %s: their differences cannot be separated from differences between relations and between SEs.",
@@ -2571,12 +2603,11 @@ check_run <- function(cf, opt) {
              sprintf("No %s contributes two scored rows: there is no within-%s dependence to estimate.",
                      w$cluster, w$cluster) else
              paste0(
-               if (single) sprintf("Each %s has one %s, so the F test of %s could not be computed.",
-                                   w$cluster, observation, w$clusters) else if (is.na(ft[["p"]]))
-                 sprintf("The F test of %s could not be computed: %s.", w$clusters, if (ft[["df2"]] < 1)
-                   paste0("too few ", observation, "s") else "the estimates do not vary within relations") else
-                   sprintf("F test of %s after relations%s: F(%d, %d) %s, p %s.", w$clusters,
+               if (is.na(ft[["p"]])) sprintf("The F test of %s could not be computed: %s.", w$clusters, why) else
+                   sprintf("F test of %s after relations%s%s: F(%d, %d) %s, p %s.", w$clusters,
                            if (all(once)) "" else sprintf(", each %s once", observation),
+                           if (left_out) sprintf(", in the %d of %d relations with %s", length(unique(u$relation)),
+                                                 length(unique(o$relation)), large) else "",
                            as.integer(ft[["df1"]]), as.integer(ft[["df2"]]),
                            if (ft[["f"]] > 1e6) "> 1e6" else sprintf("= %.2f", ft[["f"]]), chk_pf6(ft[["p"]])),
                sprintf(" %s-adjusted ICC of z within one %s = %.2f, design effect %.2f",

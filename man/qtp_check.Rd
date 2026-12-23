@@ -150,7 +150,7 @@ because the data contradict themselves.\tabular{lll}{
    \code{coverage_wide}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}) \cr
    \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
    \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
-   \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most .036 of sound programs in the designs tested (\code{studies/sim10-dependence-test}; see "The dependence and calibration rules and their evidence") \cr
+   \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most about .05 of sound programs in the designs tested (\code{studies/sim10-dependence-test}, \code{studies/sim11-small-relations}; see "The dependence and calibration rules and their evidence") \cr
    \code{pit_commitment} \tab warning \tab Simulation: chance gives a warning in at most .030 of sound programs in the designs tested (\code{studies/sim8-check-severity}) \cr
 }
 
@@ -287,7 +287,9 @@ taken out: a warning when p < \code{icc_p}. With
 \eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
 \eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
 \eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
-source. No commitment enters, so a commitment that is off cannot look
+source. Relations whose tau rests on fewer than five estimates are left
+out, because such a tau fits its few estimates too closely for the
+test. No commitment enters, so a commitment that is off cannot look
 like dependence, and an observation that is scored for several theory
 versions or reviews counts once. The design effect of z describes how
 much the scored rows depend on each other; above \code{deff_note} it is a
@@ -516,13 +518,14 @@ note. The commitment's location is tested by \code{founder_deviation}.
 \code{icc_z} and \code{pit_commitment} were tested by simulations whose decision
 rules were frozen before they ran: \code{studies/sim8-check-severity} (60,000
 programs in 30 designs) and, for the F test that \code{icc_z} uses,
-\code{studies/sim10-dependence-test} (490,000 programs in 53 designs), both in
+\code{studies/sim10-dependence-test} (490,000 programs in 53 designs) and
+\code{studies/sim11-small-relations} (869,000 programs in 216 designs), all in
 the source repository. A check may warn when chance alone gives a warning
 in at most .05 of sound programs in every design, and when it finds the
 violation it is for in at least .80 of programs with the layout of the
 bundled TPB sheet. Shares of programs with a warning:\tabular{lllll}{
    Check \tab Sound, TPB layout \tab Sound, worst design \tab With its violation, TPB layout \tab With its violation, 4 relations of 12 rows \cr
-   \code{icc_z} \tab .019 \tab .036 \tab .989 \tab .516 \cr
+   \code{icc_z} \tab .018 \tab .041 \tab .991 \tab .516 \cr
    \code{pit_commitment} \tab .018 \tab .030 \tab .978 \tab .558 \cr
 }
 
@@ -544,7 +547,16 @@ hardly move.
 \item The F test of \code{icc_z} takes the estimates, not z. When commitments are
 off and SEs differ between sources, z is alike within a source although
 the rows are independent: an F test of z gave p < .025 in up to .874 of
-such programs, that of the estimates in at most .036.
+such programs, that of the estimates in at most .036. When imprecise
+studies give larger estimates (each estimate raised by its SE), the test
+of the estimates gave p < .025 in up to .051 of programs with
+independent rows.
+\item \code{icc_z} uses the relations with at least five estimates. With all
+relations, chance gave p < .025 in up to .152 of programs whose
+relations have two or three estimates, and in up to .083 with four.
+With five or more it was at most .041 in the study. In a check made
+afterwards it rose to .051 for 32 relations of exactly five estimates,
+without heterogeneity and with one SE per source.
 \item The former rules were passed by chance too often in some designs: a
 design effect above 2 in up to .158 of sound programs, and a median p
 below .05 in up to .063.
@@ -552,10 +564,11 @@ below .05 in up to .063.
 \code{tau_dl_outside_ci}, \code{tau_estimator_ratio} and \code{tau_influential_row}
 were past their cut-offs in .329, .840, .734 and .994 of sound programs
 with the TPB layout. On such a sheet, this finding describes the data
-and says little about an error. In other designs chance passes the
-cut-offs less often: that of \code{tau_dl_outside_ci} in none of 500
-programs in 16 of the 18 designs. \code{pit_reference} found heavy tails in
-none of 500 programs.
+and says little about an error. In the other designs the shares differ
+widely: .000 to .808, .000 (in 16 of the 18 designs) to .968, .000 to
+.794 and .082 to 1.000. With very uneven SEs all four are higher than
+with the TPB layout. \code{pit_reference} found heavy tails in none of 500
+programs.
 }
 }
 

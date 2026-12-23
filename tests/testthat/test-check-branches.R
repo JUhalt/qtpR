@@ -464,6 +464,15 @@ test_that("icc_z warns by the F test, and only for the fits it was tested for", 
   f <- flag(branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"), relation = c("p", "p", "q", "q")))
   expect_identical(f$word, "skipped")
   expect_match(f$message, "^Within each relation, the scored rows come from one source")
+  # Also when the estimates follow their SEs, upward in one relation and
+  # downward in the other
+  se <- seq(.03, .2, length.out = 10)
+  slopes <- branch_data(c(.1 + 2 * se, .6 - 2 * se) + rep(c(.01, -.01), 10), source_id = rep(c("A", "B"), each = 10),
+                        relation = rep(c("p", "q"), each = 10))
+  slopes$se <- rep(se, 2)
+  f <- flag(slopes)
+  expect_identical(f$word, "skipped")
+  expect_match(f$message, "^Within each relation, the scored rows come from one source")
   # Prequential fits and review fits were not tested
   expect_identical(flag(rbind(d, transform(d, year = year + 20)), tau = "prequential")$word, "past cut-off")
   s <- branch_samples(y, paper_id = rep(LETTERS[1:4], each = 3), year = rep(2001:2003, 4))
@@ -480,7 +489,7 @@ test_that("icc_z counts an observation once when theory versions are stacked", {
   k <- qtp_check(branch_fit(two(branch_data(y))), checks = "dependence", B = 0)
   f <- branch_flags(k, "icc_z")
   expect_false(f$word %in% c("warning", "past cut-off"))
-  expect_match(f$message, "^Each source has one observation, so the F test of sources could not be computed")
+  expect_match(f$message, "^The F test of sources could not be computed: each source has one observation\\.")
   expect_match(check_advice_for("icc_z", k), "does not show, or could not test, that rows of one source are correlated")
   # Several rows per source: the test is the one without the second version
   set.seed(8)
@@ -509,7 +518,7 @@ test_that("icc_z counts a sample once when it is scored for several reviews", {
                                             checks = "dependence", B = 0), "icc_z")
   f <- icc(s)
   expect_identical(f$word, "note")
-  expect_match(f$message, "^Each paper has one sample, so the F test of papers could not be computed")
+  expect_match(f$message, "^The F test of papers could not be computed: each paper has one sample\\.")
   # Two samples per paper: the test is that of the samples
   s$paper_id <- rep(paste0("p", 1:10), 2)
   fit <- suppressWarnings(qtp_reviews(s, rv, membership = FALSE))
@@ -529,17 +538,47 @@ test_that("icc_z says when the estimates do not vary", {
 
 test_that("icc_z says when sources cannot be told apart", {
   # Two sources, each with one SE: their difference is one between SEs
-  d <- branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"))
-  d$se <- c(.05, .05, .1, .1)
+  d <- branch_data(c(.1, .12, .11, .5, .52, .51), source_id = rep(c("A", "B"), each = 3))
+  d$se <- rep(c(.05, .1), each = 3)
   f <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
   expect_identical(f$word, "skipped")
   expect_match(f$message, "^Too few sources: their differences cannot be separated")
 })
 
+test_that("icc_z leaves out relations with fewer than five estimates", {
+  # The tau of two estimates makes their standardized difference 1: the F test
+  # of these six rows gives p < .001
+  y <- c(.226, .353, .156, .437, .058, .520)
+  d <- branch_data(y, source_id = rep(c("S1", "S2"), 3), relation = rep(c("a", "b", "c"), each = 2))
+  icc <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
+  rows <- branch_fit(d)$rows
+  expect_lt(chk_source_f(rows$estimate, sqrt(rows$se^2 + rows$tau^2), rows$source_id, rows$relation)[["p"]], .001)
+  f <- icc(d)
+  expect_false(f$word %in% c("warning", "past cut-off"))
+  expect_identical(f$value, NA_real_)
+  expect_match(f$message, "^The F test of sources could not be computed: no relation has 5 or more estimates\\.")
+  # Beside a relation with five or more, they change nothing
+  set.seed(3)
+  big <- branch_data(.3 + stats::rnorm(8, 0, .1), source_id = rep(paste0("S", 1:4), 2), relation = "z")
+  both <- icc(rbind(d, big))
+  expect_equal(both$value, icc(big)$value)
+  expect_match(both$message, "^F test of sources after relations, in the 1 of 4 relations with 5 or more estimates: F\\(3, ")
+  # Too little is left in the large relations
+  alone <- transform(big, source_id = paste0("T", 1:8))
+  expect_match(icc(rbind(d, alone))$message, "each source has one observation in the relations with 5 or more estimates.", fixed = TRUE)
+  expect_match(icc(rbind(d, transform(big, source_id = "S1")))$message,
+               "each relation with 5 or more estimates has the rows of one source.", fixed = TRUE)
+  # The estimates behind tau count, not the scored rows
+  four <- transform(big[1:5, ], source_id = c("F", "S1", "S1", "S2", "S2"), delta = NA, delta_se = NA, anchor_type = "",
+                    anchor_id = "", anchor_year = NA)
+  k <- qtp_check(suppressWarnings(qtp(four, commitment = "earliest")), checks = "dependence", B = 0)
+  expect_match(branch_flags(k, "icc_z")$message, "^F test of sources after relations: F\\(1, 2\\)")
+})
+
 test_that("icc_z does not call rows independent when it warns", {
   # Two sources in each relation, no source in two: the design effect is 1
-  y <- c(.10, .12, .50, .52, .10, .12, .50, .52) + rep(c(0, .01), 4)
-  d <- branch_data(y, source_id = rep(c("A", "B", "C", "D"), each = 2), relation = rep(c("p", "q"), each = 4))
+  y <- rep(c(.10, .12, .11, .50, .52, .51), 2) + rep(c(0, .01), 6)
+  d <- branch_data(y, source_id = rep(c("A", "B", "C", "D"), each = 3), relation = rep(c("p", "q"), each = 6))
   z <- qtp_check(branch_fit(d), checks = "dependence", B = 0)
   f <- branch_flags(z, "icc_z")
   expect_identical(f$word, "warning")
