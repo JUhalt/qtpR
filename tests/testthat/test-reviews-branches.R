@@ -921,7 +921,7 @@ test_that("a small skill is not printed as zero", {
                    c("0.021", "-1.000", "0.000", "0.0004", "-4e-05"))
   expect_identical(decimals(numeric(0), 3), character(0))
   # The interval cannot read "0.000 to 0.001 excludes zero".
-  line <- data.frame(accuracy_n = 50L, mean_absolute_error = .1, coverage_95 = .95, skill_n = 50L,
+  line <- data.frame(accuracy_n = 50L, mean_absolute_error = .1, mean_crps = .07, coverage_95 = .95, skill_n = 50L,
                      skill_sources = 30L, skill_crps = .0006, skill_crps_se = .0002, skill_log = .01,
                      skill_log_se = .01)
   text <- plain_words(line, c(forecasts = "checkpoints", row = "sample", rows = "Later samples",

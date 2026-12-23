@@ -302,6 +302,8 @@
 #' message names it: a note when it moves the mean more than every other
 #' unit. When this holds for all units, as for the sources of a program with
 #' two sources, the check is skipped unless the sign flips past the cut-off.
+#' When the values left without a unit are all equal, their SE is 0 and a shift
+#' is past the cut-off (`top_shift_se` is infinite); the message says so.
 #' `skill_log_tails` notes a log-score skill whose mean and median differ in
 #' sign or by more than one SE.
 #'
@@ -1062,7 +1064,7 @@ check_frame_fit <- function(fit, opt) {
     own <- d$relation == key$relation & d$delta %in% key$delta & d$anchor_id %in% key$anchor_id
     same <- if (is.na(key$anchor_id)) rep(d$same_source[own][1L], nrow(d)) else
       d$source_id %in% split_ids(key$anchor_id)[[1L]]
-    before <- d$year < (if ("anchor_year" %in% names(d)) d$anchor_year[own][1L] else NA_real_)
+    before <- d$year < (if ("anchor_year" %in% names(key)) key$anchor_year else NA_real_)
     cand <- d$relation == key$relation & !is.na(d$estimate) & !is.na(d$se) & same %in% FALSE &
       !(before %in% TRUE)
     k <- paste(d$relation, d$source_id, d$year, d$estimate, d$se, sep = "\r")
@@ -1085,10 +1087,13 @@ check_frame_fit <- function(fit, opt) {
 }
 
 check_founder_keys_fit <- function(d, s, later) {
-  keys <- unique(s[c("relation", "delta", "anchor_id", "anchor_type")])
+  # Rows of one value that state another uncertainty or year were scored with
+  # another commitment, so each of these is compared
+  parts <- intersect(c("relation", "delta", "delta_se", "anchor_id", "anchor_type", "anchor_year"), names(s))
+  keys <- unique(s[parts])
   lapply(seq_len(nrow(keys)), function(i) {
     k <- keys[i, , drop = FALSE]
-    rows <- s$relation == k$relation & s$delta == k$delta & s$anchor_id %in% k$anchor_id
+    rows <- Reduce(`&`, lapply(parts, function(p) s[[p]] %in% k[[p]]))
     e <- d[later(k), , drop = FALSE]
     list(relation = k$relation, anchor = k$anchor_id, anchor_type = k$anchor_type, delta = k$delta,
          delta_se = s$delta_se[rows][1L], anchor_tau_share = s$anchor_tau_share[rows][1L],
@@ -2078,6 +2083,7 @@ check_founder_table <- function(keys, aux) {
     dse <- if (is.na(k$delta_se)) 0 else k$delta_se
     dev <- k$delta - rm[["mu"]]
     data.frame(relation = k$label, anchor = k$anchor, anchor_type = k$anchor_type, delta = k$delta,
+               delta_se = as.numeric(k$delta_se %||% NA),
                k_later = length(y), later_mean = rm[["mu"]], tau_later = t, dev = dev,
                dev_tau = if (t > 0) dev / t else NA_real_,
                dev_z = dev / sqrt(t^2 + rm[["var"]] + dse^2), stringsAsFactors = FALSE)
@@ -2163,15 +2169,21 @@ check_influence_tables <- function(s, units) {
         next
       }
       inf$shift <- inf$mean_without - m
+      # Without the unit all values can be equal. Their SE is then 0 up to
+      # rounding error, and a shift is larger than any number of SEs (Inf).
+      tiny <- floating_error * max(abs(x))
+      for (column in c("shift", "mean_without", "se_without"))
+        inf[[column]][abs(inf[[column]]) <= tiny] <- 0
       # A mean that does not move has a shift of 0, also when its SE is 0
       inf$shift_se <- ifelse(inf$shift == 0 & !is.na(inf$se_without), 0, inf$shift / inf$se_without)
-      inf$t_without <- inf$mean_without / inf$se_without
+      inf$t_without <- ifelse(inf$mean_without == 0 & inf$se_without == 0, NA_real_,
+                              inf$mean_without / inf$se_without)
       # A mean that goes to 0, up to rounding error, does not change its sign
       flip <- sign(inf$mean_without) == -sign(m) & m != 0 &
         abs(inf$mean_without) > floating_error * max(abs(x))
       # Without the unit, rows of one cluster have no SE: |m/se| decides alone
       inf$flip_strength <- ifelse(flip, pmax(abs(m / se), abs(inf$t_without), na.rm = TRUE), 0)
-      j <- if (all(is.na(inf$shift_se))) which.max(abs(inf$shift)) else which.max(abs(inf$shift_se))
+      j <- order(abs(inf$shift_se), abs(inf$shift), decreasing = TRUE)[1L]
       flips <- inf$unit[flip %in% TRUE]
       res[[length(res) + 1L]] <- data.frame(
         score = sc, unit_type = u, n = length(x), mean = m, se_cr2 = se, median = stats::median(x),
@@ -2233,7 +2245,7 @@ check_hq_tables <- function(cf, aux) {
     corroborate_but_z_gt_1.96 = sum(witte == "corroborate" & abs(s$z) > 1.96),
     tq_signed = sum(x), top5_share = top5(x),
     top5_abs_share = top5(abs(x)),
-    n_eff_tq = sum(abs(x))^2 / sum(x^2), hq_unscaled_total = sum(hu),
+    n_eff_tq = if (any(x != 0)) sum(abs(x))^2 / sum(x^2) else NA_real_, hq_unscaled_total = sum(hu),
     hq_unscaled_top5_share = top5(hu), hq_unscaled_top5_abs_share = top5(abs(hu)),
     bf_misleading = sum(s$bf_misleading %in% TRUE), bf_tau_misleading = sum(mis_t),
     median_log_bf = na_med(s$log_bf), median_log_bf_tau = na_med(bft), check.names = FALSE)
@@ -2440,7 +2452,7 @@ check_run <- function(cf, opt) {
     stacked <- copies - dups
     stacked_note <- if (stacked > 0) sprintf(" %d further row(s) repeat an observation under another theory version (stacked versions), as intended; each version scores its own copy.", stacked) else ""
     flag(A, "within_relation_duplicates", "program", NA, "rows", dups, "0", if (dups > 0) "note" else "ok",
-         paste0(if (dups > 0) sprintf("%d row(s) repeat another row of their relation exactly (same %s, year, estimate and SE). Tau and the reference count them once, but every copy is scored.",
+         paste0(if (dups > 0) sprintf("%d row(s) repeat another row of their relation exactly (same %s, year, estimate and SE). Tau, the reference and commitment = 'earliest' count them once, but every copy is scored.",
                                       dups, w$cluster) else if (stacked > 0) "No row repeats another row of its relation and theory version exactly." else "No row repeats another row of its relation exactly.",
                 stacked_note))
   }
@@ -2462,9 +2474,9 @@ check_run <- function(cf, opt) {
       for (i in seq_len(nrow(o)))
         flag(A, "tau_dl_outside_ci", "relation", o$relation[i], tm, o[[tm]][i],
              sprintf("inside the Q-profile %s%% CI", lvl), "warning",
-             sprintf("%s: %s tau %.3f lies outside the Q-profile %s%% CI [%.3f, %.3f] (PM %.3f, REML %.3f).",
-                     o$relation[i], method, o[[tm]][i], lvl, o$tau_lo[i], o$tau_hi[i], o$tau_PM[i],
-                     o$tau_REML[i]))
+             sprintf("%s: %s tau %s lies outside the Q-profile %s%% CI [%s, %s] (PM %s, REML %s).",
+                     o$relation[i], method, decimals(o[[tm]][i], 3), lvl, decimals(o$tau_lo[i], 3),
+                     decimals(o$tau_hi[i], 3), decimals(o$tau_PM[i], 3), decimals(o$tau_REML[i], 3)))
       if (!nrow(o))
         flag(A, "tau_dl_outside_ci", "program", NA, "relations", 0, "0", "ok",
              sprintf("The %s tau of every relation lies inside its Q-profile %s%% CI.", method, lvl))
@@ -2553,7 +2565,8 @@ check_run <- function(cf, opt) {
              "note",
              sprintf("With %s: 95%% coverage %.3f (fit %.3f), mean z^2 %.2f (%.2f), skill_crps %s (%s), skill_log %s (%s). Descriptive: no threshold for a change is warranted (see ?qtp_check).",
                      lab, x$coverage_95, base$coverage_95, x$mean_z2, base$mean_z2,
-                     chk_f(x$skill_crps, 4), chk_f(base$skill_crps, 4), chk_f(x$skill_log),
+                     decimals(drop_rounding(x$skill_crps, mean(s$se)), 4),
+                     decimals(drop_rounding(base$skill_crps, mean(s$se)), 4), chk_f(x$skill_log),
                      chk_f(base$skill_log)))
       }
     }
@@ -2917,6 +2930,8 @@ check_run <- function(cf, opt) {
       skip(A, "founder_deviation", "No commitment has 3 or more later estimates to compare it with.")
     } else {
       theory <- fd$anchor_type %in% "theory_derived"
+      # Commitments of one relation, source and value that differ in their uncertainty
+      twin <- duplicated(fd[c("relation", "anchor", "delta")]) | duplicated(fd[c("relation", "anchor", "delta")], fromLast = TRUE)
       later <- if (cf$class == "qtp_fit") "later estimates" else "scored samples"
       for (i in seq_len(nrow(fd))) {
         a <- abs(fd$dev_z[i])
@@ -2924,11 +2939,12 @@ check_run <- function(cf, opt) {
         flag(A, "founder_deviation", scope, fd$relation[i], "dev_z", fd$dev_z[i],
              sprintf("|dev_z| <= %s", th$dev_warning),
              if (theory[i]) "note" else "warning",
-             sprintf("%s: the commitment (%.3f, from %s) lies %.1f predictive SDs %s the random-effects mean of the %d %s (%.3f; %s).%s",
-                     fd$relation[i], fd$delta[i],
+             sprintf("%s: the commitment (%s, %sfrom %s) lies %.1f predictive SDs %s the random-effects mean of the %d %s (%s; %s).%s",
+                     fd$relation[i], decimals(fd$delta[i], 3),
+                     if (twin[i]) sprintf("delta_se %s, ", if (is.na(fd$delta_se[i])) "blank" else decimals(fd$delta_se[i], 3)) else "",
                      if (!is.na(fd$anchor[i])) fd$anchor[i] else if (theory[i]) "theory" else "an unnamed source",
                      a, if (fd$dev[i] > 0) "above" else "below",
-                     fd$k_later[i], later, fd$later_mean[i],
+                     fd$k_later[i], later, decimals(fd$later_mean[i], 3),
                      if (is.na(fd$dev_tau[i])) "their tau is 0" else sprintf("%.1f tau units", fd$dev_tau[i]),
                      if (theory[i]) " For a theory-derived value this is a finding, not a violation." else
                        sprintf(" An empirical founder this far out is not exchangeable with later estimates (different scale, population or era%s).",
@@ -2954,8 +2970,8 @@ check_run <- function(cf, opt) {
         flag(A, "trend", "relation", t10$relation[i], "trend_per_decade", t10$trend_per_decade[i],
              sprintf("p >= %s (warning below %s/%d)", th$trend_p, th$trend_p, R),
              if (t10$trend_p[i] < th$trend_p / R) "warning" else "note",
-             sprintf("%s: estimates drift %+.3f per decade (random-effects weighted, p = %s, k = %d); both forecasters assume a stable target.",
-                     t10$relation[i], t10$trend_per_decade[i], chk_pf(t10$trend_p[i]), t10$k[i]))
+             sprintf("%s: estimates drift %s%s per decade (random-effects weighted, p = %s, k = %d); both forecasters assume a stable target.",
+                     t10$relation[i], if (t10$trend_per_decade[i] >= 0) "+" else "", decimals(t10$trend_per_decade[i], 3), chk_pf(t10$trend_p[i]), t10$k[i]))
       if (!length(hit))
         flag(A, "trend", "program", NA, "relations", 0, sprintf("p >= %s", th$trend_p), "ok",
              sprintf("No relation with %d or more estimates drifts over time (p >= %s).",
@@ -3075,19 +3091,26 @@ check_run <- function(cf, opt) {
                                  sc, u, only, x$mean, range, flips))
           next
         }
+        # Values in the units of the estimates can be very small
+        v <- if (sc == "skill_crps") function(x) decimals(x, 4) else function(x) chk_f(x, 4)
+        without <- ut$mean_without[match(x$top_unit, ut$unit)]
+        range <- sprintf("range over %ss %s to %s", u, v(x$min_without), v(x$max_without))
+        moves <- if (is.infinite(x$top_shift_se))
+          sprintf("%s: dropping one %s moves the mean (%s, SE %s) most for %s: the values left are all equal (%s), so no SE measures the shift (%s)",
+                  sc, u, v(x$mean), v(x$se_cr2), x$top_unit, v(without), range) else
+          sprintf("%s: dropping one %s moves the mean (%s, SE %s) by at most %.2f SE (%s: mean without it %s, SE %s; %s)",
+                  sc, u, v(x$mean), v(x$se_cr2), abs(x$top_shift_se), x$top_unit, v(without),
+                  v(x$top_se_without), range)
         sev <- if (big || strong_flip) "warning" else "ok"
         if (u == cf$group_unit && sev != "ok") sev <- "note"
         # A pass needs the largest shift to have been judged
         if (sev == "ok" && any(no_se) && max(abs(ut$shift[no_se])) > max(abs(ut$shift[!no_se]))) sev <- "note"
         flag(A, chk, u, x$top_unit, paste0("shift_se_", sc), x$top_shift_se,
              sprintf("|shift| <= %s SE(without), no sign flip", th$infl_se), sev,
-             sprintf("%s: dropping one %s moves the mean (%.4f, SE %.4f) by at most %.2f SE (%s: mean without it %.4f, SE %.4f; range over %ss %.4f to %.4f)%s%s.",
-                     sc, u, x$mean, x$se_cr2, abs(x$top_shift_se), x$top_unit, x$mean + x$top_shift,
-                     x$top_se_without, u, x$min_without, x$max_without, flips,
-                     if (any(no_se))
-                       sprintf("; not judged in SE units, because the rows left come from one %s: %s", w$cluster,
-                               chk_list(sprintf("%s (mean without it %.4f)", ut$unit[no_se],
-                                                ut$mean_without[no_se]))) else ""))
+             paste0(moves, flips, if (any(no_se))
+               sprintf("; not judged in SE units, because the rows left come from one %s: %s", w$cluster,
+                       chk_list(sprintf("%s (mean without it %s)", ut$unit[no_se], v(ut$mean_without[no_se])))),
+               "."))
       }
     }
     sl <- if (is.null(inf$summary)) NULL else inf$summary[inf$summary$score == "skill_log", , drop = FALSE]

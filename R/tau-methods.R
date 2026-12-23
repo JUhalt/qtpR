@@ -44,12 +44,23 @@ tau_reml <- function(y, v) {
   if (ll(0) >= opt$objective) 0 else opt$maximum
 }
 
-tau_dl2 <- function(y, v) {
+# Cochran's Q and the denominator of the DerSimonian-Laird estimate, W - sum(w^2) / W.
+# One estimate far more precise than the others makes both a small difference of
+# large terms. So the estimates are taken from the most precise one, and the
+# denominator is a sum of w_i (W - w_i) / W, with W - w_i free of cancellation.
+dl_parts <- function(y, v) {
   w <- 1 / v
   W <- sum(w)
-  mu <- sum(w * y) / W
-  Q <- sum(w * (y - mu)^2)
-  max(0, (Q - (length(y) - 1)) / (W - sum(w^2) / W))
+  j <- which.max(w)
+  others <- W - w
+  others[j] <- sum(w[-j])
+  y <- y - y[j]
+  c(Q = sum(w * (y - sum(w * y) / W)^2), denominator = sum(w * (others / W)))
+}
+
+tau_dl2 <- function(y, v) {
+  x <- dl_parts(y, v)
+  max(0, (x[["Q"]] - (length(y) - 1)) / x[["denominator"]])
 }
 
 # Usable pairs of estimates and sampling variances.

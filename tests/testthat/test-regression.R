@@ -12,6 +12,7 @@ snapshot_path <- test_path("fixtures", "tpb-snapshot.rds")
 # values and attributes are compared as the plain data frame the snapshot holds.
 plain_trajectory <- function(x) {
   expect_identical(class(x), c("qtp_trajectory", "data.frame"))
+  attr(x, "size") <- NULL                   # new in 1.0.0; only print() uses it
   class(x) <- "data.frame"
   x
 }

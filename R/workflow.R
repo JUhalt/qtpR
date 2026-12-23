@@ -82,7 +82,8 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
   # se_metric is not a misspelled metric. Optional columns outside the template
   # are known, but only under their own name, apart from case, spaces, dots and
   # underscores: one letter off would catch ordinary columns such as "checked".
-  optional <- if (type != "membership") c("se_metric", "original_metric", "se_checked")
+  optional <- switch(type, effects = c("se_metric", "original_metric", "se_checked"),
+                     samples = , reviews = "se_metric")
   letters_of <- function(x) gsub(".", "", normalized_id(x), fixed = TRUE)
   near_miss_columns(names(d), union(names(qtp_template(type = type)),
                                     optional[letters_of(optional) %in% letters_of(names(d))]))
@@ -313,6 +314,12 @@ blank_metric_issue <- function(metric, relation, ids, what, others = data.frame(
 
 # Numbers as text, each with the digits it needs.
 format_each <- function(x) vapply(x, format, "", digits = 4L)
+
+# Two different numbers as text, with enough digits to tell them apart.
+format_apart <- function(a, b) {
+  for (digits in 4:15) if (format(a, digits = digits) != format(b, digits = digits)) break
+  c(format(a, digits = digits), format(b, digits = digits))
+}
 
 name_values <- function(rows, ids, values, label) {
   text <- paste0(ids[rows], ": ", values[rows])

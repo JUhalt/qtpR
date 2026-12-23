@@ -177,7 +177,9 @@ stops. A blank \code{metric} is read as that of the relation's other rows, and a
 issue names these rows, because a review on another scale would be scored
 as it stands. State \code{metric} for every sample and every review. An optional
 column \code{se_metric}, in the samples or the reviews, names the scale of the
-SE; the fit stops when it differs from \code{metric}.
+SE; the fit stops when it differs from \code{metric}. A table made by
+\code{\link[=qtp_samples]{qtp_samples()}} does not keep \code{se_metric}, so state \code{metric} for the samples
+as well.
 
 What to enter for common kinds of review:\tabular{lllll}{
    What the review reports \tab \code{estimate} \tab \code{se} \tab \code{tau} \tab \code{model} \cr

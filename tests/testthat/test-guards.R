@@ -205,6 +205,8 @@ test_that("qtp() names blank metrics and several commitments of one relation", {
   expect_length(found(versions, "several commitments"), 0)
   versions$delta[1] <- .03
   expect_match(found(versions, "several commitments"), "'trust, version A' \\(2 values, 0.03 to 0.3\\)", fixed = FALSE)
+  # Two values that agree in four digits are shown with the digits that differ.
+  expect_match(found(transform(d, delta = c(.3095, rep(atanh(.3), 5))), "several commitments"), "\\(2 values, 0.3095 to 0.30952\\)")
   expect_length(grep("several commitments", suppressWarnings(qtp(filled, commitment = "earliest"))$issues), 0)
 })
 
@@ -215,6 +217,12 @@ test_that("a tau that cannot belong to the SE of its review is named", {
   expect_length(found(reviews), 0)
   expect_match(found(transform(reviews, tau = c(62, .1))),
                "^1 review\\(s\\) state a tau .*: 'R1' \\(tau 62 with k = 60 gives an SE of at least 8.0, not 0.04\\)$")
+  # A blank k is the number of members in the data, so the k can be at fault.
+  samples$pooled_in <- c(rep("R1", 4), NA)
+  found <- function(r) grep("not I^2", suppressWarnings(qtp_reviews(samples, r))$issues, value = TRUE, fixed = TRUE)
+  blank <- transform(reviews[1, ], k = NA, se = .02, tau = .12, year = 2004)
+  expect_match(found(blank), "'R1' \\(tau 0.12 with the 4 member\\(s\\) in the data gives .*, not 0.02; k is blank, so fill it in first\\)$")
+  expect_length(found(transform(blank, k = 60)), 0)
   # A common-effect review has no tau in its SE, and a blank SE or tau is no conflict.
   expect_length(found(transform(reviews, tau = c(62, .1), model = "fixed")), 0)
   expect_length(found(transform(reviews, tau = c(62, NA), se = c(NA, .03))), 0)
@@ -224,7 +232,7 @@ test_that("a sample row entered twice is named", {
   d <- data.frame(sample_id = c("a", "a", "b"), relation = "r", year = 2001, estimate = c(.2, .3, .3), se = .1)
   same <- function(x) grep("entered twice", attr(suppressWarnings(qtp_samples(x)), "issues"), value = TRUE)
   expect_length(same(d), 0)
-  expect_match(same(d[c(1, 2, 3, 2), ]), "^1 of these sample.*: 'a' \\(r; rows 1, 2, 4\\)$")
+  expect_match(same(d[c(1, 2, 3, 2), ]), "^1 of these sample.*: 'a' \\(r; rows 2, 4\\)$")
   expect_length(same(cbind(d[c(1, 2, 3, 2), ], measure = 1:4)), 0)
 })
 
@@ -272,6 +280,119 @@ test_that("printed scores in small units are not zeros, and rounding error is", 
     expect_false(zeros(qtp_report(fit)$report[7]))
   }
   expect_identical(decimals(drop_rounding(c(1e-18, 2e-5), .1), 3), c("0.000", "2e-05"))
+  # The scores of a trajectory have the unit of the estimates, or its square.
+  tiny <- transform(d, estimate = 1e-9 * estimate, se = 1e-9 * se, delta = 1e-9 * delta, delta_se = 1e-9 * delta_se)
+  fit <- suppressWarnings(qtp(tiny, commitment = "provided"))
+  for (score in c("crps", "signed_scaled", "skill_log")) {
+    x <- qtp_trajectory(fit, score)
+    out <- utils::read.table(text = capture.output(print(x, width = 200)))
+    expect_equal(out$total, x$total, tolerance = 1e-4)
+    expect_identical(out$total != 0, x$total != 0)
+  }
+  one <- qtp_trajectory(fit, "crps")
+  one$total[1] <- 1e-25
+  expect_match(capture.output(print(one))[2], " 0\\.0+(e[+]00)? ")
+  # A result without the attribute prints as before.
+  attr(one, "size") <- NULL
+  expect_output(print(one), "2001")
+  # The checks write their values with the digits they need.
+  drift <- transform(d, estimate = 1e-5 * (.2 + .02 * (0:11) + c(0, .01, -.01)), se = 1e-6, delta = 1e-6, delta_se = 0)
+  messages <- suppressWarnings(qtp_check(qtp(drift, commitment = "provided")))$flags$message
+  expect_match(messages[grepl("estimates drift", messages)], "drift \\+2e-06 per decade")
+  expect_false(any(grepl("(CRPS|crps|commitment|tau) [(-]*0\\.0+[ ,)]", messages[grepl("influence|dropping|lies", messages)])))
+  # Rounding error of the average error is shown as 0.
+  d <- transform(d, estimate = .3 + c(0, 1, -1) * 1e-17, delta = .1 + .2, delta_se = 0)
+  expect_match(paste(capture.output(print(summary(suppressWarnings(qtp(d, commitment = "provided"))))), collapse = " "),
+               "differed from\\s+the\\s+commitments\\s+by 0\\.000")
+})
+
+test_that("one estimate that is far more precise than the others does not break tau", {
+  y <- c(.1, .5, .3)
+  tau <- function(tiny) unname(qtp_tau(y, c(.05, .05, tiny)))
+  # In the limit the precise value is the mean: tau^2 = (sum of w (y - y3)^2 - 2) / (2 x sum of the other w).
+  limit <- sqrt((2 * (.2 / .05)^2 - 2) / (4 / .05^2))
+  expect_equal(vapply(10^-c(6, 8, 9, 10, 20, 40), tau, 0), rep(limit, 6), tolerance = 1e-8)
+  expect_equal(within_paper_tau2(rep(y, 2), rep(c(.05, .05, 1e-20), 2), rep(1:2, each = 3)), list(tau2 = limit^2, papers = 2L))
+  samples <- data.frame(sample_id = paste0("s", 1:3), relation = "r", year = 2001:2003, estimate = y, se = c(.05, .05, 1e-10))
+  reviews <- data.frame(review_id = "R", relation = "r", year = 2001, estimate = .3, se = .05)
+  expect_equal(suppressWarnings(qtp_reviews(samples, reviews, membership = FALSE))$tau_gen[["r"]], limit)
+})
+
+test_that("a paper correlation that is only rounding error is 0", {
+  for (u in c(1, 3, 1 / 3, 100, 7)) {
+    y <- u * c(.21, .43, .3, .17, .38, .55)
+    s <- data.frame(relation = "r", usable = TRUE, estimate = y, se = u * .05, paper_id = "p")
+    expect_identical(paper_correlation(s, c(r = unname(qtp_tau(y, u * .05))), "estimate")$value, c(r = 0))
+  }
+})
+
+test_that("influence without an SE is described and does not depend on the unit", {
+  # Every z is 1.2, so no value is influential; the last row of skill breaks the tie.
+  even <- function(u) {
+    delta <- c(.1, .2, .3, .15, .25, .35)
+    d <- data.frame(source_id = paste0("s", 1:6), relation = paste0("r", 1:6), year = 2001, estimate = u * (delta + .06),
+                    se = u * .05, delta = u * delta, delta_se = 0, anchor_type = "theory_derived")
+    x <- suppressWarnings(qtp_check(qtp(d, commitment = "provided", tau = 0), checks = "influence"))
+    x$flags[x$flags$statistic %in% "shift_se_z", ]
+  }
+  expect_identical(even(1)[c("value", "severity")], even(10)[c("value", "severity")])
+  s <- data.frame(.cluster = letters[1:4], .unit = letters[1:4], .skill = TRUE, skill_crps = c(0, 0, 0, -.03),
+                  skill_log = c(0, 0, 1e-17, .2), z = c(1, 1, 1, 1))
+  x <- check_influence_tables(s, list(row = ".unit"))
+  expect_identical(x$summary$top_unit, c("d", "d", "a"))
+  expect_identical(x$summary$top_shift_se, c(Inf, -Inf, 0))
+  expect_identical(x$units$t_without[4], NA_real_)
+  # Two units without which the values left are equal: the larger shift is named.
+  s$skill_crps <- c(0, 0, 0, 0)
+  s <- s[c(1, 2, 4), ]
+  s$z <- c(1, 1, 2)
+  expect_identical(check_influence_tables(s, list(row = ".unit"))$summary$top_unit[3], "d")
+  # In a fit: the first later year has skill 0, because the reference is the founding estimate.
+  d <- data.frame(source_id = paste0("s", 1:5), relation = "r", year = c(2000, 2001, 2001, 2001, 2002),
+                  estimate = c(.3, .25, .4, .35, .1), se = .05)
+  f <- suppressWarnings(qtp_check(qtp(d, commitment = "earliest"), checks = "influence"))$flags
+  text <- f$message[f$statistic %in% "shift_se_skill_crps" & f$scope == "row"]
+  expect_match(text, "most for .*: the values left are all equal \\(0\\.0000\\), so no SE measures the shift \\(range")
+  expect_false(any(grepl("Inf|e[+]1", f$message)))
+})
+
+test_that("commitments that differ only in their uncertainty or year are each compared", {
+  d <- data.frame(source_id = paste0("s", 1:5), relation = "r", year = 2001:2005, estimate = c(.10, .12, .08, .11, .09), se = .03,
+                  delta = .3, anchor_type = "theory_derived")
+  d <- rbind(transform(d, theory_version = "v1", delta_se = .15), transform(d, theory_version = "v2", delta_se = 0))
+  check <- function(d) {
+    x <- suppressWarnings(qtp_check(qtp(d, commitment = "provided"), checks = "comparability"))
+    list(table = x$founder[order(x$founder$delta_se), c("delta_se", "dev_z")], text = x$flags$message[x$flags$check == "founder_deviation"])
+  }
+  a <- check(d)
+  b <- check(d[nrow(d):1, ])
+  expect_equal(a$table, b$table, ignore_attr = TRUE)
+  expect_identical(a$table$delta_se, c(0, .15))
+  expect_identical(a$text, b$text)
+  expect_match(a$text, "the commitment (0.300, delta_se 0.000, from theory)", fixed = TRUE)
+  d$delta_se[d$theory_version == "v1"] <- NA
+  expect_match(check(d)$text[1], "the commitment (0.300, delta_se ", fixed = TRUE)
+})
+
+test_that("the advice on a missing column fits the way the samples were given", {
+  samples <- data.frame(sample_id = paste0("s", 1:5), relation = "r", year = 2001:2005, estimate = c(.2, .3, .25, .35, .28),
+                        se = .08, design = c("a", "b", "a", "b", "a"))
+  reviews <- data.frame(review_id = "R1", relation = "r", year = 2002, estimate = .28, se = .04, k = 4, tau = .05)
+  advice <- function(s) tryCatch(qtp_aggregate(suppressWarnings(qtp_reviews(s, reviews, membership = FALSE)), "design"), error = conditionMessage)
+  expect_match(advice(samples), "when fitting: qtp_reviews(..., moderators = \"design\")", fixed = TRUE)
+  expect_match(advice(qtp_samples(samples)), "making the samples table: qtp_samples(..., moderators = \"design\")", fixed = TRUE)
+  expect_s3_class(qtp_aggregate(suppressWarnings(qtp_reviews(qtp_samples(samples, moderators = "design"), reviews, membership = FALSE)), "design"),
+                  "data.frame")
+})
+
+test_that("only columns that a sheet can use are suggested", {
+  file <- tempfile(fileext = ".csv")
+  utils::write.csv(data.frame(sample_id = "s", relation = "r", year = 2001, estimate = .2, se = .1, `Original Metric` = "d",
+                              `SE checked` = "yes", check.names = FALSE), file, row.names = FALSE)
+  expect_no_warning(qtp_read(file, type = "samples"))
+  utils::write.csv(data.frame(sample_id = "s", relation = "r", year = 2001, estimate = .2, se = .1, `SE Metric` = "r",
+                              check.names = FALSE), file, row.names = FALSE)
+  expect_warning(qtp_read(file, type = "samples"), "se_metric")
 })
 
 test_that("the summary says when its program line mixes reviews and theory values", {

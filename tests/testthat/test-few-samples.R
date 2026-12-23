@@ -95,7 +95,7 @@ test_that("an estimated tau widens the null of every test, a supplied one does n
   expect_equal(unlist(a$settings[c("tau_lo", "tau_hi")], use.names = FALSE), sqrt(progress_tau2(fit$linear$r, c(.025, .975))))
   expect_identical(b$settings$tau_lo, c(r = NA_real_))
   expect_output(print(a), paste0("tau r = 0\\.[0-9]+ \\(from 6 samples, 95% interval [0-9.]+ to [0-9.]+\\)\n  The stable-effect ",
-                                 "and change tests allow for the uncertainty of an estimated tau, so the p under 4 does not"))
+                                 "and change tests allow for the uncertainty of an estimated tau, so the p under 4 can differ from"))
   expect_output(print(b), "tau r = 0\\.[0-9]+ \\(supplied\\)\\n\\n")
 })
 

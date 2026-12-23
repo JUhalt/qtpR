@@ -48,8 +48,9 @@ leaves the relation without a commitment. Several estimates from one
 source are always pooled. The pool treats its estimates as independent.
 Several estimates from the same participants make \code{delta_se} and
 \code{anchor_tau_share} too small, so enter one combined estimate instead (see
-\code{\link[=qtp_samples]{qtp_samples()}}). An exact copy of a row counts once. The earliest
-estimate in the data is not
+\code{\link[=qtp_samples]{qtp_samples()}}). Rows of one source with the same year, estimate and SE
+count once, also when other columns differ. If they are independent samples,
+enter one combined estimate. The earliest estimate in the data is not
 necessarily the earliest in the literature, and it is an empirical
 benchmark rather than a theoretical prediction.
 

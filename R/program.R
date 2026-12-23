@@ -178,8 +178,9 @@ normalized_id <- function(x)
 #' source are always pooled. The pool treats its estimates as independent.
 #' Several estimates from the same participants make `delta_se` and
 #' `anchor_tau_share` too small, so enter one combined estimate instead (see
-#' [qtp_samples()]). An exact copy of a row counts once. The earliest
-#' estimate in the data is not
+#' [qtp_samples()]). Rows of one source with the same year, estimate and SE
+#' count once, also when other columns differ. If they are independent samples,
+#' enter one combined estimate. The earliest estimate in the data is not
 #' necessarily the earliest in the literature, and it is an empirical
 #' benchmark rather than a theoretical prediction.
 #'
@@ -924,8 +925,8 @@ fit_issues <- function(fit, mapped = character()) {
                 length(several), " relation(s) have several commitments; check for a typing error or a ",
                 "column that the spreadsheet filled down, or, if they are versions of a theory, name them ",
                 "in a column theory_version: ",
-                list_items(sprintf("'%s' (%d values, %s to %s)", names(several), lengths(several),
-                                   format_each(vapply(several, min, 0)), format_each(vapply(several, max, 0))))))
+                list_items(sprintf("'%s' (%d values, %s)", names(several), lengths(several),
+                                   vapply(several, function(v) paste(format_apart(min(v), max(v)), collapse = " to "), "")))))
   tied <- sum(diag$founder_status == "tied")
   add(tied > 0L, paste0(tied, " relation(s) have tied earliest estimates and no commitment ",
                         "(use ties = 'pool' or supply commitments)"))
@@ -1059,9 +1060,13 @@ qtp_aggregate <- function(fit, by = "program") {
   out
 }
 
-# How to use a column of the samples sheet that a review fit does not hold.
+# How to use a column of the samples sheet that a review fit does not hold. A fit
+# of a qtp_samples() table has no sheet, and the table holds only the moderators
+# named when it was made.
 moderator_hint <- function(fit, by) if (inherits(fit, "qtp_review_fit"))
-  paste0(". To use a column of the samples sheet, name it when fitting: qtp_reviews(..., moderators = \"", by, "\")")
+  paste0(". To use a column of the samples sheet, name it when ",
+         if (is.null(fit$sheet)) "making the samples table: qtp_samples(" else "fitting: qtp_reviews(",
+         "..., moderators = \"", by, "\")")
 
 check_fit <- function(fit) {
   if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp() or qtp_reviews()", call. = FALSE)
@@ -1166,6 +1171,11 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
   }))
   out$cumulative <- accumulate(out$total, out$unscored > 0, missing)
   attr(out, "score") <- score
+  # The size of the scores: log scores have no unit, the CRPS and errors have that
+  # of the estimates, and the variance-scaled indices its square
+  crps <- mean(d$crps[d$included], na.rm = TRUE)
+  attr(out, "size") <- if (score %in% c("skill_crps", "crps", "absolute_error")) crps else
+    if (score %in% c("signed_scaled", "positive_scaled", "bf_scaled")) crps^2 else 1
   class(out) <- c("qtp_trajectory", "data.frame")
   out
 }
@@ -1173,11 +1183,13 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
 #' @export
 print.qtp_trajectory <- function(x, ...) {
   shown <- x
+  size <- attr(x, "size") %||% 1
+  if (!is.finite(size)) size <- 1
   for (col in intersect(c("total", "mean_score", "cumulative"), names(shown))) {
     v <- shown[[col]]
     if (!is.numeric(v) || !any(is.finite(v))) next
-    # Rounding error only: below 1e-10 of the column's finite scale (at least 1).
-    tol <- 1e-10 * max(1, max(abs(v[is.finite(v)])))
+    # Rounding error only: below 1e-10 of the size of the scores or of the column.
+    tol <- 1e-10 * max(size, max(abs(v[is.finite(v)])))
     v[is.finite(v) & abs(v) < tol] <- 0
     shown[[col]] <- v
   }

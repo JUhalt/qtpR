@@ -234,7 +234,12 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
 
   composite <- out$effects > 1L
   # A row pasted twice counts as two effects of the sample
-  copied <- if (any(composite)) unique(g[usable][duplicated(data[o, , drop = FALSE][usable, , drop = FALSE])])
+  copied <- list()
+  if (any(composite)) {
+    effect_rows <- data[o, , drop = FALSE][usable, , drop = FALSE]
+    same <- duplicated(effect_rows) | duplicated(effect_rows, fromLast = TRUE)
+    copied <- split(o[usable][same], g[usable][same])
+  }
   issues <- c(
     if (!is.null(metric)) outside_r_issue(est, fill_metric(metric, rel), sid, "estimate(s)", label = "row"),
     odd_year_issue(yr, sid, "year", label = "row"),
@@ -243,11 +248,13 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
              "averaged into composites assuming effect_cor = ", format(effect_cor), ": ",
              list_items(paste0("'", out$sample_id[composite], "' (",
                                out$relation[composite], ")"))),
-    if (length(copied))
+    if (length(copied)) {
+      of <- as.integer(names(copied))
       paste0(length(copied), " of these sample(s) have rows that are the same in every column; if a row was ",
              "entered twice, delete the copy, because it makes the SE too small: ",
-             list_items(paste0("'", out$sample_id[copied], "' (", out$relation[copied], "; rows ",
-                               gsub(";", ", ", out$sheet_rows[copied], fixed = TRUE), ")"))),
+             list_items(paste0("'", out$sample_id[of], "' (", out$relation[of], "; rows ",
+                               vapply(copied, function(i) paste(sort(i), collapse = ", "), ""), ")")))
+    },
     if (any(differs))
       paste0("pooled_in differs across the effect rows of ", sum(differs), " sample(s), so the ",
              "union of the listed reviews was used: ",

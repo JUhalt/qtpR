@@ -243,11 +243,12 @@ the normalized weights for a recomputed one, 0 without members) and
 \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
 \code{change_se} is this SE at \code{fit$tau_gen}, and \code{change_z} the change
-divided by it. \code{change_p} is \eqn{2 \Phi(-|z|)} when \code{tau} was supplied,
-and otherwise the mean of this p-value over the values of \eqn{\tau_g}
-described below, so it does not follow from \code{change_z}. All three are \code{NA}
-when the SE is 0, as for the pairs without a test under 3. With an
-estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
+divided by it. \code{change_p} is \eqn{2 \Phi(-|z|)} when \eqn{\tau_g} is taken
+as known or the SE does not depend on it (two theory values), and otherwise
+the mean of this p-value over the values of \eqn{\tau_g} described below, so
+it can differ from the p-value of \code{change_z} alone. When the SE is 0,
+\code{change_z} and \code{change_p} are \code{NA}, as for the pairs without a test under 3.
+With an estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
 under 3. When two published reviews pooled the same samples
 and their members imply at least their SEs, only the difference between the
 two SEs is left: SEs of .030 and .031 then give the change a very small SE
@@ -255,7 +256,8 @@ and a very small p-value. Read this as a sign that the two reviews analyzed
 the same data differently, not as evidence of change. The print says so for
 reviews with the same members in the data (counting those with an estimate
 and SE).
-\code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+\code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}} (\code{NA} when one of the two
+variances is 0). When a
 review has no members in the data its overlap is unknown
 (\code{overlap_known = FALSE}) and taken as 0, which gives the largest SE.
 \code{change_se_min} \eqn{= \sqrt{|U_a - U_b|}} and \code{change_p_max} give the

@@ -1,7 +1,7 @@
 # The "In plain words" part of the printed summaries
 
 line <- function(skill, se, log = skill, sources = 30L, n = 50L) {
-  data.frame(accuracy_n = n, mean_absolute_error = .118, coverage_95 = .962, skill_n = n,
+  data.frame(accuracy_n = n, mean_absolute_error = .118, mean_crps = .08, coverage_95 = .962, skill_n = n,
              skill_sources = sources, skill_crps = skill, skill_crps_se = se, skill_log = log,
              skill_log_se = se)
 }

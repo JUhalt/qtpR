@@ -377,7 +377,7 @@ plot(progress)
 ```
 
 ::: {.formula}
-**Formula.** With predictive variances P_a and P_b of the two reviews for a sample (s² + u² + τ², Step 2), the gain expected from precision alone is the mean over the common samples of (√P_a − √P_b)/√π, which is what two calibrated forecasters of a stable effect would show. The stable-effect p-value is two-sided, min(1, 2 min((1 + #{T\* ≥ T})/(D + 1), (1 + #{T\* ≤ T})/(D + 1))) for D draws, so it is at least 2/(D + 1). The change test divides the change by √(U_a + U_b − 2C_ab), where C_ab is the covariance the shared samples create. When tau was estimated from the samples, the p-value is the mean of the normal p-value over the values of tau that the samples allow. It then does not follow from this ratio alone and is usually larger. Details: `?qtp_progress`.
+**Formula.** With predictive variances P_a and P_b of the two reviews for a sample (s² + u² + τ², Step 2), the gain expected from precision alone is the mean over the common samples of (√P_a − √P_b)/√π, which is what two calibrated forecasters of a stable effect would show. The stable-effect p-value is two-sided, min(1, 2 min((1 + #{T\* ≥ T})/(D + 1), (1 + #{T\* ≤ T})/(D + 1))) for D draws, so it is at least 2/(D + 1). The change test divides the change by √(U_a + U_b − 2C_ab), where C_ab is the covariance the shared samples create. When tau was estimated from the samples, the p-value is the mean of the normal p-value over the values of tau that the samples allow. It can then differ from the p-value of this ratio alone, and is usually larger. Details: `?qtp_progress`.
 :::
 
 ::: {.concern}

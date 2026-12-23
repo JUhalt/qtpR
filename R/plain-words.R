@@ -50,7 +50,7 @@ plain_words <- function(x, words, skill = TRUE, digits = 3, caution = NULL) {
   f <- function(v) decimals(v, digits)
   if (!isTRUE(x$accuracy_n > 0)) return(character())
   out <- sprintf("%s differed from the %s by %s on average, and %.0f%% fell inside the %s' 95%% prediction intervals, where 95%% are expected.",
-                 words[["rows"]], words[["forecasts"]], f(x$mean_absolute_error), 100 * x$coverage_95,
+                 words[["rows"]], words[["forecasts"]], f(drop_rounding(x$mean_absolute_error, x$mean_crps)), 100 * x$coverage_95,
                  words[["forecasts"]])
   out <- c(out, caution)
   if (skill && isTRUE(x$skill_n > 0)) {

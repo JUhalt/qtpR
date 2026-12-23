@@ -106,7 +106,9 @@
 #' issue names these rows, because a review on another scale would be scored
 #' as it stands. State `metric` for every sample and every review. An optional
 #' column `se_metric`, in the samples or the reviews, names the scale of the
-#' SE; the fit stops when it differs from `metric`.
+#' SE; the fit stops when it differs from `metric`. A table made by
+#' [qtp_samples()] does not keep `se_metric`, so state `metric` for the samples
+#' as well.
 #'
 #' What to enter for common kinds of review:
 #'
@@ -1083,14 +1085,10 @@ null_quad <- function(a, s, paper, tau_gen, paper_cor) {
 within_paper_tau2 <- function(y, s, paper) {
   multi <- paper %in% paper[duplicated(paper)]
   if (!any(multi)) return(list(tau2 = NA_real_, papers = 0L))
-  y <- y[multi]
-  w <- 1 / s[multi]^2
-  paper <- paper[multi]
-  sums <- rowsum(cbind(w, w * y, w^2), paper)
-  centre <- (sums[, 2L] / sums[, 1L])[match(paper, rownames(sums))]
-  q <- sum(w * (y - centre)^2)
-  denominator <- sum(sums[, 1L] - sums[, 3L] / sums[, 1L])
-  list(tau2 = max(0, (q - (length(y) - nrow(sums))) / denominator), papers = nrow(sums))
+  papers <- split(which(multi), paper[multi])
+  x <- vapply(papers, function(i) dl_parts(y[i], s[i]^2), numeric(2))
+  list(tau2 = max(0, (sum(x["Q", ]) - (sum(multi) - length(papers))) / sum(x["denominator", ])),
+       papers = length(papers))
 }
 
 # paper_cor per relation (supplied, or estimated as in section 5.3) and the
@@ -1105,7 +1103,8 @@ paper_correlation <- function(s, tau_gen, paper_cor) {
     papers[[r]] <- within$papers
     value[[r]] <- if (is.numeric(paper_cor)) paper_cor else
       if (!within$papers || tau_gen[[r]] == 0) 0 else
-        min(1, max(0, 1 - within$tau2 / tau_gen[[r]]^2))
+        # A share that is only rounding error would decide which random numbers are drawn
+        drop_rounding(min(1, max(0, 1 - within$tau2 / tau_gen[[r]]^2)), 1)
   }
   list(value = value, papers = papers)
 }
@@ -1582,16 +1581,20 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
     sum(after), " member(s) were published after their review's publication year, which is ",
     "likely a year or membership error: ",
     list_items(paste0(quoted(d$sample_id[after]), " (", row_review[after], ")"))))
-  # No mean of k samples has an SE below tau / sqrt(k). The factor 2 allows for
-  # rounded values. I^2 in the column tau is the usual reason.
+  # No random-effects mean of k samples has an SE below tau / sqrt(k). The factor
+  # 2 allows for rounded values. I^2 in the column tau is the usual reason, and a
+  # blank k is then the number of members in the data, which can be far too small.
   floor <- info$tau / sqrt(info$k_used)
   odd_tau <- review & info$model %in% "random" & info$k_used > 1 & floor > 2 * info$se
   add(any(odd_tau, na.rm = TRUE), paste0(
     sum(odd_tau, na.rm = TRUE), " review(s) state a tau that does not fit their se, so the se has no ",
-    "effect; check that tau is the between-sample SD on the analysis scale, not I^2: ",
-    list_items(sprintf("%s (tau %s with k = %s gives an SE of at least %s, not %s)", label,
-                       format_each(info$tau), format_each(info$k_used), progress_num(floor),
-                       format_each(info$se))[which(odd_tau)])))
+    "effect; check that tau is the between-sample SD on the analysis scale, not I^2, and that k is ",
+    "the number of samples pooled: ",
+    list_items(sprintf("%s (tau %s with %s gives an SE of at least %s, not %s%s)", label, format_each(info$tau),
+                       ifelse(is.na(info$k), sprintf("the %s member(s) in the data", format_each(info$k_used)),
+                              paste("k =", format_each(info$k_used))),
+                       progress_num(floor), format_each(info$se),
+                       ifelse(is.na(info$k), "; k is blank, so fill it in first", ""))[which(odd_tau)])))
   one <- review & info$k_used %in% 1
   add(any(one), paste0(
     sum(one), " review(s) pooled a single sample (k = 1), so they forecast with that sample's ",

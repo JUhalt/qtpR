@@ -431,6 +431,8 @@ is therefore judged by the sign flip and \eqn{|m|/SE} alone, and the
 message names it: a note when it moves the mean more than every other
 unit. When this holds for all units, as for the sources of a program with
 two sources, the check is skipped unless the sign flips past the cut-off.
+When the values left without a unit are all equal, their SE is 0 and a shift
+is past the cut-off (\code{top_shift_se} is infinite); the message says so.
 \code{skill_log_tails} notes a log-score skill whose mean and median differ in
 sign or by more than one SE.
 }

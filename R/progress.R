@@ -143,11 +143,12 @@
 #' \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
 #'   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
 #' `change_se` is this SE at `fit$tau_gen`, and `change_z` the change
-#' divided by it. `change_p` is \eqn{2 \Phi(-|z|)} when `tau` was supplied,
-#' and otherwise the mean of this p-value over the values of \eqn{\tau_g}
-#' described below, so it does not follow from `change_z`. All three are `NA`
-#' when the SE is 0, as for the pairs without a test under 3. With an
-#' estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
+#' divided by it. `change_p` is \eqn{2 \Phi(-|z|)} when \eqn{\tau_g} is taken
+#' as known or the SE does not depend on it (two theory values), and otherwise
+#' the mean of this p-value over the values of \eqn{\tau_g} described below, so
+#' it can differ from the p-value of `change_z` alone. When the SE is 0,
+#' `change_z` and `change_p` are `NA`, as for the pairs without a test under 3.
+#' With an estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
 #' under 3. When two published reviews pooled the same samples
 #' and their members imply at least their SEs, only the difference between the
 #' two SEs is left: SEs of .030 and .031 then give the change a very small SE
@@ -155,7 +156,8 @@
 #' the same data differently, not as evidence of change. The print says so for
 #' reviews with the same members in the data (counting those with an estimate
 #' and SE).
-#' `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+#' `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}} (`NA` when one of the two
+#' variances is 0). When a
 #' review has no members in the data its overlap is unknown
 #' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE.
 #' `change_se_min` \eqn{= \sqrt{|U_a - U_b|}} and `change_p_max` give the
@@ -1262,7 +1264,7 @@ progress_tau_lines <- function(s, relations, numbered) {
   c(paste0("  tau ", list_items(sprintf("%s = %s (%s)", relations, progress_num(s$tau_gen[relations]), text))),
     if (any(own)) paste0("  The stable-effect ", if (numbered) "and change tests allow" else "tests allow",
                          " for the uncertainty of an estimated tau",
-                         if (numbered) ", so the p under 4 does not follow from its z", "."))
+                         if (numbered) ", so the p under 4 can differ from that of its z alone", "."))
 }
 
 # "1 paper", "2 papers".
@@ -1313,8 +1315,8 @@ progress_pair_lines <- function(p, s) {
                " (SE 0 at the estimated tau of 0, so no test)" else " (SE 0, so no test)")
   } else {
     se <- if (p$block == "reviews" && p$overlap_known) {
-      paste0("overlap-aware SE ", progress_num(p$change_se), ", overlap r = ",
-             sub("^0\\.", ".", sprintf("%.2f", p$overlap_cor)))
+      paste0("overlap-aware SE ", progress_num(p$change_se), if (!is.na(p$overlap_cor))
+        paste0(", overlap r = ", sub("^0\\.", ".", sprintf("%.2f", p$overlap_cor))))
     } else if (!p$overlap_known) {
       paste0("SE ", progress_num(p$change_se), " if they share no samples; overlap unknown")
     } else {

@@ -125,11 +125,7 @@ qtp_tau <- function(estimate, se, group = NULL) {
   vapply(split(seq_along(estimate), as.character(group)), function(i) {
     ok <- i[!is.na(estimate[i]) & !is.na(se[i]) & se[i] > 0]
     if (length(ok) < 2L) return(NA_real_)
-    w <- 1 / se[ok]^2
-    mu <- sum(w * estimate[ok]) / sum(w)
-    q <- sum(w * (estimate[ok] - mu)^2)
-    denominator <- sum(w) - sum(w^2) / sum(w)
-    sqrt(max(0, (q - (length(ok) - 1)) / denominator))
+    sqrt(tau_dl2(estimate[ok], se[ok]^2))
   }, numeric(1))
 }
 

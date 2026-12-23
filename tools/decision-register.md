@@ -10,6 +10,7 @@
 | CHA-006, CHB-022, CHB-036, CHB-047, CHB-053 | More names of metrics; commas in `primary_studies`; labels in every script; the formula for implied N; the printed level of an interval. |
 | CHA-046, CHB-028, CHB-033 | The 1% note of `scale_bounds` is in the help; reviews and relations are not told apart by their joined names; `trend` and `pet` follow their own minimums. |
 | CHB-010, PRO-007, PRO-017, PRO-018, PRO-020, PRO-021, SCO-056, VWS-017 | Numerical tolerances are relative to the units of the estimates. The variance of a change is computed from the differences of the weights. |
+| PRO-009, PRO-010, PRO-020, SCO-055 | Since version 1.0.0 each null draw of `qtp_progress()` has its own tau, taken from the confidence distribution that the samples give, and the p-value of the change test averages over it. A supplied or borrowed tau, `paper_cor`, the predictive SDs and the reference weights stay fixed. |
 | REV-025, REV-041, SCO-022, VWS-025 | An SE equal to the fixed-effect SE up to rounding raises no issue; members count as listed; `qtp_tau()` warns about missing groups; an issue names samples linked by a coinciding ID. |
 
 *Note, 2026-12-21:* since issue 45, a check of `qtp_check()` without support from the literature or from our own simulation gives at most a note. `tools/check-warrants.md` lists the checks that changed. The CHA and CHB rows below describe the severities as they were before that change.
@@ -366,7 +367,7 @@ What was found, the gaps and the proposed tests are in the CSV. The last column 
 |---|---|---|---|---|
 | DES-001 | No program-level trajectory classification (progressive / maturing / stagnant / degenerative) | mixed | high | The answer to Concern 7 of the procedure gives the results of both validation studies. |
 | DES-002 | Operational definition of progress | mixed | high | Help, README and procedure no longer call the stable-effect test a test of learning, and say what a small p-value can come from. |
-| SCO-055 | Predictive distributions are normal with plug-in tau (no t distribution, no tau-uncertainty inflation) | mixed | high | The help says in which direction the intervals err. |
+| SCO-055 | Predictive distributions are normal with plug-in tau (no t distribution, no tau-uncertainty inflation) | mixed | high | The help says in which direction the intervals err. The tests of `qtp_progress()` allow for the uncertainty of an estimated tau. |
 | PRG-050 | qtp(): rows conditionally independent given the forecasts; no within-source or overlap term | mixed | high | Help, README and the printed summaries state the assumption that sources share no primary studies. |
 | SCO-057 | Reference forecaster gives all earlier evidence equal standing; one rival only | mixed | high | The guide says that a drifting effect weakens the reference. |
 | PRG-051 | qtp(): a row is dated by its publication year; there is no search cutoff | mixed | high | The help of holdout says what a publication year does not show. |
