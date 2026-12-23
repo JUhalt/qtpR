@@ -29,8 +29,12 @@ tau_reml_ll <- function(y, v, t2) {
 
 tau_reml <- function(y, v) {
   ll <- function(t2) tau_reml_ll(y, v, t2)
+  # U is above the maximum. With w_i = 1 / (v_i + t2), the slope of ll is
+  # -(W - sum(w^2) / W - sum(w^2 (y - m)^2)) / 2. For t2 >= U / 2, var(y) and
+  # mean(v) are at most t2 / 5, so sum(w^2 (y - m)^2) <= (k - 1) / (5 t2), and
+  # W - sum(w^2) / W >= W - max(w) >= (5 / 7) (k - 1) / t2 (Cauchy-Schwarz):
+  # the slope is negative from U / 2 on.
   U <- 10 * max(stats::var(y), mean(v))
-  for (i in seq_len(50L)) if (ll(U) > ll(U / 2)) U <- 2 * U else break
   grid <- U * ((0:40) / 40)^2
   j <- which.max(vapply(grid, ll, numeric(1)))
   interval <- c(grid[max(1L, j - 1L)], grid[min(41L, j + 1L)])

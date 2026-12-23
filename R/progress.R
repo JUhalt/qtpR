@@ -830,7 +830,6 @@ progress_null <- function(x, tests, d, reference, draws) {
     pair_crps <- pair_log <- matrix(0, max(n_pair, 1L), size)
     for (i in needed) {
       p <- prep[[i]]
-      if (!length(p$pos)) next
       yi <- y[p$pos, , drop = FALSE]
       s <- progress_scores(yi, rep(theta[[i]], each = nrow(yi)), p$sd)
       if (length(p$ok)) {

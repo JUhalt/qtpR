@@ -101,8 +101,6 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
   relation <- given$relation; year <- given$year; effect <- given$effect; se <- given$se
   source <- given$source; delta <- given$delta; delta_se <- given$delta_se
   fields <- c(relation = relation, year = year, estimate = effect, se = se, source_id = source)
-  if (anyNA(fields) || !all(vapply(fields, is.character, logical(1))))
-    stop("Specify one column name for each field", call. = FALSE)
   absent <- fields[!fields %in% names(data)]
   if (length(absent)) {
     # the arguments that name the columns `estimate` and `source_id` are

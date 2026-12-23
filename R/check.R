@@ -1041,6 +1041,7 @@ check_frame_fit <- function(fit, opt) {
   d$.scored <- d$included & !is.na(d$crps)
   ev <- evidence_rows(d)
   s <- d[d$.scored, , drop = FALSE]
+  if (!nrow(s)) stop("The fit has no scored rows, so there is nothing to check", call. = FALSE)
   s$.cluster <- s$source_id
   s$.group <- s$relation
   s$.ref_sd <- sqrt(s$se^2 + s$ref_delta_se^2 + s$tau^2)
@@ -1131,6 +1132,7 @@ check_frame_review <- function(fit, opt) {
   d$.row <- seq_len(nrow(d))
   d$.scored <- d$included & !is.na(d$crps)
   s <- d[d$.scored, , drop = FALSE]
+  if (!nrow(s)) stop("The fit has no scored rows, so there is nothing to check", call. = FALSE)
   s$.cluster <- s$paper_id
   s$.group <- chk_labels(s$review_id, s$relation)
   s$.ref_sd <- sqrt(s$se^2 + s$ref_delta_se^2 + s$tau^2)
@@ -1922,7 +1924,8 @@ check_tau_table <- function(ev, s, level, method) {
     data.frame(relation = r, k = k, scored = sum(s$relation == r), Q = h[["Q"]], df = h[["df"]],
                p_Q = h[["p_Q"]], I2 = h[["I2"]], H2 = h[["H2"]], tau_DL = tau[[1L]],
                tau_PM = tau[[2L]], tau_REML = tau[[3L]], tau_lo = tau[[4L]], tau_hi = tau[[5L]],
-               pm_dl_ratio = if (tau[[1L]] > 0) tau[[2L]] / tau[[1L]] else if (tau[[2L]] > 0) Inf else 1,
+               # both are 0 when Q <= df, and above 0 otherwise
+               pm_dl_ratio = if (tau[[1L]] > 0) tau[[2L]] / tau[[1L]] else 1,
                # 1e-10 is the tolerance of tau_q_solve(), relative to the upper limit
                dl_outside_ci = fit_tau < tau[[4L]] - 1e-10 * tau[[5L]] |
                  fit_tau > tau[[5L]] * (1 + 1e-10),
@@ -2760,11 +2763,9 @@ check_run <- function(cf, opt) {
     cv <- rbind(chk_coverage(s$z, s$.group, "commitment", s$pred_sd, s$.commitment_sd, s_shared),
                 if (nrow(sk)) chk_coverage(sk$.ref_z, sk$.group, "reference", sk$.ref_sd, sk$ref_delta_se,
                                            sk_shared))
-    if (!is.null(cv)) {
-      cv$verdict <- ifelse(cv$n >= th$cov_min_n, chk_verdict_joint(cv, th$cov_p), NA_character_)
-      cv <- chk_coverage_holm(cv, th$cov_min_n)
-      rownames(cv) <- NULL
-    }
+    cv$verdict <- ifelse(cv$n >= th$cov_min_n, chk_verdict_joint(cv, th$cov_p), NA_character_)
+    cv <- chk_coverage_holm(cv, th$cov_min_n)
+    rownames(cv) <- NULL
     out$coverage <- cv
     flagged_tau <- list(outside = character(), influential = character())
     if (!is.null(tau_tab)) {
@@ -2782,8 +2783,8 @@ check_run <- function(cf, opt) {
         skip(A, chk, "No rows with skill: the reference forecaster's coverage was not checked.")
         next
       }
-      x <- if (is.null(cv)) NULL else cv[cv$forecaster == f & cv$verdict %in% v, , drop = FALSE]
-      m_tested <- if (is.null(cv)) 0L else sum(cv$forecaster == f & cv$n >= th$cov_min_n)
+      x <- cv[cv$forecaster == f & cv$verdict %in% v, , drop = FALSE]
+      m_tested <- sum(cv$forecaster == f & cv$n >= th$cov_min_n)
       for (i in seq_len(NROW(x))) {
         g <- x$group[i]
         rel <- s$relation[match(g, s$.group)]
@@ -2845,7 +2846,6 @@ check_run <- function(cf, opt) {
   if (run("comparability")) {
     A <- "comparability"
     er <- cf$effect_rows
-    if (!".scored" %in% names(er)) er$.scored <- er$included & !is.na(er$crps)
     if (is.null(opt$effect_type)) {
       skip(A, "effect_type", "effect_type = NULL: effect types were not checked.")
     } else if (no_et) {

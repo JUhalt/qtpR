@@ -79,3 +79,55 @@ test_that("uses that ended in version 1.0.0 stop instead of being ignored", {
   expect_no_error(qtp_check(fit, checks = "integrity", B = 0,
                             thresholds = replace(qtp_check_thresholds(), "rstudent", 2.5)))
 })
+
+test_that("a fit whose rows were all taken out by hand has nothing to check or report", {
+  fit <- suppressWarnings(qtp(small_program(), commitment = "provided", tau = .05))
+  fit$rows$included <- FALSE
+  expect_error(qtp_check(fit, B = 0), "^The fit has no scored rows, so there is nothing to check$")
+  report <- qtp_report(fit)
+  expect_identical(report$report[report$topic == "Accuracy and skill"], "No scored rows.")
+  expect_match(report$report[report$topic == "Scoring settings"], "tau = supplied.", fixed = TRUE)
+  fit$rows$delta <- NA_real_
+  fit$rows$theory_version <- "a"
+  expect_error(qtp_versions(fit), "two or more theory versions; found none with commitments")
+})
+
+test_that("a review fit without the parts that qtp_progress() reads stops with a reason", {
+  s <- data.frame(sample_id = c("a", "b", "c"), relation = "x", year = 2001:2003, estimate = c(.2, .3, .25),
+                  se = .05, pooled_in = c("R", "", ""))
+  r <- data.frame(review_id = "R", relation = "x", year = 2002, cutoff_year = 2001, estimate = .2, se = .05)
+  fit <- suppressWarnings(qtp_reviews(s, r, tau = .05))
+  fit$linear <- list()
+  expect_error(qtp_progress(fit, draws = 0), "The fit has no relation with both usable samples and reviews")
+  fit$rows$included <- FALSE
+  expect_error(qtp_check(fit, B = 0), "^The fit has no scored rows, so there is nothing to check$")
+})
+
+test_that("a seed leaves a session without random numbers as it was", {
+  env <- globalenv()
+  old <- get0(".Random.seed", envir = env, inherits = FALSE)
+  on.exit(if (!is.null(old)) assign(".Random.seed", old, envir = env))
+  if (!is.null(old)) rm(".Random.seed", envir = env)
+  first <- chk_with_seed(1, stats::runif(2))
+  expect_false(exists(".Random.seed", envir = env, inherits = FALSE))
+  set.seed(5)
+  before <- get(".Random.seed", envir = env)
+  expect_identical(chk_with_seed(1, stats::runif(2)), first)
+  expect_identical(get(".Random.seed", envir = env), before)
+  # without a draw there is no state to take away
+  rm(".Random.seed", envir = env)
+  expect_identical(chk_with_seed(1, { rm(".Random.seed", envir = env); "none" }), "none")
+})
+
+test_that("the REML search never needs a higher upper limit", {
+  # The proof is in tau_reml(): the restricted likelihood falls from U / 2 on.
+  # One precise estimate far from many imprecise ones is the hardest case.
+  cases <- list(list(y = c(0, 100), v = c(1e-6, 1e4)), list(y = c(5, 0, 0, 0), v = c(1e-8, 1, 1, 1)),
+                list(y = c(5, rep(0, 9)), v = c(25, rep(1e-6, 9))), list(y = c(1, 1), v = c(.1, 10)))
+  for (x in cases) {
+    U <- 10 * max(var(x$y), mean(x$v))
+    t2 <- U * 2^(-1:20)
+    expect_true(all(diff(vapply(t2, function(t) tau_reml_ll(x$y, x$v, t), 0)) < 0))
+    expect_lt(tau_reml(x$y, x$v), U / 2)
+  }
+})

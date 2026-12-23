@@ -183,3 +183,22 @@ test_that("the detail view lists checks that passed for some scores or forecaste
   expect_true(all(pass %in% chk$flags$check[chk$flags$severity == "ok"]))
   expect_false(anyDuplicated(pass) > 0L)
 })
+
+test_that("a check without a short name is printed under its own name", {
+  # Four relations past the cut-off are printed as one line.
+  d <- small_program()
+  d <- do.call(rbind, lapply(letters[1:4], function(r) transform(d, relation = r, delta = .9)))
+  chk <- qtp_check(suppressWarnings(qtp(d, commitment = "provided", tau = .05)), checks = "comparability", B = 0)
+  shown <- function() gsub("\\s+", " ", paste(utils::capture.output(print(chk, detail = TRUE)), collapse = " "))
+  expect_match(shown(), "Commitment far from its later evidence in 4 relations", fixed = TRUE)
+  chk$flags$check[chk$flags$check == "founder_deviation"] <- "new_check"
+  expect_match(shown(), "new_check in 4 relations", fixed = TRUE)
+})
+
+test_that("the list of passed checks names the parts of a check that passed", {
+  g <- data.frame(check = c("a", "b", "b", "tails", "tails", "influence_source", "influence_source"),
+                  severity = c("ok", "ok", "note", "ok", "note", "ok", "warning"),
+                  statistic = c("n", "n", "n", "tail_rate", "tail_rate", "shift_se_z", "shift_se_skill_log"),
+                  id = c(NA, "x", "y", "reference", "commitment", "S1", "S2"))
+  expect_identical(check_pass_names(g), c("a", "b", "tails (reference)", "influence_source (z)"))
+})

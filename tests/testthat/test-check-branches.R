@@ -1438,3 +1438,33 @@ test_that("the default CI columns may be given as a named vector", {
   expect_s3_class(qtp_check(fit, ci = c(l = "ci_lower", u = "ci_upper"), checks = "integrity", B = 0), "qtp_check")
   expect_error(qtp_check(fit, ci = c(l = "low", u = "high"), checks = "integrity", B = 0), "CI column(s) not found: low, high", fixed = TRUE)
 })
+
+test_that("a sign that flips when only one source is left is a finding without an SE", {
+  # Two sources; the mean z changes its sign without A, and by relation when
+  # each relation has one source.
+  d <- branch_data(c(.52, .50, .54, .20, .22, .18), source_id = rep(c("A", "B"), each = 3), year = rep(2001:2003, 2))
+  flips <- function(d) {
+    f <- branch_flags(qtp_check(branch_fit(d, tau = 0), checks = "influence", B = 0, thresholds = list(flip_warning = .1)),
+                      c("influence_source", "influence_relation"))
+    f[f$statistic %in% "flip_strength_z", ]
+  }
+  one <- flips(d)
+  expect_identical(one$check, "influence_source")
+  expect_identical(one$word, "past cut-off")
+  d$relation <- rep(c("x", "y"), each = 3)
+  two <- flips(d)
+  expect_identical(two$check, c("influence_source", "influence_relation"))
+  expect_identical(two$word, c("past cut-off", "note"))
+  expect_match(two$message, "the rows left come from one source, so the shift has no SE", fixed = TRUE)
+})
+
+test_that("icc_z words an F statistic without a useful size and too few observations", {
+  icc <- function(d) branch_flags(qtp_check(branch_fit(d, tau = 0), checks = "dependence", B = 0), "icc_z")$message
+  # Rows of one source agree to nine digits, and the sources differ.
+  d <- branch_data(c(.1, .1 + 1e-9, .5, .5 + 1e-9), source_id = rep(c("A", "B"), each = 2), year = rep(2001:2002, 2))
+  expect_match(icc(d), "F(1, 2) > 1e6, p < 1e-6", fixed = TRUE)
+  # Two relations and three sources use up the four observations.
+  d <- branch_data(c(.1, .2, .3, .5), source_id = c("A", "B", "A", "C"), relation = c("x", "x", "y", "y"),
+                   year = c(2001, 2002, 2001, 2002))
+  expect_match(icc(d), "could not be computed: too few observations", fixed = TRUE)
+})
