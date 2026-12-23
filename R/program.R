@@ -197,9 +197,8 @@ normalized_id <- function(x)
 #'
 #' @param data A data frame prepared by [qtp_prepare()] (or using its
 #'   default column names).
-#' @param commitment `"provided"` or `"earliest"`; see Details. Always give
-#'   it, as in [qtp()]. When it is left out, `"provided"` is used with a
-#'   warning, and qtpR 1.0.0 will stop.
+#' @param commitment `"provided"` or `"earliest"`; see Details. It has no
+#'   default, as in [qtp()].
 #' @param ties How tied earliest estimates from different sources are
 #'   handled when `commitment = "earliest"`.
 #' @return `data` with columns `delta`, `delta_se`, `anchor_id`,
@@ -211,11 +210,11 @@ normalized_id <- function(x)
 #' anchored <- qtp_founders(qtp_simulate(), commitment = "provided")
 #' head(anchored[c("year", "delta", "anchor_year", "founder_status", "later")])
 #' @export
-qtp_founders <- function(data, commitment = c("provided", "earliest"), ties = c("pool", "drop")) {
+qtp_founders <- function(data, commitment, ties = c("pool", "drop")) {
   if (missing(commitment))
-    deprecated("commitment was not given, so 'provided' was used. Choose commitment = 'provided' or 'earliest'. ",
-               "qtpR 1.0.0 will stop here")
-  commitment <- match.arg(commitment)
+    stop("Choose commitment = 'provided' to keep the commitments in the delta column, ",
+         "or commitment = 'earliest' to use the first estimate of each relation", call. = FALSE)
+  commitment <- match.arg(commitment, c("provided", "earliest"))
   ties <- match.arg(ties)
   d <- qtp_prepare(data)
   if (any(grepl(";", d$source_id, fixed = TRUE)))
@@ -604,8 +603,6 @@ stacking_hint <- function(d, mapped = character()) {
 #'   (`effect = "r"`), as a variable holding a string, or as a bare name
 #'   (`effect = r`). A variable holding a name takes precedence over a
 #'   column with the variable's own name.
-#' @param exclude_founders Deprecated. `TRUE` corresponds to
-#'   `holdout = "source"` and `FALSE` to `holdout = "none"`.
 #' @section Columns of `rows`:
 #' `fit$rows` holds one row per row of `data`, with the columns of `data`
 #' and the ones below. A column of `data` with one of these names is
@@ -673,7 +670,7 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
                 reference = c("cumulative", "none"), ties = c("pool", "drop"),
                 alpha = .05, beta = .05, relation = "relation", year = "year",
                 effect = "estimate", se = "se", source = "source_id", delta = "delta",
-                delta_se = "delta_se", exclude_founders = NULL) {
+                delta_se = "delta_se") {
   if (missing(commitment))
     stop("Choose commitment = 'provided' to score the commitments in the delta column, ",
          "or commitment = 'earliest' to use the first estimate of each relation", call. = FALSE)
@@ -685,13 +682,6 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
   columns <- Map(function(expr, label) column_arg(expr, env, data, label), columns, names(columns))
   commitment <- match.arg(commitment, c("provided", "earliest"))
   holdout <- match.arg(holdout)
-  if (!is.null(exclude_founders)) {
-    if (!is.logical(exclude_founders) || length(exclude_founders) != 1L || is.na(exclude_founders))
-      stop("exclude_founders must be TRUE or FALSE", call. = FALSE)
-    deprecated("exclude_founders is deprecated; use holdout = '",
-               if (exclude_founders) "source" else "none", "'. qtpR 1.0.0 will not have it")
-    holdout <- if (exclude_founders) "source" else "none"
-  }
   evidence <- match.arg(evidence)
   reference <- match.arg(reference)
   ties <- match.arg(ties)
@@ -945,47 +935,6 @@ fit_issues <- function(fit, mapped = character()) {
     add(any(inc & d$bf_misleading %in% TRUE), paste0(sum(inc & d$bf_misleading %in% TRUE),
         " scored row(s) have a Bayes factor favoring delta although the estimate is closer to zero (column bf_misleading)"))
   issues
-}
-
-#' Hypothesis-quality scores (deprecated wrappers)
-#'
-#' Each returns one column of [qtp_hq()]; use that column. They still work,
-#' with a warning, and leave the package in version 1.0.0.
-#'
-#' | Deprecated | Use |
-#' |---|---|
-#' | `hq_original()`, Witte's HQ without his subtraction for refuted hypotheses | `qtp_hq()$hq_positive` |
-#' | `hq_signed()`, with that subtraction | `qtp_hq()$hq_signed` |
-#' | `hq_bayes()`, the informed log Bayes factor, which is not part of Witte (2025) | `qtp_hq()$log_bf` |
-#'
-#' In [qtp_hq()] the fourth argument is `delta_se`, so name `alpha` and
-#' `beta` there.
-#'
-#' @inheritParams qtp_hq
-#' @return A numeric vector.
-#' @family scoring
-#' @examples
-#' # In place of hq_signed() and hq_bayes()
-#' qtp_hq(estimate = c(.3, 0), se = .05, delta = .3)$hq_signed
-#' qtp_hq(estimate = .30, se = .10, delta = .20, delta_se = .10)$log_bf
-#' @export
-hq_original <- function(estimate, se, delta, alpha = .05, beta = .05) {
-  deprecated("hq_original() is deprecated; use qtp_hq()$hq_positive and name alpha and beta there. qtpR 1.0.0 will not have it")
-  qtp_hq(estimate, se, delta, alpha = alpha, beta = beta)$hq_positive
-}
-
-#' @rdname hq_original
-#' @export
-hq_signed <- function(estimate, se, delta, alpha = .05, beta = .05) {
-  deprecated("hq_signed() is deprecated; use qtp_hq()$hq_signed and name alpha and beta there. qtpR 1.0.0 will not have it")
-  qtp_hq(estimate, se, delta, alpha = alpha, beta = beta)$hq_signed
-}
-
-#' @rdname hq_original
-#' @export
-hq_bayes <- function(estimate, se, delta, delta_se) {
-  deprecated("hq_bayes() is deprecated; use qtp_hq()$log_bf. qtpR 1.0.0 will not have it")
-  qtp_hq(estimate, se, delta, delta_se)$log_bf
 }
 
 #' Summarize a fit by program, relation, year or any column
@@ -1315,11 +1264,8 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
 #' @param error_rates Symmetric alternative values for `alpha = beta`.
 #' @param ... Passed to methods; the `qtp_fit` method takes nothing else and
 #'   stops.
-#' @param thresholds Deprecated name of `error_rates`, removed in version
-#'   1.0.0.
 #' @return A data frame with columns `holdout`, `alpha`, `beta` and the
-#'   columns of [qtp_aggregate()]. The last column, `policy`, repeats
-#'   `holdout` under its old name and leaves in version 1.0.0.
+#'   columns of [qtp_aggregate()].
 #' @family program
 #' @examples
 #' set.seed(1)
@@ -1334,17 +1280,11 @@ qtp_sensitivity.default <- function(fit, ...) check_fit(fit)
 
 #' @rdname qtp_sensitivity
 #' @export
-qtp_sensitivity.qtp_fit <- function(fit, error_rates = c(.01, .05, .10), ..., thresholds) {
+qtp_sensitivity.qtp_fit <- function(fit, error_rates = c(.01, .05, .10), ...) {
   check_fit(fit)
   if (...length())
     stop("qtp_sensitivity() has no other settings than error_rates; write its name in full", call. = FALSE)
   d <- fit$rows
-  if (!missing(thresholds)) {
-    if (!missing(error_rates)) stop("thresholds is the old name of error_rates: give error_rates only", call. = FALSE)
-    deprecated("The argument thresholds of qtp_sensitivity() is now called error_rates. qtpR 1.0.0 will not have ",
-               "the old name")
-    error_rates <- thresholds
-  }
   if (!is.numeric(error_rates) || !length(error_rates) || any(!is.finite(error_rates)) ||
       any(error_rates <= 0 | error_rates >= .5)) stop("Use error probabilities between 0 and .5", call. = FALSE)
   settings <- unique(rbind(c(fit$alpha, fit$beta), cbind(error_rates, error_rates)))
@@ -1362,7 +1302,6 @@ qtp_sensitivity.qtp_fit <- function(fit, error_rates = c(.01, .05, .10), ..., th
     }
   }
   out <- do.call(rbind, rows)
-  out$policy <- out$holdout                 # the old name, until 1.0.0
   rownames(out) <- NULL
   out
 }

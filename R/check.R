@@ -355,10 +355,6 @@
 #' | `infl_se`, `flip_warning` | 1, 1 | influence checks |
 #' | `hq_dead`, `hq_changed`, `hq_top5_note`, `hq_top5_warning` | .25, .20, .25, .50 | hq checks |
 #'
-#' Five more names are accepted until version 1.0.0 and have no effect:
-#' `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and
-#' `flip_serious`. Giving one of them a value of its own gives a warning.
-#'
 #' With a known tau, and with the shared forecast error in the null (or
 #' every commitment stated as exact), twice the median p of a calibrated
 #' forecaster falls below `pit_warning` in at most `pit_warning` of
@@ -666,10 +662,6 @@
 #'   of each estimate's 95% confidence interval, on the scale of the
 #'   estimate. For `qtp_reviews()` fits, columns of the samples sheet, the
 #'   reviews sheet or both (see Study-level fits).
-#' @param ci_tol Deprecated; use `thresholds = list(ci_tol = )`, the
-#'   tolerance for an estimate outside its interval (half a unit of the last
-#'   reported decimal). The argument still works, with a warning, and leaves
-#'   in version 1.0.0. When both are given, the argument is used.
 #' @param n Name of an optional sample-size column. `NULL` looks for `n`,
 #'   `N` and `N_effective`; `FALSE` skips the comparison. For
 #'   `qtp_reviews()` fits, a column of the samples sheet (see Study-level
@@ -768,9 +760,9 @@ qtp_check.qtp_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
                               aux_tau = c("PM", "REML", "DL"), level = 0.95,
                               scale = c("auto", "r", "fisher_z", "other"),
                               effect_type = "effect_type", ci = c("ci_lower", "ci_upper"),
-                              ci_tol = 0.005, n = NULL, thresholds = list(), ...) {
+                              n = NULL, thresholds = list(), ...) {
   opt <- check_options(checks, B, seed, aux_tau, level, scale, effect_type, ci,
-                       if (missing(ci_tol)) NULL else ci_tol, n, thresholds, list(...))
+                       n, thresholds, list(...))
   check_run(check_frame_fit(fit, opt), opt)
 }
 
@@ -780,9 +772,9 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
                                      aux_tau = c("PM", "REML", "DL"), level = 0.95,
                                      scale = c("auto", "r", "fisher_z", "other"),
                                      effect_type = "effect_type", ci = c("ci_lower", "ci_upper"),
-                                     ci_tol = 0.005, n = NULL, thresholds = list(), ...) {
+                                     n = NULL, thresholds = list(), ...) {
   opt <- check_options(checks, B, seed, aux_tau, level, scale, effect_type, ci,
-                       if (missing(ci_tol)) NULL else ci_tol, n, thresholds, list(...))
+                       n, thresholds, list(...))
   check_run(check_frame_review(fit, opt), opt)
 }
 
@@ -800,10 +792,6 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #' a threshold decides when it gives a note, or when that note says "past an
 #' untested cut-off"; no threshold makes it a warning.
 #'
-#' The list still holds five names without an effect, so that existing code
-#' runs: `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and
-#' `flip_serious`. They leave in version 1.0.0.
-#'
 #' @return A named list. Two-element entries (`se_ci_ratio`, `tau_ratio`)
 #'   give a lower and an upper bound.
 #' @family program
@@ -811,28 +799,24 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
 #' str(qtp_check_thresholds())
 #' @export
 qtp_check_thresholds <- function() {
-  # `unused_thresholds` lists the names without an effect
   list(dup_serious_shared = 3, dup_serious_share = .5,
        ci_tol = .005, se_ci_ratio = c(.75, 4 / 3),
        rstudent = 3, outlier_poisson_p = .01,
        se_rounded_share = .20, se_rel_err = .25, se_hq_share = .25,
        implied_n_min = 10, implied_n_ratio = 2,
        tau_ratio = c(2 / 3, 3 / 2), tau_min_k_ci = 3, min_k_loo = 5,
-       sens_coverage = .05, sens_skill_se = 1,
        icc_p = .025, deff_note = 1.25, deff_warning = 2,
        df_note = 30, df_warning = 10, df_serious = 4,
        few_clusters = 10,
-       pit_warning = .05, pit_serious = .01,
+       pit_warning = .05,
        tail_ratio = 2, tail_min = 5, z3_ratio = 3,
        cov_p = .025, cov_min_n = 5, cov_warn_n = 10,
        scale_mass = .05, scale_share = .10,
-       dev_warning = 2, dev_serious = 3,
+       dev_warning = 2,
        trend_p = .05, min_k_trend = 5, min_k_trend_flag = 10, min_k_pet = 10, min_k_sign = 4,
-       infl_se = 1, flip_warning = 1, flip_serious = 1.96,
+       infl_se = 1, flip_warning = 1,
        hq_dead = .25, hq_changed = .20, hq_top5_note = .25, hq_top5_warning = .50)
 }
-
-unused_thresholds <- c("sens_coverage", "sens_skill_se", "pit_serious", "dev_serious", "flip_serious")
 
 check_assumption_labels <- c(
   integrity = "Data integrity", heterogeneity = "Heterogeneity (tau)",
@@ -864,7 +848,7 @@ check_warrants <- c(
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
 
 # Validates the arguments shared by the qtp_check() methods.
-check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, ci, ci_tol, n,
+check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, ci, n,
                           thresholds, dots) {
   if (length(dots))
     stop("Unknown argument(s) to qtp_check(): ",
@@ -908,16 +892,7 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
         any(value < 0))
       stop("Threshold '", key, "' must be ", length(th[[key]]), " nonnegative number(s)",
            call. = FALSE)
-    if (key %in% unused_thresholds && !identical(as.numeric(value), as.numeric(th[[key]])))
-      deprecated("Threshold '", key, "' has no effect. qtpR 1.0.0 will not have it")
     th[[key]] <- as.vector(value)
-  }
-  if (!is.null(ci_tol)) {
-    deprecated("The argument ci_tol of qtp_check() is deprecated; use thresholds = list(ci_tol = ). qtpR 1.0.0 ",
-               "will not have it")
-    if (!is.numeric(ci_tol) || length(ci_tol) != 1L || !is.finite(ci_tol) || ci_tol < 0)
-      stop("ci_tol must be a single nonnegative number", call. = FALSE)
-    th$ci_tol <- ci_tol
   }
   for (key in c("se_ci_ratio", "tau_ratio"))
     if (th[[key]][1L] > th[[key]][2L]) stop("Threshold '", key, "' must be increasing", call. = FALSE)
@@ -2562,8 +2537,7 @@ check_run <- function(cf, opt) {
       # Always a note with the figures: no threshold for these changes is
       # warranted (frozen test CHB-016: the former triggers warned on correct
       # models in .33 and .17 of programs in the TPB layout, and no tested
-      # replacement held in every layout). sens_coverage and sens_skill_se
-      # have no effect.
+      # replacement held in every layout).
       for (m in c("PM", if (cf$mode == "relation") paste0("LOO_", method))) {
         x <- sens[sens$model == m, ]
         lab <- if (m == "PM") paste0("Paule-Mandel tau", mode_note) else

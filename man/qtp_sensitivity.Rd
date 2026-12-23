@@ -10,7 +10,7 @@ qtp_sensitivity(fit, ...)
 
 \method{qtp_sensitivity}{default}(fit, ...)
 
-\method{qtp_sensitivity}{qtp_fit}(fit, error_rates = c(0.01, 0.05, 0.1), ..., thresholds)
+\method{qtp_sensitivity}{qtp_fit}(fit, error_rates = c(0.01, 0.05, 0.1), ...)
 }
 \arguments{
 \item{fit}{A \code{qtp_fit}.}
@@ -19,14 +19,10 @@ qtp_sensitivity(fit, ...)
 stops.}
 
 \item{error_rates}{Symmetric alternative values for \code{alpha = beta}.}
-
-\item{thresholds}{Deprecated name of \code{error_rates}, removed in version
-1.0.0.}
 }
 \value{
 A data frame with columns \code{holdout}, \code{alpha}, \code{beta} and the
-columns of \code{\link[=qtp_aggregate]{qtp_aggregate()}}. The last column, \code{policy}, repeats
-\code{holdout} under its old name and leaves in version 1.0.0.
+columns of \code{\link[=qtp_aggregate]{qtp_aggregate()}}.
 }
 \description{
 Recomputes the program summary for each holdout policy (\code{"none"},

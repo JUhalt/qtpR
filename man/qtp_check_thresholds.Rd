@@ -23,11 +23,6 @@ give at most a note (see "Which checks can warn" there). For such a check,
 a threshold decides when it gives a note, or when that note says "past an
 untested cut-off"; no threshold makes it a warning.
 }
-\details{
-The list still holds five names without an effect, so that existing code
-runs: \code{sens_coverage}, \code{sens_skill_se}, \code{pit_serious}, \code{dev_serious} and
-\code{flip_serious}. They leave in version 1.0.0.
-}
 \examples{
 str(qtp_check_thresholds())
 }

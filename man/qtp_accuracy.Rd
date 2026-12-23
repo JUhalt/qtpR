@@ -9,7 +9,7 @@ qtp_accuracy(
   se,
   delta,
   delta_se = 0,
-  tau = 0,
+  tau,
   levels = c(0.5, 0.8, 0.95)
 )
 }
@@ -29,13 +29,11 @@ commitment came from. See "Missing commitment uncertainty" in \code{\link[=qtp]{
 
 \item{tau}{Between-study SD of true effects: a nonnegative scalar or a
 vector aligned with \code{estimate}: an estimate from \code{\link[=qtp_tau]{qtp_tau()}} or from
-other evidence, or 0 to state that there is no heterogeneity. Always
-give it. With several relations, use
+other evidence, or 0 to state that there is no heterogeneity. It has
+no default, as in \code{\link[=qtp_compare]{qtp_compare()}}: with any heterogeneity, 0 makes the
+intervals too narrow. With several relations, use
 \code{qtp_tau(estimate, se, relation)[as.character(relation)]}; \code{qtp_tau()}
-gives \code{NA} for a relation with fewer than two estimates. When \code{tau} is
-left out, 0 is used with a warning, and qtpR 1.0.0 will stop, as
-\code{\link[=qtp_compare]{qtp_compare()}} does: with any heterogeneity, 0 makes the intervals too
-narrow.}
+gives \code{NA} for a relation with fewer than two estimates.}
 
 \item{levels}{Central predictive-interval levels whose coverage is
 reported.}
@@ -75,7 +73,6 @@ Statistical Association, 102}(477), 359-378.
 }
 \seealso{
 Other scoring:
-\code{\link[=hq_original]{hq_original()}},
 \code{\link[=qtp_hq]{qtp_hq()}},
 \code{\link[=qtp_tau]{qtp_tau()}}
 }

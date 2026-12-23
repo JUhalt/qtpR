@@ -20,8 +20,7 @@ qtp(
   se = "se",
   source = "source_id",
   delta = "delta",
-  delta_se = "delta_se",
-  exclude_founders = NULL
+  delta_se = "delta_se"
 )
 }
 \arguments{
@@ -79,9 +78,6 @@ commitment and its uncertainty. Each may be given as a string
 (\code{effect = "r"}), as a variable holding a string, or as a bare name
 (\code{effect = r}). A variable holding a name takes precedence over a
 column with the variable's own name.}
-
-\item{exclude_founders}{Deprecated. \code{TRUE} corresponds to
-\code{holdout = "source"} and \code{FALSE} to \code{holdout = "none"}.}
 }
 \value{
 An object of class \code{qtp_fit}: a list holding \code{rows} (the data

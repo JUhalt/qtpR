@@ -21,7 +21,6 @@ qtp_check(fit, ...)
   scale = c("auto", "r", "fisher_z", "other"),
   effect_type = "effect_type",
   ci = c("ci_lower", "ci_upper"),
-  ci_tol = 0.005,
   n = NULL,
   thresholds = list(),
   ...
@@ -37,7 +36,6 @@ qtp_check(fit, ...)
   scale = c("auto", "r", "fisher_z", "other"),
   effect_type = "effect_type",
   ci = c("ci_lower", "ci_upper"),
-  ci_tol = 0.005,
   n = NULL,
   thresholds = list(),
   ...
@@ -85,11 +83,6 @@ Study-level fits).}
 of each estimate's 95\% confidence interval, on the scale of the
 estimate. For \code{qtp_reviews()} fits, columns of the samples sheet, the
 reviews sheet or both (see Study-level fits).}
-
-\item{ci_tol}{Deprecated; use \code{thresholds = list(ci_tol = )}, the
-tolerance for an estimate outside its interval (half a unit of the last
-reported decimal). The argument still works, with a warning, and leaves
-in version 1.0.0. When both are given, the argument is used.}
 
 \item{n}{Name of an optional sample-size column. \code{NULL} looks for \code{n},
 \code{N} and \code{N_effective}; \code{FALSE} skips the comparison. For
@@ -496,10 +489,6 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
    \code{hq_dead}, \code{hq_changed}, \code{hq_top5_note}, \code{hq_top5_warning} \tab .25, .20, .25, .50 \tab hq checks \cr
 }
 
-
-Five more names are accepted until version 1.0.0 and have no effect:
-\code{sens_coverage}, \code{sens_skill_se}, \code{pit_serious}, \code{dev_serious} and
-\code{flip_serious}. Giving one of them a value of its own gives a warning.
 
 With a known tau, and with the shared forecast error in the null (or
 every commitment stated as exact), twice the median p of a calibrated

@@ -66,7 +66,6 @@ qtp_trajectory(fit, "signed_scaled")[c("year", "cumulative")]
 \seealso{
 Other trajectories:
 \code{\link[=plot.qtp_trajectory]{plot.qtp_trajectory()}},
-\code{\link[=qtp_periods]{qtp_periods()}},
-\code{\link[=qtp_table]{qtp_table()}}
+\code{\link[=qtp_periods]{qtp_periods()}}
 }
 \concept{trajectories}

@@ -263,19 +263,6 @@ test_that("near matches of anchor IDs keep the letters of every script", {
   expect_match(warned("M\u00fcller2001", "M\u00dcLLER 2001"), "did you mean")
 })
 
-test_that("exclude_founders = TRUE is holdout = 'source', and other values stop", {
-  d <- small_program()
-  d$anchor_type <- "historical"
-  d$anchor_id <- "A"
-  expect_warning(fit <- qtp(d, commitment = "provided", holdout = "none", tau = .05, exclude_founders = TRUE),
-                 "exclude_founders is deprecated; use holdout = 'source'", fixed = TRUE)
-  expect_identical(fit$holdout, "source")
-  expect_identical(fit$rows$included, c(FALSE, TRUE, TRUE, TRUE))
-  for (bad in list(NA, "yes", c(TRUE, FALSE)))
-    expect_error(qtp(d, commitment = "provided", exclude_founders = bad),
-                 "^exclude_founders must be TRUE or FALSE$")
-})
-
 test_that("qtp() takes a data frame and stops when scales are mixed", {
   d <- small_program()
   expect_error(qtp(as.list(d), commitment = "provided"), "^data must be a data frame$")

@@ -3,17 +3,14 @@
 \name{plot.qtp_trajectory}
 \alias{plot.qtp_trajectory}
 \alias{plot.qtp_periods}
-\alias{qtp_plot}
 \title{Plot yearly totals}
 \usage{
 \method{plot}{qtp_trajectory}(x, ...)
 
 \method{plot}{qtp_periods}(x, ...)
-
-qtp_plot(periods)
 }
 \arguments{
-\item{x, periods}{Output of \code{\link[=qtp_trajectory]{qtp_trajectory()}} or \code{\link[=qtp_periods]{qtp_periods()}}.}
+\item{x}{Output of \code{\link[=qtp_trajectory]{qtp_trajectory()}} or \code{\link[=qtp_periods]{qtp_periods()}}.}
 
 \item{...}{Used only for a selection of columns (see above).}
 }
@@ -27,10 +24,6 @@ but no usable score. A selection of columns without \code{year}, \code{total} an
 \code{scored} is drawn as any data frame. For the accumulated scores of a fit,
 see \code{\link[=plot.qtp_fit]{plot.qtp_fit()}}.
 }
-\details{
-\code{qtp_plot()} is the deprecated name of this plot and leaves the package
-in version 1.0.0.
-}
 \examples{
 \dontshow{if (requireNamespace("ggplot2", quietly = TRUE)) withAutoprint(\{ # examplesIf}
 set.seed(1)
@@ -42,7 +35,6 @@ plot(qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5)))
 \seealso{
 Other trajectories:
 \code{\link[=qtp_periods]{qtp_periods()}},
-\code{\link[=qtp_table]{qtp_table()}},
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}
 }
 \concept{trajectories}

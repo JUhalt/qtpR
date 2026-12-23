@@ -57,7 +57,7 @@ branch_detail <- function(chk)
 test_that("surplus arguments without a name are reported", {
   fit <- branch_fit(branch_data(c(.3, .28, .35)))
   check <- function(...) qtp_check(fit, "all", 0, NULL, "PM", .95, "auto", "effect_type",
-                                   c("ci_lower", "ci_upper"), .005, NULL, list(), ...)
+                                   c("ci_lower", "ci_upper"), NULL, list(), ...)
   expect_identical(branch_error(check(5)), "Unknown argument(s) to qtp_check(): <unnamed>")
   expect_identical(branch_error(check(5, foo = 1)), "Unknown argument(s) to qtp_check(): <unnamed>, foo")
 })
@@ -69,21 +69,18 @@ test_that("an object with the class of a fit but no rows is refused", {
                    "Supply a fit returned by qtp_reviews()")
 })
 
-test_that("ci_tol works for review fits and wins over the threshold of that name", {
+test_that("the threshold ci_tol works for review fits", {
   # s2 lies .02 below its interval, whose width fits its SE (.18 / 3.92 = .046)
   s <- branch_samples(c(.30, .30, .30, .30), ci_lower = c(.20, .32, .20, .20), ci_upper = c(.40, .50, .40, .40))
   fit <- branch_review_fit(s, branch_reviews("R1"), membership = FALSE)
-  ci <- function(...) suppressWarnings(branch_flags(qtp_check(fit, checks = "integrity", B = 0, ...), "ci_consistency"),
-                                      classes = "deprecatedWarning")
-  expect_identical(ci()$id, "s02 x")
-  expect_identical(ci(ci_tol = .01)$id, "s02 x")
-  expect_identical(ci()$word, "past cut-off")
-  for (f in list(ci(ci_tol = .03), ci(thresholds = list(ci_tol = .03)),
-                 ci(ci_tol = .03, thresholds = list(ci_tol = 0)))) {
-    expect_identical(f$word, "ok")
-    expect_identical(f$message, "Every estimate lies inside its interval and SEs match the widths.")
+  ci <- function(...) branch_flags(qtp_check(fit, checks = "integrity", B = 0, thresholds = list(...)), "ci_consistency")
+  for (f in list(ci(), ci(ci_tol = .01), ci(ci_tol = 0))) {
+    expect_identical(f$id, "s02 x")
+    expect_identical(f$word, "past cut-off")
   }
-  expect_identical(ci(ci_tol = 0, thresholds = list(ci_tol = .03))$id, "s02 x")
+  f <- ci(ci_tol = .03)
+  expect_identical(f$word, "ok")
+  expect_identical(f$message, "Every estimate lies inside its interval and SEs match the widths.")
 })
 
 # ------------------------------------------------------------- effect scale

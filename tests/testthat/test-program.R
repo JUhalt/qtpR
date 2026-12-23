@@ -460,12 +460,6 @@ test_that("every column qtp() adds is an input field or a computed column", {
   expect_false(any(c(names(d), fields) %in% computed_columns()))
 })
 
-test_that("the deprecated exclude_founders argument still works", {
-  expect_warning(fit <- qtp(small_program(), commitment = "provided", exclude_founders = FALSE),
-                 "deprecated")
-  expect_identical(fit$holdout, "none")
-})
-
 test_that("simulated programs with heterogeneity are scored", {
   set.seed(2)
   sim <- qtp_simulate(years = 2000:2019, tau = .05)

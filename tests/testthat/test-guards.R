@@ -53,3 +53,29 @@ test_that("a commitment from an unnamed source is called that", {
   f <- qtp_check(fit, checks = "comparability", B = 0)$flags
   expect_match(f$message[f$check == "founder_deviation"], "(0.800, from an unnamed source)", fixed = TRUE)
 })
+
+test_that("arguments that decide the scores have no default", {
+  expect_error(qtp_accuracy(.4, .1, .3), "qtp_accuracy() needs tau", fixed = TRUE)
+  expect_error(qtp_compare(.4, .1, .3, .35), "qtp_compare() needs tau", fixed = TRUE)
+  expect_error(qtp(small_program()), "Choose commitment = 'provided'")
+  expect_error(qtp_founders(small_program()), "Choose commitment = 'provided'")
+  # A stated value gives the scores, by name or by position.
+  expect_equal(qtp_accuracy(.4, .1, .3, 0, 0), qtp_accuracy(.4, .1, .3, tau = 0))
+  expect_equal(qtp_founders(small_program(), "provided"), qtp_founders(small_program(), commitment = "provided"))
+  expect_error(qtp_founders(small_program(), "first"), "should be one of")
+})
+
+test_that("uses that ended in version 1.0.0 stop instead of being ignored", {
+  d <- small_program()
+  expect_error(qtp(d, commitment = "provided", exclude_founders = TRUE), "exclude_founders")
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = .05))
+  expect_error(qtp_check(fit, B = 0, ci_tol = .01), "Unknown argument(s) to qtp_check(): ci_tol", fixed = TRUE)
+  for (old in c("sens_coverage", "sens_skill_se", "pit_serious", "dev_serious", "flip_serious"))
+    expect_error(qtp_check(fit, B = 0, thresholds = stats::setNames(list(1), old)),
+                 paste0("Unknown threshold(s): '", old, "'"), fixed = TRUE)
+  expect_error(qtp_sensitivity(fit, thresholds = .01), "no other settings than error_rates")
+  expect_false("policy" %in% names(qtp_sensitivity(fit)))
+  # The whole list of defaults can be passed back, with one entry changed.
+  expect_no_error(qtp_check(fit, checks = "integrity", B = 0,
+                            thresholds = replace(qtp_check_thresholds(), "rstudent", 2.5)))
+})

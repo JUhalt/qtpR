@@ -464,10 +464,7 @@ qtp_template <- function(path = NULL, overwrite = FALSE,
 #' `scored` is drawn as any data frame. For the accumulated scores of a fit,
 #' see [plot.qtp_fit()].
 #'
-#' `qtp_plot()` is the deprecated name of this plot and leaves the package
-#' in version 1.0.0.
-#'
-#' @param x,periods Output of [qtp_trajectory()] or [qtp_periods()].
+#' @param x Output of [qtp_trajectory()] or [qtp_periods()].
 #' @param ... Used only for a selection of columns (see above).
 #' @return A ggplot object.
 #' @family trajectories
@@ -488,15 +485,6 @@ plot.qtp_trajectory <- function(x, ...) {
 #' @export
 plot.qtp_periods <- plot.qtp_trajectory
 
-#' @rdname plot.qtp_trajectory
-#' @export
-qtp_plot <- function(periods) {
-  deprecated("qtp_plot() is deprecated; use plot() on the result of qtp_trajectory() or ",
-             "qtp_periods(). qtpR 1.0.0 will not have it")
-  if (!is_yearly_totals(periods)) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
-  plot.qtp_trajectory(periods)
-}
-
 is_yearly_totals <- function(x) all(c("year", "total", "scored") %in% names(x))
 
 plot_totals <- function(periods) {
@@ -514,34 +502,6 @@ plot_totals <- function(periods) {
                   y = paste("Sum of", if (is.null(score)) "scores" else score_label(score)),
                   caption = "Cross: year with rows but no usable score. Blank years have no scored rows.") +
     ggplot2::theme_minimal(base_size = 12)
-}
-
-#' Table of period totals (deprecated)
-#'
-#' Formats [qtp_periods()] or [qtp_trajectory()] output with
-#' [knitr::kable()]; call that function on the columns you want to show.
-#' `qtp_table()` still works, with a warning, and leaves the package in
-#' version 1.0.0.
-#'
-#' @param periods Output of [qtp_periods()] or [qtp_trajectory()].
-#' @param digits Decimal places.
-#' @param ... Passed to [knitr::kable()].
-#' @return A `knitr_kable` table.
-#' @family trajectories
-#' @examples
-#' if (requireNamespace("knitr", quietly = TRUE)) {
-#'   # In place of qtp_table()
-#'   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
-#'   knitr::kable(periods[c("year", "scored", "total", "cumulative")], digits = 3)
-#' }
-#' @export
-qtp_table <- function(periods, digits = 3, ...) {
-  deprecated("qtp_table() is deprecated; use knitr::kable(). qtpR 1.0.0 will not have it")
-  if (!requireNamespace("knitr", quietly = TRUE)) stop("Install knitr to use qtp_table()", call. = FALSE)
-  columns <- c("year", "rows", "scored", "total", "mean_score", "cumulative")
-  if (!all(columns %in% names(periods))) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
-  knitr::kable(periods[columns], digits = digits, col.names = c("Year", "Rows", "Scored",
-               "Total", "Mean per scored row", "Cumulative"), ...)
 }
 
 utils::globalVariables(".data")
