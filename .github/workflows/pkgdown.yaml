@@ -5,6 +5,9 @@
 # test and publishes nothing. The site is published when a release is
 # published, or by hand (Actions > pkgdown.yaml > Run workflow).
 #
+# GitHub lets the site be published from the branch main only, not from the tag
+# of a release. So a release starts this workflow again, on main.
+#
 # Publishing needs one setting of the repository, made once: Settings > Pages >
 # Build and deployment > Source: GitHub Actions.
 on:
@@ -21,7 +24,18 @@ name: pkgdown.yaml
 permissions: read-all
 
 jobs:
+  start-on-main:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run pkgdown.yaml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
 
     env:

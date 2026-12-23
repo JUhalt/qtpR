@@ -1,3 +1,31 @@
+# qtpR 1.0.0
+
+The first version whose interface is fixed. In all versions 1.x, the exported functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning. The scores and the results of the checks are the same as in 0.3.0.
+
+## Checks of this version
+
+* To be filled in before the version is tagged.
+
+## What ended
+
+0.3.0 warned about each of these uses. They stop now, with a message or as unknown to R:
+
+| Gone | Use |
+|---|---|
+| `qtp_accuracy()` without `tau` | Give `tau`; `tau = 0` states that there is no heterogeneity |
+| `qtp_founders()` without `commitment` | `"provided"` or `"earliest"` |
+| `qtp_sensitivity(thresholds = )` and its column `policy` | `error_rates =` and the column `holdout` |
+| `hq_original()`, `hq_signed()`, `hq_bayes()` | The columns `hq_positive`, `hq_signed` and `log_bf` of `qtp_hq()` |
+| `qtp_plot()`, `qtp_table()` | `plot()` on the result of `qtp_trajectory()` or `qtp_periods()`; `knitr::kable()` |
+| `qtp_check(ci_tol = )` | `qtp_check(thresholds = list(ci_tol = ))` |
+| The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They had no effect |
+| `qtp(exclude_founders = )` | `holdout =` |
+
+## Corrections
+
+- `qtp_check()` stopped with an unreadable error for a fit whose scored rows were all taken out by hand. It now says that the fit has no scored rows.
+- The tests run every line of the package. Lines that could never run were removed. One of them was a step in the REML estimate of tau that would have raised the upper limit of the search; a proof beside the code shows that the limit is always high enough.
+
 # qtpR 0.3.0
 
 The version before 1.0.0. If you update from 0.2.0, three points matter:
