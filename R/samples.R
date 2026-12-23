@@ -166,6 +166,9 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
   has_pooled_in <- columns[["pooled_in"]] %in% names(data)
   metric <- if ("metric" %in% names(data)) blank_to_na(data$metric) else NULL
   if (!is.null(metric)) check_sample_metrics(metric, rel)
+  if ("se_metric" %in% names(data))
+    check_metrics(data.frame(relation = rel, metric = metric %||% rep(NA_character_, n),
+                             se_metric = blank_to_na(data$se_metric), stringsAsFactors = FALSE))
 
   # Order the effect rows by sample and then by value, so that composites do
   # not depend on the order of the rows. Along `o`, `g` numbers the samples

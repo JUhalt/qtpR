@@ -131,3 +131,87 @@ test_that("the REML search never needs a higher upper limit", {
     expect_lt(tau_reml(x$y, x$v), U / 2)
   }
 })
+
+test_that("tau_reml() finds the higher of two maxima of the likelihood", {
+  y <- c(.03, .03, 4.74, -.03)
+  v <- c(.01, .04, 1.14, .02)^2
+  best <- max(vapply(exp(seq(log(1e-8), log(100), length.out = 5000)), function(t2) tau_reml_ll(y, v, t2), 0))
+  expect_gte(tau_reml_ll(y, v, tau_reml(y, v)), best - 1e-6)
+  expect_lt(sqrt(tau_reml(y, v)), .1)
+})
+
+test_that("an exact copy of a founding row does not change the commitment", {
+  d <- data.frame(source_id = paste0("s", 1:6), relation = "r", year = 2000:2005,
+                  estimate = c(.30, .25, .41, .18, .35, .28), se = c(.10, .08, .09, .10, .07, .08))
+  columns <- c("source_id", "delta", "delta_se", "anchor_tau_share", "commitment_sd", "crps", "skill_crps")
+  one <- suppressWarnings(qtp(d, commitment = "earliest"))$rows
+  founder <- suppressWarnings(qtp(rbind(d, d[1, ]), commitment = "earliest"))$rows
+  expect_equal(founder[1:6, columns], one[columns])
+  twice <- suppressWarnings(qtp(rbind(d, d), commitment = "earliest"))$rows
+  expect_equal(twice[1:6, columns], one[columns])
+  # Two different estimates of the founding year are still pooled.
+  other <- suppressWarnings(qtp(rbind(d, transform(d[1, ], estimate = .34)), commitment = "earliest"))$rows
+  expect_equal(other$delta[2], .32)
+  expect_equal(other$delta_se[2], .10 / sqrt(2))
+})
+
+test_that("se_metric is read from samples and reviews, and is not taken for a misspelled metric", {
+  samples <- data.frame(sample_id = paste0("s", 1:5), relation = "r", year = 2001:2005,
+                        estimate = c(.2, .3, .25, .35, .28), se = .08, metric = "fisher_z", se_metric = "fisher_z")
+  reviews <- data.frame(review_id = "R1", relation = "r", year = 2002, estimate = .28, se = .04, k = 4, tau = .05,
+                        metric = "fisher_z", se_metric = "fisher_z")
+  fit <- function(s = samples, r = reviews) suppressWarnings(qtp_reviews(s, r, membership = FALSE))
+  expect_s3_class(fit(), "qtp_review_fit")
+  expect_error(fit(transform(samples, se_metric = "r")), "Effect and SE scales disagree \\(metric and se_metric\\): 'fisher_z and r'")
+  expect_error(fit(r = transform(reviews, se_metric = "r")), "Effect and SE scales disagree")
+  expect_error(qtp_samples(transform(samples, se_metric = c("r", rep("fisher_z", 4)))), "\\(row 1\\)")
+  path <- tempfile(fileext = ".csv")
+  on.exit(unlink(path))
+  for (type in c("samples", "effects")) {
+    sheet <- samples[setdiff(names(samples), "metric")]
+    if (type == "effects") names(sheet)[1] <- "source_id"
+    utils::write.csv(sheet, path, row.names = FALSE)
+    expect_no_warning(qtp_read(path, type = type))
+  }
+})
+
+test_that("a blank metric beside a stated one is named", {
+  samples <- data.frame(sample_id = paste0("s", 1:5), relation = "r", year = 2001:2005,
+                        estimate = c(.2, .3, .25, .35, .28), se = .08, metric = "fisher_z")
+  reviews <- data.frame(review_id = c("R1", "R2"), relation = "r", year = c(2001, 2002), estimate = .28, se = .04,
+                        k = 4, tau = .05, metric = "fisher_z")
+  issues <- function(s, r) suppressWarnings(qtp_reviews(s, r, membership = FALSE))$issues
+  blank <- function(x) grep("state no metric", x, value = TRUE)
+  expect_length(blank(issues(samples, reviews)), 0)
+  expect_length(blank(issues(transform(samples, metric = NA), transform(reviews, metric = NA))), 0)
+  expect_match(blank(issues(samples, transform(reviews, metric = c("fisher_z", "")))),
+               "^1 review\\(s\\) or theory value\\(s\\) state no metric, while the relation uses fisher_z; .*: 'R2'$")
+  expect_match(blank(issues(transform(samples, metric = NA), reviews)), "^5 sample\\(s\\) state no metric")
+})
+
+test_that("printed scores in small units are not zeros, and rounding error is", {
+  d <- data.frame(source_id = paste0("s", 1:12), relation = "r", year = 2001:2012, delta = .3, delta_se = .02,
+                  anchor_type = "theory_derived",
+                  estimate = c(.2, .3, .25, .35, .28, .31, .4, .22, .27, .33, .29, .36), se = .08)
+  zeros <- function(x) grepl("CRPS [-+]?0\\.0+ ", x)
+  for (u in c(1, 1e-4)) {
+    small <- d
+    for (column in c("estimate", "se", "delta", "delta_se")) small[[column]] <- u * small[[column]]
+    fit <- suppressWarnings(qtp(small, commitment = "provided"))
+    out <- capture.output(print(summary(fit)))
+    expect_false(any(zeros(out)))
+    expect_true(any(grepl("SEs assume that the sources share no primary studies", out)))
+    expect_false(zeros(qtp_report(fit)$report[7]))
+  }
+  expect_identical(decimals(drop_rounding(c(1e-18, 2e-5), .1), 3), c("0.000", "2e-05"))
+})
+
+test_that("the summary says when its program line mixes reviews and theory values", {
+  samples <- data.frame(sample_id = paste0("s", 1:5), relation = "r", year = 2001:2005,
+                        estimate = c(.2, .3, .25, .35, .28), se = .08)
+  reviews <- data.frame(review_id = c("R1", "T1"), relation = "r", year = 2002, estimate = c(.28, .3), se = c(.04, 0),
+                        k = c(4, NA), tau = c(.05, NA), kind = c("review", "theory"))
+  out <- function(r) capture.output(print(summary(suppressWarnings(qtp_reviews(samples, r, membership = FALSE)))))
+  expect_true(any(grepl("take reviews and theory values together", out(reviews))))
+  expect_false(any(grepl("take reviews and theory values together", out(reviews[1, ]))))
+})

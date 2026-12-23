@@ -230,8 +230,9 @@ qtp_founders <- function(data, commitment, ties = c("pool", "drop")) {
     d$anchor_type <- "historical"
     d$delta <- d$delta_se <- d$anchor_year <- rep(NA_real_, n)
     status[] <- "no_scorable_estimate"
+    usable <- evidence_rows(d)
     for (idx in split(seq_len(n), d$relation)) {
-      valid <- idx[!is.na(d$estimate[idx]) & !is.na(d$se[idx])]
+      valid <- idx[usable[idx]]
       if (!length(valid)) next
       yr <- min(d$year[valid])
       candidates <- valid[d$year[valid] == yr]
@@ -349,7 +350,8 @@ format_counts <- function(counts) {
   paste(counts, names(counts), collapse = ", ")
 }
 
-# Rows usable as evidence by the reference forecaster and the tau estimate.
+# Rows usable as evidence by the reference forecaster, the tau estimate and
+# commitment = "earliest".
 # A row repeated with identical values (for example, observations stacked
 # once per theory version) counts once.
 evidence_rows <- function(d) {
@@ -427,7 +429,7 @@ stacking_hint <- function(d, mapped = character()) {
          if (length(cols) > 1L) "s", " ", shown, ": if ",
          if (length(cols) > 1L) "one of them labels" else "it labels",
          " theory versions stacked in one data set, put the labels in a column named ",
-         "theory_version so that each observation counts once")
+         "theory_version, so that the copies are not counted as repeated sources")
 }
 
 #' Evaluate a research program's quantitative commitments
@@ -1366,19 +1368,22 @@ print.qtp_summary <- function(x, digits = 3, ...) {
   if (nrow(x) != 1L || is.null(s) || !all(summary_columns %in% names(x)))
     return(print(structure(as.data.frame(x), settings = NULL, small_relation_rows = NULL), digits = digits, ...))
   f <- function(v) formatC(v, digits = digits, format = "f")
+  # scores in the units of the estimates, which may be very small
+  u <- function(v) decimals(drop_rounding(v, x$mean_crps), digits)
   cat("Program summary (commitment = '", s$commitment, "', holdout = '", s$holdout, "', tau = ",
       tau_label(s$tau), ")\n", sep = "")
   cat(x$included, " rows included from ", x$sources, " sources; commitments: ", x$anchor_type,
       "\n\n", sep = "")
   cat("Prediction accuracy (", x$accuracy_n, " scored rows from ", x$scored_sources, " sources)\n", sep = "")
-  cat("  mean absolute error ", f(x$mean_absolute_error), "   mean CRPS ", f(x$mean_crps),
+  cat("  mean absolute error ", u(x$mean_absolute_error), "   mean CRPS ", u(x$mean_crps),
       "   95% coverage ", f(x$coverage_95), "\n", sep = "")
   cat("  mean z ", f(x$mean_z), " (bias)   mean z^2 ", f(x$mean_z2), " (about 1 if calibrated)\n", sep = "")
   if (identical(s$reference, "cumulative")) {
     cat("  skill vs cumulative meta-analysis of earlier years (", x$skill_n, " rows from ",
         x$skill_sources, " sources; positive favors the commitments):\n", sep = "")
-    cat("    CRPS ", f(x$skill_crps), " (SE ", f(x$skill_crps_se), ")   log score ",
+    cat("    CRPS ", u(x$skill_crps), " (SE ", u(x$skill_crps_se), ")   log score ",
         f(x$skill_log), " (SE ", f(x$skill_log_se), ")\n", sep = "")
+    cat("    (the SEs assume that the sources share no primary studies; see ?qtp)\n")
     if (x$skill_sources < 10L)
       cat("    (standard errors from fewer than 10 sources are unreliable)\n")
   }

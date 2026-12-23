@@ -332,7 +332,9 @@
 #'     `sample_id` in front; `summary()` gives clustered means.
 #'   * `settings`: `pairs`, `by`, `draws`, `seed` (`NA` when no draws were
 #'     made), and the fit's `commitment`, `holdout`, `reference`,
-#'     `paper_cor_used` and `tau_gen`.
+#'     `paper_cor_used` and `tau_gen`; `tau` (`"estimated"` or `"supplied"`)
+#'     and `tau_samples`, the number of samples that estimated the tau of
+#'     each relation (`NA` when it was supplied or came from other relations).
 #'
 #'   `summary()` returns `relations` (class `qtp_progress_summary`) and
 #'   `as.data.frame()` returns `pairs`; neither draws again.
@@ -448,7 +450,9 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
                  settings = list(pairs = pairs, by = by, draws = draws, seed = seed,
                                  commitment = fit$commitment, holdout = fit$holdout,
                                  reference = fit$reference, paper_cor_used = fit$paper_cor_used,
-                                 tau_gen = fit$tau_gen)),
+                                 tau_gen = fit$tau_gen,
+                                 tau = if (is.numeric(fit$tau)) "supplied" else "estimated",
+                                 tau_samples = vapply(fit$linear, `[[`, 1L, "tau_samples"))),
             class = "qtp_progress",
             null_sd = list(pairs = pair_table$sd, reviews = review_table$sd,
                            relations = relations$sd))
@@ -1149,6 +1153,14 @@ print.qtp_progress <- function(x, ...) {
       ")\n", sep = "")
   cat("  ", s$commitment, " commitments, holdout '", s$holdout, "', pairs = '", s$pairs, "'\n",
       sep = "")
+  # The samples that estimated each tau; NA for a supplied tau or one from other relations
+  if (!is.null(s$tau_samples)) {
+    n <- s$tau_samples[relations]
+    known <- if (identical(s$tau, "supplied")) "supplied" else "from other relations"
+    cat("  tau ", list_items(sprintf("%s = %s (%s)", relations, progress_num(s$tau_gen[relations]),
+                                     ifelse(is.na(n), known, paste("from", n, "samples")))),
+        if (any(!is.na(n))) "; tests 3 and 4 allow for its uncertainty", "\n", sep = "")
+  }
   p <- x$pairs
   if (!nrow(p)) cat("\nNo two checkpoints of one relation can be paired (each needs a",
                     "commitment, and concurrent ones are not paired).\n")
@@ -1176,8 +1188,7 @@ progress_draws <- function(s) {
 # Numbers with two significant digits (keeping trailing zeros), p-values and
 # their Monte Carlo SEs without a leading zero.
 progress_num <- function(x) {
-  if (is.na(x)) return("NA")
-  sub("\\.$", "", formatC(signif(x, 2L), digits = 2L, format = "fg", flag = "#"))
+  ifelse(is.na(x), "NA", sub("\\.$", "", formatC(signif(x, 2L), digits = 2L, format = "fg", flag = "#")))
 }
 
 progress_p <- function(p) {

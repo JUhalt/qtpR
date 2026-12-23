@@ -31,6 +31,8 @@ qtp_report <- function(fit, check = NULL) {
   x <- if (review) s[is.na(s$review_id), , drop = FALSE] else s
   d <- fit$rows
   f <- function(v, digits = 3) ifelse(is.na(v), "NA", formatC(v, digits = digits, format = "f"))
+  # scores in the units of the estimates, which may be very small
+  u <- function(v) ifelse(is.na(v), "NA", decimals(drop_rounding(v, x$mean_crps), 3))
   analyst <- function(what) paste("Add:", what)
   count <- function(n, word) sprintf("%d %s%s", n, word, if (n == 1L) "" else "s")
   # one year, or the first and the last
@@ -60,6 +62,8 @@ qtp_report <- function(fit, check = NULL) {
                              fit$reference), tau_text,
                      cor_text, ".")
   issues <- if (length(fit$issues)) sprintf("%d issue(s): %s", length(fit$issues), paste(fit$issues, collapse = " | ")) else "No issues."
+  to_add <- c(if (length(fit$issues)) "how each issue was resolved", if (review) "where the membership of each review comes from")
+  if (length(to_add)) issues <- paste(issues, analyst(paste0(paste(to_add, collapse = ", and "), ".")))
   checks <- if (is.null(check)) analyst("run qtp_check(fit), pass it as `check`, and report what was done about each FAIL, WARN and note past an untested cut-off.") else {
     w <- summary(check)
     n <- table(factor(as.character(w$severity), check_severity_levels))
@@ -70,13 +74,13 @@ qtp_report <- function(fit, check = NULL) {
   }
   accuracy <- if (!isTRUE(x$accuracy_n > 0)) "No scored rows." else
     paste0(sprintf("%d scored; mean absolute error %s, mean CRPS %s, 95%% coverage %s, mean z %s, mean z^2 %s.",
-                   x$accuracy_n, f(x$mean_absolute_error), f(x$mean_crps), f(x$coverage_95), f(x$mean_z),
+                   x$accuracy_n, u(x$mean_absolute_error), u(x$mean_crps), f(x$coverage_95), f(x$mean_z),
                    f(if (is.null(x$mean_z2)) NA else x$mean_z2)),
            if (isTRUE(x$skill_sources == 1L))
              sprintf(" Skill against the reference: CRPS %s, log score %s, from 1 cluster (an SE needs 2 or more).",
-                     f(x$skill_crps), f(x$skill_log)) else if (isTRUE(x$skill_sources > 0))
+                     u(x$skill_crps), f(x$skill_log)) else if (isTRUE(x$skill_sources > 0))
              sprintf(" Skill against the reference: CRPS %s (SE %s), log score %s (SE %s), from %s.",
-                     f(x$skill_crps), f(x$skill_crps_se), f(x$skill_log), f(x$skill_log_se),
+                     u(x$skill_crps), u(x$skill_crps_se), f(x$skill_log), f(x$skill_log_se),
                      count(x$skill_sources, "cluster")) else "",
            paste0(" ", tau_caution(fit$tau, attr(s, "small_relation_rows"), if (review) "samples" else "estimates",
                                    tested = !review), collapse = ""))
@@ -93,17 +97,21 @@ qtp_report <- function(fit, check = NULL) {
               count(length(unique(committed$relation)), "relation")) else
       sprintf("%s in %s.", count(nrow(unique(d[scored, c("relation", "delta"), drop = FALSE])), "scored commitment"),
               count(length(unique(d$relation[scored])), "relation")),
-      analyst("for each, the value and scale, stated uncertainty, year, source and page.")), "the data sheet, Step 2"),
-    c("Data", data_text, "print(fit)"),
+      analyst(paste("for each, the value and scale, stated uncertainty, year, source and page; how the commitments",
+                    "were found; and any known commitment that was left out, with the reason."))), "the data sheet, Step 2"),
+    c("Data", paste(data_text, analyst(paste("the definition of a sample or row, how the studies were found and selected,",
+                                             "and who coded them, with their agreement."))), "print(fit)"),
     c("Issues", issues, "fit$issues, qtp_diagnostics(fit)"),
-    c("Scoring settings", settings, "print(fit)"),
+    c("Scoring settings", paste(settings, analyst("which of these settings, relations and commitments were chosen before the scores were seen.")),
+      "print(fit)"),
     c("Assumption checks", checks, "qtp_check(fit)"),
     c("Accuracy and skill", sub(" $", "", accuracy), "summary(fit)"),
     c("Progress", if (review) analyst("the answers per pair, the pooled test, draws, seed and Monte Carlo SEs.") else
       "Not part of qtp() fits; see qtp_reviews() and qtp_progress().", "qtp_progress()"),
     c("Rival explanations", analyst("strata, decomposition and every sensitivity analysis, including those that change the conclusion."), "Step 7, qtp_sensitivity(fit)"),
     c("Revisions", analyst("both values and dates, the common observations, the gain and its SE, if a commitment was revised."), "qtp_compare(), qtp_progress()"),
-    c("Software", sprintf("qtpR %s, %s.", utils::packageVersion("qtpR"), R.version.string), "packageVersion(\"qtpR\"), sessionInfo()"),
+    c("Software", paste(sprintf("qtpR %s, %s.", utils::packageVersion("qtpR"), R.version.string),
+                        analyst("the data files and the analysis code.")), "packageVersion(\"qtpR\"), sessionInfo()"),
     c("Limits", analyst("what the data cannot show, and which claim is not made."), "Steps 1, 4 and 7"))
   out <- as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
   names(out) <- c("topic", "report", "from")

@@ -197,9 +197,9 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
     warning("qtp() flagged repeated sources in ", length(unique(d$relation[relabelled])),
             " relation(s): ", length(unique(key[relabelled])), " observation(s) have copies with ",
             "different '", by, "' labels that make the same commitment (see ",
-            "qtp_diagnostics(fit)$repeated_source). The scores are unaffected. To have each ",
-            "observation count once, put the version labels in a column named theory_version ",
-            "before calling qtp()", call. = FALSE)
+            "qtp_diagnostics(fit)$repeated_source). The scores are unaffected. To avoid the flag, ",
+            "put the version labels in a column named theory_version before calling qtp()",
+            call. = FALSE)
 
   # Commitment dates: anchor_year, else the latest founding row of the
   # version's relation.
@@ -374,7 +374,9 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
 #' @export
 print.qtp_versions <- function(x, digits = 3, ...) {
   s <- x$settings
-  f <- function(v) ifelse(is.na(v), "NA", formatC(v, digits = digits, format = "f"))
+  # Scores in the units of the estimates, which may be very small. Rounding error
+  # is a share of the predictive SDs, which are at least the SEs.
+  f <- function(v) ifelse(is.na(v), "NA", decimals(drop_rounding(v, mean(x$observations$se)), digits))
   line <- function(...) cat(strwrap(paste0(...), width = getOption("width"), exdent = 2L), sep = "\n")
   line("Theory versions scored on the union of ", length(x$union), " relation",
        if (length(x$union) != 1L) "s", " (", s$score, ", higher is better)")
@@ -406,6 +408,9 @@ print.qtp_versions <- function(x, digits = 3, ...) {
     line("Paired differences (b minus a), SEs clustered by ", s$cluster, ". shared, a_only and ",
          "b_only split the difference into relations both versions commit to and relations ",
          "only a or only b commits to:")
+    if (identical(s$cluster, "source_id"))
+      line("(These SEs assume that the sources share no primary studies. If they are meta-analyses ",
+           "that do, use cluster = \"relation\"; see ?qtp_versions.)")
     pf <- ifelse(is.na(p$p_value), "NA", ifelse(p$p_value < .001, "<.001",
                                                  formatC(p$p_value, digits = 3, format = "f")))
     out <- data.frame(a = p$version_a, b = p$version_b, difference = f(p$difference),

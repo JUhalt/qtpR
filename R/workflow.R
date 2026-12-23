@@ -78,7 +78,9 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
                       if (type == "effects") "qtp_template()" else
                         paste0("qtp_template(type = \"", type, "\")"))
   d <- sheet$data
-  near_miss_columns(names(d), names(qtp_template(type = type)))
+  # se_metric is not a misspelled metric, and the other optional columns are not either
+  near_miss_columns(setdiff(names(d), c("se_metric", "original_metric", "se_checked")),
+                    names(qtp_template(type = type)))
   d <- switch(type, effects = check_effects_sheet(d, sheet$decimal_comma),
               samples = check_samples_sheet(d, sheet$decimal_comma),
               reviews = check_reviews_sheet(d, sheet$decimal_comma),

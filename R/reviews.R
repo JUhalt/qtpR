@@ -796,6 +796,9 @@ prepare_reviews <- function(reviews) {
   # A blank cutoff year that the earlier fit filled in stays marked as blank,
   # like a blank flag above.
   if (passed_back) rv$cutoff_year[which(filled & rv$cutoff_year == rv$year)] <- NA
+  if ("se_metric" %in% names(rv))
+    check_metrics(data.frame(relation = rv$relation, metric = rv$metric,
+                             se_metric = blank_to_na(rv$se_metric), stringsAsFactors = FALSE))
   rv$cutoff_supplied <- !is.na(rv$cutoff_year)
   rv$cutoff_year[!rv$cutoff_supplied] <- rv$year[!rv$cutoff_supplied]
   rv$.row <- rows
@@ -1377,6 +1380,23 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   multi_row <- d$review_id %in% info$review_id[multi]
   row_review <- ifelse(multi_row, paste0(d$review_id, ", relation ", d$relation), d$review_id)
 
+  # A blank metric is read as that of the relation's other rows. A value on
+  # another scale is then scored without an error, so the blanks are named.
+  blank_metric <- function(x, relation, id, noun, others) {
+    stated <- lapply(split(others$metric, others$relation), function(v) unique(stats::na.omit(v)))
+    use <- vapply(relation, function(r) if (length(stated[[r]])) stated[[r]][1L] else NA_character_, "")
+    rows <- which(is.na(x) & !is.na(use))
+    if (length(rows)) paste0(
+      length(rows), " ", noun, " state no metric, while the relation uses ",
+      list_items(unique(use[rows])), "; they are read as being on that scale. Check this and fill in ",
+      "metric: ", list_items(quoted(id[rows])))
+  }
+  sample_metric <- if ("metric" %in% names(s)) s$metric else rep(NA_character_, nrow(s))
+  every <- data.frame(metric = c(sample_metric, info$metric), relation = c(s$relation, info$relation),
+                      stringsAsFactors = FALSE)
+  metric_issues <- c(
+    blank_metric(info$metric, info$relation, name, "review(s) or theory value(s)", every),
+    blank_metric(sample_metric, s$relation, s$sample_id, "sample(s)", every))
   # A blank metric is that of the relation's other reviews and samples
   metric <- fill_metric(c(info$metric, s[["metric"]]), c(info$relation, if ("metric" %in% names(s)) s$relation))[seq_len(nrow(info))]
   metric[info$corrected %in% TRUE] <- NA
@@ -1398,6 +1418,7 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
               outside_r_issue(info$estimate, metric, name, "published estimate(s)", NULL),
               odd_year_issue(info$year, name, "review year", NULL, s$year),
               odd_year_issue(ifelse(info$cutoff_supplied, info$cutoff_year, NA), name, "cutoff_year", NULL, s$year),
+              metric_issues,
               membership_issues$unknown_sample, membership_issues$unknown_review)
   only_reviews <- setdiff(unique(info$relation), s$relation)
   add(length(only_reviews) > 0L, paste0(

@@ -36,6 +36,9 @@ decimals_pair <- function(a, b, digits) {
 # estimates up to about 1e7 times their SEs, which lose that many digits.
 no_skill <- function(skill, crps) !is.na(skill) & abs(skill) <= floating_error * crps
 
+# Scores with such rounding errors set to 0, for printing.
+drop_rounding <- function(v, crps) ifelse(no_skill(v, crps), 0, v)
+
 # Sentences for one line of aggregated scores `x` (a row of qtp_aggregate()):
 # how far off the commitments were, and whether they forecast better or worse
 # than the reference, with a 95% interval. They state direction and

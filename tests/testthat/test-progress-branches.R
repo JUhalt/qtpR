@@ -625,8 +625,9 @@ test_that("qtp_report() counts the commitments that exist and dates all samples"
   # R2 has no published estimate, and q has no review.
   expect_match(r[2], "^2 commitments from 1 review and 1 theory value in 1 relation\\.")
   # R1 is scored on the samples of 2004 to 2008, T1 on those of 2003 to 2008.
-  expect_identical(r[3], paste("9 samples from 9 papers, 1950-2008; 11 review-sample pairs scored",
-                               "(6 samples, 6 papers)."))
+  expect_match(r[3], paste("9 samples from 9 papers, 1950-2008; 11 review-sample pairs scored",
+                           "(6 samples, 6 papers). Add: the definition of a sample"), fixed = TRUE)
+  expect_match(r[4], "issue\\(s\\): .* Add: how each issue was resolved, and where the membership of each review comes from\\.$")
   # Recomputed, R2 has no members to pool; a theory value alone is a commitment.
   r <- qtp_report(suppressWarnings(qtp_reviews(samples, reviews, tau = .05,
                                                commitment = "recomputed")))$report
@@ -638,14 +639,14 @@ test_that("qtp_report() counts the commitments that exist and dates all samples"
 test_that("qtp_report() uses the singular and says when an SE is not available", {
   fit <- suppressWarnings(qtp(small_program()[1:2, ], commitment = "provided", tau = .05))
   r <- qtp_report(fit)$report
-  expect_identical(r[3], "2 rows from 2 sources, 2010-2011, in 1 relation; 2 included, 2 scored (from 2 sources).")
+  expect_match(r[3], "^2 rows from 2 sources, 2010-2011, in 1 relation; 2 included, 2 scored \\(from 2 sources\\)\\. Add: ")
   # Only the second row has an earlier one as reference.
   s <- summary(fit)
   expect_identical(s$skill_sources, 1L)
   expect_match(r[7], sprintf(paste(" Skill against the reference: CRPS %.3f, log score %.3f, from 1 cluster",
                                    "(an SE needs 2 or more)."), s$skill_crps, s$skill_log), fixed = TRUE)
   one <- qtp_report(suppressWarnings(qtp(small_program()[1, ], commitment = "provided", tau = .05)))$report
-  expect_identical(one[3], "1 row from 1 source, 2010, in 1 relation; 1 included, 1 scored (from 1 source).")
+  expect_match(one[3], "^1 row from 1 source, 2010, in 1 relation; 1 included, 1 scored \\(from 1 source\\)\\. Add: ")
 })
 
 test_that("the paired tests of versions do not depend on the units of the effects", {

@@ -35,9 +35,11 @@ tau_reml <- function(y, v) {
   # W - sum(w^2) / W >= W - max(w) >= (5 / 7) (k - 1) / t2 (Cauchy-Schwarz):
   # the slope is negative from U / 2 on.
   U <- 10 * max(stats::var(y), mean(v))
-  grid <- U * ((0:40) / 40)^2
+  # The likelihood can have two maxima when very precise and very imprecise
+  # estimates come together. The points on a log scale find one near 0.
+  grid <- sort(unique(c(U * ((0:40) / 40)^2, exp(seq(log(min(v) / 100), log(U), length.out = 60L)))))
   j <- which.max(vapply(grid, ll, numeric(1)))
-  interval <- c(grid[max(1L, j - 1L)], grid[min(41L, j + 1L)])
+  interval <- c(grid[max(1L, j - 1L)], grid[min(length(grid), j + 1L)])
   opt <- stats::optimize(ll, interval, maximum = TRUE, tol = 1e-10 * U)
   if (ll(0) >= opt$objective) 0 else opt$maximum
 }

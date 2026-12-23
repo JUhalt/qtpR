@@ -218,7 +218,8 @@ test_that("part of a decomposition prints as a plain data frame", {
   # The decimals of a whole decomposition: five, or as many as asked for.
   expect_identical(sub("^.* ", "", out[-1]), sprintf("%.5f", parts$crps))
   out <- capture.output(print(some, digits = 2))
-  expect_identical(sub("^.* ", "", out[-1]), sprintf("%.2f", parts$crps))
+  # A number that two decimals would print as zero gets two significant digits.
+  expect_identical(sub("^.* ", "", out[-1]), decimals(parts$crps, 2))
   none <- capture.output(print(parts[0, ]))
   expect_false(heading %in% none)
   expect_match(none, "<0 rows>", fixed = TRUE, all = FALSE)

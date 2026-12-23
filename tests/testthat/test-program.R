@@ -377,7 +377,7 @@ test_that("copies labeled in another column are flagged with a hint naming the c
   expect_true(qtp_diagnostics(fit)$repeated_source)
   hint <- fit$issues[startsWith(fit$issues, base)]
   expect_length(hint, 1L)
-  expect_match(hint, "in a column named theory_version so that each observation counts once",
+  expect_match(hint, "in a column named theory_version, so that the copies are not counted as repeated sources",
                fixed = TRUE)
   # The same stack labeled in theory_version is one observation per row.
   tv <- rbind(transform(post, theory_version = "v1", delta = .30),
