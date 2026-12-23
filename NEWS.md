@@ -8,7 +8,10 @@ The version before 1.0.0. If you update from 0.2.0, three points matter:
 
 ## Checks of this version
 
-* To be filled in before the version is tagged.
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2), run locally on 2026-12-23.
+* The full set of GitHub checks passed on 2026-12-23 (run 51259744096), each with Status OK: macOS and Windows with the current R, and Ubuntu with R-devel, the current R, the previous minor version and R 4.5.0, the declared minimum.
+* The incoming checks of CRAN, run locally on 2026-12-23, gave no error and no warning. The notes: this is a new submission; five examples took 5 to 9 seconds while another check ran beside it (at most 4 seconds of computing time); and the rendering of formulas in the HTML manual was not checked, because the package V8 is not installed there.
+* The tests run 99.7% of the lines of code.
 
 ## Old names and defaults that end
 
