@@ -623,20 +623,22 @@ progress_pair <- function(x, d, block, a, b, by) {
   tb <- rb$theta
   covariance <- progress_covariance(l, ra$members, ta$weight, rb$members, tb$weight)
   row$change <- tb$delta - ta$delta
-  row$change_se <- sqrt(progress_change_var(l, ra$members, ta, rb$members, tb))
+  row$change_se <- sqrt(progress_change_var(l, ra, rb, l$tau_gen^2))
   # Recomputed reviews with the same weights on the same samples are one
   # forecast; their values and SDs can still differ by rounding.
   same <- x$recomputed && block == "reviews" && row$change_se == 0
   if (same) row$change <- 0
   if (row$change_se > 0) {
     row$change_z <- row$change / row$change_se
-    row$change_p <- 2 * stats::pnorm(-abs(row$change_z))
+    row$change_p <- progress_change_p(l, row$change, function(t2)
+      progress_change_var(l, ra, rb, t2))
   }
   if (ta$var > 0 && tb$var > 0) row$overlap_cor <- covariance / sqrt(ta$var * tb$var)
   if (!row$overlap_known) {
     row$change_se_min <- sqrt(progress_zero(abs(ta$var - tb$var), ta$var + tb$var))
     if (row$change_se_min > 0)
-      row$change_p_max <- 2 * stats::pnorm(-abs(row$change) / row$change_se_min)
+      row$change_p_max <- progress_change_p(l, row$change, function(t2)
+        abs(progress_checkpoint(l, ra, t2)$var - progress_checkpoint(l, rb, t2)$var))
   }
   result <- list(row = row, gains = NULL, strata = NULL, common = list(a = ia, b = ib))
   if (!length(common)) return(result)
@@ -715,28 +717,112 @@ progress_zero <- function(x, size) {
   x
 }
 
-# Variance of the independent residual of a checkpoint, U - pi^2 Q. It is 0 in
-# exact arithmetic when the members imply all of U, and then rounding error.
-progress_resid_var <- function(theta) progress_zero(theta$resid_var, theta$var)
+# The linear form of a checkpoint in the null model with between-sample variance
+# t2 (a vector): its null variance U, the share pi of its members' weights a, and
+# the variance of the independent residual, U - pi^2 Q. The residual is 0 in exact
+# arithmetic when the members imply all of U, and then rounding error.
+progress_checkpoint <- function(l, r, t2) {
+  theta <- r$theta
+  var <- theta$base + theta$share * t2
+  pi <- q <- numeric(length(t2))
+  if (length(theta$a)) {
+    q <- sum(theta$a^2 * l$se[r$members]^2) +
+      t2 * (sum(theta$a^2) + l$paper_cor * paper_cross(theta$a, l$paper[r$members]))
+    pi <- ifelse(q > 0, pmin(1, theta$cover, sqrt(var / q)), 0)
+  }
+  resid <- pmax(0, var - pi^2 * q)
+  resid[resid <= progress_rounding * var] <- 0
+  list(var = var, pi = pi, resid_var = resid)
+}
 
-# Variance of the change from checkpoint a to b (members ma and mb, linear
-# forms ta and tb) under the generating model. It equals Ua + Ub - 2 Cab, but is
+# Variance of the change from checkpoint a to b in the null model with
+# between-sample variance t2 (a vector). It equals Ua + Ub - 2 Cab, but is
 # computed from the differences of the weights: a sum of squares, so that a
 # small variance is not lost in the rounding error of three large terms.
-progress_change_var <- function(l, ma, ta, mb, tb) {
-  v <- progress_resid_var(ta) + progress_resid_var(tb)
-  ids <- union(ma, mb)
+progress_change_var <- function(l, a, b, t2) {
+  ca <- progress_checkpoint(l, a, t2)
+  cb <- progress_checkpoint(l, b, t2)
+  v <- ca$resid_var + cb$resid_var
+  ids <- union(a$members, b$members)
   if (length(ids)) {
-    w <- numeric(length(ids))
-    w[match(mb, ids)] <- tb$weight
-    at <- match(ma, ids)
-    w[at] <- w[at] - ta$weight
-    shared <- l$paper_cor * l$tau_gen^2
-    v <- v + sum(w^2 * (l$se[ids]^2 + l$tau_gen^2 - shared)) +
-      shared * sum(rowsum(w, l$paper[ids])^2)
+    weights <- function(r) {
+      w <- numeric(length(ids))
+      if (length(r$theta$a)) w[match(r$members, ids)] <- r$theta$a
+      w
+    }
+    w <- outer(weights(b), cb$pi) - outer(weights(a), ca$pi)
+    shared <- l$paper_cor * t2
+    v <- v + colSums(w^2 * outer(l$se[ids]^2, t2 - shared, `+`)) +
+      shared * colSums(rowsum(w, l$paper[ids])^2)
   }
   # v is made of squares of the weights' differences, so its share is squared too.
-  if (v > progress_rounding^2 * (ta$var + tb$var)) v else 0
+  ifelse(v > progress_rounding^2 * (ca$var + cb$var), v, 0)
+}
+
+# Quantiles, at the probabilities p, of the confidence distribution of the
+# between-sample variance of a relation whose tau was estimated: the values t2 at
+# which the generalized Q statistic of its samples has the upper-tail probability
+# p. At p = .025 and .975 these are the Q-profile limits (Viechtbauer, 2007). Q(t2)
+# is chi-squared on n - 1 df when the samples are independent. Samples that share
+# papers are correlated; Q is then compared with a scaled chi-squared variable that
+# has the mean and variance of Q under the null model (Satterthwaite).
+progress_tau2 <- function(l, p) {
+  y <- l$estimate
+  v <- l$se^2
+  n <- length(y)
+  linked <- l$paper_cor > 0 && anyDuplicated(l$paper) > 0L
+  # The normal quantile of the lower-tail probability of Q at t2 (a vector).
+  z <- function(t2) {
+    w <- 1 / outer(v, t2, `+`)
+    total <- colSums(w)
+    q <- colSums(w * (y - rep(colSums(w * y) / total, each = n))^2)
+    scale <- 1
+    df <- n - 1
+    if (linked) {
+      shared <- l$paper_cor * t2
+      paper <- rowsum(w, l$paper)
+      # Row i: element i of Sigma w, with w the weights at one t2.
+      sw <- w * outer(v, t2 - shared, `+`) + rep(shared, each = n) * paper[as.character(l$paper), ]
+      middle <- colSums(w * sw)
+      mean <- n - middle / total
+      square <- n + shared^2 * (colSums(paper^2) - colSums(w^2))
+      variance <- 2 * (square - 2 * colSums(w * sw^2) / total + (middle / total)^2)
+      scale <- variance / (2 * mean)
+      df <- 2 * mean^2 / variance
+    }
+    low <- stats::pchisq(q / scale, df, log.p = TRUE)
+    high <- stats::pchisq(q / scale, df, lower.tail = FALSE, log.p = TRUE)
+    ifelse(low < high, stats::qnorm(low, log.p = TRUE), -stats::qnorm(high, log.p = TRUE))
+  }
+  target <- -stats::qnorm(p)
+  start <- z(0)
+  out <- numeric(length(p))
+  above <- target < start
+  if (!any(above)) return(out)
+  lowest <- min(target)
+  top <- max(stats::var(y), mean(v))
+  while (z(top) > lowest) top <- 4 * top
+  # Interpolated in log(t2 + smallest sampling variance), in which it is smooth.
+  shift <- min(v)
+  grid <- seq(log(shift), log(top + shift), length.out = 200L)
+  at <- cummin(z(pmax(0, exp(grid) - shift)))
+  keep <- !duplicated(at) & is.finite(at)
+  curve <- stats::splinefun(rev(at[keep]), rev(grid[keep]), method = "monoH.FC")
+  out[above] <- pmax(0, exp(curve(target[above])) - shift)
+  out
+}
+
+# The two-sided p-value of a change with variance variance(t2). With a supplied
+# tau it is that of a normal deviate; with an estimated one it is the mean over the
+# confidence distribution of tau^2 (midpoint rule in the cube root of the tail
+# probability, which resolves the long upper tail). For samples of equal SE that
+# are small against tau it is the p-value of a t test on n - 1 df.
+progress_change_p <- function(l, change, variance) {
+  if (change == 0) return(1)
+  p <- function(v) 2 * stats::pnorm(-abs(change) / sqrt(v))
+  if (is.na(l$tau_samples)) return(p(variance(l$tau_gen^2)))
+  x <- (seq_len(400L) - .5) / 400
+  sum(p(variance(progress_tau2(l, 1 - x^3))) * 3 * x^2) / sum(3 * x^2)
 }
 
 # Covariance of two checkpoints drawn as linear forms wa' y* and wb' y* over
@@ -764,6 +850,10 @@ progress_null <- function(x, tests, d, reference, draws) {
   n_pair <- length(tests$pairs)
   k <- n_rev + n_pair + (length(tests$chain) > 0L)
   needed <- sort(unique(c(tests$reviews, tests$a, tests$b)))
+  # The between-sample variance of each draw: that of the fit, or evenly spaced
+  # quantiles of its confidence distribution when tau was estimated.
+  tau2 <- if (is.na(l$tau_samples)) rep(l$tau_gen^2, draws) else
+    progress_tau2(l, (seq_len(draws) - .5) / draws)
   rows_max <- max(length(l$sample_id), vapply(reviews, function(r) length(r$rows), 1L))
   chunk <- as.integer(max(50, min(500, floor(2.5e5 / rows_max))))
   # Weight matrices are stored up to a total of 4e6 cells (32 MB).
@@ -820,9 +910,10 @@ progress_null <- function(x, tests, d, reference, draws) {
   done <- 0
   while (done < draws) {
     size <- min(chunk, draws - done)
-    y <- progress_draw_samples(l, size)
+    t2 <- tau2[done + seq_len(size)]
+    y <- progress_draw_samples(l, t2)
     theta <- vector("list", length(reviews))
-    for (i in needed) theta[[i]] <- progress_draw_theta(reviews[[i]], y, size)
+    for (i in needed) theta[[i]] <- progress_draw_theta(l, reviews[[i]], y, t2)
     if (!is.null(cumulative))
       ref <- progress_scores(y[cumulative$targets, , drop = FALSE],
                              progress_reference(l, cumulative, y), cumulative$sd)
@@ -878,15 +969,16 @@ progress_scores <- function(y, mean, sd) {
 }
 
 # One chunk of null draws of the usable samples of a relation (samples x
-# draws): paper effects, sample effects and sampling errors around mu = 0.
-progress_draw_samples <- function(l, size) {
+# draws, with between-sample variance t2 in each draw): paper effects, sample
+# effects and sampling errors around mu = 0.
+progress_draw_samples <- function(l, t2) {
   n <- length(l$sample_id)
-  share <- l$paper_cor * l$tau_gen^2
-  y <- matrix(stats::rnorm(n * size), n, size) *
-    sqrt((1 - l$paper_cor) * l$tau_gen^2 + l$se^2)
-  if (share > 0)
-    y <- y + matrix(stats::rnorm(max(l$paper) * size, 0, sqrt(share)), max(l$paper),
-                    size)[l$paper, , drop = FALSE]
+  size <- length(t2)
+  papers <- max(l$paper)
+  y <- matrix(stats::rnorm(n * size), n, size) * sqrt(outer(l$se^2, (1 - l$paper_cor) * t2, `+`))
+  if (l$paper_cor > 0 && any(t2 > 0))
+    y <- y + (matrix(stats::rnorm(papers * size), papers, size) *
+                rep(sqrt(l$paper_cor * t2), each = papers))[l$paper, , drop = FALSE]
   y
 }
 
@@ -894,12 +986,11 @@ progress_draw_samples <- function(l, size) {
 # independent residual, so that its variance is its null variance U. A
 # residual variance that is only rounding error takes no random numbers, so
 # that the results at a given seed do not depend on rounding.
-progress_draw_theta <- function(r, y, size) {
-  theta <- r$theta
-  out <- if (length(r$members) && any(theta$weight != 0))
-    drop(crossprod(theta$weight, y[r$members, , drop = FALSE])) else numeric(size)
-  resid_var <- progress_resid_var(theta)
-  if (isTRUE(resid_var > 0)) out <- out + sqrt(resid_var) * stats::rnorm(size)
+progress_draw_theta <- function(l, r, y, t2) {
+  form <- progress_checkpoint(l, r, t2)
+  out <- if (any(form$pi > 0))
+    form$pi * drop(crossprod(r$theta$a, y[r$members, , drop = FALSE])) else numeric(length(t2))
+  if (any(form$resid_var > 0)) out <- out + sqrt(form$resid_var) * stats::rnorm(length(t2))
   out
 }
 

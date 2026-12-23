@@ -13,11 +13,14 @@
 #               fit$samples order (year, sample_id). The null model draws one
 #               value y*_i per entry; every index below refers to this order.
 #   paper_id    their paper IDs; paper: paper indices 1..G (match() order).
-#   year, se    their years and sampling SEs s_i.
+#   year, se, estimate   their years, sampling SEs s_i and estimates.
 #   tau         their scoring tau_j (as fit$samples$tau).
 #   tau_gen, paper_cor   the generating tau and paper correlation of the null
 #               model: Sigma_ii = s_i^2 + tau_gen^2, Sigma_il = paper_cor *
 #               tau_gen^2 when i and l share a paper, 0 otherwise.
+#   tau_samples the number of usable samples that tau_gen was estimated from; NA
+#               when it was supplied or taken from other relations. The tests
+#               allow for the uncertainty of an estimated tau_gen only.
 #   cum         integer positions (sorted) of the targets of the cumulative
 #               reference: the samples scored in at least one review row of r
 #               that have a non-empty pool. The pool of target j is every
@@ -47,14 +50,17 @@
 #               the members with tau_w: normalized weights a and U = a' Sigma a
 #               (defined = FALSE, a = numeric(0) without members).
 #     theta     the commitment this fit scores, as a linear form:
-#               list(defined, delta, weight, resid_var, var). Under H0 (mu = 0)
+#               list(defined, delta, weight, resid_var, var, a, cover, base,
+#               share). Under H0 (mu = 0)
 #               theta* = sum(weight * y*[members]) + sqrt(resid_var) * Z with
 #               Z ~ N(0, 1) independent, so Var(theta*) = var (U_c of the
 #               change test). Published: weight = pi * a, resid_var =
 #               max(0, U - pi^2 Q). Recomputed: weight = a, resid_var = 0.
 #               No members or theory: weight = 0, resid_var = U. The overlap
 #               covariance of two reviews is weight_a' Sigma weight_b over the
-#               union of their members.
+#               union of their members. For another tau, var = base + share *
+#               tau^2, and pi follows from it, a and cover = m/k (1 for a
+#               recomputed review); see progress_checkpoint().
 #     avail     list(target, pool): target = sorted positions of the samples
 #               in the scored rows of the review with a non-empty available
 #               pool (integer(0) for none); pool = positions of the review's
@@ -392,8 +398,10 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
   s$tau <- tau_values$tau
   s$tau_source <- tau_values$source
   first <- which(!duplicated(s$relation))
-  tau_gen <- stats::setNames(if (is.numeric(tau)) s$tau[first] else tau_from(s$usable, s, first)$tau,
-                             s$relation[first])
+  own <- if (is.numeric(tau)) list(tau = s$tau[first], source = s$tau_source[first]) else
+    tau_from(s$usable, s, first)
+  tau_gen <- stats::setNames(own$tau, s$relation[first])
+  tau_own <- stats::setNames(own$source == "relation", s$relation[first])
   paper_cor_used <- paper_correlation(s, tau_gen, paper_cor)$value
 
   # Cumulative reference of every sample: earlier usable samples of other papers.
@@ -466,12 +474,16 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
     pub_part <- pub[c("defined", "delta", "a", "U", "Q", "pi")]
     rec_part <- rec[c("defined", "delta", "tau_w", "a", "U")]
     theta <- if (commitment == "recomputed" && !theory) {
-      list(defined = rec$defined, delta = rec$delta, weight = rec$a, resid_var = 0, var = rec$U)
+      list(defined = rec$defined, delta = rec$delta, weight = rec$a, resid_var = 0, var = rec$U,
+           a = rec$a, cover = 1, base = sum(rec$a^2 * s$se[M]^2),
+           share = sum(rec$a^2) + pc * paper_cross(rec$a, s$paper_id[M]))
     } else {
       weight <- if (pub$pi > 0) pub$pi * pub$a else numeric(m)
+      share <- if (is.na(pub$h)) 0 else pub$h + pc * pub$g
       list(defined = pub$defined, delta = pub$delta, weight = weight,
            resid_var = if (pub$defined) max(0, pub$U - pub$pi^2 * pub$Q) else NA_real_,
-           var = pub$U)
+           var = pub$U, a = pub$a, cover = if (m) m / k else 0, base = pub$U - share * tg^2,
+           share = share)
     }
     lin[[c]] <- list(review_id = x$review_id, relation = r, kind = x$kind, year = x$year,
                      cutoff_year = x$cutoff_year, members = M, m = m, k = k,
@@ -520,7 +532,7 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
   reviews_out <- cbind(rv[setdiff(names(rv), ".row")], info)
   rownames(reviews_out) <- NULL
 
-  linear <- review_linear(s, d, lin, tau_gen, paper_cor_used)
+  linear <- review_linear(s, d, lin, tau_gen, paper_cor_used, tau_own)
   samples_out <- s
   rownames(samples_out) <- NULL
   attributes(samples_out)[c("class", "effect_cor", "composites", "has_pooled_in", "issues")] <-
@@ -1311,7 +1323,7 @@ no_review_rows_message <- function(d, rv, info, s, holdout, commitment) {
 
 # The internal linear representation of the fit for qtp_progress(); see the
 # comment at the top of this file.
-review_linear <- function(s, d, lin, tau_gen, paper_cor_used) {
+review_linear <- function(s, d, lin, tau_gen, paper_cor_used, tau_own) {
   scored <- d$included & !is.na(d$estimate) & !is.na(d$se)
   relations <- intersect(names(tau_gen), vapply(lin, `[[`, "", "relation"))
   out <- list()
@@ -1333,8 +1345,9 @@ review_linear <- function(s, d, lin, tau_gen, paper_cor_used) {
     }
     out[[r]] <- list(relation = r, sample_id = s$sample_id[use], paper_id = paper_id,
                      paper = match(paper_id, unique(paper_id)), year = s$year[use],
-                     se = s$se[use], tau = s$tau[use], tau_gen = tau_gen[[r]],
-                     paper_cor = paper_cor_used[[r]],
+                     se = s$se[use], estimate = s$estimate[use], tau = s$tau[use],
+                     tau_gen = tau_gen[[r]], paper_cor = paper_cor_used[[r]],
+                     tau_samples = if (tau_own[[r]]) length(use) else NA_integer_,
                      cum = targets(in_r & !is.na(d$cum_delta)), reviews = reviews)
   }
   out
