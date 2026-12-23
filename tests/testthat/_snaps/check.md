@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 4 WARN, 35 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
@@ -14,9 +14,9 @@
         NOTE  2. Heterogeneity (tau) (7 checks)
               note past an untested cut-off: tau_dl_outside_ci, tau_influential_row;
                 note: tau_k_small, tau_sensitivity, tau_hindsight
-        WARN  3. Independence and dependence (5 checks)
-              warn: icc_z; note: icc_skill, cluster_df, few_clusters_relation,
-                overlap
+        NOTE  3. Independence and dependence (5 checks)
+              note past an untested cut-off: icc_z; note: icc_skill, cluster_df,
+                few_clusters_relation, overlap
         WARN  4. Normality, calibration and scale (9 checks)
               warn: coverage_wide, ref_coverage_wide; note past an untested cut-off:
                 tails, scale_bounds; note: pit_commitment, pit_reference,
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 4 WARN, 35 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -149,15 +149,16 @@
                     (see "Relations with few rows" in ?qtp).
         [PASS] tau_estimator_ratio, tau_fallback
       
-      3. Independence and dependence: WARN
-        [WARN] F test of sources after relations, in the 12 of 35 relations with 5 or
-               more estimates: F(50, 249) = 3.83, p < 1e-6. Relation-adjusted ICC of
-               z within one source = 0.33, design effect 5.54: the 341 scored rows
-               carry the information of about 62 independent rows. Mean z, coverage
-               and the PIT tests on all rows treat the rows as independent; see the
-               one-row-per-source results below. [cluster_p = 1.2e-12; threshold: p
-               >= 0.025; design effect <= 1.25]
-               Try: Rows from the same source are correlated: read mean z, coverage
+      3. Independence and dependence: NOTE
+        [NOTE] F test of sources after relations, in the 10 of 35 relations with 5 or
+               more estimates and rows of several sources: F(50, 243) = 3.88, p <
+               1e-6. Relation-adjusted ICC of z within one source = 0.33, design
+               effect 5.54: the 341 scored rows carry the information of about 62
+               independent rows. Mean z, coverage and the PIT tests on all rows treat
+               the rows as independent; see the one-row-per-source results below.
+               [cluster_p = 8.19e-13; untested cut-off: p >= 0.025; design effect <=
+               1.25]
+               Try: Rows from the same source look correlated: read mean z, coverage
                     and the PIT tests on all rows as optimistic. Use the
                     cluster-robust (CR2) SEs and p-values for mean z and coverage in
                     x$dependence, or analyze one row per source.
@@ -274,8 +275,9 @@
                40 40 38 37 40 29 25 19 14. [ad_p = 5.21e-139; threshold: p >= 0.05]
                Try: The commitments' predictive distributions do not fit the later
                     evidence. Use the coverage, tails and founder checks to tell bias
-                    (location) from overconfidence (spread); this is a finding about
-                    the commitments, not a reason to drop rows.
+                    (location) from overconfidence (spread). With few estimates per
+                    relation, the error of an estimated tau can cause this as well.
+                    It is not a reason to drop rows.
         [NOTE] Reference forecaster's (model check) PIT: Anderson-Darling A^2 = 4.82
                (p 0.003) and KS p 0.040 on all 339 rows (no one-row-per-source draws:
                B = 0; the asymptotic p treats each reference forecast as exact,

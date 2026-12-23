@@ -14,6 +14,8 @@ Run 2026-12-22 at commit e13b0a5 (the frozen protocol): 60,000 programs in 30 ce
 
 No outcome changes the package by itself. The maintainer decides.
 
+**Later (2026-12-22): both stay notes.** Runs made after this record found sound programs in which chance passes the two rules far more often than .05. For `icc_z` see [`sim11-small-relations`](../../sim11-small-relations/report/RECORD.md); for `pit_commitment` see "Found afterwards: relations with few estimates" below.
+
 ## The three conditions
 
 A check may warn when chance alone passes it in at most .05 of sound programs in every layout (C1), when it finds the violation it is for in at least .80 of TPB programs (C2), and when that violation changes a number that the package reports (C3).
@@ -86,6 +88,23 @@ In this order (protocol, section 8):
 3. **The five notes stay.** The help should say how often chance passes their cut-offs. The study also suggests to consider dropping `tau_estimator_ratio` (it found the wrong row in .048) in favor of `tau_sensitivity`.
 4. **One wording of the levels** in the help and in the printed legend (CHA-013), and a note when a user sets a cut-off that is easier to pass than the tested one (CHA-011).
 
+## Found afterwards: relations with few estimates
+
+In 17 of the 18 layouts of sound programs the commitment is an estimate with its own SE, and in the synthetic ones every relation has at least 5 estimates. Programs with exact commitments and fewer estimates were run after the record, with the whole package and the default tau: 300 programs per cell, one row per source, SEs from .03 to .12, B = 100 (`small-relations.R`, `small-relations.csv`). The commitments are the true means. Share of these sound programs with twice the median p of `pit_commitment` below .05:
+
+| Estimates per relation | 60 scored rows, true tau 0 / .05 / .15 | 150 scored rows, true tau 0 / .05 / .15 |
+|---|---|---|
+| 2 | .017 / .037 / **.447** | **.080** / .040 / **.850** |
+| 3 | .013 / .013 / **.177** | .047 / .033 / **.373** |
+| 5 | .017 / .040 / **.077** | .020 / .027 / **.117** |
+
+SEs are at most .029. When the first of k + 1 estimates is the commitment, the share is at most .070, except .180 with two scored estimates per relation, 150 rows and a true tau of .15.
+
+- **Why.** The PIT uses the estimated tau. With few estimates that tau is often 0 or far too large, so z is not standard normal although every commitment is right. The test finds this misfit.
+- **An exact commitment makes it worse.** The SE of an estimated commitment adds to the predictive SD, so the error of tau counts less. Its own row also gives tau one more estimate.
+- **More relations make it worse.** The misfit stays the same and the number of rows grows. So a minimum number of estimates per relation cannot give a level that holds in every program.
+- **What follows.** By the rule of issue 45, `pit_commitment` gives at most a note, as `coverage_narrow` does when tau is estimated. With a known tau and exact commitments, twice the median p keeps its level (protocol, section 3.2); a warning for a supplied tau was not tested here.
+
 ## Against what was foreseen
 
 The five N and the W-ALT of `icc_z` came out as foreseen in section 6.6. `pit_commitment` was open. The frozen rule decided it.
@@ -100,5 +119,6 @@ The five N and the W-ALT of `icc_z` came out as foreseen in section 6.6. `pit_co
 - `verdict.txt`: the printout of the frozen rule. `records.csv`: the records.
 - `chance.csv` (C1), `detection.csv` (C2), `effects.csv` (C3), `rollup.csv`, `truth-check.csv` (gate G4), `curves.csv` (other cut-offs), `cells.csv` (design), `truth-tpb.csv` (the true means and tau of the TPB layout).
 - `ref-coverage.R`, `ref-coverage.csv`, `ref-coverage-base.csv`: the exploratory look at `ref_coverage_narrow`.
+- `small-relations.R`, `small-relations.csv`: programs of relations with few estimates, made afterwards.
 - `session.txt`, `times.txt`: the run.
 - The figures of the single programs are not in the repository because of their size (26 MB).

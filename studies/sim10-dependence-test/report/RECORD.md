@@ -22,6 +22,8 @@ Monte Carlo SEs in this table are at most .004. The largest share of E is .0362 
 
 **What follows.** The third condition of sim8, that dependence changes a number the package reports, concerns the violation and stands. The maintainer accepted a warning by the F test of sim8 on 2026-12-22. This record supports the same warning with the test that does what was meant.
 
+**Later (2026-12-22): `icc_z` stays a note.** Programs of small relations were not part of this study. `sim11-small-relations` and the check in its record found that chance passes E too often there. The test itself, E in place of Z, stays.
+
 **Limits.** Normal errors, known SEs, tau estimated in each relation (DerSimonian-Laird), one size of bias and one of dependence. Review fits, other kinds of tau and levels above .025 were not tested; there `icc_z` stays at most a note.
 
 **Files.** `verdict.txt`: the printout. `shares.csv`: its table. The p-values of all programs (31 MB) are not in the repository; `run.R` makes them again.

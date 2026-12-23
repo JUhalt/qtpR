@@ -105,11 +105,11 @@ test_that("the advice of icc_z does not claim a correlation that the test does n
                    anchor_type = "theory_derived")
     chk <- quiet_check(d, checks = "dependence")
     f <- flags_of(chk, "icc_z")
-    if (f$severity == "note") {
+    if (f$severity == "note" && !f$untested_cutoff) {
       hits <- hits + 1L
       expect_match(check_advice_for("icc_z", chk), "^The F test does not show")
     }
-    if (f$severity == "warning") expect_match(check_advice_for("icc_z", chk), "^Rows from the same source")
+    if (f$untested_cutoff) expect_match(check_advice_for("icc_z", chk), "^Rows from the same source look correlated")
   }
   expect_gt(hits, 0L)
 })
