@@ -23,11 +23,12 @@
 #'   [qtp_samples()] and [qtp_reviews()]. Required columns: `sample_id`,
 #'   `relation`, `year`, `estimate`, `se` (the `estimate` and `se` cells may
 #'   be blank). `se` must be positive where present. Optional columns:
-#'   `paper_id`, `pooled_in`, `metric`, `notes` and any moderators.
+#'   `paper_id`, `pooled_in`, `metric`, `se_metric`, `notes` and any
+#'   moderators.
 #' * `"reviews"`: one row per review and relation. Required columns:
 #'   `review_id`, `relation`, `year`. Optional columns: `cutoff_year`,
-#'   `estimate`, `se`, `tau`, `k`, `model`, `kind`, `corrected`, `metric`
-#'   and `label`. `se` and `tau` must be nonnegative (`se = 0` marks an exact
+#'   `estimate`, `se`, `tau`, `k`, `model`, `kind`, `corrected`, `metric`,
+#'   `se_metric` and `label`. `se` and `tau` must be nonnegative (`se = 0` marks an exact
 #'   theory value; blank cells are allowed), `k` a positive whole number,
 #'   and `cutoff_year` not later than `year`.
 #' * `"membership"`: which reviews pooled which samples. Required columns:
@@ -78,7 +79,14 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
                       if (type == "effects") "qtp_template()" else
                         paste0("qtp_template(type = \"", type, "\")"))
   d <- sheet$data
-  near_miss_columns(names(d), names(qtp_template(type = type)))
+  # se_metric is not a misspelled metric. Optional columns outside the template
+  # are known, but only under their own name, apart from case, spaces, dots and
+  # underscores: one letter off would catch ordinary columns such as "checked".
+  optional <- switch(type, effects = c("se_metric", "original_metric", "se_checked"),
+                     samples = , reviews = "se_metric")
+  letters_of <- function(x) gsub(".", "", normalized_id(x), fixed = TRUE)
+  near_miss_columns(names(d), union(names(qtp_template(type = type)),
+                                    optional[letters_of(optional) %in% letters_of(names(d))]))
   d <- switch(type, effects = check_effects_sheet(d, sheet$decimal_comma),
               samples = check_samples_sheet(d, sheet$decimal_comma),
               reviews = check_reviews_sheet(d, sheet$decimal_comma),
@@ -292,6 +300,27 @@ fill_metric <- function(metric, relation) {
   ifelse(is.na(metric), metric[known][match(relation, relation[known])], metric)
 }
 
+# The issue for values without a metric in a relation whose other rows
+# (`others`: metric, relation) state one. A blank is read as that metric, so a
+# value on another scale would be scored without an error.
+blank_metric_issue <- function(metric, relation, ids, what, others = data.frame(metric, relation)) {
+  use <- fill_metric(c(others$metric, metric), c(others$relation, relation))[nrow(others) + seq_along(metric)]
+  rows <- which(is.na(blank_to_na(metric)) & !is.na(use))
+  if (!length(rows)) return(NULL)
+  paste0(length(rows), " ", what, " state no metric, while the relation uses ", list_items(unique(use[rows])),
+         "; they are read as being on that scale. Check this and fill in metric: ",
+         list_items(paste0("'", unique(ids[rows]), "'")))
+}
+
+# Numbers as text, each with the digits it needs.
+format_each <- function(x) vapply(x, format, "", digits = 4L)
+
+# Two different numbers as text, with enough digits to tell them apart.
+format_apart <- function(a, b) {
+  for (digits in 4:15) if (format(a, digits = digits) != format(b, digits = digits)) break
+  c(format(a, digits = digits), format(b, digits = digits))
+}
+
 name_values <- function(rows, ids, values, label) {
   text <- paste0(ids[rows], ": ", values[rows])
   if (is.null(label)) list_items(paste0("'", text, "'")) else describe_rows(rows, text, label)
@@ -426,6 +455,11 @@ check_membership_sheet <- function(d) {
 #'   `paper_id` (every sample of that paper), `relation` (blank: every
 #'   relation of the review) and `notes`.
 #'
+#' Further columns are kept. For the effects and samples sheets, [qtp_check()]
+#' reads `effect_type`, `delta_effect_type` (effects only), the CI bounds
+#' `ci_lower` and `ci_upper`, and a sample size `n`, `N` or `N_effective` when
+#' the sheet has them.
+#'
 #' A filled-in, hypothetical example of the samples and reviews sheets is
 #' bundled as `checkpoint-example-samples.csv` and
 #' `checkpoint-example-reviews.csv`.
@@ -464,10 +498,7 @@ qtp_template <- function(path = NULL, overwrite = FALSE,
 #' `scored` is drawn as any data frame. For the accumulated scores of a fit,
 #' see [plot.qtp_fit()].
 #'
-#' `qtp_plot()` is the deprecated name of this plot and leaves the package
-#' in version 1.0.0.
-#'
-#' @param x,periods Output of [qtp_trajectory()] or [qtp_periods()].
+#' @param x Output of [qtp_trajectory()] or [qtp_periods()].
 #' @param ... Used only for a selection of columns (see above).
 #' @return A ggplot object.
 #' @family trajectories
@@ -488,15 +519,6 @@ plot.qtp_trajectory <- function(x, ...) {
 #' @export
 plot.qtp_periods <- plot.qtp_trajectory
 
-#' @rdname plot.qtp_trajectory
-#' @export
-qtp_plot <- function(periods) {
-  deprecated("qtp_plot() is deprecated; use plot() on the result of qtp_trajectory() or ",
-             "qtp_periods(). qtpR 1.0.0 will not have it")
-  if (!is_yearly_totals(periods)) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
-  plot.qtp_trajectory(periods)
-}
-
 is_yearly_totals <- function(x) all(c("year", "total", "scored") %in% names(x))
 
 plot_totals <- function(periods) {
@@ -514,34 +536,6 @@ plot_totals <- function(periods) {
                   y = paste("Sum of", if (is.null(score)) "scores" else score_label(score)),
                   caption = "Cross: year with rows but no usable score. Blank years have no scored rows.") +
     ggplot2::theme_minimal(base_size = 12)
-}
-
-#' Table of period totals (deprecated)
-#'
-#' Formats [qtp_periods()] or [qtp_trajectory()] output with
-#' [knitr::kable()]; call that function on the columns you want to show.
-#' `qtp_table()` still works, with a warning, and leaves the package in
-#' version 1.0.0.
-#'
-#' @param periods Output of [qtp_periods()] or [qtp_trajectory()].
-#' @param digits Decimal places.
-#' @param ... Passed to [knitr::kable()].
-#' @return A `knitr_kable` table.
-#' @family trajectories
-#' @examples
-#' if (requireNamespace("knitr", quietly = TRUE)) {
-#'   # In place of qtp_table()
-#'   periods <- qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
-#'   knitr::kable(periods[c("year", "scored", "total", "cumulative")], digits = 3)
-#' }
-#' @export
-qtp_table <- function(periods, digits = 3, ...) {
-  deprecated("qtp_table() is deprecated; use knitr::kable(). qtpR 1.0.0 will not have it")
-  if (!requireNamespace("knitr", quietly = TRUE)) stop("Install knitr to use qtp_table()", call. = FALSE)
-  columns <- c("year", "rows", "scored", "total", "mean_score", "cumulative")
-  if (!all(columns %in% names(periods))) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
-  knitr::kable(periods[columns], digits = digits, col.names = c("Year", "Rows", "Scored",
-               "Total", "Mean per scored row", "Cumulative"), ...)
 }
 
 utils::globalVariables(".data")

@@ -73,7 +73,7 @@ qtp_decompose <- function(fit, by = "review_id") {
                                                                  call. = FALSE)
   d <- fit$rows
   if (by != "program" && !by %in% names(d))
-    stop("Column '", by, "' not found in fit$rows", call. = FALSE)
+    stop("Column '", by, "' not found in fit$rows", moderator_hint(fit, by), call. = FALSE)
   scores <- paste0(rep(c("pub", "rec", "avail", "cum"), each = 2L), c("_crps", "_log"))
   later <- d$included & d$kind == "review" & d$status %in% c("after_cutoff", "after_review") &
     !is.na(d$estimate) & !is.na(d$se)
@@ -109,7 +109,8 @@ qtp_decompose <- function(fit, by = "review_id") {
   })
   out <- do.call(rbind, out)
   rownames(out) <- NULL
-  structure(out, class = c("qtp_decomposition", "data.frame"), by = by)
+  structure(out, class = c("qtp_decomposition", "data.frame"), by = by,
+            mean_crps = mean(as.matrix(x[paste0(c("pub", "rec", "avail", "cum"), "_crps")])))
 }
 
 # Why no review-sample pair can be decomposed.
@@ -133,12 +134,15 @@ no_decomposition_message <- function(d, later, holdout) {
 #' @export
 print.qtp_decomposition <- function(x, digits = 5, ...) {
   columns <- c("group", "component", "n", "clusters", "crps", "log")
-  table <- structure(as.data.frame(x), by = NULL)
+  mean_crps <- attr(x, "mean_crps") %||% 0
+  table <- structure(as.data.frame(x), by = NULL, mean_crps = NULL)
   scores <- intersect(c("crps", "crps_se", "expected_crps", "log", "log_se", "expected_log"),
                       names(table))
   for (column in scores) {
     v <- table[[column]]
-    table[[column]] <- ifelse(is.na(v), "NA", formatC(v, digits = digits, format = "f"))
+    # the CRPS has the units of the estimates, which may be very small
+    table[[column]] <- ifelse(is.na(v), "NA", if (grepl("crps", column)) decimals(drop_rounding(v, mean_crps), digits) else
+      formatC(v, digits = digits, format = "f"))
   }
   if (!nrow(x) || !all(columns %in% names(x))) {
     print(table, ...)

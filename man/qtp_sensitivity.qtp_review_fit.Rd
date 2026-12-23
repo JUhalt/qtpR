@@ -29,6 +29,14 @@ no scored pairs instead of an error.
 }
 \details{
 Theory values are scored on their stated value under both commitments.
+
+With \code{reference = "cumulative"}, skill is defined only for samples published
+after the cutoff year that the review did not pool. The holdouts
+\code{"after_cutoff"}, \code{"outside"} and \code{"none"} therefore always give the same
+skill. Equal values there are not a sign of robustness; compare
+\code{"after_review"} instead. The function does not vary tau, \code{paper_cor}, the
+cutoff years or the samples. Refit for these; Step 7 of
+\code{vignette("procedure", package = "qtpR")} shows how.
 }
 \examples{
 samples <- qtp_read(system.file("extdata", "checkpoint-example-samples.csv",

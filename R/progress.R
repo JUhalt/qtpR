@@ -45,8 +45,10 @@
 #'    `expected_crps_gain`. A more precise checkpoint is expected to win
 #'    slightly even if nothing changed.
 #' 3. *Is the gain larger than precision explains, treating both checkpoints
-#'    as estimates of a stable effect?* `p_stable_crps`. This is the test of
-#'    whether the field learned something.
+#'    as estimates of a stable effect?* `p_stable_crps`. A small value says
+#'    that the gain does not fit a stable effect. It points to progress only
+#'    when `excess_crps_gain` is positive, and a drifting effect, selective
+#'    publication or a wrong published value can also cause it.
 #' 4. *Did the pooled estimate move?* `change` and `change_p`. This is about
 #'    the estimates and needs no new samples, but it has little power when
 #'    the effect drifts.
@@ -87,11 +89,9 @@
 #' sample once, \eqn{y^*_i = a_{p(i)} + b_i + e_i} with paper effects
 #' \eqn{a_p \sim N(0, \rho_p \tau_g^2)}, sample effects
 #' \eqn{b_i \sim N(0, (1 - \rho_p) \tau_g^2)} and sampling errors
-#' \eqn{e_i \sim N(0, s_i^2)}, where \eqn{\tau_g} and \eqn{\rho_p} are
-#' `fit$tau_gen` and `fit$paper_cor_used`. \eqn{\tau_g} is the supplied
-#' `tau`, or else the DerSimonian-Laird estimate from all usable samples of
-#' the relation (the scoring \eqn{\tau_j} with `tau = "relation"`). The
-#' samples thus have covariance \eqn{\Sigma} with \eqn{\Sigma_{ii} = s_i^2 +
+#' \eqn{e_i \sim N(0, s_i^2)}, where \eqn{\rho_p} is `fit$paper_cor_used`
+#' and \eqn{\tau_g} is the between-sample SD, as described under "The tau of
+#' the tests" below. The samples thus have covariance \eqn{\Sigma} with \eqn{\Sigma_{ii} = s_i^2 +
 #' \tau_g^2}, \eqn{\Sigma_{il} = \rho_p \tau_g^2} for two samples of one
 #' paper and 0 otherwise. The null variance \eqn{U_c} of checkpoint \eqn{c}
 #' is its \eqn{u^2} from [qtp_reviews()] evaluated at \eqn{\tau_g} instead
@@ -127,8 +127,11 @@
 #' conditional gain (answer 1) for such pairs. Draws that differ by less than
 #' 1e-12 of the predictive SDs (of 1 for the log score) count as equal, because
 #' such differences are rounding error.
-#' `null_mean_*` is the mean of the draws, which equals the precision-only
-#' expectation when the scoring \eqn{\tau} is the generating one.
+#' `null_mean_*` is the mean of the draws. It equals the precision-only
+#' expectation, up to Monte Carlo error, when `tau` was supplied and no
+#' review is scored on its own members (any `holdout` but `"none"`). With an
+#' estimated \eqn{\tau} it differs, and with two or three samples it is
+#' unstable.
 #'
 #' **4. Change test.** `change` is \eqn{\delta_b - \delta_a}, with
 #' \eqn{SE = \sqrt{U_a + U_b - 2 C_{ab}}}, where \eqn{C_{ab}} is the
@@ -139,16 +142,22 @@
 #' \eqn{A_p}, \eqn{B_p} their sums within paper \eqn{p},
 #' \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
 #'   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
-#' `change_z` is the change divided by this SE, and `change_p`
-#' \eqn{= 2 \Phi(-|z|)}; both are `NA` when the SE is 0, as for the pairs
-#' without a test under 3. When two published reviews pooled the same samples
+#' `change_se` is this SE at `fit$tau_gen`, and `change_z` the change
+#' divided by it. `change_p` is \eqn{2 \Phi(-|z|)} when \eqn{\tau_g} is taken
+#' as known or the SE does not depend on it (two theory values), and otherwise
+#' the mean of this p-value over the values of \eqn{\tau_g} described below, so
+#' it can differ from the p-value of `change_z` alone. When the SE is 0,
+#' `change_z` and `change_p` are `NA`, as for the pairs without a test under 3.
+#' With an estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
+#' under 3. When two published reviews pooled the same samples
 #' and their members imply at least their SEs, only the difference between the
 #' two SEs is left: SEs of .030 and .031 then give the change a very small SE
 #' and a very small p-value. Read this as a sign that the two reviews analyzed
 #' the same data differently, not as evidence of change. The print says so for
 #' reviews with the same members in the data (counting those with an estimate
 #' and SE).
-#' `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+#' `overlap_cor` is \eqn{C_{ab} / \sqrt{U_a U_b}} (`NA` when one of the two
+#' variances is 0). When a
 #' review has no members in the data its overlap is unknown
 #' (`overlap_known = FALSE`) and taken as 0, which gives the largest SE.
 #' `change_se_min` \eqn{= \sqrt{|U_a - U_b|}} and `change_p_max` give the
@@ -162,6 +171,48 @@
 #' \eqn{C_{ab}} can exceed \eqn{\min(U_a, U_b)}, up to
 #' \eqn{\sqrt{U_a U_b}}, and the p-value with the overlap known can then lie
 #' outside the range from `change_p_max` to `change_p`.
+#'
+#' **The tau of the tests.** A supplied `tau` is the \eqn{\tau_g} of tests 3
+#' and 4. Otherwise \eqn{\tau_g} was estimated from the usable samples of the
+#' relation (`fit$tau_gen`, the DerSimonian-Laird estimate), and a few samples
+#' estimate it badly. Taken as known, it makes the tests reject a stable
+#' effect too often when the reviews pooled samples that are not in the data.
+#' The tests therefore use the confidence distribution of \eqn{\tau^2} that
+#' the samples give. Its quantile at the probability \eqn{q} is the
+#' \eqn{\tau^2} at which the generalized Q statistic of the samples has the
+#' upper-tail probability \eqn{q}, and 0 if there is none. When no two samples
+#' share a paper, or \eqn{\rho_p = 0}, the quantiles at .025 and .975 are the
+#' Q-profile interval that [qtp_check()] reports (Viechtbauer, 2007).
+#' Otherwise Q is compared with a scaled chi-squared variable with the mean and
+#' variance that \eqn{\rho_p} implies, and the interval differs from that of
+#' [qtp_check()], which treats the samples as independent.
+#'
+#' Draw \eqn{d} of test 3 uses the quantile at \eqn{(d - .5) / D}, for the
+#' samples and for \eqn{U_c}. The forecasts keep the \eqn{\tau_j} with which
+#' they were scored. `change_p` averages over the same distribution. When the
+#' SEs are small against \eqn{\tau} and no two samples share a paper (or
+#' \eqn{\rho_p = 0}), it is the p-value of a *t* test on \eqn{n - 1} df for
+#' \eqn{n} samples; samples that share papers count for fewer df. Nagashima et
+#' al. (2019) use a confidence distribution of \eqn{\tau^2} in the same way
+#' for prediction intervals. The print shows the middle 95% of the values
+#' (`settings$tau_lo`, `settings$tau_hi`). They can lie far from
+#' `fit$tau_gen` when a few very precise samples dominate the
+#' DerSimonian-Laird estimate (the check `tau_dl_outside_ci` of
+#' [qtp_check()]). The p-values then follow the interval, while the scores and
+#' `change_z` use `fit$tau_gen`.
+#'
+#' When all members of the reviews are in the data, these tests are
+#' conservative with few samples. If the SEs are small against \eqn{\tau} and
+#' no two samples share a paper, the change test at .05 rejects a stable effect
+#' in .012 of cases with 10 samples, .032 with 20 and .041 with 40, so that not
+#' rejecting is weak evidence.
+#'
+#' Three kinds of \eqn{\tau_g} are taken as known besides a supplied one. A
+#' relation with fewer than two usable samples takes the median of the other
+#' relations, or 0 when no relation has two. A relation whose samples all come
+#' from one paper keeps its estimate when `paper_cor` is 1, because samples
+#' that share one true effect say nothing about \eqn{\tau}.
+#' `settings$tau_source` names the source for each relation.
 #'
 #' @section Random numbers:
 #' All draws happen inside `qtp_progress()`, in chunks of at most 500 (fewer
@@ -180,13 +231,44 @@
 #' These apply to [qtp_reviews()] fits and to the tests here.
 #'
 #' 1. **Plug-in heterogeneity.** The predictive distributions take
-#'    \eqn{\tau} and `paper_cor` as known, so they are overconfident when
-#'    few samples inform them, and every test is conditional on them. They
-#'    are normal, not the t distributions that would allow for the
-#'    uncertainty in \eqn{\tau} (IntHout et al., 2016). A `paper_cor`
+#'    \eqn{\tau} and `paper_cor` as known. With few samples their intervals
+#'    can be wrong in either direction. With `tau = "relation"`, a forecast
+#'    made from the samples of the same relation (the reference, or a review
+#'    whose members are all in the data) has intervals that are too wide,
+#'    because its own misses widen \eqn{\tau}. A theory value, or a review
+#'    with few or none of its members in the data, can have intervals that are
+#'    too narrow. With `tau = "prequential"` the intervals are often too
+#'    narrow. See "Relations with few rows" in [qtp()]. The intervals are
+#'    normal, not the t intervals that allow for the uncertainty in
+#'    \eqn{\tau} (IntHout et al., 2016). Tests 3 and 4 allow for the
+#'    uncertainty of a \eqn{\tau} estimated from the relation's samples, but
+#'    take a supplied \eqn{\tau} and `paper_cor` as known. A `paper_cor`
 #'    estimated from few papers is noisy (an issue then suggests refits with
-#'    `paper_cor = 0` and `1`); when the samples of a paper agree, the
-#'    estimate errs towards 1, which is conservative.
+#'    `paper_cor = 0` and `1`). With few papers it is often too low, and the
+#'    tests then reject too often. The refit with `paper_cor = 1` is usually
+#'    the conservative one.
+#'
+#'     *Measured error rates.* In `studies/sim12-few-samples/` (one relation,
+#'     three reviews of a stable effect, one sample per paper, \eqn{\tau} of
+#'     0, .05 and .15), no test at .05 rejected in more than .067 of cases
+#'     with 5 samples, .068 with 10, .058 with 20 and .060 with 40. Tests
+#'     that take the estimated \eqn{\tau} as known, as in versions before
+#'     1.0.0, rejected in up to .148, .108, .080 and .069. In
+#'     `studies/sim13-paper-reviews/` (three samples per paper, `paper_cor`
+#'     estimated, reviews whose SEs allow for the dependence), the largest rate
+#'     was .074 with 6 papers and .064 with 12. With 3 papers and \eqn{\tau} at
+#'     three times the SE, the stable-effect tests rejected in up to .102 (CRPS)
+#'     and .081 (log score); the change test stayed at .061. Four and five
+#'     papers were not tested. So do not rely on a stable-effect p-value near
+#'     .05 when the samples come from fewer than 6 papers with several samples
+#'     each. When the reviews ignored the dependence, the tests rejected in up
+#'     to .143 (sim12); see limitation 10.
+#'
+#'     The tests pay for this with power when all members of the reviews are in
+#'     the data. They detected a change of the mean from .10 to .30 less often
+#'     than tests that take \eqn{\tau} as known: with 10 samples by up to .28
+#'     (.54 against .82), with 20 by up to .07 (.39 against .46), with 40 by up
+#'     to .02.
 #' 2. **Hindsight \eqn{\tau}.** With `tau = "relation"`, \eqn{\tau} comes
 #'    from all samples, including later ones, so a drifting effect is partly
 #'    absorbed as heterogeneity and coverage looks better than it was. Every
@@ -199,9 +281,15 @@
 #' 4. **Membership errors.** A member missing from `pooled_in` is treated as
 #'    a sample the review did not pool: published after the cutoff year (in
 #'    press at the search), it becomes a forecast of the review's own data;
-#'    published earlier, it counts as missed. The issues list candidate
-#'    unrecorded members and a large share of missed samples;
-#'    `holdout = "after_review"` is a stricter sensitivity analysis.
+#'    published earlier, it counts as missed. The issues name candidate
+#'    unrecorded members only among samples published before the cutoff
+#'    year. When `k` is blank they also report a review that missed most of
+#'    the earlier samples. They do not name samples published after the cutoff
+#'    year, although these are the ones that are scored. If a review lists
+#'    fewer members than its `k`, check those samples by hand, above all the
+#'    ones published between the cutoff and the review.
+#'    `holdout = "after_review"` leaves these out and is a stricter
+#'    sensitivity analysis.
 #' 5. **Scope mismatch.** New samples may fall outside a review's inclusion
 #'    criteria, so define relations narrowly. The selection component of
 #'    [qtp_decompose()] reflects the remaining mismatch.
@@ -221,9 +309,31 @@
 #'    dates are never paired.
 #' 10. **The stable null** assumes the stated SEs, normal effects and
 #'    errors, the generating model above, and that members missing from the
-#'    data are independent across reviews. Shared unseen members would
-#'    raise the overlap, so this last assumption makes both the
-#'    stable-effect test and the change test conservative.
+#'    data are independent across reviews.
+#'
+#'     *Reviews that ignore dependence.* A review that pools several samples
+#'     per paper as if they were independent states an SE that is too small,
+#'     and the tests then reject too often. With three samples per paper whose
+#'     true effects correlate .5, no members in the data and a known
+#'     \eqn{\tau}, the change test at .05 rejects a stable effect in .110 of
+#'     cases when \eqn{\tau} equals the SE of a sample, and in .155 when it is
+#'     three times as large. Prefer estimates and SEs of reviews that allowed
+#'     for the dependence.
+#'
+#'     *Reviews that share unseen members.* For the change test, and for the
+#'     stable-effect test of a single pair, shared members that are not in the
+#'     data make the test conservative. This is not always so for the test of a
+#'     relation (`$relations`), which adds up several pairs. When the later
+#'     reviews share unseen members with each other but not with the first
+#'     review, it rejected at .05 in up to .070 of cases with 3 reviews, .097
+#'     with 5 and .138 with 8 with `pairs = "first"`; in .058, .074 and .077
+#'     with `pairs = "successive"`; and in at most .055 with `pairs = "all"`
+#'     (`studies/sim12-few-samples/`, \eqn{\tau} known, a first review of 10 to
+#'     50 samples). These are not upper limits: with a first review much larger
+#'     than the later ones, a calculation gives .09, .13 and .18 for `"first"`.
+#'     When each review contained the unseen members of
+#'     the smaller ones, the rates were at most .026 with `"successive"`, .039
+#'     with `"all"` and .066 with `"first"`.
 #'
 #'     *Selective publication and growing samples.* When the mean effect over
 #'     conducted studies is stable, but studies that are not significant in
@@ -252,8 +362,10 @@
 #'     run gives no evidence that it would remove them.
 #'
 #'     *Sheets that differ from the generator's.* The simulations behind the
-#'     size of these tests use the idealized sheets of
-#'     [qtp_simulate_reviews()]. On perturbed sheets (test SIM-028 of
+#'     size of these tests, except those of limitation 1, use the idealized
+#'     sheets of [qtp_simulate_reviews()]. SIM-012 and SIM-028 were run before version
+#'     1.0.0, when the tests took the estimated tau as known; with the 93
+#'     samples of these sheets the difference is small. On perturbed sheets (test SIM-028 of
 #'     `studies/sim3-defaults/`, at a stable effect, \eqn{\tau} = .10, one
 #'     sample per paper, three reviews seven years apart), two limits were
 #'     found. A published value off by .5 or 1 of its SEs makes the tests
@@ -332,7 +444,12 @@
 #'     `sample_id` in front; `summary()` gives clustered means.
 #'   * `settings`: `pairs`, `by`, `draws`, `seed` (`NA` when no draws were
 #'     made), and the fit's `commitment`, `holdout`, `reference`,
-#'     `paper_cor_used` and `tau_gen`.
+#'     `paper_cor_used` and `tau_gen`; and for each relation `tau_source`
+#'     (`"relation"` when its own samples estimated tau, `"supplied"`,
+#'     `"other relations"`, `"none (0)"` or `"one paper"`), `tau_samples`, the
+#'     number of samples that estimated it, and `tau_lo` and `tau_hi`, the
+#'     middle 95% of the values that the tests use. The last three are `NA`
+#'     when the tests take tau as known.
 #'
 #'   `summary()` returns `relations` (class `qtp_progress_summary`) and
 #'   `as.data.frame()` returns `pairs`; neither draws again.
@@ -360,10 +477,19 @@
 #'   estimation in three-level meta-analysis. *Research Synthesis Methods,
 #'   2*(1), 61-76. \doi{10.1002/jrsm.35}
 #'
+#'   Nagashima, K., Noma, H., & Furukawa, T. A. (2019). Prediction intervals
+#'   for random-effects meta-analysis: A confidence distribution approach.
+#'   *Statistical Methods in Medical Research, 28*(6), 1689-1702.
+#'   \doi{10.1177/0962280218773520}
+#'
 #'   Raudenbush, S. W. (2009). Analyzing effect sizes: Random-effects
 #'   models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), *The
 #'   handbook of research synthesis and meta-analysis* (2nd ed., pp.
 #'   295-315). Russell Sage Foundation.
+#'
+#'   Viechtbauer, W. (2007). Confidence intervals for the amount of
+#'   heterogeneity in meta-analysis. *Statistics in Medicine, 26*(1), 37-52.
+#'   \doi{10.1002/sim.2514}
 #'
 #'   West, K. D. (1996). Asymptotic inference about predictive ability.
 #'   *Econometrica, 64*(5), 1067-1084. \doi{10.2307/2171956}
@@ -391,8 +517,8 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
            call. = FALSE)
     if (!by %in% names(d)) {
       near <- near_match(by, names(d))
-      stop("Column '", by, "' not found in fit$rows", if (nzchar(near)) paste0(" (", near, ")"),
-           call. = FALSE)
+      stop("Column '", by, "' not found in fit$rows",
+           if (nzchar(near)) paste0(" (", near, ")") else moderator_hint(fit, by), call. = FALSE)
     }
   }
   if (!is.numeric(draws) || length(draws) != 1L || !is.finite(draws) || draws < 0 ||
@@ -405,6 +531,10 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
   if (!length(fit$linear))
     stop("The fit has no relation with both usable samples and reviews, so there is nothing ",
          "to compare", call. = FALSE)
+
+  if (any(vapply(fit$linear, function(l) is.null(l$tau_source), NA)))
+    stop("This fit comes from a version of qtpR before 1.0.0 and lacks what the tests need. ",
+         "Run qtp_reviews() again", call. = FALSE)
 
   plan <- lapply(fit$linear, progress_plan, d = d, pairs = pairs,
                  recomputed = fit$commitment == "recomputed")
@@ -443,12 +573,18 @@ qtp_progress <- function(fit, pairs = c("successive", "first", "all"), by = NULL
     progress_bind(lapply(parts, `[[`, "strata"), progress_strata_template())
   gains <- progress_bind(lapply(parts, `[[`, "gains"), progress_gain_template())
   class(gains) <- c("qtp_comparison", "data.frame")
+  # The middle 95% of the tau values that the tests use, NA for a tau taken as known
+  range <- vapply(fit$linear, function(l) if (is.na(l$tau_samples)) c(NA_real_, NA_real_) else
+    sqrt(progress_tau2(l, c(.025, .975))), numeric(2))
   structure(list(pairs = pair_table$table, reviews = review_table$table,
                  relations = relations$table, strata = strata, gains = gains,
                  settings = list(pairs = pairs, by = by, draws = draws, seed = seed,
                                  commitment = fit$commitment, holdout = fit$holdout,
                                  reference = fit$reference, paper_cor_used = fit$paper_cor_used,
-                                 tau_gen = fit$tau_gen)),
+                                 tau_gen = fit$tau_gen,
+                                 tau_source = vapply(fit$linear, `[[`, "", "tau_source"),
+                                 tau_samples = vapply(fit$linear, `[[`, 1L, "tau_samples"),
+                                 tau_lo = range[1L, ], tau_hi = range[2L, ])),
             class = "qtp_progress",
             null_sd = list(pairs = pair_table$sd, reviews = review_table$sd,
                            relations = relations$sd))
@@ -623,20 +759,22 @@ progress_pair <- function(x, d, block, a, b, by) {
   tb <- rb$theta
   covariance <- progress_covariance(l, ra$members, ta$weight, rb$members, tb$weight)
   row$change <- tb$delta - ta$delta
-  row$change_se <- sqrt(progress_change_var(l, ra$members, ta, rb$members, tb))
+  row$change_se <- sqrt(progress_change_var(l, ra, rb, l$tau_gen^2))
   # Recomputed reviews with the same weights on the same samples are one
   # forecast; their values and SDs can still differ by rounding.
   same <- x$recomputed && block == "reviews" && row$change_se == 0
   if (same) row$change <- 0
   if (row$change_se > 0) {
     row$change_z <- row$change / row$change_se
-    row$change_p <- 2 * stats::pnorm(-abs(row$change_z))
+    row$change_p <- progress_change_p(l, row$change, function(t2)
+      progress_change_var(l, ra, rb, t2))
   }
   if (ta$var > 0 && tb$var > 0) row$overlap_cor <- covariance / sqrt(ta$var * tb$var)
   if (!row$overlap_known) {
     row$change_se_min <- sqrt(progress_zero(abs(ta$var - tb$var), ta$var + tb$var))
     if (row$change_se_min > 0)
-      row$change_p_max <- 2 * stats::pnorm(-abs(row$change) / row$change_se_min)
+      row$change_p_max <- progress_change_p(l, row$change, function(t2)
+        abs(progress_checkpoint(l, ra, t2)$var - progress_checkpoint(l, rb, t2)$var))
   }
   result <- list(row = row, gains = NULL, strata = NULL, common = list(a = ia, b = ib))
   if (!length(common)) return(result)
@@ -715,28 +853,112 @@ progress_zero <- function(x, size) {
   x
 }
 
-# Variance of the independent residual of a checkpoint, U - pi^2 Q. It is 0 in
-# exact arithmetic when the members imply all of U, and then rounding error.
-progress_resid_var <- function(theta) progress_zero(theta$resid_var, theta$var)
+# The linear form of a checkpoint in the null model with between-sample variance
+# t2 (a vector): its null variance U, the share pi of its members' weights a, and
+# the variance of the independent residual, U - pi^2 Q. The residual is 0 in exact
+# arithmetic when the members imply all of U, and then rounding error.
+progress_checkpoint <- function(l, r, t2) {
+  theta <- r$theta
+  var <- theta$base + theta$share * t2   # both terms are at least 0
+  pi <- q <- numeric(length(t2))
+  if (length(theta$a)) {
+    q <- sum(theta$a^2 * l$se[r$members]^2) +
+      t2 * (sum(theta$a^2) + l$paper_cor * paper_cross(theta$a, l$paper[r$members]))
+    pi <- ifelse(q > 0, pmin(1, theta$cover, sqrt(var / q)), 0)
+  }
+  resid <- pmax(0, var - pi^2 * q)
+  resid[resid <= progress_rounding * var] <- 0
+  list(var = var, pi = pi, resid_var = resid)
+}
 
-# Variance of the change from checkpoint a to b (members ma and mb, linear
-# forms ta and tb) under the generating model. It equals Ua + Ub - 2 Cab, but is
+# Variance of the change from checkpoint a to b in the null model with
+# between-sample variance t2 (a vector). It equals Ua + Ub - 2 Cab, but is
 # computed from the differences of the weights: a sum of squares, so that a
 # small variance is not lost in the rounding error of three large terms.
-progress_change_var <- function(l, ma, ta, mb, tb) {
-  v <- progress_resid_var(ta) + progress_resid_var(tb)
-  ids <- union(ma, mb)
+progress_change_var <- function(l, a, b, t2) {
+  ca <- progress_checkpoint(l, a, t2)
+  cb <- progress_checkpoint(l, b, t2)
+  v <- ca$resid_var + cb$resid_var
+  ids <- union(a$members, b$members)
   if (length(ids)) {
-    w <- numeric(length(ids))
-    w[match(mb, ids)] <- tb$weight
-    at <- match(ma, ids)
-    w[at] <- w[at] - ta$weight
-    shared <- l$paper_cor * l$tau_gen^2
-    v <- v + sum(w^2 * (l$se[ids]^2 + l$tau_gen^2 - shared)) +
-      shared * sum(rowsum(w, l$paper[ids])^2)
+    weights <- function(r) {
+      w <- numeric(length(ids))
+      if (length(r$theta$a)) w[match(r$members, ids)] <- r$theta$a
+      w
+    }
+    w <- outer(weights(b), cb$pi) - outer(weights(a), ca$pi)
+    shared <- l$paper_cor * t2
+    v <- v + colSums(w^2 * outer(l$se[ids]^2, t2 - shared, `+`)) +
+      shared * colSums(rowsum(w, l$paper[ids])^2)
   }
   # v is made of squares of the weights' differences, so its share is squared too.
-  if (v > progress_rounding^2 * (ta$var + tb$var)) v else 0
+  ifelse(v > progress_rounding^2 * (ca$var + cb$var), v, 0)
+}
+
+# Quantiles, at the probabilities p, of the confidence distribution of the
+# between-sample variance of a relation whose tau was estimated: the values t2 at
+# which the generalized Q statistic of its samples has the upper-tail probability
+# p. At p = .025 and .975 these are the Q-profile limits (Viechtbauer, 2007). Q(t2)
+# is chi-squared on n - 1 df when the samples are independent. Samples that share
+# papers are correlated; Q is then compared with a scaled chi-squared variable that
+# has the mean and variance of Q under the null model (Satterthwaite).
+progress_tau2 <- function(l, p) {
+  y <- l$estimate
+  v <- l$se^2
+  n <- length(y)
+  linked <- l$paper_cor > 0 && anyDuplicated(l$paper) > 0L
+  # The normal quantile of the lower-tail probability of Q at t2 (a vector).
+  z <- function(t2) {
+    w <- 1 / outer(v, t2, `+`)
+    total <- colSums(w)
+    q <- colSums(w * (y - rep(colSums(w * y) / total, each = n))^2)
+    scale <- 1
+    df <- n - 1
+    if (linked) {
+      shared <- l$paper_cor * t2
+      paper <- rowsum(w, l$paper)
+      # Row i: element i of Sigma w, with w the weights at one t2.
+      sw <- w * outer(v, t2 - shared, `+`) + rep(shared, each = n) * paper[as.character(l$paper), ]
+      middle <- colSums(w * sw)
+      mean <- n - middle / total
+      square <- n + shared^2 * (colSums(paper^2) - colSums(w^2))
+      variance <- 2 * (square - 2 * colSums(w * sw^2) / total + (middle / total)^2)
+      scale <- variance / (2 * mean)
+      df <- 2 * mean^2 / variance
+    }
+    low <- stats::pchisq(q / scale, df, log.p = TRUE)
+    high <- stats::pchisq(q / scale, df, lower.tail = FALSE, log.p = TRUE)
+    ifelse(low < high, stats::qnorm(low, log.p = TRUE), -stats::qnorm(high, log.p = TRUE))
+  }
+  target <- -stats::qnorm(p)
+  start <- z(0)
+  out <- numeric(length(p))
+  above <- target < start
+  if (!any(above)) return(out)
+  lowest <- min(target)
+  top <- max(stats::var(y), mean(v))
+  while (isTRUE(z(top) > lowest)) top <- 4 * top
+  # Interpolated in log(t2 + smallest sampling variance), in which it is smooth.
+  shift <- min(v)
+  grid <- seq(log(shift), log(top + shift), length.out = 200L)
+  at <- cummin(z(pmax(0, exp(grid) - shift)))
+  keep <- !duplicated(at) & is.finite(at)
+  curve <- stats::splinefun(rev(at[keep]), rev(grid[keep]), method = "monoH.FC")
+  out[above] <- pmax(0, exp(curve(target[above])) - shift)
+  out
+}
+
+# The two-sided p-value of a change with variance variance(t2). With a supplied
+# tau it is that of a normal deviate; with an estimated one it is the mean over the
+# confidence distribution of tau^2 (midpoint rule in the cube root of the tail
+# probability, which resolves the long upper tail). For samples of different papers
+# whose SEs are small against tau it is the p-value of a t test on n - 1 df.
+progress_change_p <- function(l, change, variance) {
+  if (change == 0) return(1)
+  p <- function(v) 2 * stats::pnorm(-abs(change) / sqrt(v))
+  if (is.na(l$tau_samples)) return(p(variance(l$tau_gen^2)))
+  x <- (seq_len(400L) - .5) / 400
+  sum(p(variance(progress_tau2(l, 1 - x^3))) * 3 * x^2) / sum(3 * x^2)
 }
 
 # Covariance of two checkpoints drawn as linear forms wa' y* and wb' y* over
@@ -764,6 +986,10 @@ progress_null <- function(x, tests, d, reference, draws) {
   n_pair <- length(tests$pairs)
   k <- n_rev + n_pair + (length(tests$chain) > 0L)
   needed <- sort(unique(c(tests$reviews, tests$a, tests$b)))
+  # The between-sample variance of each draw: that of the fit, or evenly spaced
+  # quantiles of its confidence distribution when tau was estimated.
+  tau2 <- if (is.na(l$tau_samples)) rep(l$tau_gen^2, draws) else
+    progress_tau2(l, (seq_len(draws) - .5) / draws)
   rows_max <- max(length(l$sample_id), vapply(reviews, function(r) length(r$rows), 1L))
   chunk <- as.integer(max(50, min(500, floor(2.5e5 / rows_max))))
   # Weight matrices are stored up to a total of 4e6 cells (32 MB).
@@ -820,9 +1046,10 @@ progress_null <- function(x, tests, d, reference, draws) {
   done <- 0
   while (done < draws) {
     size <- min(chunk, draws - done)
-    y <- progress_draw_samples(l, size)
+    t2 <- tau2[done + seq_len(size)]
+    y <- progress_draw_samples(l, t2)
     theta <- vector("list", length(reviews))
-    for (i in needed) theta[[i]] <- progress_draw_theta(reviews[[i]], y, size)
+    for (i in needed) theta[[i]] <- progress_draw_theta(l, reviews[[i]], y, t2)
     if (!is.null(cumulative))
       ref <- progress_scores(y[cumulative$targets, , drop = FALSE],
                              progress_reference(l, cumulative, y), cumulative$sd)
@@ -830,7 +1057,6 @@ progress_null <- function(x, tests, d, reference, draws) {
     pair_crps <- pair_log <- matrix(0, max(n_pair, 1L), size)
     for (i in needed) {
       p <- prep[[i]]
-      if (!length(p$pos)) next
       yi <- y[p$pos, , drop = FALSE]
       s <- progress_scores(yi, rep(theta[[i]], each = nrow(yi)), p$sd)
       if (length(p$ok)) {
@@ -879,15 +1105,16 @@ progress_scores <- function(y, mean, sd) {
 }
 
 # One chunk of null draws of the usable samples of a relation (samples x
-# draws): paper effects, sample effects and sampling errors around mu = 0.
-progress_draw_samples <- function(l, size) {
+# draws, with between-sample variance t2 in each draw): paper effects, sample
+# effects and sampling errors around mu = 0.
+progress_draw_samples <- function(l, t2) {
   n <- length(l$sample_id)
-  share <- l$paper_cor * l$tau_gen^2
-  y <- matrix(stats::rnorm(n * size), n, size) *
-    sqrt((1 - l$paper_cor) * l$tau_gen^2 + l$se^2)
-  if (share > 0)
-    y <- y + matrix(stats::rnorm(max(l$paper) * size, 0, sqrt(share)), max(l$paper),
-                    size)[l$paper, , drop = FALSE]
+  size <- length(t2)
+  papers <- max(l$paper)
+  y <- matrix(stats::rnorm(n * size), n, size) * sqrt(outer(l$se^2, (1 - l$paper_cor) * t2, `+`))
+  if (l$paper_cor > 0 && any(t2 > 0))
+    y <- y + (matrix(stats::rnorm(papers * size), papers, size) *
+                rep(sqrt(l$paper_cor * t2), each = papers))[l$paper, , drop = FALSE]
   y
 }
 
@@ -895,12 +1122,11 @@ progress_draw_samples <- function(l, size) {
 # independent residual, so that its variance is its null variance U. A
 # residual variance that is only rounding error takes no random numbers, so
 # that the results at a given seed do not depend on rounding.
-progress_draw_theta <- function(r, y, size) {
-  theta <- r$theta
-  out <- if (length(r$members) && any(theta$weight != 0))
-    drop(crossprod(theta$weight, y[r$members, , drop = FALSE])) else numeric(size)
-  resid_var <- progress_resid_var(theta)
-  if (isTRUE(resid_var > 0)) out <- out + sqrt(resid_var) * stats::rnorm(size)
+progress_draw_theta <- function(l, r, y, t2) {
+  form <- progress_checkpoint(l, r, t2)
+  out <- if (any(form$pi > 0))
+    form$pi * drop(crossprod(r$theta$a, y[r$members, , drop = FALSE])) else numeric(length(t2))
+  if (any(form$resid_var > 0)) out <- out + sqrt(form$resid_var) * stats::rnorm(length(t2))
   out
 }
 
@@ -1060,6 +1286,7 @@ print.qtp_progress <- function(x, ...) {
   cat("  ", s$commitment, " commitments, holdout '", s$holdout, "', pairs = '", s$pairs, "'\n",
       sep = "")
   p <- x$pairs
+  cat(progress_tau_lines(s, relations, numbered = nrow(p) > 0L), sep = "\n")
   if (!nrow(p)) cat("\nNo two checkpoints of one relation can be paired (each needs a",
                     "commitment, and concurrent ones are not paired).\n")
   for (k in seq_len(nrow(p)))
@@ -1067,6 +1294,22 @@ print.qtp_progress <- function(x, ...) {
   progress_review_lines(x$reviews, s, several = length(relations) > 1L)
   progress_relation_lines(x$relations, s)
   invisible(x)
+}
+
+# Where the tau of each relation comes from, and what the tests make of it.
+progress_tau_lines <- function(s, relations, numbered) {
+  source <- s$tau_source[relations]
+  if (is.null(source)) return(character())
+  own <- source == "relation"
+  text <- c(supplied = "supplied", "other relations" = "from other relations, taken as known",
+            "none (0)" = "no relation has two samples to estimate it, so it was set to 0",
+            "one paper" = "from the samples of one paper with paper_cor = 1, taken as known")[source]
+  text[own] <- sprintf("from %d samples, 95%% interval %s to %s", s$tau_samples[relations],
+                       progress_num(s$tau_lo[relations]), progress_num(s$tau_hi[relations]))[own]
+  c(paste0("  tau ", list_items(sprintf("%s = %s (%s)", relations, progress_num(s$tau_gen[relations]), text))),
+    if (any(own)) paste0("  The stable-effect ", if (numbered) "and change tests allow" else "tests allow",
+                         " for the uncertainty of an estimated tau",
+                         if (numbered) ", so the p under 4 can differ from that of its z alone", "."))
 }
 
 # "1 paper", "2 papers".
@@ -1086,8 +1329,7 @@ progress_draws <- function(s) {
 # Numbers with two significant digits (keeping trailing zeros), p-values and
 # their Monte Carlo SEs without a leading zero.
 progress_num <- function(x) {
-  if (is.na(x)) return("NA")
-  sub("\\.$", "", formatC(signif(x, 2L), digits = 2L, format = "fg", flag = "#"))
+  ifelse(is.na(x), "NA", sub("\\.$", "", formatC(signif(x, 2L), digits = 2L, format = "fg", flag = "#")))
 }
 
 progress_p <- function(p) {
@@ -1112,11 +1354,14 @@ progress_pair_lines <- function(p, s) {
     if (p$block == "theory") "Theory value moved by " else "Pooled estimate moved by "
   change <- if (is.na(p$change_p)) {
     paste0("4. ", lead, progress_num(p$change),
-           if (p$block == "theory") " (SE 0: both values are exact, so no test)" else " (SE 0, so no test)")
+           if (p$block == "theory") " (SE 0: both values are exact, so no test)" else
+             # A tau estimated as 0 leaves no SE where a larger tau would
+             if (s$tau_gen[p$relation] %in% 0 && !is.na(p$p_stable_crps))
+               " (SE 0 at the estimated tau of 0, so no test)" else " (SE 0, so no test)")
   } else {
     se <- if (p$block == "reviews" && p$overlap_known) {
-      paste0("overlap-aware SE ", progress_num(p$change_se), ", overlap r = ",
-             sub("^0\\.", ".", sprintf("%.2f", p$overlap_cor)))
+      paste0("overlap-aware SE ", progress_num(p$change_se), if (!is.na(p$overlap_cor))
+        paste0(", overlap r = ", sub("^0\\.", ".", sprintf("%.2f", p$overlap_cor))))
     } else if (!p$overlap_known) {
       paste0("SE ", progress_num(p$change_se), " if they share no samples; overlap unknown")
     } else {

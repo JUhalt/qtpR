@@ -55,6 +55,11 @@ scripts, not Witte's. All of them rise for almost any commitment of the
 right sign and cannot by themselves show that predictions are
 improving.
 }
+\details{
+With stacked theory versions the values add over the versions. Fit each
+version on its own to follow one of them. In a fit from \code{\link[=qtp_reviews]{qtp_reviews()}} a
+sample counts once for every review that is scored on it.
+}
 \examples{
 set.seed(1)
 fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
@@ -66,7 +71,6 @@ qtp_trajectory(fit, "signed_scaled")[c("year", "cumulative")]
 \seealso{
 Other trajectories:
 \code{\link[=plot.qtp_trajectory]{plot.qtp_trajectory()}},
-\code{\link[=qtp_periods]{qtp_periods()}},
-\code{\link[=qtp_table]{qtp_table()}}
+\code{\link[=qtp_periods]{qtp_periods()}}
 }
 \concept{trajectories}

@@ -485,7 +485,8 @@ test_that("progress methods and errors work on review fits (test 27)", {
   expect_s3_class(x, "qtp_progress")
   expect_named(x, c("pairs", "reviews", "relations", "strata", "gains", "settings"))
   expect_named(x$settings, c("pairs", "by", "draws", "seed", "commitment", "holdout",
-                             "reference", "paper_cor_used", "tau_gen"))
+                             "reference", "paper_cor_used", "tau_gen", "tau_source", "tau_samples", "tau_lo",
+                 "tau_hi"))
   expect_identical(as.data.frame(x), x$pairs)
   s <- summary(x)
   expect_s3_class(s, "qtp_progress_summary")

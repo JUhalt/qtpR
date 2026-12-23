@@ -118,7 +118,10 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' Compare a revised commitment with its predecessor
 #'
 #' Scores two fixed commitments on exactly the same observations, which
-#' should be samples collected after both commitments were fixed. Positive
+#' should be samples collected after both commitments were fixed. On the
+#' observations that produced the revision the comparison is not a test: if
+#' the revision is their mean, the mean squared-error gain can never be
+#' negative. Positive
 #' gains favor the revision. `log_score_gain` uses the predictive
 #' distributions of [qtp_accuracy()], including the commitments'
 #' uncertainty and between-study heterogeneity; with `tau = 0` and
@@ -127,10 +130,14 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' [summary()][summary.qtp_comparison] reports means with standard errors
 #' clustered by `cluster`.
 #'
-#' These clustered standard errors are conditional on the two commitments:
-#' exact for fixed theory values, conditional for estimated benchmarks
-#' such as meta-analyses. See [qtp_progress()] for unconditional tests of
-#' estimated checkpoints.
+#' These standard errors hold for the two scored commitments only. Clustered
+#' by source, they also assume that different sources share no primary
+#' studies. When meta-analytic rows reused 50% or 80% of the earlier samples,
+#' a 5% test clustered by source rejected in 19% and 38% of simulated programs
+#' without a difference. Clustered by relation, with 4 to 16 relations, it
+#' rejected in about 5% (`studies/sim2-validation`, study 2c, in the package's
+#' repository). For such rows pass the relations as `cluster`. See
+#' [qtp_progress()] for tests that treat checkpoints as estimates.
 #'
 #' @section Choosing tau:
 #' `tau` has no default. A call without it stops and points to [qtp_tau()];

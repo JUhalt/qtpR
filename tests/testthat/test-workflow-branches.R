@@ -162,15 +162,9 @@ test_that("the period plot of a trajectory marks included rows only", {
   expect_equal(shown(p, 3), data.frame(x = c(2010, 2012), y = 0), ignore_attr = TRUE)
 })
 
-test_that("period plots and tables check their input and the package they need", {
-  text <- "^Supply qtp_periods\\(\\) or qtp_trajectory\\(\\) output$"
+test_that("period plots check the package they need and take a selection of columns", {
   periods <- qtp_periods(2001:2002, c(1, 2))
   expect_error(without_packages(plot.qtp_periods)(periods), "^Install ggplot2 to plot yearly totals$")
-  expect_error(suppressWarnings(without_packages(qtp_table)(periods)), "^Install knitr to use qtp_table\\(\\)$")
-  skip_if_not_installed("knitr")
-  expect_error(suppressWarnings(qtp_table(periods[c("year", "rows", "total")])), text)
-  skip_if_not_installed("ggplot2")
-  expect_error(suppressWarnings(qtp_plot(periods[c("year", "rows")])), text)
   # A selection of columns is plotted as any data frame.
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
@@ -224,7 +218,8 @@ test_that("part of a decomposition prints as a plain data frame", {
   # The decimals of a whole decomposition: five, or as many as asked for.
   expect_identical(sub("^.* ", "", out[-1]), sprintf("%.5f", parts$crps))
   out <- capture.output(print(some, digits = 2))
-  expect_identical(sub("^.* ", "", out[-1]), sprintf("%.2f", parts$crps))
+  # A number that two decimals would print as zero gets two significant digits.
+  expect_identical(sub("^.* ", "", out[-1]), decimals(parts$crps, 2))
   none <- capture.output(print(parts[0, ]))
   expect_false(heading %in% none)
   expect_match(none, "<0 rows>", fixed = TRUE, all = FALSE)

@@ -100,8 +100,9 @@ moderators; \code{delta}, \code{delta_se} (the stated SE), \code{commitment_sd}
 and log score of every forecaster: \verb{pub_*} (published), \verb{rec_*}
 (recomputed), \verb{avail_*} and \verb{cum_*} (the two references).
 \item \code{samples}: the samples table with \code{tau}, \code{tau_source}, \code{cum_delta}
-and \code{cum_sd}.
-\item \code{reviews}: the reviews with \code{cutoff_year}, \code{model}, \code{kind} and
+and \code{cum_sd}, sorted by relation, year and \code{sample_id}.
+\item \code{reviews}: the reviews, sorted by relation, cutoff year, publication
+year and \code{review_id}, with \code{cutoff_year}, \code{model}, \code{kind} and
 \code{corrected} filled in, plus \code{cutoff_supplied} and \code{corrected_supplied}
 (\code{FALSE} where the cell was blank), \code{members_in_data},
 \code{k_used}, \code{coverage} (\code{members_in_data / k}, \code{NA} when \code{k} is blank),
@@ -169,6 +170,16 @@ error and the between-sample SD, on the samples' analysis scale), \code{k} (the
 number of independent samples pooled), \code{model}, \code{kind} (\code{review} or
 \code{theory}), \code{corrected}, \code{metric} and \code{label}. Which samples each review
 pooled comes from the samples' \code{pooled_in} column and from \code{membership}.
+
+\code{metric} names the scale of the estimate. Within a relation, all metrics
+that samples and reviews state must be the same text; otherwise the fit
+stops. A blank \code{metric} is read as that of the relation's other rows, and an
+issue names these rows, because a review on another scale would be scored
+as it stands. State \code{metric} for every sample and every review. An optional
+column \code{se_metric}, in the samples or the reviews, names the scale of the
+SE; the fit stops when it differs from \code{metric}. A table made by
+\code{\link[=qtp_samples]{qtp_samples()}} does not keep \code{se_metric}, so state \code{metric} for the samples
+as well.
 
 What to enter for common kinds of review:\tabular{lllll}{
    What the review reports \tab \code{estimate} \tab \code{se} \tab \code{tau} \tab \code{model} \cr

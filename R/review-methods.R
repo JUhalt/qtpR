@@ -17,6 +17,15 @@
 #' paper and conditional on the checkpoints' values; with fewer than 10
 #' papers they are unreliable.
 #'
+#' With either `weight`, the program line takes all relations together, and
+#' reviews together with theory values. With a theory row it therefore does
+#' not describe the reviews alone; `qtp_aggregate(fit, "kind")` gives the two
+#' separately. The same holds for the program rows of [qtp_aggregate()] and
+#' [qtp_sensitivity()] and for [qtp_report()]. The absolute error, the CRPS
+#' and its skill have the units of the estimates. When relations are on
+#' different scales, their means over relations depend on the units chosen, so
+#' read one line per relation (`qtp_aggregate(fit, "relation")`).
+#'
 #' The printed summary ends with a part "In plain words" that puts the
 #' program line into sentences, as in [summary.qtp_fit()].
 #'
@@ -201,6 +210,9 @@ print.qtp_review_summary <- function(x, ...) {
   }
   if (identical(s$weight, "samples"))
     cat("The 'all' line weights each sample equally, averaged over the reviews that scored it.\n")
+  if (all(c("review", "theory") %in% x$kind[x$accuracy_n > 0]))
+    cat("The 'all' line and the words below take reviews and theory values together;",
+        "qtp_aggregate(fit, \"kind\") separates them.\n")
   cat_plain_words(plain_words(x[program, , drop = FALSE], c(
     forecasts = "checkpoints", row = "sample",
     rows = scored_noun("samples", s$holdout, c("after_cutoff", "after_review")), cluster = "paper",
@@ -406,6 +418,14 @@ qtp_diagnostics.qtp_review_fit <- function(fit, ...) {
 #' no scored pairs instead of an error.
 #'
 #' Theory values are scored on their stated value under both commitments.
+#'
+#' With `reference = "cumulative"`, skill is defined only for samples published
+#' after the cutoff year that the review did not pool. The holdouts
+#' `"after_cutoff"`, `"outside"` and `"none"` therefore always give the same
+#' skill. Equal values there are not a sign of robustness; compare
+#' `"after_review"` instead. The function does not vary tau, `paper_cor`, the
+#' cutoff years or the samples. Refit for these; Step 7 of
+#' `vignette("procedure", package = "qtpR")` shows how.
 #'
 #' @param fit A fit returned by [qtp_reviews()].
 #' @param ... Unused; a review fit has no further sensitivity settings.

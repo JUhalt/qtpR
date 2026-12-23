@@ -51,11 +51,12 @@ Optional columns used by \code{\link[=qtp]{qtp()}}: \code{delta}, \code{delta_se
 \code{\link[=qtp_samples]{qtp_samples()}} and \code{\link[=qtp_reviews]{qtp_reviews()}}. Required columns: \code{sample_id},
 \code{relation}, \code{year}, \code{estimate}, \code{se} (the \code{estimate} and \code{se} cells may
 be blank). \code{se} must be positive where present. Optional columns:
-\code{paper_id}, \code{pooled_in}, \code{metric}, \code{notes} and any moderators.
+\code{paper_id}, \code{pooled_in}, \code{metric}, \code{se_metric}, \code{notes} and any
+moderators.
 \item \code{"reviews"}: one row per review and relation. Required columns:
 \code{review_id}, \code{relation}, \code{year}. Optional columns: \code{cutoff_year},
-\code{estimate}, \code{se}, \code{tau}, \code{k}, \code{model}, \code{kind}, \code{corrected}, \code{metric}
-and \code{label}. \code{se} and \code{tau} must be nonnegative (\code{se = 0} marks an exact
+\code{estimate}, \code{se}, \code{tau}, \code{k}, \code{model}, \code{kind}, \code{corrected}, \code{metric},
+\code{se_metric} and \code{label}. \code{se} and \code{tau} must be nonnegative (\code{se = 0} marks an exact
 theory value; blank cells are allowed), \code{k} a positive whole number,
 and \code{cutoff_year} not later than \code{year}.
 \item \code{"membership"}: which reviews pooled which samples. Required columns:

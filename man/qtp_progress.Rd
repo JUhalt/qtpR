@@ -86,7 +86,12 @@ with the columns \code{relation}, \code{block}, \code{review_a}, \code{review_b}
 \code{sample_id} in front; \code{summary()} gives clustered means.
 \item \code{settings}: \code{pairs}, \code{by}, \code{draws}, \code{seed} (\code{NA} when no draws were
 made), and the fit's \code{commitment}, \code{holdout}, \code{reference},
-\code{paper_cor_used} and \code{tau_gen}.
+\code{paper_cor_used} and \code{tau_gen}; and for each relation \code{tau_source}
+(\code{"relation"} when its own samples estimated tau, \code{"supplied"},
+\code{"other relations"}, \code{"none (0)"} or \code{"one paper"}), \code{tau_samples}, the
+number of samples that estimated it, and \code{tau_lo} and \code{tau_hi}, the
+middle 95\% of the values that the tests use. The last three are \code{NA}
+when the tests take tau as known.
 }
 
 \code{summary()} returns \code{relations} (class \code{qtp_progress_summary}) and
@@ -137,8 +142,10 @@ both values as given?} \code{crps_gain}, with \code{crps_gain_se} and
 \code{expected_crps_gain}. A more precise checkpoint is expected to win
 slightly even if nothing changed.
 \item \emph{Is the gain larger than precision explains, treating both checkpoints
-as estimates of a stable effect?} \code{p_stable_crps}. This is the test of
-whether the field learned something.
+as estimates of a stable effect?} \code{p_stable_crps}. A small value says
+that the gain does not fit a stable effect. It points to progress only
+when \code{excess_crps_gain} is positive, and a drifting effect, selective
+publication or a wrong published value can also cause it.
 \item \emph{Did the pooled estimate move?} \code{change} and \code{change_p}. This is about
 the estimates and needs no new samples, but it has little power when
 the effect drifts.
@@ -182,11 +189,9 @@ with its stated variance. Each of \code{draws} draws simulates every usable
 sample once, \eqn{y^*_i = a_{p(i)} + b_i + e_i} with paper effects
 \eqn{a_p \sim N(0, \rho_p \tau_g^2)}, sample effects
 \eqn{b_i \sim N(0, (1 - \rho_p) \tau_g^2)} and sampling errors
-\eqn{e_i \sim N(0, s_i^2)}, where \eqn{\tau_g} and \eqn{\rho_p} are
-\code{fit$tau_gen} and \code{fit$paper_cor_used}. \eqn{\tau_g} is the supplied
-\code{tau}, or else the DerSimonian-Laird estimate from all usable samples of
-the relation (the scoring \eqn{\tau_j} with \code{tau = "relation"}). The
-samples thus have covariance \eqn{\Sigma} with \eqn{\Sigma_{ii} = s_i^2 +
+\eqn{e_i \sim N(0, s_i^2)}, where \eqn{\rho_p} is \code{fit$paper_cor_used}
+and \eqn{\tau_g} is the between-sample SD, as described under "The tau of
+the tests" below. The samples thus have covariance \eqn{\Sigma} with \eqn{\Sigma_{ii} = s_i^2 +
 \tau_g^2}, \eqn{\Sigma_{il} = \rho_p \tau_g^2} for two samples of one
 paper and 0 otherwise. The null variance \eqn{U_c} of checkpoint \eqn{c}
 is its \eqn{u^2} from \code{\link[=qtp_reviews]{qtp_reviews()}} evaluated at \eqn{\tau_g} instead
@@ -222,8 +227,11 @@ have the same SE, when their members imply at least that SE. Use the
 conditional gain (answer 1) for such pairs. Draws that differ by less than
 1e-12 of the predictive SDs (of 1 for the log score) count as equal, because
 such differences are rounding error.
-\verb{null_mean_*} is the mean of the draws, which equals the precision-only
-expectation when the scoring \eqn{\tau} is the generating one.
+\verb{null_mean_*} is the mean of the draws. It equals the precision-only
+expectation, up to Monte Carlo error, when \code{tau} was supplied and no
+review is scored on its own members (any \code{holdout} but \code{"none"}). With an
+estimated \eqn{\tau} it differs, and with two or three samples it is
+unstable.
 
 \strong{4. Change test.} \code{change} is \eqn{\delta_b - \delta_a}, with
 \eqn{SE = \sqrt{U_a + U_b - 2 C_{ab}}}, where \eqn{C_{ab}} is the
@@ -234,16 +242,22 @@ the normalized weights for a recomputed one, 0 without members) and
 \eqn{A_p}, \eqn{B_p} their sums within paper \eqn{p},
 \deqn{C_{ab} = a' \Sigma b = \sum_i a_i b_i (s_i^2 + \tau_g^2) +
   \rho_p \tau_g^2 \left(\sum_p A_p B_p - \sum_i a_i b_i\right).}
-\code{change_z} is the change divided by this SE, and \code{change_p}
-\eqn{= 2 \Phi(-|z|)}; both are \code{NA} when the SE is 0, as for the pairs
-without a test under 3. When two published reviews pooled the same samples
+\code{change_se} is this SE at \code{fit$tau_gen}, and \code{change_z} the change
+divided by it. \code{change_p} is \eqn{2 \Phi(-|z|)} when \eqn{\tau_g} is taken
+as known or the SE does not depend on it (two theory values), and otherwise
+the mean of this p-value over the values of \eqn{\tau_g} described below, so
+it can differ from the p-value of \code{change_z} alone. When the SE is 0,
+\code{change_z} and \code{change_p} are \code{NA}, as for the pairs without a test under 3.
+With an estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
+under 3. When two published reviews pooled the same samples
 and their members imply at least their SEs, only the difference between the
 two SEs is left: SEs of .030 and .031 then give the change a very small SE
 and a very small p-value. Read this as a sign that the two reviews analyzed
 the same data differently, not as evidence of change. The print says so for
 reviews with the same members in the data (counting those with an estimate
 and SE).
-\code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}}. When a
+\code{overlap_cor} is \eqn{C_{ab} / \sqrt{U_a U_b}} (\code{NA} when one of the two
+variances is 0). When a
 review has no members in the data its overlap is unknown
 (\code{overlap_known = FALSE}) and taken as 0, which gives the largest SE.
 \code{change_se_min} \eqn{= \sqrt{|U_a - U_b|}} and \code{change_p_max} give the
@@ -257,6 +271,48 @@ fixed-effect review when \eqn{\tau_g > 0}, weights that ignore
 \eqn{C_{ab}} can exceed \eqn{\min(U_a, U_b)}, up to
 \eqn{\sqrt{U_a U_b}}, and the p-value with the overlap known can then lie
 outside the range from \code{change_p_max} to \code{change_p}.
+
+\strong{The tau of the tests.} A supplied \code{tau} is the \eqn{\tau_g} of tests 3
+and 4. Otherwise \eqn{\tau_g} was estimated from the usable samples of the
+relation (\code{fit$tau_gen}, the DerSimonian-Laird estimate), and a few samples
+estimate it badly. Taken as known, it makes the tests reject a stable
+effect too often when the reviews pooled samples that are not in the data.
+The tests therefore use the confidence distribution of \eqn{\tau^2} that
+the samples give. Its quantile at the probability \eqn{q} is the
+\eqn{\tau^2} at which the generalized Q statistic of the samples has the
+upper-tail probability \eqn{q}, and 0 if there is none. When no two samples
+share a paper, or \eqn{\rho_p = 0}, the quantiles at .025 and .975 are the
+Q-profile interval that \code{\link[=qtp_check]{qtp_check()}} reports (Viechtbauer, 2007).
+Otherwise Q is compared with a scaled chi-squared variable with the mean and
+variance that \eqn{\rho_p} implies, and the interval differs from that of
+\code{\link[=qtp_check]{qtp_check()}}, which treats the samples as independent.
+
+Draw \eqn{d} of test 3 uses the quantile at \eqn{(d - .5) / D}, for the
+samples and for \eqn{U_c}. The forecasts keep the \eqn{\tau_j} with which
+they were scored. \code{change_p} averages over the same distribution. When the
+SEs are small against \eqn{\tau} and no two samples share a paper (or
+\eqn{\rho_p = 0}), it is the p-value of a \emph{t} test on \eqn{n - 1} df for
+\eqn{n} samples; samples that share papers count for fewer df. Nagashima et
+al. (2019) use a confidence distribution of \eqn{\tau^2} in the same way
+for prediction intervals. The print shows the middle 95\% of the values
+(\code{settings$tau_lo}, \code{settings$tau_hi}). They can lie far from
+\code{fit$tau_gen} when a few very precise samples dominate the
+DerSimonian-Laird estimate (the check \code{tau_dl_outside_ci} of
+\code{\link[=qtp_check]{qtp_check()}}). The p-values then follow the interval, while the scores and
+\code{change_z} use \code{fit$tau_gen}.
+
+When all members of the reviews are in the data, these tests are
+conservative with few samples. If the SEs are small against \eqn{\tau} and
+no two samples share a paper, the change test at .05 rejects a stable effect
+in .012 of cases with 10 samples, .032 with 20 and .041 with 40, so that not
+rejecting is weak evidence.
+
+Three kinds of \eqn{\tau_g} are taken as known besides a supplied one. A
+relation with fewer than two usable samples takes the median of the other
+relations, or 0 when no relation has two. A relation whose samples all come
+from one paper keeps its estimate when \code{paper_cor} is 1, because samples
+that share one true effect say nothing about \eqn{\tau}.
+\code{settings$tau_source} names the source for each relation.
 }
 
 \section{Random numbers}{
@@ -279,13 +335,44 @@ no pair or checkpoint has a statistic to test), the stream is not moved,
 These apply to \code{\link[=qtp_reviews]{qtp_reviews()}} fits and to the tests here.
 \enumerate{
 \item \strong{Plug-in heterogeneity.} The predictive distributions take
-\eqn{\tau} and \code{paper_cor} as known, so they are overconfident when
-few samples inform them, and every test is conditional on them. They
-are normal, not the t distributions that would allow for the
-uncertainty in \eqn{\tau} (IntHout et al., 2016). A \code{paper_cor}
+\eqn{\tau} and \code{paper_cor} as known. With few samples their intervals
+can be wrong in either direction. With \code{tau = "relation"}, a forecast
+made from the samples of the same relation (the reference, or a review
+whose members are all in the data) has intervals that are too wide,
+because its own misses widen \eqn{\tau}. A theory value, or a review
+with few or none of its members in the data, can have intervals that are
+too narrow. With \code{tau = "prequential"} the intervals are often too
+narrow. See "Relations with few rows" in \code{\link[=qtp]{qtp()}}. The intervals are
+normal, not the t intervals that allow for the uncertainty in
+\eqn{\tau} (IntHout et al., 2016). Tests 3 and 4 allow for the
+uncertainty of a \eqn{\tau} estimated from the relation's samples, but
+take a supplied \eqn{\tau} and \code{paper_cor} as known. A \code{paper_cor}
 estimated from few papers is noisy (an issue then suggests refits with
-\code{paper_cor = 0} and \code{1}); when the samples of a paper agree, the
-estimate errs towards 1, which is conservative.
+\code{paper_cor = 0} and \code{1}). With few papers it is often too low, and the
+tests then reject too often. The refit with \code{paper_cor = 1} is usually
+the conservative one.
+
+\emph{Measured error rates.} In \verb{studies/sim12-few-samples/} (one relation,
+three reviews of a stable effect, one sample per paper, \eqn{\tau} of
+0, .05 and .15), no test at .05 rejected in more than .067 of cases
+with 5 samples, .068 with 10, .058 with 20 and .060 with 40. Tests
+that take the estimated \eqn{\tau} as known, as in versions before
+1.0.0, rejected in up to .148, .108, .080 and .069. In
+\verb{studies/sim13-paper-reviews/} (three samples per paper, \code{paper_cor}
+estimated, reviews whose SEs allow for the dependence), the largest rate
+was .074 with 6 papers and .064 with 12. With 3 papers and \eqn{\tau} at
+three times the SE, the stable-effect tests rejected in up to .102 (CRPS)
+and .081 (log score); the change test stayed at .061. Four and five
+papers were not tested. So do not rely on a stable-effect p-value near
+.05 when the samples come from fewer than 6 papers with several samples
+each. When the reviews ignored the dependence, the tests rejected in up
+to .143 (sim12); see limitation 10.
+
+The tests pay for this with power when all members of the reviews are in
+the data. They detected a change of the mean from .10 to .30 less often
+than tests that take \eqn{\tau} as known: with 10 samples by up to .28
+(.54 against .82), with 20 by up to .07 (.39 against .46), with 40 by up
+to .02.
 \item \strong{Hindsight \eqn{\tau}.} With \code{tau = "relation"}, \eqn{\tau} comes
 from all samples, including later ones, so a drifting effect is partly
 absorbed as heterogeneity and coverage looks better than it was. Every
@@ -298,9 +385,15 @@ between published and recomputed values catches only gross errors.
 \item \strong{Membership errors.} A member missing from \code{pooled_in} is treated as
 a sample the review did not pool: published after the cutoff year (in
 press at the search), it becomes a forecast of the review's own data;
-published earlier, it counts as missed. The issues list candidate
-unrecorded members and a large share of missed samples;
-\code{holdout = "after_review"} is a stricter sensitivity analysis.
+published earlier, it counts as missed. The issues name candidate
+unrecorded members only among samples published before the cutoff
+year. When \code{k} is blank they also report a review that missed most of
+the earlier samples. They do not name samples published after the cutoff
+year, although these are the ones that are scored. If a review lists
+fewer members than its \code{k}, check those samples by hand, above all the
+ones published between the cutoff and the review.
+\code{holdout = "after_review"} leaves these out and is a stricter
+sensitivity analysis.
 \item \strong{Scope mismatch.} New samples may fall outside a review's inclusion
 criteria, so define relations narrowly. The selection component of
 \code{\link[=qtp_decompose]{qtp_decompose()}} reflects the remaining mismatch.
@@ -320,9 +413,31 @@ samples from strictly earlier years, and checkpoints with the same
 dates are never paired.
 \item \strong{The stable null} assumes the stated SEs, normal effects and
 errors, the generating model above, and that members missing from the
-data are independent across reviews. Shared unseen members would
-raise the overlap, so this last assumption makes both the
-stable-effect test and the change test conservative.
+data are independent across reviews.
+
+\emph{Reviews that ignore dependence.} A review that pools several samples
+per paper as if they were independent states an SE that is too small,
+and the tests then reject too often. With three samples per paper whose
+true effects correlate .5, no members in the data and a known
+\eqn{\tau}, the change test at .05 rejects a stable effect in .110 of
+cases when \eqn{\tau} equals the SE of a sample, and in .155 when it is
+three times as large. Prefer estimates and SEs of reviews that allowed
+for the dependence.
+
+\emph{Reviews that share unseen members.} For the change test, and for the
+stable-effect test of a single pair, shared members that are not in the
+data make the test conservative. This is not always so for the test of a
+relation (\verb{$relations}), which adds up several pairs. When the later
+reviews share unseen members with each other but not with the first
+review, it rejected at .05 in up to .070 of cases with 3 reviews, .097
+with 5 and .138 with 8 with \code{pairs = "first"}; in .058, .074 and .077
+with \code{pairs = "successive"}; and in at most .055 with \code{pairs = "all"}
+(\verb{studies/sim12-few-samples/}, \eqn{\tau} known, a first review of 10 to
+50 samples). These are not upper limits: with a first review much larger
+than the later ones, a calculation gives .09, .13 and .18 for \code{"first"}.
+When each review contained the unseen members of
+the smaller ones, the rates were at most .026 with \code{"successive"}, .039
+with \code{"all"} and .066 with \code{"first"}.
 
 \emph{Selective publication and growing samples.} When the mean effect over
 conducted studies is stable, but studies that are not significant in
@@ -351,8 +466,10 @@ planned, but the rates that exceeded do not use a reference, so the
 run gives no evidence that it would remove them.
 
 \emph{Sheets that differ from the generator's.} The simulations behind the
-size of these tests use the idealized sheets of
-\code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}}. On perturbed sheets (test SIM-028 of
+size of these tests, except those of limitation 1, use the idealized
+sheets of \code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}}. SIM-012 and SIM-028 were run before version
+1.0.0, when the tests took the estimated tau as known; with the 93
+samples of these sheets the difference is small. On perturbed sheets (test SIM-028 of
 \verb{studies/sim3-defaults/}, at a stable effect, \eqn{\tau} = .10, one
 sample per paper, three reviews seven years apart), two limits were
 found. A published value off by .5 or 1 of its SEs makes the tests
@@ -418,10 +535,19 @@ Konstantopoulos, S. (2011). Fixed effects and variance components
 estimation in three-level meta-analysis. \emph{Research Synthesis Methods,
 2}(1), 61-76. \doi{10.1002/jrsm.35}
 
+Nagashima, K., Noma, H., & Furukawa, T. A. (2019). Prediction intervals
+for random-effects meta-analysis: A confidence distribution approach.
+\emph{Statistical Methods in Medical Research, 28}(6), 1689-1702.
+\doi{10.1177/0962280218773520}
+
 Raudenbush, S. W. (2009). Analyzing effect sizes: Random-effects
 models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), \emph{The
 handbook of research synthesis and meta-analysis} (2nd ed., pp.
 295-315). Russell Sage Foundation.
+
+Viechtbauer, W. (2007). Confidence intervals for the amount of
+heterogeneity in meta-analysis. \emph{Statistics in Medicine, 26}(1), 37-52.
+\doi{10.1002/sim.2514}
 
 West, K. D. (1996). Asymptotic inference about predictive ability.
 \emph{Econometrica, 64}(5), 1067-1084. \doi{10.2307/2171956}

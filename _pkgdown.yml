@@ -76,9 +76,7 @@ reference:
     desc: Witte's hypothesis-quality and theory-quality scores. They measure evidence against an effect of zero, not accuracy.
     contents:
       - qtp_hq
-      - hq_original
       - qtp_periods
-      - qtp_table
 
   - title: Simulation
     contents:

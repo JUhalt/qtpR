@@ -748,7 +748,7 @@ test_that("check groups and thresholds can be chosen", {
   th <- qtp_check_thresholds()
   expect_type(th, "list")
   expect_true(all(vapply(th, is.numeric, logical(1))))
-  expect_true(all(c("pit_warning", "dev_warning", "tau_ratio", unused_thresholds) %in% names(th)))
+  expect_true(all(c("pit_warning", "dev_warning", "tau_ratio") %in% names(th)))
 })
 
 test_that("arguments are validated", {
@@ -768,7 +768,7 @@ test_that("arguments are validated", {
   expect_error(q(effect_type = "nope"), "Column 'nope' \\(effect_type\\) not found")
   expect_error(q(ci = "a"), "ci must name two columns")
   expect_error(q(ci = c("lo", "hi")), "CI column\\(s\\) not found")
-  expect_error(suppressWarnings(q(ci_tol = -1)), "ci_tol must be")
+  expect_error(q(thresholds = list(ci_tol = -1)), "Threshold 'ci_tol' must be")
   expect_error(q(n = 5), "n must be")
   expect_error(q(n = "nn"), "Column 'nn' \\(n\\) not found")
   expect_error(q(thresholds = list(1)), "named list")
@@ -798,7 +798,7 @@ test_that("qtp_check() runs on a review fit", {
   expect_identical(chk$settings$n_scored, sum(rf$rows$included & !is.na(rf$rows$crps)))
   sev <- worst(chk)
   expect_identical(unname(sev[c("tau_sensitivity", "tau_hindsight")]), c("skipped", "skipped"))
-  expect_match(chk$flags$message[chk$flags$check == "tau_sensitivity"], "anchor_tau_share")
+  expect_match(chk$flags$message[chk$flags$check == "tau_sensitivity"], "Refit with tau_lo and with tau_hi")
   expect_true(all(chk$flags$severity[chk$flags$assumption == "hq"] == "skipped"))
   expect_true(all(c("influence_pair", "influence_sample", "influence_paper", "influence_review") %in%
                     names(sev)))

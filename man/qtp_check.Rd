@@ -21,7 +21,6 @@ qtp_check(fit, ...)
   scale = c("auto", "r", "fisher_z", "other"),
   effect_type = "effect_type",
   ci = c("ci_lower", "ci_upper"),
-  ci_tol = 0.005,
   n = NULL,
   thresholds = list(),
   ...
@@ -37,7 +36,6 @@ qtp_check(fit, ...)
   scale = c("auto", "r", "fisher_z", "other"),
   effect_type = "effect_type",
   ci = c("ci_lower", "ci_upper"),
-  ci_tol = 0.005,
   n = NULL,
   thresholds = list(),
   ...
@@ -85,11 +83,6 @@ Study-level fits).}
 of each estimate's 95\% confidence interval, on the scale of the
 estimate. For \code{qtp_reviews()} fits, columns of the samples sheet, the
 reviews sheet or both (see Study-level fits).}
-
-\item{ci_tol}{Deprecated; use \code{thresholds = list(ci_tol = )}, the
-tolerance for an estimate outside its interval (half a unit of the last
-reported decimal). The argument still works, with a warning, and leaves
-in version 1.0.0. When both are given, the argument is used.}
 
 \item{n}{Name of an optional sample-size column. \code{NULL} looks for \code{n},
 \code{N} and \code{N_effective}; \code{FALSE} skips the comparison. For
@@ -210,8 +203,9 @@ implying fewer than \code{implied_n_min} participants and, with a sample
 size column, for rows implying more than \code{implied_n_ratio} times the
 reported N. A reported N that is not a number (such as \verb{1,200}) is a
 note.
-\item \code{within_relation_duplicates}: rows repeated exactly within a relation
-(counted once as evidence, but every copy is scored); note. Copies of
+\item \code{within_relation_duplicates}: rows of one source with the same year,
+estimate and SE within a relation, also when other columns differ (counted
+once as evidence, but each copy that is a test row is scored); note. Copies of
 an observation stacked once per theory version (a \code{theory_version}
 column) are counted apart and are not flagged.
 }
@@ -329,7 +323,10 @@ rows from one source are dependent, both tests are repeated on \code{B} draws
 of one row per source, and twice the median p is compared with
 \code{pit_warning}. Twice the median of several valid p-values is a valid
 p-value, however the draws depend on each other; the median itself is
-not (Meinshausen, Meier & Buhlmann 2009).
+not (Meinshausen, Meier & Buhlmann 2009). The message gives, as deciles,
+the number of PIT values in each of ten bins of width .1 (column \code{deciles}
+of \code{x$calibration}). When the forecasts are calibrated, about a tenth of
+the rows is expected in each.
 
 Rows scored against the same forecast share its error, so their z are
 dependent even across sources: a commitment group (relation, or review x
@@ -435,6 +432,9 @@ is therefore judged by the sign flip and \eqn{|m|/SE} alone, and the
 message names it: a note when it moves the mean more than every other
 unit. When this holds for all units, as for the sources of a program with
 two sources, the check is skipped unless the sign flips past the cut-off.
+When the sources left without a unit all have the same mean, their SE is 0
+and a shift is past the cut-off (\code{top_shift_se} is infinite); the message says
+so.
 \code{skill_log_tails} notes a log-score skill whose mean and median differ in
 sign or by more than one SE.
 }
@@ -496,10 +496,6 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
    \code{hq_dead}, \code{hq_changed}, \code{hq_top5_note}, \code{hq_top5_warning} \tab .25, .20, .25, .50 \tab hq checks \cr
 }
 
-
-Five more names are accepted until version 1.0.0 and have no effect:
-\code{sens_coverage}, \code{sens_skill_se}, \code{pit_serious}, \code{dev_serious} and
-\code{flip_serious}. Giving one of them a value of its own gives a warning.
 
 With a known tau, and with the shared forecast error in the null (or
 every commitment stated as exact), twice the median p of a calibrated

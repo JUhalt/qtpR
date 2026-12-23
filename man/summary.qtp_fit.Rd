@@ -16,7 +16,8 @@ A one-row data frame of class \code{qtp_summary}.
 }
 \description{
 Program-level accuracy, skill and evidence-against-zero summaries; see
-\code{\link[=qtp_aggregate]{qtp_aggregate()}} for the columns.
+\code{\link[=qtp_aggregate]{qtp_aggregate()}} for the columns, and for what the summary of stacked
+theory versions averages.
 }
 \details{
 The printed summary has a part "In plain words". It says how far later

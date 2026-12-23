@@ -66,6 +66,7 @@ Prediction accuracy (267 scored rows from 47 sources)
   mean z -0.343 (bias)   mean z^2 0.832 (about 1 if calibrated)
   skill vs cumulative meta-analysis of earlier years (266 rows from 47 sources; positive favors the commitments):
     CRPS -0.021 (SE 0.002)   log score -0.279 (SE 0.028)
+    (the SEs assume that the sources share no primary studies; see ?qtp)
 
 In plain words
   Later estimates differed from the commitments by 0.119 on average, and 96%
@@ -169,7 +170,7 @@ qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)[c("z", "c
 | .30 | .045 | .00 | .026 | yes |
 | .60 | .135 | .30 | .237 | no |
 
-Summed over a literature, TQ also grows with the number of studies, and it does not reliably tell a program whose predictions improve from one whose predictions deteriorate. It never falls while estimates stay closer to δ than to zero, whether they overshoot the commitment or fall short of it. It rises with each such estimate precise enough to pass the criterion; for precise studies, that is any estimate beyond about δ/2. The signed form falls only for estimates closer to zero than to δ, and only once they pass the refutation criterion. It also rewards theory-specific content only weakly. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns 93% of the real benchmarks' variance-scaled signed TQ (16.30 vs 17.59) and 95% of their unscaled TQ (117,207 vs 123,351). The accuracy scores separate the two more clearly: the benchmarks have the lower mean CRPS (.092 vs .119) and much better log-score skill (−.28 vs −1.07) ([`tools/naive-commitment.R`](https://github.com/JUhalt/qtpR/blob/main/tools/naive-commitment.R)). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment added anything to the evidence already available.
+Summed over a literature, TQ also grows with the number of studies, and it does not reliably tell a program whose predictions improve from one whose predictions deteriorate. It never falls while estimates stay closer to δ than to zero, whether they overshoot the commitment or fall short of it. It rises with each such estimate precise enough to pass the criterion; for precise studies, that is any estimate beyond about δ/2. The signed form falls only for estimates closer to zero than to δ, and only once they pass the refutation criterion. It also rewards theory-specific content only weakly. On the TPB rows above, a commitment of .25 for every relation, with no theory behind it, earns 93% of the real benchmarks' variance-scaled signed TQ (16.30 vs 17.59) and 95% of their unscaled TQ (117,207 vs 123,351). The accuracy scores separate the two more clearly: the benchmarks have the lower mean CRPS (.092 vs .119) and much better log-score skill (−.28 vs −1.07) ([`tools/naive-commitment.R`](https://github.com/JUhalt/qtpR/blob/main/tools/naive-commitment.R)). Neither beats the running meta-analysis, which is the comparison that asks whether a commitment forecast better than the evidence already available.
 
 ## Scoring formulas
 
@@ -283,7 +284,7 @@ fit
 Use summary(), qtp_progress(), qtp_decompose(), qtp_membership() and plot() for results.
 ```
 
-`tau` is supplied because 12 samples estimate it at 0, which would make every forecast overconfident. The issues: R1 and R2 report 7 and 9 samples but have 6 and 8 in the data (s2 and s6 may be unrecorded R2 members); `paper_cor`, the correlation of true effects within a paper, rests on two papers; and 6 papers are too few for reliable conditional standard errors.
+`tau` is supplied because 12 samples estimate it at 0, and an estimate of 0 from so few samples does not show that the true effects are equal. The value .05 is assumed for this example. The issues: R1 and R2 report 7 and 9 samples but have 6 and 8 in the data (s2 and s6 may be unrecorded R2 members); `paper_cor`, the correlation of true effects within a paper, rests on two papers; and 6 papers are too few for reliable conditional standard errors.
 
 ```r
 summary(fit)
@@ -344,7 +345,7 @@ qtp_membership(fit)
 
 `*` marks the scored samples. `holdout = "after_review"` scores only `R`; `"outside"` adds missed and cutoff-year samples as retrodictions (`T` for theory values); `"none"` scores everything. `qtp_sensitivity(fit)` repeats the summary under every holdout and commitment without refitting. `qtp_diagnostics(fit)` gives, per review, its coverage of the data, the `tau` behind its published SE, the gap between its published value and a recomputation from its members, and the counts by status. `plot(fit)` draws the samples by year with each review's value, band and cutoff.
 
-**Did the field learn?** `qtp_progress()` compares successive reviews on the samples neither could have pooled, and each review with the running meta-analysis:
+**Did later reviews forecast better?** `qtp_progress()` compares successive reviews on the samples neither could have pooled, and each review with the running meta-analysis:
 
 ```r
 progress <- qtp_progress(fit, seed = 1)
@@ -354,6 +355,7 @@ progress
 ```text
 Progress of checkpoints (1 relation; 2000 null draws, seed 1; paper_cor att_int = 1.00)
   published commitments, holdout 'after_cutoff', pairs = 'successive'
+  tau att_int = 0.050 (supplied)
 
 att_int  R1 (2020) -> R2 (2026): 2 new samples from 2 papers both could not have pooled
   1. R2 forecast them better by 0.027 CRPS (conditional SE 0.010; t on 1 df, p = .23)
@@ -371,7 +373,7 @@ Checkpoints vs cumulative meta-analysis (stable-effect test of skill beyond prec
 |---|---|---|
 | 1. Did the later checkpoint forecast these new samples better, taking both published values as given? | `crps_gain` ± SE, `crps_gain_p` (t, G − 1 df for G papers) | About these two numbers and these samples only |
 | 2. How much better should it be just from being more precise? | `expected_crps_gain` | A later review is expected to win slightly even if nothing changed |
-| 3. Is the improvement more than precision explains, treating both checkpoints as estimates of a stable effect? | `p_stable_crps` | **This is the "did the field learn?" test** |
+| 3. Is the improvement more than precision explains, treating both checkpoints as estimates of a stable effect? | `p_stable_crps` | A small p-value says that the gain does not fit a stable effect. With a gain above the expected one, that is what progress looks like; a drifting effect or selective publication can also cause it |
 | 4. Did the pooled estimate itself move? | `change`, `change_p` (overlap-aware) | About estimates; needs no new samples; little power when the effect drifts |
 | Does a checkpoint beat simply pooling all earlier samples? | `progress$reviews`, `p_stable_crps` | Skill beyond precision |
 
@@ -444,7 +446,7 @@ Publication practice can also produce a rejection of the stable-effect test. Whe
 
 ```r
 theory <- data.frame(review_id = "T1", relation = "att_int", year = 2015, cutoff_year = 2015,
-                     estimate = .25, se = 0, kind = "theory")
+                     estimate = .25, se = 0, kind = "theory", metric = "fisher_z")
 fit_t <- qtp_reviews(samples, merge(reviews, theory, all = TRUE), tau = .05)
 qtp_progress(fit_t, seed = 1)$pairs[c("block", "review_a", "review_b", "n", "crps_gain",
                                       "expected_crps_gain", "p_stable_crps")]
@@ -517,7 +519,7 @@ Each review is scored only on samples dated after its search cutoff that it did 
 
 What it shows:
 
-- **No net learning about the magnitude.** Taken together, the published reviews forecast new samples about as well as pooling everything available (+.001 CRPS, SE .002). Successive reviews do not improve on their predecessors: the gain pooled over the seven pairs is −.0015 (stable-effect p = .20). The estimate wanders around r ≈ .45–.50, and its forecasts are dominated by large between-sample heterogeneity (τ ≈ .30 on the z scale).
+- **No net learning about the magnitude.** Taken together, the published reviews forecast new samples about as well as pooling everything available (+.001 CRPS, SE .002). Successive reviews do not improve on their predecessors: the gain pooled over the seven pairs is −.0015 (stable-effect p = .26). The estimate wanders around r ≈ .45–.50, and its forecasts are dominated by large between-sample heterogeneity (τ ≈ .30 on the z scale).
 - **One review overshot.** Van den Putte's 1993 estimate (r ≈ .62) overpredicted the next 70 samples. It forecast them worse than Kim & Hunter's estimate from the same year (by .063 CRPS, p < .001), and Randall & Wolff (1994) corrected it.
 - **How a review is pooled matters as much as which studies it pools.** `qtp_decompose()` splits each review's skill into analysis, selection and recency. For the three reviews with per-study tables, the *analysis* part is the largest: their bare-bones, N-weighted estimates forecast better than a random-effects re-pool of their own samples. The re-pool gives small samples with high correlations more weight on the z scale.
 - **What this is, and what it is not.** This tests *knowledge progress*: did successive summaries of the evidence learn? The theory itself states no number for intention → behavior, so these results do not test *theory progress*. A dated theory value would be entered as a `kind = "theory"` row (see above).
@@ -667,7 +669,7 @@ summary(rev)
 
 Positive gains favor the revision. Without a `cluster` argument each observation is its own cluster, so `clusters` equals `n`; give `cluster` (sources or samples) when several observations share participants. Two observations show the mechanics only. To compare a revised value with the commitments of a `qtp()` fit, take the vectors from `fit$rows`, as the last example of `?qtp_compare` shows.
 
-These standard errors are conditional on the two commitments: exact for fixed theory values, conditional for estimated benchmarks such as meta-analyses. For successive reviews of primary samples, see [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data).
+These standard errors hold for the two scored commitments only. Clustered by source, they also assume that different sources share no primary studies. When meta-analytic rows reused 50% or 80% of the earlier samples, a 5% test clustered by source rejected in 19% and 38% of simulated programs without a difference; clustered by relation it rejected in about 5% ([`studies/sim2-validation`](https://github.com/JUhalt/qtpR/blob/main/studies/sim2-validation/RESULTS.md), study 2c). For such rows give the relations as `cluster`. For successive reviews of primary samples, see [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data).
 
 The vignettes walk through these steps: `vignette("getting-started", package = "qtpR")` for a first analysis and `vignette("procedure", package = "qtpR")` for the whole procedure, including scoring a theory's own values (its Step 8).
 
@@ -703,10 +705,10 @@ Commitments to zero-order effects cannot show a revision that changes only uniqu
 - **Trajectory labels are not validated.** In the 256-condition simulation in [`studies/sim1-trajectory-labels`](https://github.com/JUhalt/qtpR/blob/main/studies/sim1-trajectory-labels/PROTOCOL.md), a rule labeling programs "consistently progressive" when cumulative variance-scaled TQ never decreases did so for 61.0% of programs whose predictions worsened. That rule applies Witte's criterion (d), that TQ does not decrease from one time to the next, to every pair of successive periods. It uses the variance-scaled TQ of the original analysis scripts, not Witte's unscaled TQ. qtpR therefore reports scores and diagnostics, not verdicts.
 - **Validation simulation (preregistered; done).** [`studies/sim2-validation`](https://github.com/JUhalt/qtpR/blob/main/studies/sim2-validation/PROTOCOL-AMENDMENT.md) tested the package on simulated programs with known truth, using a frozen build. The [results](https://github.com/JUhalt/qtpR/blob/main/studies/sim2-validation/RESULTS.md):
   - Under constant accuracy, per-test HQ declines anyway in 82–99% of programs, against 51–56% in artifact-free cells. No holdout removes it (2a).
-  - The primary rule combines the accuracy scores with provenance metadata. It recovers the four trajectory classes with balanced accuracy .849, against .239 for the legacy TQ rule (chance .25). Its recall of progressive programs depends on the metadata: .958 with it, 0 without it (by construction). On accuracy alone the rule reaches a balanced accuracy of .533, and the metadata-only baseline .583 (2b).
+  - The primary rule combines the accuracy scores with provenance metadata. It recovers the four trajectory classes with balanced accuracy .849, against .239 for the legacy TQ rule (chance .25). Its recall of progressive programs depends on the metadata: .958 with it, 0 without it (by construction). On accuracy alone the rule reaches a balanced accuracy of .533, and the baseline of the metadata and one bias estimate .583 (2b).
   - Revision tests that cluster by relation, and tests of the CRPS and squared-error gains that cluster by sample, keep their nominal 5% error rate under sample overlap. With sample clusters the log-score test is slightly liberal (up to .070). Tests that cluster by row or by source do not (2c).
   - In the [supplementary arm](https://github.com/JUhalt/qtpR/blob/main/studies/sim2-validation/SUPPLEMENT-REVIEWS-ARM.md), `qtp_reviews()` and `qtp_progress()` pass every preregistered rule.
-    - The stable-effect test for review sequences (`p_stable_crps`) has a false-positive rate of .048, and it detects all four non-null scenarios (rejection rates .13–.46).
+    - The stable-effect test for review sequences (`p_stable_crps`) has a false-positive rate of .048 (in the version that took τ as known; in the present version it is at most .068 with 5 to 40 samples from as many papers, `studies/sim12-few-samples`), and it detects all four non-null scenarios (rejection rates .13–.46).
     - The conditional gain test for fixed theory values has a false-positive rate of .050 and power .888.
     - A descriptive check found that the conditional gain test over-rejects on review pairs under a stable effect (.19). For successive reviews, use `p_stable_crps`.
     - These rates come from idealized simulated sheets and an unselected literature. Later tests found limits (`studies/sim3-defaults/`): selective publication with growing samples can push `p_stable_crps` above .075 (see [Rival explanations](#reviews-as-checkpoints-study-level-data)); a published value off by .5 or 1 of its SEs, with every member listed, makes the change test too liberal; and 25% or more of the members missing from `pooled_in`, with correct published values, make the change test too conservative. "Idealized sheets" in `?qtp_simulate_reviews` gives the rates.

@@ -108,7 +108,6 @@ Outline of an ideal research program in empirical psychology.
 \code{\link[=qtp_accuracy]{qtp_accuracy()}} for proper scoring of the commitment's accuracy.
 
 Other scoring:
-\code{\link[=hq_original]{hq_original()}},
 \code{\link[=qtp_accuracy]{qtp_accuracy()}},
 \code{\link[=qtp_tau]{qtp_tau()}}
 }

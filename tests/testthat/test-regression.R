@@ -12,6 +12,7 @@ snapshot_path <- test_path("fixtures", "tpb-snapshot.rds")
 # values and attributes are compared as the plain data frame the snapshot holds.
 plain_trajectory <- function(x) {
   expect_identical(class(x), c("qtp_trajectory", "data.frame"))
+  attr(x, "size") <- NULL                   # new in 1.0.0; only print() uses it
   class(x) <- "data.frame"
   x
 }
@@ -25,10 +26,11 @@ recompute_fit <- function(fit) {
     trajectory_skill_log = plain_trajectory(qtp_trajectory(fit, "skill_log")),
     trajectory_signed = plain_trajectory(qtp_trajectory(fit, "signed_scaled")),
     diagnostics = qtp_diagnostics(fit),
-    # the column holdout, the new name of policy, was added after the snapshot
+    # the snapshot holds the column holdout under its old name, policy
     sensitivity = local({
       s <- qtp_sensitivity(fit)
-      s[c("policy", setdiff(names(s), c("policy", "holdout")))]
+      names(s)[names(s) == "holdout"] <- "policy"
+      s
     }),
     # the count of scored rows in small relations was added after the snapshot
     summary = structure(summary(fit), small_relation_rows = NULL)

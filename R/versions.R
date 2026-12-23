@@ -58,9 +58,14 @@
 #' Means and paired differences have standard errors clustered by
 #' `cluster`; the test of a paired difference uses a *t* distribution with
 #' \eqn{G - 1} degrees of freedom for \eqn{G} clusters. Like those of
-#' [qtp_aggregate()], the standard errors are conditional on the
-#' commitments: exact for fixed theory values, conditional for estimated
-#' benchmarks, and unreliable with few clusters.
+#' [qtp_aggregate()], the standard errors hold for the scored commitments
+#' only and are unreliable with few clusters. Clustered by source, they also
+#' assume that different sources share no primary studies. When meta-analytic
+#' rows reused 50% or 80% of the earlier samples, a 5% test clustered by
+#' source rejected in 19% and 38% of simulated programs without a difference.
+#' Clustered by relation, with 4 to 16 relations, it rejected in about 5%
+#' (`studies/sim2-validation`, study 2c, in the package's repository). For
+#' such rows use `cluster = "relation"`.
 #'
 #' A revision that changes only a unique (partial) effect, such as the
 #' effect of one predictor controlling for the others, can be scored only
@@ -197,9 +202,9 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
     warning("qtp() flagged repeated sources in ", length(unique(d$relation[relabelled])),
             " relation(s): ", length(unique(key[relabelled])), " observation(s) have copies with ",
             "different '", by, "' labels that make the same commitment (see ",
-            "qtp_diagnostics(fit)$repeated_source). The scores are unaffected. To have each ",
-            "observation count once, put the version labels in a column named theory_version ",
-            "before calling qtp()", call. = FALSE)
+            "qtp_diagnostics(fit)$repeated_source). The scores are unaffected. To avoid the flag, ",
+            "put the version labels in a column named theory_version before calling qtp()",
+            call. = FALSE)
 
   # Commitment dates: anchor_year, else the latest founding row of the
   # version's relation.
@@ -374,7 +379,11 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
 #' @export
 print.qtp_versions <- function(x, digits = 3, ...) {
   s <- x$settings
-  f <- function(v) ifelse(is.na(v), "NA", formatC(v, digits = digits, format = "f"))
+  # The CRPS is in the units of the estimates, which may be very small. Its
+  # rounding error is a share of the predictive SDs, which are at least the SEs.
+  # Log scores have no unit.
+  size <- if (s$score == "skill_crps") mean(x$observations$se) else 1
+  f <- function(v) ifelse(is.na(v), "NA", decimals(drop_rounding(v, size), digits))
   line <- function(...) cat(strwrap(paste0(...), width = getOption("width"), exdent = 2L), sep = "\n")
   line("Theory versions scored on the union of ", length(x$union), " relation",
        if (length(x$union) != 1L) "s", " (", s$score, ", higher is better)")
@@ -400,6 +409,10 @@ print.qtp_versions <- function(x, digits = 3, ...) {
                    n = v$n, clusters = v$clusters, mean = f(v$mean), se = f(v$se),
                    positive = paste0(v$relations_positive, "/", v$relations_committed)),
         row.names = FALSE)
+  if (identical(s$cluster, "source_id"))
+    line("(SEs clustered by source assume that the sources share no primary studies. If they are ",
+         "meta-analyses that do, ", if (length(x$union) > 1L) "use cluster = \"relation\"" else
+           "name a column in cluster that groups the sources that share studies", "; see ?qtp_versions.)")
   if (s$rule != "each") {
     p <- x$pairs
     cat("\n")

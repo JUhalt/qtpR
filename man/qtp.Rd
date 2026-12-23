@@ -20,20 +20,23 @@ qtp(
   se = "se",
   source = "source_id",
   delta = "delta",
-  delta_se = "delta_se",
-  exclude_founders = NULL
+  delta_se = "delta_se"
 )
 }
 \arguments{
 \item{data}{An effect-level data frame; see \code{\link[=qtp_prepare]{qtp_prepare()}} and
-\code{\link[=qtp_template]{qtp_template()}}.}
+\code{\link[=qtp_template]{qtp_template()}}. Two optional columns name the scale of the estimate
+(\code{metric}) and of its SE (\code{se_metric}); \code{qtp()} stops when a relation mixes
+scales. A blank \code{metric} is read as that of the relation's other rows, and
+an issue names these rows.}
 
 \item{commitment}{Where commitments come from: \code{"provided"} (the \code{delta}
 column) or \code{"earliest"} (the first estimate of each relation). Required.}
 
 \item{holdout}{Which observations are scored. \code{"source"} (default)
-excludes rows from the commitment's own source, rows whose source
-cannot be determined, and rows published before the commitment
+excludes rows from the commitment's own source, rows whose commitment has
+no known source (a blank \code{anchor_id}, unless the commitment is
+theory-derived), and rows published before the commitment
 (retrodictions). \code{"later"} additionally requires publication after the
 commitment's \code{anchor_year}. \code{"none"} scores every row, including
 founding rows scored against themselves. Rows without a commitment are
@@ -42,7 +45,12 @@ retrodiction only when its commitment has an \code{anchor_year}. A
 commitment with a blank \code{anchor_year} (a theory-derived value, or one
 with an \code{anchor_id}) is scored on every row of its relation from other
 sources, including rows published before it; an issue line counts
-these rows. Record \code{anchor_year} to exclude them.}
+these rows. Record \code{anchor_year} to exclude them. A row is dated by its
+publication year. A meta-analysis published after a commitment can still
+pool only studies that are older than the commitment. So neither
+\code{"source"} nor \code{"later"} shows that the data behind a meta-analytic row
+are new. If the primary samples are known, use \code{\link[=qtp_reviews]{qtp_reviews()}}, which
+dates each sample and each review's search.}
 
 \item{evidence}{Which evidence-against-zero series appear in summaries:
 \code{"both"} (default), \code{"signed"} (Witte's HQ and its variance-scaled
@@ -79,9 +87,6 @@ commitment and its uncertainty. Each may be given as a string
 (\code{effect = "r"}), as a variable holding a string, or as a bare name
 (\code{effect = r}). A variable holding a name takes precedence over a
 column with the variable's own name.}
-
-\item{exclude_founders}{Deprecated. \code{TRUE} corresponds to
-\code{holdout = "source"} and \code{FALSE} to \code{holdout = "none"}.}
 }
 \value{
 An object of class \code{qtp_fit}: a list holding \code{rows} (the data
@@ -123,17 +128,25 @@ The commitment's predictive uncertainty (column \code{commitment_sd})
 combines \code{delta_se} with the commitment's share of the between-study
 variance when it was copied from an estimate in the data (see
 \code{anchor_tau_share} in \code{\link[=qtp_founders]{qtp_founders()}}). The reference forecaster
-assigns the same variance to the same estimate, so neither forecaster
+assigns the same variance to the same single estimate, so neither forecaster
 is favored by how heterogeneity is counted. A blank \code{delta_se} is an
 error for most commitments; see "Missing commitment uncertainty" below.
 
 The skill standard errors, clustered by source (see \code{\link[=qtp_aggregate]{qtp_aggregate()}}),
-are conditional on the commitments: exact for fixed theory values,
-conditional for estimated benchmarks. A 95\% interval from them says how
+hold for the scored commitments only, and they assume that different
+sources share no primary studies. A 95\% interval from them says how
 well these commitments forecast, not how well commitments of their kind
 do. In a calculation with the layout of the bundled TPB sheet, a known tau
 and honest commitments, it missed the first in 4\% of programs and the
 second in 50\% (\code{studies/skill-interval} in the package's repository).
+
+Each row is scored as a separate forecast. \code{ref_delta_se} treats the
+earlier rows as independent. The clustered standard errors allow for
+several rows of one source, but not for primary studies that different
+sources share. When the rows are meta-analyses that pool the same studies,
+coverage is too high and the standard errors of the skill can be too
+small. If the primary samples are known, use \code{\link[=qtp_reviews]{qtp_reviews()}}.
+
 For study-level data, where each
 review is scored on the samples it did not pool, see \code{\link[=qtp_reviews]{qtp_reviews()}};
 \code{\link[=qtp_progress]{qtp_progress()}} gives unconditional tests of estimated checkpoints.

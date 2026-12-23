@@ -31,7 +31,8 @@ snapshot_fit <- function(fit) {
     # as in test-regression.R: policy is the old name of the column holdout
     sensitivity = local({
       s <- qtp_sensitivity(fit)
-      s[c("policy", setdiff(names(s), c("policy", "holdout")))]
+      names(s)[names(s) == "holdout"] <- "policy"
+      s
     }),
     summary = structure(summary(fit), small_relation_rows = NULL)
   )

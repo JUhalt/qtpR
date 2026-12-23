@@ -8,6 +8,13 @@
 #' deviation of true effects. Ignoring \eqn{\tau} makes almost any commitment
 #' look miscalibrated in heterogeneous literatures.
 #'
+#' The SE and \eqn{\tau} are taken as known, and the intervals use normal, not
+#' *t*, quantiles. The SE is also taken as unrelated to the estimate. For a raw
+#' correlation this does not hold: the SE is computed from the correlation, so
+#' a sample that overestimates it gets too small an SE and too much weight in
+#' the reference. With samples below about 100, use Fisher z
+#' ([qtp_fisher_z()]), whose SE depends on the sample size only.
+#'
 #' The continuous ranked probability score (CRPS) is in effect-size units,
 #' lower is better, and reduces to the absolute error when the predictive
 #' spread is zero. The log score is the log predictive density, higher is
@@ -24,13 +31,11 @@
 #'   commitment came from. See "Missing commitment uncertainty" in [qtp()].
 #' @param tau Between-study SD of true effects: a nonnegative scalar or a
 #'   vector aligned with `estimate`: an estimate from [qtp_tau()] or from
-#'   other evidence, or 0 to state that there is no heterogeneity. Always
-#'   give it. With several relations, use
+#'   other evidence, or 0 to state that there is no heterogeneity. It has
+#'   no default, as in [qtp_compare()]: with any heterogeneity, 0 makes the
+#'   intervals too narrow. With several relations, use
 #'   `qtp_tau(estimate, se, relation)[as.character(relation)]`; `qtp_tau()`
-#'   gives `NA` for a relation with fewer than two estimates. When `tau` is
-#'   left out, 0 is used with a warning, and qtpR 1.0.0 will stop, as
-#'   [qtp_compare()] does: with any heterogeneity, 0 makes the intervals too
-#'   narrow.
+#'   gives `NA` for a relation with fewer than two estimates.
 #' @param levels Central predictive-interval levels whose coverage is
 #'   reported.
 #' @return A data frame with columns `pred_sd`, `z`, `pit` (probability
@@ -46,12 +51,13 @@
 #' # The same .30 commitment scored against .30 and .60
 #' qtp_accuracy(estimate = c(.30, .60), se = .05, delta = .30, tau = .10)
 #' @export
-qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
+qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau,
                          levels = c(.50, .80, .95)) {
   if (missing(tau))
-    deprecated("tau was not given, so 0 was used, which assumes no heterogeneity. Give the between-study SD, ",
-               "for example tau = qtp_tau(estimate, se) for two or more estimates of one relation, or ",
-               "state tau = 0. qtpR 1.0.0 will stop here")
+    stop("qtp_accuracy() needs tau, the between-study SD of true effects; it has no default. ",
+         "Estimate it with qtp_tau() (for example tau = qtp_tau(estimate, se) for two or more ",
+         "estimates of one relation) or take it from other evidence, or state tau = 0 to ",
+         "assume no heterogeneity (see ?qtp_accuracy).", call. = FALSE)
   if (is.logical(estimate) && all(is.na(estimate))) estimate <- as.numeric(estimate)
   n <- length(estimate)
   estimate <- as_score_input(estimate, "estimate", n)
@@ -80,12 +86,6 @@ qtp_accuracy <- function(estimate, se, delta, delta_se = 0, tau = 0,
     out[[paste0("covered_", format(100 * level, digits = 10, trim = TRUE, scientific = FALSE))]] <- abs(z) <= stats::qnorm(.5 + level / 2)
   }
   out
-}
-
-# The warning of a use that ends in qtpR 1.0.0. It has the class of base R's
-# .Deprecated(), so that code can catch it.
-deprecated <- function(...) {
-  warning(warningCondition(paste0(...), class = "deprecatedWarning"))
 }
 
 normal_crps <- function(y, mean, sd) {
@@ -125,11 +125,7 @@ qtp_tau <- function(estimate, se, group = NULL) {
   vapply(split(seq_along(estimate), as.character(group)), function(i) {
     ok <- i[!is.na(estimate[i]) & !is.na(se[i]) & se[i] > 0]
     if (length(ok) < 2L) return(NA_real_)
-    w <- 1 / se[ok]^2
-    mu <- sum(w * estimate[ok]) / sum(w)
-    q <- sum(w * (estimate[ok] - mu)^2)
-    denominator <- sum(w) - sum(w^2) / sum(w)
-    sqrt(max(0, (q - (length(ok) - 1)) / denominator))
+    sqrt(tau_dl2(estimate[ok], se[ok]^2))
   }, numeric(1))
 }
 

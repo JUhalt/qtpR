@@ -63,6 +63,11 @@ review and pooled sample. \code{review_id} and either \code{sample_id} or
 relation of the review) and \code{notes}.
 }
 
+Further columns are kept. For the effects and samples sheets, \code{\link[=qtp_check]{qtp_check()}}
+reads \code{effect_type}, \code{delta_effect_type} (effects only), the CI bounds
+\code{ci_lower} and \code{ci_upper}, and a sample size \code{n}, \code{N} or \code{N_effective} when
+the sheet has them.
+
 A filled-in, hypothetical example of the samples and reviews sheets is
 bundled as \code{checkpoint-example-samples.csv} and
 \code{checkpoint-example-reviews.csv}.

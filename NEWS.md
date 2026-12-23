@@ -1,3 +1,75 @@
+# qtpR 1.0.0
+
+The first version whose interface is fixed. In all versions 1.x, the exported functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning.
+
+If you update from 0.3.0:
+
+- **The tests of `qtp_progress()` changed.** They now allow for the uncertainty of an estimated tau, so their p-values are usually larger, above all when a relation has few samples. See the next section.
+- **Run `qtp_reviews()` again before `qtp_progress()`.** Fits saved with 0.3.0 lack what the new tests need.
+- **Scores change in two cases only:** with `commitment = "earliest"`, when a founding row has the same source, year, estimate and SE as another; and with any commitment, when one estimate is about 10^7 times as precise as the others or more. All other scores are the same.
+- **The old names are gone**, as 0.3.0 announced. See "What ended".
+
+## Checks of this version
+
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2), run locally on 2026-12-23.
+* The full set of GitHub checks passed on 2026-12-23 (run 51451217068), each with Status OK: macOS and Windows with the current R, and Ubuntu with R-devel, the current R, the previous minor version and R 4.5.0, the declared minimum.
+* The incoming checks of CRAN, run locally on 2026-12-23, gave no error and no warning, and two notes: this is a new submission; and the rendering of formulas in the HTML manual was not checked, because the package V8 is not installed there.
+* The tests run 100% of the lines of code (run 51451223593).
+* The scores of the bundled sheets equal those of 0.3.0 up to rounding error.
+
+## The tests of `qtp_progress()` when few samples estimate tau
+
+The stable-effect tests and the change test took the between-sample SD, tau, as known, also when a few samples had estimated it. When the reviews had pooled samples that are not in the data, they rejected a stable effect too often. For the change test this can be calculated: with no members of the reviews in the data and SEs that are small against tau, a test at .05 rejects in .189 of cases with 3 samples, .122 with 5, .082 with 10, .065 with 20 and .060 with 30.
+
+Each null draw now has its own tau, taken from the confidence distribution that the samples give (the calculation of the interval for tau in `qtp_check()`, extended to samples that share papers), and `change_p` averages over it. With one sample per paper and SEs that are small against tau, the change test is then a *t* test. "The tau of the tests" in `?qtp_progress` has the formulas.
+
+Two simulations tested this, with rules fixed before each run. In `studies/sim12-few-samples` the new tests rejected a stable effect in at most .068 of cases at .05 with 5 to 40 samples from as many papers; the old tests rejected in up to .148 with 5 samples and .108 with 10. That study did not meet its rule for adopting the new tests: with three samples per paper they rejected in up to .143, because the simulated reviews stated SEs that ignored the dependence of their samples. `studies/sim13-paper-reviews` repeats this layout with reviews that state right SEs. There the new tests stay at or below .074 with 6 or 12 papers. With only 3 papers the stable-effect tests still reject in up to .102, so do not rely on a p-value near .05 there.
+
+- `p_stable_*`, `p_holm_*`, `null_mean_*`, `change_p` and `change_p_max` change for fits with an estimated tau. The gains, their expected values, `change`, `change_se` and `change_z` do not. With a `tau` that you supply, nothing changes.
+- With many samples the difference is usually small. For the bundled intention-behavior sheet (140 samples) the pooled stable-effect p-value goes from .20 to .26. The conclusions in the README and the guides stay the same, but single tests near .05 can change sides: from Sheppard et al. to Kim and Hunter, `p_stable_crps` goes from .036 to .053 (20,000 draws).
+- The difference can be large when the DerSimonian-Laird tau lies outside its own interval (the check `tau_dl_outside_ci`), because the scores use that tau and the tests use the interval. In all samples of the bundled threat sheets tau is .10 and .08, and its intervals are .22 to .35 and .19 to .30. With `pairs = "all"`, the changes from Riek et al. to Knez go from p < .001 and p = .013 to p = .21 and p = .39.
+- When all members of the reviews are in the data, the tests are now conservative with few samples: the change test at .05 then rejects a stable effect in about .01 of cases with 10 samples and .03 with 20. Before, it was .04 and .05. The price is power: the tests found a real change less often than before, by up to .28 with 10 samples (.54 against .82), .07 with 20 and .02 with 40.
+- The printed result shows each tau, the number of samples behind it and its 95% interval. `settings` has the new entries `tau_source`, `tau_samples`, `tau_lo` and `tau_hi`.
+
+## What ended
+
+0.3.0 announced the end of each of these uses. They stop now, with a message or as unknown to R. The one exception is the column `policy` of `qtp_sensitivity()`: `x$policy` is now `NULL`, so a filter on it returns no rows, without a message.
+
+| Gone | Use |
+|---|---|
+| `qtp_accuracy()` without `tau` | Give `tau`; `tau = 0` states that there is no heterogeneity |
+| `qtp_founders()` without `commitment` | `"provided"` or `"earliest"` |
+| `qtp_sensitivity(thresholds = )` and its column `policy` | `error_rates =` and the column `holdout` |
+| `hq_original()`, `hq_signed()`, `hq_bayes()` | The columns `hq_positive`, `hq_signed` and `log_bf` of `qtp_hq()` |
+| `qtp_plot()`, `qtp_table()` | `plot()` on the result of `qtp_trajectory()` or `qtp_periods()`; `knitr::kable()` |
+| `qtp_check(ci_tol = )` | `qtp_check(thresholds = list(ci_tol = ))` |
+| The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They had no effect |
+| `qtp(exclude_founders = )` | `holdout =` |
+
+## Clearer output and help
+
+- `summary()` of a `qtp()` fit and the printed `qtp_versions()` say that their standard errors assume that the sources share no primary studies. The help of `qtp()`, `qtp_compare()` and `qtp_versions()` called these standard errors exact for fixed theory values. That is wrong when the rows are meta-analyses that pool the same studies. The help now says so, and what to do.
+- The summary of a review fit says when its last line mixes reviews and theory values.
+- `qtp_reviews()` suggests refits with other values of `paper_cor` when fewer than 6 papers have several samples (before: fewer than 5). sim13 found 6 enough and 3 too few.
+- New issues name inputs that are often mistakes. No value or score changes. `qtp()` names relations with several commitments, such as a column that the spreadsheet filled down, and rows without a `metric` beside rows that state one. `qtp_reviews()` names random-effects reviews whose `tau` is far too large for their `se`, such as an I² entered as tau: a random-effects mean of k samples has an SE of at least tau / √k, and the issue appears when this is more than twice the `se`. `qtp_samples()` names rows of a sample that are the same in every column.
+- `qtp()` names the rows with an SE of 0 or a year that is not whole. `qtp_progress()`, `qtp_decompose()` and `qtp_aggregate()` say how to use a column of the samples sheet that the fit does not hold.
+- `qtp_report()` asks for more of what only you know: how the commitments and studies were found, who coded them, how each issue was resolved, and what was decided before the scores were seen.
+- The help and the guides no longer call the stable-effect test a test of learning. A small p-value says that the gain does not fit a stable effect. A drifting effect or selective publication can cause it as well.
+- The 30 choices in `tools/decision-register.md` that had not been researched now have a warrant or a stated gap.
+
+## Corrections
+
+- With `commitment = "earliest"`, a founding row that repeats the source, year, estimate and SE of another no longer makes the commitment look more precise. Scores change only for sheets that have such rows.
+- The REML estimate of tau in `qtp_check()` could stop at a lower maximum of the likelihood when a relation held very precise and very imprecise estimates. It now searches small values more closely. No score changes.
+- `qtp_read()` took the optional column `se_metric` for a misspelled `metric` and advised renaming it. It no longer does. `qtp_samples()` and `qtp_reviews()` now stop when `metric` and `se_metric` disagree. `qtp_reviews()` also compares the two sheets; a table made by `qtp_samples()` keeps only `metric`.
+- `qtp_reviews()` was silent about a blank `metric` in a relation whose other rows state one, although a value on another scale would then be scored as it stands. An issue now names these samples and reviews.
+- Printed scores in very small units no longer show as 0 in `summary()`, `qtp_decompose()`, `qtp_versions()`, `qtp_report()`, `qtp_check()` and `qtp_trajectory()`.
+- The influence checks of `qtp_check()` divided by an SE of 0, or of rounding error, when the sources left without a row or source all have the same mean. The message then gave a shift of `Inf` or of 10^16 SEs. It now says what happened.
+- `founder_deviation` in `qtp_check()` compared only the first of several commitments that have the same value but another `delta_se` or `anchor_year`, so its result depended on the order of the rows. It now compares each of them. The table `founder` has the new columns `delta_se` and `anchor_year`.
+- One estimate about 10^7 times as precise as the others, or more, made the DerSimonian-Laird tau wrong or infinite. Scores change for such sheets.
+- `qtp_check()` stopped with an unreadable error for a fit whose scored rows were all taken out by hand. It now says that the fit has no scored rows.
+- The tests run every line of the package. Lines that could never run were removed. One of them was a step in the REML estimate of tau that would have raised the upper limit of the search; a proof beside the code shows that the limit is always high enough.
+
 # qtpR 0.3.0
 
 The version before 1.0.0. If you update from 0.2.0, three points matter:

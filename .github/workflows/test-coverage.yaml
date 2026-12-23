@@ -55,7 +55,7 @@ jobs:
           print(cov)
           # the lines that no test runs, as file:line
           missed <- covr::zero_coverage(cov)
-          missed <- unique(paste0(missed$filename, ":", missed$line))
+          missed <- unique(sprintf("%s:%s", missed$filename, missed$line))
           cat("Lines that no test runs:", length(missed), "\n")
           cat(missed, sep = "\n")
           shares <- covr::coverage_to_list(cov)

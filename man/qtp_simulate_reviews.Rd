@@ -135,7 +135,9 @@ used design point A: \eqn{\tau} = .10, one sample per paper. Paths 77 to
 84 used design point B: \eqn{\tau} = .30, three samples per paper whose
 true effects correlate .5. Both had 93 samples and three reviews seven
 years apart. On the generator's own sheets both rates were in the band
-(.049 and .050; 6,600 programs). Of the 84 paths:
+(.049 and .050; 6,600 programs). These rates were measured before version
+1.0.0, when the tests took the estimated tau as known; with 93 samples the
+difference is small. Of the 84 paths:
 \itemize{
 \item \strong{21 were shown fit for use} at their design point (both rates inside
 the band by more than 3 standard errors at the band's edges): at A

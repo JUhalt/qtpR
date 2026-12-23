@@ -351,7 +351,7 @@ test_that("problems that do not stop the fit are collected as issues (test 20)",
   expect_match(fit$issues[1], paste0("Partial coverage .*R1: 6 of 7 members in the data; R2: 8 of 9 ",
                                      "members in the data \\(earlier unpooled samples s2, s6: if R2 ",
                                      "pooled them, add R2 to their pooled_in\\)"))
-  expect_match(fit$issues[2], "paper_cor was estimated from fewer than 5 papers .*att_int: 1.00 from 2")
+  expect_match(fit$issues[2], "paper_cor was estimated from fewer than 6 papers .*att_int: 1.00 from 2")
   expect_match(fit$issues[3], "scored on fewer than 10 papers \\(att_int: 6\\)")
   expect_warning(qtp_reviews(ex$samples, ex$reviews, tau = .05),
                  paste0("^qtp_reviews\\(\\) found 3 issue\\(s\\) to review ",

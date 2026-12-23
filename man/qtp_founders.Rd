@@ -4,19 +4,14 @@
 \alias{qtp_founders}
 \title{Attach founding commitments to every observation}
 \usage{
-qtp_founders(
-  data,
-  commitment = c("provided", "earliest"),
-  ties = c("pool", "drop")
-)
+qtp_founders(data, commitment, ties = c("pool", "drop"))
 }
 \arguments{
 \item{data}{A data frame prepared by \code{\link[=qtp_prepare]{qtp_prepare()}} (or using its
 default column names).}
 
-\item{commitment}{\code{"provided"} or \code{"earliest"}; see Details. Always give
-it, as in \code{\link[=qtp]{qtp()}}. When it is left out, \code{"provided"} is used with a
-warning, and qtpR 1.0.0 will stop.}
+\item{commitment}{\code{"provided"} or \code{"earliest"}; see Details. It has no
+default, as in \code{\link[=qtp]{qtp()}}.}
 
 \item{ties}{How tied earliest estimates from different sources are
 handled when \code{commitment = "earliest"}.}
@@ -50,7 +45,12 @@ supplied data becomes its commitment. When several sources report the
 earliest year, \code{ties = "pool"} combines them by inverse-variance
 weighting (all of them become founding sources), while \code{ties = "drop"}
 leaves the relation without a commitment. Several estimates from one
-source are always pooled. The earliest estimate in the data is not
+source are always pooled. The pool treats its estimates as independent.
+Several estimates from the same participants make \code{delta_se} and
+\code{anchor_tau_share} too small, so enter one combined estimate instead (see
+\code{\link[=qtp_samples]{qtp_samples()}}). Rows of one source with the same year, estimate and SE
+count once, also when other columns differ. If they are independent samples,
+enter one combined estimate. The earliest estimate in the data is not
 necessarily the earliest in the literature, and it is an empirical
 benchmark rather than a theoretical prediction.
 

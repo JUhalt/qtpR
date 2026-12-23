@@ -33,7 +33,6 @@ qtp_periods(c(2020, 2021, 2021, 2022), c(1, 2, NA, -.5))
 \seealso{
 Other trajectories:
 \code{\link[=plot.qtp_trajectory]{plot.qtp_trajectory()}},
-\code{\link[=qtp_table]{qtp_table()}},
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}
 }
 \concept{trajectories}

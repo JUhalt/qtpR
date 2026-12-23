@@ -36,6 +36,9 @@ decimals_pair <- function(a, b, digits) {
 # estimates up to about 1e7 times their SEs, which lose that many digits.
 no_skill <- function(skill, crps) !is.na(skill) & abs(skill) <= floating_error * crps
 
+# Scores with such rounding errors set to 0, for printing.
+drop_rounding <- function(v, crps) ifelse(no_skill(v, crps), 0, v)
+
 # Sentences for one line of aggregated scores `x` (a row of qtp_aggregate()):
 # how far off the commitments were, and whether they forecast better or worse
 # than the reference, with a 95% interval. They state direction and
@@ -47,7 +50,7 @@ plain_words <- function(x, words, skill = TRUE, digits = 3, caution = NULL) {
   f <- function(v) decimals(v, digits)
   if (!isTRUE(x$accuracy_n > 0)) return(character())
   out <- sprintf("%s differed from the %s by %s on average, and %.0f%% fell inside the %s' 95%% prediction intervals, where 95%% are expected.",
-                 words[["rows"]], words[["forecasts"]], f(x$mean_absolute_error), 100 * x$coverage_95,
+                 words[["rows"]], words[["forecasts"]], f(drop_rounding(x$mean_absolute_error, x$mean_crps)), 100 * x$coverage_95,
                  words[["forecasts"]])
   out <- c(out, caution)
   if (skill && isTRUE(x$skill_n > 0)) {

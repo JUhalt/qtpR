@@ -57,7 +57,7 @@ branch_detail <- function(chk)
 test_that("surplus arguments without a name are reported", {
   fit <- branch_fit(branch_data(c(.3, .28, .35)))
   check <- function(...) qtp_check(fit, "all", 0, NULL, "PM", .95, "auto", "effect_type",
-                                   c("ci_lower", "ci_upper"), .005, NULL, list(), ...)
+                                   c("ci_lower", "ci_upper"), NULL, list(), ...)
   expect_identical(branch_error(check(5)), "Unknown argument(s) to qtp_check(): <unnamed>")
   expect_identical(branch_error(check(5, foo = 1)), "Unknown argument(s) to qtp_check(): <unnamed>, foo")
 })
@@ -69,21 +69,18 @@ test_that("an object with the class of a fit but no rows is refused", {
                    "Supply a fit returned by qtp_reviews()")
 })
 
-test_that("ci_tol works for review fits and wins over the threshold of that name", {
+test_that("the threshold ci_tol works for review fits", {
   # s2 lies .02 below its interval, whose width fits its SE (.18 / 3.92 = .046)
   s <- branch_samples(c(.30, .30, .30, .30), ci_lower = c(.20, .32, .20, .20), ci_upper = c(.40, .50, .40, .40))
   fit <- branch_review_fit(s, branch_reviews("R1"), membership = FALSE)
-  ci <- function(...) suppressWarnings(branch_flags(qtp_check(fit, checks = "integrity", B = 0, ...), "ci_consistency"),
-                                      classes = "deprecatedWarning")
-  expect_identical(ci()$id, "s02 x")
-  expect_identical(ci(ci_tol = .01)$id, "s02 x")
-  expect_identical(ci()$word, "past cut-off")
-  for (f in list(ci(ci_tol = .03), ci(thresholds = list(ci_tol = .03)),
-                 ci(ci_tol = .03, thresholds = list(ci_tol = 0)))) {
-    expect_identical(f$word, "ok")
-    expect_identical(f$message, "Every estimate lies inside its interval and SEs match the widths.")
+  ci <- function(...) branch_flags(qtp_check(fit, checks = "integrity", B = 0, thresholds = list(...)), "ci_consistency")
+  for (f in list(ci(), ci(ci_tol = .01), ci(ci_tol = 0))) {
+    expect_identical(f$id, "s02 x")
+    expect_identical(f$word, "past cut-off")
   }
-  expect_identical(ci(ci_tol = 0, thresholds = list(ci_tol = .03))$id, "s02 x")
+  f <- ci(ci_tol = .03)
+  expect_identical(f$word, "ok")
+  expect_identical(f$message, "Every estimate lies inside its interval and SEs match the widths.")
 })
 
 # ------------------------------------------------------------- effect scale
@@ -266,7 +263,7 @@ test_that("within_relation_duplicates counts exact copies apart from stacked the
   expect_identical(f$value, 2)
   expect_identical(f$word, "note")
   copied <- paste("row(s) repeat another row of their relation exactly (same source, year, estimate and SE).",
-                  "Tau and the reference count them once, but every copy is scored.")
+                  "Tau, the reference and commitment = 'earliest' count them once, but each copy that is a test row is scored.")
   expect_identical(f$message, paste("2", copied))
 
   stacked <- rbind(cbind(d, theory_version = "v1"), cbind(d, theory_version = "v2"))
@@ -1440,4 +1437,34 @@ test_that("the default CI columns may be given as a named vector", {
   fit <- branch_fit(branch_data(c(.1, .3, .5), se = .1, delta = .3))
   expect_s3_class(qtp_check(fit, ci = c(l = "ci_lower", u = "ci_upper"), checks = "integrity", B = 0), "qtp_check")
   expect_error(qtp_check(fit, ci = c(l = "low", u = "high"), checks = "integrity", B = 0), "CI column(s) not found: low, high", fixed = TRUE)
+})
+
+test_that("a sign that flips when only one source is left is a finding without an SE", {
+  # Two sources; the mean z changes its sign without A, and by relation when
+  # each relation has one source.
+  d <- branch_data(c(.52, .50, .54, .20, .22, .18), source_id = rep(c("A", "B"), each = 3), year = rep(2001:2003, 2))
+  flips <- function(d) {
+    f <- branch_flags(qtp_check(branch_fit(d, tau = 0), checks = "influence", B = 0, thresholds = list(flip_warning = .1)),
+                      c("influence_source", "influence_relation"))
+    f[f$statistic %in% "flip_strength_z", ]
+  }
+  one <- flips(d)
+  expect_identical(one$check, "influence_source")
+  expect_identical(one$word, "past cut-off")
+  d$relation <- rep(c("x", "y"), each = 3)
+  two <- flips(d)
+  expect_identical(two$check, c("influence_source", "influence_relation"))
+  expect_identical(two$word, c("past cut-off", "note"))
+  expect_match(two$message, "the rows left come from one source, so the shift has no SE", fixed = TRUE)
+})
+
+test_that("icc_z words an F statistic without a useful size and too few observations", {
+  icc <- function(d) branch_flags(qtp_check(branch_fit(d, tau = 0), checks = "dependence", B = 0), "icc_z")$message
+  # Rows of one source agree to nine digits, and the sources differ.
+  d <- branch_data(c(.1, .1 + 1e-9, .5, .5 + 1e-9), source_id = rep(c("A", "B"), each = 2), year = rep(2001:2002, 2))
+  expect_match(icc(d), "F(1, 2) > 1e6, p < 1e-6", fixed = TRUE)
+  # Two relations and three sources use up the four observations.
+  d <- branch_data(c(.1, .2, .3, .5), source_id = c("A", "B", "A", "C"), relation = c("x", "x", "y", "y"),
+                   year = c(2001, 2002, 2001, 2002))
+  expect_match(icc(d), "could not be computed: too few observations", fixed = TRUE)
 })

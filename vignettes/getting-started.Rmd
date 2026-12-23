@@ -107,7 +107,7 @@ With a single relation, `tau` cannot be estimated reliably, so it is supplied he
 
 ## 6. Theory revisions
 
-A revision is progressive in the predictive sense if the revised commitment predicts new samples better than its predecessor did. Score both on the same observations collected after both were fixed. `qtp_compare()` has no default for `tau`: estimate it with `qtp_tau()` or take it from other evidence, or state `tau = 0` to assume no heterogeneity. As in the previous section, `tau = .05` is assumed here for illustration:
+A revision improves on its predecessor if it predicts new samples better. When the two state different uncertainties, part of a gain can come from precision alone (Step 6 of the procedure). Score both on the same observations collected after both were fixed. `qtp_compare()` has no default for `tau`: estimate it with `qtp_tau()` or take it from other evidence, or state `tau = 0` to assume no heterogeneity. As in the previous section, `tau = .05` is assumed here for illustration:
 
 ```{r revision}
 rev <- qtp_compare(estimate = c(.32, .20, .29, .35), se = c(.06, .07, .05, .05),
@@ -159,7 +159,7 @@ progress <- qtp_progress(fit_rev, draws = 500, seed = 1)
 progress
 ```
 
-The four answers differ because they ask different questions. Answer 1 takes both published values as given and has a t test on 1 degree of freedom (two papers). Answer 2 is the gain a more precise review is expected to show even if nothing changed. Answer 3 is the test of whether the field learned: it treats both reviews as estimates of a stable effect, simulates the whole program (`draws` times, under a stored seed), and asks whether the gain exceeds what precision explains. Answer 4 asks whether the pooled estimate itself moved, allowing for the samples the reviews share. Two samples from two papers show the mechanics only; section 8 shows the tests on simulated programs.
+The four answers differ because they ask different questions. Answer 1 takes both published values as given and has a t test on 1 degree of freedom (two papers). Answer 2 is the gain a more precise review is expected to show even if nothing changed. Answer 3 treats both reviews as estimates of a stable effect, simulates the whole program (`draws` times, under a stored seed), and asks whether the gain fits what precision explains. A small p-value with a gain above the expected one is what progress looks like, but a drifting effect or selective publication can also cause it. Answer 4 asks whether the pooled estimate itself moved, allowing for the samples the reviews share. Two samples from two papers show the mechanics only; section 8 shows the tests on simulated programs.
 
 `qtp_decompose()` splits each review's skill against the running meta-analysis into analysis (its published value against a pool of its members in the data), selection (its members against every sample available before its cutoff) and recency (the samples available at the cutoff against all earlier samples):
 
@@ -187,7 +187,7 @@ cp$sampling
 
 The two pooled estimates share samples, so they are correlated (about .58 here). Ignoring that overstates the precision of their average and understates the precision of their difference. `qtp_progress()` computes the same correlation with each review's own weights, papers and heterogeneity (`overlap_cor`).
 
-## 8. Is the field learning? A simulation
+## 8. A stable and a drifting effect: a simulation
 
 `qtp_simulate_reviews()` generates a program in the two sheet layouts. By default, three papers a year from 2000 to 2030 each report one sample, with true effects varying around .30 (SD .10) and sampling SEs between .05 and .15. Reviews published in 2008, 2015 and 2022 search up to the previous year, include each available paper with probability .8, and report a DerSimonian-Laird random-effects estimate. First, a stable effect and an effect that falls by .01 a year:
 
@@ -255,7 +255,7 @@ The estimate is close to the true .5. Setting `paper_cor = 0` treats the three s
 
 **What the tests assume.** One simulated program is one draw; the error rates of the tests come from repeating it many times. The full list of limitations is in `?qtp_progress`. In short:
 
-- tau and `paper_cor` are plugged in as known, so predictions are overconfident when few samples inform them; check `paper_cor` estimated from few papers with refits at 0 and 1.
+- The forecasts take tau and `paper_cor` as known, so with few samples their intervals can be too wide or too narrow. The tests of `qtp_progress()` allow for the uncertainty of an estimated tau, but not for that of `paper_cor`; check a `paper_cor` estimated from few papers with refits at 0 and 1, and do not rely on p-values near .05 when the samples come from fewer than 6 papers with several samples each.
 - `tau = "relation"` uses all samples, so a drifting effect partly looks like heterogeneity; it treats every forecaster alike. `tau = "prequential"` uses only earlier samples but is noisier.
 - Everything is normal on the analysis scale: enter correlations as Fisher z and ratios as logs, and convert published values the same way.
 - Membership errors contaminate the scores; the issues list candidate unrecorded members, and `holdout = "after_review"` is a stricter check.

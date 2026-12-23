@@ -29,21 +29,38 @@ tau_reml_ll <- function(y, v, t2) {
 
 tau_reml <- function(y, v) {
   ll <- function(t2) tau_reml_ll(y, v, t2)
+  # U is above the maximum. With w_i = 1 / (v_i + t2), the slope of ll is
+  # -(W - sum(w^2) / W - sum(w^2 (y - m)^2)) / 2. For t2 >= U / 2, var(y) and
+  # mean(v) are at most t2 / 5, so sum(w^2 (y - m)^2) <= (k - 1) / (5 t2), and
+  # W - sum(w^2) / W >= W - max(w) >= (5 / 7) (k - 1) / t2 (Cauchy-Schwarz):
+  # the slope is negative from U / 2 on.
   U <- 10 * max(stats::var(y), mean(v))
-  for (i in seq_len(50L)) if (ll(U) > ll(U / 2)) U <- 2 * U else break
-  grid <- U * ((0:40) / 40)^2
+  # The likelihood can have two maxima when very precise and very imprecise
+  # estimates come together. The points on a log scale find one near 0.
+  grid <- sort(unique(c(U * ((0:40) / 40)^2, exp(seq(log(min(v) / 100), log(U), length.out = 60L)))))
   j <- which.max(vapply(grid, ll, numeric(1)))
-  interval <- c(grid[max(1L, j - 1L)], grid[min(41L, j + 1L)])
+  interval <- c(grid[max(1L, j - 1L)], grid[min(length(grid), j + 1L)])
   opt <- stats::optimize(ll, interval, maximum = TRUE, tol = 1e-10 * U)
   if (ll(0) >= opt$objective) 0 else opt$maximum
 }
 
-tau_dl2 <- function(y, v) {
+# Cochran's Q and the denominator of the DerSimonian-Laird estimate, W - sum(w^2) / W.
+# One estimate far more precise than the others makes both a small difference of
+# large terms. So the estimates are taken from the most precise one, and the
+# denominator is a sum of w_i (W - w_i) / W, with W - w_i free of cancellation.
+dl_parts <- function(y, v) {
   w <- 1 / v
   W <- sum(w)
-  mu <- sum(w * y) / W
-  Q <- sum(w * (y - mu)^2)
-  max(0, (Q - (length(y) - 1)) / (W - sum(w^2) / W))
+  j <- which.max(w)
+  others <- W - w
+  others[j] <- sum(w[-j])
+  y <- y - y[j]
+  c(Q = sum(w * (y - sum(w * y) / W)^2), denominator = sum(w * (others / W)))
+}
+
+tau_dl2 <- function(y, v) {
+  x <- dl_parts(y, v)
+  max(0, (x[["Q"]] - (length(y) - 1)) / x[["denominator"]])
 }
 
 # Usable pairs of estimates and sampling variances.
