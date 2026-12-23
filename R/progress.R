@@ -202,10 +202,10 @@
 #' `change_z` use `fit$tau_gen`.
 #'
 #' When all members of the reviews are in the data, these tests are
-#' conservative with few samples. If the SEs are small against \eqn{\tau}, the
-#' change test at .05 rejects a stable effect in .012 of cases with 10
-#' samples, .032 with 20 and .042 with 40, so that not rejecting is weak
-#' evidence.
+#' conservative with few samples. If the SEs are small against \eqn{\tau} and
+#' no two samples share a paper, the change test at .05 rejects a stable effect
+#' in .012 of cases with 10 samples, .032 with 20 and .041 with 40, so that not
+#' rejecting is weak evidence.
 #'
 #' Three kinds of \eqn{\tau_g} are taken as known besides a supplied one. A
 #' relation with fewer than two usable samples takes the median of the other
@@ -244,8 +244,9 @@
 #'    uncertainty of a \eqn{\tau} estimated from the relation's samples, but
 #'    take a supplied \eqn{\tau} and `paper_cor` as known. A `paper_cor`
 #'    estimated from few papers is noisy (an issue then suggests refits with
-#'    `paper_cor = 0` and `1`); when the samples of a paper agree, the
-#'    estimate errs towards 1, which is conservative.
+#'    `paper_cor = 0` and `1`). With few papers it is often too low, and the
+#'    tests then reject too often. The refit with `paper_cor = 1` is usually
+#'    the conservative one.
 #'
 #'     *Measured error rates.* In `studies/sim12-few-samples/` (one relation,
 #'     three reviews of a stable effect, one sample per paper, \eqn{\tau} of
@@ -254,16 +255,20 @@
 #'     that take the estimated \eqn{\tau} as known, as in versions before
 #'     1.0.0, rejected in up to .148, .108, .080 and .069. In
 #'     `studies/sim13-paper-reviews/` (three samples per paper, `paper_cor`
-#'     estimated), the largest rate was .074 with 6 papers and .064 with 12.
-#'     With 3 papers and \eqn{\tau} at three times the SE, the stable-effect
-#'     tests of the CRPS rejected in up to .102; the change test stayed at .061.
-#'     So do not rely on a stable-effect p-value near .05 when the samples come
-#'     from fewer than 6 papers with several samples each.
+#'     estimated, reviews whose SEs allow for the dependence), the largest rate
+#'     was .074 with 6 papers and .064 with 12. With 3 papers and \eqn{\tau} at
+#'     three times the SE, the stable-effect tests rejected in up to .102 (CRPS)
+#'     and .081 (log score); the change test stayed at .061. Four and five
+#'     papers were not tested. So do not rely on a stable-effect p-value near
+#'     .05 when the samples come from fewer than 6 papers with several samples
+#'     each. When the reviews ignored the dependence, the tests rejected in up
+#'     to .143 (sim12); see limitation 10.
 #'
 #'     The tests pay for this with power when all members of the reviews are in
-#'     the data. With 20 samples, they detected a change of the mean from .10 to
-#'     .30 up to .07 less often than tests that take \eqn{\tau} as known (.39
-#'     against .46 in the worst case); with 40 samples, up to .02 less often.
+#'     the data. They detected a change of the mean from .10 to .30 less often
+#'     than tests that take \eqn{\tau} as known: with 10 samples by up to .28
+#'     (.54 against .82), with 20 by up to .07 (.39 against .46), with 40 by up
+#'     to .02.
 #' 2. **Hindsight \eqn{\tau}.** With `tau = "relation"`, \eqn{\tau} comes
 #'    from all samples, including later ones, so a drifting effect is partly
 #'    absorbed as heterogeneity and coverage looks better than it was. Every
@@ -323,9 +328,12 @@
 #'     review, it rejected at .05 in up to .070 of cases with 3 reviews, .097
 #'     with 5 and .138 with 8 with `pairs = "first"`; in .058, .074 and .077
 #'     with `pairs = "successive"`; and in at most .055 with `pairs = "all"`
-#'     (`studies/sim12-few-samples/`, \eqn{\tau} known). When each review
-#'     contained the unseen members of the smaller ones, the rates were at most
-#'     .026 with `"successive"`.
+#'     (`studies/sim12-few-samples/`, \eqn{\tau} known, a first review of 10 to
+#'     50 samples). These are not upper limits: with a first review much larger
+#'     than the later ones, a calculation gives .09, .13 and .18 for `"first"`.
+#'     When each review contained the unseen members of
+#'     the smaller ones, the rates were at most .026 with `"successive"`, .039
+#'     with `"all"` and .066 with `"first"`.
 #'
 #'     *Selective publication and growing samples.* When the mean effect over
 #'     conducted studies is stable, but studies that are not significant in
@@ -354,8 +362,8 @@
 #'     run gives no evidence that it would remove them.
 #'
 #'     *Sheets that differ from the generator's.* The simulations behind the
-#'     size of these tests use the idealized sheets of
-#'     [qtp_simulate_reviews()]. SIM-012 and SIM-028 were run before version
+#'     size of these tests, except those of limitation 1, use the idealized
+#'     sheets of [qtp_simulate_reviews()]. SIM-012 and SIM-028 were run before version
 #'     1.0.0, when the tests took the estimated tau as known; with the 93
 #'     samples of these sheets the difference is small. On perturbed sheets (test SIM-028 of
 #'     `studies/sim3-defaults/`, at a stable effect, \eqn{\tau} = .10, one

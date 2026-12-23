@@ -1652,12 +1652,12 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
     "and log scores are fragile; supply tau or rely on CRPS"))
   if (identical(fit$paper_cor, "estimate")) {
     papers <- paper_correlation(s, fit$tau_gen, fit$paper_cor)$papers
-    few <- names(papers)[papers > 0L & papers < 5L & fit$tau_gen[names(papers)] > 0 &
+    few <- names(papers)[papers > 0L & papers < 6L & fit$tau_gen[names(papers)] > 0 &
                            names(papers) %in% info$relation]
     add(length(few) > 0L, paste0(
-      "paper_cor was estimated from fewer than 5 papers with several samples (",
+      "paper_cor was estimated from fewer than 6 papers with several samples (",
       list_items(sprintf("%s: %.2f from %d papers", few, fit$paper_cor_used[few], papers[few])),
-      "); check the sensitivity with paper_cor = 0 and paper_cor = 1"))
+      "); check the sensitivity with paper_cor = 0 and paper_cor = 1 (usually the conservative one)"))
   }
   clusters <- vapply(split(d$paper_id[scored], d$relation[scored]),
                      function(p) length(unique(p)), integer(1))

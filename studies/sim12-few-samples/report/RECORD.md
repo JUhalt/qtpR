@@ -24,7 +24,7 @@ Bold: above .075 (for 20 samples not by two Monte Carlo SEs). The error arises w
 
 It holds in all 504 tests of the arm `size` with 5 or more samples (largest .068). It fails in 23 of 84 tests of the arm `papers`, all with reviews whose members are not in the data: up to .140 with 9 samples and .143 with 18 and with 36.
 
-**Why.** The reviews of this layout state a wrong SE. Each pooled three samples per paper, with a correlation of .5, as if they were independent. With tau known exactly the change test then rejects in .110 (tau = .05) or .155 (tau = .15) of cases, as `sim13-paper-reviews/protocol.md` derives. No treatment of tau can repair that. So these cells do not judge the repair, but they show something else: the tests rely on the SEs that the reviews state, and a review that ignores the dependence of its samples makes them reject too often. The help page says so.
+**Why.** The reviews of this layout state a wrong SE. Each pooled three samples per paper, with a correlation of .5, as if they were independent. (In this arm they pooled 10, 20 and 30 papers, so 30, 60 and 90 samples; the protocol says samples. The numbers below do not depend on that.) With tau known exactly the change test then rejects in .110 (tau = .05) or .155 (tau = .15) of cases, as `sim13-paper-reviews/protocol.md` derives. No treatment of tau can repair that. So these cells do not judge the repair, but they show something else: the tests rely on the SEs that the reviews state, and a review that ignores the dependence of its samples makes them reject too often. The help page says so.
 
 This explanation came after the run. It does not change the record above, so the layout was run again with right SEs, under rules fixed before that run.
 
@@ -41,7 +41,9 @@ Loss of power against a real change (the mean goes from .10 to .30):
 | 10 | none in the data | .078 | relation, log score, tau .15 | .778, .701 |
 | 20 | none in the data | .041 | relation, log score, tau .15 | .856, .815 |
 
-Bold: above .05 by two Monte Carlo SEs with 20 or more samples, where rule 3 applies. Where members are missing from the data, part of the lost power was the error of rule 1. Where all are in the data, the old tests were valid and the repaired ones reject too seldom: the change test in .011 of stable cases with 10 samples (tau .15), .031 with 20 and .043 with 40.
+Bold: above .05 by two Monte Carlo SEs with 20 or more samples, where rule 3 applies. Where members are missing from the data, part of the lost power was the error of rule 1. Where all are in the data, the old tests were valid and the repaired ones reject too seldom: the change test in .011 of stable cases with 10 samples (tau .15, equal SEs), .031 with 20 and .043 with 40.
+
+The maintainer's decision is open on 2026-12-23. It is part of the pull request for version 1.0.0.
 
 ## Rule 4: reviews that share unseen members
 
@@ -56,5 +58,7 @@ Tau known (.10, SEs .10), 24 later samples, no members in the data. The largest 
 SEs are at most .010. The test of a single pair stays at or below .056 and the change test at or below .061; for the change test a proof gives at most .05 (row PRO-035 of `tools/decision-register.csv`).
 
 **Limits.** One relation, three reviews (part A), normal effects and errors, known SEs, correlation .5 within papers. Reviews state their own DerSimonian-Laird tau.
+
+The three patterns do not give upper limits for rule 4. With a first review much larger than the later ones, the calculation in row PRO-035 gives .094, .134 and .179 with 3, 5 and 8 reviews and `first`.
 
 **Files.** `verdict.txt`: the printout. `rates.csv`: every test, layout and version of part A (`difference` is repaired minus known). `shared.csv`: part B. `exact.csv`: gate 2.

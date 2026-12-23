@@ -15,7 +15,7 @@ Largest rate at which a test rejected a stable effect at .05, over tau (.05, .15
 Bold: above .075 by two Monte Carlo SEs. SEs are at most .007.
 
 - **sim12 failed because of its reviews.** Reviews that ignore the dependence of their samples made the change test reject in .112 (tau = .05) and .155 (tau = .15) of cases with the true tau and `paper_cor`. The calculation gives .110 and .155. With right SEs the same layout passes from 6 papers on.
-- **What is left with 3 papers.** The six rates above .075 are all at tau = .15, and all are stable-effect tests of the CRPS. With the true tau and `paper_cor` these tests hold. So the excess comes from estimating both from 3 papers. The tests allow for the uncertainty of tau, but take `paper_cor` as known. The change test holds.
+- **What is left with 3 papers.** The six rates above .075 by two Monte Carlo SEs are all at tau = .15, and all are stable-effect tests of the CRPS. The log-score tests reach .081 there. With the true tau and `paper_cor` these tests hold. So the excess comes from estimating both from 3 papers. The tests allow for the uncertainty of tau, but take `paper_cor` as known. The change test holds.
 - **Rule 2** took out no cell.
 
 **Together with [sim12](../../sim12-few-samples/report/RECORD.md):** the repaired tests hold their level with 5 or more samples from as many papers, and with 6 or more papers of three samples, if the reviews state right SEs. Papers between 3 and 6, and other numbers of samples per paper, were not tested.
