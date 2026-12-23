@@ -237,8 +237,10 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
   copied <- list()
   if (any(composite)) {
     effect_rows <- data[o, , drop = FALSE][usable, , drop = FALSE]
-    same <- duplicated(effect_rows) | duplicated(effect_rows, fromLast = TRUE)
-    copied <- split(o[usable][same], g[usable][same])
+    # Rows with one code are the same in every column
+    code <- do.call(paste, lapply(unname(as.list(effect_rows)), function(x) match(x, x)))
+    same <- duplicated(code) | duplicated(code, fromLast = TRUE)
+    copied <- lapply(split(which(same), g[usable][same]), function(i) split(o[usable][i], code[i]))
   }
   issues <- c(
     if (!is.null(metric)) outside_r_issue(est, fill_metric(metric, rel), sid, "estimate(s)", label = "row"),
@@ -252,8 +254,10 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
       of <- as.integer(names(copied))
       paste0(length(copied), " of these sample(s) have rows that are the same in every column; if a row was ",
              "entered twice, delete the copy, because it makes the SE too small: ",
-             list_items(paste0("'", out$sample_id[of], "' (", out$relation[of], "; rows ",
-                               vapply(copied, function(i) paste(sort(i), collapse = ", "), ""), ")")))
+             list_items(paste0("'", out$sample_id[of], "' (", out$relation[of], "; ", vapply(copied, function(sets) {
+                                 sets <- sets[order(vapply(sets, min, 0))]
+                                 paste("rows", vapply(sets, function(i) paste(sort(i), collapse = ", "), ""), collapse = "; ")
+                               }, ""), ")")))
     },
     if (any(differs))
       paste0("pooled_in differs across the effect rows of ", sum(differs), " sample(s), so the ",

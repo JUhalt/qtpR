@@ -6,7 +6,7 @@ If you update from 0.3.0:
 
 - **The tests of `qtp_progress()` changed.** They now allow for the uncertainty of an estimated tau, so their p-values are usually larger, above all when a relation has few samples. See the next section.
 - **Run `qtp_reviews()` again before `qtp_progress()`.** Fits saved with 0.3.0 lack what the new tests need.
-- **Scores change only for sheets that repeat a founding row** and are fitted with `commitment = "earliest"`. All other scores are the same.
+- **Scores change in two cases only:** with `commitment = "earliest"`, when a founding row has the same source, year, estimate and SE as another; and with any commitment, when one estimate is about 10^7 times as precise as the others or more. All other scores are the same.
 - **The old names are gone**, as 0.3.0 announced. See "What ended".
 
 ## Checks of this version
@@ -57,9 +57,9 @@ Each null draw now has its own tau, taken from the confidence distribution that 
 - `qtp_read()` took the optional column `se_metric` for a misspelled `metric` and advised renaming it. It no longer does. `qtp_samples()` and `qtp_reviews()` now stop when `metric` and `se_metric` disagree. `qtp_reviews()` also compares the two sheets; a table made by `qtp_samples()` keeps only `metric`.
 - `qtp_reviews()` was silent about a blank `metric` in a relation whose other rows state one, although a value on another scale would then be scored as it stands. An issue now names these samples and reviews.
 - Printed scores in very small units no longer show as 0 in `summary()`, `qtp_decompose()`, `qtp_versions()`, `qtp_report()`, `qtp_check()` and `qtp_trajectory()`.
-- The influence checks of `qtp_check()` divided by an SE of 0, or of rounding error, when the values left without a row or source are all equal. The message then gave a shift of `Inf` or of 10^16 SEs. It now says what happened.
-- `founder_deviation` in `qtp_check()` compared only the first of several commitments that have the same value but another `delta_se` or `anchor_year`, so its result depended on the order of the rows. It now compares each of them. The table `founder` has the new column `delta_se`.
-- One estimate that is about 10^8 times as precise as the others made the DerSimonian-Laird tau wrong or infinite.
+- The influence checks of `qtp_check()` divided by an SE of 0, or of rounding error, when the sources left without a row or source all have the same mean. The message then gave a shift of `Inf` or of 10^16 SEs. It now says what happened.
+- `founder_deviation` in `qtp_check()` compared only the first of several commitments that have the same value but another `delta_se` or `anchor_year`, so its result depended on the order of the rows. It now compares each of them. The table `founder` has the new columns `delta_se` and `anchor_year`.
+- One estimate about 10^7 times as precise as the others, or more, made the DerSimonian-Laird tau wrong or infinite. Scores change for such sheets.
 - `qtp_check()` stopped with an unreadable error for a fit whose scored rows were all taken out by hand. It now says that the fit has no scored rows.
 - The tests run every line of the package. Lines that could never run were removed. One of them was a step in the REML estimate of tau that would have raised the upper limit of the search; a proof beside the code shows that the limit is always high enough.
 

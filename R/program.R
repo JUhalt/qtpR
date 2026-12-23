@@ -1180,6 +1180,14 @@ qtp_trajectory <- function(fit, score = NULL, missing = c("skip", "propagate")) 
   out
 }
 
+# A selection of columns keeps the size of the scores, which the print method needs.
+#' @export
+`[.qtp_trajectory` <- function(x, ...) {
+  out <- NextMethod()
+  if (is.data.frame(out)) for (a in c("score", "size")) attr(out, a) <- attr(x, a, exact = TRUE)
+  out
+}
+
 #' @export
 print.qtp_trajectory <- function(x, ...) {
   shown <- x

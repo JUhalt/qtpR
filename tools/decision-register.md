@@ -385,7 +385,7 @@ What was found, the gaps and the proposed tests are in the CSV. The last column 
 | DES-004 | Relation is the unit of forecasting; no borrowing across relations | mixed | medium | Nothing changed. |
 | DES-007 | Recommended set of sensitivity analyses | mixed | medium | Step 7 refits with tau at both ends of its 95% interval; the help says what qtp_sensitivity() does not vary. |
 | DES-005 | Calibration failures of commitments are findings, not data errors | mixed | medium | The procedure says what a wrong tau can still change in skill and p-values. |
-| PRG-053 | 'earliest' pooling neither deduplicates nor models within-source dependence | derivation | medium | An exact copy of a founding row counts once. |
+| PRG-053 | 'earliest' pooling neither deduplicates nor models within-source dependence | derivation | medium | Founding rows of one source with the same year, estimate and SE count once. |
 | DES-006 | Reporting checklist | mixed | medium | qtp_report() and Step 9 ask for six more points within the twelve items. |
 | REV-061 | Review fits compute no evidence-against-zero scores | mixed | low | Nothing changed. |
 | SCO-056 | Numerical solution of PM, REML and the back-solved tau* | mixed | low | The search for the REML estimate also covers small values, so it no longer stops at a lower maximum. |

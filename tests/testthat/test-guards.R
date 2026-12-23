@@ -352,7 +352,7 @@ test_that("influence without an SE is described and does not depend on the unit"
                   estimate = c(.3, .25, .4, .35, .1), se = .05)
   f <- suppressWarnings(qtp_check(qtp(d, commitment = "earliest"), checks = "influence"))$flags
   text <- f$message[f$statistic %in% "shift_se_skill_crps" & f$scope == "row"]
-  expect_match(text, "most for .*: the values left are all equal \\(0\\.0000\\), so no SE measures the shift \\(range")
+  expect_match(text, "without the row s5 r \\(2002\\), the sources left all have the same mean \\(0\\.0000\\), so no SE measures the shift of the mean \\(.*; range")
   expect_false(any(grepl("Inf|e[+]1", f$message)))
 })
 
@@ -405,4 +405,129 @@ test_that("the summary says when its program line mixes reviews and theory value
   expect_false(any(grepl("take reviews and theory values together", out(reviews[1, ]))))
   # A theory value without a scored sample adds nothing to that line.
   expect_false(any(grepl("take reviews and theory values together", out(transform(reviews, year = c(2002, 2005))))))
+})
+
+test_that("one huge log score does not hide the values left without it", {
+  d <- data.frame(source_id = paste0("s", 1:8), relation = "r", year = 2001:2008, estimate = c(.31, .25, .36, .28, .40, .22, .35, .40),
+                  se = c(rep(.05, 7), 1e-5), delta = .3, delta_se = 0, anchor_type = "theory_derived")
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = 0))
+  x <- suppressWarnings(qtp_check(fit, checks = "influence"))
+  left <- fit$rows$skill_log[2:7]
+  u <- x$influence_units[x$influence_units$score == "skill_log" & x$influence_units$unit == "s8 r (2008)", ]
+  expect_equal(c(u$mean_without, u$se_without), c(mean(left), sd(left) / sqrt(6)), tolerance = 1e-6)
+  expect_false(any(grepl("same mean", x$flags$message)))
+  expect_match(grep("^skill_log: dropping one row", x$flags$message, value = TRUE), "the sign flips without s8 r (2008)", fixed = TRUE)
+})
+
+test_that("years tell commitments apart", {
+  d <- data.frame(source_id = paste0("s", 1:9), relation = "r", year = 2001:2009, estimate = c(.10, .13, .08, .11, .09, .26, .32, .31, .29), se = .04,
+                  delta = .45, delta_se = .03, anchor_type = "theory_derived")
+  d <- rbind(transform(d, theory_version = "a", anchor_year = 1999), transform(d, theory_version = "b", anchor_year = 2005))
+  for (rows in list(seq_len(nrow(d)), rev(seq_len(nrow(d))))) {
+    x <- suppressWarnings(qtp_check(qtp(d[rows, ], commitment = "provided"), checks = "comparability", thresholds = list(dev_warning = 1)))
+    k <- x$founder[order(x$founder$k_later), ]
+    expect_identical(k$k_later, c(5L, 9L))
+    expect_identical(k$anchor_year, c(2005, 1999))
+    text <- x$flags$message[x$flags$check == "founder_deviation"]
+    expect_length(text, 2)
+    expect_match(text, "(0.450, anchor_year (1999|2005), from theory)")
+  }
+})
+
+test_that("influence, tau and sensitivity messages show small units", {
+  u <- 1e-7
+  d <- data.frame(source_id = paste0("s", 1:12), relation = "r", year = 2001:2012, estimate = u * c(.2, .22, .21, .19, .2, .7, .24, .3, .18, .2, .1, .26),
+                  se = u * .05, delta = u * .2, delta_se = u * .01, anchor_type = "theory_derived")
+  zero <- "[^0-9]-?0\\.0+([^0-9]|$)"
+  x <- suppressWarnings(qtp_check(qtp(d, commitment = "provided"), checks = c("influence", "heterogeneity"), B = 0))$flags
+  m <- x$message[grepl("^skill_crps", x$message) | x$check == "tau_influential_row"]
+  expect_length(m, 4)
+  expect_false(any(grepl(zero, sub("to 0\\.000\\.$", "", m))))
+  sens <- x$message[x$check %in% c("tau_sensitivity", "tau_hindsight")]
+  expect_length(sens, 2)
+  expect_false(any(grepl("skill_crps -?0\\.0+ ", sens)))
+  few <- suppressWarnings(qtp_check(qtp(d[4:7, ], commitment = "provided"), checks = "heterogeneity", B = 0))$flags
+  expect_match(few$message[few$check == "tau_k_small"], "reach [1-9.]+e-0[0-9]+")
+  two <- transform(d[1:4, ], source_id = c("P", "P", "Q", "Q"), relation = c("m", "n", "m", "n"), year = c(2001, 2001, 2003, 2003))
+  two <- suppressWarnings(qtp_check(qtp(two, commitment = "provided"), checks = "influence", B = 0))$flags$message
+  two <- two[grepl("^skill_crps.*was not judged", two)]
+  expect_length(two, 2)
+  expect_false(any(grepl(zero, two)))
+})
+
+test_that("a DL tau outside its interval is shown in small units", {
+  u <- 1e-7
+  y <- c(.4, .4, .4 + .3 * rep(c(1, -1), 5))
+  d <- data.frame(source_id = paste0("s", seq_along(y)), relation = "r", year = 2000 + seq_along(y), estimate = u * y, se = u * c(.005, .005, rep(.05, 10)),
+                  delta = u * .4, delta_se = u * .01, anchor_type = "theory_derived")
+  f <- suppressWarnings(qtp_check(qtp(d, commitment = "provided"), checks = "heterogeneity", B = 0))$flags
+  m <- f$message[f$check == "tau_dl_outside_ci"]
+  expect_match(m, "lies outside")
+  expect_false(grepl("[^0-9]0\\.000", m))
+})
+
+test_that("HQ of commitments of 0 has no effective number of rows", {
+  d <- data.frame(source_id = paste0("s", 1:4), relation = "r", year = 2001:2004, estimate = c(.1, .2, .1, .3), se = .05, delta = 0, delta_se = 0, anchor_type = "theory_derived")
+  h <- suppressWarnings(qtp_check(qtp(d, commitment = "provided"), checks = "hq", B = 0))$hq
+  expect_true(is.na(h$n_eff_tq) && !is.nan(h$n_eff_tq))
+})
+
+test_that("a trajectory without scored rows prints", {
+  d <- data.frame(source_id = paste0("s", 1:4), relation = "r", year = 2001:2004, estimate = c(.1, .2, .1, .3), se = .05, delta = .2, delta_se = 0, anchor_type = "theory_derived")
+  fit <- suppressWarnings(qtp(d, commitment = "provided"))
+  fit$rows$included <- FALSE
+  expect_output(print(qtp_trajectory(fit, "crps")), "2004")
+})
+
+test_that("an overlap that is not defined is not printed", {
+  s <- data.frame(sample_id = paste0("s", 1:12), relation = "r", year = 2001:2012, estimate = .3 + c(1, -1) * .01, se = .06,
+                  pooled_in = c(rep("R1;R2", 5), rep("R2", 3), rep(NA, 4)))
+  r <- data.frame(review_id = c("R1", "R2"), relation = "r", year = c(2005, 2008), estimate = c(.25, .33), se = c(.03, .04), k = c(5, 8), tau = c(.1, .01))
+  x <- suppressWarnings(qtp_progress(qtp_reviews(s, r), draws = 50, seed = 1))
+  expect_true(is.na(x$pairs$overlap_cor) && !is.na(x$pairs$change_z))
+  out <- capture.output(print(x))
+  expect_true(any(grepl("overlap-aware SE", out)))
+  expect_false(any(grepl("overlap r|r = NA", out)))
+})
+
+test_that("the reviews sheet has no near misses among columns it cannot use", {
+  file <- tempfile(fileext = ".csv")
+  utils::write.csv(data.frame(review_id = "R", relation = "r", year = 2001, estimate = .2, se = .1, `Original Metric` = "d", `SE checked` = "yes", check.names = FALSE), file, row.names = FALSE)
+  expect_no_warning(qtp_read(file, type = "reviews"))
+})
+
+test_that("copied blocks are listed copy by copy", {
+  d <- data.frame(sample_id = c("a", "a", "b", "a", "a"), relation = "r", year = 2001, estimate = c(.2, .3, .3, .3, .2), se = .1)
+  expect_match(grep("entered twice", attr(suppressWarnings(qtp_samples(d)), "issues"), value = TRUE), "'a' (r; rows 1, 5; rows 2, 4)", fixed = TRUE)
+})
+
+test_that("a year that changes no comparison does not repeat a finding", {
+  d <- data.frame(source_id = paste0("s", 1:6), relation = "r", year = 2001:2006, estimate = c(.10, .13, .08, .11, .09, .12), se = .04,
+                  delta = .45, delta_se = .02, anchor_type = "theory_derived", anchor_year = c(2000, rep(NA, 5)))
+  x <- suppressWarnings(qtp_check(qtp(d, commitment = "provided"), checks = "comparability"))
+  expect_identical(nrow(x$founder), 1L)
+  text <- x$flags$message[x$flags$check == "founder_deviation"]
+  expect_length(text, 1)
+  expect_match(text, "(0.450, from theory)", fixed = TRUE)
+})
+
+test_that("a mean of 0 up to rounding error does not change its sign", {
+  flips <- function(u) {
+    d <- data.frame(source_id = paste0("s", 1:5), relation = "r", year = 2001:2005, estimate = u * c(.31, .32, .33, .34, .70), se = u * .05,
+                    delta = u * .4, delta_se = 0, anchor_type = "theory_derived")
+    x <- suppressWarnings(qtp_check(qtp(d, commitment = "provided", tau = 0), checks = "influence"))$influence
+    x$n_sign_flip[x$score == "z" & x$unit_type == "row"]
+  }
+  expect_identical(vapply(c(1, 5, .3, 2, 7, .1), flips, 1L), rep(0L, 6))
+})
+
+test_that("selected columns of a trajectory keep the size of the scores", {
+  d <- data.frame(source_id = paste0("s", 1:4), relation = "r", year = 2001:2004, estimate = 1e-9 * c(.1, .2, .1, .3), se = 1e-9 * .05,
+                  delta = 1e-9 * .2, delta_se = 0, anchor_type = "theory_derived")
+  x <- qtp_trajectory(suppressWarnings(qtp(d, commitment = "provided")), "crps")
+  for (part in list(x[c("year", "total")], subset(x, year > 2001), x[2:4, ], x[2:4, c("year", "total")]))
+    expect_identical(attributes(part)[c("score", "size", "class")], attributes(x)[c("score", "size", "class")])
+  expect_identical(x[, "total"], x$total)
+  shown <- utils::read.table(text = capture.output(print(x[c("year", "total")])))
+  expect_equal(shown$total, x$total, tolerance = 1e-4)
 })

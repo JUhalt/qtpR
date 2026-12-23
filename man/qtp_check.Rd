@@ -203,8 +203,9 @@ implying fewer than \code{implied_n_min} participants and, with a sample
 size column, for rows implying more than \code{implied_n_ratio} times the
 reported N. A reported N that is not a number (such as \verb{1,200}) is a
 note.
-\item \code{within_relation_duplicates}: rows repeated exactly within a relation
-(counted once as evidence, but every copy is scored); note. Copies of
+\item \code{within_relation_duplicates}: rows of one source with the same year,
+estimate and SE within a relation, also when other columns differ (counted
+once as evidence, but each copy that is a test row is scored); note. Copies of
 an observation stacked once per theory version (a \code{theory_version}
 column) are counted apart and are not flagged.
 }
@@ -431,8 +432,9 @@ is therefore judged by the sign flip and \eqn{|m|/SE} alone, and the
 message names it: a note when it moves the mean more than every other
 unit. When this holds for all units, as for the sources of a program with
 two sources, the check is skipped unless the sign flips past the cut-off.
-When the values left without a unit are all equal, their SE is 0 and a shift
-is past the cut-off (\code{top_shift_se} is infinite); the message says so.
+When the sources left without a unit all have the same mean, their SE is 0
+and a shift is past the cut-off (\code{top_shift_se} is infinite); the message says
+so.
 \code{skill_log_tails} notes a log-score skill whose mean and median differ in
 sign or by more than one SE.
 }

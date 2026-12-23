@@ -263,7 +263,7 @@ test_that("within_relation_duplicates counts exact copies apart from stacked the
   expect_identical(f$value, 2)
   expect_identical(f$word, "note")
   copied <- paste("row(s) repeat another row of their relation exactly (same source, year, estimate and SE).",
-                  "Tau, the reference and commitment = 'earliest' count them once, but every copy is scored.")
+                  "Tau, the reference and commitment = 'earliest' count them once, but each copy that is a test row is scored.")
   expect_identical(f$message, paste("2", copied))
 
   stacked <- rbind(cbind(d, theory_version = "v1"), cbind(d, theory_version = "v2"))
