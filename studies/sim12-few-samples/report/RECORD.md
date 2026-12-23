@@ -43,7 +43,7 @@ Loss of power against a real change (the mean goes from .10 to .30):
 
 Bold: above .05 by two Monte Carlo SEs with 20 or more samples, where rule 3 applies. Where members are missing from the data, part of the lost power was the error of rule 1. Where all are in the data, the old tests were valid and the repaired ones reject too seldom: the change test in .011 of stable cases with 10 samples (tau .15, equal SEs), .031 with 20 and .043 with 40.
 
-The maintainer's decision is open on 2026-12-23. It is part of the pull request for version 1.0.0.
+**Decided on 2026-12-23:** the maintainer accepted the new tests with this loss of power, in the pull request for version 1.0.0 (#65). The reason given with the proposal: for this package a false claim of progress is the worse error.
 
 ## Rule 4: reviews that share unseen members
 
