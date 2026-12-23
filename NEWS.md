@@ -11,7 +11,11 @@ If you update from 0.3.0:
 
 ## Checks of this version
 
-* To be filled in before the version is tagged.
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2), run locally on 2026-12-23.
+* The full set of GitHub checks passed on 2026-12-23 (run 51451217068), each with Status OK: macOS and Windows with the current R, and Ubuntu with R-devel, the current R, the previous minor version and R 4.5.0, the declared minimum.
+* The incoming checks of CRAN, run locally on 2026-12-23, gave no error and no warning, and two notes: this is a new submission; and the rendering of formulas in the HTML manual was not checked, because the package V8 is not installed there.
+* The tests run 100% of the lines of code (run 51451223593).
+* The scores of the bundled sheets equal those of 0.3.0 up to rounding error.
 
 ## The tests of `qtp_progress()` when few samples estimate tau
 
