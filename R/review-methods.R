@@ -210,7 +210,7 @@ print.qtp_review_summary <- function(x, ...) {
   }
   if (identical(s$weight, "samples"))
     cat("The 'all' line weights each sample equally, averaged over the reviews that scored it.\n")
-  if (any(x$kind %in% "theory") && any(x$kind %in% "review"))
+  if (all(c("review", "theory") %in% x$kind[x$accuracy_n > 0]))
     cat("The 'all' line and the words below take reviews and theory values together;",
         "qtp_aggregate(fit, \"kind\") separates them.\n")
   cat_plain_words(plain_words(x[program, , drop = FALSE], c(

@@ -37,7 +37,7 @@ Each decision is an argument of `qtp()`. `?qtp` describes each argument in full,
 | Decision | Argument | Default | Alternatives | Read more |
 |---|---|---|---|---|
 | Where the commitments come from | `commitment` | none: you must choose | `"provided"` (the `delta` column), `"earliest"` (the first estimate of each relation) | `?qtp`, `?qtp_founders`, Step 1 |
-| Which rows are scored | `holdout` | `"source"`: leaves out the commitment's own source, rows whose source is unknown, and rows published before the commitment | `"later"` (only rows after `anchor_year`), `"none"` (every row) | `?qtp`, Step 2 |
+| Which rows are scored | `holdout` | `"source"`: leaves out the commitment's own source, rows whose commitment has no known source (a blank `anchor_id`, unless the commitment is theory-derived), and rows published before the commitment | `"later"` (only rows after `anchor_year`), `"none"` (every row) | `?qtp`, Step 2 |
 | The between-study SD (tau) | `tau` | `"relation"`: one value per relation, from all its rows | `"prequential"` (only earlier rows), one number, or one named value per relation | `?qtp`, `?qtp_tau`, the heterogeneity checks of `qtp_check()` |
 | The reference forecaster | `reference` | `"cumulative"`: a running meta-analysis of the earlier evidence | `"none"` (no skill scores) | `?qtp` |
 | Tied earliest estimates (with `"earliest"`) | `ties` | `"pool"`: combines them by inverse-variance weighting | `"drop"` | `?qtp_founders` |

@@ -51,7 +51,9 @@ composite when \code{effects > 1}; \code{NA} when no effect is usable), \code{ef
 (the number of usable effects averaged), \code{sheet_rows} (the rows of
 \code{data} the sample came from, \verb{;}-separated), \code{pooled_in} (\verb{;}-separated
 review IDs, \code{""} if none), \code{usable} (estimate and SE present), \code{metric}
-(when \code{data} has a \code{metric} column) and the moderator columns.
+(when \code{data} has a \code{metric} column) and the moderator columns. An
+optional column \code{se_metric} of \code{data} names the scale of the SE; the
+function stops when it differs from \code{metric}.
 Attributes: \code{effect_cor}; \code{composites}, the number of samples with
 \code{effects > 1}; \code{has_pooled_in}, whether \code{data} had a pooled_in column;
 and \code{issues}, a character vector.

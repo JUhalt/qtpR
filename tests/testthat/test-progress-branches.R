@@ -392,7 +392,7 @@ test_that("a misspelled stratum column gets a suggestion that works", {
                "Column 'Paper ID' not found in fit$rows (did you mean 'paper_id'?)", fixed = TRUE)
   expect_identical(qtp_progress(fit, by = "paper_id", draws = 0)$strata$stratum, c("d", "e"))
   expect_error(qtp_progress(fit, by = "region", draws = 0),
-               "Column 'region' not found in fit\\$rows$")
+               "Column 'region' not found in fit\\$rows\\. To use a column .* moderators = \"region\"\\)$")
 })
 
 test_that("a progress object without its parts prints as a list and is not plotted", {

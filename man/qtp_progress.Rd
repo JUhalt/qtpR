@@ -86,9 +86,12 @@ with the columns \code{relation}, \code{block}, \code{review_a}, \code{review_b}
 \code{sample_id} in front; \code{summary()} gives clustered means.
 \item \code{settings}: \code{pairs}, \code{by}, \code{draws}, \code{seed} (\code{NA} when no draws were
 made), and the fit's \code{commitment}, \code{holdout}, \code{reference},
-\code{paper_cor_used} and \code{tau_gen}; \code{tau} (\code{"estimated"} or \code{"supplied"})
-and \code{tau_samples}, the number of samples that estimated the tau of
-each relation (\code{NA} when it was supplied or came from other relations).
+\code{paper_cor_used} and \code{tau_gen}; and for each relation \code{tau_source}
+(\code{"relation"} when its own samples estimated tau, \code{"supplied"},
+\code{"other relations"}, \code{"none (0)"} or \code{"one paper"}), \code{tau_samples}, the
+number of samples that estimated it, and \code{tau_lo} and \code{tau_hi}, the
+middle 95\% of the values that the tests use. The last three are \code{NA}
+when the tests take tau as known.
 }
 
 \code{summary()} returns \code{relations} (class \code{qtp_progress_summary}) and
@@ -225,7 +228,8 @@ conditional gain (answer 1) for such pairs. Draws that differ by less than
 1e-12 of the predictive SDs (of 1 for the log score) count as equal, because
 such differences are rounding error.
 \verb{null_mean_*} is the mean of the draws. It equals the precision-only
-expectation, up to Monte Carlo error, when \code{tau} was supplied. With an
+expectation, up to Monte Carlo error, when \code{tau} was supplied and no
+review is scored on its own members (any \code{holdout} but \code{"none"}). With an
 estimated \eqn{\tau} it differs, and with two or three samples it is
 unstable.
 
@@ -241,8 +245,10 @@ the normalized weights for a recomputed one, 0 without members) and
 \code{change_se} is this SE at \code{fit$tau_gen}, and \code{change_z} the change
 divided by it. \code{change_p} is \eqn{2 \Phi(-|z|)} when \code{tau} was supplied,
 and otherwise the mean of this p-value over the values of \eqn{\tau_g}
-described below. All three are \code{NA} when the SE is 0, as for the pairs
-without a test under 3. When two published reviews pooled the same samples
+described below, so it does not follow from \code{change_z}. All three are \code{NA}
+when the SE is 0, as for the pairs without a test under 3. With an
+estimated \eqn{\tau} of 0, the SE can be 0 for a pair that has a test
+under 3. When two published reviews pooled the same samples
 and their members imply at least their SEs, only the difference between the
 two SEs is left: SEs of .030 and .031 then give the change a very small SE
 and a very small p-value. Read this as a sign that the two reviews analyzed
@@ -268,23 +274,43 @@ outside the range from \code{change_p_max} to \code{change_p}.
 and 4. Otherwise \eqn{\tau_g} was estimated from the usable samples of the
 relation (\code{fit$tau_gen}, the DerSimonian-Laird estimate), and a few samples
 estimate it badly. Taken as known, it makes the tests reject a stable
-effect too often. The tests therefore use the confidence distribution of
-\eqn{\tau^2} that the samples give. Its quantile at the probability
-\eqn{q} is the \eqn{\tau^2} at which the generalized Q statistic of the
-samples has the upper-tail probability \eqn{q}, and 0 if there is none, so
-the quantiles at .025 and .975 are the Q-profile interval that
-\code{\link[=qtp_check]{qtp_check()}} reports (Viechtbauer, 2007). When samples share papers, Q is
-compared with a scaled chi-squared variable with the mean and variance that
-\eqn{\rho_p} implies. Draw \eqn{d} of test 3 uses the quantile at
-\eqn{(d - .5) / D}, for the samples and for \eqn{U_c}. The forecasts keep
-the \eqn{\tau_j} with which they were scored. \code{change_p} averages over the
-same distribution. When the SEs are small against \eqn{\tau}, it is the
-p-value of a \emph{t} test on \eqn{n - 1} df for \eqn{n} samples. Nagashima et
+effect too often when the reviews pooled samples that are not in the data.
+The tests therefore use the confidence distribution of \eqn{\tau^2} that
+the samples give. Its quantile at the probability \eqn{q} is the
+\eqn{\tau^2} at which the generalized Q statistic of the samples has the
+upper-tail probability \eqn{q}, and 0 if there is none. When no two samples
+share a paper, or \eqn{\rho_p = 0}, the quantiles at .025 and .975 are the
+Q-profile interval that \code{\link[=qtp_check]{qtp_check()}} reports (Viechtbauer, 2007).
+Otherwise Q is compared with a scaled chi-squared variable with the mean and
+variance that \eqn{\rho_p} implies, and the interval differs from that of
+\code{\link[=qtp_check]{qtp_check()}}, which treats the samples as independent.
+
+Draw \eqn{d} of test 3 uses the quantile at \eqn{(d - .5) / D}, for the
+samples and for \eqn{U_c}. The forecasts keep the \eqn{\tau_j} with which
+they were scored. \code{change_p} averages over the same distribution. When the
+SEs are small against \eqn{\tau} and no two samples share a paper (or
+\eqn{\rho_p = 0}), it is the p-value of a \emph{t} test on \eqn{n - 1} df for
+\eqn{n} samples; samples that share papers count for fewer df. Nagashima et
 al. (2019) use a confidence distribution of \eqn{\tau^2} in the same way
-for prediction intervals. A relation with fewer than two usable samples
-takes its \eqn{\tau_g} from other relations, and the tests take it as
-known. \code{settings$tau_samples} holds the number of samples behind each
-estimate.
+for prediction intervals. The print shows the middle 95\% of the values
+(\code{settings$tau_lo}, \code{settings$tau_hi}). They can lie far from
+\code{fit$tau_gen} when a few very precise samples dominate the
+DerSimonian-Laird estimate (the check \code{tau_dl_outside_ci} of
+\code{\link[=qtp_check]{qtp_check()}}). The p-values then follow the interval, while the scores and
+\code{change_z} use \code{fit$tau_gen}.
+
+When all members of the reviews are in the data, these tests are
+conservative with few samples. If the SEs are small against \eqn{\tau}, the
+change test at .05 rejects a stable effect in .012 of cases with 10
+samples, .032 with 20 and .042 with 40, so that not rejecting is weak
+evidence.
+
+Three kinds of \eqn{\tau_g} are taken as known besides a supplied one. A
+relation with fewer than two usable samples takes the median of the other
+relations, or 0 when no relation has two. A relation whose samples all come
+from one paper keeps its estimate when \code{paper_cor} is 1, because samples
+that share one true effect say nothing about \eqn{\tau}.
+\code{settings$tau_source} names the source for each relation.
 }
 
 \section{Random numbers}{
@@ -394,7 +420,9 @@ run gives no evidence that it would remove them.
 
 \emph{Sheets that differ from the generator's.} The simulations behind the
 size of these tests use the idealized sheets of
-\code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}}. On perturbed sheets (test SIM-028 of
+\code{\link[=qtp_simulate_reviews]{qtp_simulate_reviews()}}. SIM-012 and SIM-028 were run before version
+1.0.0, when the tests took the estimated tau as known; with the 93
+samples of these sheets the difference is small. On perturbed sheets (test SIM-028 of
 \verb{studies/sim3-defaults/}, at a stable effect, \eqn{\tau} = .10, one
 sample per paper, three reviews seven years apart), two limits were
 found. A published value off by .5 or 1 of its SEs makes the tests

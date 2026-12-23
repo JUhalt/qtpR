@@ -175,7 +175,9 @@ pooled comes from the samples' \code{pooled_in} column and from \code{membership
 that samples and reviews state must be the same text; otherwise the fit
 stops. A blank \code{metric} is read as that of the relation's other rows, and an
 issue names these rows, because a review on another scale would be scored
-as it stands. State \code{metric} for every sample and every review.
+as it stands. State \code{metric} for every sample and every review. An optional
+column \code{se_metric}, in the samples or the reviews, names the scale of the
+SE; the fit stops when it differs from \code{metric}.
 
 What to enter for common kinds of review:\tabular{lllll}{
    What the review reports \tab \code{estimate} \tab \code{se} \tab \code{tau} \tab \code{model} \cr

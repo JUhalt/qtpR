@@ -52,8 +52,8 @@ qtp_report <- function(fit, check = NULL) {
   tau <- d$tau[scored]
   tau_text <- sprintf("tau = %s%s", tau_label(fit$tau),
                       if (length(tau) && any(!is.na(tau)))
-                        sprintf(" (values %s to %s over the scored rows)", f(min(tau, na.rm = TRUE)),
-                                f(max(tau, na.rm = TRUE))) else "")
+                        sprintf(" (values %s to %s over the scored rows)", decimals(min(tau, na.rm = TRUE), 3),
+                                decimals(max(tau, na.rm = TRUE), 3)) else "")
   # one correlation per relation; a single one is given without its name
   cor <- if (review) fit$paper_cor_used
   cor_text <- if (length(cor) == 1L) sprintf(", within-paper correlation %s", f(cor, 2)) else if (length(cor))
@@ -63,7 +63,7 @@ qtp_report <- function(fit, check = NULL) {
                      cor_text, ".")
   issues <- if (length(fit$issues)) sprintf("%d issue(s): %s", length(fit$issues), paste(fit$issues, collapse = " | ")) else "No issues."
   to_add <- c(if (length(fit$issues)) "how each issue was resolved", if (review) "where the membership of each review comes from")
-  if (length(to_add)) issues <- paste(issues, analyst(paste0(paste(to_add, collapse = ", and "), ".")))
+  if (length(to_add)) issues <- paste(sub("[.]?$", ".", issues), analyst(paste0(paste(to_add, collapse = ", and "), ".")))
   checks <- if (is.null(check)) analyst("run qtp_check(fit), pass it as `check`, and report what was done about each FAIL, WARN and note past an untested cut-off.") else {
     w <- summary(check)
     n <- table(factor(as.character(w$severity), check_severity_levels))

@@ -187,7 +187,7 @@ cp$sampling
 
 The two pooled estimates share samples, so they are correlated (about .58 here). Ignoring that overstates the precision of their average and understates the precision of their difference. `qtp_progress()` computes the same correlation with each review's own weights, papers and heterogeneity (`overlap_cor`).
 
-## 8. Is the field learning? A simulation
+## 8. A stable and a drifting effect: a simulation
 
 `qtp_simulate_reviews()` generates a program in the two sheet layouts. By default, three papers a year from 2000 to 2030 each report one sample, with true effects varying around .30 (SD .10) and sampling SEs between .05 and .15. Reviews published in 2008, 2015 and 2022 search up to the previous year, include each available paper with probability .8, and report a DerSimonian-Laird random-effects estimate. First, a stable effect and an effect that falls by .01 a year:
 

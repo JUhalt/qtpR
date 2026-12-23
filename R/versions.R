@@ -379,9 +379,11 @@ qtp_versions <- function(fit, by = "theory_version", score = c("skill_crps", "sk
 #' @export
 print.qtp_versions <- function(x, digits = 3, ...) {
   s <- x$settings
-  # Scores in the units of the estimates, which may be very small. Rounding error
-  # is a share of the predictive SDs, which are at least the SEs.
-  f <- function(v) ifelse(is.na(v), "NA", decimals(drop_rounding(v, mean(x$observations$se)), digits))
+  # The CRPS is in the units of the estimates, which may be very small. Its
+  # rounding error is a share of the predictive SDs, which are at least the SEs.
+  # Log scores have no unit.
+  size <- if (s$score == "skill_crps") mean(x$observations$se) else 1
+  f <- function(v) ifelse(is.na(v), "NA", decimals(drop_rounding(v, size), digits))
   line <- function(...) cat(strwrap(paste0(...), width = getOption("width"), exdent = 2L), sep = "\n")
   line("Theory versions scored on the union of ", length(x$union), " relation",
        if (length(x$union) != 1L) "s", " (", s$score, ", higher is better)")
@@ -407,15 +409,16 @@ print.qtp_versions <- function(x, digits = 3, ...) {
                    n = v$n, clusters = v$clusters, mean = f(v$mean), se = f(v$se),
                    positive = paste0(v$relations_positive, "/", v$relations_committed)),
         row.names = FALSE)
+  if (identical(s$cluster, "source_id"))
+    line("(SEs clustered by source assume that the sources share no primary studies. If they are ",
+         "meta-analyses that do, ", if (length(x$union) > 1L) "use cluster = \"relation\"" else
+           "name a column in cluster that groups the sources that share studies", "; see ?qtp_versions.)")
   if (s$rule != "each") {
     p <- x$pairs
     cat("\n")
     line("Paired differences (b minus a), SEs clustered by ", s$cluster, ". shared, a_only and ",
          "b_only split the difference into relations both versions commit to and relations ",
          "only a or only b commits to:")
-    if (identical(s$cluster, "source_id"))
-      line("(These SEs assume that the sources share no primary studies. If they are meta-analyses ",
-           "that do, use cluster = \"relation\"; see ?qtp_versions.)")
     pf <- ifelse(is.na(p$p_value), "NA", ifelse(p$p_value < .001, "<.001",
                                                  formatC(p$p_value, digits = 3, format = "f")))
     out <- data.frame(a = p$version_a, b = p$version_b, difference = f(p$difference),

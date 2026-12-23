@@ -27,8 +27,8 @@
 #'   moderators.
 #' * `"reviews"`: one row per review and relation. Required columns:
 #'   `review_id`, `relation`, `year`. Optional columns: `cutoff_year`,
-#'   `estimate`, `se`, `tau`, `k`, `model`, `kind`, `corrected`, `metric`
-#'   and `label`. `se` and `tau` must be nonnegative (`se = 0` marks an exact
+#'   `estimate`, `se`, `tau`, `k`, `model`, `kind`, `corrected`, `metric`,
+#'   `se_metric` and `label`. `se` and `tau` must be nonnegative (`se = 0` marks an exact
 #'   theory value; blank cells are allowed), `k` a positive whole number,
 #'   and `cutoff_year` not later than `year`.
 #' * `"membership"`: which reviews pooled which samples. Required columns:
@@ -79,9 +79,13 @@ qtp_read <- function(path, encoding = c("auto", "UTF-8", "windows-1252", "latin1
                       if (type == "effects") "qtp_template()" else
                         paste0("qtp_template(type = \"", type, "\")"))
   d <- sheet$data
-  # se_metric is not a misspelled metric, and the other optional columns are not either
-  near_miss_columns(setdiff(names(d), c("se_metric", "original_metric", "se_checked")),
-                    names(qtp_template(type = type)))
+  # se_metric is not a misspelled metric. Optional columns outside the template
+  # are known, but only under their own name, apart from case, spaces, dots and
+  # underscores: one letter off would catch ordinary columns such as "checked".
+  optional <- if (type != "membership") c("se_metric", "original_metric", "se_checked")
+  letters_of <- function(x) gsub(".", "", normalized_id(x), fixed = TRUE)
+  near_miss_columns(names(d), union(names(qtp_template(type = type)),
+                                    optional[letters_of(optional) %in% letters_of(names(d))]))
   d <- switch(type, effects = check_effects_sheet(d, sheet$decimal_comma),
               samples = check_samples_sheet(d, sheet$decimal_comma),
               reviews = check_reviews_sheet(d, sheet$decimal_comma),
@@ -294,6 +298,21 @@ fill_metric <- function(metric, relation) {
   known <- which(!is.na(metric))
   ifelse(is.na(metric), metric[known][match(relation, relation[known])], metric)
 }
+
+# The issue for values without a metric in a relation whose other rows
+# (`others`: metric, relation) state one. A blank is read as that metric, so a
+# value on another scale would be scored without an error.
+blank_metric_issue <- function(metric, relation, ids, what, others = data.frame(metric, relation)) {
+  use <- fill_metric(c(others$metric, metric), c(others$relation, relation))[nrow(others) + seq_along(metric)]
+  rows <- which(is.na(blank_to_na(metric)) & !is.na(use))
+  if (!length(rows)) return(NULL)
+  paste0(length(rows), " ", what, " state no metric, while the relation uses ", list_items(unique(use[rows])),
+         "; they are read as being on that scale. Check this and fill in metric: ",
+         list_items(paste0("'", unique(ids[rows]), "'")))
+}
+
+# Numbers as text, each with the digits it needs.
+format_each <- function(x) vapply(x, format, "", digits = 4L)
 
 name_values <- function(rows, ids, values, label) {
   text <- paste0(ids[rows], ": ", values[rows])

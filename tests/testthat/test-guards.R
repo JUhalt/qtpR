@@ -164,7 +164,17 @@ test_that("se_metric is read from samples and reviews, and is not taken for a mi
   expect_s3_class(fit(), "qtp_review_fit")
   expect_error(fit(transform(samples, se_metric = "r")), "Effect and SE scales disagree \\(metric and se_metric\\): 'fisher_z and r'")
   expect_error(fit(r = transform(reviews, se_metric = "r")), "Effect and SE scales disagree")
-  expect_error(qtp_samples(transform(samples, se_metric = c("r", rep("fisher_z", 4)))), "\\(row 1\\)")
+  expect_error(qtp_samples(transform(samples, se_metric = c("r", rep("fisher_z", 4)))), "\\(samples row 1\\)")
+  expect_error(fit(r = transform(reviews, se_metric = "r")), "\\(reviews row 1\\)")
+  # One sheet states only the scale of the SEs, and the other states another scale.
+  without <- function(d, column) d[setdiff(names(d), column)]
+  between <- "Relation 'r': the scales of the two sheets disagree \\(metric and se_metric\\): the samples state %s, the reviews %s"
+  expect_error(fit(without(samples, "metric"), transform(without(reviews, "se_metric"), metric = "r")), sprintf(between, "fisher_z", "r"))
+  expect_error(fit(without(samples, "se_metric"), transform(without(reviews, "metric"), se_metric = "r")), sprintf(between, "fisher_z", "r"))
+  expect_error(fit(without(samples, "metric"), transform(without(reviews, "metric"), se_metric = "R")), sprintf(between, "fisher_z", "R"))
+  expect_error(fit(transform(without(samples, "metric"), se_metric = "SMD"), transform(without(reviews, "metric"), se_metric = "smd")),
+               "SMD.*smd")
+  expect_s3_class(fit(without(samples, "metric"), without(reviews, "se_metric")), "qtp_review_fit")
   path <- tempfile(fileext = ".csv")
   on.exit(unlink(path))
   for (type in c("samples", "effects")) {
@@ -172,7 +182,65 @@ test_that("se_metric is read from samples and reviews, and is not taken for a mi
     if (type == "effects") names(sheet)[1] <- "source_id"
     utils::write.csv(sheet, path, row.names = FALSE)
     expect_no_warning(qtp_read(path, type = type))
+    # another way to write it is a misspelled se_metric, and "checked" is no misspelled se_checked
+    names(sheet)[names(sheet) == "se_metric"] <- "SE Metric"
+    sheet$checked <- "yes"
+    utils::write.csv(sheet, path, row.names = FALSE)
+    expect_warning(qtp_read(path, type = type), "template: 'SE Metric' \\(did you mean 'se_metric'\\?\\)\\. Rename")
   }
+})
+
+test_that("qtp() names blank metrics and several commitments of one relation", {
+  d <- data.frame(source_id = paste0("s", 1:6), relation = "trust", year = 2001:2006, estimate = c(.2, .3, .25, .35, .28, .31),
+                  se = .08, delta = .3, delta_se = 0, anchor_id = "e", anchor_year = 2000, metric = "r")
+  found <- function(d, text, ...) grep(text, suppressWarnings(qtp(d, commitment = "provided", ...))$issues, value = TRUE)
+  expect_length(found(d, "no metric|several commitments"), 0)
+  expect_match(found(transform(d, metric = c("r", "", "r", NA, "r", "r")), "no metric"),
+               "^2 row\\(s\\) state no metric, while the relation uses r; .*: 's2', 's4'$")
+  filled <- transform(d, delta = .30 + 0:5 / 100)
+  expect_match(found(filled, "several commitments"), "^1 relation\\(s\\) have several .*: 'trust' \\(6 values, 0.3 to 0.35\\)$")
+  # Rounding is no second value, and versions of a theory may differ.
+  expect_length(found(transform(d, delta = c(.3, .1 + .2, .3, .3, .3, NA)), "several commitments"), 0)
+  versions <- rbind(transform(d, theory_version = "A"), transform(d, theory_version = "B", delta = .4))
+  expect_length(found(versions, "several commitments"), 0)
+  versions$delta[1] <- .03
+  expect_match(found(versions, "several commitments"), "'trust, version A' \\(2 values, 0.03 to 0.3\\)", fixed = FALSE)
+  expect_length(grep("several commitments", suppressWarnings(qtp(filled, commitment = "earliest"))$issues), 0)
+})
+
+test_that("a tau that cannot belong to the SE of its review is named", {
+  samples <- data.frame(sample_id = paste0("s", 1:5), relation = "r", year = 2001:2005, estimate = c(.2, .3, .25, .35, .28), se = .08)
+  reviews <- data.frame(review_id = c("R1", "R2"), relation = "r", year = 2002, estimate = .28, se = c(.04, .03), k = c(60, 90), tau = c(.12, .1))
+  found <- function(r) grep("not I^2", suppressWarnings(qtp_reviews(samples, r, membership = FALSE))$issues, value = TRUE, fixed = TRUE)
+  expect_length(found(reviews), 0)
+  expect_match(found(transform(reviews, tau = c(62, .1))),
+               "^1 review\\(s\\) state a tau .*: 'R1' \\(tau 62 with k = 60 gives an SE of at least 8.0, not 0.04\\)$")
+  # A common-effect review has no tau in its SE, and a blank SE or tau is no conflict.
+  expect_length(found(transform(reviews, tau = c(62, .1), model = "fixed")), 0)
+  expect_length(found(transform(reviews, tau = c(62, NA), se = c(NA, .03))), 0)
+})
+
+test_that("a sample row entered twice is named", {
+  d <- data.frame(sample_id = c("a", "a", "b"), relation = "r", year = 2001, estimate = c(.2, .3, .3), se = .1)
+  same <- function(x) grep("entered twice", attr(suppressWarnings(qtp_samples(x)), "issues"), value = TRUE)
+  expect_length(same(d), 0)
+  expect_match(same(d[c(1, 2, 3, 2), ]), "^1 of these sample.*: 'a' \\(r; rows 1, 2, 4\\)$")
+  expect_length(same(cbind(d[c(1, 2, 3, 2), ], measure = 1:4)), 0)
+})
+
+test_that("printed log scores of effects in large units are not taken for rounding error", {
+  set.seed(4)
+  d <- data.frame(source_id = paste0("s", 1:40), relation = "r", year = 2001:2040, estimate = 1e7 * (5 + stats::rnorm(40, 0, .1)), se = 1e6)
+  d <- rbind(transform(d, theory_version = "A", delta = 5e7), transform(d, theory_version = "B", delta = 5.05e7))
+  d <- transform(d, delta_se = 0, anchor_type = "theory_derived", anchor_id = "t", anchor_year = 2000)
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = 0))
+  x <- qtp_versions(fit, score = "skill_log")
+  out <- capture.output(print(x))
+  text <- function(...) gsub("\\s+", " ", paste(capture.output(print(...)), collapse = " "))
+  expect_true(any(grepl(sprintf(" %.3f +%.3f ", x$pairs$difference, x$pairs$se), out)) && x$pairs$se > .0005)
+  # The note on shared studies: one relation cannot be a cluster of its own.
+  expect_match(text(x), "name a column in cluster that groups the sources", fixed = TRUE)
+  expect_match(text(qtp_versions(fit, after = "each")), "assume that the sources share no primary studies", fixed = TRUE)
 })
 
 test_that("a blank metric beside a stated one is named", {
@@ -214,4 +282,6 @@ test_that("the summary says when its program line mixes reviews and theory value
   out <- function(r) capture.output(print(summary(suppressWarnings(qtp_reviews(samples, r, membership = FALSE)))))
   expect_true(any(grepl("take reviews and theory values together", out(reviews))))
   expect_false(any(grepl("take reviews and theory values together", out(reviews[1, ]))))
+  # A theory value without a scored sample adds nothing to that line.
+  expect_false(any(grepl("take reviews and theory values together", out(transform(reviews, year = c(2002, 2005))))))
 })

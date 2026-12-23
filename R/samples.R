@@ -54,7 +54,9 @@
 #'   (the number of usable effects averaged), `sheet_rows` (the rows of
 #'   `data` the sample came from, `;`-separated), `pooled_in` (`;`-separated
 #'   review IDs, `""` if none), `usable` (estimate and SE present), `metric`
-#'   (when `data` has a `metric` column) and the moderator columns.
+#'   (when `data` has a `metric` column) and the moderator columns. An
+#'   optional column `se_metric` of `data` names the scale of the SE; the
+#'   function stops when it differs from `metric`.
 #'   Attributes: `effect_cor`; `composites`, the number of samples with
 #'   `effects > 1`; `has_pooled_in`, whether `data` had a pooled_in column;
 #'   and `issues`, a character vector.
@@ -168,7 +170,8 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
   if (!is.null(metric)) check_sample_metrics(metric, rel)
   if ("se_metric" %in% names(data))
     check_metrics(data.frame(relation = rel, metric = metric %||% rep(NA_character_, n),
-                             se_metric = blank_to_na(data$se_metric), stringsAsFactors = FALSE))
+                             se_metric = blank_to_na(data$se_metric), stringsAsFactors = FALSE),
+                  label = "samples row")
 
   # Order the effect rows by sample and then by value, so that composites do
   # not depend on the order of the rows. Along `o`, `g` numbers the samples
@@ -230,6 +233,8 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
   for (m in moderators) out[[m]] <- data[[m]][first]
 
   composite <- out$effects > 1L
+  # A row pasted twice counts as two effects of the sample
+  copied <- if (any(composite)) unique(g[usable][duplicated(data[o, , drop = FALSE][usable, , drop = FALSE])])
   issues <- c(
     if (!is.null(metric)) outside_r_issue(est, fill_metric(metric, rel), sid, "estimate(s)", label = "row"),
     odd_year_issue(yr, sid, "year", label = "row"),
@@ -238,6 +243,11 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
              "averaged into composites assuming effect_cor = ", format(effect_cor), ": ",
              list_items(paste0("'", out$sample_id[composite], "' (",
                                out$relation[composite], ")"))),
+    if (length(copied))
+      paste0(length(copied), " of these sample(s) have rows that are the same in every column; if a row was ",
+             "entered twice, delete the copy, because it makes the SE too small: ",
+             list_items(paste0("'", out$sample_id[copied], "' (", out$relation[copied], "; rows ",
+                               gsub(";", ", ", out$sheet_rows[copied], fixed = TRUE), ")"))),
     if (any(differs))
       paste0("pooled_in differs across the effect rows of ", sum(differs), " sample(s), so the ",
              "union of the listed reviews was used: ",

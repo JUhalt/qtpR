@@ -377,7 +377,7 @@ plot(progress)
 ```
 
 ::: {.formula}
-**Formula.** With predictive variances P_a and P_b of the two reviews for a sample (s² + u² + τ², Step 2), the gain expected from precision alone is the mean over the common samples of (√P_a − √P_b)/√π, which is what two calibrated forecasters of a stable effect would show. The stable-effect p-value is two-sided, min(1, 2 min((1 + #{T\* ≥ T})/(D + 1), (1 + #{T\* ≤ T})/(D + 1))) for D draws, so it is at least 2/(D + 1). The change test divides the change by √(U_a + U_b − 2C_ab), where C_ab is the covariance the shared samples create. Details: `?qtp_progress`.
+**Formula.** With predictive variances P_a and P_b of the two reviews for a sample (s² + u² + τ², Step 2), the gain expected from precision alone is the mean over the common samples of (√P_a − √P_b)/√π, which is what two calibrated forecasters of a stable effect would show. The stable-effect p-value is two-sided, min(1, 2 min((1 + #{T\* ≥ T})/(D + 1), (1 + #{T\* ≤ T})/(D + 1))) for D draws, so it is at least 2/(D + 1). The change test divides the change by √(U_a + U_b − 2C_ab), where C_ab is the covariance the shared samples create. When tau was estimated from the samples, the p-value is the mean of the normal p-value over the values of tau that the samples allow. It then does not follow from this ratio alone and is usually larger. Details: `?qtp_progress`.
 :::
 
 ::: {.concern}
@@ -386,7 +386,7 @@ plot(progress)
 **Answer.** At three levels, with code in the source repository (<https://github.com/JUhalt/qtpR>):
 
 - **Arithmetic.** The scores are standard proper scoring rules, and the unit tests check them against closed forms and numerical integration. The legacy evidence-against-zero scores reproduce the original analysis scripts to 1e-10.
-- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` in the source repository (not installed with the package) runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect. In `studies/sim2-validation` the stable-effect test rejected in 4.8% of pairs of reviews of a stable effect, at a nominal 5%. These sheets were complete, free of errors and rich in samples; `?qtp_progress`, limitations 1 and 10, gives the limits.
+- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` in the source repository (not installed with the package) runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect. In `studies/sim2-validation` the stable-effect test, in the version that took tau as known, rejected in 4.8% of pairs of reviews of a stable effect, at a nominal 5%. These sheets were complete, free of errors and rich in samples; `?qtp_progress`, limitations 1 and 10, gives the limits.
 - **The premise.** `studies/sim1-trajectory-labels` simulated 256,000 programs in 256 conditions. A rule on cumulative evidence against zero called 69% of the steadily improving and 61% of the worsening programs "consistently progressive", so it cannot tell them apart. A rule on prediction error in fresh samples recognized 82% of the worsening and 54% of the steadily improving programs. `studies/sim2-validation` followed, with a protocol fixed before the run. With constant accuracy, evidence against zero per test was still lower late than early in 82 to 99% of programs. The rule on cumulative evidence against zero recovered four designed classes of programs at chance level (balanced accuracy .239, chance .25). A rule on the accuracy scores reached .533, and .849 when it also used the recorded origins and dates of the commitments. That rule was built from the quantity that defines the classes, so this does not show that a label would be right for a real program. qtpR therefore gives no label.
 :::
 
@@ -514,7 +514,8 @@ The TPB states no number for intention → behavior, so this step uses **two inv
 ```{r theory}
 theory <- data.frame(review_id = c("Hypo1990", "Hypo2000"), relation = "Int_to_Beh",
                      year = c(1990, 2000), cutoff_year = c(1990, 2000),
-                     estimate = atanh(c(.50, .40)), se = .05, kind = "theory")
+                     estimate = atanh(c(.50, .40)), se = .05, kind = "theory",
+                     metric = "fisher_z")
 fit_t <- suppressWarnings(qtp_reviews(samples, merge(reviews, theory, all = TRUE),
                                       membership = members))
 prog_t <- qtp_progress(fit_t, seed = 1)

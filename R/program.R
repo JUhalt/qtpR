@@ -128,11 +128,11 @@ qtp_prepare <- function(data, relation = "relation", year = "year", effect = "es
   }
   for (key in intersect(c("year", "estimate", "se", "delta", "delta_se"), names(out)))
     out[[key]] <- as_numeric_column(out[[key]], key)
-  if (anyNA(out$year) || any(out$year != trunc(out$year)))
-    stop("year must contain whole years in every row", call. = FALSE)
-  if (any(out$se <= 0, na.rm = TRUE)) stop("Sampling SE must be positive", call. = FALSE)
-  if ("delta_se" %in% names(out) && any(out$delta_se < 0, na.rm = TRUE))
-    stop("delta_se must be nonnegative", call. = FALSE)
+  stop_rows <- function(bad, text) if (length(bad))
+    stop(text, ": ", describe_rows(bad, out$source_id[bad], "row"), call. = FALSE)
+  stop_rows(which(is.na(out$year) | out$year != trunc(out$year)), "year must contain a whole year in every row")
+  stop_rows(which(out$se <= 0), "se must be positive (leave the cell blank if the SE is unknown)")
+  stop_rows(which(out[["delta_se"]] < 0), "delta_se must be zero or positive (0 marks an exact commitment)")
   out
 }
 
@@ -570,12 +570,16 @@ stacking_hint <- function(d, mapped = character()) {
 #' commitments and does not settle whether the error should cover them.
 #'
 #' @param data An effect-level data frame; see [qtp_prepare()] and
-#'   [qtp_template()].
+#'   [qtp_template()]. Two optional columns name the scale of the estimate
+#'   (`metric`) and of its SE (`se_metric`); `qtp()` stops when a relation mixes
+#'   scales. A blank `metric` is read as that of the relation's other rows, and
+#'   an issue names these rows.
 #' @param commitment Where commitments come from: `"provided"` (the `delta`
 #'   column) or `"earliest"` (the first estimate of each relation). Required.
 #' @param holdout Which observations are scored. `"source"` (default)
-#'   excludes rows from the commitment's own source, rows whose source
-#'   cannot be determined, and rows published before the commitment
+#'   excludes rows from the commitment's own source, rows whose commitment has
+#'   no known source (a blank `anchor_id`, unless the commitment is
+#'   theory-derived), and rows published before the commitment
 #'   (retrodictions). `"later"` additionally requires publication after the
 #'   commitment's `anchor_year`. `"none"` scores every row, including
 #'   founding rows scored against themselves. Rows without a commitment are
@@ -744,7 +748,7 @@ qtp <- function(data, commitment, holdout = c("source", "later", "none"),
 # Stops when an effect and its SE, or the effects or SEs of one relation, are
 # labeled with different scales. Labels are compared as written, because case
 # can tell two statistics apart (r and the multiple R, d and the raw D).
-check_metrics <- function(d) {
+check_metrics <- function(d, label = "row") {
   none <- rep(NA_character_, nrow(d))
   if (!"metric" %in% names(d)) d$metric <- none
   if (!"se_metric" %in% names(d)) d$se_metric <- none
@@ -754,7 +758,7 @@ check_metrics <- function(d) {
   scales_disagree <- function(rows, effect, shown = effect) {
     error <- d$se_metric[rows]
     stop("Effect and SE scales disagree (metric and se_metric): ",
-         describe_rows(rows, paste(shown, "and", error), "row"),
+         describe_rows(rows, paste(shown, "and", error), label),
          advice(vapply(seq_along(rows), function(i) same_metric_advice(c(effect[i], error[i])), "")),
          call. = FALSE)
   }
@@ -766,7 +770,7 @@ check_metrics <- function(d) {
     if (!length(mixed)) return(labels)
     rows <- which(d$relation == mixed[1L] & !is.na(x))
     stop("Multiple ", what, " metrics within a relation: '", mixed[1L], "' has ",
-         describe_rows(rows, x[rows], "row"),
+         describe_rows(rows, x[rows], label),
          if (length(mixed) > 1L) paste0(" (", length(mixed) - 1L, " more relation(s) mix metrics)"),
          advice(same_metric_advice(labels[[mixed[1L]]])), call. = FALSE)
   }
@@ -903,10 +907,25 @@ fit_issues <- function(fit, mapped = character()) {
   add <- function(condition, text) if (isTRUE(condition)) issues <<- c(issues, text)
   metric <- if ("metric" %in% names(d)) fill_metric(d$metric, d$relation) else rep(NA_character_, nrow(d))
   provided <- fit$commitment == "provided"
+  # A theory states one value per relation (and version); several are often a
+  # typing error or a column that the spreadsheet filled down
+  several <- if (provided) {
+    unit <- if ("theory_version" %in% names(d)) ifelse(is.na(blank_to_na(d$theory_version)), d$relation,
+                                                       paste0(d$relation, ", version ", d$theory_version)) else d$relation
+    values <- lapply(split(d$delta, unit), function(v) sort(unique(signif(v[!is.na(v)], 12L))))
+    values[lengths(values) > 1L]
+  }
   issues <- c(character(), outside_r_issue(d$estimate, metric, d$source_id, "estimate(s)"),
               if (provided) outside_r_issue(d$delta, metric, d$relation, "commitment(s)"),
               odd_year_issue(d$year, d$source_id, "year"),
-              if (provided) odd_year_issue(d$anchor_year, d$relation, "anchor_year", beside = d$year))
+              if (provided) odd_year_issue(d$anchor_year, d$relation, "anchor_year", beside = d$year),
+              if ("metric" %in% names(d)) blank_metric_issue(d$metric, d$relation, d$source_id, "row(s)"),
+              if (length(several)) paste0(
+                length(several), " relation(s) have several commitments; check for a typing error or a ",
+                "column that the spreadsheet filled down, or, if they are versions of a theory, name them ",
+                "in a column theory_version: ",
+                list_items(sprintf("'%s' (%d values, %s to %s)", names(several), lengths(several),
+                                   format_each(vapply(several, min, 0)), format_each(vapply(several, max, 0))))))
   tied <- sum(diag$founder_status == "tied")
   add(tied > 0L, paste0(tied, " relation(s) have tied earliest estimates and no commitment ",
                         "(use ties = 'pool' or supply commitments)"))
@@ -999,7 +1018,7 @@ qtp_aggregate <- function(fit, by = "program") {
   d <- fit$rows
   if (!is.character(by) || length(by) != 1L || is.na(by)) stop("by must be a single string", call. = FALSE)
   groups <- if (by == "program") list(program = seq_len(nrow(d))) else {
-    if (!by %in% names(d)) stop("Column '", by, "' not found in fit$rows", call. = FALSE)
+    if (!by %in% names(d)) stop("Column '", by, "' not found in fit$rows", moderator_hint(fit, by), call. = FALSE)
     key <- as.character(d[[by]])
     key[is.na(key)] <- "<NA>"
     split(seq_len(nrow(d)), key)
@@ -1039,6 +1058,10 @@ qtp_aggregate <- function(fit, by = "program") {
   rownames(out) <- NULL
   out
 }
+
+# How to use a column of the samples sheet that a review fit does not hold.
+moderator_hint <- function(fit, by) if (inherits(fit, "qtp_review_fit"))
+  paste0(". To use a column of the samples sheet, name it when fitting: qtp_reviews(..., moderators = \"", by, "\")")
 
 check_fit <- function(fit) {
   if (!inherits(fit, "qtp_fit")) stop("Supply a fit returned by qtp() or qtp_reviews()", call. = FALSE)
@@ -1425,9 +1448,9 @@ print.qtp_summary <- function(x, digits = 3, ...) {
     caution = tau_caution(s$tau, attr(x, "small_relation_rows"))))
   cat("\nEvidence against zero (legacy HQ/TQ; not a measure of accuracy)\n")
   if (!is.null(x$signed_total))
-    cat("  signed TQ, variance-scaled ", f(x$signed_total), " over ", x$signed_scored, " rows\n", sep = "")
+    cat("  signed TQ, variance-scaled ", decimals(x$signed_total, digits), " over ", x$signed_scored, " rows\n", sep = "")
   if (!is.null(x$bayes_total))
-    cat("  Bayes factor sum, variance-scaled ", f(x$bayes_total), " over ", x$bayes_scored, " rows\n", sep = "")
+    cat("  Bayes factor sum, variance-scaled ", decimals(x$bayes_total, digits), " over ", x$bayes_scored, " rows\n", sep = "")
   invisible(x)
 }
 

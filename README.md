@@ -345,7 +345,7 @@ qtp_membership(fit)
 
 `*` marks the scored samples. `holdout = "after_review"` scores only `R`; `"outside"` adds missed and cutoff-year samples as retrodictions (`T` for theory values); `"none"` scores everything. `qtp_sensitivity(fit)` repeats the summary under every holdout and commitment without refitting. `qtp_diagnostics(fit)` gives, per review, its coverage of the data, the `tau` behind its published SE, the gap between its published value and a recomputation from its members, and the counts by status. `plot(fit)` draws the samples by year with each review's value, band and cutoff.
 
-**Did the field learn?** `qtp_progress()` compares successive reviews on the samples neither could have pooled, and each review with the running meta-analysis:
+**Did later reviews forecast better?** `qtp_progress()` compares successive reviews on the samples neither could have pooled, and each review with the running meta-analysis:
 
 ```r
 progress <- qtp_progress(fit, seed = 1)

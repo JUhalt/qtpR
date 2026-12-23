@@ -206,10 +206,10 @@ test_that("qtp_prepare() stops at rows without an ID or a whole year, and at imp
   expect_error(qtp_prepare(with_cell("source_id", 3, " ")), "^Missing source_id in row 3$")
   expect_error(qtp_prepare(with_cell("relation", c(2, 4), NA)), "^Missing relation in row 2$")
   for (bad in c(2010.5, NA))
-    expect_error(qtp_prepare(with_cell("year", 2, bad)), "^year must contain whole years in every row$")
+    expect_error(qtp_prepare(with_cell("year", 2, bad)), "^year must contain a whole year in every row: '.*' \\(row 2\\)$")
   for (bad in c(0, -.05))
-    expect_error(qtp_prepare(with_cell("se", 2, bad)), "^Sampling SE must be positive$")
-  expect_error(qtp_prepare(with_cell("delta_se", 2, -.02)), "^delta_se must be nonnegative$")
+    expect_error(qtp_prepare(with_cell("se", 2, bad)), "^se must be positive \\(leave the cell blank .*: '.*' \\(row 2\\)$")
+  expect_error(qtp_prepare(with_cell("delta_se", 2, -.02)), "^delta_se must be zero or positive .*: '.*' \\(row 2\\)$")
   expect_identical(qtp_prepare(with_cell("delta_se", 2, 0))$delta_se, c(.02, 0, .02, .02))
 })
 
@@ -268,7 +268,7 @@ test_that("qtp() takes a data frame and stops when scales are mixed", {
   expect_error(qtp(as.list(d), commitment = "provided"), "^data must be a data frame$")
   d$metric <- c("z", " z", "z", NA)
   d$se_metric <- c("z", "z", " ", "z")
-  fit <- qtp(d, commitment = "provided", tau = .05)   # blank cells and spaces are no disagreement
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = .05))   # blank cells and spaces are no disagreement
   expect_identical(fit$rows$metric, c("z", "z", "z", NA))
   d$se_metric[2] <- "r"
   advice <- ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())"

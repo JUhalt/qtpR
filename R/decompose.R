@@ -73,7 +73,7 @@ qtp_decompose <- function(fit, by = "review_id") {
                                                                  call. = FALSE)
   d <- fit$rows
   if (by != "program" && !by %in% names(d))
-    stop("Column '", by, "' not found in fit$rows", call. = FALSE)
+    stop("Column '", by, "' not found in fit$rows", moderator_hint(fit, by), call. = FALSE)
   scores <- paste0(rep(c("pub", "rec", "avail", "cum"), each = 2L), c("_crps", "_log"))
   later <- d$included & d$kind == "review" & d$status %in% c("after_cutoff", "after_review") &
     !is.na(d$estimate) & !is.na(d$se)

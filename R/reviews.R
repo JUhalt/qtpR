@@ -18,9 +18,12 @@
 #   tau_gen, paper_cor   the generating tau and paper correlation of the null
 #               model: Sigma_ii = s_i^2 + tau_gen^2, Sigma_il = paper_cor *
 #               tau_gen^2 when i and l share a paper, 0 otherwise.
-#   tau_samples the number of usable samples that tau_gen was estimated from; NA
-#               when it was supplied or taken from other relations. The tests
-#               allow for the uncertainty of an estimated tau_gen only.
+#   tau_source  where tau_gen comes from: "relation" (estimated from the usable
+#               samples of r), "supplied", "other relations", "none (0)" or "one
+#               paper" (samples that share one true effect, paper_cor = 1).
+#   tau_samples the number of usable samples behind a tau_gen from "relation", NA
+#               otherwise. The tests allow for the uncertainty of such a tau_gen
+#               only.
 #   cum         integer positions (sorted) of the targets of the cumulative
 #               reference: the samples scored in at least one review row of r
 #               that have a non-empty pool. The pool of target j is every
@@ -101,7 +104,9 @@
 #' that samples and reviews state must be the same text; otherwise the fit
 #' stops. A blank `metric` is read as that of the relation's other rows, and an
 #' issue names these rows, because a review on another scale would be scored
-#' as it stands. State `metric` for every sample and every review.
+#' as it stands. State `metric` for every sample and every review. An optional
+#' column `se_metric`, in the samples or the reviews, names the scale of the
+#' SE; the fit stops when it differs from `metric`.
 #'
 #' What to enter for common kinds of review:
 #'
@@ -398,6 +403,9 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
   moderators <- prepared$moderators
   rv <- prepare_reviews(reviews)
   check_review_metrics(s, rv)
+  if (!inherits(samples, "qtp_samples") && "se_metric" %in% names(samples))
+    check_se_metrics(s, rv, blank_to_na(samples[[columns[["relation"]]]]), blank_to_na(samples$se_metric)) else
+      check_se_metrics(s, rv)
   mem <- prepare_membership(membership, s, rv, prepared$has_pooled_in)
 
   # Heterogeneity: tau_j for scoring, tau_gen and paper_cor for the null model.
@@ -408,7 +416,7 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
   own <- if (is.numeric(tau)) list(tau = s$tau[first], source = s$tau_source[first]) else
     tau_from(s$usable, s, first)
   tau_gen <- stats::setNames(own$tau, s$relation[first])
-  tau_own <- stats::setNames(own$source == "relation", s$relation[first])
+  tau_origin <- stats::setNames(own$source, s$relation[first])
   paper_cor_used <- paper_correlation(s, tau_gen, paper_cor)$value
 
   # Cumulative reference of every sample: earlier usable samples of other papers.
@@ -489,7 +497,7 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
       share <- if (is.na(pub$h)) 0 else pub$h + pc * pub$g
       list(defined = pub$defined, delta = pub$delta, weight = weight,
            resid_var = if (pub$defined) max(0, pub$U - pub$pi^2 * pub$Q) else NA_real_,
-           var = pub$U, a = pub$a, cover = if (m) m / k else 0, base = pub$U - share * tg^2,
+           var = pub$U, a = pub$a, cover = if (m) m / k else 0, base = pub$sampling,
            share = share)
     }
     lin[[c]] <- list(review_id = x$review_id, relation = r, kind = x$kind, year = x$year,
@@ -539,7 +547,7 @@ qtp_reviews <- function(samples, reviews, membership = NULL,
   reviews_out <- cbind(rv[setdiff(names(rv), ".row")], info)
   rownames(reviews_out) <- NULL
 
-  linear <- review_linear(s, d, lin, tau_gen, paper_cor_used, tau_own)
+  linear <- review_linear(s, d, lin, tau_gen, paper_cor_used, tau_origin)
   samples_out <- s
   rownames(samples_out) <- NULL
   attributes(samples_out)[c("class", "effect_cor", "composites", "has_pooled_in", "issues")] <-
@@ -805,7 +813,8 @@ prepare_reviews <- function(reviews) {
   if (passed_back) rv$cutoff_year[which(filled & rv$cutoff_year == rv$year)] <- NA
   if ("se_metric" %in% names(rv))
     check_metrics(data.frame(relation = rv$relation, metric = rv$metric,
-                             se_metric = blank_to_na(rv$se_metric), stringsAsFactors = FALSE))
+                             se_metric = blank_to_na(rv$se_metric), stringsAsFactors = FALSE),
+                  label = "reviews row")
   rv$cutoff_supplied <- !is.na(rv$cutoff_year)
   rv$cutoff_year[!rv$cutoff_supplied] <- rv$year[!rv$cutoff_supplied]
   rv$.row <- rows
@@ -866,6 +875,27 @@ check_review_metrics <- function(s, rv) {
            ". Put the reviews on the samples' analysis scale (for correlations, Fisher z; see qtp_fisher_z())",
          ".", call. = FALSE)
   }
+}
+
+# Stops when the scale of the SEs (se_metric) in one sheet of a relation differs
+# from what the other sheet states. Each sheet alone was checked before.
+# `relation` and `se_metric` are those of the samples' rows, when they have any.
+check_se_metrics <- function(s, rv, relation = character(), se_metric = character()) {
+  theirs <- if ("se_metric" %in% names(rv)) blank_to_na(rv$se_metric) else rep(NA_character_, nrow(rv))
+  if (all(is.na(c(se_metric, theirs)))) return(invisible())
+  for (r in intersect(unique(s$relation), rv$relation)) {
+    use <- function(x, of) unique(stats::na.omit(x[of == r]))
+    samples <- union(use(s[["metric"]], s$relation), use(se_metric, relation))
+    reviews <- union(use(rv$metric, rv$relation), use(theirs, rv$relation))
+    if (length(union(samples, reviews)) < 2L) next
+    alike <- same_metric_advice(c(samples, reviews))
+    stop("Relation '", r, "': the scales of the two sheets disagree (metric and se_metric): the samples state ",
+         paste(samples, collapse = ", "), ", the reviews ", paste(reviews, collapse = ", "),
+         if (nzchar(alike)) alike else
+           ". Put them on one scale before scoring (for correlations, Fisher z; see qtp_fisher_z())",
+         call. = FALSE)
+  }
+  invisible()
 }
 
 # Resolves membership (pooled_in and the membership data frame) into one row
@@ -1111,17 +1141,20 @@ rounding_error <- function(x) {
 # The published commitment of review row x (section 5.5), given its usable
 # members (SEs se_m, papers paper_m), the k used, the scoring tau of each row
 # (tau_j), the null model (tau_gen, paper_cor) and the weights used for
-# model = "other" reviews with members (a_other).
+# model = "other" reviews with members (a_other). `sampling` is the part of its
+# variance that does not depend on tau.
 published_commitment <- function(x, se_m, paper_m, k, tau_j, tau_gen, paper_cor, a_other) {
   m <- length(se_m)
   out <- list(defined = FALSE, delta = NA_real_, stated = NA_real_,
               u = rep(NA_real_, length(tau_j)), tau_star = NA_real_, source = NA_character_,
-              h = NA_real_, g = NA_real_, a = numeric(0), U = NA_real_, Q = 0, pi = 0)
+              h = NA_real_, g = NA_real_, a = numeric(0), U = NA_real_, Q = 0, pi = 0,
+              sampling = NA_real_)
   if (x$kind == "theory") {
     out$source <- "theory"
     if (is.na(x$estimate)) return(out)
     stated <- if (is.na(x$se)) 0 else x$se
-    out[c("defined", "delta", "stated", "U")] <- list(TRUE, x$estimate, stated, stated^2)
+    out[c("defined", "delta", "stated", "U", "sampling")] <-
+      list(TRUE, x$estimate, stated, stated^2, stated^2)
     out$u[] <- stated
     return(out)
   }
@@ -1152,7 +1185,7 @@ published_commitment <- function(x, se_m, paper_m, k, tau_j, tau_gen, paper_cor,
   out$source <- source
   if (startsWith(source, "as stated")) {
     out$u[] <- x$se
-    out$U <- x$se^2
+    out$U <- out$sampling <- x$se^2
   } else {
     if (m) {
       w <- 1 / (se_m^2 + tau_star^2)
@@ -1171,8 +1204,8 @@ published_commitment <- function(x, se_m, paper_m, k, tau_j, tau_gen, paper_cor,
     }
     sampling <- max(0, x$se^2 - tau_star^2 * h)
     out$u <- sqrt(sampling + tau_j^2 * h + paper_cor * tau_j^2 * g)
-    out[c("tau_star", "h", "g", "U")] <-
-      list(tau_star, h, g, sampling + tau_gen^2 * h + paper_cor * tau_gen^2 * g)
+    out[c("tau_star", "h", "g", "U", "sampling")] <-
+      list(tau_star, h, g, sampling + tau_gen^2 * h + paper_cor * tau_gen^2 * g, sampling)
   }
   if (length(a)) {
     out$a <- a
@@ -1333,7 +1366,7 @@ no_review_rows_message <- function(d, rv, info, s, holdout, commitment) {
 
 # The internal linear representation of the fit for qtp_progress(); see the
 # comment at the top of this file.
-review_linear <- function(s, d, lin, tau_gen, paper_cor_used, tau_own) {
+review_linear <- function(s, d, lin, tau_gen, paper_cor_used, tau_origin) {
   scored <- d$included & !is.na(d$estimate) & !is.na(d$se)
   relations <- intersect(names(tau_gen), vapply(lin, `[[`, "", "relation"))
   out <- list()
@@ -1353,11 +1386,17 @@ review_linear <- function(s, d, lin, tau_gen, paper_cor_used, tau_own) {
       x$relation <- NULL
       reviews[[x$review_id]] <- x
     }
+    # Samples of one paper with paper_cor = 1 share one true effect, so they say
+    # nothing about tau; its estimate is then taken as known.
+    origin <- tau_origin[[r]]
+    if (origin == "relation" && paper_cor_used[[r]] == 1 && length(unique(paper_id)) == 1L)
+      origin <- "one paper"
     out[[r]] <- list(relation = r, sample_id = s$sample_id[use], paper_id = paper_id,
                      paper = match(paper_id, unique(paper_id)), year = s$year[use],
                      se = s$se[use], estimate = s$estimate[use], tau = s$tau[use],
                      tau_gen = tau_gen[[r]], paper_cor = paper_cor_used[[r]],
-                     tau_samples = if (tau_own[[r]]) length(use) else NA_integer_,
+                     tau_source = origin,
+                     tau_samples = if (origin == "relation") length(use) else NA_integer_,
                      cum = targets(in_r & !is.na(d$cum_delta)), reviews = reviews)
   }
   out
@@ -1387,23 +1426,12 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   multi_row <- d$review_id %in% info$review_id[multi]
   row_review <- ifelse(multi_row, paste0(d$review_id, ", relation ", d$relation), d$review_id)
 
-  # A blank metric is read as that of the relation's other rows. A value on
-  # another scale is then scored without an error, so the blanks are named.
-  blank_metric <- function(x, relation, id, noun, others) {
-    stated <- lapply(split(others$metric, others$relation), function(v) unique(stats::na.omit(v)))
-    use <- vapply(relation, function(r) if (length(stated[[r]])) stated[[r]][1L] else NA_character_, "")
-    rows <- which(is.na(x) & !is.na(use))
-    if (length(rows)) paste0(
-      length(rows), " ", noun, " state no metric, while the relation uses ",
-      list_items(unique(use[rows])), "; they are read as being on that scale. Check this and fill in ",
-      "metric: ", list_items(quoted(id[rows])))
-  }
   sample_metric <- if ("metric" %in% names(s)) s$metric else rep(NA_character_, nrow(s))
   every <- data.frame(metric = c(sample_metric, info$metric), relation = c(s$relation, info$relation),
                       stringsAsFactors = FALSE)
   metric_issues <- c(
-    blank_metric(info$metric, info$relation, name, "review(s) or theory value(s)", every),
-    blank_metric(sample_metric, s$relation, s$sample_id, "sample(s)", every))
+    blank_metric_issue(info$metric, info$relation, name, "review(s) or theory value(s)", every),
+    blank_metric_issue(sample_metric, s$relation, s$sample_id, "sample(s)", every))
   # A blank metric is that of the relation's other reviews and samples
   metric <- fill_metric(c(info$metric, s[["metric"]]), c(info$relation, if ("metric" %in% names(s)) s$relation))[seq_len(nrow(info))]
   metric[info$corrected %in% TRUE] <- NA
@@ -1554,6 +1582,16 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
     sum(after), " member(s) were published after their review's publication year, which is ",
     "likely a year or membership error: ",
     list_items(paste0(quoted(d$sample_id[after]), " (", row_review[after], ")"))))
+  # No mean of k samples has an SE below tau / sqrt(k). The factor 2 allows for
+  # rounded values. I^2 in the column tau is the usual reason.
+  floor <- info$tau / sqrt(info$k_used)
+  odd_tau <- review & info$model %in% "random" & info$k_used > 1 & floor > 2 * info$se
+  add(any(odd_tau, na.rm = TRUE), paste0(
+    sum(odd_tau, na.rm = TRUE), " review(s) state a tau that does not fit their se, so the se has no ",
+    "effect; check that tau is the between-sample SD on the analysis scale, not I^2: ",
+    list_items(sprintf("%s (tau %s with k = %s gives an SE of at least %s, not %s)", label,
+                       format_each(info$tau), format_each(info$k_used), progress_num(floor),
+                       format_each(info$se))[which(odd_tau)])))
   one <- review & info$k_used %in% 1
   add(any(one), paste0(
     sum(one), " review(s) pooled a single sample (k = 1), so they forecast with that sample's ",

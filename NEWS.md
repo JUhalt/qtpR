@@ -4,7 +4,8 @@ The first version whose interface is fixed. In all versions 1.x, the exported fu
 
 If you update from 0.3.0:
 
-- **The tests of `qtp_progress()` changed.** They now allow for the uncertainty of an estimated tau, so their p-values are larger when a relation has few samples. See the next section.
+- **The tests of `qtp_progress()` changed.** They now allow for the uncertainty of an estimated tau, so their p-values are usually larger, above all when a relation has few samples. See the next section.
+- **Run `qtp_reviews()` again before `qtp_progress()`.** Fits saved with 0.3.0 lack what the new tests need.
 - **Scores change only for sheets that repeat a founding row** and are fitted with `commitment = "earliest"`. All other scores are the same.
 - **The old names are gone**, as 0.3.0 announced. See "What ended".
 
@@ -14,17 +15,19 @@ If you update from 0.3.0:
 
 ## The tests of `qtp_progress()` when few samples estimate tau
 
-The stable-effect tests and the change test took the between-sample SD, tau, as known, also when a few samples had estimated it. They then rejected a stable effect too often. For the change test this can be calculated: with no members of the reviews in the data and SEs that are small against tau, a test at .05 rejects in .189 of cases with 3 samples, .122 with 5, .082 with 10, .065 with 20 and .060 with 30.
+The stable-effect tests and the change test took the between-sample SD, tau, as known, also when a few samples had estimated it. When the reviews had pooled samples that are not in the data, they rejected a stable effect too often. For the change test this can be calculated: with no members of the reviews in the data and SEs that are small against tau, a test at .05 rejects in .189 of cases with 3 samples, .122 with 5, .082 with 10, .065 with 20 and .060 with 30.
 
-Each null draw now has its own tau, taken from the confidence distribution that the samples give (the same calculation as the interval for tau in `qtp_check()`), and `change_p` averages over it. The change test is then a *t* test when the SEs are small against tau. "The tau of the tests" in `?qtp_progress` has the formulas.
+Each null draw now has its own tau, taken from the confidence distribution that the samples give (the calculation of the interval for tau in `qtp_check()`, extended to samples that share papers), and `change_p` averages over it. With one sample per paper and SEs that are small against tau, the change test is then a *t* test. "The tau of the tests" in `?qtp_progress` has the formulas.
 
 - `p_stable_*`, `null_mean_*`, `change_p` and `change_p_max` change for fits with an estimated tau. The gains, their expected values, `change`, `change_se` and `change_z` do not. With a `tau` that you supply, nothing changes.
-- With many samples the difference is small. For the bundled intention-behavior sheet (140 samples) the pooled stable-effect p-value goes from .20 to .26, and no conclusion changes.
-- The printed result shows each tau and the number of samples behind it. `settings` has two new entries, `tau` and `tau_samples`.
+- With many samples the difference is usually small. For the bundled intention-behavior sheet (140 samples) the pooled stable-effect p-value goes from .20 to .26. The conclusions in the README and the guides stay the same, but single tests near .05 can change sides: from Sheppard et al. to Kim and Hunter, `p_stable_crps` goes from .036 to .053 (20,000 draws).
+- The difference can be large when the DerSimonian-Laird tau lies outside its own interval (the check `tau_dl_outside_ci`), because the scores use that tau and the tests use the interval. In all samples of the bundled threat sheets tau is .10 and .08, and its intervals are .22 to .35 and .19 to .30. With `pairs = "all"`, the changes from Riek et al. to Knez go from p < .001 and p = .013 to p = .21 and p = .39.
+- When all members of the reviews are in the data, the tests are now conservative with few samples: the change test at .05 then rejects a stable effect in about .01 of cases with 10 samples and .03 with 20. Before, it was .04 and .05.
+- The printed result shows each tau, the number of samples behind it and its 95% interval. `settings` has the new entries `tau_source`, `tau_samples`, `tau_lo` and `tau_hi`.
 
 ## What ended
 
-0.3.0 warned about each of these uses. They stop now, with a message or as unknown to R:
+0.3.0 announced the end of each of these uses. They stop now, with a message or as unknown to R. The one exception is the column `policy` of `qtp_sensitivity()`: `x$policy` is now `NULL`, so a filter on it returns no rows, without a message.
 
 | Gone | Use |
 |---|---|
@@ -41,6 +44,8 @@ Each null draw now has its own tau, taken from the confidence distribution that 
 
 - `summary()` of a `qtp()` fit and the printed `qtp_versions()` say that their standard errors assume that the sources share no primary studies. The help of `qtp()`, `qtp_compare()` and `qtp_versions()` called these standard errors exact for fixed theory values. That is wrong when the rows are meta-analyses that pool the same studies. The help now says so, and what to do.
 - The summary of a review fit says when its last line mixes reviews and theory values.
+- New issues name inputs that are often mistakes. No value or score changes. `qtp()` names relations with several commitments, such as a column that the spreadsheet filled down, and rows without a `metric` beside rows that state one. `qtp_reviews()` names reviews whose `tau` cannot belong to their `se`, such as an I² entered as tau: no mean of k samples has an SE below tau / √k. `qtp_samples()` names rows of a sample that are the same in every column.
+- `qtp()` names the rows with an SE of 0 or a year that is not whole. `qtp_progress()`, `qtp_decompose()` and `qtp_aggregate()` say how to use a column of the samples sheet that the fit does not hold.
 - `qtp_report()` asks for more of what only you know: how the commitments and studies were found, who coded them, how each issue was resolved, and what was decided before the scores were seen.
 - The help and the guides no longer call the stable-effect test a test of learning. A small p-value says that the gain does not fit a stable effect. A drifting effect or selective publication can cause it as well.
 - The 30 choices in `tools/decision-register.md` that had not been researched now have a warrant or a stated gap.
@@ -49,7 +54,7 @@ Each null draw now has its own tau, taken from the confidence distribution that 
 
 - With `commitment = "earliest"`, an exact copy of a founding row no longer makes the commitment look more precise. Scores change only for sheets that repeat such a row.
 - The REML estimate of tau in `qtp_check()` could stop at a lower maximum of the likelihood when a relation held very precise and very imprecise estimates. It now searches small values more closely. No score changes.
-- `qtp_read()` took the optional column `se_metric` for a misspelled `metric` and advised renaming it. It no longer does. `qtp_samples()` and `qtp_reviews()` now stop when `metric` and `se_metric` disagree, as `qtp()` does.
+- `qtp_read()` took the optional column `se_metric` for a misspelled `metric` and advised renaming it. It no longer does. `qtp_samples()` and `qtp_reviews()` now stop when `metric` and `se_metric` disagree, also between the two sheets.
 - `qtp_reviews()` was silent about a blank `metric` in a relation whose other rows state one, although a value on another scale would then be scored as it stands. An issue now names these samples and reviews.
 - Printed scores in very small units no longer show as 0 in `summary()`, `qtp_decompose()`, `qtp_versions()` and `qtp_report()`.
 - `qtp_check()` stopped with an unreadable error for a fit whose scored rows were all taken out by hand. It now says that the fit has no scored rows.

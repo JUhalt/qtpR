@@ -798,7 +798,7 @@ test_that("qtp_check() runs on a review fit", {
   expect_identical(chk$settings$n_scored, sum(rf$rows$included & !is.na(rf$rows$crps)))
   sev <- worst(chk)
   expect_identical(unname(sev[c("tau_sensitivity", "tau_hindsight")]), c("skipped", "skipped"))
-  expect_match(chk$flags$message[chk$flags$check == "tau_sensitivity"], "anchor_tau_share")
+  expect_match(chk$flags$message[chk$flags$check == "tau_sensitivity"], "Refit with tau_lo and with tau_hi")
   expect_true(all(chk$flags$severity[chk$flags$assumption == "hq"] == "skipped"))
   expect_true(all(c("influence_pair", "influence_sample", "influence_paper", "influence_review") %in%
                     names(sev)))

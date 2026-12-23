@@ -25,14 +25,18 @@ qtp(
 }
 \arguments{
 \item{data}{An effect-level data frame; see \code{\link[=qtp_prepare]{qtp_prepare()}} and
-\code{\link[=qtp_template]{qtp_template()}}.}
+\code{\link[=qtp_template]{qtp_template()}}. Two optional columns name the scale of the estimate
+(\code{metric}) and of its SE (\code{se_metric}); \code{qtp()} stops when a relation mixes
+scales. A blank \code{metric} is read as that of the relation's other rows, and
+an issue names these rows.}
 
 \item{commitment}{Where commitments come from: \code{"provided"} (the \code{delta}
 column) or \code{"earliest"} (the first estimate of each relation). Required.}
 
 \item{holdout}{Which observations are scored. \code{"source"} (default)
-excludes rows from the commitment's own source, rows whose source
-cannot be determined, and rows published before the commitment
+excludes rows from the commitment's own source, rows whose commitment has
+no known source (a blank \code{anchor_id}, unless the commitment is
+theory-derived), and rows published before the commitment
 (retrodictions). \code{"later"} additionally requires publication after the
 commitment's \code{anchor_year}. \code{"none"} scores every row, including
 founding rows scored against themselves. Rows without a commitment are

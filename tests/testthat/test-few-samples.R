@@ -91,8 +91,12 @@ test_that("an estimated tau widens the null of every test, a supplied one does n
   expect_identical(qtp_progress(known, draws = 50, seed = 1)$pairs, qtp_progress(few_fit(sheets, tau = fit$tau_gen[["r"]]),
                                                                                  draws = 50, seed = 1)$pairs)
   expect_identical(a$settings$tau_samples, c(r = 6L))
-  expect_output(print(a), "tau r = 0\\.[0-9]+ \\(from 6 samples\\); tests 3 and 4 allow for its uncertainty")
-  expect_output(print(b), "tau r = 0\\.[0-9]+ \\(supplied\\)\\n")
+  expect_identical(c(a$settings$tau_source, b$settings$tau_source), c(r = "relation", r = "supplied"))
+  expect_equal(unlist(a$settings[c("tau_lo", "tau_hi")], use.names = FALSE), sqrt(progress_tau2(fit$linear$r, c(.025, .975))))
+  expect_identical(b$settings$tau_lo, c(r = NA_real_))
+  expect_output(print(a), paste0("tau r = 0\\.[0-9]+ \\(from 6 samples, 95% interval [0-9.]+ to [0-9.]+\\)\n  The stable-effect ",
+                                 "and change tests allow for the uncertainty of an estimated tau, so the p under 4 does not"))
+  expect_output(print(b), "tau r = 0\\.[0-9]+ \\(supplied\\)\\n\\n")
 })
 
 test_that("a tau taken from other relations is used as it is", {
@@ -103,5 +107,68 @@ test_that("a tau taken from other relations is used as it is", {
   x <- qtp_progress(fit, draws = 50, seed = 1)
   expect_equal(x$pairs$change_p[x$pairs$relation == "one"],
                2 * stats::pnorm(-abs(x$pairs$change_z[x$pairs$relation == "one"])))
-  expect_output(print(x), "one = 0\\.[0-9]+ \\(from other relations\\), r = 0\\.[0-9]+ \\(from 6 samples\\)")
+  expect_output(print(x), "one = 0\\.[0-9]+ \\(from other relations, taken as known\\), r = 0\\.[0-9]+ \\(from 6 samples, 95%")
+  # Without any relation of two samples there is no other source either.
+  alone <- qtp_progress(few_fit(one), draws = 20, seed = 1)
+  expect_identical(alone$settings$tau_source, c(one = "none (0)"))
+  expect_output(print(alone), "tau one = 0 \\(no relation has two samples to estimate it, so it was set to 0\\)\\n\\n")
+  # One review has no numbered answers, so the note names none.
+  one_review <- list(samples = six$samples, reviews = six$reviews[1, ])
+  expect_output(print(qtp_progress(few_fit(one_review), draws = 20, seed = 1)),
+                "The stable-effect tests allow for the uncertainty of an estimated tau\\.\\n")
+})
+
+test_that("a published SE below tau / sqrt(k) leaves no negative variance", {
+  # Rounding made the part of the variance that does not depend on tau slightly
+  # negative here, and the tests stopped at a tau of 0.
+  samples <- data.frame(
+    sample_id = paste0("s", 1:12), relation = "r", year = c(2001, 2001, 2002, 2002, 2003, 2003, 2008:2011, 2012, 2012),
+    paper_id = c("p1", "p1", "p2", "p2", "p3", "p3", "p4", "p5", "p6", "p7", "p8", "p8"),
+    estimate = c(.30, .28, .33, .08, .11, .24, .49, .24, .41, .21, .34, .20),
+    se = c(.102, .072, .075, .114, .069, .08, .087, .059, .117, .103, .06, .115),
+    pooled_in = c(rep("A;B", 6), "B", "B", rep("", 4)))
+  reviews <- data.frame(review_id = c("A", "B"), relation = "r", year = c(2005, 2009), estimate = c(.35, .28),
+                        se = c(.05, .03), tau = c(.12, .10), k = c(6, 9))
+  fit <- suppressWarnings(qtp_reviews(samples, reviews))
+  expect_identical(fit$linear$r$reviews$B$theta$base, 0)
+  expect_equal(fit$linear$r$reviews$A$theta$base + fit$linear$r$reviews$A$theta$share * fit$tau_gen[["r"]]^2,
+               fit$linear$r$reviews$A$theta$var)
+  x <- qtp_progress(fit, draws = 200, seed = 1)
+  expect_true(x$pairs$p_stable_crps > 0 && x$pairs$change_p > 0 && x$pairs$change_p < .05)
+})
+
+test_that("samples of one paper with paper_cor = 1 say nothing about tau", {
+  samples <- data.frame(sample_id = c("a1", "a2", "b1", "b2", "b3"), relation = c("x", "x", "y", "y", "y"),
+                        paper_id = c("p1", "p1", "q1", "q2", "q3"), year = 2010, estimate = c(.10, .35, .2, .4, .3), se = .07)
+  reviews <- data.frame(review_id = c("A", "B", "C", "D"), relation = c("x", "x", "y", "y"),
+                        year = c(2000, 2004, 2000, 2004), estimate = c(.1, .3, .2, .3), se = c(.06, .04), tau = .12, k = c(9, 20))
+  fit <- suppressWarnings(qtp_reviews(samples, reviews, membership = FALSE, paper_cor = 1))
+  x <- qtp_progress(fit, draws = 50, seed = 1)
+  expect_identical(x$settings$tau_source, c(x = "one paper", y = "relation"))
+  expect_identical(x$settings$tau_samples, c(x = NA, y = 3L))
+  expect_equal(x$pairs$change_p[1], 2 * stats::pnorm(-abs(x$pairs$change_z[1])))
+  expect_output(print(x), "x = 0\\.16 \\(from the samples of one paper with paper_cor = 1, taken as known\\)")
+  # The search for the upper limit ends all the same.
+  l <- few(4)
+  l$paper[] <- 1
+  l$paper_cor <- 1
+  expect_length(suppressWarnings(progress_tau2(l, .9)), 1)
+})
+
+test_that("a pair without an SE at an estimated tau of 0 says so", {
+  sheets <- few_sheets()
+  sheets$samples$estimate <- .3 + c(-1, 1, 0, 0, 1, -1) * .045
+  sheets$reviews$se <- c(.05, .03, .02)
+  sheets$reviews$tau <- c(.15, .14, .15)
+  fit <- few_fit(sheets)
+  expect_identical(fit$tau_gen[["r"]], 0)
+  x <- qtp_progress(fit, draws = 50, seed = 1)
+  expect_identical(is.na(x$pairs$change_p), c(TRUE, TRUE))
+  expect_output(print(x), "(SE 0 at the estimated tau of 0, so no test)", fixed = TRUE)
+})
+
+test_that("a fit of an earlier version must be made again before qtp_progress()", {
+  fit <- few_fit(few_sheets())
+  fit$linear$r$tau_source <- NULL
+  expect_error(qtp_progress(fit, draws = 0), "comes from a version of qtpR before 1.0.0 .* Run qtp_reviews\\(\\) again")
 })
