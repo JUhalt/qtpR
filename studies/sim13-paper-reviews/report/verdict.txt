@@ -1,0 +1,59 @@
+Gate 1, no program failed: passed 
+Gate 2, reviews that ignore the dependence meet the calculation: passed 
+  tau programs  rate   mc_se exact
+ 0.05     4800 0.112 0.00341 0.110
+ 0.15     4800 0.155 0.00396 0.155
+1200 programs per cell; 16 cells with 6000 
+
+Rule 2. True tau and paper_cor: above .075 in 0 of 168 tests
+ [1] reviews  n        tau      cor      version  test     programs rate     mc_se    lower   
+<0 rows> (or 0-length row.names)
+
+Rule 1. The package's tests: above .075 in 6 of 168 tests
+       reviews n  tau cor   version          test programs   rate   mc_se  lower
+ one per paper 9 0.15 0.9 estimated relation_crps     6000 0.1015 0.00390 0.0937
+ one per paper 9 0.15 0.9 estimated     pair_crps     6000 0.1001 0.00335 0.0934
+ one per paper 9 0.15 0.5 estimated relation_crps     6000 0.0915 0.00372 0.0841
+ one per paper 9 0.15 0.5 estimated     pair_crps     6000 0.0873 0.00305 0.0812
+   allowed for 9 0.15 0.9 estimated     pair_crps     6000 0.0857 0.00299 0.0797
+   allowed for 9 0.15 0.9 estimated relation_crps     6000 0.0828 0.00356 0.0757
+The ten largest rates of the package's tests
+       reviews n  tau cor   version          test programs   rate   mc_se  lower
+ one per paper 9 0.15 0.9 estimated relation_crps     6000 0.1015 0.00390 0.0937
+ one per paper 9 0.15 0.9 estimated     pair_crps     6000 0.1001 0.00335 0.0934
+ one per paper 9 0.15 0.5 estimated relation_crps     6000 0.0915 0.00372 0.0841
+ one per paper 9 0.15 0.5 estimated     pair_crps     6000 0.0873 0.00305 0.0812
+   allowed for 9 0.15 0.9 estimated     pair_crps     6000 0.0857 0.00299 0.0797
+   allowed for 9 0.15 0.9 estimated relation_crps     6000 0.0828 0.00356 0.0757
+ one per paper 9 0.15 0.9 estimated      pair_log     6000 0.0807 0.00307 0.0745
+ one per paper 9 0.15 0.9 estimated  relation_log     6000 0.0790 0.00348 0.0720
+   allowed for 9 0.15 0.5 estimated     pair_crps     6000 0.0765 0.00287 0.0708
+ one per paper 9 0.15 0.5 estimated  relation_log     6000 0.0755 0.00341 0.0687
+The largest rate by number of samples, correlation and tau
+   version  n cor  tau   rate
+ estimated  9 0.5 0.05 0.0617
+      true  9 0.5 0.05 0.0560
+ estimated 18 0.5 0.05 0.0555
+      true 18 0.5 0.05 0.0533
+ estimated 36 0.5 0.05 0.0579
+      true 36 0.5 0.05 0.0556
+ estimated  9 0.9 0.05 0.0725
+      true  9 0.9 0.05 0.0617
+ estimated 18 0.9 0.05 0.0634
+      true 18 0.9 0.05 0.0567
+ estimated 36 0.9 0.05 0.0618
+      true 36 0.9 0.05 0.0588
+ estimated  9 0.5 0.15 0.0915
+      true  9 0.5 0.15 0.0553
+ estimated 18 0.5 0.15 0.0743
+      true 18 0.5 0.15 0.0542
+ estimated 36 0.5 0.15 0.0615
+      true 36 0.5 0.15 0.0550
+ estimated  9 0.9 0.15 0.1015
+      true  9 0.9 0.15 0.0597
+ estimated 18 0.9 0.15 0.0690
+      true 18 0.9 0.15 0.0595
+ estimated 36 0.9 0.15 0.0638
+      true 36 0.9 0.15 0.0600
+
+RECORD: rule 1 met with more than 9 samples (3 papers) 

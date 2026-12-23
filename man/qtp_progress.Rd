@@ -350,6 +350,24 @@ take a supplied \eqn{\tau} and \code{paper_cor} as known. A \code{paper_cor}
 estimated from few papers is noisy (an issue then suggests refits with
 \code{paper_cor = 0} and \code{1}); when the samples of a paper agree, the
 estimate errs towards 1, which is conservative.
+
+\emph{Measured error rates.} In \verb{studies/sim12-few-samples/} (one relation,
+three reviews of a stable effect, one sample per paper, \eqn{\tau} of
+0, .05 and .15), no test at .05 rejected in more than .067 of cases
+with 5 samples, .068 with 10, .058 with 20 and .060 with 40. Tests
+that take the estimated \eqn{\tau} as known, as in versions before
+1.0.0, rejected in up to .148, .108, .080 and .069. In
+\verb{studies/sim13-paper-reviews/} (three samples per paper, \code{paper_cor}
+estimated), the largest rate was .074 with 6 papers and .064 with 12.
+With 3 papers and \eqn{\tau} at three times the SE, the stable-effect
+tests of the CRPS rejected in up to .102; the change test stayed at .061.
+So do not rely on a stable-effect p-value near .05 when the samples come
+from fewer than 6 papers with several samples each.
+
+The tests pay for this with power when all members of the reviews are in
+the data. With 20 samples, they detected a change of the mean from .10 to
+.30 up to .07 less often than tests that take \eqn{\tau} as known (.39
+against .46 in the worst case); with 40 samples, up to .02 less often.
 \item \strong{Hindsight \eqn{\tau}.} With \code{tau = "relation"}, \eqn{\tau} comes
 from all samples, including later ones, so a drifting effect is partly
 absorbed as heterogeneity and coverage looks better than it was. Every
@@ -390,9 +408,28 @@ samples from strictly earlier years, and checkpoints with the same
 dates are never paired.
 \item \strong{The stable null} assumes the stated SEs, normal effects and
 errors, the generating model above, and that members missing from the
-data are independent across reviews. Shared unseen members would
-raise the overlap, so this last assumption makes both the
-stable-effect test and the change test conservative.
+data are independent across reviews.
+
+\emph{Reviews that ignore dependence.} A review that pools several samples
+per paper as if they were independent states an SE that is too small,
+and the tests then reject too often. With three samples per paper whose
+true effects correlate .5, no members in the data and a known
+\eqn{\tau}, the change test at .05 rejects a stable effect in .110 of
+cases when \eqn{\tau} equals the SE of a sample, and in .155 when it is
+three times as large. Prefer estimates and SEs of reviews that allowed
+for the dependence.
+
+\emph{Reviews that share unseen members.} For the change test, and for the
+stable-effect test of a single pair, shared members that are not in the
+data make the test conservative. This is not always so for the test of a
+relation (\verb{$relations}), which adds up several pairs. When the later
+reviews share unseen members with each other but not with the first
+review, it rejected at .05 in up to .070 of cases with 3 reviews, .097
+with 5 and .138 with 8 with \code{pairs = "first"}; in .058, .074 and .077
+with \code{pairs = "successive"}; and in at most .055 with \code{pairs = "all"}
+(\verb{studies/sim12-few-samples/}, \eqn{\tau} known). When each review
+contained the unseen members of the smaller ones, the rates were at most
+.026 with \code{"successive"}.
 
 \emph{Selective publication and growing samples.} When the mean effect over
 conducted studies is stable, but studies that are not significant in

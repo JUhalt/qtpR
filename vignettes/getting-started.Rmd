@@ -255,7 +255,7 @@ The estimate is close to the true .5. Setting `paper_cor = 0` treats the three s
 
 **What the tests assume.** One simulated program is one draw; the error rates of the tests come from repeating it many times. The full list of limitations is in `?qtp_progress`. In short:
 
-- The forecasts take tau and `paper_cor` as known, so with few samples their intervals can be too wide or too narrow. The tests of `qtp_progress()` allow for the uncertainty of an estimated tau, but not for that of `paper_cor`; check a `paper_cor` estimated from few papers with refits at 0 and 1.
+- The forecasts take tau and `paper_cor` as known, so with few samples their intervals can be too wide or too narrow. The tests of `qtp_progress()` allow for the uncertainty of an estimated tau, but not for that of `paper_cor`; check a `paper_cor` estimated from few papers with refits at 0 and 1, and do not rely on p-values near .05 when the samples come from fewer than 6 papers with several samples each.
 - `tau = "relation"` uses all samples, so a drifting effect partly looks like heterogeneity; it treats every forecaster alike. `tau = "prequential"` uses only earlier samples but is noisier.
 - Everything is normal on the analysis scale: enter correlations as Fisher z and ratios as logs, and convert published values the same way.
 - Membership errors contaminate the scores; the issues list candidate unrecorded members, and `holdout = "after_review"` is a stricter check.

@@ -10,7 +10,8 @@
 | CHA-006, CHB-022, CHB-036, CHB-047, CHB-053 | More names of metrics; commas in `primary_studies`; labels in every script; the formula for implied N; the printed level of an interval. |
 | CHA-046, CHB-028, CHB-033 | The 1% note of `scale_bounds` is in the help; reviews and relations are not told apart by their joined names; `trend` and `pet` follow their own minimums. |
 | CHB-010, PRO-007, PRO-017, PRO-018, PRO-020, PRO-021, SCO-056, VWS-017 | Numerical tolerances are relative to the units of the estimates. The variance of a change is computed from the differences of the weights. |
-| PRO-009, PRO-010, PRO-020, SCO-055 | Since version 1.0.0 each null draw of `qtp_progress()` has its own tau, taken from the confidence distribution that the samples give, and the p-value of the change test averages over it. A supplied or borrowed tau, `paper_cor`, the predictive SDs and the reference weights stay fixed. |
+| PRO-009, PRO-010, PRO-020, SCO-055 | Since version 1.0.0 each null draw of `qtp_progress()` has its own tau, taken from the confidence distribution that the samples give, and the p-value of the change test averages over it. A supplied or borrowed tau, `paper_cor`, the predictive SDs and the reference weights stay fixed. The test that PRO-010 proposed was run: `studies/sim12-few-samples` and `studies/sim13-paper-reviews`. |
+| PRO-035 | The help gives the rates at which the test of a relation rejects when later reviews share unseen members (`studies/sim12-few-samples`, part B). |
 | REV-025, REV-041, SCO-022, VWS-025 | An SE equal to the fixed-effect SE up to rounding raises no issue; members count as listed; `qtp_tau()` warns about missing groups; an issue names samples linked by a coinciding ID. |
 
 *Note, 2026-12-21:* since issue 45, a check of `qtp_check()` without support from the literature or from our own simulation gives at most a note. `tools/check-warrants.md` lists the checks that changed. The CHA and CHB rows below describe the severities as they were before that change.
@@ -377,7 +378,7 @@ What was found, the gaps and the proposed tests are in the CSV. The last column 
 | SCO-054 | Analysis scale left to the user; sampling SE treated as known and independent of the estimate | mixed | medium | ?qtp_accuracy and the guide state the assumption. |
 | REV-059 | Unrecorded members are treated as not pooled | mixed | medium | Limitation 4 of ?qtp_progress says which samples the issues do not name. |
 | REV-060 | Status sets scored under each qtp_reviews() holdout | mixed | medium | The help says why three holdouts give the same skill. |
-| PRO-035 | Unseen members independent across reviews in the stable-effect null | derivation | medium | The help no longer calls the assumption conservative for every test. |
+| PRO-035 | Unseen members independent across reviews in the stable-effect null | derivation | medium | The help no longer calls the assumption conservative for every test, and gives the rates of the test for which it is not. |
 | REV-062 | The 'all' line of summary.qtp_review_fit pools theory values with reviews | none | medium | The summary prints a line when its last row mixes reviews and theory values, and the help explains the row. |
 | PRG-052 | Program summary pools stacked theory versions | derivation | medium | The help says what the program row averages and adds up; the messages no longer say that each observation counts once. |
 | REV-064 | qtp_compare() applies no holdout or date rule | derivation | medium | The help says when the comparison is not a test. |
@@ -398,7 +399,7 @@ What was found, the gaps and the proposed tests are in the CSV. The last column 
 
 ## Limits
 
-- This is a first pass. The warrants were checked by two readers each, but the proposed tests have not been run, and the register does not rank them.
+- This is a first pass. The warrants were checked by two readers each, but most of the proposed tests have not been run (`studies/README.md` lists the studies that were), and the register does not rank them.
 - Line numbers refer to the code on 2026-12-11 and will drift.
 - A "convention" is not a fault. It marks a value that the results should be shown not to depend on, for example with `qtp_sensitivity()`.
 - The simulation generators under `studies/` are frozen and were not inventoried; only the package's own simulation helpers were.
