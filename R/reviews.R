@@ -832,7 +832,7 @@ review_flag <- function(x, ids) {
 check_review_metrics <- function(s, rv) {
   if (all(is.na(rv$metric))) return(invisible())
   for (r in intersect(unique(s$relation), rv$relation)) {
-    sm <- unique(stats::na.omit(s$metric[s$relation == r]))
+    sm <- unique(stats::na.omit(s[["metric"]][s$relation == r]))
     rows <- which(rv$relation == r & !is.na(rv$metric))
     if (length(union(sm, rv$metric[rows])) < 2L) next
     if (length(sm) == 1L) rows <- rows[rv$metric[rows] != sm]
@@ -1365,7 +1365,7 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   row_review <- ifelse(multi_row, paste0(d$review_id, ", relation ", d$relation), d$review_id)
 
   # A blank metric is that of the relation's other reviews and samples
-  metric <- fill_metric(c(info$metric, s$metric), c(info$relation, if ("metric" %in% names(s)) s$relation))[seq_len(nrow(info))]
+  metric <- fill_metric(c(info$metric, s[["metric"]]), c(info$relation, if ("metric" %in% names(s)) s$relation))[seq_len(nrow(info))]
   metric[info$corrected %in% TRUE] <- NA
   # build_samples() checks the samples by their own sheet. What it could not
   # see is checked here: the metric of a relation that only the reviews state,
@@ -1373,12 +1373,13 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   # short. The effect rows are checked when the fit has them.
   own <- if ("metric" %in% names(s)) fill_metric(s$metric, s$relation) else rep(NA_character_, nrow(s))
   stated <- fill_metric(c(own, info$metric), c(s$relation, info$relation))[seq_len(nrow(s))]
-  if (!is.null(fit$sheet) || any(grepl("with the metric r lie(s) outside", attr(s, "issues"), fixed = TRUE)))
-    stated[!is.na(own)] <- NA
+  same <- s$estimate == attr(s, "judged")[paste(s$relation, s$sample_id, sep = "\r")]
+  stated[if (is.null(fit$sheet)) which(same) else !is.na(own)] <- NA
   effects <- if (is.null(fit$sheet)) s else fit$sheet
+  if (!is.null(fit$sheet)) stated <- stated[match(effects$relation, s$relation)]
   several <- s$sample_id[duplicated(s$sample_id)]
   named <- function(x) ifelse(x$sample_id %in% several, paste0(x$sample_id, " (", x$relation, ")"), x$sample_id)
-  issues <- c(outside_r_issue(effects$estimate, stated[match(effects$relation, s$relation)], named(effects),
+  issues <- c(outside_r_issue(effects$estimate, stated, named(effects),
                               "sample estimate(s)", if (!is.null(fit$sheet)) "row"),
               if (!any(s$year >= 1000)) odd_year_issue(s$year, named(s), "sample year", NULL, info$year),
               outside_r_issue(info$estimate, metric, name, "published estimate(s)", NULL),

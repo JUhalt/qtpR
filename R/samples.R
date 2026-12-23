@@ -102,7 +102,9 @@ sample_table_columns <- c("relation", "sample_id", "paper_id", "year", "estimate
 # Builds the qtp_samples table without warning. `columns` is a named
 # character vector of resolved column names (names as in sample_defaults;
 # absent entries take their defaults). Issues are returned in
-# attr(, "issues") for the caller to report.
+# attr(, "issues") for the caller to report. attr(, "judged") holds the
+# estimates of the samples whose metric is r, named by relation and sample:
+# qtp_reviews() does not judge them again unless they were changed.
 build_samples <- function(data, columns = sample_defaults, moderators = NULL, effect_cor = 0.8) {
   if (!is.data.frame(data) || !nrow(data) || anyDuplicated(names(data)))
     stop("Supply a nonempty data frame of samples with unique column names", call. = FALSE)
@@ -240,12 +242,14 @@ build_samples <- function(data, columns = sample_defaults, moderators = NULL, ef
                                "; rows ", gsub(";", ", ", out$sheet_rows[differs], fixed = TRUE),
                                ")"))),
     blank_paper_issue(out$relation, out$sample_id, paper[first]))
+  judged <- if (!is.null(metric)) metric_kind(fill_metric(out$metric, out$relation)) %in% "r" else logical(nrow(out))
+  judged <- stats::setNames(out$estimate, paste(out$relation, out$sample_id, sep = "\r"))[judged]
   o <- order(out$relation, out$year, out$sample_id, method = "radix")
   out <- out[o, , drop = FALSE]
   rownames(out) <- NULL
   structure(out, class = c("qtp_samples", "data.frame"), effect_cor = effect_cor,
             composites = sum(composite), has_pooled_in = has_pooled_in,
-            issues = as.character(issues))
+            issues = as.character(issues), judged = judged)
 }
 
 # The issue for samples with a blank paper cell (NA in `paper_id`) whose

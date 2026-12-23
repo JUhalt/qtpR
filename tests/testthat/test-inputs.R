@@ -236,6 +236,34 @@ test_that("samples and reviews raise the same issues", {
   table$metric <- "r"
   issues <- suppressWarnings(qtp_reviews(table, transform(x$reviews, metric = NULL)))$issues
   expect_identical(has("1 sample estimate(s) with the metric r"), 1L)
+  # ... also when the table already has the issue for another value
+  table <- suppressWarnings(qtp_samples(x$samples))
+  table$estimate[1] <- 31
+  issues <- suppressWarnings(qtp_reviews(table, transform(x$reviews, metric = NULL)))$issues
+  expect_identical(has(paste0("'", table$sample_id[1], ": 31'")), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12'")), 1L)
+  # ... and when the table lists only some of its values, or a composite holds one
+  many <- data.frame(sample_id = paste0("s", 1:10), relation = "x", year = 2001, se = .05, metric = "r",
+                     estimate = c(31, 25, 18, 22, 40, 35, 28, 30, .3, .2))
+  one <- data.frame(review_id = "R", relation = "x", year = 2000, estimate = .3, se = .02)
+  of <- function(sheet) suppressWarnings(qtp_reviews(qtp_samples(sheet), one, membership = FALSE))$issues
+  issues <- of(many)
+  expect_identical(has("lie(s) outside [-1, 1]"), 1L)
+  many$sample_id[9] <- "s1"
+  issues <- of(many)
+  expect_identical(has("lie(s) outside [-1, 1]"), 1L)
+  # A metric that is corrected to r in the table is judged then
+  table <- suppressWarnings(qtp_samples(data.frame(sample_id = paste0("s", 1:3), relation = "x", year = 2001,
+                                                   estimate = c(1.8, .3, .2), se = .05, metric = "d")))
+  table$metric <- "r"
+  issues <- suppressWarnings(qtp_reviews(table, one, membership = FALSE))$issues
+  expect_identical(has("'s1: 1.8'"), 1L)
+  # A column whose name starts with metric is not the metric
+  kept <- transform(no_metric, metric_original = "d")
+  kept$estimate[3] <- .1
+  expect_no_error(suppressWarnings(qtp_reviews(kept, transform(x$reviews, metric = "fisher_z"), moderators = "metric_original")))
+  expect_no_error(suppressWarnings(qtp_reviews(suppressWarnings(qtp_samples(kept, moderators = "metric_original")),
+                                               transform(x$reviews, metric = "fisher_z"))))
   # Every sample year without its century
   early <- transform(x$samples, year = rep_len(1:20, nrow(x$samples)))
   x$reviews$cutoff_year <- x$reviews$year
