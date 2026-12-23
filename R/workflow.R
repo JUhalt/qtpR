@@ -23,7 +23,8 @@
 #'   [qtp_samples()] and [qtp_reviews()]. Required columns: `sample_id`,
 #'   `relation`, `year`, `estimate`, `se` (the `estimate` and `se` cells may
 #'   be blank). `se` must be positive where present. Optional columns:
-#'   `paper_id`, `pooled_in`, `metric`, `notes` and any moderators.
+#'   `paper_id`, `pooled_in`, `metric`, `se_metric`, `notes` and any
+#'   moderators.
 #' * `"reviews"`: one row per review and relation. Required columns:
 #'   `review_id`, `relation`, `year`. Optional columns: `cutoff_year`,
 #'   `estimate`, `se`, `tau`, `k`, `model`, `kind`, `corrected`, `metric`
@@ -427,6 +428,11 @@ check_membership_sheet <- function(d) {
 #'   review and pooled sample. `review_id` and either `sample_id` or
 #'   `paper_id` (every sample of that paper), `relation` (blank: every
 #'   relation of the review) and `notes`.
+#'
+#' Further columns are kept. For the effects and samples sheets, [qtp_check()]
+#' reads `effect_type`, `delta_effect_type` (effects only), the CI bounds
+#' `ci_lower` and `ci_upper`, and a sample size `n`, `N` or `N_effective` when
+#' the sheet has them.
 #'
 #' A filled-in, hypothetical example of the samples and reviews sheets is
 #' bundled as `checkpoint-example-samples.csv` and

@@ -36,6 +36,14 @@ Bayes factor). \code{skill_log_se} and \code{skill_crps_se} are the standard
 errors named above, and \code{anchor_type} lists the kinds of commitment in
 the group.
 }
+\details{
+If several theory versions are stacked in one fit, the program row pools
+the rows of all versions. Means are averages over these rows, so a version
+with more scored rows weighs more. The counts and the totals (\code{accuracy_n},
+\code{skill_n}, \code{signed_total}, \code{bayes_total}) add over the versions. Use
+\code{by = "theory_version"} for one row per version, or \code{\link[=qtp_versions]{qtp_versions()}} to
+compare versions on the same observations.
+}
 \examples{
 set.seed(1)
 fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")

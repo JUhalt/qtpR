@@ -58,9 +58,14 @@
 #' Means and paired differences have standard errors clustered by
 #' `cluster`; the test of a paired difference uses a *t* distribution with
 #' \eqn{G - 1} degrees of freedom for \eqn{G} clusters. Like those of
-#' [qtp_aggregate()], the standard errors are conditional on the
-#' commitments: exact for fixed theory values, conditional for estimated
-#' benchmarks, and unreliable with few clusters.
+#' [qtp_aggregate()], the standard errors hold for the scored commitments
+#' only and are unreliable with few clusters. Clustered by source, they also
+#' assume that different sources share no primary studies. When meta-analytic
+#' rows reused 50% or 80% of the earlier samples, a 5% test clustered by
+#' source rejected in 19% and 38% of simulated programs without a difference.
+#' Clustered by relation, with 4 to 16 relations, it rejected in about 5%
+#' (`studies/sim2-validation`, study 2c, in the package's repository). For
+#' such rows use `cluster = "relation"`.
 #'
 #' A revision that changes only a unique (partial) effect, such as the
 #' effect of one predictor controlling for the others, can be scored only

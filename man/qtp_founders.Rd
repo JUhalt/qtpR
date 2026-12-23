@@ -45,7 +45,11 @@ supplied data becomes its commitment. When several sources report the
 earliest year, \code{ties = "pool"} combines them by inverse-variance
 weighting (all of them become founding sources), while \code{ties = "drop"}
 leaves the relation without a commitment. Several estimates from one
-source are always pooled. The earliest estimate in the data is not
+source are always pooled. The pool treats its estimates as independent.
+Several estimates from the same participants make \code{delta_se} and
+\code{anchor_tau_share} too small, so enter one combined estimate instead (see
+\code{\link[=qtp_samples]{qtp_samples()}}). An exact copy of a row counts once. The earliest
+estimate in the data is not
 necessarily the earliest in the literature, and it is an empirical
 benchmark rather than a theoretical prediction.
 

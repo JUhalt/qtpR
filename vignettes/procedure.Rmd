@@ -45,8 +45,8 @@ The running example is real: eight meta-analyses of the link between intention a
 Write down a number before the data arrive, then see how close later data come. A program progresses when its later commitments forecast new evidence better than its earlier ones did. Three rules keep this fair:
 
 1. **Score only data the commitment could not have used.** A review cannot be tested on the samples it pooled.
-2. **Compare with an honest rival.** The rival is a running meta-analysis of every sample published before each new sample. A commitment that cannot beat simply pooling the evidence added nothing to it.
-3. **Allow for precision.** A review that pools more samples is expected to forecast slightly better even if nobody learned anything new. Only a gain beyond that counts.
+2. **Compare with an honest rival.** The rival is a running meta-analysis of every sample published before each new sample. A commitment that does not beat it forecast no better than simply pooling the evidence. It may still hold information that the pool lacks; these scores do not test that.
+3. **Allow for precision.** A review that pools more samples is expected to forecast slightly better even if nobody learned anything new. Only a gain beyond that counts. A field whose first value was right therefore shows no progress in this sense, even when its later values are much more precise.
 
 | Step | Question | qtpR |
 |---|---|---|
@@ -87,17 +87,20 @@ The type of commitment decides what a good score means:
 
 | Commitment | Example | A good score supports the claim that |
 |---|---|---|
-| Theory-derived value | a model implies r = .30 | the theory specified the magnitude |
+| Theory-derived value | a model implies r = .30 | the magnitude the theory specified holds in later samples |
+| Prospective empirical value | an estimate from other data, fixed before the evaluation data | the estimate generalized to later samples |
 | Historical benchmark | the first meta-analysis of the relation | the early estimate generalized to later samples |
 | Review checkpoint | each meta-analysis, at its date | the evidence summarized at that date anticipated later samples |
 | Dated revision | a value revised in a later publication | the revision improved on its predecessor |
+
+The score cannot show where a number came from. That a theory implies it, or that it was fixed before the later results were known, is what you record in `anchor_type`, with the source. With `unspecified`, a good score says only that the number forecast later samples. A theory value supports the theory only as far as it was a risky claim: a wide stated uncertainty, or a value that any rival would give, makes a good score cheap. Each claim is about the commitments that were scored, not about others of their kind.
 
 **Example.** Relation: the correlation between a measure of intention (behavioral intention or expectation) and later behavior, analyzed on the Fisher z scale. Question: did successive meta-analyses forecast later primary samples better than earlier ones did, and better than pooling every earlier sample? The commitments are review checkpoints, so the claim is about knowledge progress.
 
 ::: {.concern}
 **Concern 2. The premise is not justified. Why should the accuracy of dated quantitative commitments measure progress, and why not the strength of evidence against an effect of zero?**
 
-**Answer.** Lakatos called a program progressive when its predictions of new facts are later borne out, and Meehl argued that a theory earns credit only for risky predictions: numbers that would be embarrassing if wrong. Scoring a dated number on data it could not have used measures exactly that. Evidence against zero does not. Witte (2025) himself counts rising TQ as only one of five criteria, next to how close predicted effects come to observed ones. On its own, it grows for almost any commitment of the right sign, grows with the number of studies published, and gives more credit to an observation that overshoots the commitment than to one that hits it (below). In the simulation study in `studies/sim1-trajectory-labels` (256,000 simulated programs), a rule based on cumulative evidence against zero labeled 61% of programs whose predictions worsened "consistently progressive", while a rule based on prediction error in fresh samples recognized 82% of them.
+**Answer.** Lakatos called a program progressive when its predictions of new facts are later borne out, and Meehl argued that a theory earns credit only for risky predictions: numbers that would be embarrassing if wrong. Scoring a dated number on data it could not have used measures one part of that: whether the number held. It does not judge whether the predicted fact was new, and the comparison with the running meta-analysis shows only in part whether the prediction was risky. Evidence against zero does not. Witte (2025) himself counts rising TQ as only one of five criteria, next to how close predicted effects come to observed ones. On its own, it grows for almost any commitment of the right sign, grows with the number of studies published, and gives more credit to an observation that overshoots the commitment than to one that hits it (below). In the simulation study in `studies/sim1-trajectory-labels` (256,000 simulated programs), a rule based on cumulative evidence against zero labeled 61% of programs whose predictions worsened "consistently progressive", while a rule based on prediction error in fresh samples recognized 82% of them.
 :::
 
 A commitment of .30 meets one observation of .30 and one of .60:
@@ -302,7 +305,7 @@ th <- qtp_check_thresholds()
 
 How to read the example:
 
-- **Calibration (`pit_commitment`: `r verdict("pit_commitment")`).** With one sample per paper, the median Anderson–Darling p-value is `r num(p_pit)`. The check compares twice this value with `r num(th$pit_warning, 2)`. The finding is at most a note, because the error of an estimated tau can cause it as well. Later samples fall below the reviews' forecasts more often than chance allows (mean z `r num(z_pit, 2)`), and for `r nw(nrow(narrow))` reviews the central 50% interval holds only `r num(min(narrow$cov50), 2)`–`r num(max(narrow$cov50), 2)` of the later samples, where half should fall. The running meta-analysis fits worse still (median p `r pv(p_ref)`), so part of the problem is the model both forecasters share: normal errors with one tau. Whatever the cause, it is not a data error, so no rows are dropped. Report it; lead with skill, a difference between two forecasters scored under the same model, which the shared misfit affects less; and check in Step 7 that the conclusions survive another tau. With `B = 100` the p-value is itself noisy.
+- **Calibration (`pit_commitment`: `r verdict("pit_commitment")`).** With one sample per paper, the median Anderson–Darling p-value is `r num(p_pit)`. The check compares twice this value with `r num(th$pit_warning, 2)`. The finding is at most a note, because the error of an estimated tau can cause it as well. Later samples fall below the reviews' forecasts more often than chance allows (mean z `r num(z_pit, 2)`), and for `r nw(nrow(narrow))` reviews the central 50% interval holds only `r num(min(narrow$cov50), 2)`–`r num(max(narrow$cov50), 2)` of the later samples, where half should fall. The running meta-analysis fits worse still (median p `r pv(p_ref)`), so part of the problem is the model both forecasters share: normal errors with one tau. Whatever the cause, it is not a data error, so no rows are dropped. Report it; and lead with skill, a difference between two forecasters scored under the same model. A wrong tau changes it less than it changes coverage. It can still change the sign of a skill of a few thousandths when the two forecasts state different uncertainties, and it can change the p-values of Step 6. So refit with other values of tau (Step 7). With `B = 100` the p-value is itself noisy.
 - **Dependence (`icc_z`: `r verdict("icc_z")`).** The scored pairs are far from independent: most samples are scored for several reviews, and some papers have several samples. The design effect is `r num(dep$deff, 1)` for z, so the `r dep$n` pairs carry the information of about `r round(dep$n_eff)` independent rows. The F test counts each sample once and asks whether samples of one paper are alike; here `r p_icc_text`. Mean z and coverage over all rows are optimistic; the cluster-robust SEs in `chk$dependence`, and the tests of Step 6, which simulate paper effects, allow for this.
 - **Comparability (`trend`: `r verdict("trend")`).** The sample estimates fall by `r num(-tr$trend_per_decade)` (z) per decade (p `r pv(tr$trend_p)`), and both forecasters assume a stable target. This is the first sign of the rival explanations of Step 7. The small-study check (`pet`: `r verdict("pet")`) finds no relation between estimates and their SEs (p `r pv(tr$pet_p)`). The effect-type check gives a NOTE because the data have no `effect_type` column: every value here is an observed (uncorrected) correlation, and the reviews' artifact-corrected values were not used.
 
@@ -349,7 +352,7 @@ For each pair of successive reviews, `qtp_progress()` takes the samples that nei
 
 1. **Did the later review forecast these samples better, taking both published values as given?** This is about these two numbers and these samples only.
 2. **How much better should it be from its greater precision alone?** A review that pools more samples is expected to win slightly even if nothing was learned.
-3. **Is the gain larger than precision explains?** This is the test of learning, the stable-effect test. It simulates the whole program many times in a world where the effect never changed: every sample is drawn again, every review is pooled again from its simulated members (so the samples that reviews share stay shared), and the running meta-analysis is recomputed. The p-value says how often a gain as far from the expected one arises in that world.
+3. **Is the gain larger than precision explains?** This is the stable-effect test. A small p-value with a gain above the expected one is what progress looks like. With a gain below it, the later review did worse. A drifting effect or selective publication can also give a small p-value. The test simulates the whole program many times in a world where the effect never changed: every sample is drawn again, every review is pooled again from its simulated members (so the samples that reviews share stay shared), and the running meta-analysis is recomputed. The p-value says how often a gain as far from the expected one arises in that world.
 4. **Did the pooled estimate itself move?** This compares the two estimates and allows for the samples they share.
 
 ```{r progress}
@@ -383,8 +386,8 @@ plot(progress)
 **Answer.** At three levels, with code in the source repository (<https://github.com/JUhalt/qtpR>):
 
 - **Arithmetic.** The scores are standard proper scoring rules, and the unit tests check them against closed forms and numerical integration. The legacy evidence-against-zero scores reproduce the original analysis scripts to 1e-10.
-- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` in the source repository (not installed with the package) runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect.
-- **The premise.** `studies/sim1-trajectory-labels` simulated 256,000 programs in 256 conditions and showed that cumulative evidence against zero cannot tell improving from worsening programs, while prediction error in fresh samples can (Step 1). `studies/sim2-validation` (Studies 2a–2c, with a dated protocol amendment) asks which mechanisms make evidence against zero "mature" while accuracy stays constant, which rules recover generatively defined classes of programs, and what the error rates of revision tests are when checkpoints share samples. Its README gives the status of the confirmatory run.
+- **The tests of progress.** Seeded simulations of whole review programs in the test suite check that, under a stable effect, the stable-effect and change tests do not reject much more often than their nominal 5% and the gains match their precision-only expectation; that the tests reject under drift; that estimating the within-paper correlation keeps their error rates when papers report several samples; and that a change in the mix of methods shows up only in the new-method samples. `tools/review-simulation.R` in the source repository (not installed with the package) runs a larger version (3,600 programs). Section 8 of `vignette("getting-started", package = "qtpR")` shows one simulated program with a stable and with a drifting effect. In `studies/sim2-validation` the stable-effect test rejected in 4.8% of pairs of reviews of a stable effect, at a nominal 5%. These sheets were complete, free of errors and rich in samples; `?qtp_progress`, limitations 1 and 10, gives the limits.
+- **The premise.** `studies/sim1-trajectory-labels` simulated 256,000 programs in 256 conditions. A rule on cumulative evidence against zero called 69% of the steadily improving and 61% of the worsening programs "consistently progressive", so it cannot tell them apart. A rule on prediction error in fresh samples recognized 82% of the worsening and 54% of the steadily improving programs. `studies/sim2-validation` followed, with a protocol fixed before the run. With constant accuracy, evidence against zero per test was still lower late than early in 82 to 99% of programs. The rule on cumulative evidence against zero recovered four designed classes of programs at chance level (balanced accuracy .239, chance .25). A rule on the accuracy scores reached .533, and .849 when it also used the recorded origins and dates of the commitments. That rule was built from the quantity that defines the classes, so this does not show that a label would be right for a real program. qtpR therefore gives no label.
 :::
 
 ## Step 7. Rule out rival explanations
@@ -459,6 +462,8 @@ settings <- list(
   "default" = fit,
   "score after the review only" = refit(holdout = "after_review"),
   "prequential tau" = refit(tau = "prequential"),
+  "tau at the low end of its 95% CI" = refit(tau = chk$tau$tau_lo),
+  "tau at the high end of its 95% CI" = refit(tau = chk$tau$tau_hi),
   "paper_cor = 0" = refit(paper_cor = 0),
   "paper_cor = 1" = refit(paper_cor = 1),
   "recomputed commitments" = refit(commitment = "recomputed"),
@@ -487,6 +492,8 @@ fb <- settings[["broad samples only"]]
 broad_years <- range(fb$rows$year[fb$rows$included])
 broad_reviews <- unique(fb$rows$review_id[fb$rows$included])
 ```
+
+The row with prequential tau shows whether a result rests on evidence that came later. It does not check calibration: in our simulations with `qtp()` its intervals were often too narrow (see `?qtp`). The two rows after it show whether a result depends on the size of tau. `qtp_check()` adds other estimators of tau and the influence of single samples, papers and reviews. When a published value was derived and not printed, also refit with the other plausible value. In our simulations, published values off by half of their SE raised the rejection rate from .05 to .126 for the change test and to .087 for the stable-effect test (`?qtp_progress`, limitation 10). Errors in the SEs were not tested.
 
 Under every choice of holdout, tau, within-paper correlation and cutoff year, the answer stays the same: mean skill lies between `r sgn(min(others$skill))` and `r sgn(max(others$skill))`, and `r if (learned) "at least one setting shows successive reviews gaining beyond precision (see the table)" else "no setting shows successive reviews gaining beyond precision"`.`r if (length(worse)) paste0(" A p-value below .05 beside a negative gain (", paste(worse, collapse = "; "), ") means that later reviews did worse than their precision predicts, not better.")` Two rows ask a different question and give a different answer. Both belong in the report, with their reason:
 
@@ -552,10 +559,10 @@ A reader should be able to repeat the analysis and to see which claim it support
 | | Report | From |
 |---|---|---|
 | 1 | The question, and the claim the commitment type supports (knowledge progress, theory progress or a historical benchmark) | Step 1 |
-| 2 | Each commitment: value and scale, stated uncertainty, publication year, cutoff and how it was dated, source and page | reviews sheet (Step 2) |
-| 3 | The samples: definition of a sample, numbers of samples and papers, years, coding procedure and agreement, moderators | samples sheet, `print(fit)` |
-| 4 | Membership: where it came from (per-study table or reference list), coverage per review, the issues raised and how each was resolved | `qtp_diagnostics(fit)`, `fit$issues` |
-| 5 | The scoring settings: holdout, reference, tau (method and value), within-paper correlation | `print(fit)`, `fit$tau_gen`, `fit$paper_cor_used` |
+| 2 | Each commitment: value and scale, stated uncertainty, publication year, cutoff and how it was dated, source and page; how the commitments were found, and any known one that was left out, with the reason | reviews sheet (Step 2) |
+| 3 | Data: definition of a sample, how the studies were found and selected, numbers of samples and papers, years, who coded them and with what agreement, moderators | samples sheet, `print(fit)` |
+| 4 | Issues and membership: the issues raised and how each was resolved; where the membership came from (per-study table or reference list), and coverage per review | `qtp_diagnostics(fit)`, `fit$issues` |
+| 5 | The scoring settings: holdout, reference, tau (method and value), within-paper correlation; which settings, relations and commitments were chosen before the scores were seen | `print(fit)`, `fit$tau_gen`, `fit$paper_cor_used` |
 | 6 | The assumption checks: the verdict per assumption, and what was done about each FAIL, WARN and note past an untested cut-off | `qtp_check()` |
 | 7 | Accuracy and skill per commitment, with the expected skill and conditional SEs | `summary(fit)` |
 | 8 | Progress: the four answers per pair, the pooled test, the number of draws, the seed and the Monte Carlo SEs | `qtp_progress()` |

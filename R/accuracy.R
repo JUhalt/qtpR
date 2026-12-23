@@ -8,6 +8,13 @@
 #' deviation of true effects. Ignoring \eqn{\tau} makes almost any commitment
 #' look miscalibrated in heterogeneous literatures.
 #'
+#' The SE and \eqn{\tau} are taken as known, and the intervals use normal, not
+#' *t*, quantiles. The SE is also taken as unrelated to the estimate. For a raw
+#' correlation this does not hold: the SE is computed from the correlation, so
+#' a sample that overestimates it gets too small an SE and too much weight in
+#' the reference. With samples below about 100, use Fisher z
+#' ([qtp_fisher_z()]), whose SE depends on the sample size only.
+#'
 #' The continuous ranked probability score (CRPS) is in effect-size units,
 #' lower is better, and reduces to the absolute error when the predictive
 #' spread is zero. The log score is the log predictive density, higher is

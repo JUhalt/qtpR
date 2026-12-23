@@ -47,6 +47,15 @@ win slightly even when nothing changed. Standard errors are clustered by
 paper and conditional on the checkpoints' values; with fewer than 10
 papers they are unreliable.
 
+With either \code{weight}, the program line takes all relations together, and
+reviews together with theory values. With a theory row it therefore does
+not describe the reviews alone; \code{qtp_aggregate(fit, "kind")} gives the two
+separately. The same holds for the program rows of \code{\link[=qtp_aggregate]{qtp_aggregate()}} and
+\code{\link[=qtp_sensitivity]{qtp_sensitivity()}} and for \code{\link[=qtp_report]{qtp_report()}}. The absolute error, the CRPS
+and its skill have the units of the estimates. When relations are on
+different scales, their means over relations depend on the units chosen, so
+read one line per relation (\code{qtp_aggregate(fit, "relation")}).
+
 The printed summary ends with a part "In plain words" that puts the
 program line into sentences, as in \code{\link[=summary.qtp_fit]{summary.qtp_fit()}}.
 }

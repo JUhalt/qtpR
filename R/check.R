@@ -201,7 +201,10 @@
 #' of one row per source, and twice the median p is compared with
 #' `pit_warning`. Twice the median of several valid p-values is a valid
 #' p-value, however the draws depend on each other; the median itself is
-#' not (Meinshausen, Meier & Buhlmann 2009).
+#' not (Meinshausen, Meier & Buhlmann 2009). The message gives, as deciles,
+#' the number of PIT values in each of ten bins of width .1 (column `deciles`
+#' of `x$calibration`). When the forecasts are calibrated, about a tenth of
+#' the rows is expected in each.
 #'
 #' Rows scored against the same forecast share its error, so their z are
 #' dependent even across sources: a commitment group (relation, or review x

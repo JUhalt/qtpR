@@ -20,7 +20,7 @@
 
 The rule for this project: no default, threshold or method choice counts as settled unless it is documented in the literature or tested by our own simulation. This register lists every such choice in the package code and says what each one currently rests on.
 
-**How it was built.** Eight readers went through `R/` and listed each default argument, numeric threshold, fixed rule and design choice (414 in all). For each, a researcher looked for a warrant and proposed a test where one was missing. Two independent checkers then tried to refute every warrant. A completeness pass found 30 more choices, mostly design choices that are not a single line of code; these are listed at the end and have not been researched yet.
+**How it was built.** Eight readers went through `R/` and listed each default argument, numeric threshold, fixed rule and design choice (414 in all). For each, a researcher looked for a warrant and proposed a test where one was missing. Two independent checkers then tried to refute every warrant. A completeness pass found 30 more choices, mostly design choices that are not a single line of code; these were researched on 2026-12-23, one researcher and one checker each, and are listed at the end.
 
 **The full register** is [`decision-register.csv`](decision-register.csv): one row per choice, with its location, value, what it controls, the warrant, whether the source supports the exact value, the checkers' notes, the gap and a proposed test. This page is a summary.
 
@@ -39,21 +39,22 @@ A warrant for the method is not always a warrant for the number. The CSV column 
 
 | Area | literature | own_simulation | derivation | convention | mixed | none | Total |
 |---|---|---|---|---|---|---|---|
-| **SCO** Scoring (HQ/TQ, CRPS and log score, tau, conversions) | 11 | 2 | 15 | 11 | 6 | 6 | 51 |
-| **PRG** Program fit: `qtp()` and its summaries | 10 | 1 | 6 | 20 | 5 | 7 | 49 |
+| **SCO** Scoring (HQ/TQ, CRPS and log score, tau, conversions) | 11 | 2 | 15 | 11 | 12 | 6 | 57 |
+| **PRG** Program fit: `qtp()` and its summaries | 10 | 1 | 8 | 21 | 7 | 7 | 54 |
 | **CHA** Assumption checks, first half of `qtp_check()` | 16 | 1 | 28 | 25 | 4 | 19 | 93 |
-| **CHB** Assumption checks, second half, and their printing | 18 | 1 | 17 | 13 | 1 | 7 | 57 |
-| **REV** Reviews as checkpoints: `qtp_reviews()` | 15 | 7 | 14 | 10 | 6 | 6 | 58 |
-| **PRO** Progress tests: `qtp_progress()` | 5 | 11 | 7 | 8 | 2 | 1 | 34 |
-| **VWS** Theory versions, samples and workflow helpers | 3 | 4 | 10 | 11 | 5 | 3 | 36 |
+| **CHB** Assumption checks, second half, and their printing | 18 | 1 | 17 | 14 | 1 | 7 | 58 |
+| **REV** Reviews as checkpoints: `qtp_reviews()` | 15 | 7 | 16 | 10 | 11 | 7 | 66 |
+| **PRO** Progress tests: `qtp_progress()` | 5 | 11 | 8 | 8 | 2 | 1 | 35 |
+| **VWS** Theory versions, samples and workflow helpers | 3 | 4 | 10 | 12 | 6 | 3 | 38 |
 | **SIM** Simulation helpers | 5 | 3 | 9 | 5 | 4 | 10 | 36 |
-| **All** | 83 | 30 | 106 | 103 | 33 | 59 | 414 |
+| **DES** Design of the procedure | 0 | 0 | 0 | 0 | 7 | 0 | 7 |
+| **All** | 83 | 30 | 111 | 106 | 54 | 60 | 444 |
 
-**Check outcomes.** Both checkers upheld 288 warrants as written. 122 were corrected: at least one checker found the warrant overstated or misclassified, and the register carries the corrected version. 4 are disputed: a checker judged the warrant wrong, so treat those as having none until they are resolved.
+**Check outcomes.** Of all 444 warrants, 290 were upheld as written. 150 were corrected: at least one checker found the warrant overstated or misclassified, and the register carries the corrected version. 4 are disputed: a checker judged the warrant wrong, so treat those as having none until they are resolved.
 
 **Scratch checks.** 13 warrants cite a quick derivation or simulation that a researcher or checker ran while building the register (column `scratch_check`). Those scripts are kept with the working files, not in this repository. Treat such a warrant as provisional until the check is rerun as a script under `studies/` or `tools/`.
 
-**Priority** (how much the choice can change results or verdicts): 86 high, 166 medium, 162 low.
+**Priority** (how much the choice can change results or verdicts): 93 high, 181 medium, 170 low.
 
 ## Disputed warrants
 
@@ -357,40 +358,42 @@ A warrant for the method is not always a warrant for the number. The CSV column 
 | SIM-032 | Heterogeneity of qtp_simulate | tau = 0 (homogeneous by default); study effects N(truth, tau) | medium |
 | SIM-033 | Commitment equals the first-year truth | delta column = delta = true effect in years[1] | medium |
 
-## Choices found by the completeness pass (not yet researched)
+## Choices found by the completeness pass (researched 2026-12-23)
 
-| ID | Choice | Where |
-|---|---|---|
-| DES-001 | No program-level trajectory classification (progressive / maturing / stagnant / degenerative) | README.md:578 (Status: 'reports scores and diagnostics, not verdicts'); R/program.R:806-809 (qtp_trajectory docs); no classifier anywhere in… |
-| DES-002 | Operational definition of progress | vignettes/procedure.Rmd:45-51; vignettes/getting-started.Rmd:106; vignettes/procedure.Rmd:498; implemented by R/progress.R (answers 2-3, p_s… |
-| SCO-052 | Witte's similarity index (criterion a) and future-event criterion (e) replaced by proper scoring rules | R/qtp.R:76-80 (?qtp_hq, Correspondence with Witte); README.md:95-115 |
-| SCO-053 | Commitments are point values with a normal uncertainty; symmetric loss | R/accuracy.R:51-55 (N(delta, sd)); R/program.R:211-212 (a numeric delta column is required); R/qtp.R:117; README.md:170 |
-| SCO-055 | Predictive distributions are normal with plug-in tau (no t distribution, no tau-uncertainty inflation) | R/accuracy.R:51-58 (sd, z, pit, coverage via qnorm). Used for commitments (R/program.R:521, R/reviews.R:483), for references (R/program.R:52… |
-| SCO-054 | Analysis scale left to the user; sampling SE treated as known and independent of the estimate | R/qtp.R:117 and R/accuracy.R:51-55 (no transformation); man/qtp_progress.Rd:280-283 (limitation 3); vignettes/procedure.Rmd:125; R/reviews.R… |
-| PRG-050 | qtp(): rows conditionally independent given the forecasts; no within-source or overlap term | R/program.R:515-532 (qtp scoring); R/accuracy.R:102-117 (reference_forecast); compare R/reviews.R:957-964 (paper_cor exists only in qtp_revi… |
-| SCO-057 | Reference forecaster gives all earlier evidence equal standing; one rival only | R/accuracy.R:109-113 (qtp reference); R/reviews.R:1107-1111 (pool_weights); README.md:366; man/qtp_progress.Rd:320-324 ('planned') |
-| REV-059 | Unrecorded members are treated as not pooled | R/reviews.R:407-409 ('listed' comes only from the membership table and pooled_in); R/reviews.R:930-936 (sample_status); man/qtp_progress.Rd:… |
-| PRG-051 | qtp(): a row is dated by its publication year; there is no search cutoff | R/program.R:99-100 (whole years), 251-252 (before_anchor, later); R/accuracy.R:109 (earlier years only); README.md:185-190 |
-| REV-060 | Status sets scored under each qtp_reviews() holdout | R/reviews.R:939-945 (holdout_statuses) |
-| PRO-035 | Unseen members independent across reviews in the stable-effect null | R/reviews.R:459-461 (resid_var); R/progress.R:779-787 (progress_draw_theta); man/qtp_progress.Rd:307-311 |
-| REV-061 | Review fits compute no evidence-against-zero scores | R/reviews.R:523 (evidence = 'none'); R/check.R:741 |
-| REV-062 | The 'all' line of summary.qtp_review_fit pools theory values with reviews | R/review-methods.R:64 (program line = qtp_aggregate(object)); R/program.R:718 |
-| PRG-052 | Program summary pools stacked theory versions | R/program.R:714-744 (qtp_aggregate by = 'program'), 1051-1056 (summary.qtp_fit); compare evidence_rows at R/program.R:308-311 |
-| REV-064 | qtp_compare() applies no holdout or date rule | R/checkpoints.R:142-162 (qtp_compare); docs at R/checkpoints.R:108-109 |
-| DES-003 | Commitment type determines the claim a score supports | vignettes/procedure.Rmd:79-104 (Step 1 table), :41; README.md:168-181, 448 |
-| DES-004 | Relation is the unit of forecasting; no borrowing across relations | R/accuracy.R:107 (split by group); R/program.R:525; R/reviews.R:390-395; man/qtp_progress.Rd:290-293 (scope mismatch) |
-| DES-007 | Recommended set of sensitivity analyses | vignettes/procedure.Rmd:386-490 (Step 7; settings list at :454); R/review-methods.R:402-439 (qtp_sensitivity varies only holdout x commitmen… |
-| DES-005 | Calibration failures of commitments are findings, not data errors | vignettes/procedure.Rmd:252 (verdict table); README.md:493-499 |
-| PRG-053 | 'earliest' pooling neither deduplicates nor models within-source dependence | R/program.R:192-206 (qtp_founders, 'earliest') |
-| SCO-056 | Numerical solution of PM, REML and the back-solved tau* | R/tau-methods.R:12-18 (tau_q_solve), 28-37 (tau_reml); R/reviews.R:1006-1013 (backsolve_tau) |
-| REV-063 | Reviews and samples of a relation must share one metric | R/reviews.R:375, 778-791 (check_review_metrics) |
-| REV-066 | moderators = NULL means different things for the two kinds of samples input | R/reviews.R:607-609 (qtp_samples input) vs R/reviews.R:642 and R/samples.R:77 |
-| DES-006 | Reporting checklist | vignettes/procedure.Rmd:541-560 (Step 9) |
-| VWS-038 | Fields offered by the data-entry templates | R/workflow.R:259-288; inst/extdata/qtp-template.csv, qtp-samples-template.csv, qtp-reviews-template.csv, qtp-membership-template.csv |
-| REV-065 | Row order of review fits | R/reviews.R:647 (samples ordered by relation, year, sample_id; radix); R/reviews.R:741 (reviews ordered by relation, cutoff_year, year, revi… |
-| CHB-058 | Number formats in check messages | R/check.R:1509-1517 (chk_f, chk_pf, chk_pf6, chk_pct); R/check.R:1051 (PIT deciles); R/check-print.R:255 |
-| PRG-054 | Print precision and plot styling defaults | R/program.R:1066 (print.qtp_summary digits = 3); R/decompose.R:134 (digits = 5); R/versions.R:371, 405-406 (digits = 3; p '<.001'); R/workfl… |
-| VWS-037 | Default sheet types and views | R/workflow.R:59 (qtp_read type = 'effects'); R/workflow.R:304 (qtp_template type = 'effects'); R/review-methods.R:476 (plot.qtp_review_fit t… |
+What was found, the gaps and the proposed tests are in the CSV. The last column says what version 1.0.0 changed.
+
+| ID | Choice | Warrant | Priority | In 1.0.0 |
+|---|---|---|---|---|
+| DES-001 | No program-level trajectory classification (progressive / maturing / stagnant / degenerative) | mixed | high | The answer to Concern 7 of the procedure gives the results of both validation studies. |
+| DES-002 | Operational definition of progress | mixed | high | Help, README and procedure no longer call the stable-effect test a test of learning, and say what a small p-value can come from. |
+| SCO-055 | Predictive distributions are normal with plug-in tau (no t distribution, no tau-uncertainty inflation) | mixed | high | The help says in which direction the intervals err. |
+| PRG-050 | qtp(): rows conditionally independent given the forecasts; no within-source or overlap term | mixed | high | Help, README and the printed summaries state the assumption that sources share no primary studies. |
+| SCO-057 | Reference forecaster gives all earlier evidence equal standing; one rival only | mixed | high | The guide says that a drifting effect weakens the reference. |
+| PRG-051 | qtp(): a row is dated by its publication year; there is no search cutoff | mixed | high | The help of holdout says what a publication year does not show. |
+| REV-063 | Reviews and samples of a relation must share one metric | mixed | high | An issue names rows with a blank metric beside a stated one. |
+| SCO-052 | Witte's similarity index (criterion a) and future-event criterion (e) replaced by proper scoring rules | mixed | medium | Nothing changed. |
+| SCO-053 | Commitments are point values with a normal uncertainty; symmetric loss | mixed | medium | The guide on when to use the method names ranges and bounds. |
+| SCO-054 | Analysis scale left to the user; sampling SE treated as known and independent of the estimate | mixed | medium | ?qtp_accuracy and the guide state the assumption. |
+| REV-059 | Unrecorded members are treated as not pooled | mixed | medium | Limitation 4 of ?qtp_progress says which samples the issues do not name. |
+| REV-060 | Status sets scored under each qtp_reviews() holdout | mixed | medium | The help says why three holdouts give the same skill. |
+| PRO-035 | Unseen members independent across reviews in the stable-effect null | derivation | medium | The help no longer calls the assumption conservative for every test. |
+| REV-062 | The 'all' line of summary.qtp_review_fit pools theory values with reviews | none | medium | The summary prints a line when its last row mixes reviews and theory values, and the help explains the row. |
+| PRG-052 | Program summary pools stacked theory versions | derivation | medium | The help says what the program row averages and adds up; the messages no longer say that each observation counts once. |
+| REV-064 | qtp_compare() applies no holdout or date rule | derivation | medium | The help says when the comparison is not a test. |
+| DES-003 | Commitment type determines the claim a score supports | mixed | medium | Step 1 of the procedure says what a score cannot show and has a row for prospective empirical values. |
+| DES-004 | Relation is the unit of forecasting; no borrowing across relations | mixed | medium | Nothing changed. |
+| DES-007 | Recommended set of sensitivity analyses | mixed | medium | Step 7 refits with tau at both ends of its 95% interval; the help says what qtp_sensitivity() does not vary. |
+| DES-005 | Calibration failures of commitments are findings, not data errors | mixed | medium | The procedure says what a wrong tau can still change in skill and p-values. |
+| PRG-053 | 'earliest' pooling neither deduplicates nor models within-source dependence | derivation | medium | An exact copy of a founding row counts once. |
+| DES-006 | Reporting checklist | mixed | medium | qtp_report() and Step 9 ask for six more points within the twelve items. |
+| REV-061 | Review fits compute no evidence-against-zero scores | mixed | low | Nothing changed. |
+| SCO-056 | Numerical solution of PM, REML and the back-solved tau* | mixed | low | The search for the REML estimate also covers small values, so it no longer stops at a lower maximum. |
+| REV-066 | moderators = NULL means different things for the two kinds of samples input | derivation | low | Nothing changed. |
+| VWS-038 | Fields offered by the data-entry templates | mixed | low | se_metric is no longer taken for a misspelled metric, and samples and reviews are checked against it. |
+| REV-065 | Row order of review fits | mixed | low | The help states the order of samples and reviews. |
+| CHB-058 | Number formats in check messages | convention | low | The help explains the deciles. |
+| PRG-054 | Print precision and plot styling defaults | convention | low | A nonzero score that would print as 0 gets two significant digits. |
+| VWS-037 | Default sheet types and views | convention | low | Nothing changed. |
 
 ## Limits
 

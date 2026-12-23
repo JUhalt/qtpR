@@ -1,10 +1,26 @@
 # qtpR 1.0.0
 
-The first version whose interface is fixed. In all versions 1.x, the exported functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning. The scores and the results of the checks are the same as in 0.3.0.
+The first version whose interface is fixed. In all versions 1.x, the exported functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning.
+
+If you update from 0.3.0:
+
+- **The tests of `qtp_progress()` changed.** They now allow for the uncertainty of an estimated tau, so their p-values are larger when a relation has few samples. See the next section.
+- **Scores change only for sheets that repeat a founding row** and are fitted with `commitment = "earliest"`. All other scores are the same.
+- **The old names are gone**, as 0.3.0 announced. See "What ended".
 
 ## Checks of this version
 
 * To be filled in before the version is tagged.
+
+## The tests of `qtp_progress()` when few samples estimate tau
+
+The stable-effect tests and the change test took the between-sample SD, tau, as known, also when a few samples had estimated it. They then rejected a stable effect too often. For the change test this can be calculated: with no members of the reviews in the data and SEs that are small against tau, a test at .05 rejects in .189 of cases with 3 samples, .122 with 5, .082 with 10, .065 with 20 and .060 with 30.
+
+Each null draw now has its own tau, taken from the confidence distribution that the samples give (the same calculation as the interval for tau in `qtp_check()`), and `change_p` averages over it. The change test is then a *t* test when the SEs are small against tau. "The tau of the tests" in `?qtp_progress` has the formulas.
+
+- `p_stable_*`, `null_mean_*`, `change_p` and `change_p_max` change for fits with an estimated tau. The gains, their expected values, `change`, `change_se` and `change_z` do not. With a `tau` that you supply, nothing changes.
+- With many samples the difference is small. For the bundled intention-behavior sheet (140 samples) the pooled stable-effect p-value goes from .20 to .26, and no conclusion changes.
+- The printed result shows each tau and the number of samples behind it. `settings` has two new entries, `tau` and `tau_samples`.
 
 ## What ended
 
@@ -21,8 +37,21 @@ The first version whose interface is fixed. In all versions 1.x, the exported fu
 | The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They had no effect |
 | `qtp(exclude_founders = )` | `holdout =` |
 
+## Clearer output and help
+
+- `summary()` of a `qtp()` fit and the printed `qtp_versions()` say that their standard errors assume that the sources share no primary studies. The help of `qtp()`, `qtp_compare()` and `qtp_versions()` called these standard errors exact for fixed theory values. That is wrong when the rows are meta-analyses that pool the same studies. The help now says so, and what to do.
+- The summary of a review fit says when its last line mixes reviews and theory values.
+- `qtp_report()` asks for more of what only you know: how the commitments and studies were found, who coded them, how each issue was resolved, and what was decided before the scores were seen.
+- The help and the guides no longer call the stable-effect test a test of learning. A small p-value says that the gain does not fit a stable effect. A drifting effect or selective publication can cause it as well.
+- The 30 choices in `tools/decision-register.md` that had not been researched now have a warrant or a stated gap.
+
 ## Corrections
 
+- With `commitment = "earliest"`, an exact copy of a founding row no longer makes the commitment look more precise. Scores change only for sheets that repeat such a row.
+- The REML estimate of tau in `qtp_check()` could stop at a lower maximum of the likelihood when a relation held very precise and very imprecise estimates. It now searches small values more closely. No score changes.
+- `qtp_read()` took the optional column `se_metric` for a misspelled `metric` and advised renaming it. It no longer does. `qtp_samples()` and `qtp_reviews()` now stop when `metric` and `se_metric` disagree, as `qtp()` does.
+- `qtp_reviews()` was silent about a blank `metric` in a relation whose other rows state one, although a value on another scale would then be scored as it stands. An issue now names these samples and reviews.
+- Printed scores in very small units no longer show as 0 in `summary()`, `qtp_decompose()`, `qtp_versions()` and `qtp_report()`.
 - `qtp_check()` stopped with an unreadable error for a fit whose scored rows were all taken out by hand. It now says that the fit has no scored rows.
 - The tests run every line of the package. Lines that could never run were removed. One of them was a step in the REML estimate of tau that would have raised the upper limit of the search; a proof beside the code shows that the limit is always high enough.
 

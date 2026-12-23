@@ -175,7 +175,11 @@ normalized_id <- function(x)
 #' earliest year, `ties = "pool"` combines them by inverse-variance
 #' weighting (all of them become founding sources), while `ties = "drop"`
 #' leaves the relation without a commitment. Several estimates from one
-#' source are always pooled. The earliest estimate in the data is not
+#' source are always pooled. The pool treats its estimates as independent.
+#' Several estimates from the same participants make `delta_se` and
+#' `anchor_tau_share` too small, so enter one combined estimate instead (see
+#' [qtp_samples()]). An exact copy of a row counts once. The earliest
+#' estimate in the data is not
 #' necessarily the earliest in the literature, and it is an empirical
 #' benchmark rather than a theoretical prediction.
 #'
@@ -461,17 +465,25 @@ stacking_hint <- function(d, mapped = character()) {
 #' combines `delta_se` with the commitment's share of the between-study
 #' variance when it was copied from an estimate in the data (see
 #' `anchor_tau_share` in [qtp_founders()]). The reference forecaster
-#' assigns the same variance to the same estimate, so neither forecaster
+#' assigns the same variance to the same single estimate, so neither forecaster
 #' is favored by how heterogeneity is counted. A blank `delta_se` is an
 #' error for most commitments; see "Missing commitment uncertainty" below.
 #'
 #' The skill standard errors, clustered by source (see [qtp_aggregate()]),
-#' are conditional on the commitments: exact for fixed theory values,
-#' conditional for estimated benchmarks. A 95% interval from them says how
+#' hold for the scored commitments only, and they assume that different
+#' sources share no primary studies. A 95% interval from them says how
 #' well these commitments forecast, not how well commitments of their kind
 #' do. In a calculation with the layout of the bundled TPB sheet, a known tau
 #' and honest commitments, it missed the first in 4% of programs and the
 #' second in 50% (`studies/skill-interval` in the package's repository).
+#'
+#' Each row is scored as a separate forecast. `ref_delta_se` treats the
+#' earlier rows as independent. The clustered standard errors allow for
+#' several rows of one source, but not for primary studies that different
+#' sources share. When the rows are meta-analyses that pool the same studies,
+#' coverage is too high and the standard errors of the skill can be too
+#' small. If the primary samples are known, use [qtp_reviews()].
+#'
 #' For study-level data, where each
 #' review is scored on the samples it did not pool, see [qtp_reviews()];
 #' [qtp_progress()] gives unconditional tests of estimated checkpoints.
@@ -572,7 +584,12 @@ stacking_hint <- function(d, mapped = character()) {
 #'   commitment with a blank `anchor_year` (a theory-derived value, or one
 #'   with an `anchor_id`) is scored on every row of its relation from other
 #'   sources, including rows published before it; an issue line counts
-#'   these rows. Record `anchor_year` to exclude them.
+#'   these rows. Record `anchor_year` to exclude them. A row is dated by its
+#'   publication year. A meta-analysis published after a commitment can still
+#'   pool only studies that are older than the commitment. So neither
+#'   `"source"` nor `"later"` shows that the data behind a meta-analytic row
+#'   are new. If the primary samples are known, use [qtp_reviews()], which
+#'   dates each sample and each review's search.
 #' @param evidence Which evidence-against-zero series appear in summaries:
 #'   `"both"` (default), `"signed"` (Witte's HQ and its variance-scaled
 #'   forms) or `"bayes"` (the informed Bayes factor).
@@ -958,6 +975,13 @@ fit_issues <- function(fit, mapped = character()) {
 #' errors named above, and `anchor_type` lists the kinds of commitment in
 #' the group.
 #'
+#' If several theory versions are stacked in one fit, the program row pools
+#' the rows of all versions. Means are averages over these rows, so a version
+#' with more scored rows weighs more. The counts and the totals (`accuracy_n`,
+#' `skill_n`, `signed_total`, `bayes_total`) add over the versions. Use
+#' `by = "theory_version"` for one row per version, or [qtp_versions()] to
+#' compare versions on the same observations.
+#'
 #' @param fit A `qtp_fit`.
 #' @param by `"program"` for one row, or the name of any column of
 #'   `fit$rows` (for example `"relation"`, `"year"` or `"theory_version"`).
@@ -1066,6 +1090,10 @@ default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else 
 #' scripts, not Witte's. All of them rise for almost any commitment of the
 #' right sign and cannot by themselves show that predictions are
 #' improving.
+#'
+#' With stacked theory versions the values add over the versions. Fit each
+#' version on its own to follow one of them. In a fit from [qtp_reviews()] a
+#' sample counts once for every review that is scored on it.
 #'
 #' @param fit A `qtp_fit`.
 #' @param score The row-level column to accumulate. `NULL` (default) uses
@@ -1254,7 +1282,8 @@ qtp_diagnostics.qtp_fit <- function(fit, ...) {
 #' equals the summary of `qtp(..., holdout = )` with the other settings of
 #' the fit: `tau` and the reference forecasts use all rows with usable
 #' estimates whatever the holdout, so it changes only which rows are
-#' scored. Only the HQ columns depend on the error rates.
+#' scored. Only the HQ columns depend on the error rates. The function does
+#' not vary tau, the reference or the rows of the data; refit for these.
 #'
 #' `qtp_sensitivity()` is generic. The method for fits returned by [qtp()]
 #' is described here; for fits returned by [qtp_reviews()], see
@@ -1323,7 +1352,8 @@ print.qtp_fit <- function(x, ...) {
 #' Summarize a qtp fit
 #'
 #' Program-level accuracy, skill and evidence-against-zero summaries; see
-#' [qtp_aggregate()] for the columns.
+#' [qtp_aggregate()] for the columns, and for what the summary of stacked
+#' theory versions averages.
 #'
 #' The printed summary has a part "In plain words". It says how far later
 #' estimates fell from the commitments, and whether the commitments forecast

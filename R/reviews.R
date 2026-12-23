@@ -97,6 +97,12 @@
 #' `theory`), `corrected`, `metric` and `label`. Which samples each review
 #' pooled comes from the samples' `pooled_in` column and from `membership`.
 #'
+#' `metric` names the scale of the estimate. Within a relation, all metrics
+#' that samples and reviews state must be the same text; otherwise the fit
+#' stops. A blank `metric` is read as that of the relation's other rows, and an
+#' issue names these rows, because a review on another scale would be scored
+#' as it stands. State `metric` for every sample and every review.
+#'
 #' What to enter for common kinds of review:
 #'
 #' | What the review reports | `estimate` | `se` | `tau` | `model` |
@@ -297,8 +303,9 @@
 #'     and log score of every forecaster: `pub_*` (published), `rec_*`
 #'     (recomputed), `avail_*` and `cum_*` (the two references).
 #'   * `samples`: the samples table with `tau`, `tau_source`, `cum_delta`
-#'     and `cum_sd`.
-#'   * `reviews`: the reviews with `cutoff_year`, `model`, `kind` and
+#'     and `cum_sd`, sorted by relation, year and `sample_id`.
+#'   * `reviews`: the reviews, sorted by relation, cutoff year, publication
+#'     year and `review_id`, with `cutoff_year`, `model`, `kind` and
 #'     `corrected` filled in, plus `cutoff_supplied` and `corrected_supplied`
 #'     (`FALSE` where the cell was blank), `members_in_data`,
 #'     `k_used`, `coverage` (`members_in_data / k`, `NA` when `k` is blank),

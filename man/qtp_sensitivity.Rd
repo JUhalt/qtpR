@@ -31,7 +31,8 @@ probabilities (the fitted pair plus symmetric \code{error_rates}). Each row
 equals the summary of \code{qtp(..., holdout = )} with the other settings of
 the fit: \code{tau} and the reference forecasts use all rows with usable
 estimates whatever the holdout, so it changes only which rows are
-scored. Only the HQ columns depend on the error rates.
+scored. Only the HQ columns depend on the error rates. The function does
+not vary tau, the reference or the rows of the data; refit for these.
 }
 \details{
 \code{qtp_sensitivity()} is generic. The method for fits returned by \code{\link[=qtp]{qtp()}}

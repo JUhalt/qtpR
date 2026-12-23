@@ -59,7 +59,10 @@ observations, \code{clusters}, the \code{mean} gain, its clustered \code{se}, an
 }
 \description{
 Scores two fixed commitments on exactly the same observations, which
-should be samples collected after both commitments were fixed. Positive
+should be samples collected after both commitments were fixed. On the
+observations that produced the revision the comparison is not a test: if
+the revision is their mean, the mean squared-error gain can never be
+negative. Positive
 gains favor the revision. \code{log_score_gain} uses the predictive
 distributions of \code{\link[=qtp_accuracy]{qtp_accuracy()}}, including the commitments'
 uncertainty and between-study heterogeneity; with \code{tau = 0} and
@@ -69,10 +72,14 @@ over observations from the same participants overstates the evidence;
 clustered by \code{cluster}.
 }
 \details{
-These clustered standard errors are conditional on the two commitments:
-exact for fixed theory values, conditional for estimated benchmarks
-such as meta-analyses. See \code{\link[=qtp_progress]{qtp_progress()}} for unconditional tests of
-estimated checkpoints.
+These standard errors hold for the two scored commitments only. Clustered
+by source, they also assume that different sources share no primary
+studies. When meta-analytic rows reused 50\% or 80\% of the earlier samples,
+a 5\% test clustered by source rejected in 19\% and 38\% of simulated programs
+without a difference. Clustered by relation, with 4 to 16 relations, it
+rejected in about 5\% (\code{studies/sim2-validation}, study 2c, in the package's
+repository). For such rows pass the relations as \code{cluster}. See
+\code{\link[=qtp_progress]{qtp_progress()}} for tests that treat checkpoints as estimates.
 }
 \section{Choosing tau}{
 
