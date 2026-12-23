@@ -152,3 +152,129 @@ test_that("a type of sheet given in the wrong place stops", {
   expect_error(qtp_read("samples.csv", "samples"), "use type = \"samples\"", fixed = TRUE)
   expect_error(qtp_read("samples.csv", "utf8"), "should be one of")
 })
+
+test_that("correlations outside [-1, 1] raise an issue that names them", {
+  d <- data.frame(source_id = paste0("s", 1:5), relation = "x", year = 2001:2005, estimate = c(.2, .3, 18, .28, .25),
+                  se = .05, delta = .3, delta_se = .02, anchor_id = "external", anchor_year = 2000, metric = "Pearson r")
+  issues <- function(d, ...) suppressWarnings(qtp(d, ...))$issues
+  r <- function(x) grep("outside [-1, 1]", x, fixed = TRUE, value = TRUE)
+  found <- r(issues(d, commitment = "provided"))
+  expect_length(found, 1L)
+  expect_match(found, "^1 estimate\\(s\\) with the metric r .*: 's3: 18' \\(data row 3\\)$")
+  expect_warning(qtp(d, commitment = "provided"), "missing decimal point")
+  # The value is scored as entered
+  expect_equal(suppressWarnings(qtp(d, commitment = "provided"))$rows$estimate[3], 18)
+  # A commitment as a percentage, reported only where it was provided
+  p <- transform(d, estimate = .3, delta = 30)
+  expect_match(r(issues(p, commitment = "provided")), "^5 commitment.*'x: 30' \\(data rows 1, 2, 3, 4, 5\\)$")
+  expect_length(r(issues(p, commitment = "earliest")), 0L)
+  # Other metrics, and sheets that name none, have no such bound
+  expect_length(r(issues(transform(d, metric = "d"), commitment = "provided")), 0L)
+  expect_length(r(issues(d[names(d) != "metric"], commitment = "provided")), 0L)
+  expect_length(r(issues(transform(d, estimate = c(1, -1, 0, NA, .2)), commitment = "provided")), 0L)
+})
+
+test_that("years that are probably typing errors raise an issue", {
+  d <- data.frame(source_id = paste0("s", 1:5), relation = "x", year = 2001:2005, estimate = .3, se = .05,
+                  delta = .3, delta_se = .02, anchor_id = "external", anchor_year = 2000)
+  y <- function(...) grep("fewer than four digits", suppressWarnings(qtp(transform(d, ...), "provided"))$issues,
+                          value = TRUE)
+  expect_length(y(), 0L)
+  expect_match(y(year = c(2001:2004, 20055)), "^1 year value.*: 's5: 20055' \\(data row 5\\)$")
+  expect_match(y(year = c(1, 2002:2005)), "'s1: 1' (data row 1)", fixed = TRUE)
+  expect_match(y(anchor_year = c(99, rep(2000, 4))), "^1 anchor_year value.*'x: 99' \\(data row 1\\)$")
+  # Every anchor_year without its century, beside years with it
+  expect_match(y(anchor_year = 0), "^5 anchor_year value")
+  # Waves numbered 1, 2, 3
+  expect_length(y(year = 1:5, anchor_year = 0), 0L)
+  # No issue is an empty character vector, not NULL
+  expect_identical(suppressWarnings(qtp(d, "provided"))$issues, character())
+  # A date stored as a number makes every row a retrodiction
+  expect_error(qtp(transform(d, anchor_year = 39569), "provided"), "check anchor_year")
+})
+
+test_that("samples and reviews raise the same issues", {
+  set.seed(1)
+  x <- qtp_simulate_reviews()
+  x$samples$metric <- "r"
+  x$samples$estimate[3] <- 12
+  x$samples$year[5] <- 20055
+  x$reviews$estimate[2] <- 25
+  x$reviews$cutoff_year[1] <- 8
+  expect_warning(s <- qtp_samples(x$samples), "outside [-1, 1]", fixed = TRUE)
+  issues <- suppressWarnings(qtp_reviews(x$samples, x$reviews))$issues
+  has <- function(text) sum(grepl(text, issues, fixed = TRUE))
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12' (row 3)")), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[5], ": 20055' (row 5)")), 1L)
+  expect_identical(has(paste0("1 published estimate(s) with the metric r")), 1L)
+  expect_identical(has(paste0("'", x$reviews$review_id[2], ": 25'")), 1L)
+  expect_identical(has(paste0("'", x$reviews$review_id[1], ": 8'")), 1L)
+  # A blank metric is that of the relation
+  x$samples$metric[3] <- NA
+  x$reviews$metric <- NA
+  issues <- suppressWarnings(qtp_reviews(x$samples, x$reviews))$issues
+  expect_identical(has("1 published estimate(s) with the metric r"), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12' (row 3)")), 1L)
+  # Every review year or cutoff year without its century
+  short <- transform(x$reviews, year = 90 + seq_len(nrow(x$reviews)), cutoff_year = 88)
+  issues <- suppressWarnings(qtp_reviews(x$samples, short))$issues
+  expect_identical(has(paste(nrow(short), "review year value(s)")), 1L)
+  expect_identical(has(paste(nrow(short), "cutoff_year value(s)")), 1L)
+  # The metric of the samples is given by the reviews only
+  no_metric <- transform(x$samples, metric = NULL)
+  x$reviews$metric <- "r"
+  issues <- suppressWarnings(qtp_reviews(no_metric, x$reviews))$issues
+  expect_identical(has("1 sample estimate(s) with the metric r"), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12'")), 1L)
+  # The entry of the sheet is named, not the composite it goes into
+  two <- rbind(no_metric, no_metric[3, ])
+  two$estimate[nrow(two)] <- .1
+  issues <- suppressWarnings(qtp_reviews(two, x$reviews))$issues
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12' (row 3)")), 1L)
+  # A metric that is added to a table of qtp_samples()
+  table <- suppressWarnings(qtp_samples(no_metric))
+  table$metric <- "r"
+  issues <- suppressWarnings(qtp_reviews(table, transform(x$reviews, metric = NULL)))$issues
+  expect_identical(has("1 sample estimate(s) with the metric r"), 1L)
+  # ... also when the table already has the issue for another value
+  table <- suppressWarnings(qtp_samples(x$samples))
+  table$estimate[1] <- 31
+  issues <- suppressWarnings(qtp_reviews(table, transform(x$reviews, metric = NULL)))$issues
+  expect_identical(has(paste0("'", table$sample_id[1], ": 31'")), 1L)
+  expect_identical(has(paste0("'", x$samples$sample_id[3], ": 12'")), 1L)
+  # ... and when the table lists only some of its values, or a composite holds one
+  many <- data.frame(sample_id = paste0("s", 1:10), relation = "x", year = 2001, se = .05, metric = "r",
+                     estimate = c(31, 25, 18, 22, 40, 35, 28, 30, .3, .2))
+  one <- data.frame(review_id = "R", relation = "x", year = 2000, estimate = .3, se = .02)
+  of <- function(sheet) suppressWarnings(qtp_reviews(qtp_samples(sheet), one, membership = FALSE))$issues
+  issues <- of(many)
+  expect_identical(has("lie(s) outside [-1, 1]"), 1L)
+  many$sample_id[9] <- "s1"
+  issues <- of(many)
+  expect_identical(has("lie(s) outside [-1, 1]"), 1L)
+  # A metric that is corrected to r in the table is judged then
+  table <- suppressWarnings(qtp_samples(data.frame(sample_id = paste0("s", 1:3), relation = "x", year = 2001,
+                                                   estimate = c(1.8, .3, .2), se = .05, metric = "d")))
+  table$metric <- "r"
+  issues <- suppressWarnings(qtp_reviews(table, one, membership = FALSE))$issues
+  expect_identical(has("'s1: 1.8'"), 1L)
+  # A column whose name starts with metric is not the metric
+  kept <- transform(no_metric, metric_original = "d")
+  kept$estimate[3] <- .1
+  expect_no_error(suppressWarnings(qtp_reviews(kept, transform(x$reviews, metric = "fisher_z"), moderators = "metric_original")))
+  expect_no_error(suppressWarnings(qtp_reviews(suppressWarnings(qtp_samples(kept, moderators = "metric_original")),
+                                               transform(x$reviews, metric = "fisher_z"))))
+  # Every sample year without its century
+  early <- transform(x$samples, year = rep_len(1:20, nrow(x$samples)))
+  x$reviews$cutoff_year <- x$reviews$year
+  expect_error(suppressWarnings(qtp_reviews(early, x$reviews, membership = FALSE)),
+               "check the years: those of the samples have fewer than four digits", fixed = TRUE)
+  expect_error(suppressWarnings(qtp_reviews(transform(early, estimate = NA_real_), x$reviews, membership = FALSE)),
+               "have fewer than four digits; supply estimate and se for the samples", fixed = TRUE)
+  issues <- suppressWarnings(qtp_reviews(early, x$reviews, membership = FALSE, holdout = "outside"))$issues
+  expect_identical(has(paste(nrow(early), "sample year value(s)")), 1L)
+  # An artifact-corrected estimate can lie outside
+  x$reviews$corrected <- TRUE
+  expect_false(any(grepl("published estimate(s) with the metric r", fixed = TRUE,
+                         suppressWarnings(qtp_reviews(x$samples, x$reviews))$issues)))
+})

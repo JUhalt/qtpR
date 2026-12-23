@@ -258,6 +258,45 @@ describe_rows <- function(rows, ids = NULL, label = "data row", max = 5L) {
   paste0(paste(text, collapse = ", "), more(length(groups)))
 }
 
+# The issue for correlations outside [-1, 1] (NULL when there are none). The
+# usual reasons are a percentage and a missing decimal point; only a
+# correlation corrected for attenuation can be right. `metric` holds the
+# metric of each value and `ids` what to call it; `label` = NULL leaves out
+# the rows.
+outside_r_issue <- function(values, metric, ids, what, label = "data row") {
+  bad <- which(metric_kind(metric) %in% "r" & abs(values) > 1)
+  if (!length(bad)) return(NULL)
+  paste0(length(bad), " ", what, " with the metric r lie(s) outside [-1, 1], where only a correlation ",
+         "corrected for attenuation can be; check for a percentage or a missing decimal point: ",
+         name_values(bad, ids, values, label))
+}
+
+# The issue for years that are probably typing errors, such as 20115, 15 for
+# 2015 or a date that a spreadsheet stored as a number (NULL when there are
+# none). Short years count only beside years with four digits, so that a sheet
+# may number its waves 1, 2, 3. `beside` holds other years of the sheet, for a
+# column in which every year is short.
+odd_year_issue <- function(year, ids, what, label = "data row", beside = NULL) {
+  bad <- which(year > 2100 | year < 1000 & any(c(year, beside) >= 1000, na.rm = TRUE))
+  if (!length(bad)) return(NULL)
+  paste0(length(bad), " ", what, " value(s) are later than 2100 or have fewer than four digits; they decide ",
+         "which rows come first, so check them: ",
+         name_values(bad, ids, year, label))
+}
+
+# The metric of each row. A blank one is that of its relation, which has one
+# metric only.
+fill_metric <- function(metric, relation) {
+  metric <- blank_to_na(metric)
+  known <- which(!is.na(metric))
+  ifelse(is.na(metric), metric[known][match(relation, relation[known])], metric)
+}
+
+name_values <- function(rows, ids, values, label) {
+  text <- paste0(ids[rows], ": ", values[rows])
+  if (is.null(label)) list_items(paste0("'", text, "'")) else describe_rows(rows, text, label)
+}
+
 # Stops when a column that every row needs has blank cells.
 require_cells <- function(d, columns) {
   for (col in columns) {
@@ -452,7 +491,8 @@ plot.qtp_periods <- plot.qtp_trajectory
 #' @rdname plot.qtp_trajectory
 #' @export
 qtp_plot <- function(periods) {
-  deprecated("qtp_plot() is deprecated; use plot(). qtpR 1.0.0 will not have it")
+  deprecated("qtp_plot() is deprecated; use plot() on the result of qtp_trajectory() or ",
+             "qtp_periods(). qtpR 1.0.0 will not have it")
   if (!is_yearly_totals(periods)) stop("Supply qtp_periods() or qtp_trajectory() output", call. = FALSE)
   plot.qtp_trajectory(periods)
 }

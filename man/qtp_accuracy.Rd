@@ -30,9 +30,12 @@ commitment came from. See "Missing commitment uncertainty" in \code{\link[=qtp]{
 \item{tau}{Between-study SD of true effects: a nonnegative scalar or a
 vector aligned with \code{estimate}: an estimate from \code{\link[=qtp_tau]{qtp_tau()}} or from
 other evidence, or 0 to state that there is no heterogeneity. Always
-give it. When it is left out, 0 is used with a warning, and qtpR 1.0.0
-will stop, as \code{\link[=qtp_compare]{qtp_compare()}} does: with any heterogeneity, 0 makes the
-intervals too narrow.}
+give it. With several relations, use
+\code{qtp_tau(estimate, se, relation)[as.character(relation)]}; \code{qtp_tau()}
+gives \code{NA} for a relation with fewer than two estimates. When \code{tau} is
+left out, 0 is used with a warning, and qtpR 1.0.0 will stop, as
+\code{\link[=qtp_compare]{qtp_compare()}} does: with any heterogeneity, 0 makes the intervals too
+narrow.}
 
 \item{levels}{Central predictive-interval levels whose coverage is
 reported.}

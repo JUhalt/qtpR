@@ -302,6 +302,12 @@ test_that("qtp() takes a data frame and stops when scales are mixed", {
   long$metric[400] <- "d"
   expect_error(qtp(long, commitment = "provided"), fixed = TRUE,
                paste0("'r' has 'z' (rows 1, 2, 3, 4, 5 and 494 more), 'd' (row 400)", advice))
+  # Two names of one metric need no conversion
+  same <- ". These are names of the same metric: write them alike"
+  long$metric[400] <- "Fisher z"
+  expect_error(qtp(long, commitment = "provided"), fixed = TRUE, paste0("'Fisher z' (row 400)", same))
+  named <- cbind(small_program(), metric = "Pearson r", se_metric = "r")
+  expect_error(qtp(named, commitment = "provided"), fixed = TRUE, same)
   # Labels are compared as written, and the message says when only the case differs.
   advice <- ". The labels differ only in upper and lower case: write them alike"
   d$metric <- c("Fisher z", "fisher z", "fisher z", NA)

@@ -66,7 +66,7 @@ No simulation is needed, because the size of the error follows from the model. L
 
 ### Decision 3. Which parts of a fit are promised to stay?
 
-**Partly done.** `?qtp` now names every column, and a test compares the columns with a fixed list and with the help page. The other four pages name what they had left out. Open: which columns are promised for 1.x. Recommendation: all that `?qtp` names.
+**Done.** `?qtp` now names every column, and a test compares the columns with a fixed list and with the help page. The other four pages name what they had left out. Decided 2026-12-22: the columns that `?qtp` names keep their names and meaning in all versions 1.x.
 
 **Now.** `?qtp` describes the result as "`rows` (the data with commitments, inclusion flags and all scores) and the settings" (`R/program.R:585-589`). `?qtp_reviews` names every column.
 

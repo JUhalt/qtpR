@@ -1,0 +1,71 @@
+Gate 1, tau of qtp(): passed
+Gate 2, E(2) as in sim10: passed
+Gate 3, no errors: passed
+869000 programs in 216 layouts, 13 of them in stage 2
+
+Largest share of p < .025 with independent rows
+ K layouts largest      se  upper                           where    tpb tpb_upper found level finds
+ 2     216  0.1517 0.00655 0.1648     R8-k3-tau0-one-se-pairs all 0.0185    0.0228 0.992 FALSE  TRUE
+ 3     174  0.1517 0.00655 0.1648     R8-k3-tau0-one-se-pairs all 0.0185    0.0228 0.992 FALSE  TRUE
+ 4     132  0.0834 0.00196 0.0874     R8-k4-tau0-one-se-pairs all 0.0195    0.0239 0.992 FALSE  TRUE
+ 5      90  0.0413 0.00363 0.0486     R4-k5-tau0-one-se-pairs all 0.0182    0.0225 0.991  TRUE  TRUE
+ 8      48  0.0340 0.00331 0.0406 R2-k8-tau0.05-uneven-across all 0.0215    0.0261 0.988  TRUE  TRUE
+
+The ten largest shares for each K
+ K                      layout scored programs  share      se
+ 2     R8-k3-tau0-one-se-pairs    all     3000 0.1517 0.00655
+ 2 R4-k2-tau0.15-uneven-across    all     3000 0.1470 0.00647
+ 2 R4-k2-tau0.15-one-se-across    all     3000 0.1270 0.00608
+ 2 R8-k2-tau0.05-one-se-across    all     3000 0.1123 0.00577
+ 2    R8-k2-tau0-one-se-across    all     3000 0.0990 0.00545
+ 2     R8-k3-tau0-one-se-pairs  later     3000 0.0990 0.00545
+ 2 R8-k2-tau0.15-one-se-across    all     3000 0.0853 0.00510
+ 2    R8-k3-tau0-one-se-across  later     3000 0.0850 0.00509
+ 2     R8-k4-tau0-one-se-pairs    all    20000 0.0834 0.00196
+ 2     R4-k3-tau0-one-se-pairs    all    20000 0.0785 0.00190
+ K                      layout scored programs  share      se
+ 3     R8-k3-tau0-one-se-pairs    all     3000 0.1517 0.00655
+ 3     R8-k3-tau0-one-se-pairs  later     3000 0.0990 0.00545
+ 3    R8-k3-tau0-one-se-across  later     3000 0.0850 0.00509
+ 3     R8-k4-tau0-one-se-pairs    all    20000 0.0834 0.00196
+ 3     R4-k3-tau0-one-se-pairs    all    20000 0.0785 0.00190
+ 3 R8-k3-tau0.05-one-se-across  later     3000 0.0610 0.00437
+ 3     R4-k4-tau0-one-se-pairs    all     3000 0.0587 0.00429
+ 3     R8-k4-tau0-one-se-pairs  later    20000 0.0580 0.00165
+ 3  R8-k3-tau0.05-one-se-pairs    all    20000 0.0566 0.00163
+ 3  R8-k3-tau0.05-one-se-pairs  later    20000 0.0477 0.00151
+ K                      layout scored programs  share      se
+ 4     R8-k4-tau0-one-se-pairs    all    20000 0.0834 0.00196
+ 4     R4-k4-tau0-one-se-pairs    all     3000 0.0587 0.00429
+ 4     R8-k4-tau0-one-se-pairs  later    20000 0.0580 0.00165
+ 4    R8-k4-tau0-one-se-across  later    20000 0.0465 0.00149
+ 4 R4-k4-tau0.05-uneven-across    all     3000 0.0423 0.00368
+ 4     R4-k5-tau0-one-se-pairs    all     3000 0.0413 0.00363
+ 4 R2-k4-tau0.15-one-se-across    all     3000 0.0397 0.00356
+ 4  R8-k4-tau0.05-one-se-pairs    all     3000 0.0397 0.00356
+ 4    R2-k4-tau0-one-se-across    all     3000 0.0390 0.00353
+ 4     R8-k5-tau0-one-se-pairs    all     3000 0.0390 0.00353
+ K                        layout scored programs  share      se
+ 5       R4-k5-tau0-one-se-pairs    all     3000 0.0413 0.00363
+ 5       R8-k5-tau0-one-se-pairs    all     3000 0.0390 0.00353
+ 5      R8-k5-tau0-one-se-across  later     3000 0.0373 0.00346
+ 5     mixed-2.2.2.2.5.5-tau0.05    all     3000 0.0357 0.00339
+ 5   R4-k5-tau0.05-uneven-across    all     3000 0.0343 0.00332
+ 5 mixed-2.2.3.3.4.4.5.5-tau0.05    all     3000 0.0343 0.00332
+ 5   R2-k8-tau0.05-uneven-across    all     3000 0.0340 0.00331
+ 5   R2-k8-tau0.05-uneven-across  later     3000 0.0340 0.00331
+ 5   R4-k5-tau0.05-uneven-across  later     3000 0.0340 0.00331
+ 5   R2-k5-tau0.15-one-se-across    all     3000 0.0340 0.00331
+ K                      layout scored programs  share      se
+ 8 R2-k8-tau0.05-uneven-across    all     3000 0.0340 0.00331
+ 8 R2-k8-tau0.05-uneven-across  later     3000 0.0340 0.00331
+ 8     R8-k8-tau0-one-se-pairs    all     3000 0.0337 0.00329
+ 8    R4-k8-tau0-one-se-across  later     3000 0.0333 0.00328
+ 8  R8-k8-tau0.05-uneven-pairs    all     3000 0.0313 0.00318
+ 8  R2-k8-tau0.15-one-se-pairs    all     3000 0.0313 0.00318
+ 8     R4-k8-tau0-uneven-pairs  later     3000 0.0310 0.00316
+ 8 R8-k8-tau0.05-uneven-across  later     3000 0.0303 0.00313
+ 8    R2-k8-tau0-one-se-across    all     3000 0.0303 0.00313
+ 8 R2-k8-tau0.05-one-se-across    all     3000 0.0303 0.00313
+
+RECORD: rule 1, K = 5 

@@ -1,7 +1,7 @@
 Package: qtpR
 Type: Package
 Title: Evaluate the Quantitative Commitments of Research Programs
-Version: 0.2.0.9000
+Version: 0.3.0
 Authors@R: person("Joshua", "Uhalt", email = "Josh.Uhalt@gmail.com", role = c("aut", "cre"),
     comment = c(ORCID = "0000-0003-1455-8737"))
 Description: Scores the quantitative commitments of a research program

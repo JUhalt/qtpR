@@ -203,7 +203,7 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'   missing value (`NA`) gives `NA` for the two gains that depend on it. See
 #'   "Choosing tau" below. [qtp_tau()] returns one value per relation; with
 #'   several relations, index it by each observation's relation, as in
-#'   `qtp_tau(estimate, se, relation)[relation]`.
+#'   `qtp_tau(estimate, se, relation)[as.character(relation)]`.
 #' @param cluster Optional IDs (for example sources or samples) used for
 #'   clustered standard errors in the summary. Without `cluster`, each
 #'   observation is its own cluster.
@@ -251,7 +251,8 @@ qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, 
                         tau, cluster = NULL) {
   if (missing(tau))
     stop("qtp_compare() needs tau, the between-study SD of true effects; it has no default. ",
-         "Estimate it with qtp_tau() (for example qtp_tau(estimate, se, relation)[relation], ",
+         "Estimate it with qtp_tau() (for example ",
+         "qtp_tau(estimate, se, relation)[as.character(relation)], ",
          "one value per observation) or take it from other evidence, or state tau = 0 to ",
          "assume no heterogeneity (see ?qtp_compare).", call. = FALSE)
   if (!is.numeric(estimate) || !length(estimate))

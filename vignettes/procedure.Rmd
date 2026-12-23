@@ -251,7 +251,7 @@ chk
 |---|---|---|
 | FAIL | An assumption is likely violated in a way that changes a headline number or its meaning | Fix the data or the model before reporting |
 | WARN | A possible problem that affects a reported number or its uncertainty | Report a sensitivity analysis (Step 7), or say why it does not matter. If the check is about the commitments themselves (their calibration), it is a result: report it, and do not drop rows to make it pass |
-| NOTE past an untested cut-off | The figure is past the check's cut-off, but neither the literature nor a simulation supports this cut-off, so chance alone may do this often | Look at the figure and at the rows it names. Correct an error in the data. Otherwise judge whether it bears on the claim, and say so; do not report it as a failed test |
+| NOTE past an untested cut-off | The figure is past the check's cut-off, but neither the literature nor a simulation supports this cut-off, so chance alone may do this often | Look at the figure and at the rows it names. Correct an error in the data. Otherwise judge whether it bears on the claim, and say so; do not report it as a failed test. A misfit of the commitments (`pit_commitment`) is a result: report it with this limit, and do not drop rows to make it pass |
 | NOTE | Worth reading: descriptive, a known limitation, or a finding too weak for a warning | Read it; mention it if it bears on the claim |
 | PASS | No problem found | Report that the check was run |
 | N/A | The check could not be run on this fit | Say which checks were not run, and why |
@@ -294,14 +294,16 @@ z_pit <- cal$mean_z[cal$forecaster == "commitment"]
 narrow <- chk$coverage[chk$coverage$forecaster == "commitment" &
                          chk$coverage$verdict == "too narrow", ]
 dep <- chk$dependence[chk$dependence$score == "z", ]
+p_icc <- chk$flags$value[chk$flags$check == "icc_z"]
+p_icc_text <- paste0("it ", if (p_icc < qtp_check_thresholds()$icc_p) "finds that they are" else "does not show it", " (p ", pv(p_icc), ")")
 tr <- chk$trend
 th <- qtp_check_thresholds()
 ```
 
 How to read the example:
 
-- **Calibration (`pit_commitment`: `r verdict("pit_commitment")`).** With one sample per paper, the median Anderson–Darling p-value is `r num(p_pit)`. The check compares twice this value with `r num(th$pit_warning, 2)`. That rule was tested for `qtp()` fits only, so here the finding is a note. Later samples fall below the reviews' forecasts more often than chance allows (mean z `r num(z_pit, 2)`), and for `r nw(nrow(narrow))` reviews the central 50% interval holds only `r num(min(narrow$cov50), 2)`–`r num(max(narrow$cov50), 2)` of the later samples, where half should fall. The running meta-analysis fits worse still (median p `r pv(p_ref)`), so part of the problem is the model both forecasters share: normal errors with one tau. Whatever the verdict, this is a finding about the commitments, not a data error, so no rows are dropped. Report it; lead with skill, a difference between two forecasters scored under the same model, which the shared misfit affects less; and check in Step 7 that the conclusions survive another tau. With `B = 100` the p-value is itself noisy.
-- **Dependence (`icc_z`: `r verdict("icc_z")`).** Samples from one paper are strongly correlated (design effect `r num(dep$deff, 1)` for z), so the `r dep$n` scored pairs carry the information of about `r round(dep$n_eff)` independent rows. Mean z and coverage over all rows are optimistic; the cluster-robust SEs in `chk$dependence`, and the tests of Step 6, which simulate paper effects, allow for this.
+- **Calibration (`pit_commitment`: `r verdict("pit_commitment")`).** With one sample per paper, the median Anderson–Darling p-value is `r num(p_pit)`. The check compares twice this value with `r num(th$pit_warning, 2)`. The finding is at most a note, because the error of an estimated tau can cause it as well. Later samples fall below the reviews' forecasts more often than chance allows (mean z `r num(z_pit, 2)`), and for `r nw(nrow(narrow))` reviews the central 50% interval holds only `r num(min(narrow$cov50), 2)`–`r num(max(narrow$cov50), 2)` of the later samples, where half should fall. The running meta-analysis fits worse still (median p `r pv(p_ref)`), so part of the problem is the model both forecasters share: normal errors with one tau. Whatever the cause, it is not a data error, so no rows are dropped. Report it; lead with skill, a difference between two forecasters scored under the same model, which the shared misfit affects less; and check in Step 7 that the conclusions survive another tau. With `B = 100` the p-value is itself noisy.
+- **Dependence (`icc_z`: `r verdict("icc_z")`).** The scored pairs are far from independent: most samples are scored for several reviews, and some papers have several samples. The design effect is `r num(dep$deff, 1)` for z, so the `r dep$n` pairs carry the information of about `r round(dep$n_eff)` independent rows. The F test counts each sample once and asks whether samples of one paper are alike; here `r p_icc_text`. Mean z and coverage over all rows are optimistic; the cluster-robust SEs in `chk$dependence`, and the tests of Step 6, which simulate paper effects, allow for this.
 - **Comparability (`trend`: `r verdict("trend")`).** The sample estimates fall by `r num(-tr$trend_per_decade)` (z) per decade (p `r pv(tr$trend_p)`), and both forecasters assume a stable target. This is the first sign of the rival explanations of Step 7. The small-study check (`pet`: `r verdict("pet")`) finds no relation between estimates and their SEs (p `r pv(tr$pet_p)`). The effect-type check gives a NOTE because the data have no `effect_type` column: every value here is an observed (uncorrected) correlation, and the reviews' artifact-corrected values were not used.
 
 ## Step 5. Score each commitment
@@ -351,7 +353,7 @@ For each pair of successive reviews, `qtp_progress()` takes the samples that nei
 4. **Did the pooled estimate itself move?** This compares the two estimates and allows for the samples they share.
 
 ```{r progress}
-progress <- qtp_progress(fit, draws = 200, seed = 1)
+progress <- qtp_progress(fit, seed = 1)
 progress
 ```
 
@@ -361,7 +363,7 @@ rel <- progress$relations
 n_stable <- sum(progress$reviews$p_stable_crps < .05, na.rm = TRUE)
 ```
 
-This page uses 200 draws to stay fast, so the smallest possible p-value is 2/201 ≈ .01 and each p-value carries a Monte Carlo SE (printed); use the default `draws = 2000` for a report. What the example shows:
+The p-values come from 2,000 simulated programs, the default, so the smallest possible one is 2/2001 ≈ .001 and each carries a Monte Carlo SE (printed). What the example shows:
 
 - **One review overshot, and the next corrected it.** On the `r pp("KimHunter1993b", "n")` samples that neither could have pooled, Van den Putte (1993) forecast worse than Kim and Hunter (1993) by `r num(-pp("KimHunter1993b", "crps_gain"))` CRPS per sample, far beyond precision (stable-effect p `r pv(pp("KimHunter1993b", "p_stable_crps"))`). Its estimate was `r num(pp("KimHunter1993b", "change"), 2)` higher on the z scale (z = `r num(pp("KimHunter1993b", "change_z"), 2)`, allowing for an overlap correlation of `r num(pp("KimHunter1993b", "overlap_cor"), 2)`). Randall and Wolff (1994) moved back and gained `r num(pp("VanDenPutte1993", "crps_gain"))`.
 - **No net learning about the magnitude.** Pooled over the `r nw(rel$pairs)` pairs, the later review gained `r sgn(rel$crps_gain, 4)` CRPS per sample (SE `r num(rel$crps_gain_se, 4)`), against `r sgn(rel$expected_crps_gain, 4)` expected from precision (stable-effect p `r pv(rel$p_stable_crps)`). Successive reviews did not forecast new samples better than their predecessors.
@@ -466,7 +468,7 @@ settings <- list(
 )
 sens <- do.call(rbind, lapply(settings, function(f) {
   a <- qtp_aggregate(f, by = "program")
-  pr <- qtp_progress(f, draws = 200, seed = 1)
+  pr <- qtp_progress(f, seed = 1)
   p <- pr$relations
   data.frame(scored = a$skill_n, skill = a$skill_crps, skill_se = a$skill_crps_se,
              pairs = sum(pr$pairs$block == "reviews" & pr$pairs$n > 0),
@@ -478,6 +480,7 @@ print(sens, digits = 2)
 ```{r sensitivity-numbers, include = FALSE}
 others <- sens[!rownames(sens) %in% c("recomputed commitments", "broad samples only"), ]
 learned <- any(others$pooled_gain > 0 & others$p_stable < .05)
+worse <- rownames(others)[others$pooled_gain < 0 & others$p_stable < .05]
 rec <- sens["recomputed commitments", ]
 broad <- sens["broad samples only", ]
 fb <- settings[["broad samples only"]]
@@ -485,7 +488,7 @@ broad_years <- range(fb$rows$year[fb$rows$included])
 broad_reviews <- unique(fb$rows$review_id[fb$rows$included])
 ```
 
-Under every choice of holdout, tau, within-paper correlation and cutoff year, the answer stays the same: mean skill lies between `r sgn(min(others$skill))` and `r sgn(max(others$skill))`, and `r if (learned) "at least one setting shows successive reviews gaining beyond precision (see the table)" else "no setting shows successive reviews gaining beyond precision"`. Two rows ask a different question and give a different answer. Both belong in the report, with their reason:
+Under every choice of holdout, tau, within-paper correlation and cutoff year, the answer stays the same: mean skill lies between `r sgn(min(others$skill))` and `r sgn(max(others$skill))`, and `r if (learned) "at least one setting shows successive reviews gaining beyond precision (see the table)" else "no setting shows successive reviews gaining beyond precision"`.`r if (length(worse)) paste0(" A p-value below .05 beside a negative gain (", paste(worse, collapse = "; "), ") means that later reviews did worse than their precision predicts, not better.")` Two rows ask a different question and give a different answer. Both belong in the report, with their reason:
 
 - **Recomputed commitments** score a random-effects pool of each review's members in the data instead of its published value. These pools forecast worse (skill `r sgn(rec$skill)`), as the analysis part above implies. They also start further from the later samples and move towards them, so successive pools gain beyond precision (`r sgn(rec$pooled_gain)`, stable-effect p `r pv(rec$p_stable)`). For five reviews they rest on a fraction of the members (Step 3), so they say how the reviews' selections moved, not how their published values did.
 - **Broad samples only** leaves `r broad$scored` scored pairs, published `r broad_years[1]`–`r broad_years[2]` and scored against only the `r nw(length(broad_reviews))` earliest reviews. Its pooled gain (`r sgn(broad$pooled_gain)`, p `r pv(broad$p_stable)`) is negative because one of its `r nw(broad$pairs)` pairs is Van den Putte's overshoot.
@@ -507,7 +510,7 @@ theory <- data.frame(review_id = c("Hypo1990", "Hypo2000"), relation = "Int_to_B
                      estimate = atanh(c(.50, .40)), se = .05, kind = "theory")
 fit_t <- suppressWarnings(qtp_reviews(samples, merge(reviews, theory, all = TRUE),
                                       membership = members))
-prog_t <- qtp_progress(fit_t, draws = 200, seed = 1)
+prog_t <- qtp_progress(fit_t, seed = 1)
 prog_t$pairs[prog_t$pairs$block == "theory",
              c("review_a", "review_b", "n", "clusters", "crps_gain", "crps_gain_se",
                "expected_crps_gain", "p_stable_crps")]
@@ -565,7 +568,7 @@ For the example, the results paragraph could read:
 
 > Eight meta-analyses of the intention–behavior correlation (1988–2011) were scored as forecasts of the later primary samples they had not pooled (`r n_scored` review–sample pairs; `r n_scored_samples` samples from `r n_scored_papers` papers), against a running random-effects meta-analysis of all earlier samples. Taken together, the reviews forecast new samples about as well as the running meta-analysis (CRPS skill `r sgn(s_all$skill_crps)`, SE `r num(s_all$skill_crps_se)`), and successive reviews did not improve on their predecessors beyond what their precision explains (pooled gain `r sgn(rel$crps_gain, 4)`, stable-effect p `r pv(rel$p_stable_crps)` from `r progress$settings$draws` draws). Van den Putte's (1993) estimate overshot later samples and the next review corrected it. The reviews' forecasts were too high on average (mean z `r num(s_all$mean_z, 2)`) and sample estimates declined by `r num(-tr$trend_per_decade)` z per decade. In the first four pairs of successive reviews the gains had the same sign across sample sets and intention measures (in the fifth they differed, in strata of `r n_be5` and `r n_bi5` samples), and the conclusions held under alternative holdouts, heterogeneity estimates, within-paper correlations and cutoff years. Scoring random-effects pools of the reviews' members instead of their published values, or broad samples only, changes the question and the answer (sensitivity table). Membership is incomplete for five reviews, and all samples after 1992 come from domain-specific reviews. Because the theories state no value for this link, these results concern knowledge progress, not theory progress.
 
-The p-value in that paragraph comes from 200 draws on this page; a report would use the default 2,000 and give its Monte Carlo SE.
+A report would also give the Monte Carlo SE of this p-value.
 
 ```{r session}
 packageVersion("qtpR")

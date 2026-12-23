@@ -12,7 +12,13 @@ To be filled in from the runs on the version that is submitted:
 
 ## R CMD check results
 
-To be filled in. For 0.2.0: 0 errors, 0 warnings, 0 notes on all of the above. The CRAN incoming checks were not part of those runs.
+To be filled in. For 0.3.0 (2026-12-23): 0 errors, 0 warnings, 0 notes in the local run and on GitHub Actions.
+
+The CRAN incoming checks, run locally, gave three notes:
+
+* New submission.
+* Five examples took 5 to 9 seconds of elapsed time while another check ran on the same computer. Their computing time is at most 4 seconds.
+* Math rendering in the HTML manual was not checked, because V8 is not installed on that computer.
 
 ## Notes for the reviewer
 

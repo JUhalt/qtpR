@@ -18,7 +18,9 @@ qtp_simulate(years = 2000:2009, delta = 0.3, se = 0.08, drift = 0, tau = 0)
 \item{tau}{Between-study SD of true effects around the trend.}
 }
 \value{
-A data frame ready for \code{qtp(commitment = "provided")}, including the
+A data frame with the columns that \code{qtp(commitment = "provided")}
+reads (\code{source_id}, \code{relation}, \code{year}, \code{estimate}, \code{se}, \code{delta},
+\code{delta_se}, \code{anchor_type}, \code{anchor_id}, \code{anchor_year}) and the
 generating \code{truth}.
 }
 \description{

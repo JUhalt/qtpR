@@ -246,9 +246,10 @@
 #'   `sample_id` or `paper_id` (a paper stands for all its samples), and
 #'   optionally `relation` (blank: every relation of the review), as in
 #'   `qtp_template(type = "membership")`. It is combined with `pooled_in`.
-#'   Without a `pooled_in` column, `NULL` is an error, so that missing
-#'   membership is never mistaken for none: members scored as forecasts of
-#'   themselves would flatter the reviews.
+#'   Without a `pooled_in` column, `NULL` is an error, because members scored
+#'   as forecasts of themselves would flatter the reviews. A `pooled_in`
+#'   column that is blank in every row is read as "no sample was pooled",
+#'   with a warning.
 #' @param commitment `"published"` (default) scores the published estimates;
 #'   `"recomputed"` scores a random-effects pool of each review's members in
 #'   the data. See Commitments.
@@ -711,17 +712,18 @@ review_sheet <- function(data, columns, s) {
 # Validates the reviews sheet, fills cutoff_year, model, kind and corrected,
 # and sorts the rows by relation and date. Column .row keeps the input row.
 # Columns with the name of one that the fit adds are dropped, because the fit
-# computes them. A sheet with all of them is fit$reviews passed back; in any
-# other sheet they are the user's own, and the attribute "not_kept" names them.
+# computes them. A sheet with all of them is fit$reviews passed back (without
+# corrected_supplied if the fit was made before version 0.3.0); in any other
+# sheet they are the user's own, and the attribute "not_kept" names them.
 prepare_reviews <- function(reviews) {
   if (!is.data.frame(reviews) || !nrow(reviews) || anyDuplicated(names(reviews)))
     stop("reviews must be a nonempty data frame with unique column names (see ",
          "qtp_template(type = \"reviews\"))", call. = FALSE)
   rv <- as.data.frame(reviews, stringsAsFactors = FALSE)
   not_kept <- intersect(names(rv), review_fit_columns)
-  passed_back <- length(not_kept) == length(review_fit_columns)
+  passed_back <- all(setdiff(review_fit_columns, "corrected_supplied") %in% not_kept)
   filled <- if (passed_back) as.character(rv$cutoff_supplied) %in% "FALSE"
-  unflagged <- passed_back & as.character(rv[["corrected_supplied"]] %||% NA) %in% "FALSE"
+  unflagged <- passed_back & as.character(rv[["corrected_supplied"]] %||% FALSE) %in% "FALSE"
   rv <- rv[setdiff(names(rv), not_kept)]
   absent <- setdiff(c("review_id", "relation", "year"), names(rv))
   if (length(absent))
@@ -828,19 +830,19 @@ review_flag <- function(x, ids) {
 
 # Stops when the samples and reviews of a relation use different metrics.
 check_review_metrics <- function(s, rv) {
-  if (!"metric" %in% names(s) || all(is.na(rv$metric))) return(invisible())
+  if (all(is.na(rv$metric))) return(invisible())
   for (r in intersect(unique(s$relation), rv$relation)) {
-    sm <- unique(stats::na.omit(s$metric[s$relation == r]))
+    sm <- unique(stats::na.omit(s[["metric"]][s$relation == r]))
     rows <- which(rv$relation == r & !is.na(rv$metric))
     if (length(union(sm, rv$metric[rows])) < 2L) next
     if (length(sm) == 1L) rows <- rows[rv$metric[rows] != sm]
-    stop("Relation '", r, "' mixes effect metrics: the samples use ",
-         paste(sm, collapse = ", "), " but the reviews use ",
+    alike <- same_metric_advice(c(sm, rv$metric[rows]))
+    stop("Relation '", r, "' mixes effect metrics: ",
+         if (length(sm)) paste0("the samples use ", paste(sm, collapse = ", "), " but "), "the reviews use ",
          describe_rows(rv$.row[rows], paste0(rv$review_id[rows], ": ", rv$metric[rows]), "row"),
-         if (length(unique(tolower(c(sm, rv$metric[rows])))) == 1L)
-           ". The labels differ only in upper and lower case: write them alike." else
-             paste0(". Put the reviews on the samples' analysis scale (for correlations, Fisher z; ",
-                    "see qtp_fisher_z())."), call. = FALSE)
+         if (nzchar(alike)) alike else
+           ". Put the reviews on the samples' analysis scale (for correlations, Fisher z; see qtp_fisher_z())",
+         ".", call. = FALSE)
   }
 }
 
@@ -931,7 +933,9 @@ prepare_membership <- function(membership, s, rv, has_pooled_in) {
     labels <- unique(unknown_review$review_id)
     text <- vapply(labels, function(r) {
       x <- unknown_review[unknown_review$review_id == r, , drop = FALSE]
-      near <- if (r %in% rv$review_id) "" else near_match(r, rv$review_id)
+      parts <- trimws(strsplit(r, ",", fixed = TRUE)[[1L]])
+      near <- if (r %in% rv$review_id) "" else if (length(parts) > 1L && all(parts %in% rv$review_id))
+        "separate review IDs with semicolons" else near_match(r, rv$review_id)
       rels <- unique(stats::na.omit(x$relation))
       known <- if (r %in% rv$review_id) paste0(" for relation ", paste(rels, collapse = ", "))
       paste0("'", r, "'", known, " (", list_items(unique(x$origin), 3L),
@@ -1294,6 +1298,9 @@ no_review_rows_message <- function(d, rv, info, s, holdout, commitment) {
   if (lacking || (commitment == "recomputed" && any(blank & !theory & listed)) ||
       (!length(advice) && !all(usable)))
     advice <- c(advice, "supply estimate and se for the samples")
+  if (all(s$year < 1000) != all(rv$year < 1000))
+    advice <- c(paste0("check the years: those of the ", if (all(s$year < 1000)) "samples" else "reviews",
+                       " have fewer than four digits"), advice)
   paste0(start, ". Excluded review-sample pairs: ",
          format_counts(stats::setNames(as.integer(counts), reasons)),
          if (lacking) paste0("; included pairs lacking an estimate or SE: ", lacking),
@@ -1357,7 +1364,28 @@ review_issues <- function(fit, membership_issues, not_kept, declared_none) {
   multi_row <- d$review_id %in% info$review_id[multi]
   row_review <- ifelse(multi_row, paste0(d$review_id, ", relation ", d$relation), d$review_id)
 
-  issues <- c(issues, membership_issues$unknown_sample, membership_issues$unknown_review)
+  # A blank metric is that of the relation's other reviews and samples
+  metric <- fill_metric(c(info$metric, s[["metric"]]), c(info$relation, if ("metric" %in% names(s)) s$relation))[seq_len(nrow(info))]
+  metric[info$corrected %in% TRUE] <- NA
+  # build_samples() checks the samples by their own sheet. What it could not
+  # see is checked here: the metric of a relation that only the reviews state,
+  # a metric added to a qtp_samples table, and years of samples that are all
+  # short. The effect rows are checked when the fit has them.
+  own <- if ("metric" %in% names(s)) fill_metric(s$metric, s$relation) else rep(NA_character_, nrow(s))
+  stated <- fill_metric(c(own, info$metric), c(s$relation, info$relation))[seq_len(nrow(s))]
+  same <- s$estimate == attr(s, "judged")[paste(s$relation, s$sample_id, sep = "\r")]
+  stated[if (is.null(fit$sheet)) which(same) else !is.na(own)] <- NA
+  effects <- if (is.null(fit$sheet)) s else fit$sheet
+  if (!is.null(fit$sheet)) stated <- stated[match(effects$relation, s$relation)]
+  several <- s$sample_id[duplicated(s$sample_id)]
+  named <- function(x) ifelse(x$sample_id %in% several, paste0(x$sample_id, " (", x$relation, ")"), x$sample_id)
+  issues <- c(outside_r_issue(effects$estimate, stated, named(effects),
+                              "sample estimate(s)", if (!is.null(fit$sheet)) "row"),
+              if (!any(s$year >= 1000)) odd_year_issue(s$year, named(s), "sample year", NULL, info$year),
+              outside_r_issue(info$estimate, metric, name, "published estimate(s)", NULL),
+              odd_year_issue(info$year, name, "review year", NULL, s$year),
+              odd_year_issue(ifelse(info$cutoff_supplied, info$cutoff_year, NA), name, "cutoff_year", NULL, s$year),
+              membership_issues$unknown_sample, membership_issues$unknown_review)
   only_reviews <- setdiff(unique(info$relation), s$relation)
   add(length(only_reviews) > 0L, paste0(
     length(only_reviews), " relation(s) of the reviews have no samples, so their reviews were ",

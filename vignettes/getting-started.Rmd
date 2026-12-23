@@ -27,7 +27,7 @@ fit
 
 Of 501 rows, 291 count as tests of a commitment, and 267 of those have the estimate and SE needed for a score. The 93 rows that are levels of a moderator are set apart: each is its own commitment and is never scored (`?qtpR`). The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
-- **No commitment.** Fourteen rows have a blank `delta` and are not scored; twelve of them are moderator levels set apart without an SE.
+- **No commitment.** Thirteen rows have a blank `delta` and are not scored; twelve of them are moderator levels set apart without an SE.
 - **Retrodictions.** Rows published before their commitment can't test it.
 - **No score.** Some included rows lack an estimate or SE.
 - **Thin relations.** Many relations are scored on only one later source.
@@ -133,7 +133,7 @@ samples[c("sample_id", "paper_id", "year", "estimate", "se", "pooled_in")]
 reviews[c("review_id", "year", "cutoff_year", "estimate", "se", "tau", "k", "model")]
 ```
 
-Write blank sheets with `qtp_template(type = "samples")` and `qtp_template(type = "reviews")`. Instead of `pooled_in`, membership can come from a sheet coded from each review's table of included studies (`qtp_template(type = "membership")`). Without either, `qtp_reviews()` stops, so that missing membership is never mistaken for none; `membership = FALSE` declares that no sample in the data was pooled. Convert correlations with `qtp_fisher_z()` and confidence intervals with `qtp_se_from_ci()`; `?qtp_reviews` has a field guide for entering common kinds of review.
+Write blank sheets with `qtp_template(type = "samples")` and `qtp_template(type = "reviews")`. Instead of `pooled_in`, membership can come from a sheet coded from each review's table of included studies (`qtp_template(type = "membership")`). Without a `pooled_in` column and without such a sheet, `qtp_reviews()` stops; `membership = FALSE` declares that no sample in the data was pooled. A `pooled_in` column that is blank in every row is read as "no sample was pooled", with a warning. Convert correlations with `qtp_fisher_z()` and confidence intervals with `qtp_se_from_ci()`; `?qtp_reviews` has a field guide for entering common kinds of review.
 
 ```{r reviews-fit}
 fit_rev <- qtp_reviews(samples, reviews, tau = .05)

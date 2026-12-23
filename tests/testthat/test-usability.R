@@ -59,7 +59,14 @@ test_that("qtp_compare() errors name its own arguments", {
   expect_error(call(revised = c(.2, .3, .4), tau = .05), "^revised must")
   expect_error(call(tau = -1), "predecessor_se and tau nonnegative", fixed = TRUE)
   expect_error(call(se = c(-.06, .07), tau = .05), "^se must be positive$")
-  expect_error(call(), "qtp_tau(estimate, se, relation)[relation]", fixed = TRUE)
+  expect_error(call(), "qtp_tau(estimate, se, relation)[as.character(relation)]", fixed = TRUE)
+  # That advice gives each row the tau of its relation, also for a factor whose
+  # levels are in another order than the relations
+  relation <- factor(rep(c("b", "a"), each = 3), levels = c("b", "a"))
+  estimate <- c(.1, .5, .9, .30, .31, .32)
+  tau <- qtp_tau(estimate, rep(.05, 6), relation)[as.character(relation)]
+  expect_identical(unname(tau[1:3]), rep(qtp_tau(estimate[1:3], .05)[["all"]], 3))
+  expect_identical(unname(tau[4:6]), rep(qtp_tau(estimate[4:6], .05)[["all"]], 3))
   expect_error(qtp_compare(list(), .1, .2, .3, tau = 0), "use qtp_versions()", fixed = TRUE)
 })
 

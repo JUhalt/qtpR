@@ -451,6 +451,12 @@ test_that("pairs follow the dates, and concurrent reviews are never paired", {
   expect_identical(x$relations$pairs, 5L)
   expect_identical(x$relations$n, sum(x$pairs$n))
   expect_identical(x$pairs$overlap_known, c(FALSE, FALSE, TRUE, FALSE, FALSE))
+  # A review after the last sample adds pairs, but none with a common sample
+  late <- progress_sheets()$reviews
+  late <- rbind(late, transform(late[2, ], review_id = "R9", year = 2030, cutoff_year = 2030))
+  x <- qtp_progress(progress_example(reviews = late), pairs = "all", draws = 0)
+  expect_identical(x$relations$pairs, sum(x$pairs$n > 0L))
+  expect_lt(x$relations$pairs, nrow(x$pairs))
 })
 
 test_that("relations get their own pooled tests, Holm-adjusted across relations", {

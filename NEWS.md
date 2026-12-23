@@ -1,8 +1,21 @@
-# qtpR (development version)
+# qtpR 0.3.0
+
+The version before 1.0.0. If you update from 0.2.0, three points matter:
+
+- **Some results were wrong.** Fit again if you passed a column name as a named string, such as `se = cols["se"]`; if your effects are in very small units; or if `k` is blank in your reviews sheet and some listed members have no estimate or SE. The section "Results that were wrong" lists all cases. The scores of the bundled examples do not change.
+- **Some old names and defaults end at 1.0.0.** They still work and give a warning that names the new use.
+- **`qtp_check()` warns only where a published source or a simulation supports the rule.** Two more of its checks give at most a note when tau is estimated, which is the default.
+
+## Checks of this version
+
+* `tools/check-release.sh` (`R CMD check --as-cran`) gives Status OK on Windows (R 4.6.2), run locally on 2026-12-23.
+* The full set of GitHub checks passed on 2026-12-23 (run 51259744096), each with Status OK: macOS and Windows with the current R, and Ubuntu with R-devel, the current R, the previous minor version and R 4.5.0, the declared minimum.
+* The incoming checks of CRAN, run locally on 2026-12-23, gave no error and no warning. The notes: this is a new submission; five examples took 5 to 9 seconds while another check ran beside it (at most 4 seconds of computing time); and the rendering of formulas in the HTML manual was not checked, because the package V8 is not installed there.
+* The tests run 99.7% of the lines of code.
 
 ## Old names and defaults that end
 
-These uses still work, with a warning, and give the same results with the two exceptions below. Version 1.0.0 will not have them.
+These uses still work, with a warning, and give the same results with the exceptions below. Version 1.0.0 will not have them.
 
 | Old | New |
 |---|---|
@@ -10,12 +23,12 @@ These uses still work, with a warning, and give the same results with the two ex
 | `qtp_founders()` without `commitment` | Choose `"provided"` or `"earliest"`, as in `qtp()` |
 | `qtp_sensitivity(thresholds = )` and its column `policy` | `error_rates =` and the column `holdout`, the name that `qtp()` and `qtp_reviews()` use. Both columns are there until 1.0.0; the column gives no warning |
 | `hq_original()`, `hq_signed()`, `hq_bayes()` | The columns `hq_positive`, `hq_signed` and `log_bf` of `qtp_hq()` |
-| `qtp_plot()`, `qtp_table()` | `plot()` on the result of `qtp_trajectory()` or `qtp_periods()`, which now names the score on its axis; `knitr::kable()` |
+| `qtp_plot()`, `qtp_table()` | `plot()` on the result of `qtp_trajectory()`, which now names the score on its axis, or of `qtp_periods()`; `knitr::kable()` |
 | `qtp_check(ci_tol = )` | `qtp_check(thresholds = list(ci_tol = ))` |
 | The thresholds `sens_coverage`, `sens_skill_se`, `pit_serious`, `dev_serious` and `flip_serious` | None. They have no effect |
 | `qtp(exclude_founders = )`, deprecated since before 0.1.0 | `holdout =` |
 
-The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
+The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `pit_serious` looser than `pit_warning` (its default .01 included, when you set `pit_warning` below that) gave a note of its own. In the same way, `flip_warning` alone now decides about sign flips. Before, a `flip_warning` above `flip_serious` (default 1.96) worked as 1.96; this shows only when `infl_se` is loosened as well. A shortened name, such as `qtp_sensitivity(fit, threshold = .02)`, stops.
 
 `?qtp` now promises that the columns of `fit$rows` that it names stay the same in all versions 1.x.
 
@@ -23,7 +36,8 @@ The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `p
 
 - `qtp()`, `qtp_prepare()`, `qtp_samples()` and `qtp_reviews()` ignored a column name given as a named string, such as `se = cols["se"]`, and used the default column without a message. If you passed names this way, fit again: the scores may be wrong.
 - `qtp_progress()` could report p < .001 for the change and for the stable-effect test when two published reviews had pooled the same samples and had the same SE. The SE of the change is 0 then, and rounding error was read as a tiny SE. Such pairs have no test now, also in the pooled and Holm-adjusted results. The SE of the change between two reviews that are almost the same is now exact. The conditional test had the same fault: a gain that was the same in every paper gave p < .001 from an SE of 1e-18, and now has no test.
-- Effects in very small units (below about 1e-6, such as physical constants in SI units) gave wrong values: `tau_star` and the scores of `qtp_reviews()`, the p-values of `qtp_progress()` and `qtp_versions()`, and the Paule-Mandel and REML estimates of tau and the interval for tau in `qtp_check()`. Results no longer depend on the unit. Results in ordinary units do not change.
+- Effects in very small units (below about 1e-6, such as physical constants in SI units) gave wrong values: `tau_star` and the scores of `qtp_reviews()`, the p-values of `qtp_progress()` and `qtp_versions()`, and the Paule-Mandel and REML estimates of tau and the interval for tau in `qtp_check()`. `qtp_check()` stopped with "system is computationally singular", and counted every SE as one from a rounded interval. Results no longer depend on the unit, except in the checks for rounded SEs, which look for intervals printed with two decimals. Scores in ordinary units do not change. The simulated p-values of `qtp_progress()` (`p_stable_*`, `p_holm_*`) and the values `null_mean_*` can change at the same seed for reviews whose uncertainty comes entirely from their members in the data, because rounding error no longer decides which random numbers are drawn. In the bundled data this happens for the integrated threat example when all samples are scored.
+- When `k` is blank in the reviews sheet, `qtp_reviews()` now uses the number of members listed in the data, also those without an estimate or SE. It used the number with both, which made the back-solved tau too small and, for a review whose members are alike, the commitment look less certain than it was. As with a given `k`, the members with an estimate and SE stand in for all. If the missing ones are much less precise, the commitment now looks too certain. The scores of reviews with `k`, of reviews without any usable member, and of the bundled examples do not change. An issue now names listed members without an estimate or SE. In `qtp_diagnostics()` they count as recorded, so `candidate_unrecorded` is empty when all `k` members are listed.
 - `qtp_reviews()` read a column such as `corrected_rho` as the flag `corrected` when the sheet had no column of that name. A column of the sheet with the name of a computed column, such as `included`, appeared twice in `fit$reviews`, and the issues read the user's values. `fit$reviews` now holds the computed values and can be edited and passed back.
 - `qtp_se_from_ci()` returned `Inf` or `NaN` for an infinite confidence limit, and `qtp_fisher_z()` an SE of 0 for an infinite sample size. Both now stop and name the positions.
 - `plot(fit, type = "calibration")` showed rows without an SE and counted them as scored rows. For the TPB example it said 291; it now says 267, as `summary()` does.
@@ -31,30 +45,38 @@ The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `p
 
 ## `qtp_check()`
 
-- **`coverage_narrow` and `ref_coverage_narrow` give at most a note when tau is estimated**, which is the default. In simulations with a rule fixed before they ran, they warned in up to .088 of sound programs, because an estimated tau is often too small in some relation. With a supplied tau they can still warn. In the bundled data this changes one case: when all ITT samples are scored, both go from a warning to a note.
-- **`icc_z` and `pit_commitment` can give a warning again**, each with a new rule. `icc_z` warns when an F test finds differences between sources (p < .025, new threshold `icc_p`); its design effect stays as a description. `pit_commitment` warns when twice the median p is below .05; `pit_reference` uses the same rule and gives at most a note. In a simulation with a rule fixed before it ran, chance gave these warnings in at most .032 of sound programs. They apply to `qtp()` fits with the default tau; elsewhere, or with a threshold that is easier to pass, the two checks give at most a note. **On the bundled TPB data, `icc_z` now warns:** rows from one source are correlated. No score changes. `deff_warning` no longer affects `icc_z`, and `pit_serious` has no effect. `icc_z` counts an observation once when theory versions are stacked, and is N/A when each relation has the rows of one source. See "The dependence and calibration rules and their evidence" in `?qtp_check`.
-- The HQ shares in `hq_concentration`, `hq_se_rounding` and `se_rounding` divided by a signed sum, so rows for and against the theory cancelled out, and the shares could be negative or above 100%. They are now shares of absolute values. **On the bundled TPB data, rows with rounded SEs hold 45.7% of unscaled HQ (17.6% before), so `hq_se_rounding` is now a note.** No score changes. `x$hq` has a new column, `hq_unscaled_top5_abs_share`. `hq_concentration` no longer applies a cut-off that so few rows would pass whatever their values.
+- `qtp_check()` stopped with an error when the SEs of 10 or more estimates of a relation came from intervals of one width, for example by `qtp_se_from_ci()`. The error was "system is computationally singular".
+
+- **`coverage_narrow` and `ref_coverage_narrow` give at most a note when tau is estimated**, which is the default. In simulations with a rule fixed before they ran, they warned in up to .088 of sound programs, because an estimated tau is often too small in some relation. With a supplied tau they can still warn. With the default settings this changes one case in the bundled data: when all ITT samples are scored, both go from a warning to a note. With another `holdout`, or with `commitment = "recomputed"`, it changes `coverage_narrow` in more cases. The finding says that tau was estimated.
+- **`icc_z` and `pit_commitment` have new rules and still give at most a note.** In simulations, chance passed the old cut-offs too often. It also passes the new ones too often for a warning in some programs, mostly when relations have few estimates. `?qtp_check` says in which, under "The dependence and calibration rules and their evidence".
+- **`pit_commitment` and `pit_reference`** are past their cut-off when twice the median p is below .05; before, the median p itself had to be. `pit_serious` has no effect.
+- **`icc_z`** is past its cut-off when an F test finds that estimates of one source are alike (p < .025, new threshold `icc_p`). Its design effect stays as a description, and `deff_warning` no longer affects it. The test takes no commitment, so a commitment that is off does not look like dependence, and an observation scored for several theory versions or reviews counts once. The bundled TPB data stay past the cut-off: rows from one source are correlated. The intention-behavior example no longer is: with each sample counted once, the test does not show that samples of one paper are alike (p = .076). In `x$flags` its `statistic` is now `cluster_p`, the p-value, and no longer `deff`; the design effect is in `x$dependence`. The check is N/A when the test cannot be computed and the design effect is low, and still passes when no source has two scored rows. The finding says when the design effect would be too low, which happens when relations have few sources that report in few other relations.
+- The HQ shares in `hq_concentration`, `hq_se_rounding` and `se_rounding` divided by a signed sum, so rows for and against the theory cancelled out, and the shares could be negative or above 100%. They are now shares of absolute values. **On the bundled TPB data, rows with rounded SEs hold 45.7% of unscaled HQ (17.6% before), so `hq_se_rounding` is now a note, and the note of `se_rounding` is now past its untested cut-off.** No score changes. `x$hq` has a new column, `hq_unscaled_top5_abs_share`. In `x$flags` the `statistic` of `hq_concentration` is now `top5_abs_share`. The check no longer applies a cut-off that so few rows would pass whatever their values.
 - `qtp_check()` stopped with an error when the HQ or TQ of the scored rows summed to 0, for example when every row was in the dead zone.
-- `effect_type` passed although nothing was compared. Blank, unknown and unrecognized types are now notes. For `qtp_reviews()` fits the check uses the column `corrected` of the reviews sheet, so a stated type that does not match can now give FAIL; a blank gives a note. `fit$reviews` has a new column, `corrected_supplied`, like `cutoff_supplied`.
+- `effect_type` passed although nothing was compared. Blank types, and commitments whose type is missing or not recognized, are now notes. In `qtp()` fits, a blank `delta_effect_type` is now read from the rows of the founding source, relation by relation. A mismatch that the blank hid before now gives FAIL. For `qtp_reviews()` fits the check uses the column `corrected` of the reviews sheet, so a stated type that does not match can now give FAIL. A blank counts as `FALSE` (observed); where no scored row is observed it gives a note instead of FAIL. `fit$reviews` has a new column, `corrected_supplied`, like `cutoff_supplied`.
 - Other checks passed, or gave a wrong reason, when they could not judge: the influence checks when only one source is left, `published_vs_recomputed` for reviews without members in the data, and `icc_z` and `icc_skill` when each relation has one row. They now say what was not judged.
 - CI bounds and sample sizes stored as factors were read as level codes. Entries that are not numbers, such as `1,200`, are now named, and so are cells of `primary_studies` with commas instead of semicolons.
 - `labels_case` treated unrelated labels in other scripts as duplicates and missed labels that differ only in a period. Reviews and relations whose joined names are equal are no longer merged.
+- The influence checks reported a changed sign when the mean went to 0, and named huge shifts when all skill was rounding error, for example when all later estimates are from one year.
+- `outliers` names its rows. The advice for `icc_z` and `skill_log_tails` no longer claims more than the finding shows.
 - `trend` could warn about identical estimates because of rounding error, and `min_k_trend_flag` and `min_k_pet` had no effect below `min_k_trend`.
 - More names of metrics are recognized, such as `Pearson r` and `Fisher's z`; `r2` is no longer read as a correlation.
 - Several messages were wrong, among them the formula for implied N, the level of the Q-profile interval and the clustering of skill.
 
 ## Input rules
 
-- When `k` is blank in the reviews sheet, `qtp_reviews()` now uses the number of members listed in the data, also those without an estimate or SE. It used the number with both, which made the back-solved tau too small and, for a review whose members are alike, the commitment look less certain than it was. As with a given `k`, the members with an estimate and SE stand in for all. If the missing ones are much less precise, the commitment now looks too certain. Reviews with `k`, reviews without any usable member, and the bundled examples do not change.
 - `qtp()` stops when the SE of a row with a blank `metric` is on another scale than its relation (`se_metric`), and when the SEs of a relation are on several scales. Both were scored without a message.
+- `qtp()`, `qtp_samples()` and `qtp_reviews()` raise an issue for correlations outside [-1, 1] when `metric` says that they are correlations, and for years after 2100 or with fewer than four digits (beside years with four). These are nearly always typing errors: one 18 typed for .18 could make a program look better than its reference, with a confidence interval that left out zero. The values are still scored as entered.
+- `qtp_reviews()` stops when the reviews of a relation state different metrics and the samples sheet has no `metric` column. Before, it stopped only when the samples had that column, and otherwise scored one of the reviews on the wrong scale.
 - `qtp_check()` warns about shared primary studies also when other rows leave `primary_studies` blank. Before, one blank cell turned the warning into a note.
+- In the `relations` table of `qtp_progress()`, `pairs` counts the pairs of reviews that have a common sample. It counted all pairs, so the print could say "over 2 pairs" when one of them had no sample.
 - The print of `qtp_progress()` says when two reviews pooled the same samples (counting those with an estimate and SE), because the change between them then comes from the analysis, or from other samples.
 
 ## Messages and small fixes
 
 - A review whose SE equals the fixed-effect SE of its members, up to the rounding of the printed SE, is no longer reported as having an SE that is too small.
 - `qtp_reviews()` checks a table from `qtp_samples()` that was changed by hand. `qtp_samples()` and `qtp_reviews()` raise an issue when a sample with a blank paper cell is linked to the paper of other samples because its `sample_id` is their `paper_id`.
-- Messages of `qtp()`, `qtp_reviews()` and `qtp_overlap()` that gave advice that could not work, or did not say which rows or samples to look at, were corrected. Metric labels that differ only in upper and lower case are named as such. Long lists of rows are cut after five rows per entry, so that the end of a message is shown.
+- Messages of `qtp()`, `qtp_reviews()` and `qtp_overlap()` that gave advice that could not work, or did not say which rows or samples to look at, were corrected. Metric labels that differ only in upper and lower case, or that are names of one metric (`Pearson r` and `r`), are named as such. Review IDs joined by commas instead of semicolons get a hint. Long lists of rows are cut after five rows per entry, so that the end of a message is shown.
 - `did you mean` suggestions ignored letters outside a-z, so different names in other scripts or with different accents looked alike.
 - `qtp_tau()` returned a list for empty input, and left out observations with a missing group without saying so. It now returns a numeric vector and warns.
 - `qtp_template()` with a folder as its path and `overwrite = TRUE` wrote a file into the folder. `qtp_template()` and `qtp_read()` now ask for the name of one file, and `qtp_read()` recognizes membership sheets.
@@ -63,9 +85,9 @@ The exceptions: `pit_warning` alone now decides the two PIT checks. Before, a `p
 - Tests now run nearly every line of the package. They found most of the errors above.
 - Fixed: `qtp_report()` returned a fifth column and a misplaced settings text for `qtp_reviews()` fits with more than one relation, such as the integrated threat example. It now lists the within-paper correlation of each relation, and it counts commitments and reviews separately.
 - Error messages name the argument to use: when `qtp()` or `qtp_prepare()` does not find a column, the message says, for example, `effect = "its name"`. `qtp_template("samples")` and `qtp_read(path, "samples")` stop and point to `type =`; the first used to write the effects template to a file called "samples".
-- `qtp_tau()` warns when it leaves out observations with an SE of 0 or less, and stops for text input. It did both without a message.
+- `qtp_tau()` warns when it leaves out observations with an SE of 0 or less, which it did without a message, and stops for text input, which gave `NA` or an unclear error.
 - `qtp_accuracy()` names coverage columns after the level as given: `covered_97.5` for .975 (`covered_98` before). Two close levels now give two columns.
-- `?qtp` names every column of `fit$rows` and says what it holds, and a test fails when a column is added without one. `?qtp_check`, `?qtp_aggregate` and `?qtp_compare` name the columns they had left out.
+- `?qtp` names every column of `fit$rows` and says what it holds, and a test fails when a column is added without one. `?qtp_check` names the column `untested_cutoff`, and `?qtp_aggregate` and `?qtp_compare` name the columns they had left out. `?qtp_reviews` and the README said that missing membership always stops; a `pooled_in` column that is blank in every row gives a warning.
 - Folder paths of the maintainer's computer were removed from three archived extraction scripts and one review record. No result changes.
 
 # qtpR 0.2.0

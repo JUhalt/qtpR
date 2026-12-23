@@ -38,12 +38,12 @@ check_advice <- c(
   tau_fallback = "These rows borrowed tau from other relations or used 0: supply tau (tau = a named vector with one value per relation), or report their scores separately.",
   tau_sensitivity = "Descriptive: compare the scores under the fit's tau and under Paule-Mandel tau (x$tau_sensitivity). No threshold for a large change is warranted, so judge whether a conclusion depends on the choice; if it does, report both sets of results.",
   tau_hindsight = "Descriptive: the leave-one-out row shows how much each scored row informs its own tau (x$tau_sensitivity). No threshold for a large change is warranted; if a conclusion depends on it, report the leave-one-out results. A refit with tau = \"prequential\" uses no later row, but its intervals were often too narrow in simulations (see \"Relations with few rows\" in ?qtp).",
-  icc_z = "Rows from the same {cluster} are correlated: read mean z, coverage and the PIT tests on all rows as optimistic. Use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence, or analyze one row per {cluster}.",
+  icc_z = "Rows from the same {cluster} look correlated: read mean z, coverage and the PIT tests on all rows as optimistic. Use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence, or analyze one row per {cluster}.",
   icc_skill = "The skill SEs of summary(fit) are already clustered by {cluster}; report the effective sample size alongside n.",
   cluster_df = "Too few effective clusters for reliable cluster-robust tests: report skill descriptively, or add independent {clusters} before testing.",
   few_clusters_relation = "Results of single {groups} rest on few {clusters}: interpret the program-level aggregates (qtp_aggregate(fit, \"program\")) and treat {group} results as descriptive.",
   overlap = "If primary-study overlap is unknown or partly known, list each row's primary studies in a primary_studies column (semicolon-separated IDs). Where sources share primary studies, their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources.",
-  pit_commitment = "The commitments' predictive distributions do not fit the later evidence. Use the coverage, tails and founder checks to tell bias (location) from overconfidence (spread); this is a finding about the commitments, not a reason to drop rows.",
+  pit_commitment = "The commitments' predictive distributions do not fit the later evidence. Use the coverage, tails and founder checks to tell bias (location) from overconfidence (spread). With few estimates per {group}, the error of an estimated tau can cause this as well. It is not a reason to drop rows.",
   pit_reference = "The model shared by both forecasters (normal errors, this tau) fits poorly: check outliers, tau and the SEs.",
   pit_interpretation = "Read the commitment calibration together with the reference result, as the message states.",
   tails = "Too many estimates fall in the tails of a forecaster's predictive distribution. When the commitments' misses fall in one tail, the commitments are biased in that direction (see founder_deviation and trend); when both forecasters miss, or many rows have |z| > 3, suspect the shared model (tau, SEs, normality) or outliers.",
@@ -82,6 +82,10 @@ check_advice_variants <- list(
     unknown = "Primary-study overlap is unknown: list each row's primary studies in a primary_studies column (semicolon-separated IDs), or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     partial = "Overlap is only partly known: list the primary studies of every scored row, or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     known_shared = "Sources share primary studies, so their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources and report results both ways."),
+  icc_z = c(
+    not_shown = "The F test does not show, or could not test, that rows of one {cluster} are correlated, but the estimated design effect of z is high. Samples scored several times and commitments that are off can raise it too. If in doubt, use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence."),
+  skill_log_tails = c(
+    sign_only = "The direction of log skill is unclear: lead with CRPS skill, and report the mean and the median log skill."),
   effect_type = c(
     unknown = "Some effect types are not known, so it is open whether the commitments and the rows they are scored against are of one type: fill in the types that the message names."),
   tau_dl_outside_ci = c(
@@ -97,6 +101,15 @@ check_advice_variant <- function(key, x) {
   switch(key,
          se_rounding = , pit_reference = scale,
          overlap = x$overlap$state %||% NA_character_,
+         icc_z = {
+           f <- x$flags[x$flags$check == "icc_z", , drop = FALSE]
+           if (any(f$severity == "note" & (is.na(f$value) | f$value >= x$settings$thresholds$icc_p))) "not_shown" else
+             NA_character_
+         },
+         skill_log_tails = {
+           l <- x$influence[x$influence$score == "skill_log", , drop = FALSE][1L, ]
+           if (isTRUE(abs(l$mean - l$median) > l$se_cr2)) NA_character_ else "sign_only"
+         },
          # A table without a mix or a mismatch: the finding is a missing type
          effect_type = if (is.null(x$effect_type) || any(x$effect_type$mixed | x$effect_type$mismatch))
            NA_character_ else "unknown",
@@ -153,7 +166,9 @@ check_advice_for <- function(check, x = NULL) {
 #' tested, or is supported by the literature, can give FAIL or WARN (see
 #' "Which checks can warn" in [qtp_check()]). A figure past the cut-off of
 #' any other check is a NOTE "past an untested cut-off"; these are printed
-#' first among the notes and have `untested_cutoff = TRUE`. A check's verdict is that of its
+#' first among the notes and have `untested_cutoff = TRUE`. So is a finding
+#' of a check that can warn where its warning was not tested. Some checks
+#' have a level that gives an ordinary note. A check's verdict is that of its
 #' worst finding, and an assumption's verdict is that of its worst check.
 #'
 #' @param x,object A `qtp_check` object.

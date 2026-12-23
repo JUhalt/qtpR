@@ -45,9 +45,10 @@ pooled by any review; or a data frame with columns \code{review_id}, either
 \code{sample_id} or \code{paper_id} (a paper stands for all its samples), and
 optionally \code{relation} (blank: every relation of the review), as in
 \code{qtp_template(type = "membership")}. It is combined with \code{pooled_in}.
-Without a \code{pooled_in} column, \code{NULL} is an error, so that missing
-membership is never mistaken for none: members scored as forecasts of
-themselves would flatter the reviews.}
+Without a \code{pooled_in} column, \code{NULL} is an error, because members scored
+as forecasts of themselves would flatter the reviews. A \code{pooled_in}
+column that is blank in every row is read as "no sample was pooled",
+with a warning.}
 
 \item{commitment}{\code{"published"} (default) scores the published estimates;
 \code{"recomputed"} scores a random-effects pool of each review's members in

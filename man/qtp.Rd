@@ -240,8 +240,12 @@ the first five are read from the data): \code{delta}, the committed value;
 \code{delta_se}, its stated uncertainty; \code{anchor_id}, the source or sources
 it comes from; \code{anchor_year}, their year; \code{anchor_type}, the kind of
 commitment; \code{anchor_tau_share}, the share of \eqn{\tau^2} added to the
-commitment's variance (1 divided by the number of source IDs it
-names when it is an estimate from these data, otherwise 0).
+commitment's variance: with \code{commitment = "earliest"},
+\eqn{\sum w^2 / (\sum w)^2} over the pooled founding estimates with
+weights \eqn{w = 1/se^2}, which is 1 for a single estimate; with
+\code{"provided"}, 1/k for a commitment that is not theory-derived and names
+k source IDs, at least one of which reports the relation in the data;
+otherwise 0 (see \code{\link[=qtp_founders]{qtp_founders()}}).
 \item \strong{Status and holdout}: \code{founder_status} (\code{"provided"},
 \code{"no_commitment"} or \code{"unknown_anchor"}; with
 \code{commitment = "earliest"}, \code{"resolved"}, \code{"pooled"}, \code{"tied"} or

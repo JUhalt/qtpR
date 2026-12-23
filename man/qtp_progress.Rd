@@ -73,7 +73,7 @@ one (\code{ref_status == "ok"}): \code{relation}, \code{review_id}, \code{kind},
 \code{n} is 0 with \code{reference = "none"}.
 \item \code{relations}: one row per relation with the \code{reviews} block pooled
 over its pairs, weighting every review-sample row equally: \code{relation},
-\code{pairs}, \code{n} (rows), \code{clusters}, \code{crps_gain}, \code{crps_gain_se},
+\code{pairs} (those with a common sample), \code{n} (rows), \code{clusters}, \code{crps_gain}, \code{crps_gain_se},
 \code{expected_crps_gain}, \code{p_stable_crps}, the same for the log score,
 and \code{p_holm_crps} and \code{p_holm_log} (Holm-adjusted across relations).
 \item \code{strata}: \code{NULL} without \code{by}; otherwise one row per pair and value of

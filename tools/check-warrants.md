@@ -1,6 +1,6 @@
 # Which checks of `qtp_check()` can warn
 
-*2026-12-21, issue 45. For the maintainer to review before the change is merged.*
+*2026-12-21, issue 45; in the package since 0.2.0. Updated 2026-12-22 for 0.3.0.*
 
 **The rule** (accepted 2026-12-20 with the 1.0 plan): a check whose cut-off has no support from the literature or from our own simulation reports a note, not a warning or a failure.
 
@@ -31,19 +31,25 @@ Two of these are judgment calls:
 
 ## Tested since: which notes may warn again (2026-12-22)
 
-`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. Two qualify, each with a new rule, and warn again with it: `icc_z` and `pit_commitment`. For other fits they stay notes. So the rows of these two checks in the tables below describe the former rules. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
+`studies/sim8-check-severity`, frozen before its run, tested seven checks for `qtp()` fits with the default tau. By the frozen rule two qualify, each with a new cut-off: `icc_z` and `pit_commitment`. **Both stay notes all the same**, because later runs found sound programs in which chance passes them too often (below). `pit_reference` uses the new PIT rule too. So the rows of these three checks in the tables below describe the former rules. The violations: every commitment off by one predictive SD (`pit_commitment`), errors within a source that correlate .3 (`icc_z`), t errors with 3 df (`pit_reference`), a stated predictive SD of .8 of the true one (`tails`), and one row 3.4 SDs off with an SE ten times too small (the tau checks).
 
 | Check | Record | Chance passes it, TPB layout; worst layout | It finds its violation, TPB layout |
 |---|---|---|---|
-| `pit_commitment`, twice the median p below .05 | may warn | .018; .030 | .978 |
-| `icc_z`, F test of source after relation below .025 | may warn | .015; .032 | .998 |
-| `pit_reference` | stays a note | .000; .064 | .002 |
+| `pit_commitment`, twice the median p below .05 | may warn (withdrawn, see below) | .018; .030 | .978 |
+| `icc_z`, F test of source after relation below .025 (on z; replaced, see below) | may warn (withdrawn, see below) | .015; .032 | .998 |
+| `pit_reference`, twice the median p below .05 | stays a note | .000; .040 | .000 |
 | `tails` | stays a note | .329; .808 | .884 |
 | `tau_dl_outside_ci` | stays a note | .840; .968 | .614 |
 | `tau_estimator_ratio` | stays a note | .734; .794 | .048 |
 | `tau_influential_row` | stays a note | .994; 1.000 | .846 |
 
-**The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` now give a note for such fits. The protocol asks for this before `pit_commitment` warns, because with these warnings a sound program with the TPB layout would get some calibration warning in .150 of cases; without them it is .046. `pit_serious` has no effect any more, since it would bring FAIL back.
+**`icc_z` has a new test since `studies/sim10-dependence-test` (2026-12-22).** The F test of sim8 took z = (estimate - commitment) / predictive SD. When commitments are off and SEs differ between sources, z is alike within a source although the rows are independent. That test then passed in up to .874 of programs. sim8 did not see it, because its sound programs had commitments that were right on average. `icc_z` now tests the estimates, without the commitments: chance passes the test in .019 (TPB layout) and at most .036 of programs in 24 layouts, whether the commitments are right or off, and it finds the dependence in .989. The rule was frozen before the run.
+
+**It uses relations with at least five estimates since `studies/sim11-small-relations` (2026-12-22), and gives at most a note.** With two estimates in a relation, a DerSimonian-Laird tau above 0 makes their standardized difference exactly 1. In programs of small relations the F test then passed p < .025 far too often: up to .152 with two or three estimates per relation and .083 with four. sim10 had no such program. With five or more, chance passes it in at most .041 of programs in each of 90 layouts (.018 in the TPB layout), and it still finds the dependence in .991. The rule was frozen before the run. The study did not leave out all rows of the founding source, as `qtp()` does by default. A check afterwards did, with no heterogeneity and one SE per source: up to .095 with five estimates per relation, .081 with six, .046 with eight and .036 with twelve. So the check has no support as a warning (issue 45).
+
+**`pit_commitment` gives at most a note too.** Programs with few estimates per relation and exact commitments were run after sim8 (`studies/sim8-check-severity/report/small-relations.R`). With commitments that are right and a true tau of .15, chance passes the rule in .447 to .850 of programs with two estimates per relation and in .077 to .117 with five. The test finds the error of the estimated tau, and more relations make this error easier to find. So no minimum number of estimates per relation gives a level that holds in every program.
+
+**The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` now give a note for such fits. `pit_serious` has no effect any more.
 
 ## Checks that change to a note
 

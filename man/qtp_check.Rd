@@ -108,7 +108,8 @@ cut-off that has no warrant yet), \code{message}), the tables \code{tau},
 \code{scale}, \code{influence}, \code{influence_units}, \code{effect_type}, \code{founder},
 \code{trend}, \code{labels}, \code{duplicates}, \code{ci}, \code{sign}, \code{se_rounding},
 \code{implied_n} and \code{hq} (\code{NULL} when not computed), and \code{settings}. Use
-\code{print()}, \code{summary()} (one row per check) and \code{as.data.frame()}.
+\code{print()}, \code{summary()} (one row per check) and \code{as.data.frame()}. The
+columns of the tables are not all described on this page and may change.
 }
 \description{
 Runs about 40 diagnostic checks on a fit returned by \code{\link[=qtp]{qtp()}} (or
@@ -149,26 +150,25 @@ because the data contradict themselves.\tabular{lll}{
    \code{coverage_wide}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}) \cr
    \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
    \code{trend} \tab warning \tab The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested \cr
-   \code{icc_z} \tab warning \tab Simulation: chance gives a warning in at most .032 of sound programs (\code{studies/sim8-check-severity}; see "The dependence and calibration rules and their evidence") \cr
-   \code{pit_commitment} \tab warning \tab Simulation: chance gives a warning in at most .030 of sound programs (the same study) \cr
 }
 
 
-An estimated tau is any tau but a number that you supply.
-
-\code{icc_z} and \code{pit_commitment} can warn only where they were tested:
-\code{qtp()} fits with the default tau of each relation (\code{tau = "relation"},
-DerSimonian-Laird). For other fits, \code{qtp_reviews()} included, and with a
-higher \code{icc_p} or \code{pit_warning} than the default, they give at most a note.
+An estimated tau is any tau but a number that you supply. A number that you
+estimated from the same data, for example with \code{\link[=qtp_tau]{qtp_tau()}}, counts as
+supplied, but no simulation supports a warning about it: read it as a note.
 
 Every other check gives \strong{at most a note}. Its cut-off is a convention or
 a judgment. Nobody has tested it for this use, or a test showed that it
-does not deserve a warning, so chance alone may often pass it (five such
+does not deserve a warning, so chance alone may often pass it (seven such
 checks are named below). When a figure is past such a cut-off, the
 finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
 untested cut-off". Read these notes first: some point to real errors, such
 as a block of values copied from one relation to another. The cut-offs are
-listed below under each group.
+listed below under each group. Some checks have a lower level, or only one
+level, that gives an ordinary note (\code{untested_cutoff = FALSE}); the
+column \code{untested_cutoff} of \code{x$flags} says which it is. A check that can
+warn also gets \code{untested_cutoff = TRUE} where its warning was not tested,
+for example \code{coverage_narrow} with an estimated tau.
 }
 
 \section{Group 1, data integrity (\code{"integrity"})}{
@@ -274,18 +274,33 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 2018).
 \itemize{
-\item \code{icc_z}: an F test of whether sources differ in z after differences
-between relations (between groups in a \code{qtp_reviews()} fit) are taken
-out: a warning when p < \code{icc_p}. The design effect of z describes how
-much the dependence matters; above \code{deff_note} it is a note when the F
-test does not warn. It is too low when most sources report in one
-relation only. An observation stacked for several theory versions
-counts once in the F test. Skipped when a source has several scored
-rows but each relation has only one, or only rows from one source:
-dependence within sources then cannot be told apart from differences
-between relations.
+\item \code{icc_z}: an F test of whether the estimates of sources (of papers in a
+\code{qtp_reviews()} fit) differ after differences between relations are
+taken out: past the cut-off when p < \code{icc_p}. With
+\eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
+\eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
+\eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
+source. Relations with fewer than five estimates are left out, unless
+you supply tau, because a tau estimated from so few fits them too
+closely for the test; so are relations with the rows of one source. No
+commitment enters, so a commitment that is off cannot look
+like dependence, and an observation that is scored for several theory
+versions or reviews counts once. The design effect of z describes how
+much the scored rows depend on each other; above \code{deff_note} it is a
+note when the F test is not past its cut-off. There, an observation
+counts each time it is scored, and commitments that are off can raise
+the design effect. Taking out differences between relations also takes
+out differences between sources, mostly when relations have few sources
+that report in few other relations. The design effect is then clearly too
+low if rows of one source are correlated, and the finding says so. When the F test cannot be computed, the finding says why, and it
+is N/A unless the design effect is above \code{deff_note}. When no source has
+two scored rows, there is nothing to test and the check passes. The check
+gives at most a note, because chance passes the test too often in
+some programs (see "The dependence and calibration rules and their
+evidence").
 \item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
-Skipped in the same case.
+Skipped when a source has several rows with skill but each relation has
+only one.
 \item \code{cluster_df}: smallest Satterthwaite df of the skill means: serious
 below \code{df_serious}; a note below \code{df_note}, past the cut-off below
 \code{df_warning}.
@@ -331,13 +346,15 @@ draws, each on its own random one-row-per-source selection). When no
 two rows share a forecast's error (every commitment stated exactly), the
 asymptotic p-values are used; they are exact for independent rows.
 \itemize{
-\item \code{pit_commitment}: a warning when twice the median Anderson-Darling p
-is below \code{pit_warning}; a rejection on all rows only is an ordinary
-note, and so is any rejection with \code{B = 0}, where the asymptotic p
-treats each commitment as exact and rejects too often when rows share a
-commitment's error.
-\item \code{pit_reference}: the same rule for the reference (a model check), which
-gives at most a note.
+\item \code{pit_commitment}: past the cut-off when twice the median
+Anderson-Darling p is below \code{pit_warning}; a rejection on all rows only
+is an ordinary note, and so is any rejection with \code{B = 0}, where the
+asymptotic p treats each commitment as exact and rejects too often when
+rows share a commitment's error. It gives at most a note, because the
+error of an estimated tau can put it past its cut-off as well; for a
+tau that you supply, a warning was not tested (see "The dependence and
+calibration rules and their evidence").
+\item \code{pit_reference}: the same rule for the reference (a model check).
 \item \code{pit_interpretation}: what the two results together mean.
 \item \code{tails}: more than \code{tail_ratio} times 2.5\% of rows (and at least
 \code{tail_min}) beyond one 95\% predictive limit (past the cut-off), or at
@@ -485,55 +502,90 @@ Five more names are accepted until version 1.0.0 and have no effect:
 \code{flip_serious}. Giving one of them a value of its own gives a warning.
 
 With a known tau, and with the shared forecast error in the null (or
-every commitment stated as exact), the PIT rule warns for a calibrated
-forecaster in at most \code{pit_warning} of programs, also when rows are
-dependent within sources. The all-row tests then reject too often. With
-\code{B = 0} the all-row test treats each
-forecast as exact, so for commitments with an uncertainty
-(\code{commitment_sd} > 0) it rejects far too often; it then gives at most a
-note. The commitment's location is tested by \code{founder_deviation}.
+every commitment stated as exact), twice the median p of a calibrated
+forecaster falls below \code{pit_warning} in at most \code{pit_warning} of
+programs, also when rows are dependent within sources. With an estimated
+tau it can do so far more often. The all-row tests reject too often when
+rows are dependent. With \code{B = 0} the all-row test treats each forecast as
+exact, so for commitments with an uncertainty (\code{commitment_sd} > 0) it
+rejects far too often. The commitment's location is tested by
+\code{founder_deviation}.
 }
 
 \section{The dependence and calibration rules and their evidence}{
 
-\code{icc_z} and \code{pit_commitment} were tested by a simulation whose decision
-rule was frozen before it ran (\code{studies/sim8-check-severity} in the
-source repository, 60,000 programs in 30 designs). A check may warn when
-chance alone gives a warning in at most .05 of sound programs in every
-design, and when it finds the violation it is for in at least .80 of
-programs with the layout of the bundled TPB sheet. Shares of programs
-with a warning:\tabular{lllll}{
-   Check \tab Sound, TPB layout \tab Sound, worst design \tab With its violation, TPB layout \tab With its violation, 4 relations of 12 rows \cr
-   \code{icc_z} \tab .015 \tab .032 \tab .998 \tab .518 \cr
-   \code{pit_commitment} \tab .018 \tab .030 \tab .978 \tab .558 \cr
+Seven checks were tested by a simulation whose decision rule was frozen
+before it ran, \code{studies/sim8-check-severity} in the source repository
+(60,000 programs in 30 designs). A check may warn when chance alone gives
+a warning in at most .05 of sound programs in every design, and when it
+finds the violation it is for in at least .80 of programs with the layout
+of the bundled TPB sheet. \code{pit_commitment} and \code{icc_z} met this rule
+there. Later simulations found other designs in which chance passes their
+cut-offs too often, so \strong{all seven give at most a note}. The simulations
+estimated tau. No warning was tested for a tau that you supply, so the
+checks give at most a note there too.
+
+\strong{\code{pit_commitment}}, twice the median p below .05:
+\itemize{
+\item \emph{What it finds.} When every commitment is too optimistic by one
+predictive SD, .978 of programs with the TPB layout are past the
+cut-off, and .558 with 4 relations of 12 rows. When the same bias points
+up in some relations and down in others, only .420 are. When a founding
+study itself is off, tau grows and hides part of the miss, so the check
+finds less. So a pass says little in small programs.
+\item \emph{What chance does.} In that simulation, at most .030 of sound programs
+were past the cut-off (.018 with the TPB layout). But when a relation
+has few estimates, its estimated tau can be far from the true one, and
+the test finds this error too. With commitments that are right and
+stated as exact, and a true tau of .15, .447 of programs with 30
+relations of two estimates were past the cut-off, and .850 with 75 such
+relations. With 12 and 30 relations of five estimates it was .077 and
+.117. With a true tau of 0 or .05 it was at most .080. When the first
+estimate of each relation is the commitment, the share is lower, but
+still .180 with 75 relations of two later estimates and a true tau of
+.15.
+\item \emph{How to read it.} A finding speaks about the commitments when most
+relations have many estimates. The share grows with the number of
+relations, so no minimum number of estimates makes it safe in every
+program.
 }
 
+\strong{\code{icc_z}}, the F test at .025:
 \itemize{
-\item The simulation used \code{B = 1000}, and one violation of one size in each
-program. When a founding study itself is off, tau grows and hides part
-of the miss, so \code{pit_commitment} will find less.
-\item The violation for \code{icc_z}: the total errors of two rows from one
-source correlate .3.
-\item The violation for \code{pit_commitment}: every commitment is too optimistic
-by one predictive SD. When the same bias points up in some relations
-and down in others, a warning came in only .420 of programs.
-\item So a pass says little in small programs, and \code{pit_commitment} can miss
-biases of mixed direction.
-\item A warning of \code{icc_z} says that tests which treat all rows as
-independent reject too often. Mean coverage and mean skill themselves
-hardly move.
-\item The former rules were passed by chance too often in some designs: a
-design effect above 2 in up to .158 of sound programs, and a median p
-below .05 in up to .063.
-\item Five other checks were tested and stay notes. \code{tails},
-\code{tau_dl_outside_ci}, \code{tau_estimator_ratio} and \code{tau_influential_row}
-were past their cut-offs in .329, .840, .734 and .994 of sound programs
-with the TPB layout. On such a sheet, this finding describes the data
-and says little about an error. In other designs chance passes the
-cut-offs less often: that of \code{tau_dl_outside_ci} in none of 500
-programs in 16 of the 18 designs. \code{pit_reference} found heavy tails in
-none of 500 programs.
+\item \emph{What it finds.} When the errors of two rows from one source correlate
+.3, .991 of programs with the TPB layout are past the cut-off, and .516
+with 4 relations of 12 rows. Such dependence makes tests that treat all
+rows as independent reject too often. Mean coverage and mean skill
+themselves hardly move.
+\item \emph{What chance does.} With the TPB layout, .018 of programs with
+independent rows are past the cut-off. In the designs of
+\code{studies/sim11-small-relations} with at least five estimates per
+relation it was at most .041. Elsewhere it can be more. With no
+heterogeneity and one SE per source it was .05 to .06 in 32 relations of
+five estimates. When the default \code{holdout} also leaves out several rows
+of the founding source in each relation, it was up to .095 with five
+estimates per relation, .081 with six, .046 with eight and .036 with
+twelve.
+\item \emph{Relations with fewer than five estimates are left out.} With them,
+chance gave p < .025 in up to .152 of programs whose relations have two
+or three estimates, and in up to .083 with four.
+\item \emph{It takes the estimates, not z.} When commitments are off and SEs differ
+between sources, z is alike within a source although the rows are
+independent: an F test of z gave p < .025 in up to .874 of such
+programs, that of the estimates in at most .036
+(\code{studies/sim10-dependence-test}). When imprecise studies give larger
+estimates (each estimate raised by its SE), the test of the estimates
+gave p < .025 in up to .051 of programs with independent rows.
 }
+
+\strong{The other five.} \code{tails}, \code{tau_dl_outside_ci}, \code{tau_estimator_ratio}
+and \code{tau_influential_row} were past their cut-offs in .329, .840, .734 and
+.994 of sound programs with the TPB layout. On such a sheet, this finding
+describes the data and says little about an error. In the other designs
+the shares differ widely: .000 to .808, .000 (in 16 of the 18 designs) to
+.968, .000 to .794 and .082 to 1.000. With very uneven SEs all four are
+higher than with the TPB layout. \code{pit_reference} found heavy tails in none
+of 500 programs.
 }
 
 \section{The tau and coverage rules and their evidence}{
@@ -578,8 +630,9 @@ before they ran. The tests and their joint report are in the source
 repository, under \verb{studies/sim3-defaults/} (report sections \code{CHB-016}
 and \code{CHA-044} in \verb{report/sections/}); every number below comes from
 there. A \emph{false warning} is a warning on data that follow the model the
-check assumes. The TPB numbers of CHB-016 describe the bundled sheet
-(rerun on it on 2026-12-20, \code{report/RERUN-RULE5.md}). CHA-044 was
+check assumes. The TPB numbers of CHB-016 describe the bundled sheet as
+it was on 2026-12-20, with 264 scored rows (\code{report/RERUN-RULE5.md});
+three more rows gained an SE on 2026-12-21, so it now has 267. CHA-044 was
 made for an earlier sheet with ten tested groups. It was repeated for the
 twelve groups of the bundled sheet, with the same verdict
 (\code{studies/sim7-coverage-release}, 2026-12-22); its numbers below are those
@@ -691,8 +744,11 @@ caller's random-number state is restored afterwards. With \code{seed = NULL}
 one integer is first drawn from the current stream (so an earlier
 \code{\link[=set.seed]{set.seed()}} reproduces the result) and stored in \code{x$settings$seed}.
 With \code{B = 0}, or without the calibration checks, no random numbers are
-used. The draws take a few seconds for large fits; use \code{B = 0} for
-interactive use.
+used. The draws take a few seconds for large fits. The exact coverage
+tests take longer when the SEs of a relation differ, about half a minute
+for a relation of 100 rows, also with \code{B = 0}. For interactive use, name
+only the groups that you need, for example
+\code{checks = c("integrity", "dependence")}.
 }
 
 \section{Study-level fits}{

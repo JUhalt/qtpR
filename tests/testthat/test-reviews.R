@@ -285,6 +285,10 @@ test_that("invalid sheets stop with the review IDs and rows (test 19)", {
   rv$metric[1] <- "r"
   stop_with(reviews = rv, pattern = paste("Relation 'att_int' mixes effect metrics: the samples",
                                           "use fisher_z but the reviews use 'R1: r' (row 1)"))
+  # Also when the samples state no metric
+  rv$metric[2] <- "fisher_z"
+  stop_with(samples = ex$samples[names(ex$samples) != "metric"], reviews = rv,
+            pattern = "Relation 'att_int' mixes effect metrics: the reviews use 'R1: r' (row 1), 'R2: fisher_z' (row 2)")
   rv <- ex$reviews
   rv$model[2] <- "hksj"
   stop_with(reviews = rv, pattern = paste("model must be random, fixed, other or blank (blank",
