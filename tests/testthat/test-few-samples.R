@@ -112,6 +112,14 @@ test_that("a tau taken from other relations is used as it is", {
   alone <- qtp_progress(few_fit(one), draws = 20, seed = 1)
   expect_identical(alone$settings$tau_source, c(one = "none (0)"))
   expect_output(print(alone), "tau one = 0 \\(no relation has two samples to estimate it, so it was set to 0\\)\\n\\n")
+  # A result saved before 1.0.0 does not say where tau came from, so the line is left out.
+  saved <- x
+  saved$settings$tau_source <- NULL
+  out <- capture.output(print(saved))
+  full <- capture.output(print(x))
+  tau <- full %in% progress_tau_lines(x$settings, c("one", "r"), TRUE)
+  expect_identical(sum(tau), 2L)
+  expect_identical(out[nzchar(out)], full[!tau & nzchar(full)])
   # One review has no numbered answers, so the note names none.
   one_review <- list(samples = six$samples, reviews = six$reviews[1, ])
   expect_output(print(qtp_progress(few_fit(one_review), draws = 20, seed = 1)),

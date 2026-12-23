@@ -271,6 +271,10 @@ test_that("samples and reviews raise the same issues", {
                "check the years: those of the samples have fewer than four digits", fixed = TRUE)
   expect_error(suppressWarnings(qtp_reviews(transform(early, estimate = NA_real_), x$reviews, membership = FALSE)),
                "have fewer than four digits; supply estimate and se for the samples", fixed = TRUE)
+  # Every review year without its century: this is named when nothing can be scored for another reason
+  old <- transform(x$reviews, year = seq_len(nrow(x$reviews)), cutoff_year = seq_len(nrow(x$reviews)))
+  expect_error(suppressWarnings(qtp_reviews(transform(x$samples, estimate = NA_real_), old, membership = FALSE)),
+               "check the years: those of the reviews have fewer than four digits; supply estimate and se for the samples", fixed = TRUE)
   issues <- suppressWarnings(qtp_reviews(early, x$reviews, membership = FALSE, holdout = "outside"))$issues
   expect_identical(has(paste(nrow(early), "sample year value(s)")), 1L)
   # An artifact-corrected estimate can lie outside
