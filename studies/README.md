@@ -1,6 +1,6 @@
 # Simulation studies
 
-Each folder holds one study. The protocols from sim2 on were fixed in a commit before their full run. Those files are frozen: corrections and results go into new files under `report/`.
+Each folder holds one study. The protocols from sim2 on were fixed in a commit before their full run. Those files are frozen: corrections and results go into new files under `report/`. No protocol was registered publicly before its run. Where a frozen file of sim2 says "preregistered", it means this commit.
 
 | Study | Question | What it settled |
 |---|---|---|
