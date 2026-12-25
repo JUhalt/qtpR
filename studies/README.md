@@ -1,6 +1,6 @@
 # Simulation studies
 
-Each folder holds one study. The protocols from sim2 on were fixed in a commit before their full run. Those files are frozen: corrections and results go into new files under `report/`.
+Each folder holds one study. The protocols from sim2 on were fixed in a commit before their full run. Exception: `hq-comparison`, a reanalysis whose protocol was written before its run but not committed before it. Those files are frozen: corrections and results go into new files under `report/`. No protocol was registered publicly before its run. Where a frozen file of sim2 says "preregistered", it means this commit. [`REPORTING.md`](REPORTING.md) describes sim2 to sim13 in one common form, with the results that missed their rules.
 
 | Study | Question | What it settled |
 |---|---|---|
@@ -10,13 +10,15 @@ Each folder holds one study. The protocols from sim2 on were fixed in a commit b
 | [`sim4-moderator-levels`](sim4-moderator-levels/report/RECORD.md) | May the levels of a moderator be scored as tests of an overall benchmark? | No (record C). The sheet now sets 93 such rows apart. The frozen README of this folder predates the run: see [the correction](sim4-moderator-levels/report/README-CORRECTION.md) |
 | [`sim5-fitted-tau`](sim5-fitted-tau/report/RECORD.md) | How many rows does a relation need before the default tau works? | About 10; 20 by the frozen rule. With 2 or 3 rows coverage says nothing. One tau for all relations did better, but see sim6 |
 | [`sim6-tau-by-size`](sim6-tau-by-size/report/RECORD.md) | Which tau should small relations use when they vary less, or more, than large ones? | None tested is safe as a default (record C-LIMIT). The default stays and its limit is documented |
-| [`sim7-coverage-release`](sim7-coverage-release/report/RECORD.md) | Does the test of the coverage checks (CHA-044 of sim3) hold for the bundled sheet? | Yes, with one more layout in which the check cannot warn. It is a record, not a warrant |
+| [`sim7-coverage-release`](sim7-coverage-release/report/RECORD.md) | Does the test of the coverage checks (CHA-044 of sim3) hold for the bundled sheet? | Yes. In 18 of 92 layouts the check cannot warn in at least one direction, as many as before. It is a record, not a warrant |
 | [`sim8-check-severity`](sim8-check-severity/report/RECORD.md) | Which checks of `qtp_check()` may give a warning again? | By its frozen rule two of seven, each with a new cut-off: `pit_commitment` and `icc_z`. Both stay notes, because later runs found programs of small relations in which chance passes them too often (`pit_commitment`: up to .850, see the record; `icc_z`: sim11). The other five pass their cut-offs by chance too often or miss what they look for |
 | [`sim9-coverage-uneven`](sim9-coverage-uneven/report/RECORD.md) | With very uneven SEs, how often do the coverage checks warn by chance? | `coverage_narrow` in .066, `ref_coverage_narrow` in .064 of sound programs, when tau is estimated |
 | [`sim10-dependence-test`](sim10-dependence-test/report/RECORD.md) | Does the F test of `icc_z` take a wrong commitment for dependence? | The test of sim8 does, in up to .874 of programs with independent rows. A test on the estimates, which takes no commitment, does not (at most .036; .051 in one layout when every estimate is raised by its SE). It finds dependence as often in the TPB layout (.989 against .990) and a little less often in a small program (.516 against .544) |
 | [`sim11-small-relations`](sim11-small-relations/report/RECORD.md) | How many estimates must a relation have for the F test of `icc_z`? | Five. With fewer, chance passes the test in up to .152 of programs with independent rows; with five or more in at most .041. A check afterwards found .05 to .06 with 32 relations of exactly five, and up to .095 when all rows of the founding source are left out, as `qtp()` does by default, so `icc_z` gives at most a note |
 | [`sim12-few-samples`](sim12-few-samples/report/RECORD.md) | Do the tests of `qtp_progress()` hold their level when few samples estimate tau? | Not when they take tau as known, as until 0.3.0: they rejected a stable effect in up to .148 of cases with 5 samples and .108 with 10, at a nominal .05. With 5 or more samples, each from its own paper, the tests of 1.0.0 stay at or below .068. They failed in one layout, in which the reviews stated wrong SEs; see sim13. When all members are in the data they lose power: up to .28 with 10 samples, .07 with 20 and .02 with 40 |
 | [`sim13-paper-reviews`](sim13-paper-reviews/report/RECORD.md) | The same, when samples share papers and the reviews state right SEs? | Yes with 6 or more papers (at most .074). With 3 papers the stable-effect tests of the CRPS reject in up to .102 |
+| [`hq-comparison`](hq-comparison/report/RECORD.md) | How well do HQ and TQ rank programs by the accuracy of their predictions? (a reanalysis of sim2) | HQ is the right score for the level of the gain over a prediction of zero (study 2b: .965 of pairs, CRPS .553; 2bh: .937, CRPS .730). For accuracy it ranks programs with equal effects well (2b: .807, CRPS .898). When the more accurate program has the smaller effects, it ranks wrongly in 2b (.098, CRPS .908) and near chance in 2bh (.460, CRPS .924); without the one scenario of 2bh that predicts about zero it is .122 (CRPS .862). Rising TQ says little about improving predictions (2b: .514, 2bh: .541) |
+| [`sim14-simple-methods`](sim14-simple-methods/report/RECORD.md) | Do the scores find more than simpler methods, such as a meta-analysis of the errors? | In none of seven comparisons. A pooled test finds a biased commitment in .858 of cases, the best score in .583; four comparisons are level. In most of them a score could not have won, by proof or by definition. The check `trend` warns too often when a source gives two correlated estimates (up to .157) |
 
 ## Which package version a script needs
 
@@ -40,5 +42,13 @@ Then run the script from the root of that copy. Their published results came fro
 Paths of the form `C:/qtpR-sim/...` in the frozen files are where the runs were made. Since 2026-12-21 the maintainer keeps that folder at `qtpR-work/evidence/qtpR-sim/`, beside the repository, with the same layout below it. To rerun a script, give it the new path through its options.
 
 ## Calculations
+
+These have no protocol that was fixed in advance. Each has a script that prints its numbers.
+
+[`proofs`](proofs/README.md): 18 results on the scores, HQ and TQ, the running meta-analysis and simple tests, each with its assumptions, its proof and a numerical check.
+
+[`planning`](planning/README.md): how many later studies and relations does one need? For example 18 later studies to show that a number is off by .10 when SE and tau are .10, and 71 to 75 to show that it forecasts worse than a running mean.
+
+[`stated-uncertainty`](stated-uncertainty/README.md): what happens when the stated uncertainty or the date of a commitment is wrong, and what the paired tests mean for versions that state different uncertainties.
 
 [`skill-interval`](skill-interval/README.md) is a calculation without a protocol fixed in advance: which question does the printed 95% interval of the mean skill answer? It is right for the commitments that were scored, and far too narrow for commitments of their kind in general.

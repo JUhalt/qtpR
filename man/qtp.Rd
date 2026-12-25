@@ -120,8 +120,10 @@ hypothesis-quality (HQ) scores (\code{hq_positive}, \code{hq_signed}), their
 variance-scaled forms from the original analysis scripts
 (\code{positive_scaled}, \code{signed_scaled}), which the TQ totals of
 \link[=summary.qtp_fit]{summary()} sum, and an informed Bayes factor. These
-measure support for the commitment over a zero effect. They do not
-measure accuracy and are retained for reproducing earlier analyses.
+measure support for the commitment over a zero effect. They mix
+accuracy with the size of the effect, so they are no measure of
+accuracy on their own, and are retained for reproducing earlier
+analyses.
 }
 
 The commitment's predictive uncertainty (column \code{commitment_sd})

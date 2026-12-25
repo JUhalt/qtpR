@@ -63,7 +63,7 @@ check_advice <- c(
   published_vs_recomputed = "The review's published estimate differs from the pool of its members: check membership, the metric (r or z; observed or corrected) and double-counted dependent rows.",
   influence = "The result depends on one unit: report it with and without that unit, and check that unit's data (see data integrity).",
   skill_log_tails = "Log skill is driven by a few extreme rows: lead with CRPS skill, which is robust, and report the median log skill.",
-  hq = "HQ/TQ measure evidence against zero, not accuracy: report them only as legacy metrics.",
+  hq = "HQ/TQ measure evidence against zero, not accuracy alone: report them only as legacy metrics.",
   hq_dead_zone = "Many Wald decisions are inconclusive: report HQ/TQ as legacy metrics alongside the accuracy scores.",
   hq_tau_decisions = "HQ ignores heterogeneity, and many decisions change once tau is included: do not base conclusions on HQ/TQ.",
   hq_concentration = "A few rows dominate TQ: report the top contributors, and lead with accuracy scores.",

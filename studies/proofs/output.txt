@@ -1,0 +1,217 @@
+Checks of the formulas in README.md. The printed case is the one closest to its limit.
+A line that counts cases shows the number of cases (value) and of those in which the statement holds (check).
+against: integral = the package's function, integrated. simulation = the package's function on simulated data.
+         package = a value that the package returns. calculation = without the package (algebra only).
+
+ entry                                                                     formula     against cases     value       check difference   limit   ok
+     1 expected CRPS = M(b, sigma^2 + v) - sigma/sqrt(pi)                          integral       72   0.13585     0.13585    2.5e-16 1.0e-07 TRUE
+     1 expected log score                                                          integral       72     -23.2       -23.2    7.1e-15 1.0e-07 TRUE
+     1 coverage of the 95% interval                                                integral       72         1           1    6.7e-16 1.0e-07 TRUE
+     1 expected z^2 = (v + b^2)/sigma^2                                            integral       72     32.25       32.25    7.1e-15 1.0e-06 TRUE
+     1 honest forecast: CRPS sigma/sqrt(pi)                                        integral        4   0.22568     0.22568    2.8e-17 1.0e-08 TRUE
+     1 honest forecast: log score                                                  integral        4   0.88365     0.88365    3.3e-16 1.0e-07 TRUE
+     1 coverage averaged over honest commitments = .95                             calculation     3      0.95        0.95    2.2e-16 1.0e-08 TRUE
+     2 expected CRPS = area (F - G)^2 + area G(1 - G), G not normal                integral        9   0.15304     0.15304    1.4e-16 1.0e-07 TRUE
+     2 best commitment and SD by the CRPS: the true ones                           integral        2      0.15        0.15    3.0e-08 1.0e-04 TRUE
+     2 best commitment and SD by the log score: the true ones                      integral        2      0.15        0.15    8.7e-09 1.0e-04 TRUE
+     2 example with two programs: CRPS and log score                               integral        4   0.23083     0.23083    1.1e-16 1.0e-07 TRUE
+     3 coverage with tau = 0: 2 Phi(1.96/sqrt(1 + tau^2/SE^2)) - 1                 integral        5    0.9035      0.9035    1.1e-16 1.0e-07 TRUE
+     3 loss in log score = [tau^2/SE^2 - log(1 + tau^2/SE^2)]/2                    integral        5    10.871      10.871    3.6e-15 1.0e-07 TRUE
+     3 coverage with tau = 0 is below .95 for every error when tau > 0             calculation  2050      2050        2050    0.0e+00 0.0e+00 TRUE
+     3 it falls as tau grows if the error is at most 1.96 SE                       calculation    16        16          16    0.0e+00 0.0e+00 TRUE
+     3 it can rise with tau if the error is larger (error 3 SE)                    calculation     1         1           1    0.0e+00 0.0e+00 TRUE
+     4 SE^2 (L_A - L_B) = [(y - B)^2 - (y - A)^2]/2                                package      2000  -0.66934    -0.66934    2.2e-16 1.0e-10 TRUE
+     4 one estimate: the zero zone never puts the closer value lower               package      2000      2000        2000    0.0e+00 0.0e+00 TRUE
+     4 one estimate: L is at most y^2/(2 SE^2)                                     package      2000      2000        2000    0.0e+00 0.0e+00 TRUE
+     4 example with zone: squared errors .005, .010; HQ sums 3, 3.125              package         4         3           3    4.4e-16 1.0e-10 TRUE
+     4 example, no zone: squared errors .0200, .0328; sums of L 16, 17.64          package         4     17.64       17.64    3.6e-15 1.0e-10 TRUE
+     4 in that example the sum of scaled HQ keeps the order                        package         1         1           1    0.0e+00 0.0e+00 TRUE
+     5 expected scaled HQ = (theta^2 - b^2)/2                                      integral       48      0.16        0.16    1.4e-16 1.0e-08 TRUE
+     5 commitment .30: .045 for a true mean of .30 and .135 for .60                integral        2     0.135       0.135    2.8e-17 1.0e-08 TRUE
+     6 HQ puts A higher exactly when theta_B^2 - theta_A^2 < b_B^2 - b_A^2         integral      288       288         288    0.0e+00 0.0e+00 TRUE
+     6 table of examples, scaled and unscaled HQ                                   integral        8     9.375       9.375    3.6e-15 1.0e-07 TRUE
+     6 noise: share of right rankings by HQ, both signs of the errors              simulation      2   0.83056      0.8329    2.3e-03 1.1e-02 TRUE
+     6 noise: the same by the squared error (normal approximation)                 simulation      2   0.68477      0.6895    4.7e-03 2.3e-02 TRUE
+     6 HQ is less noisy exactly when theta^2 + theta (b_A + b_B) < v/2             calculation   480       480         480    0.0e+00 0.0e+00 TRUE
+     7 share of programs with TQ > 0 after 10 studies                              simulation      1   0.89152      0.8901    1.4e-03 1.3e-02 TRUE
+     7 mean TQ after 10 studies, no zero zone                                      simulation      1    23.438      23.586    1.5e-01 7.6e-01 TRUE
+     7 share of programs with TQ > 0 after 40 studies                              simulation      1   0.99323      0.9923    9.3e-04 3.4e-03 TRUE
+     7 mean TQ after 40 studies, no zero zone                                      simulation      1     93.75      93.458    2.9e-01 1.5e+00 TRUE
+     8 expected signed HQ with the zero zone                                       integral       24   -29.998     -29.998    1.4e-14 1.0e-06 TRUE
+     8 expected HQ without subtraction, with the zero zone                         integral       24    17.723      17.723    7.1e-15 1.0e-06 TRUE
+     8 best commitment: theta 2, tau 0, signed and not; theta 4, tau 2, not signed integral        3     1.373       1.373    1.1e-06 1.0e-03 TRUE
+     8 alpha = beta: expected signed HQ > 0 exactly when theta > delta/2           calculation   112       112         112    0.0e+00 0.0e+00 TRUE
+     8 alpha .05, beta .50: this fails (theta = .52 delta)                         calculation     1         1           1    0.0e+00 0.0e+00 TRUE
+     8 share of zeros, exact commitment, true effect 1 SE                          simulation      1   0.99246     0.99267    2.1e-04 1.1e-03 TRUE
+     8 zone on the sum of 20 studies: expected value                               simulation      3    9.9327      9.9781    4.5e-02 1.3e-01 TRUE
+     8 it equals one study with SE/sqrt(n) and tau/sqrt(n)                         calculation    81       -60         -60    7.1e-15 1.0e-09 TRUE
+     9 log skill is 0 at error sqrt(log(1 + 1/k)), k = 1 to 50                     integral        7         0 -4.4409e-16    4.4e-16 1.0e-07 TRUE
+     9 CRPS skill is 0 at the root of its equation, k = 1 to 50                    integral        7         0 -4.8572e-16    4.9e-16 1.0e-08 TRUE
+     9 squared errors are equal at error 1/sqrt(k), k = 1 to 50                    integral        7   0.01804     0.01804    1.0e-17 1.0e-09 TRUE
+     9 log skill of an exact, right number = log(1 + 1/k)/2                        integral        7  0.024395    0.024395    5.0e-16 1.0e-07 TRUE
+     9 order of the bars: log score < CRPS < sqrt(V/v)                             calculation    71        71          71    0.0e+00 0.0e+00 TRUE
+    10 variance of the reference of qtp() = 1/sum of weights                       package         7 0.0070934   0.0070934    8.7e-19 1.0e-12 TRUE
+    10 log skill is 0 at error sqrt(v log(1 + V/v)), unequal SEs                   integral        7         0 -2.2204e-16    2.2e-16 1.0e-07 TRUE
+    10 CRPS skill is 0 at sqrt(v) times the root for V/v, unequal SEs              integral        7         0 -8.3267e-17    8.3e-17 1.0e-08 TRUE
+    10 the bar is below the SE of the pooled mean                                  calculation   150       150         150    0.0e+00 0.0e+00 TRUE
+    10 and it rises with v                                                         calculation     3         3           3    0.0e+00 0.0e+00 TRUE
+    10 step of the proof: r^2 <= 6 log(1 + r^2) for r up to 4                      calculation  4000      4000        4000    0.0e+00 0.0e+00 TRUE
+    10 step of the proof: the integral of exp(-r^2/4) from 0 to 4 is above 1.76    calculation     1         1           1    0.0e+00 0.0e+00 TRUE
+    11 log skill is 0 at the bar of a commitment that states SD u                  integral       11         0  5.5511e-16    5.6e-16 1.0e-07 TRUE
+    11 at the 'harder' SD: log skill is 0 at the bar of an exact number            integral        7         0 -5.5511e-16    5.6e-16 1.0e-07 TRUE
+    11 at the 'no win' SD: log skill is 0 without any error                        integral        7         0  4.4409e-16    4.4e-16 1.0e-07 TRUE
+    11 the widest bar is 1/sqrt(k)                                                 calculation     7   0.22361     0.22361    1.9e-10 1.0e-07 TRUE
+    11 honest commitments win on average exactly when u^2 < V, both scores         integral       24        24          24    0.0e+00 0.0e+00 TRUE
+    12 summed cost of the reference of qtp() = log(P_end/P_1)/2, unequal SEs       package         1    1.0225      1.0225    0.0e+00 1.0e-12 TRUE
+    12 the same with equal precision = log(n + 1)/2, n = 1 to 100                  package       100    2.0037      2.0037    4.4e-16 1.0e-10 TRUE
+    12 total log skill is 0 at b^2 (P_end - P_1) = log(P_end/P_1), unequal SEs     integral        1         0 -6.6613e-16    6.7e-16 1.0e-07 TRUE
+    12 total log skill is 0 at sqrt(log(1 + n/k0)/n), k0 = 1 and 3                 integral        6         0 -4.4409e-15    4.4e-15 1.0e-07 TRUE
+    12 studies of the same year: the summed cost is larger                         package         1         1           1    0.0e+00 0.0e+00 TRUE
+    13 stated variance of a first estimate in qtp() = SE^2 + tau^2                 package         7    0.0164      0.0164    0.0e+00 1.0e-12 TRUE
+    13 log skill of a first estimate = log((v + V)/(v + v1))/2                     integral        7  -0.26018    -0.26018    2.8e-16 1.0e-07 TRUE
+    13 CRPS skill = [sqrt(v + V) - sqrt(v + v1)]/sqrt(pi)                          integral        7 -0.023241   -0.023241    3.8e-17 1.0e-08 TRUE
+    13 log skill of a first estimate, k = 5                                        simulation      1  -0.25541     -0.2582    2.8e-03 1.3e-02 TRUE
+    14 total log skill in qtp() = log ratio of two joint densities                 package         1   0.82381     0.82381    2.6e-15 1.0e-10 TRUE
+    14 tau = 0: sum of L in qtp_hq() = log ratio of 'exactly .25' to 'exactly 0'   package         1    60.943      60.943    7.1e-15 1.0e-10 TRUE
+    14 power of log score and squared error: closed form                           calculation     2   0.78576     0.78576    5.1e-07 1.0e-04 TRUE
+    14 power of the four tests                                                     simulation      4   0.61567      0.6131    2.6e-03 9.8e-03 TRUE
+    14 their level                                                                 simulation      4      0.05    0.052325    2.3e-03 4.4e-03 TRUE
+    14 no other of the four has more power than the log score                      calculation     3         3           3    0.0e+00 0.0e+00 TRUE
+    14 under B, A leads by log(20) in at most 1/20 of programs                     simulation      1         1           1    0.0e+00 0.0e+00 TRUE
+    15 the curve lies above the chord exactly outside +-1.96                       calculation  4004      4004        4004    0.0e+00 0.0e+00 TRUE
+    15 power for a bias, .025 in each tail: pooled z, z^2, CRPS, 95% hits          simulation      4   0.18449      0.1889    4.4e-03 7.8e-03 TRUE
+    15 the same, one tail only: large z^2, large CRPS, few 95% hits                simulation      3    0.2717     0.27672    5.0e-03 8.9e-03 TRUE
+    15 the calculation behind the CRPS power, tested on z^2                        calculation     2   0.26925     0.26925    1.5e-06 1.0e-04 TRUE
+    15 SE of the pooled error when the commitment states u                         simulation      1  0.095561    0.095448    1.1e-04 1.4e-03 TRUE
+    16 sum of log scores = constant - (sum of z^2)/2                               package         1    49.736      49.736    2.1e-14 1.0e-09 TRUE
+    16 power, true tau .15, stated tau 0.3: z^2, Q, 50% hits, 95% hits             simulation      4   0.74164        0.74    1.6e-03 1.2e-02 TRUE
+    16 power, true tau .15, stated tau 0.075: z^2, Q, 50% hits, 95% hits           simulation      4   0.28713     0.29345    6.3e-03 1.3e-02 TRUE
+    17 worst cases: each p-value is valid, P(p <= x) = x                           calculation  1998     0.514       0.514    1.1e-16 1.0e-12 TRUE
+    17 worst cases, B = 40: twice the lower median, twice the median, lower median calculation     3      0.05      0.0485    1.5e-03 6.2e-03 TRUE
+    17 the package's test: twice the median p rejects in at most .05               simulation      1         1           1    0.0e+00 0.0e+00 TRUE
+    17 power: the median is <= .05 at most twice as often as a single p            simulation      1         1           1    0.0e+00 0.0e+00 TRUE
+    18 chance that all n are hits = .95^n                                          calculation   200   0.48767     0.48767    3.9e-16 1.0e-10 TRUE
+    18 smallest n with .95^n <= .025 and <= .05                                    calculation     2        72          72    0.0e+00 5.0e-01 TRUE
+    18 with fewer than 72 studies the test never finds too wide intervals          calculation    71        71          71    0.0e+00 0.0e+00 TRUE
+    18 power, stated SD 2 times too large: 95% and 50% hits, 20 to 200 studies     simulation     12   0.99315      0.9912    2.0e-03 5.9e-03 TRUE
+    18 power, stated SD 1.25 times too large: 95% and 50% hits, 20 to 200 studies  simulation     12   0.12873      0.1362    7.5e-03 2.0e-02 TRUE
+
+Entry 1. Coverage of 95% intervals
+  off by one predictive SD: 0.830 
+  right value, stated SD .8 of the true one: 0.883 
+  off by one true predictive SD and coverage .950: stated SD 1.35 times the true one
+
+Entry 2. Two programs with different studies: raw scores can prefer the worse one
+                    program  crps log_score
+     right, SE .12, tau .15 0.108     0.231
+ error .05, SE .05, tau .05 0.050     0.980
+
+Entry 3. A right commitment scored with tau = 0
+ tau_over_se coverage mean_z2 log_score_loss
+        0.50    0.920    1.25          0.013
+        1.00    0.834    2.00          0.153
+        1.25    0.779    2.56          0.311
+        2.00    0.619    5.00          1.195
+        3.00    0.465   10.00          3.349
+
+Entry 6. Two programs, scaled and unscaled HQ (tau does not matter)
+                      case theta delta   se scaled unscaled
+       exact, small effect   0.2  0.20 0.08 0.0200     3.13
+ off by .34, larger effect   0.4  0.74 0.08 0.0222     3.47
+         error .05, SE .12   0.3  0.35 0.12 0.0437     3.04
+         error .15, SE .06   0.3  0.45 0.06 0.0337     9.37
+  Share of right rankings, 30 rows per program, SE .12, tau .15:
+ effect error_1 error_2    hq squared_error
+   0.15   -0.05    -0.1 0.831         0.685
+   0.15    0.05     0.1 0.631         0.685
+   0.40   -0.05    -0.1 0.592         0.685
+  HQ is the less noisy one for effects below 0.23 0.14 0.08 when the errors add up to -.15, 0, .15
+
+Entry 7. Share of programs with TQ above 0, commitment .30, true mean .20, SE .08, tau .10
+ studies share
+       5 0.809
+      10 0.892
+      20 0.960
+      40 0.993
+
+Entry 8. The zero zone applied to each study, alpha = beta = .05. True effect and tau in SEs
+ theta passes  zero hq_no_zone hq_signed
+     1  0.007 0.992       0.50     0.023
+     2  0.318 0.675       2.00     1.326
+     3  0.698 0.296       4.50     4.161
+     4  0.897 0.100       8.00     7.880
+     6  0.994 0.006      18.00    17.993
+  Best commitment as a multiple of the true effect:
+ theta signed_tau0 signed_tau1 signed_tau2 positive_tau0 positive_tau1 positive_tau2
+     1       1.569       1.427       1.251         2.573         2.792         3.464
+     2       1.213       1.144       1.066         1.373         1.530         1.923
+     3       1.035       1.039       1.020         1.065         1.180         1.449
+     4       0.996       1.007       1.007         1.003         1.063         1.240
+     6       0.999       0.999       1.001         0.999         1.008         1.077
+  smallest estimate that can give a positive HQ: 2.427 SEs
+  The criterion applied once, to the sum over n studies. True effect 1 SE:
+   n tau tq_no_zone zone_on_sum zone_per_study best_on_sum best_on_sum_positive
+   5   0       2.50        1.90           0.11       1.155                1.261
+   5   2       2.50        2.39           1.59       1.049                1.768
+  20   0      10.00        9.93           0.46       0.995                0.999
+  20   2      10.00        9.96           6.36       1.004                1.182
+ 100   0      50.00       50.00           2.28       1.000                1.000
+ 100   2      50.00       50.00          31.79       1.000                1.007
+
+Entries 9, 11 and 12. Bars in predictive SDs. n = k later studies in the last column
+  k log_score crps widest harder_above no_win_above most_log_skill whole_program
+  1      0.83 0.93   1.00         1.49         1.82          0.347          0.83
+  2      0.64 0.68   0.71         1.03         1.37          0.203          0.74
+  3      0.54 0.56   0.58         0.83         1.18          0.144          0.68
+  5      0.43 0.44   0.45         0.64         0.98          0.091          0.60
+ 10      0.31 0.31   0.32         0.45         0.78          0.048          0.49
+ 20      0.22 0.22   0.22         0.32         0.62          0.024          0.39
+ 50      0.14 0.14   0.14         0.20         0.48          0.010          0.28
+  SE .08, tau .10, k = 5: bar by the log score in effect units 0.055 
+
+Entry 13. Expected skill of a first estimate, equal precision (CRPS in predictive SDs)
+   k log_skill crps_skill
+   1     0.000      0.000
+   2    -0.144     -0.107
+   3    -0.203     -0.146
+   5    -0.255     -0.180
+  10    -0.299     -0.206
+  20    -0.322     -0.220
+  50    -0.337     -0.228
+ Inf    -0.347     -0.234
+
+Entry 13. The bundled TPB data: mean skill, and the value expected if the estimated tau were the true one
+     score estimates observed expected
+      CRPS       266   -0.021   -0.025
+ log score       266   -0.279   -0.231
+
+Entry 14. Power of four tests for A against B, 10 studies, level .05 (calculated)
+     log    error     crps absolute 
+   0.786    0.739    0.739    0.616 
+
+Entry 15. Power for a bias of .10, SE .08, tau .15, 20 studies, level .05 (calculated)
+  both: .025 in each tail. bias only: z^2 and CRPS reject for large values, hits for few; pooled z as above.
+          pooled z2    crps  hits95
+both      0.749  0.184 0.187 0.101 
+bias only 0.749  0.269 0.272 0.101 
+  The hit count rejects at 16 (both) and 16 (bias only) hits or fewer. Chance under a right forecast: 0.016 
+
+Entry 16. Power for a wrong stated tau, right mean, true tau .15, SE .08, 20 studies, .025 in each tail
+                z2    q     hits50 hits95
+stated tau .30  0.957 0.944 0.742  0.000 
+stated tau .075 0.819 0.803 0.287  0.615 
+
+Entry 17. Twice the median p in the package's test, right forecast (1,000 simulated programs)
+  share of rejections: 0.020  Monte Carlo SE: 0.004 
+
+Entry 18. Power of the hit counts when the stated SD is too large, right mean
+   n hits95_twice hits50_twice hits95_1.25 hits50_1.25
+  20        0.000        0.872       0.000       0.129
+  40        0.000        0.993       0.000       0.215
+  71        0.000        1.000       0.000       0.330
+  72        0.994        1.000       0.355       0.386
+ 100        0.991        1.000       0.237       0.469
+ 200        1.000        1.000       0.679       0.794
+  binom.test() of R (two-sided, another rule for the second tail) rejects from n = 76 on when all n are hits
+
+All 91 limits hold.

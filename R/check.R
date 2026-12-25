@@ -37,7 +37,7 @@
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
 #' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`) |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
-#' | `trend` | warning | The test keeps its level (Knapp & Hartung 2003); .05 is divided by the number of relations tested |
+#' | `trend` | warning | With independent estimates the test keeps its level (Knapp & Hartung 2003; `studies/sim14-simple-methods`); .05 is divided by the number of relations tested. With two correlated estimates from each source it warned in up to .157 of sound programs, so check such a warning with one estimate per source |
 #'
 #' An estimated tau is any tau but a number that you supply. A number that you
 #' estimated from the same data, for example with [qtp_tau()], counts as
@@ -240,7 +240,11 @@
 #'   test of the coverage of the 50% and 95% predictive intervals ("too
 #'   narrow") and a one-sided test of the 50% interval ("too wide"), both at
 #'   level `cov_p` and under the shared-error null above, computed exactly
-#'   without random numbers. A finding is a warning only when the group has
+#'   without random numbers. The studies of a relation share the error of
+#'   its commitment, so "too wide" can hardly show that a commitment states
+#'   too much uncertainty: with 20 studies per relation, one that is ten
+#'   times too wide was never found (`studies/stated-uncertainty`). Read the
+#'   mean \eqn{z^2} for that. A finding is a warning only when the group has
 #'   at least `cov_warn_n` rows and its p-value, Holm-adjusted across the
 #'   tested groups, is below `cov_p`; otherwise it is a note. With an
 #'   estimated tau, the two "too narrow" checks give at most a note. The rules are

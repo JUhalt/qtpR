@@ -66,7 +66,10 @@ check_error_rates <- function(alpha, beta) {
 #'   Witte and Zenker (2017) apply it to the accumulated evidence.
 #' * The variance-scaled columns, the totals that [summary()][summary.qtp_fit]
 #'   and [qtp_aggregate()] report, and the informed Bayes factor are not in
-#'   Witte (2025). They come from the original analysis scripts. Scaling by
+#'   Witte (2025). They come from the original analysis scripts. The Bayes
+#'   factor uses the stated uncertainty of the commitment but not tau. With
+#'   heterogeneity, a commitment can therefore raise it on average by stating
+#'   more uncertainty than it has (`studies/stated-uncertainty`). Scaling by
 #'   \eqn{s^2} removes each study's precision from the size of its score
 #'   (precision still decides whether it passes the criterion), whereas
 #'   Witte's likelihood ratio grows with it. Witte's TQ, as qtpR reads the

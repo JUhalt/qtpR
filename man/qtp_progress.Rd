@@ -181,7 +181,10 @@ for it.
 \eqn{(\sqrt{P_a} - \sqrt{P_b}) / \sqrt{\pi}} and \code{expected_log_gain} the
 mean of \eqn{\log(P_a / P_b) / 2}: the gains two calibrated checkpoints of
 a stable effect would show from their precision alone. \verb{excess_*} is the
-gain minus its expectation.
+gain minus its expectation. A checkpoint that states more uncertainty
+than it has promises little, so it makes \verb{excess_*} and \verb{p_stable_*}
+look better. Do not read them as evidence for a theory value without its
+mean \eqn{z^2}, which is about 1 if the stated uncertainty is right.
 
 \strong{3. Stable-effect test.} Under the null hypothesis, the mean effect of
 the relation is stable and every checkpoint is an unbiased estimate of it

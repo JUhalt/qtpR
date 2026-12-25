@@ -159,6 +159,22 @@ Clustered by relation, with 4 to 16 relations, it rejected in about 5\%
 (\code{studies/sim2-validation}, study 2c, in the package's repository). For
 such rows use \code{cluster = "relation"}.
 
+If the SEs are equal and both versions state the same spread, the paired
+test of the log score is a \emph{t} test of the later mean against the midpoint
+of the two values (\code{studies/sim14-simple-methods}, result 5). With a tau that is estimated for
+each relation, the paired test can also
+reject too often with several relations. In \code{studies/sim14-simple-methods}
+(12 relations, later studies larger, tau .15) it called one of two equally
+wrong values better in .102 of programs by the log score and in .062 by
+the CRPS. When the versions state different uncertainties, "no difference"
+means equal scores and not equal closeness. The test of the log score then
+favors the narrower version too often with few studies, and in the worst
+cell of \code{studies/sim3-defaults} (REV-056: 8 relations with the same errors,
+10 studies each) the CRPS test clustered by source rejected in 26\%.
+Clustered by relation the rates were 2\% to 6\%
+(\code{studies/stated-uncertainty}). So report both ways of clustering, and
+rely on a difference only if it holds with both.
+
 A revision that changes only a unique (partial) effect, such as the
 effect of one predictor controlling for the others, can be scored only
 if both versions commit to that unique effect as a relation of its own.

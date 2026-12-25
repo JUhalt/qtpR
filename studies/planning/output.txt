@@ -1,0 +1,294 @@
+
+== Table 1. Later studies of one relation for a power of .80
+r: Fisher z, SE .10 (about 100 participants). d: the same numbers for doubled values (SE .20).
+ tau_r tau_d error_r error_d error_in_sd number_is_off new_halves_error new_is_right worse_than_mean_5
+  0.05   0.1    0.05     0.1        0.45            42               75          166               195
+  0.05   0.1    0.10     0.2        0.89            12               20           43                47
+  0.05   0.1    0.15     0.3        1.34             7               10           20                21
+  0.10   0.2    0.05     0.1        0.35            65              119          265               319
+  0.10   0.2    0.10     0.2        0.71            18               31           68                75
+  0.10   0.2    0.15     0.3        1.06            10               15           31                33
+  0.15   0.3    0.05     0.1        0.28           104              192          429               530
+  0.15   0.3    0.10     0.2        0.55            28               49          109               124
+  0.15   0.3    0.15     0.3        0.83            14               23           49                54
+  0.30   0.6    0.05     0.1        0.16           316              586         1317             >1000
+  0.30   0.6    0.10     0.2        0.32            81              148          331               403
+  0.30   0.6    0.15     0.3        0.47            37               67          148               172
+ worse_than_mean_20
+                181
+                 44
+                 20
+                295
+                 71
+                 32
+                490
+                116
+                 51
+              >1000
+                372
+                160
+
+The same with the log score, and with the CRPS when the stated SD of the number is as large as its error:
+ tau_r error_r halves_log right_log worse5_log worse20_log worse5_stated_sd
+  0.05    0.05         72       159        186         173              192
+  0.05    0.10         20        42         45          43               45
+  0.05    0.15         10        20         21          20               20
+  0.10    0.05        114       254        304         282              316
+  0.10    0.10         30        65         72          68               74
+  0.10    0.15         15        30         32          31               32
+  0.15    0.05        184       411        507         469              528
+  0.15    0.10         48       104        119         111              122
+  0.15    0.15         23        48         52          50               53
+  0.30    0.05        561      1258      >1000       >1000            >1000
+  0.30    0.10        142       316        384         356              400
+  0.30    0.15         64       142        165         154              170
+
+Rule 7.85 / distance^2 + 2 against the table: smallest and largest ratio of table to rule
+     number_is_off new_halves_error new_is_right worse_5 worse_20
+[1,]          0.99             1.00         1.00    1.05     1.00
+[2,]          1.11             1.04         1.05    1.29     1.19
+number_is_off counts claims in both directions. With the right direction only, 0 of its 12 entries change.
+
+== Table 2. Relations needed to show that numbers beat the running mean (power .80)
+Error of the numbers: 0.0 SD of one result. Columns: later studies per relation.
+       later
+earlier 5   10 20 40
+     2  22  15 11 9 
+     5  43  26 18 13
+     10 76  44 27 18
+     20 142 77 44 27
+Error of the numbers: 0.2 SD of one result. Columns: later studies per relation.
+       later
+earlier 5     10    20    40   
+     2  35    30    33    57   
+     5  106   87    102   275  
+     10 424   368   586   >5000
+     20 >5000 >5000 >5000 >5000
+Rule 30 / log(1 + later / earlier) for right numbers: table / rule from 0.88 to 1.06
+First-order formula (see first_order) for right numbers: largest difference from the table 0.97 relations
+Variance of the total skill of one relation, right number:
+ earlier later quadrature formula sum_of_single_variances
+       5    10      0.248   0.229                   0.366
+       5   100      0.372   0.349                   1.015
+       5  2000      0.431   0.408                   1.998
+     100   100      0.170   0.170                   0.231
+     100   400      0.280   0.279                   0.536
+     100   800      0.317   0.316                   0.732
+
+== Table 3. Later studies per relation that show that numbers are off (joint F test, power .80)
+      relations
+h        1  6 12 35
+  0.25 128 38 25 13
+  0.35  67 20 13  7
+  0.5   34 11  7  4
+  0.7   19  6  4  3
+  0.9   12  4  3  2
+
+== Table 4. Later studies that show a wrong stated spread (mean right, power .80)
+ tau_r stated_tau_r stated_over_true_sd by_z2 by_95_hits
+  0.05        0.000                0.89   307        579
+  0.10        0.000                0.71    31         61
+  0.15        0.000                0.55    11         19
+  0.30        0.000                0.32     3          7
+  0.05        0.025                0.92   583       1084
+  0.10        0.050                0.79    68        130
+  0.15        0.075                0.69    28         51
+  0.30        0.150                0.57    12         25
+  0.05        0.100                1.26    77        202
+  0.10        0.200                1.58    22         72
+  0.15        0.300                1.75    16         72
+  0.30        0.600                1.92    12         72
+Both directions count. With the right direction only, 0 of the 24 entries change.
+
+== Table 5. Relations needed to show that numbers forecast worse than the running mean (power .80)
+5 earlier studies per relation. Rows: error in SDs of one result. Columns: later studies per relation.
+      later
+h      5     10    20 
+  0.35 >1000 >1000 199
+  0.5  225   62    19 
+  0.7  34    14    6  
+  0.9  14    7     3  
+20 earlier studies per relation. Rows: error in SDs of one result. Columns: later studies per relation.
+      later
+h      5   10 20
+  0.35 183 80 33
+  0.5  46  22 10
+  0.7  18  9  5 
+  0.9  10  5  3 
+
+planning.csv written: 220 lines
+
+Part(s) tables: elapsed 299 s, processor 55 s
+
+== Check 1. One relation, SEs all .10
+Share of 4000 programs with a claim. off, half, worse: the calculation promises .80.
+lateral, even: nothing is to be found (.05). Monte Carlo SE at most 0.008.
+Errors, in SDs of one result, for a calculated power of .80 (even5, even20: for an expected skill of 0):
+  n  off half worse5 worse20 even5 even20
+  5 1.68 2.07   3.14    3.11  0.38   0.21
+ 10 1.00 1.31   1.99    1.97  0.34   0.20
+ 20 0.66 0.89   1.37    1.34  0.29   0.19
+ 40 0.45 0.62   0.96    0.94  0.24   0.17
+ 80 0.32 0.43   0.69    0.66  0.19   0.14
+
+Smallest and largest rate over tau = .05, .10 and .30, by number of later studies:
+                  n
+test               5           10          20          40          80         
+  off              0.783-0.805 0.791-0.802 0.792-0.802 0.793-0.807 0.788-0.796
+  half known       0.793-0.808 0.786-0.791 0.786-0.796 0.794-0.803 0.789-0.796
+  half default     0.791-0.808 0.788-0.793 0.791-0.798 0.795-0.803 0.792-0.796
+  worse 5 known    0.791-0.811 0.795-0.798 0.801-0.806 0.808-0.816 0.807-0.822
+  worse 5 default  0.788-0.810 0.797-0.799 0.802-0.806 0.807-0.818 0.807-0.822
+  worse 20 known   0.804-0.810 0.790-0.798 0.801-0.806 0.803-0.807 0.804-0.818
+  worse 20 default 0.802-0.809 0.791-0.800 0.803-0.805 0.803-0.807 0.805-0.819
+  lateral known    0.054-0.061 0.052-0.059 0.047-0.053 0.040-0.051 0.048-0.052
+  lateral default  0.053-0.060 0.052-0.059 0.048-0.053 0.040-0.051 0.048-0.052
+  even 5 known     0.046-0.048 0.038-0.040 0.042-0.045 0.035-0.039 0.034-0.038
+  even 5 default   0.046-0.046 0.038-0.038 0.041-0.043 0.036-0.040 0.034-0.037
+  even 20 known    0.053-0.059 0.048-0.052 0.044-0.050 0.046-0.052 0.039-0.046
+  even 20 default  0.054-0.058 0.048-0.052 0.043-0.050 0.046-0.051 0.038-0.046
+
+Part(s) equal: elapsed 242 s, processor 51 s
+
+== Check 1. One relation, SEs uniform from .05 to .15
+Share of 4000 programs with a claim. off, half, worse: the calculation promises .80.
+lateral, even: nothing is to be found (.05). Monte Carlo SE at most 0.008.
+Errors, in SDs of one result, for a calculated power of .80 (even5, even20: for an expected skill of 0):
+  n  off half worse5 worse20 even5 even20
+  5 1.68 2.07   3.14    3.11  0.38   0.21
+ 10 1.00 1.31   1.99    1.97  0.34   0.20
+ 20 0.66 0.89   1.37    1.34  0.29   0.19
+ 40 0.45 0.62   0.96    0.94  0.24   0.17
+ 80 0.32 0.43   0.69    0.66  0.19   0.14
+
+Smallest and largest rate over tau = .05, .10 and .30, by number of later studies:
+                  n
+test               5           10          20          40          80         
+  off              0.790-0.818 0.799-0.810 0.788-0.801 0.791-0.798 0.795-0.806
+  half known       0.797-0.829 0.794-0.840 0.792-0.841 0.790-0.845 0.797-0.853
+  half default     0.795-0.827 0.794-0.838 0.795-0.843 0.792-0.846 0.796-0.854
+  worse 5 known    0.799-0.820 0.793-0.841 0.805-0.858 0.814-0.876 0.810-0.888
+  worse 5 default  0.798-0.820 0.795-0.841 0.806-0.858 0.814-0.875 0.812-0.887
+  worse 20 known   0.802-0.810 0.795-0.834 0.801-0.850 0.801-0.865 0.816-0.878
+  worse 20 default 0.801-0.809 0.795-0.833 0.801-0.851 0.801-0.866 0.816-0.877
+  lateral known    0.057-0.059 0.051-0.053 0.049-0.056 0.047-0.059 0.046-0.053
+  lateral default  0.055-0.059 0.051-0.053 0.049-0.055 0.046-0.058 0.046-0.054
+  even 5 known     0.045-0.052 0.038-0.040 0.041-0.046 0.035-0.041 0.031-0.039
+  even 5 default   0.046-0.052 0.037-0.040 0.040-0.042 0.032-0.042 0.030-0.040
+  even 20 known    0.050-0.057 0.048-0.050 0.048-0.050 0.046-0.052 0.041-0.046
+  even 20 default  0.052-0.056 0.047-0.050 0.045-0.050 0.047-0.050 0.041-0.046
+
+Part(s) unequal: elapsed 257 s, processor 47 s
+
+== Check 2. One relation, right number, 5 earlier studies: power to show that it beats the running mean
+Simulated, SE .10, tau .10. Monte Carlo SE of the power 0.001, 0.002 and 0.003.
+mean, sd: of the total skill, in SDs of one result. se_in_test: its SE as the t test takes it.
+se_over_sd: from the two calculated columns (quadrature), which have no Monte Carlo error.
+ later programs known_tau default_tau normal_approximation  mean    sd se_in_test sd_calculated se_calculated
+    10    40000     0.054       0.048                0.140 0.319 0.503      0.622         0.498         0.621
+   100    40000     0.109       0.107                0.152 0.869 0.609      1.016         0.610         1.018
+  2000    20000     0.195       0.195                0.185 1.712 0.665      1.421         0.656         1.422
+ se_over_sd
+      1.248
+      1.670
+      2.166
+
+Part(s) one: elapsed 889 s, processor 169 s
+
+== Check 3. Several relations against the running mean: power where the calculation promises .80
+2000 programs per cell, SE .10. Monte Carlo SE about .009.
+  claim error_in_sd earlier later relations known_tau default_tau.05 default_tau.10 default_tau.30
+ better         0.0       5     5        43     0.820          0.808          0.762          0.748
+ better         0.0       5    10        26     0.814          0.784          0.789          0.774
+ better         0.0       5    20        18     0.831          0.824          0.808          0.827
+ better         0.0      20    10        77     0.811          0.800          0.784          0.802
+  worse         0.7       5     5        34     0.808          0.849          0.853          0.866
+  worse         0.7       5    10        14     0.805          0.844          0.855          0.845
+  worse         0.7       5    20         6     0.857          0.858          0.878          0.862
+  worse         0.7      20    10         9     0.836          0.829          0.830          0.815
+ better         0.0       2     5        22     0.824          0.822          0.764          0.739
+ better         0.2       5    10        87     0.805          0.779          0.744          0.733
+
+Part(s) right: elapsed 340 s, processor 55 s
+
+== Check 4. The simulated scores against qtp() and qtp_compare()
+6 programs, means and SEs: largest difference 1.2e-17
+p-value of the mean z, qtp_check(fit)$dependence against t.test(): largest difference 0.0e+00
+
+== Check 5. The test of the stated spread
+p-values from summary() of qtp() with the stated tau, 6 programs: largest difference 2.2e-16
+Stated tau 0, true tau 0.10, 31 later studies, 40000 programs: power 0.806, calculated 0.806
+
+== Example. The power of one design with functions that the package has
+400 programs, 40 later studies, 5 earlier, error .10, SE .10, tau .10 (Monte Carlo SE at most .025):
+          number_is_off    new_number_is_better worse_than_running_mean 
+                  0.988                   0.892                   0.455 
+calculated: 0.992, 0.895, 0.434. Processor time 42 s
+The same design with 40000 programs and the true tau: 0.992, 0.893, 0.442
+Base R, power.t.test(): 65 studies for an error of .05, 114 for the change .05 -> .025 (log score),
+254 for .05 -> 0 (log score). Table 1: 65, 114, 254
+
+Part(s) package: elapsed 397 s, processor 58 s
+
+== Comparison with sim2-validation, study 2c (error .10 -> .06, tau .10, N 60 to 400)
+One relation at a time (reviews arm, qtp_progress()). studies: distinct later samples.
+ studies score tests stored calculated  mc_se
+      14  crps  2800  0.610      0.617 0.0092
+      20  crps  5600  0.781      0.778 0.0055
+      30  crps  2800  0.924      0.921 0.0050
+      32  crps  2800  0.943      0.936 0.0044
+      35  crps  2800  0.958      0.955 0.0038
+      60  crps  2800  0.997      0.998 0.0010
+      65  crps  2800  0.998      0.999 0.0008
+     120  crps  2800  1.000      1.000 0.0000
+      14   log  2800  0.612      0.610 0.0092
+      20   log  5600  0.796      0.785 0.0054
+      30   log  2800  0.939      0.930 0.0045
+      32   log  2800  0.954      0.945 0.0040
+      35   log  2800  0.958      0.962 0.0038
+      60   log  2800  0.999      0.999 0.0005
+      65   log  2800  1.000      0.999 0.0004
+     120   log  2800  1.000      1.000 0.0000
+
+All relations of a program, clustered by relation (study rows), 27 cells each:
+crps_gain      stored - calculated: mean -0.002, -0.023 to 0.000. Lowest stored power 0.872 (4 relations, 14 studies): 0.895
+     4 relations: -0.023 to 0.000
+     8 relations: 0.000 to 0.000
+    16 relations: 0.000 to 0.000
+log_score_gain stored - calculated: mean -0.024, -0.218 to 0.000. Lowest stored power 0.663 (4 relations, 14 studies): 0.881
+     4 relations: -0.218 to 0.000
+     8 relations: -0.004 to 0.000
+    16 relations: 0.000 to 0.000
+
+The lowest cell simulated here (4 relations of 14 studies, 4000 programs), by the tau used:
+      true estimated
+crps 0.885     0.869
+log  0.883     0.657
+
+== Comparison with sim12: change test of successive reviews (the mean goes from .10 to .30)
+Mean rate of two pairs of reviews. known: the estimated tau taken as known; estimated: the test of 1.0.0
+ members  tau  n calculated calculated_raised_tau stored_known stored_estimated
+     all 0.05 10      0.700                 0.336        0.254            0.094
+     all 0.05 20      0.866                 0.559        0.617            0.553
+     all 0.05 40      0.967                 0.787        0.811            0.794
+     all 0.15 10      0.216                 0.170        0.112            0.043
+     all 0.15 20      0.343                 0.276        0.260            0.211
+     all 0.15 40      0.553                 0.467        0.453            0.430
+    none 0.05 10      0.525                 0.525        0.532            0.518
+    none 0.05 20      0.525                 0.525        0.530            0.524
+    none 0.05 40      0.525                 0.525        0.525            0.524
+    none 0.15 10      0.477                 0.477        0.484            0.433
+    none 0.15 20      0.477                 0.477        0.476            0.453
+    none 0.15 40      0.477                 0.477        0.476            0.467
+
+== Typical SEs, tau and errors in the bundled data
+Primary samples, intention-behavior: 140, SE quartiles 0.063 / 0.084 / 0.115, median N 144, tau 0.296
+Primary samples, threat-attitude: 159, SE quartiles 0.031 / 0.063 / 0.088, tau 0.097 and 0.080
+Rows of tpb.csv, averages from meta-analyses, r scale: 267 scored in 35 relations, SE quartiles 0.013 / 0.028 / 0.046
+  10 relations with 10 or more scored rows: tau quartiles 0.078 / 0.129 / 0.253
+  their mean errors without sign, quartiles 0.037 / 0.108 / 0.155
+  rule 7.85 (SD / error)^2 + 2 for an error of .05: 57 later rows of this kind (SE .028, tau .129),
+  105 single studies with SE .10 and tau .15
+  design effect of sources that report several relations: CRPS skill 2.03, z 4.08 (47 sources)
+
+Part(s) compare: elapsed 115 s, processor 20 s
