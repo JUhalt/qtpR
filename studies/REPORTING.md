@@ -481,7 +481,7 @@ These results were promised by a protocol or computed by its script, and no RECO
 - **Real research programs.** Agreement with simulated classes does not show that the scores or labels are right for real theories. sim2 says so.
 - **Effects and errors that are not normal.** Only sim8 has errors with heavy tails, as a violation to be found.
 - **Wrong SEs.** Nearly all studies take them as known and right. The exceptions are the wrong row of sim8, the reviews of the paper arm of sim12 (repeated in a gate of sim13) and the review sheets of SIM-028.
-- **Selective publication and the scores.** Only SIM-012 studies selection, and only for the tests of `qtp_progress()`. sim10 raises every estimate by its SE in two layouts, for one test. None of these studies shows what selection does to skill, coverage or the other checks. None has p-hacking.
+- **Selective publication and the scores.** Only SIM-012 studies selection, and only for the tests of `qtp_progress()`. sim10 raises every estimate by its SE in two layouts, for one test. What selection does to skill, coverage and the other checks was studied later, in [`sim15-selection`](sim15-selection/report/RECORD.md), which is not part of this table. None has p-hacking.
 - **The SEs of particular effect sizes.** The generators draw normal estimates with a given SE. No protocol names a standardized mean difference, an odds ratio or a binary outcome.
 - **Other ways to estimate tau.** DL is the only estimator of the tested fits. Paule-Mandel and leave-one-out appear only as comparisons in CHB-016, and Paule-Mandel sets the true tau of the TPB layout in some studies.
 - **Fits of `qtp_reviews()`** in the tests of the checks (sim8, sim10, sim11) and of the default tau (sim5, sim6).
