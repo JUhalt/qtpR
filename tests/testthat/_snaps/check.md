@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
@@ -18,8 +18,8 @@
               note past an untested cut-off: icc_z; note: icc_skill, cluster_df,
                 few_clusters_relation, overlap
         WARN  4. Normality, calibration and scale (9 checks)
-              warn: coverage_wide, ref_coverage_wide; note past an untested cut-off:
-                tails, scale_bounds; note: pit_commitment, pit_reference,
+              warn: ref_coverage_wide; note past an untested cut-off: tails,
+                coverage_wide, scale_bounds; note: pit_commitment, pit_reference,
                 pit_interpretation, coverage_narrow, ref_coverage_narrow
         WARN  5. Exchangeability and comparability (8 checks)
               warn: trend; note past an untested cut-off: founder_deviation,
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 3 WARN, 36 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      45 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -192,26 +192,6 @@
                     counts each shared sample once.
       
       4. Normality, calibration and scale: WARN
-        [WARN] PBC_to_Int: commitment intervals too wide (n 44; 50% coverage 0.98,
-               95% coverage 1.00; p 3.9e-08, Holm-adjusted over 10 tested relations
-               3.9e-07). [cov50 = 0.977; threshold: one-sided 50%-interval p >= 0.025
-               (shared forecast error included); a warning needs 10 or more rows and
-               a Holm-adjusted p < 0.025]
-        [WARN] SN_to_Int: commitment intervals too wide (n 47; 50% coverage 0.83, 95%
-               coverage 1.00; p 8.7e-04, Holm-adjusted over 10 tested relations
-               0.008). [cov50 = 0.83; threshold: one-sided 50%-interval p >= 0.025
-               (shared forecast error included); a warning needs 10 or more rows and
-               a Holm-adjusted p < 0.025]
-        [NOTE] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
-               95% coverage 1.00; p 0.007, Holm-adjusted over 10 tested relations
-               0.055); a note, not a warning, because the Holm-adjusted p is not
-               below 0.025. [cov50 = 0.824; threshold: one-sided 50%-interval p >=
-               0.025 (shared forecast error included); a warning needs 10 or more
-               rows and a Holm-adjusted p < 0.025]
-               Try: Commitment intervals are too wide, so the scores are lenient: tau
-                    may be inflated (see the heterogeneity checks) or the commitment
-                    SD too large. Heavy tails, skew, gross errors and SEs that are
-                    too large can cause this although the commitment is right.
         [WARN] Att_to_Beh: reference intervals too wide (n 26; 50% coverage 0.96, 95%
                coverage 1.00; p 4.4e-07, Holm-adjusted over 10 tested relations
                3.9e-06; tau there is flagged: DL tau lies outside its CI, one
@@ -245,9 +225,10 @@
                0.025. [cov50 = 0.735; threshold: one-sided 50%-interval p >= 0.025
                (shared forecast error included); a warning needs 10 or more rows and
                a Holm-adjusted p < 0.025]
-               Try: The reference forecaster is too cautious here, so tau is probably
+               Try: The reference forecaster is too cautious here, so tau may be
                     inflated for this relation: check the heterogeneity flags and
-                    compare with PM tau.
+                    compare with PM tau. Heavy tails, skew, gross errors and SEs that
+                    are too large give the same finding.
         [NOTE] Commitments: 8.5% of rows below the 2.5% predictive quantile and 1.2%
                above the 97.5% quantile (2.5% each expected); 3 rows with |z| > 3
                (0.9 expected). [tail_rate = 0.085; untested cut-off: each tail <=
@@ -260,6 +241,26 @@
                     Skewed or heavy-tailed effects, gross errors, SEs that are too
                     small and selective publication can cause this although the
                     commitment is right.
+        [NOTE] PBC_to_Int: commitment intervals too wide (n 44; 50% coverage 0.98,
+               95% coverage 1.00; p 3.9e-08, Holm-adjusted over 10 tested relations
+               3.9e-07); a note, not a warning, because effects that are not normal
+               or SEs that are too large can cause it although the commitment is
+               right. [cov50 = 0.977; untested cut-off: one-sided 50%-interval p >=
+               0.025 (shared forecast error included); at most a note]
+        [NOTE] SN_to_Int: commitment intervals too wide (n 47; 50% coverage 0.83, 95%
+               coverage 1.00; p 8.7e-04, Holm-adjusted over 10 tested relations
+               0.008); a note, not a warning, because effects that are not normal or
+               SEs that are too large can cause it although the commitment is right.
+               [cov50 = 0.83; untested cut-off: one-sided 50%-interval p >= 0.025
+               (shared forecast error included); at most a note]
+        [NOTE] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
+               95% coverage 1.00; p 0.007, Holm-adjusted over 10 tested relations
+               0.055). [cov50 = 0.824; threshold: one-sided 50%-interval p >= 0.025
+               (shared forecast error included); at most a note]
+               Try: Commitment intervals are too wide, so the scores are lenient: tau
+                    may be inflated (see the heterogeneity checks) or the commitment
+                    SD too large. Heavy tails, skew, gross errors and SEs that are
+                    too large can cause this although the commitment is right.
         [NOTE] Treated as correlations because every estimate and commitment lies in
                (-1, 1): in 168 of 341 scored rows (49%) the commitment's normal
                predictive puts more than 5% of its mass outside [-1, 1] (more than 1%
@@ -328,12 +329,13 @@
                [trend_per_decade = 0.174; threshold: p >= 0.05 (warning below
                0.05/10)]
         [NOTE] Att_to_Int: estimates drift -0.036 per decade (random-effects
-               weighted, p = 0.047, k = 49); both forecasters assume a stable target.
-               [trend_per_decade = -0.0364; threshold: p >= 0.05 (warning below
-               0.05/10)]
+               weighted, p = 0.047, k = 49 from 40 sources); both forecasters assume
+               a stable target. [trend_per_decade = -0.0364; threshold: p >= 0.05 (at
+               most a note, because some sources give several estimates)]
                Try: Estimates drift over time: changes in measures, designs or
-                    populations may be confounded with theory change. Check
-                    moderators, and compare the scores across years
+                    populations may be confounded with theory change. If a source
+                    gives several estimates, repeat the test with one estimate per
+                    source. Check moderators, and compare the scores across years
                     (qtp_aggregate(fit, "year")) or refit within periods.
         [NOTE] Att_to_Int: the commitment (0.870, from Kim1993b) lies 3.9 predictive
                SDs above the random-effects mean of the 48 later estimates (0.509;

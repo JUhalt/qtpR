@@ -1007,6 +1007,59 @@ test_that("trend and pet follow their own minimum number of estimates", {
   expect_null(qtp_check(fit, checks = "comparability", B = 0)$trend)
 })
 
+test_that("trend gives at most a note when a source gives several estimates", {
+  est <- .1 + .03 * (1:12) + rep(c(.01, -.01), 6)
+  trend <- function(source, checks = "comparability")
+    branch_flags(qtp_check(branch_fit(branch_data(est, source_id = source)), checks = checks, B = 0), "trend")
+  one <- trend(sprintf("S%02d", 1:12))
+  expect_identical(one$word, "warning")
+  expect_identical(one$threshold, "p >= 0.05 (warning below 0.05/1)")
+  expect_match(one$message, "k = 12); both forecasters assume a stable target.", fixed = TRUE)
+  # The same numbers, two of them from one source
+  two <- trend(sprintf("S%02d", c(1:11, 11)))
+  expect_identical(two$word, "past cut-off")
+  expect_equal(two$value, one$value)
+  expect_identical(two$threshold, "p >= 0.05 (at most a note, because some sources give several estimates)")
+  expect_match(two$message, paste("k = 12 from 11 sources); both forecasters assume a stable target; a note, not a",
+                                  "warning, because the test treats estimates of one source as independent, so its",
+                                  "p-value can be too small."), fixed = TRUE)
+  single <- trend(rep("S01", 12))
+  expect_identical(single$word, "past cut-off")
+  expect_match(single$message, "k = 12 from 1 source)", fixed = TRUE)
+  # A p-value (.039) that would not give a warning anyway, with .05 / 2 for
+  # two relations, is an ordinary note without this reason
+  d <- rbind(branch_data(est, source_id = sprintf("S%02d", c(1:11, 11))),
+             transform(branch_data(.3 + rep(c(.01, -.01), 6)), relation = "y"))
+  d$estimate[1:12] <- .3 + .006 * (1:12) + rep(c(.03, -.03, .02), 4)
+  chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  expect_identical(chk$trend$sources, c(11L, 12L))
+  expect_gt(chk$trend$trend_p[1], .025)
+  weak <- branch_flags(chk, "trend")
+  expect_identical(c(weak$id, weak$word), c("x", "note"))
+  expect_no_match(weak$message, "not a warning")
+})
+
+test_that("trend counts the papers of a fit of reviews", {
+  ex <- function(f) utils::read.csv(system.file("extdata", f, package = "qtpR"))
+  trend <- function(samples) {
+    fit <- suppressWarnings(qtp_reviews(samples, ex("tpb-ib-reviews.csv"), membership = ex("tpb-ib-membership.csv")))
+    chk <- qtp_check(fit, checks = "comparability", B = 0)
+    list(table = chk$trend, flag = branch_flags(chk, "trend"))
+  }
+  samples <- ex("tpb-ib-samples.csv")
+  x <- trend(samples)
+  expect_identical(c(x$table$k, x$table$sources), c(140L, 119L))
+  expect_identical(x$flag$word, "past cut-off")
+  expect_match(x$flag$threshold, "at most a note, because some papers give several estimates", fixed = TRUE)
+  expect_match(x$flag$message, "k = 140 from 119 papers", fixed = TRUE)
+  expect_match(x$flag$message, "the test treats estimates of one paper as independent", fixed = TRUE)
+  # A sample without a paper counts as a paper of its own (see the help page)
+  samples$paper_id <- NULL
+  y <- trend(samples)
+  expect_identical(y$table$sources, 140L)
+  expect_identical(y$flag$word, "warning")
+})
+
 test_that("equal estimates have no trend", {
   # Rounding left residuals of 1e-17 here, with p = .011 and .044 for the slope
   for (est in c(.3, .17)) {

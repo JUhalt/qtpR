@@ -478,7 +478,7 @@ test_that("TPB calibration checks give the specified values", {
   expect_identical(worst(chk)[c("pit_commitment", "pit_reference", "tails", "coverage_narrow",
                                 "coverage_wide", "ref_coverage_narrow", "ref_coverage_wide", "scale_bounds")],
                    c(pit_commitment = "note", pit_reference = "note", tails = "past cut-off",
-                     coverage_narrow = "note", coverage_wide = "warning", ref_coverage_narrow = "note",
+                     coverage_narrow = "note", coverage_wide = "past cut-off", ref_coverage_narrow = "note",
                      ref_coverage_wide = "warning", scale_bounds = "past cut-off"))
   tails <- chk$flags[chk$flags$check == "tails", ]
   expect_identical(as.character(tails$severity[match(c("commitment", "reference"), tails$id)]),
@@ -534,6 +534,7 @@ test_that("TPB comparability checks give the specified values", {
   expect_identical(sum(!is.na(tr$pet_p)), 10L)
   expect_rounds(min(tr$pet_p, na.rm = TRUE), .426, 3)
   expect_identical(severity_by_id(chk, "trend"), c(Att_to_Int = "note", SN_to_PBC = "warning"))
+  expect_identical(t3$sources, c(11L, 40L, 39L))
 
   lb <- chk$labels
   expect_identical(lb$label[lb$case_duplicate], c("PBC_to_Int", "PBC_to_int"))
@@ -715,7 +716,7 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_false(res$visible)
   expect_identical(res$value, chk)
   expect_true(all(nchar(out) < 70))
-  expect_true(any(grepl("^45 checks: 0 FAIL, 3 WARN", out)))
+  expect_true(any(grepl("^45 checks: 0 FAIL, 2 WARN", out)))
   expect_true(any(grepl("note past an untested cut-off: duplicate_values", out, fixed = TRUE)))
   expect_match(gsub(" +", " ", paste(out, collapse = " ")), "read these notes first", fixed = TRUE)
   expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),
@@ -1020,10 +1021,10 @@ test_that("coverage findings are warnings only under the Holm cap", {
     fc <- if (startsWith(f$check[i], "ref_")) "reference" else "commitment"
     x <- cv[cv$forecaster == fc & cv$group == f$id[i], ]
     ph <- if (endsWith(f$check[i], "narrow")) x$p_narrow_holm else x$p_wide_holm
-    # With an estimated tau, "too narrow" is past an untested cut-off at most
-    narrow <- endsWith(f$check[i], "narrow")
+    # With an estimated tau, only "too wide" for the reference can warn; the
+    # others are past an untested cut-off at most
     expect_identical(severity_word(f[i, ]), if (x$n < 10 || ph >= .025) "note" else
-      if (narrow) "past cut-off" else "warning")
+      if (f$check[i] == "ref_coverage_wide") "warning" else "past cut-off")
   }
   # Both kinds occur in this fit, and the tested groups of each forecaster
   # form one family.

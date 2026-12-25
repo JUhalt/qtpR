@@ -21,8 +21,8 @@ A scratch calculation made for the register is not enough, since the register ca
 | `effect_type`: commitment and scored rows of different types | FAIL | Schmidt & Hunter (2015); Roth et al. (2018); no cut-off involved | CHB-030, CHA-047 |
 | `effect_type`: mixed types | WARN | same | CHB-030 |
 | `overlap`: sources known to share primary studies | WARN | `studies/sim2-validation`: false positives of .19 to .38 instead of .05 | CHB-022 |
-| `coverage_wide`, `ref_coverage_wide`; `coverage_narrow`, `ref_coverage_narrow` only with a supplied tau (since 2026-12-22, see below) | WARN | `studies/sim3-defaults`, repeated for the bundled sheet in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
-| `trend` | WARN | Knapp & Hartung (2003) for the test; .05 divided by the number of relations | CHB-033, CHB-034 |
+| `ref_coverage_wide`; `coverage_narrow`, `ref_coverage_narrow` only with a supplied tau (since 2026-12-22). `coverage_wide` no longer warns (since 2026-12-25). See below | WARN | `studies/sim3-defaults`, repeated for the bundled sheet in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
+| `trend`, only in a relation with one estimate per source (since 2026-12-25, see below) | WARN | Knapp & Hartung (2003) for the test; .05 divided by the number of relations | CHB-033, CHB-034 |
 
 Two of these are judgment calls:
 
@@ -50,6 +50,16 @@ Two of these are judgment calls:
 **`pit_commitment` gives at most a note too.** Programs with few estimates per relation and exact commitments were run after sim8 (`studies/sim8-check-severity/report/small-relations.R`). With commitments that are right and a true tau of .15, chance passes the rule in .447 to .850 of programs with two estimates per relation and in .077 to .117 with five. The test finds the error of the estimated tau, and more relations make this error easier to find. So no minimum number of estimates per relation gives a level that holds in every program.
 
 **The coverage checks come first.** Their support in the table above holds for a known tau. With an estimated tau, `ref_coverage_narrow` warned in .088 (SE .013) of sound programs in the TPB layout, and `coverage_narrow` in .066 (SE .003) with very uneven SEs (`studies/sim9-coverage-uneven`: fails). By the rule of issue 45, `coverage_narrow` and `ref_coverage_narrow` now give a note for such fits. `pit_serious` has no effect any more.
+
+## Two more limits on warnings (2026-12-25)
+
+The maintainer accepted these changes on 2026-12-25. The reasons differ. `trend` broke the rule of issue 45, by which a check may warn only if chance passes its cut-off in at most 5% of sound programs. `coverage_wide` kept that rule with normal effects and right SEs, but it blamed right commitments when the effects or the SEs were not as the model assumes.
+
+- **`coverage_wide` gives at most a note.** For an estimated tau, `studies/sim17-distributions` had fixed before its run that the check should lose its warning if it warned about a right commitment in more than .075 of the programs of a cell in which it blames a right commitment. It did so in up to .612. The effects were not normal there, or the SEs were too large. With normal effects and right SEs the rate was at most .02.
+- **The same with a supplied tau.** When effects are not normal, a known tau does not help. By the exact calculation in the protocol of sim17 (statement 5), with six relations of 40 studies, the check warned about a right commitment in .546 of programs with t effects (3 df) and in .683 with a second population, when tau is large against the SEs. With normal effects the rate is .019. The warning also seldom found a stated SD that is too wide: with six relations of 20 studies it came in at most .015 of programs whose stated SD was 2 to 10 times too wide (`studies/stated-uncertainty`, exact, known tau). It did find a supplied tau that is much too large, but `ref_coverage_wide` finds that about as often (`studies/supplied-tau-too-large`).
+- **`trend` gives at most a note in a relation where a source has several estimates.** The test treats all estimates as independent. In `studies/sim14-simple-methods` it warned in .064 to .157 of sound programs with two estimates per source whose true effects correlate .5 (10 or more estimates per relation), and in .045 to .055 with one estimate per source (mean .050). The other way out is one mean per source, which needs a test of its own (issue 67).
+
+**`ref_coverage_wide` keeps its warning.** It warned in up to .52 of 100 programs per cell in `studies/sim17-distributions` (a second population, tau .25, 40 studies). Its message is that the model that both forecasters share does not fit, and in these programs that is true, because the effects are not normal. It says nothing about the commitment. With normal effects and right SEs it warned in at most .02. The protocol fixed no rule for this check. The maintainer kept the warning on 2026-12-25.
 
 ## Checks that change to a note
 
