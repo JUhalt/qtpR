@@ -55,7 +55,7 @@ The two blocks of numbers around it answer different questions.
 
 **Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Each benchmark here is a meta-analytic estimate in the data, so it also carries its own between-study deviation (`commitment_sd`). The benchmarks overpredict later effects (negative mean z), but their stated uncertainty is about right, if anything a little wide: mean z² is somewhat below 1 and coverage is near 95%. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
 
-**Evidence against zero** is a variance-scaled form of Witte's theory quality (TQ), as used in the original analysis scripts. It sums, over scored rows, how much better the commitment did than a prediction of zero. It is large and positive here, as it is for almost any commitment of the right sign, so it should not be read as accuracy.
+**Evidence against zero** is a variance-scaled form of Witte's theory quality (TQ), as used in the original analysis scripts. It sums, over scored rows, how much better the commitment did than a prediction of zero. It is large here. On average it is positive for any commitment that comes closer to the effects than zero does, and it grows with the number of rows and the size of the effects, so it should not be read as accuracy alone.
 
 ## 3. Over time
 

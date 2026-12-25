@@ -36,7 +36,11 @@ evaluation data), \code{"historical"} (a retrospective benchmark) or
 \code{"unspecified"}. \code{anchor_id} names the source that supplied the
 commitment: use the row's \code{source_id} when that source is in the data,
 or a distinct ID such as \code{"external"} otherwise. Theory-derived
-commitments without an \code{anchor_id} are treated as external. Author-year
+commitments without an \code{anchor_id} are treated as external. For a
+theory-derived value, \code{anchor_id} can also list later studies that its
+authors knew when they fixed it, separated by semicolons: they are then
+not scored. A misspelled ID gives no warning there, so check the number
+of scored rows. Author-year
 labels in \code{source}/\code{anchor_source} columns are matched when they identify
 a single source.
 

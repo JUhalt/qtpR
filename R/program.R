@@ -166,7 +166,11 @@ normalized_id <- function(x)
 #' `"unspecified"`. `anchor_id` names the source that supplied the
 #' commitment: use the row's `source_id` when that source is in the data,
 #' or a distinct ID such as `"external"` otherwise. Theory-derived
-#' commitments without an `anchor_id` are treated as external. Author-year
+#' commitments without an `anchor_id` are treated as external. For a
+#' theory-derived value, `anchor_id` can also list later studies that its
+#' authors knew when they fixed it, separated by semicolons: they are then
+#' not scored. A misspelled ID gives no warning there, so check the number
+#' of scored rows. Author-year
 #' labels in `source`/`anchor_source` columns are matched when they identify
 #' a single source.
 #'
@@ -459,8 +463,10 @@ stacking_hint <- function(d, mapped = character()) {
 #'   variance-scaled forms from the original analysis scripts
 #'   (`positive_scaled`, `signed_scaled`), which the TQ totals of
 #'   [summary()][summary.qtp_fit] sum, and an informed Bayes factor. These
-#'   measure support for the commitment over a zero effect. They do not
-#'   measure accuracy and are retained for reproducing earlier analyses.
+#'   measure support for the commitment over a zero effect. They mix
+#'   accuracy with the size of the effect, so they are no measure of
+#'   accuracy on their own, and are retained for reproducing earlier
+#'   analyses.
 #'
 #' The commitment's predictive uncertainty (column `commitment_sd`)
 #' combines `delta_se` with the commitment's share of the between-study
@@ -1103,7 +1109,12 @@ default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else 
 #' default when a reference forecaster was fitted) adds up, in effect-size
 #' units, how much less forecast error the commitments made than the
 #' reference forecaster: it rises while the commitments predict new
-#' evidence better than pooling earlier evidence does. The log-score skill
+#' evidence better than pooling earlier evidence does. The skill of a period
+#' also changes when the reference gets better or worse: in simulated
+#' programs with constant accuracy the CRPS skill per period fell in most
+#' (`studies/hq-comparison`). So a trend in the skill alone does not show
+#' that the commitments got better or worse; look at the CRPS and the signed
+#' errors, too. The log-score skill
 #' (`"skill_log"`) is the running sum of log predictive-density
 #' differences. It rewards honest uncertainty more sharply, but one
 #' observation far outside a narrow forecast can dominate it, and it is not
@@ -1115,9 +1126,9 @@ default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else 
 #' `"signed_scaled"` (the default of `plot(fit, type = "evidence")`
 #' unless `evidence = "bayes"`) and
 #' `"bf_scaled"` are the variance-scaled forms of the original analysis
-#' scripts, not Witte's. All of them rise for almost any commitment of the
-#' right sign and cannot by themselves show that predictions are
-#' improving.
+#' scripts, not Witte's. All of them tend to rise as long as the
+#' commitment does better than a prediction of zero, and cannot by
+#' themselves show that predictions are improving.
 #'
 #' With stacked theory versions the values add over the versions. Fit each
 #' version on its own to follow one of them. In a fit from [qtp_reviews()] a

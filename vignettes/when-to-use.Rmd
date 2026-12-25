@@ -22,6 +22,14 @@ qtpR treats the numbers a research program commits to as dated forecasts and sco
 
 The method is not specific to psychology. Effect sizes, rates, risks, elasticities and physical constants all qualify when they meet these conditions (Concern 6 of the procedure). We have used it on real data from psychology only.
 
+**How many later studies?** That depends on the question. For one relation, studies with an SE of .10 (about 100 participants), a tau of .10 and a number that is off by .10, a power of .80 needs
+
+- 18 later studies to show that the number is off (a t test of the errors);
+- 31 to show that a new number that halves the error is better;
+- 71 to 75 to show that it forecasts worse than a running meta-analysis.
+
+With one relation you cannot show that a right number forecasts *better* than the running meta-analysis: that needs many relations, for example 26 with 5 earlier and 10 later studies each. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) has the tables and the code for your own numbers.
+
 ## When the method does not fit yet
 
 - **Commitments that are not one number per relation.** An ordering ("A exceeds B") or a sign alone cannot be scored. Neither can a unique (partial) effect that controls for other predictors, or a joint commitment over several relations ([issue #10](https://github.com/JUhalt/qtpR/issues/10)). Scoring a revision that changes only unique effects needs both versions to state those effects as relations of their own. A range (".20 to .40") or a bound ("at least .20") cannot be scored as stated either. If you turn one into a number and an SD, report the rule you used, because the scores depend on it.

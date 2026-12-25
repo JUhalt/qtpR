@@ -1,3 +1,29 @@
+# qtpR (development version)
+
+The texts now say more exactly what the scores show and what they do not. No function changed what it computes.
+
+## What the texts now say
+
+* **Progress in forecasting.** The README and the guides call what qtpR measures one mark of scientific progress and not a definition of it.
+* **HQ and TQ measure the gain over a prediction of zero,** which mixes accuracy with the size of the effect. "Not a measure of accuracy" was too strong: among simulated programs with equal effects, HQ per test ranked the more accurate program higher in .81 of pairs (CRPS .90). When the more accurate one had the smaller effects, it did so in .10 of pairs (CRPS .91). See `studies/hq-comparison`.
+* **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a meta-analysis of the errors. The scores say how well a commitment forecasts.
+* **How many studies one needs** is in `vignette("when-to-use")`, with tables in `studies/planning`.
+* **Dates and stated uncertainties.** The procedure guide says how to date a theory value and why its stated uncertainty has to be reported. A stated SD twice as wide as it should be can cost little skill. See `studies/stated-uncertainty`.
+
+## Limits that the help pages now state
+
+* `trend` of `qtp_check()`: with two correlated estimates from each source it warned in up to .157 of sound programs.
+* `coverage_wide` can hardly show that a commitment states too much uncertainty.
+* `qtp_versions()`: when the paired tests reject too often, with an estimated tau or with versions that state different uncertainties.
+* `qtp_progress()`: `excess_*` and `p_stable_*` look better for a checkpoint that states too much uncertainty.
+* `qtp_trajectory()`: a trend in the skill alone does not show that commitments got better or worse, because the running meta-analysis changes too.
+* `qtp_hq()`: the Bayes factor does not include tau, so a commitment can raise it by stating too much uncertainty.
+* `qtp()`: `anchor_id` can list studies that the authors of a theory value knew.
+
+## Studies
+
+* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison` and `studies/sim14-simple-methods`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+
 # qtpR 1.0.0
 
 The first version whose interface is fixed. In all versions 1.x, the exported functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning.

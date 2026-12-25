@@ -39,7 +39,12 @@ and accumulates it. The cumulative CRPS skill (\code{"skill_crps"}, the
 default when a reference forecaster was fitted) adds up, in effect-size
 units, how much less forecast error the commitments made than the
 reference forecaster: it rises while the commitments predict new
-evidence better than pooling earlier evidence does. The log-score skill
+evidence better than pooling earlier evidence does. The skill of a period
+also changes when the reference gets better or worse: in simulated
+programs with constant accuracy the CRPS skill per period fell in most
+(\code{studies/hq-comparison}). So a trend in the skill alone does not show
+that the commitments got better or worse; look at the CRPS and the signed
+errors, too. The log-score skill
 (\code{"skill_log"}) is the running sum of log predictive-density
 differences. It rewards honest uncertainty more sharply, but one
 observation far outside a narrow forecast can dominate it, and it is not
@@ -51,9 +56,9 @@ his subtraction for refuted hypotheses.
 \code{"signed_scaled"} (the default of \code{plot(fit, type = "evidence")}
 unless \code{evidence = "bayes"}) and
 \code{"bf_scaled"} are the variance-scaled forms of the original analysis
-scripts, not Witte's. All of them rise for almost any commitment of the
-right sign and cannot by themselves show that predictions are
-improving.
+scripts, not Witte's. All of them tend to rise as long as the
+commitment does better than a prediction of zero, and cannot by
+themselves show that predictions are improving.
 }
 \details{
 With stacked theory versions the values add over the versions. Fit each
