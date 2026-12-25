@@ -35,9 +35,10 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects and right SEs only. With 40 studies per relation and an estimated tau of .25, `coverage_wide` warned about a right commitment in .47 of programs with heavy tails, .34 with gross errors, .29 with strong skew and .61 when a tenth of the studies came from a second population. With SEs a quarter too large and tau 0 it did so in .37 (`studies/sim17-distributions`). So look at the shape of the estimates and at the SEs first |
+#' | `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects and right SEs only. A warning means that the model that both forecasters share does not fit. The cause can be tau, the shape of the effects or the SEs. With tau .25 it came in .17 to .52 of programs with heavy tails, strong skew or a second population when each relation had 40 studies, and in .03 to .15 with 20 studies (100 programs each; `studies/sim17-distributions`) |
+#' | `coverage_wide` | warning, with a supplied tau only | The same with a known tau, for normal effects and right SEs only. When effects are not normal or SEs are too large, it blames right commitments: with an estimated tau it was past the cut-off for a warning in up to .61 of programs (`studies/sim17-distributions`), so there it is at most a note. **A supplied tau does not remove this problem.** By exact calculation a known tau gives such a warning about a right commitment in up to .68 of programs (6 relations with 40 studies each, a tenth of them from a second population; protocol of that study, statement 5). So read a warning together with the shape of the estimates and the SEs |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
-#' | `trend` | warning | With independent estimates the test keeps its level (Knapp & Hartung 2003; `studies/sim14-simple-methods`); .05 is divided by the number of relations tested. With two correlated estimates from each source it warned in up to .157 of sound programs, so check such a warning with one estimate per source |
+#' | `trend` | warning, for relations with one estimate per source only | With independent estimates the test keeps its level (Knapp & Hartung 2003; `studies/sim14-simple-methods`); .05 is divided by the number of relations tested. With two correlated estimates from each source, chance passed the cut-off for a warning in up to .157 of sound programs. So the finding is at most a note where a source gives several estimates. To test such a relation, use one estimate per source |
 #'
 #' An estimated tau is any tau but a number that you supply. A number that you
 #' estimated from the same data, for example with [qtp_tau()], counts as
@@ -54,7 +55,8 @@
 #' level, that gives an ordinary note (`untested_cutoff = FALSE`); the
 #' column `untested_cutoff` of `x$flags` says which it is. A check that can
 #' warn also gets `untested_cutoff = TRUE` where its warning was not tested,
-#' for example `coverage_narrow` with an estimated tau.
+#' for example `coverage_narrow` and `coverage_wide` with an estimated tau, or
+#' `trend` where a source gives several estimates of a relation.
 #'
 #' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
@@ -247,7 +249,7 @@
 #'   mean \eqn{z^2} for that. A finding is a warning only when the group has
 #'   at least `cov_warn_n` rows and its p-value, Holm-adjusted across the
 #'   tested groups, is below `cov_p`; otherwise it is a note. With an
-#'   estimated tau, the two "too narrow" checks give at most a note. The rules are
+#'   estimated tau, all but `ref_coverage_wide` give at most a note. The rules are
 #'   defined in "The tau and coverage rules and their evidence" below.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
@@ -279,7 +281,12 @@
 #'   \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
 #'   when p < `trend_p` / R for the R relations with at least
 #'   `min_k_trend_flag` rows from 3 or more years, note when p < `trend_p`.
-#'   Estimates that are all equal have no trend (p = 1).
+#'   The test treats the estimates as independent. When a source (for reviews,
+#'   a paper) gives several estimates of the relation, the finding is at most
+#'   a note. The table `trend` has the number of estimates (`k`) and of
+#'   `sources`. In `qtp_reviews()` a sample without a `paper_id` counts as a
+#'   paper of its own, so fill in `paper_id`: without it the check cannot see
+#'   that a paper gives several samples, and it may warn. Estimates that are all equal have no trend (p = 1).
 #' * `pet`: the same regression on the SE (descriptive), for relations with
 #'   at least `min_k_pet` rows from 3 or more years and 3 or more different
 #'   SEs. The table `trend` lists every relation with at least the smallest
@@ -627,11 +634,13 @@
 #'   SEs, `coverage_narrow` warned in .066 and `ref_coverage_narrow` in
 #'   .064 (`studies/sim9-coverage-uneven`, 6,000 programs). So with an
 #'   estimated tau these two checks give at most a note. In every
-#'   other layout, each of the four checks warned in at most .02. Such a
-#'   warning mostly comes from a tau that is estimated too small for the
-#'   relation it names: with the true tau, none of the programs with the TPB
-#'   layout had it. Other relations can have the same problem without a
-#'   warning.
+#'   other layout, each of the four checks warned in at most .02. A
+#'   "too narrow" warning mostly comes from a tau that is estimated too small
+#'   for the relation it names: with the true tau, none of the programs with the
+#'   TPB layout had it. Other relations can have the same problem without a
+#'   warning. Since 2026-12-25 `coverage_wide` also gives at most a note with
+#'   an estimated tau, because it blames right commitments when effects are
+#'   not normal (see "Which checks can warn").
 #'   Groups are independent in the computation (Holm's bound does not need
 #'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
 #'   of the four coverage checks is its own family, so the probability of
@@ -891,7 +900,7 @@ check_severity_levels <- c("skipped", "ok", "note", "warning", "serious")
 # for it: a published source, a frozen simulation of this project, or a
 # contradiction in the data that needs no cut-off. Every other check gives at
 # most a note: flag() in qtp_check() sees to it, and marks a finding past the
-# check's cut-off with untested_cutoff = TRUE. Two checks here have parts
+# check's cut-off with untested_cutoff = TRUE. Some checks here have parts
 # without a warrant, which pass tested = FALSE to flag(). The help page lists
 # these checks (section "Which checks can warn"). Register ids: see
 # tools/decision-register.csv.
@@ -900,11 +909,11 @@ check_warrants <- c(
   cluster_df = "literature",           # CHA-068, CHB-020: df < 4 only
   overlap = "simulation",              # CHB-022: studies/sim2-validation
   coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults; "narrow" with a supplied tau only
-  coverage_wide = "simulation",
-  ref_coverage_narrow = "simulation",
+  coverage_wide = "simulation",        # with a supplied tau only: studies/sim17-distributions
+  ref_coverage_narrow = "simulation",  # with a supplied tau only
   ref_coverage_wide = "simulation",
   effect_type = "literature",          # CHB-030
-  trend = "literature")                # CHB-033, CHA-082
+  trend = "literature")                # CHB-033, CHA-082; one estimate per source: studies/sim14-simple-methods
 
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
 
@@ -2169,8 +2178,8 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
     # SEs computed from intervals of one width differ by rounding error only
     pet <- if (k >= min_k_pet && length(unique(signif(x$se, 10))) > 2L) chk_wls(x$estimate, x$se, w) else
       rep(NA_real_, 6L)
-    data.frame(relation = x$relation[1L], k = k, years = paste(range(x$year), collapse = "-"),
-               tau_aux = t, trend_per_decade = tr[["slope"]], trend_se = tr[["se_slope"]],
+    data.frame(relation = x$relation[1L], k = k, sources = length(unique(x$source_id)),
+               years = paste(range(x$year), collapse = "-"), tau_aux = t, trend_per_decade = tr[["slope"]], trend_se = tr[["se_slope"]],
                trend_p = tr[["p"]], pet_slope = pet[[2L]], pet_se = pet[[3L]], pet_p = pet[[6L]],
                se_ratio = max(x$se) / min(x$se), stringsAsFactors = FALSE)
   })
@@ -2856,9 +2865,13 @@ check_run <- function(cf, opt) {
     }
     for (f in c("commitment", "reference")) for (v in c("too narrow", "too wide")) {
       chk <- paste0(if (f == "reference") "ref_" else "", "coverage_", if (v == "too narrow") "narrow" else "wide")
-      # An estimated tau is too small in some relations, so chance gives the
-      # "too narrow" warnings too often (sim8, sim9): there they are notes
-      supported <- v == "too wide" || identical(cf$mode, "supplied")
+      # With an estimated tau three of the four checks give at most a note.
+      # The tau is too small in some relations, so chance gives the "too
+      # narrow" warnings too often (sim8, sim9). And effects that are not
+      # normal gave "too wide" warnings about right commitments (sim17; its
+      # protocol shows the same for a known tau, where the warning stays for
+      # now). "Too wide" for the reference concerns the model that both share.
+      supported <- identical(cf$mode, "supplied") || chk == "ref_coverage_wide"
       if (f == "reference" && !nrow(sk)) {
         skip(A, chk, "No rows with skill: the reference forecaster's coverage was not checked.")
         next
@@ -2878,7 +2891,9 @@ check_run <- function(cf, opt) {
         ph <- if (v == "too wide") x$p_wide_holm[i] else x$p_narrow_holm[i]
         # Why a finding with enough rows is not a warning
         why_note <- if (x$n[i] < th$cov_warn_n) "" else if (!supported && ph < th$cov_p)
-          "; a note, not a warning, because tau was estimated, and an estimated tau is often too small in some relation" else
+          paste("; a note, not a warning, because",
+                if (v == "too wide") "effects that are not normal or SEs that are too large can cause it although the commitment is right" else
+                  "tau was estimated, and an estimated tau is often too small in some relation") else
             if (supported && !(ph < th$cov_p))
               sprintf("; a note, not a warning, because the Holm-adjusted p is not below %s", th$cov_p) else ""
         flag(A, chk, scope, g, if (v == "too wide") "cov50" else "cov95",
@@ -2886,7 +2901,9 @@ check_run <- function(cf, opt) {
              sprintf("%s p >= %s (shared forecast error included); %s",
                      if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval", th$cov_p,
                      if (supported) sprintf("a warning needs %d or more rows and a Holm-adjusted p < %s",
-                                            th$cov_warn_n, th$cov_p) else "at most a note, because tau was estimated"),
+                                            th$cov_warn_n, th$cov_p) else
+                       if (v == "too wide") "at most a note with an estimated tau" else
+                         "at most a note, because tau was estimated"),
              if (x$n[i] >= th$cov_warn_n && ph < th$cov_p) "warning" else "note", tested = supported,
              sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f; p %s, Holm-adjusted over %d tested %s %s%s)%s.",
                      g, if (f == "commitment") "commitment" else "reference", v, x$n[i], x$cov50[i],
@@ -3036,12 +3053,24 @@ check_run <- function(cf, opt) {
       skip(A, "trend", sprintf("No relation has %d or more estimates from 3 or more years.", th$min_k_trend_flag))
     } else {
       hit <- which(t10$trend_p < th$trend_p)
-      for (i in hit)
+      for (i in hit) {
+        # The test takes the estimates as independent. With several from one
+        # source chance passes the cut-off too often (sim14): at most a note
+        single <- t10$sources[i] == t10$k[i]
+        past <- t10$trend_p[i] < th$trend_p / R
         flag(A, "trend", "relation", t10$relation[i], "trend_per_decade", t10$trend_per_decade[i],
-             sprintf("p >= %s (warning below %s/%d)", th$trend_p, th$trend_p, R),
-             if (t10$trend_p[i] < th$trend_p / R) "warning" else "note",
-             sprintf("%s: estimates drift %s%s per decade (random-effects weighted, p = %s, k = %d); both forecasters assume a stable target.",
-                     t10$relation[i], if (t10$trend_per_decade[i] >= 0) "+" else "", decimals(t10$trend_per_decade[i], 3), chk_pf(t10$trend_p[i]), t10$k[i]))
+             sprintf("p >= %s (%s)", th$trend_p,
+                     if (single) sprintf("warning below %s/%d", th$trend_p, R) else
+                       sprintf("at most a note, because some %s give several estimates", w$clusters)),
+             if (past) "warning" else "note", tested = single,
+             sprintf("%s: estimates drift %s%s per decade (random-effects weighted, p = %s, k = %d%s); both forecasters assume a stable target%s.",
+                     t10$relation[i], if (t10$trend_per_decade[i] >= 0) "+" else "",
+                     decimals(t10$trend_per_decade[i], 3), chk_pf(t10$trend_p[i]), t10$k[i],
+                     if (single) "" else sprintf(" from %d %s", t10$sources[i],
+                                                 if (t10$sources[i] == 1L) w$cluster else w$clusters),
+                     if (past && !single)
+                       sprintf("; a note, not a warning, because the test treats estimates of one %s as independent, so its p-value can be too small", w$cluster) else ""))
+      }
       if (!length(hit))
         flag(A, "trend", "program", NA, "relations", 0, sprintf("p >= %s", th$trend_p), "ok",
              sprintf("No relation with %d or more estimates drifts over time (p >= %s).",

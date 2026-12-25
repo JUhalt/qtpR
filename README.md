@@ -552,7 +552,7 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-42 checks: 0 FAIL, 1 WARN, 11 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
+42 checks: 0 FAIL, 0 WARN, 12 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (7 checks)
@@ -561,9 +561,9 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   NOTE  4. Normality, calibration and scale (9 checks)
         note past an untested cut-off: pit_commitment, pit_reference; note:
           pit_interpretation, coverage_narrow, ref_coverage_narrow
-  WARN  5. Exchangeability and comparability (8 checks)
-        warn: trend; note past an untested cut-off: published_vs_recomputed;
-          note: effect_type
+  NOTE  5. Exchangeability and comparability (8 checks)
+        note past an untested cut-off: trend, published_vs_recomputed; note:
+          effect_type
   NOTE  6. Influence (5 checks)
         note: influence_review, skill_log_tails
   N/A   7. Legacy HQ/TQ and Bayes factor assumptions (1 check)
@@ -606,7 +606,7 @@ In the intention–behavior example calibration is the weak point, in two ways:
 - **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is .011 (`B = 200, seed = 1`). The check compares twice this value, .021, with .05. The finding is a note and not a warning, because the error of an estimated τ can cause it as well. So can skew: these samples have a skewness of 1.1, and in a simulation with a skewness of 1 and τ = .25 this check gave a finding against a right commitment in 18% of programs with 20 studies per relation and in 38% with 40 (chance: 5% to 6%) ([`studies/sim17-distributions`](https://github.com/JUhalt/qtpR/blob/main/studies/sim17-distributions/report/RECORD.md)).
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. The coverage check gives notes. With an estimated τ it never gives more, and across the eight review groups the finding would not be strong enough for a warning anyway (Holm-adjusted p .16).
 
-The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade, in line with the shift towards domain-specific samples noted above.
+The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade (p = .005), in line with the shift towards domain-specific samples noted above. This is a note and not a warning, because some papers give several samples and the test treats them as independent. With only the largest sample of each paper the result is the same (.07 per decade, p = .007), and the check then gives a warning. So take this drift seriously.
 
 ## Use your own data
 

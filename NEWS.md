@@ -1,6 +1,15 @@
 # qtpR (development version)
 
-The texts now say more exactly what the scores show and what they do not. No function changed what it computes.
+The texts now say more exactly what the scores show and what they do not. Two checks of `qtp_check()` give a note where they gave a warning. No score, interval or p-value changed.
+
+## Two checks that warned too often
+
+Two checks of `qtp_check()` warned too often although nothing was wrong with the commitment. They now give at most a note in these cases. The finding, its numbers and its p-value stay the same.
+
+* **`coverage_wide` with an estimated tau.** With effects that are not normal, or with SEs that are too large, it warned about a right commitment in up to .61 of programs (`studies/sim17-distributions`). With a supplied tau it can still warn, but the same limit holds there: by calculation up to .68 of programs. So look at the shape of the estimates and at the SEs before you read such a warning as a finding about the commitment. `ref_coverage_wide` can still warn too. It is about the model that both forecasters share.
+* **`trend` in a relation where a source gives several estimates.** The test takes the estimates as independent. With two correlated estimates from each source, chance alone gave a warning in up to .157 of sound programs (`studies/sim14-simple-methods`). With one estimate per source it can still warn. The table `trend` of the result has a new column `sources`, the number of sources in each relation.
+
+In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. In the intention-behavior example the warning of `trend` is now a note, because some papers give several samples.
 
 ## What the texts now say
 
@@ -12,7 +21,6 @@ The texts now say more exactly what the scores show and what they do not. No fun
 
 ## Limits that the help pages now state
 
-* `trend` of `qtp_check()`: with two correlated estimates from each source it warned in up to .157 of sound programs.
 * `coverage_wide` can hardly show that a commitment states too much uncertainty.
 * `qtp_versions()`: when the paired tests reject too often, with an estimated tau or with versions that state different uncertainties.
 * `qtp_progress()`: `excess_*` and `p_stable_*` look better for a checkpoint that states too much uncertainty.
