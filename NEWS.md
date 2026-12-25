@@ -22,13 +22,15 @@ The texts now say more exactly what the scores show and what they do not. No fun
 * `qtp_check()`, "When a right commitment gets a finding": skewed or heavy-tailed effects, wrong SEs and selective publication often cause a finding although the commitment is right. The messages of these checks now say so. A clean `pet` does not show that a record is free of selection.
 * `skill_log_tails` no longer says that the CRPS skill "is robust". That is right when two commitments are compared, and wrong for the skill against the running reference.
 * `qtp()`: how the 95% intervals hold when effects are not normal, and when the interval of the log skill misses too often.
+* `qtp()`: the interval of the mean skill is about the commitments that were scored. Read as an interval for commitments of their kind it missed in up to 80% of simulated programs with normal errors, and none of the five intervals that were tested for this mean is right for that question. See `studies/sim16-new-commitments`.
+* `qtp_aggregate()`: its standard errors, too, are about the scored commitments only.
 * `qtp_versions()` and `qtp_compare()`: how the paired tests do when effects are not normal. The CRPS test keeps its error rate with more kinds of effects when two commitments err as often upwards as downwards. With skewed effects both tests take a side between commitments on opposite sides of the mean.
 * `qtp_accuracy()`: use Fisher z for correlations. The old text asked for it only with samples below about 100.
 * `qtp_progress()`: how often the tests of a stable effect reject when effects are not normal.
 
 ## Studies
 
-* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection` and `studies/sim17-distributions`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments` and `studies/sim17-distributions`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
 
 # qtpR 1.0.0
 

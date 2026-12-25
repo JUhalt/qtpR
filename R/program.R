@@ -482,7 +482,11 @@ stacking_hint <- function(d, mapped = character()) {
 #' well these commitments forecast, not how well commitments of their kind
 #' do. In a calculation with the layout of the bundled TPB sheet, a known tau
 #' and honest commitments, it missed the first in 4% of programs and the
-#' second in 50% (`studies/skill-interval` in the package's repository).
+#' second in 50% (`studies/skill-interval` in the package's repository). In a
+#' simulation with an estimated tau, 5 to 35 relations and commitments whose
+#' errors were normal, it missed the second in 5% to 80% of programs. The mean
+#' over rows has no interval for commitments of their kind: none of the five
+#' that were tested holds (`studies/sim16-new-commitments`).
 #'
 #' If effects are skewed or have extreme values, use the interval of the CRPS
 #' skill and not that of the log skill. In a simulation with 10 to 40 rows per
@@ -1016,7 +1020,8 @@ fit_issues <- function(fit, mapped = character()) {
 #' `skill_log` (mean log-score difference; positive favors the
 #' commitments) and `skill_crps` (mean CRPS reduction), each with a
 #' standard error clustered by source, which is unreliable with few
-#' sources. Evidence-against-zero columns: `signed_scored`, `signed_total`
+#' sources and is about the scored commitments only, not about others of
+#' their kind (see [qtp()]). Evidence-against-zero columns: `signed_scored`, `signed_total`
 #' (variance-scaled signed TQ), `bayes_scored` and `bayes_total` (sum of
 #' variance-scaled log Bayes factors, a descriptive index rather than a
 #' Bayes factor). `skill_log_se` and `skill_crps_se` are the standard

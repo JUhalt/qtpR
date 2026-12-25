@@ -140,7 +140,11 @@ sources share no primary studies. A 95\% interval from them says how
 well these commitments forecast, not how well commitments of their kind
 do. In a calculation with the layout of the bundled TPB sheet, a known tau
 and honest commitments, it missed the first in 4\% of programs and the
-second in 50\% (\code{studies/skill-interval} in the package's repository).
+second in 50\% (\code{studies/skill-interval} in the package's repository). In a
+simulation with an estimated tau, 5 to 35 relations and commitments whose
+errors were normal, it missed the second in 5\% to 80\% of programs. The mean
+over rows has no interval for commitments of their kind: none of the five
+that were tested holds (\code{studies/sim16-new-commitments}).
 
 If effects are skewed or have extreme values, use the interval of the CRPS
 skill and not that of the log skill. In a simulation with 10 to 40 rows per
