@@ -152,14 +152,14 @@ qtp_membership(fit_rev)
 summary(fit_rev)
 ```
 
-R1 forecast the six samples published after 2020 worse than a running meta-analysis of all earlier samples (negative skill), by more than its lower precision explains (`expected`). R2 did better on its two later samples. These standard errors take the published values as fixed. `qtp_progress()` asks the questions that matter for progress, pair by pair:
+R1 forecast the six samples published after 2020 worse than a running meta-analysis of all earlier samples (negative skill), by more than its lower precision explains (`expected`). R2 did better on its two later samples. These standard errors take the published values as fixed. `qtp_progress()` asks about improvement in forecasting, pair by pair:
 
 ```{r reviews-progress}
 progress <- qtp_progress(fit_rev, draws = 500, seed = 1)
 progress
 ```
 
-The four answers differ because they ask different questions. Answer 1 takes both published values as given and has a t test on 1 degree of freedom (two papers). Answer 2 is the gain a more precise review is expected to show even if nothing changed. Answer 3 treats both reviews as estimates of a stable effect, simulates the whole program (`draws` times, under a stored seed), and asks whether the gain fits what precision explains. A small p-value with a gain above the expected one is what progress looks like, but a drifting effect or selective publication can also cause it. Answer 4 asks whether the pooled estimate itself moved, allowing for the samples the reviews share. Two samples from two papers show the mechanics only; section 8 shows the tests on simulated programs.
+The four answers differ because they ask different questions. Answer 1 takes both published values as given and has a t test on 1 degree of freedom (two papers). Answer 2 is the gain a more precise review is expected to show even if nothing changed. Answer 3 treats both reviews as estimates of a stable effect, simulates the whole program (`draws` times, under a stored seed), and asks whether the gain fits what precision explains. A small p-value with a gain above the expected one is what better forecasting beyond precision looks like, but a drifting effect or selective publication can also cause it. Answer 4 asks whether the pooled estimate itself moved, allowing for the samples the reviews share. Two samples from two papers show the mechanics only; section 8 shows the tests on simulated programs.
 
 `qtp_decompose()` splits each review's skill against the running meta-analysis into analysis (its published value against a pool of its members in the data), selection (its members against every sample available before its cutoff) and recency (the samples available at the cutoff against all earlier samples):
 

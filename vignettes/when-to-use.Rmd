@@ -20,7 +20,7 @@ qtpR treats the numbers a research program commits to as dated forecasts and sco
 | A scale on which sampling errors are roughly normal | The predictive distributions are normal, and the SE is taken as known and unrelated to the estimate | Convert before entering the data: Fisher z for correlations, logs for ratios and risks (Concern 6 of the procedure). |
 | A source ID for each estimate | The source that set a commitment is held out from its own test | Give each publication an ID. When the data are primary samples and the reviews that pooled them, use `qtp_reviews()`, which counts every sample once. |
 
-The method is not specific to psychology. Effect sizes, rates, risks, elasticities and physical constants all qualify when they meet these conditions (Concern 6 of the procedure).
+The method is not specific to psychology. Effect sizes, rates, risks, elasticities and physical constants all qualify when they meet these conditions (Concern 6 of the procedure). We have used it on real data from psychology only.
 
 ## When the method does not fit yet
 
