@@ -4,9 +4,9 @@ The texts now say more exactly what the scores show and what they do not. Two ch
 
 ## Two checks that warned too often
 
-Two checks of `qtp_check()` warned too often although nothing was wrong with the commitment. They now give at most a note in these cases. The finding, its numbers and its p-value stay the same.
+Two checks of `qtp_check()` warned too often although nothing was wrong with the commitment. They now give at most a note where this can happen. The finding, its numbers and its p-value stay the same.
 
-* **`coverage_wide` with an estimated tau.** With effects that are not normal, or with SEs that are too large, it warned about a right commitment in up to .61 of programs (`studies/sim17-distributions`). With a supplied tau it can still warn, but the same limit holds there: by calculation up to .68 of programs. So look at the shape of the estimates and at the SEs before you read such a warning as a finding about the commitment. `ref_coverage_wide` can still warn too. It is about the model that both forecasters share.
+* **`coverage_wide`, always.** With effects that are not normal, or with SEs that are too large, it warned about a right commitment in up to .61 of programs (`studies/sim17-distributions`). When effects are not normal, a supplied tau does not help: by calculation the rate is up to .68 with the true tau. And the warning seldom came when a stated uncertainty was too wide: in at most .015 of programs with 6 relations of 20 studies and the true tau (`studies/stated-uncertainty`). `ref_coverage_wide` can still warn. It is about the model that both forecasters share, and it finds a supplied tau that is much too large about as often (`studies/supplied-tau-too-large`).
 * **`trend` in a relation where a source gives several estimates.** The test takes the estimates as independent. With two correlated estimates from each source, chance alone gave a warning in up to .157 of sound programs (`studies/sim14-simple-methods`). With one estimate per source it can still warn. The table `trend` of the result has a new column `sources`, the number of sources in each relation.
 
 In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. In the intention-behavior example the warning of `trend` is now a note, because some papers give several samples.

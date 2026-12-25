@@ -54,4 +54,6 @@ These have no protocol that was fixed in advance. Each has a script that prints 
 
 [`stated-uncertainty`](stated-uncertainty/README.md): what happens when the stated uncertainty or the date of a commitment is wrong, and what the paired tests mean for versions that state different uncertainties.
 
+[`supplied-tau-too-large`](supplied-tau-too-large/README.md): which check of `qtp_check()` finds a supplied tau that is too large? A small test, not preregistered.
+
 [`skill-interval`](skill-interval/README.md) is a calculation without a protocol fixed in advance: which question does the printed 95% interval of the mean skill answer? It is right for the commitments that were scored, and far too narrow for commitments of their kind in general. `sim16-new-commitments` looked for an interval that answers the second question.

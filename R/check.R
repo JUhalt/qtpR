@@ -36,7 +36,6 @@
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
 #' | `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects and right SEs only. A warning means that the model that both forecasters share does not fit. The cause can be tau, the shape of the effects or the SEs. With tau .25 it came in .17 to .52 of programs with heavy tails, strong skew or a second population when each relation had 40 studies, and in .03 to .15 with 20 studies (100 programs each; `studies/sim17-distributions`) |
-#' | `coverage_wide` | warning, with a supplied tau only | The same with a known tau, for normal effects and right SEs only. When effects are not normal or SEs are too large, it blames right commitments: with an estimated tau it was past the cut-off for a warning in up to .61 of programs (`studies/sim17-distributions`), so there it is at most a note. **A supplied tau does not remove this problem.** By exact calculation a known tau gives such a warning about a right commitment in up to .68 of programs (6 relations with 40 studies each, a tenth of them from a second population; protocol of that study, statement 5). So read a warning together with the shape of the estimates and the SEs |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning, for relations with one estimate per source only | With independent estimates the test keeps its level (Knapp & Hartung 2003; `studies/sim14-simple-methods`); .05 is divided by the number of relations tested. With two correlated estimates from each source, chance passed the cut-off for a warning in up to .157 of sound programs. So the finding is at most a note where a source gives several estimates. To test such a relation, use one estimate per source |
 #'
@@ -44,19 +43,35 @@
 #' estimated from the same data, for example with [qtp_tau()], counts as
 #' supplied, but no simulation supports a warning about it: read it as a note.
 #'
-#' Every other check gives **at most a note**. Its cut-off is a convention or
-#' a judgment. Nobody has tested it for this use, or a test showed that it
-#' does not deserve a warning, so chance alone may often pass it (seven such
-#' checks are named below). When a figure is past such a cut-off, the
-#' finding has `untested_cutoff = TRUE`, and the printed result says "past an
-#' untested cut-off". Read these notes first: some point to real errors, such
+#' `coverage_wide` gives at most a note, although its sister check for the
+#' reference can warn. When effects are not normal or SEs are too large, it
+#' blames right commitments. With an estimated tau it was then past the
+#' cut-off for a warning in up to .61 of programs
+#' (`studies/sim17-distributions`). When effects are not normal, a supplied
+#' tau does not help: by exact calculation the rate is up to .68 with the
+#' true tau (6 relations with 40 studies each, a tau that is large against
+#' the SEs, a tenth of the studies from a second population; protocol of that
+#' study, statement 5). The check also seldom finds a commitment that states
+#' too much uncertainty. With 6 relations of 20 studies and the true tau, it
+#' passed this cut-off in at most .015 of programs whose stated SD was 2 to
+#' 10 times too wide (`studies/stated-uncertainty`). It does find a supplied
+#' tau that is much too large, but `ref_coverage_wide` finds that about as
+#' often (`studies/supplied-tau-too-large`). A finding of `coverage_wide`
+#' past this cut-off has `untested_cutoff = TRUE`, although the cut-off was
+#' tested and did not deserve a warning.
+#'
+#' Every other check gives **at most a note** too. Its cut-off is a convention
+#' or a judgment. Nobody has tested it for this use, or a test showed that it
+#' does not deserve a warning, so chance alone may often pass it. When a
+#' figure is past such a cut-off, the finding has `untested_cutoff = TRUE`,
+#' and the printed result says "past an untested cut-off". Read these notes first: some point to real errors, such
 #' as a block of values copied from one relation to another. The cut-offs are
 #' listed below under each group. Some checks have a lower level, or only one
 #' level, that gives an ordinary note (`untested_cutoff = FALSE`); the
 #' column `untested_cutoff` of `x$flags` says which it is. A check that can
 #' warn also gets `untested_cutoff = TRUE` where its warning was not tested,
-#' for example `coverage_narrow` and `coverage_wide` with an estimated tau, or
-#' `trend` where a source gives several estimates of a relation.
+#' for example `coverage_narrow` with an estimated tau, or `trend` where a
+#' source gives several estimates of a relation.
 #'
 #' @section Group 1, data integrity (`"integrity"`):
 #' * `duplicate_values`: rows with the same (source, estimate, SE), to 15
@@ -248,9 +263,9 @@
 #'   times too wide was never found (`studies/stated-uncertainty`). Read the
 #'   mean \eqn{z^2} for that. A finding is a warning only when the group has
 #'   at least `cov_warn_n` rows and its p-value, Holm-adjusted across the
-#'   tested groups, is below `cov_p`; otherwise it is a note. With an
-#'   estimated tau, all but `ref_coverage_wide` give at most a note. The rules are
-#'   defined in "The tau and coverage rules and their evidence" below.
+#'   tested groups, is below `cov_p`; otherwise it is a note. `coverage_wide`
+#'   always gives at most a note, and with an estimated tau the two "too
+#'   narrow" checks do so too. The rules are defined in "The tau and coverage rules and their evidence" below.
 #' * `scale_bounds` (correlations): the normal predictive mass outside
 #'   \[-1, 1\], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
 #'   past the cut-off when at least `scale_share` of the rows put more than
@@ -528,9 +543,10 @@
 #'   the reference) and each direction, the p-values of all tested groups
 #'   (those with at least `cov_min_n` rows) are adjusted by Holm's method
 #'   (`p_narrow_holm`, `p_wide_holm` in `x$coverage`). A verdict other than
-#'   "ok" is a warning when the group has at least `cov_warn_n` rows and its
-#'   Holm-adjusted p is below `cov_p`, and a note otherwise; the message
-#'   gives both p-values. Groups with 5 to 9 rows are in the Holm family
+#'   "ok" is past the cut-off for a warning when the group has at least
+#'   `cov_warn_n` rows and its Holm-adjusted p is below `cov_p`. It is then a
+#'   warning if the check can warn (see "Which checks can warn"), and a note
+#'   in all other cases; the message gives both p-values. Groups with 5 to 9 rows are in the Holm family
 #'   although they can give only notes.
 #'
 #' **The tau rule.** `tau_sensitivity` rescores the fit with Paule-Mandel
@@ -638,14 +654,15 @@
 #'   "too narrow" warning mostly comes from a tau that is estimated too small
 #'   for the relation it names: with the true tau, none of the programs with the
 #'   TPB layout had it. Other relations can have the same problem without a
-#'   warning. Since 2026-12-25 `coverage_wide` also gives at most a note with
-#'   an estimated tau, because it blames right commitments when effects are
-#'   not normal (see "Which checks can warn").
+#'   warning. Since 2026-12-25 `coverage_wide` always gives at most a note,
+#'   because it blames right commitments when effects are not normal (see
+#'   "Which checks can warn"). The numbers on its warnings in this section
+#'   describe the former rule.
 #'   Groups are independent in the computation (Holm's bound does not need
 #'   it); groups of a `qtp_reviews()` fit that share studies are not. Each
-#'   of the four coverage checks is its own family, so the probability of
-#'   any false coverage warning in a program is bounded by 4 x `cov_p`, not
-#'   `cov_p` (derived from Holm's bound; the run did not compute it).
+#'   of the three coverage checks that can warn is its own family, so the
+#'   probability of any false coverage warning in a program is bounded by
+#'   3 x `cov_p`, not `cov_p` (derived from Holm's bound; the run did not compute it).
 #'   Notes are not controlled. Groups larger than 100 rows, miscalibration other than a misstated SD, and a Holm family of the
 #'   groups with `cov_warn_n` or more rows were not computed.
 #'
@@ -909,9 +926,8 @@ check_warrants <- c(
   cluster_df = "literature",           # CHA-068, CHB-020: df < 4 only
   overlap = "simulation",              # CHB-022: studies/sim2-validation
   coverage_narrow = "simulation",      # CHA-044: studies/sim3-defaults; "narrow" with a supplied tau only
-  coverage_wide = "simulation",        # with a supplied tau only: studies/sim17-distributions
   ref_coverage_narrow = "simulation",  # with a supplied tau only
-  ref_coverage_wide = "simulation",
+  ref_coverage_wide = "simulation",    # but not coverage_wide: studies/sim17-distributions
   effect_type = "literature",          # CHB-030
   trend = "literature")                # CHB-033, CHA-082; one estimate per source: studies/sim14-simple-methods
 
@@ -2865,13 +2881,13 @@ check_run <- function(cf, opt) {
     }
     for (f in c("commitment", "reference")) for (v in c("too narrow", "too wide")) {
       chk <- paste0(if (f == "reference") "ref_" else "", "coverage_", if (v == "too narrow") "narrow" else "wide")
-      # With an estimated tau three of the four checks give at most a note.
-      # The tau is too small in some relations, so chance gives the "too
-      # narrow" warnings too often (sim8, sim9). And effects that are not
-      # normal gave "too wide" warnings about right commitments (sim17; its
-      # protocol shows the same for a known tau, where the warning stays for
-      # now). "Too wide" for the reference concerns the model that both share.
-      supported <- identical(cf$mode, "supplied") || chk == "ref_coverage_wide"
+      # "Too narrow" warns only with a supplied tau: an estimated tau is too
+      # small in some relations, so chance gives this finding too often (sim8,
+      # sim9). "Too wide" for the commitments never warns: effects that are
+      # not normal cause it although the commitment is right, whether tau is
+      # estimated or known (sim17). For the reference it concerns the model
+      # that both forecasters share, and there it can warn.
+      supported <- chk == "ref_coverage_wide" || (v == "too narrow" && identical(cf$mode, "supplied"))
       if (f == "reference" && !nrow(sk)) {
         skip(A, chk, "No rows with skill: the reference forecaster's coverage was not checked.")
         next
@@ -2902,7 +2918,7 @@ check_run <- function(cf, opt) {
                      if (v == "too wide") "one-sided 50%-interval" else "joint 50%- and 95%-interval", th$cov_p,
                      if (supported) sprintf("a warning needs %d or more rows and a Holm-adjusted p < %s",
                                             th$cov_warn_n, th$cov_p) else
-                       if (v == "too wide") "at most a note with an estimated tau" else
+                       if (v == "too wide") "at most a note" else
                          "at most a note, because tau was estimated"),
              if (x$n[i] >= th$cov_warn_n && ph < th$cov_p) "warning" else "note", tested = supported,
              sprintf("%s: %s intervals %s (n %d; 50%% coverage %.2f, 95%% coverage %.2f; p %s, Holm-adjusted over %d tested %s %s%s)%s.",

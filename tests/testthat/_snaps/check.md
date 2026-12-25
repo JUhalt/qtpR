@@ -246,20 +246,17 @@
                3.9e-07); a note, not a warning, because effects that are not normal
                or SEs that are too large can cause it although the commitment is
                right. [cov50 = 0.977; untested cut-off: one-sided 50%-interval p >=
-               0.025 (shared forecast error included); at most a note with an
-               estimated tau]
+               0.025 (shared forecast error included); at most a note]
         [NOTE] SN_to_Int: commitment intervals too wide (n 47; 50% coverage 0.83, 95%
                coverage 1.00; p 8.7e-04, Holm-adjusted over 10 tested relations
                0.008); a note, not a warning, because effects that are not normal or
                SEs that are too large can cause it although the commitment is right.
                [cov50 = 0.83; untested cut-off: one-sided 50%-interval p >= 0.025
-               (shared forecast error included); at most a note with an estimated
-               tau]
+               (shared forecast error included); at most a note]
         [NOTE] PBC_to_Beh: commitment intervals too wide (n 34; 50% coverage 0.82,
                95% coverage 1.00; p 0.007, Holm-adjusted over 10 tested relations
                0.055). [cov50 = 0.824; threshold: one-sided 50%-interval p >= 0.025
-               (shared forecast error included); at most a note with an estimated
-               tau]
+               (shared forecast error included); at most a note]
                Try: Commitment intervals are too wide, so the scores are lenient: tau
                     may be inflated (see the heterogeneity checks) or the commitment
                     SD too large. Heavy tails, skew, gross errors and SEs that are

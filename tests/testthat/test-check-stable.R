@@ -114,27 +114,26 @@ test_that("the advice of icc_z does not claim a correlation that the test does n
   expect_gt(hits, 0L)
 })
 
-test_that("intervals of a commitment that are too wide give a warning only with a supplied tau", {
+test_that("intervals of a commitment that are too wide give at most a note", {
   # Half of the estimates lie at the commitment and a few far off, so the
   # estimated tau is large and the 50% intervals hold nearly all of them
   d <- data.frame(source_id = paste0("s", 1:40), relation = "r", year = 2001:2040,
                   estimate = .3 + c(rep(c(0, .01, -.01, .02, -.02), 7), .9, -.9, .8, -.8, .7), se = .04,
                   delta = .3, delta_se = 0, anchor_type = "theory_derived")
-  estimated <- flags_of(quiet_check(d, checks = "calibration"), c("coverage_wide", "ref_coverage_wide"))
-  wide <- estimated[estimated$check == "coverage_wide", ]
-  expect_identical(as.character(wide$severity), "note")
-  expect_true(wide$untested_cutoff)
-  expect_match(wide$message, paste("; a note, not a warning, because effects that are not normal or SEs that are",
-                                   "too large can cause it although the commitment is right"), fixed = TRUE)
-  expect_match(wide$threshold, "at most a note with an estimated tau", fixed = TRUE)
-  # The finding about the reference concerns the shared model: still a warning
-  reference <- estimated[estimated$check == "ref_coverage_wide", ]
-  expect_identical(as.character(reference$severity), "warning")
-  expect_false(reference$untested_cutoff)
-  supplied <- flags_of(quiet_check(d, checks = "calibration", tau = .2), "coverage_wide")
-  expect_identical(as.character(supplied$severity), "warning")
-  expect_false(supplied$untested_cutoff)
-  expect_match(supplied$threshold, "a warning needs 10 or more rows", fixed = TRUE)
+  for (tau in list("relation", .2)) {
+    f <- flags_of(quiet_check(d, checks = "calibration", tau = tau), c("coverage_wide", "ref_coverage_wide"))
+    wide <- f[f$check == "coverage_wide", ]
+    expect_identical(as.character(wide$severity), "note")
+    expect_true(wide$untested_cutoff)
+    expect_match(wide$message, paste("; a note, not a warning, because effects that are not normal or SEs that are",
+                                     "too large can cause it although the commitment is right"), fixed = TRUE)
+    expect_match(wide$threshold, "(shared forecast error included); at most a note", fixed = TRUE)
+    # The finding about the reference concerns the shared model: still a warning
+    reference <- f[f$check == "ref_coverage_wide", ]
+    expect_identical(as.character(reference$severity), "warning")
+    expect_false(reference$untested_cutoff)
+    expect_match(reference$threshold, "a warning needs 10 or more rows", fixed = TRUE)
+  }
 })
 
 test_that("a coverage note says why it is not a warning", {

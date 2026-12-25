@@ -141,7 +141,6 @@ because the data contradict themselves.\tabular{lll}{
    \code{effect_type} \tab serious, warning \tab Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) \cr
    \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
    \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}). Both hold for normal effects and right SEs only. A warning means that the model that both forecasters share does not fit. The cause can be tau, the shape of the effects or the SEs. With tau .25 it came in .17 to .52 of programs with heavy tails, strong skew or a second population when each relation had 40 studies, and in .03 to .15 with 20 studies (100 programs each; \code{studies/sim17-distributions}) \cr
-   \code{coverage_wide} \tab warning, with a supplied tau only \tab The same with a known tau, for normal effects and right SEs only. When effects are not normal or SEs are too large, it blames right commitments: with an estimated tau it was past the cut-off for a warning in up to .61 of programs (\code{studies/sim17-distributions}), so there it is at most a note. \strong{A supplied tau does not remove this problem.} By exact calculation a known tau gives such a warning about a right commitment in up to .68 of programs (6 relations with 40 studies each, a tenth of them from a second population; protocol of that study, statement 5). So read a warning together with the shape of the estimates and the SEs \cr
    \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
    \code{trend} \tab warning, for relations with one estimate per source only \tab With independent estimates the test keeps its level (Knapp & Hartung 2003; \code{studies/sim14-simple-methods}); .05 is divided by the number of relations tested. With two correlated estimates from each source, chance passed the cut-off for a warning in up to .157 of sound programs. So the finding is at most a note where a source gives several estimates. To test such a relation, use one estimate per source \cr
 }
@@ -151,19 +150,35 @@ An estimated tau is any tau but a number that you supply. A number that you
 estimated from the same data, for example with \code{\link[=qtp_tau]{qtp_tau()}}, counts as
 supplied, but no simulation supports a warning about it: read it as a note.
 
-Every other check gives \strong{at most a note}. Its cut-off is a convention or
-a judgment. Nobody has tested it for this use, or a test showed that it
-does not deserve a warning, so chance alone may often pass it (seven such
-checks are named below). When a figure is past such a cut-off, the
-finding has \code{untested_cutoff = TRUE}, and the printed result says "past an
-untested cut-off". Read these notes first: some point to real errors, such
+\code{coverage_wide} gives at most a note, although its sister check for the
+reference can warn. When effects are not normal or SEs are too large, it
+blames right commitments. With an estimated tau it was then past the
+cut-off for a warning in up to .61 of programs
+(\code{studies/sim17-distributions}). When effects are not normal, a supplied
+tau does not help: by exact calculation the rate is up to .68 with the
+true tau (6 relations with 40 studies each, a tau that is large against
+the SEs, a tenth of the studies from a second population; protocol of that
+study, statement 5). The check also seldom finds a commitment that states
+too much uncertainty. With 6 relations of 20 studies and the true tau, it
+passed this cut-off in at most .015 of programs whose stated SD was 2 to
+10 times too wide (\code{studies/stated-uncertainty}). It does find a supplied
+tau that is much too large, but \code{ref_coverage_wide} finds that about as
+often (\code{studies/supplied-tau-too-large}). A finding of \code{coverage_wide}
+past this cut-off has \code{untested_cutoff = TRUE}, although the cut-off was
+tested and did not deserve a warning.
+
+Every other check gives \strong{at most a note} too. Its cut-off is a convention
+or a judgment. Nobody has tested it for this use, or a test showed that it
+does not deserve a warning, so chance alone may often pass it. When a
+figure is past such a cut-off, the finding has \code{untested_cutoff = TRUE},
+and the printed result says "past an untested cut-off". Read these notes first: some point to real errors, such
 as a block of values copied from one relation to another. The cut-offs are
 listed below under each group. Some checks have a lower level, or only one
 level, that gives an ordinary note (\code{untested_cutoff = FALSE}); the
 column \code{untested_cutoff} of \code{x$flags} says which it is. A check that can
 warn also gets \code{untested_cutoff = TRUE} where its warning was not tested,
-for example \code{coverage_narrow} and \code{coverage_wide} with an estimated tau, or
-\code{trend} where a source gives several estimates of a relation.
+for example \code{coverage_narrow} with an estimated tau, or \code{trend} where a
+source gives several estimates of a relation.
 }
 
 \section{Group 1, data integrity (\code{"integrity"})}{
@@ -370,9 +385,9 @@ too much uncertainty: with 20 studies per relation, one that is ten
 times too wide was never found (\code{studies/stated-uncertainty}). Read the
 mean \eqn{z^2} for that. A finding is a warning only when the group has
 at least \code{cov_warn_n} rows and its p-value, Holm-adjusted across the
-tested groups, is below \code{cov_p}; otherwise it is a note. With an
-estimated tau, all but \code{ref_coverage_wide} give at most a note. The rules are
-defined in "The tau and coverage rules and their evidence" below.
+tested groups, is below \code{cov_p}; otherwise it is a note. \code{coverage_wide}
+always gives at most a note, and with an estimated tau the two "too
+narrow" checks do so too. The rules are defined in "The tau and coverage rules and their evidence" below.
 \item \code{scale_bounds} (correlations): the normal predictive mass outside
 [-1, 1], \eqn{\Phi((-1 - \delta)/\sigma) + \Phi((\delta - 1)/\sigma)};
 past the cut-off when at least \code{scale_share} of the rows put more than
@@ -672,9 +687,10 @@ compared the smaller of the two with \code{cov_p}, which exceeds the level.)
 the reference) and each direction, the p-values of all tested groups
 (those with at least \code{cov_min_n} rows) are adjusted by Holm's method
 (\code{p_narrow_holm}, \code{p_wide_holm} in \code{x$coverage}). A verdict other than
-"ok" is a warning when the group has at least \code{cov_warn_n} rows and its
-Holm-adjusted p is below \code{cov_p}, and a note otherwise; the message
-gives both p-values. Groups with 5 to 9 rows are in the Holm family
+"ok" is past the cut-off for a warning when the group has at least
+\code{cov_warn_n} rows and its Holm-adjusted p is below \code{cov_p}. It is then a
+warning if the check can warn (see "Which checks can warn"), and a note
+in all other cases; the message gives both p-values. Groups with 5 to 9 rows are in the Holm family
 although they can give only notes.
 }
 
@@ -784,14 +800,15 @@ other layout, each of the four checks warned in at most .02. A
 "too narrow" warning mostly comes from a tau that is estimated too small
 for the relation it names: with the true tau, none of the programs with the
 TPB layout had it. Other relations can have the same problem without a
-warning. Since 2026-12-25 \code{coverage_wide} also gives at most a note with
-an estimated tau, because it blames right commitments when effects are
-not normal (see "Which checks can warn").
+warning. Since 2026-12-25 \code{coverage_wide} always gives at most a note,
+because it blames right commitments when effects are not normal (see
+"Which checks can warn"). The numbers on its warnings in this section
+describe the former rule.
 Groups are independent in the computation (Holm's bound does not need
 it); groups of a \code{qtp_reviews()} fit that share studies are not. Each
-of the four coverage checks is its own family, so the probability of
-any false coverage warning in a program is bounded by 4 x \code{cov_p}, not
-\code{cov_p} (derived from Holm's bound; the run did not compute it).
+of the three coverage checks that can warn is its own family, so the
+probability of any false coverage warning in a program is bounded by
+3 x \code{cov_p}, not \code{cov_p} (derived from Holm's bound; the run did not compute it).
 Notes are not controlled. Groups larger than 100 rows, miscalibration other than a misstated SD, and a Holm family of the
 groups with \code{cov_warn_n} or more rows were not computed.
 }
