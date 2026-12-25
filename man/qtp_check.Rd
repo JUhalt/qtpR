@@ -140,7 +140,7 @@ because the data contradict themselves.\tabular{lll}{
    \code{cluster_df} \tab serious \tab Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) \cr
    \code{effect_type} \tab serious, warning \tab Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) \cr
    \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
-   \code{coverage_wide}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}). Both hold for normal effects only: with an estimated tau and heavy tails, strong skew or gross errors, \code{coverage_wide} warned about a right commitment in up to .61 of programs with 40 studies per relation (\code{studies/sim17-distributions}), so look at the shape of the estimates first \cr
+   \code{coverage_wide}, \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}). Both hold for normal effects and right SEs only. With 40 studies per relation and an estimated tau of .25, \code{coverage_wide} warned about a right commitment in .47 of programs with heavy tails, .34 with gross errors, .29 with strong skew and .61 when a tenth of the studies came from a second population. With SEs a quarter too large and tau 0 it did so in .37 (\code{studies/sim17-distributions}). So look at the shape of the estimates and at the SEs first \cr
    \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
    \code{trend} \tab warning \tab With independent estimates the test keeps its level (Knapp & Hartung 2003; \code{studies/sim14-simple-methods}); .05 is divided by the number of relations tested. With two correlated estimates from each source it warned in up to .157 of sound programs, so check such a warning with one estimate per source \cr
 }
@@ -448,7 +448,8 @@ two commitments are compared, one extreme result has a limited effect on
 the CRPS and an unlimited one on the log score. In programs with this note
 the CRPS ranked two commitments wrongly less often when a tenth of the
 studies came from a second population (.108 against .132). For two other
-kinds of extreme results no advantage was shown. Against the running
+kinds of extreme results its advantage was about .01, too small to count by
+the rule of the study. Against the running
 reference the log skill had the wrong sign less often than the CRPS skill
 (.046 against .061), with normal effects as well (.029 against .053). This
 comes from wrong commitments. For a right one the log skill was below 0 more
@@ -493,9 +494,9 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
 \code{pit_commitment}, \code{tails}, \code{coverage_narrow}, \code{coverage_wide} and
 \code{founder_deviation} ask whether the later estimates fit the commitment.
 They assume normal effects, right SEs and a complete record. If one of
-these is wrong, they often give a finding although the commitment states the
-true mean. Two simulations with 6 relations show how often at least one of
-the five did so:\tabular{llll}{
+these is wrong, they can give a finding although the commitment states the
+true mean. How often depends on tau and on the number of studies. Two
+simulations with 6 relations show how often at least one of the five did so:\tabular{llll}{
    The record \tab Studies per relation \tab Programs with a finding \tab By chance \cr
    Heavy tails (\emph{t} with 3 df), tau .25 \tab 20 \tab .59 \tab .15 \cr
    Mild skew (1), tau .25 \tab 20 \tab .41 \tab .15 \cr
@@ -507,12 +508,22 @@ the five did so:\tabular{llll}{
 
 
 The rows on the shape of the effects and on the SEs are from
-\code{studies/sim17-distributions}, the last one is from \code{studies/sim15-selection}. With
-40 studies the rates for the shapes are higher still. So look at the distribution of the estimates,
-the SEs and the completeness of the record before you read a finding as one
-about the commitment. A clean result is no evidence for normal effects or
-for a complete record: with 20 studies per relation no check found the
-shape of the effects reliably.
+\code{studies/sim17-distributions}. The last row is from
+\code{studies/sim15-selection} and counts four of the five checks, without
+\code{coverage_wide}. With tau .25 and 40 studies the rates for the shapes are
+higher still. With tau .10 and 20 studies they were .17 to .54 (chance .14).
+Wrong SEs gave more findings mainly when tau was 0: with tau .10 or .25 and
+20 or 40 studies it was .12 to .29 (chance .10 to .15).
+
+So look at the distribution of the estimates, the SEs and the completeness
+of the record. \strong{This is no reason to dismiss a finding.} A wrong commitment
+gives the same findings. If nothing in the estimates, the SEs or the record
+explains a finding, report it as one about the commitment. If something may
+explain it, name both explanations.
+
+A clean result is no evidence for normal effects or for a complete record:
+with 20 studies per relation no check found the shape of the effects
+reliably.
 }
 
 \section{Thresholds}{

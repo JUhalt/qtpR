@@ -35,7 +35,7 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects only: with an estimated tau and heavy tails, strong skew or gross errors, `coverage_wide` warned about a right commitment in up to .61 of programs with 40 studies per relation (`studies/sim17-distributions`), so look at the shape of the estimates first |
+#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects and right SEs only. With 40 studies per relation and an estimated tau of .25, `coverage_wide` warned about a right commitment in .47 of programs with heavy tails, .34 with gross errors, .29 with strong skew and .61 when a tenth of the studies came from a second population. With SEs a quarter too large and tau 0 it did so in .37 (`studies/sim17-distributions`). So look at the shape of the estimates and at the SEs first |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning | With independent estimates the test keeps its level (Knapp & Hartung 2003; `studies/sim14-simple-methods`); .05 is divided by the number of relations tested. With two correlated estimates from each source it warned in up to .157 of sound programs, so check such a warning with one estimate per source |
 #'
@@ -319,7 +319,8 @@
 #' the CRPS and an unlimited one on the log score. In programs with this note
 #' the CRPS ranked two commitments wrongly less often when a tenth of the
 #' studies came from a second population (.108 against .132). For two other
-#' kinds of extreme results no advantage was shown. Against the running
+#' kinds of extreme results its advantage was about .01, too small to count by
+#' the rule of the study. Against the running
 #' reference the log skill had the wrong sign less often than the CRPS skill
 #' (.046 against .061), with normal effects as well (.029 against .053). This
 #' comes from wrong commitments. For a right one the log skill was below 0 more
@@ -358,9 +359,9 @@
 #' `pit_commitment`, `tails`, `coverage_narrow`, `coverage_wide` and
 #' `founder_deviation` ask whether the later estimates fit the commitment.
 #' They assume normal effects, right SEs and a complete record. If one of
-#' these is wrong, they often give a finding although the commitment states the
-#' true mean. Two simulations with 6 relations show how often at least one of
-#' the five did so:
+#' these is wrong, they can give a finding although the commitment states the
+#' true mean. How often depends on tau and on the number of studies. Two
+#' simulations with 6 relations show how often at least one of the five did so:
 #'
 #' | The record | Studies per relation | Programs with a finding | By chance |
 #' |---|---|---|---|
@@ -372,12 +373,22 @@
 #' | Half of the results that are not significant are unpublished, true mean .2, tau .10 | 20 | .85 | .14 |
 #'
 #' The rows on the shape of the effects and on the SEs are from
-#' `studies/sim17-distributions`, the last one is from `studies/sim15-selection`. With
-#' 40 studies the rates for the shapes are higher still. So look at the distribution of the estimates,
-#' the SEs and the completeness of the record before you read a finding as one
-#' about the commitment. A clean result is no evidence for normal effects or
-#' for a complete record: with 20 studies per relation no check found the
-#' shape of the effects reliably.
+#' `studies/sim17-distributions`. The last row is from
+#' `studies/sim15-selection` and counts four of the five checks, without
+#' `coverage_wide`. With tau .25 and 40 studies the rates for the shapes are
+#' higher still. With tau .10 and 20 studies they were .17 to .54 (chance .14).
+#' Wrong SEs gave more findings mainly when tau was 0: with tau .10 or .25 and
+#' 20 or 40 studies it was .12 to .29 (chance .10 to .15).
+#'
+#' So look at the distribution of the estimates, the SEs and the completeness
+#' of the record. **This is no reason to dismiss a finding.** A wrong commitment
+#' gives the same findings. If nothing in the estimates, the SEs or the record
+#' explains a finding, report it as one about the commitment. If something may
+#' explain it, name both explanations.
+#'
+#' A clean result is no evidence for normal effects or for a complete record:
+#' with 20 studies per relation no check found the shape of the effects
+#' reliably.
 #'
 #' @section Thresholds:
 #' [qtp_check_thresholds()] returns the defaults; override entries with

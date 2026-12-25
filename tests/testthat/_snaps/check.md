@@ -257,8 +257,9 @@
                     commitments are biased in that direction (see founder_deviation
                     and trend); when both forecasters miss, or many rows have |z| >
                     3, suspect the shared model (tau, SEs, normality) or outliers.
-                    Skewed or heavy-tailed effects and selective publication can
-                    cause this although the commitment is right.
+                    Skewed or heavy-tailed effects, gross errors, SEs that are too
+                    small and selective publication can cause this although the
+                    commitment is right.
         [NOTE] Treated as correlations because every estimate and commitment lies in
                (-1, 1): in 168 of 341 scored rows (49%) the commitment's normal
                predictive puts more than 5% of its mass outside [-1, 1] (more than 1%
@@ -298,8 +299,9 @@
                dependence) is suspect, so commitment calibration cannot be
                interpreted on its own; skill, a difference, may still be.
                Try: Read the commitment calibration together with the reference
-                    result, as the message states, and look at the distribution of
-                    the estimates before you conclude anything about the commitments.
+                    result, as the message states. Look at the distribution of the
+                    estimates as well: a wrong commitment and effects that are not
+                    normal can give the same finding.
         [NOTE] Att_to_Int: commitment intervals too narrow (n 48; 50% coverage 0.00,
                95% coverage 0.48; p 0.003, Holm-adjusted over 10 tested relations
                0.027). [cov95 = 0.479; threshold: joint 50%- and 95%-interval p >=
@@ -351,8 +353,9 @@
                Try: The commitment lies far from the later evidence. Check that it
                     uses the same effect type and metric (for example a disattenuated
                     founder); for an empirical benchmark, consider a later or
-                    theory-derived starting point. Skewed effects and selective
-                    publication can cause this although the commitment is right.
+                    theory-derived starting point. Skewed effects, SEs that are too
+                    large and selective publication can cause this although the
+                    commitment is right.
         [NOTE] Labels differing only in case are scored as separate relations:
                PBC_to_Int vs PBC_to_int. [labels = 2; untested cut-off: 0]
                Try: Harmonize relation labels: case variants split one relation into

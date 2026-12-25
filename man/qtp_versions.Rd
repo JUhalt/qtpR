@@ -188,9 +188,10 @@ often upwards as downwards. In other cases neither score is safe:
 \item With skewed effects the CRPS favors commitments between the mean and the
 median. A small difference between two commitments on opposite sides of
 the mean is then no evidence that one is closer to the mean. The CRPS test
-found a difference in up to 43\% of programs with strong skew.
-\item The test of the log score takes a side there too (up to 25\%), for another
-reason. Its expected gain is 0 for a known tau, but its \emph{t} test is made
+found a difference in up to 43\% of programs with strong skew, and in up to
+63\% when a tenth of the studies came from a second population.
+\item The test of the log score takes a side there too (up to 26\% and 34\%), for
+another reason. Its expected gain is 0 for a known tau, but its \emph{t} test is made
 on skewed rows and with an estimated tau.
 \item Gross errors in one direction pull both tests in that direction, because
 the record itself is off.

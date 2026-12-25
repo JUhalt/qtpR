@@ -494,9 +494,17 @@ stacking_hint <- function(d, mapped = character()) {
 #' that of the CRPS skill in up to 9%, and in 8% or less except when a tenth of the
 #' studies came from a second population. For a commitment close to
 #' the truth both intervals are too wide, so they hide a part of its advantage
-#' (`studies/sim17-distributions`). The interval speaks about the published
-#' record. It does not say what the skill would be if all studies that were
-#' done had been published (`studies/sim15-selection`).
+#' (`studies/sim17-distributions`).
+#'
+#' The interval speaks about the published record. It does not say what the
+#' skill would be if all studies that were done had been published. Read that way it missed in up to 100% of simulated programs.
+#' With very strong selection (one in 20 nonsignificant results published) it
+#' missed in up to 15% for the published record as well. Selection moves the
+#' skill in two directions. When half or more of the nonsignificant results are
+#' published, a right commitment can look better than on the complete record,
+#' if there are few later studies and the true effect is near 0. When one in
+#' five or fewer is published and there are 10 or more later studies, it nearly
+#' always looks worse (`studies/sim15-selection`).
 #'
 #' Each row is scored as a separate forecast. `ref_delta_se` treats the
 #' earlier rows as independent. The clustered standard errors allow for

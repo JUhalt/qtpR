@@ -320,7 +320,8 @@
 #'     as large or a quarter too large, no test at .05 rejected a stable effect in more than 6% of
 #'     programs. With strong skew, or when a tenth of the samples came from a
 #'     second population, `p_stable_crps` and the CRPS test by relation
-#'     rejected in up to 11%. With heavy tails, two populations (30% and
+#'     rejected in up to 11%. The tests of the log score are not settled there:
+#'     they rejected in up to 9%. With heavy tails, two populations (30% and
 #'     70%), gross errors in 2% of the samples, or SEs that were wrong in half
 #'     of the samples it is not settled: rates of up to 10%, 8%, 9% and 8% are
 #'     possible.

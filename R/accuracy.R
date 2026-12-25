@@ -16,10 +16,10 @@
 #' sample size only. In a simulation with raw correlations, paired tests took
 #' the side of the higher one of two equally wrong commitments: with 20 to 100
 #' people per sample in up to 47% of programs by the log score and 16% by the
-#' CRPS, and with 100 to 400 people in up to 16% and 13%. Fisher z is not the
-#' only way out: a reference that weights raw correlations by sample size had
-#' as small a mean error (`studies/sim17-distributions`). The package does not
-#' offer it.
+#' CRPS, and with 100 to 400 people in up to 16% and 13%. A reference that
+#' weights raw correlations by sample size had as small a mean error as Fisher
+#' z, but a worse log score, by .03 to .05 per result in the small samples
+#' (`studies/sim17-distributions`). The package does not offer it.
 #'
 #' The continuous ranked probability score (CRPS) is in effect-size units,
 #' lower is better, and reduces to the absolute error when the predictive
