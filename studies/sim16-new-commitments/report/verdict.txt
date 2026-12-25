@@ -1,0 +1,525 @@
+Gate 1, every interval was found: passed 
+Gates 2 to 5, package, solver, clubSandwich, limits of the t intervals, inversion integral: 7.11e-15 4.35e-11 2.22e-15 2.43 2.23e-08 passed
+Gate 6, known tau: mean skill and its SD meet the formulas: passed 
+Gate 7, known tau: the intervals of the errors miss in .05: passed 
+931 cells, 8000 programs per cell, 9112 seconds of processor time
+
+Part A. The limit of very many later studies: log skill and errors (one column per number of relations)
+                               [,1]    [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]
+relations                   5.00000 6.00000 12.00000 20.00000 35.00000 50.00000 61.00000 62.00000
+t_skill_too_good            0.17300 0.16400  0.12800  0.10400  0.08270  0.07200  0.06690  0.06650
+t_skill_too_bad             0.00168 0.00156  0.00213  0.00321  0.00495  0.00632  0.00715  0.00722
+t_miss                      0.17400 0.16600  0.13000  0.10700  0.08760  0.07830  0.07400  0.07370
+typical_normal              0.05000 0.05000  0.05000  0.05000  0.05000  0.05000  0.05000  0.05000
+typical_biased              0.05000 0.05000  0.05000  0.05000  0.05000  0.05000  0.05000  0.05000
+typical_unequal             0.05000 0.05000  0.05000  0.05000  0.05000  0.05000  0.05000  0.05000
+typical_mixed               0.27100 0.30100  0.36600  0.36500  0.35800  0.35500  0.35400  0.35400
+typical_same_source         0.10800 0.12400  0.20900  0.31300  0.46600  0.56900  0.61900  0.62300
+typical_first_se            0.06150 0.06230  0.06490  0.06620  0.06700  0.06740  0.06760  0.06760
+typical_first_tau           0.07640 0.07850  0.08480  0.08800  0.09020  0.09110  0.09150  0.09160
+mean_error_same_source      0.32000 0.37600  0.55400  0.65300  0.73700  0.78000  0.80000  0.80200
+mean_error_one_sided        0.13600 0.13800  0.08140  0.06620  0.05870  0.05590  0.05480  0.05470
+mean_error_rare             0.10900 0.12600  0.19100  0.20400  0.14100  0.09580  0.08720  0.08670
+typical_upper_by_lower      3.93000 3.42000  2.30000  1.89000  1.61000  1.49000  1.43000  1.43000
+typical_shortest_ratio      3.81000 3.34000  2.28000  1.88000  1.61000  1.48000  1.43000  1.43000
+none_of_the_worst_twentieth 0.77400 0.73500  0.54000  0.35800  0.16600  0.07690  0.04380  0.04160
+skill_t_theory              0.17300 0.16800  0.13200  0.10400  0.08660  0.07750  0.07160  0.07250
+skill_Hall_theory           0.09930 0.09070  0.06550  0.05390  0.05220  0.05400  0.04920  0.05320
+skill_boot_theory           0.07940 0.08460  0.06350  0.05350  0.05280  0.05280  0.04880  0.05150
+skill_t_mixed               0.46100 0.44600  0.34700  0.26600  0.20000  0.16800  0.15000  0.14700
+skill_Hall_mixed            0.29600 0.27400  0.19100  0.12500  0.07480  0.05720  0.05220  0.05060
+skill_boot_mixed            0.23500 0.25400  0.20000  0.14800  0.09480  0.07250  0.06530  0.06280
+error_t_mixed               0.03360 0.03240  0.03440  0.03930  0.04320  0.04590  0.04750  0.04920
+error_Hall_mixed            0.04570 0.04920  0.07780  0.08720  0.08620  0.08040  0.07530  0.07700
+error_t_one_sided           0.13600 0.14000  0.07820  0.06910  0.05920  0.05360  0.05190  0.05380
+error_Hall_one_sided        0.12300 0.12600  0.06680  0.03870  0.03690  0.04020  0.04060  0.04170
+error_t_rare                0.10300 0.12400  0.19500  0.20300  0.13900  0.09490  0.08740  0.09130
+error_Hall_rare             0.10400 0.12100  0.19600  0.20900  0.15000  0.09100  0.06240  0.06220
+
+The same limit for the CRPS
+ relations           kind  tau    se     q      t   Hall section_5 combined combined_skill_too_good  draws
+         5         theory 0.05 0.080 2.780 0.1602 0.0919    0.0486   0.0617                  0.0378 100000
+         5         theory 0.15 0.080 6.780 0.1684 0.0964    0.0486   0.0552                  0.0313 100000
+         5           sure 0.05 0.080 0.902 0.1414 0.0807    0.0486   0.0732                  0.0494 100000
+         5           sure 0.15 0.080 2.680 0.1597 0.0917    0.0486   0.0621                  0.0382 100000
+         5           sure 0.00 0.080 0.680 0.1350 0.0778    0.0486   0.0761                  0.0523 100000
+         5           sure 0.05 0.028 0.403 0.1225 0.0718    0.0486   0.0810                  0.0574 100000
+         5           wild 0.05 0.080 0.309 0.1167 0.0688    0.0486   0.0829                  0.0593 100000
+         5           wild 0.05 0.028 0.184 0.1060 0.0638    0.0486   0.0864                  0.0629 100000
+         5 largest errors   NA    NA 0.000 0.0782 0.0594    0.0486   0.0944                  0.0717 100000
+         6         theory 0.05 0.080 2.780 0.1520 0.0818    0.0506   0.0624                  0.0376 100000
+         6         theory 0.15 0.080 6.780 0.1598 0.0859    0.0506   0.0569                  0.0320 100000
+         6           sure 0.05 0.080 0.902 0.1338 0.0723    0.0506   0.0729                  0.0482 100000
+         6           sure 0.15 0.080 2.680 0.1515 0.0815    0.0506   0.0628                  0.0379 100000
+         6           sure 0.00 0.080 0.680 0.1279 0.0693    0.0506   0.0753                  0.0507 100000
+         6           sure 0.05 0.028 0.403 0.1163 0.0639    0.0506   0.0802                  0.0558 100000
+         6           wild 0.05 0.080 0.309 0.1105 0.0612    0.0506   0.0820                  0.0578 100000
+         6           wild 0.05 0.028 0.184 0.1002 0.0569    0.0506   0.0853                  0.0614 100000
+         6 largest errors   NA    NA 0.000 0.0763 0.0562    0.0506   0.0926                  0.0694 100000
+        12         theory 0.05 0.080 2.780 0.1161 0.0577    0.0505   0.0574                  0.0325 100000
+        12         theory 0.15 0.080 6.780 0.1236 0.0604    0.0505   0.0540                  0.0290 100000
+        12           sure 0.05 0.080 0.902 0.1011 0.0516    0.0505   0.0648                  0.0401 100000
+        12           sure 0.15 0.080 2.680 0.1157 0.0574    0.0505   0.0576                  0.0327 100000
+        12           sure 0.00 0.080 0.680 0.0967 0.0497    0.0505   0.0667                  0.0421 100000
+        12           sure 0.05 0.028 0.403 0.0883 0.0463    0.0505   0.0696                  0.0452 100000
+        12           wild 0.05 0.080 0.309 0.0847 0.0451    0.0505   0.0707                  0.0465 100000
+        12           wild 0.05 0.028 0.184 0.0786 0.0435    0.0505   0.0734                  0.0494 100000
+        12 largest errors   NA    NA 0.000 0.0653 0.0467    0.0505   0.0804                  0.0563 100000
+        20         theory 0.05 0.080 2.780 0.0964 0.0520    0.0501   0.0541                  0.0290 100000
+        20         theory 0.15 0.080 6.780 0.1021 0.0547    0.0501   0.0519                  0.0268 100000
+        20           sure 0.05 0.080 0.902 0.0841 0.0471    0.0501   0.0589                  0.0342 100000
+        20           sure 0.15 0.080 2.680 0.0961 0.0518    0.0501   0.0542                  0.0291 100000
+        20           sure 0.00 0.080 0.680 0.0806 0.0458    0.0501   0.0606                  0.0360 100000
+        20           sure 0.05 0.028 0.403 0.0755 0.0438    0.0501   0.0635                  0.0391 100000
+        20           wild 0.05 0.080 0.309 0.0730 0.0433    0.0501   0.0648                  0.0406 100000
+        20           wild 0.05 0.028 0.184 0.0691 0.0428    0.0501   0.0674                  0.0431 100000
+        20 largest errors   NA    NA 0.000 0.0603 0.0462    0.0501   0.0752                  0.0497 100000
+        35         theory 0.05 0.080 2.780 0.0781 0.0497    0.0502   0.0524                  0.0274 100000
+        35         theory 0.15 0.080 6.780 0.0823 0.0520    0.0502   0.0512                  0.0260 100000
+        35           sure 0.05 0.080 0.902 0.0701 0.0461    0.0502   0.0564                  0.0317 100000
+        35           sure 0.15 0.080 2.680 0.0779 0.0496    0.0502   0.0525                  0.0275 100000
+        35           sure 0.00 0.080 0.680 0.0678 0.0455    0.0502   0.0579                  0.0331 100000
+        35           sure 0.05 0.028 0.403 0.0645 0.0446    0.0502   0.0603                  0.0355 100000
+        35           wild 0.05 0.080 0.309 0.0631 0.0445    0.0502   0.0616                  0.0368 100000
+        35           wild 0.05 0.028 0.184 0.0605 0.0444    0.0502   0.0639                  0.0389 100000
+        35 largest errors   NA    NA 0.000 0.0562 0.0469    0.0502   0.0715                  0.0447 100000
+        50         theory 0.05 0.080 2.780 0.0706 0.0488    0.0495   0.0517                  0.0273 100000
+        50         theory 0.15 0.080 6.780 0.0742 0.0505    0.0495   0.0505                  0.0261 100000
+        50           sure 0.05 0.080 0.902 0.0644 0.0464    0.0495   0.0555                  0.0310 100000
+        50           sure 0.15 0.080 2.680 0.0704 0.0488    0.0495   0.0517                  0.0273 100000
+        50           sure 0.00 0.080 0.680 0.0626 0.0458    0.0495   0.0567                  0.0321 100000
+        50           sure 0.05 0.028 0.403 0.0600 0.0455    0.0495   0.0590                  0.0343 100000
+        50           wild 0.05 0.080 0.309 0.0590 0.0455    0.0495   0.0601                  0.0352 100000
+        50           wild 0.05 0.028 0.184 0.0572 0.0455    0.0495   0.0621                  0.0371 100000
+        50 largest errors   NA    NA 0.000 0.0534 0.0471    0.0495   0.0699                  0.0428 100000
+        62         theory 0.05 0.080 2.780 0.0679 0.0504    0.0504   0.0520                  0.0278 100000
+        62         theory 0.15 0.080 6.780 0.0707 0.0519    0.0504   0.0512                  0.0267 100000
+        62           sure 0.05 0.080 0.902 0.0630 0.0479    0.0504   0.0554                  0.0312 100000
+        62           sure 0.15 0.080 2.680 0.0677 0.0503    0.0504   0.0521                  0.0278 100000
+        62           sure 0.00 0.080 0.680 0.0618 0.0477    0.0504   0.0566                  0.0321 100000
+        62           sure 0.05 0.028 0.403 0.0595 0.0474    0.0504   0.0590                  0.0341 100000
+        62           wild 0.05 0.080 0.309 0.0586 0.0472    0.0504   0.0604                  0.0353 100000
+        62           wild 0.05 0.028 0.184 0.0574 0.0471    0.0504   0.0629                  0.0372 100000
+        62 largest errors   NA    NA 0.000 0.0545 0.0484    0.0504   0.0704                  0.0428 100000
+
+MEAN SKILL, theories
+Rule 1
+     candidate holds_from cells above below.025 largest      layout   kind  tau  width not_normal
+   bootstrap-t         NA   390   109   0.00513  0.1034     uneven5 theory 0.05 0.0947      0.477
+      combined         12   390     5   0.45641  0.0772  fine-long5   wild 0.05 0.1076      0.565
+        errors         NA   390    80   0.20000  0.8631     short35  exact 0.15 0.0968      0.774
+          Hall         NA   390   109   0.00513  0.1091 fine-equal5 theory 0.15 0.0910      0.463
+ Hartung-Knapp         NA   390   198   0.00513  0.4692    uneven35  exact 0.05 0.0750      0.642
+             t         NA   390   176   0.00513  0.1639       long5   sure 0.15 0.0755      0.642
+       two-way         NA   390   175   0.00513  0.1639       long5   sure 0.15 0.0756      0.642
+Rule 2, normal errors: combined from 12 relations on [all that hold: combined 12]
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: combined from 12 relations on [all that hold: combined 12]
+Rule 4, shared sources, with the non-normal kinds: no candidate holds
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+MEAN SKILL, first estimates
+Rule 1
+     candidate holds_from cells above below.025 largest  layout  kind     tau  width not_normal
+   bootstrap-t         NA   156    44     0.000   0.131 uneven5 first by-size 0.0700      0.477
+      combined          5   156     0     0.551   0.046   long6 first    0.15 0.0822      0.565
+        errors         NA   156    11     0.449   0.164 short35 first    0.05 0.0756      0.774
+          Hall         NA   156    53     0.000   0.130 uneven5 first by-size 0.0670      0.463
+ Hartung-Knapp         NA   156   148     0.000   0.182   long5 first varying 0.0545      0.642
+             t         NA   156   152     0.000   0.182   long5 first varying 0.0547      0.642
+       two-way         NA   156   152     0.000   0.182   long5 first varying 0.0547      0.642
+Rule 2, normal errors: combined from 5 relations on [all that hold: combined 5]
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: combined [combined holds (largest miss rate 0.047)]
+Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+Reported only: rule 2 with both ends of the range: Hall from 20 relations on, if the median relation has 10 or more estimates [all that hold: bootstrap-t 20, Hall 20]
+
+TYPICAL ERROR, theories
+Rule 1
+ candidate holds_from cells above below.025 largest  layout  kind  tau width not_normal
+      chi2         NA   390    62     0.200   0.706 short35 exact 0.15 0.177      0.745
+    chi2-t         NA   390    12     0.213   0.089 short35  sure 0.15 0.184      0.710
+Rule 1, without the layouts `short`
+ candidate holds_from cells above below.025 largest  layout  kind  tau width not_normal
+      chi2         NA   315    46     0.200  0.2911 equal35 exact 0.15 0.177      0.745
+    chi2-t         20   315     1     0.216  0.0831   sheet exact 0.05 0.181      0.472
+Rule 2, normal errors: chi2-t from 20 relations on, if the median relation has 10 or more estimates [all that hold: chi2-t 20]
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate holds
+Rule 4, shared sources, with the non-normal kinds: no candidate holds
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+TYPICAL ERROR, first estimates
+Rule 1
+ candidate holds_from cells above below.025 largest  layout  kind     tau width not_normal
+      chi2         NA   156    16     0.321   0.107   sheet first by-size 0.167      0.745
+    chi2-t         NA   156    22     0.391   0.254 short35 first varying 0.174      0.710
+Rule 1, without the layouts `short`
+ candidate holds_from cells above below.025 largest   layout  kind     tau width not_normal
+      chi2         NA   126    15     0.317   0.107    sheet first by-size 0.164      0.745
+    chi2-t         NA   126    13     0.437   0.167 uneven35 first by-size 0.168      0.710
+Rule 2, normal errors: no candidate holds
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate to look up
+Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+MEAN ERROR, theories
+Rule 1
+     candidate holds_from cells above below.025 largest  layout  kind     tau width not_normal
+          Hall         35   390     6   0.00000  0.0891   sheet exact by-size 0.197      0.149
+ Hartung-Knapp         NA   390    27   0.00000  0.1000 short12 exact    0.15 0.181      0.184
+             t          5   390     0   0.00256  0.0561 equal35 exact    0.05 0.183      0.184
+       two-way          5   390     0   0.00256  0.0561 equal35 exact    0.05 0.183      0.184
+Rule 2, normal errors: t from 5 relations on [all that hold: Hall 35, t 5, two-way 5]
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: two-way from 5 relations on [all that hold: two-way 5]
+Rule 4, shared sources, with the non-normal kinds: no candidate holds
+Reported only: rule 2 with both ends of the range: t from 12 relations on [all that hold: Hall 35, t 12, two-way 20]
+
+MEAN ERROR, first estimates
+Rule 1
+     candidate holds_from cells above below.025 largest  layout       kind     tau width not_normal
+          Hall         20   156     3         0  0.0811   sheet      first by-size 0.185      0.182
+ Hartung-Knapp         NA   156     2         0  0.0930 short35 first-high    0.05 0.167      0.184
+             t          5   156     0         0  0.0573   long6 first-high    0.05 0.170      0.184
+       two-way          5   156     0         0  0.0573   long6 first-high    0.05 0.170      0.184
+Rule 2, normal errors: t from 5 relations on [all that hold: Hall 20, t 5, two-way 5]
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate holds [t does not hold (largest miss rate 0.102), two-way does not hold (largest miss rate 0.074)]
+Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+Reported only: rule 2 with both ends of the range: t from 5 relations on [all that hold: Hall 20, t 5, two-way 5]
+
+SD OF ERRORS, theories
+Rule 1
+ candidate holds_from cells above below.025 largest  layout  kind  tau width not_normal
+      chi2         NA   390    75    0.0000   0.671 short35 exact 0.15 0.157      0.686
+    chi2-t         NA   390    34    0.0154   0.338 short35  high 0.05 0.166      0.649
+Rule 1, without the layouts `short`
+ candidate holds_from cells above below.025 largest  layout  kind  tau width not_normal
+      chi2         NA   315    49     0.000   0.276 equal35 exact 0.15 0.156      0.686
+    chi2-t         NA   315    17     0.019   0.156 equal35  high 0.05 0.163      0.649
+Rule 2, normal errors: no candidate holds
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate holds
+Rule 4, shared sources, with the non-normal kinds: no candidate holds
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+SD OF ERRORS, first estimates
+Rule 1
+ candidate holds_from cells above below.025 largest  layout       kind     tau width not_normal
+      chi2         NA   156    28         0   0.100   sheet      first by-size 0.147      0.686
+    chi2-t         NA   156    41         0   0.277 short35 first-high varying 0.154      0.649
+Rule 1, without the layouts `short`
+ candidate holds_from cells above below.025 largest   layout       kind     tau width not_normal
+      chi2         NA   126    25         0   0.100    sheet      first by-size 0.142      0.686
+    chi2-t         NA   126    26         0   0.173 uneven35 first-high by-size 0.147      0.649
+Rule 2, normal errors: no candidate holds
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate to look up
+Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+ROW SKILL, theories
+Rule 1
+        candidate holds_from cells above below.025 largest  layout kind     tau  width not_normal
+         combined         NA   390    66    0.4538   0.151 uneven5 wild varying 0.1066      0.615
+              CR2         NA   390   202    0.0385   0.164   long5 sure    0.15 0.0772      0.642
+ CR2 exchangeable         NA   390   198    0.0410   0.164   long5 sure    0.15 0.0818      0.642
+          printed         NA   390   305    0.1641   0.800   sheet wild    0.05 0.0311      0.993
+          two-way         NA   390   213    0.0256   0.220 uneven5 sure by-size 0.0740      0.642
+Rule 1, without the layouts `short`
+        candidate holds_from cells above below.025 largest  layout kind     tau  width not_normal
+         combined         NA   315    66    0.4381   0.151 uneven5 wild varying 0.1038      0.615
+              CR2         NA   315   179    0.0476   0.164   long5 sure    0.15 0.0754      0.642
+ CR2 exchangeable         NA   315   175    0.0508   0.164   long5 sure    0.15 0.0810      0.642
+          printed         NA   315   252    0.2000   0.800   sheet wild    0.05 0.0268      0.993
+          two-way         NA   315   190    0.0317   0.220 uneven5 sure by-size 0.0716      0.642
+Rule 2, normal errors: no candidate holds
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate holds
+Rule 4, shared sources, with the non-normal kinds: no candidate holds
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+ROW SKILL, first estimates
+Rule 1
+        candidate holds_from cells above below.025 largest     layout       kind     tau  width not_normal
+         combined         NA   156    16   0.48718   0.115   uneven35      first    0.05 0.0742      0.615
+              CR2         NA   156   152   0.00641   0.189    uneven6      first varying 0.0500      0.642
+ CR2 exchangeable         NA   156   143   0.00641   0.182      long5      first varying 0.0531      0.642
+          printed         NA   156   156   0.00000   0.621 fine-long6 first-high    0.05 0.0200      0.993
+          two-way         NA   156   152   0.00000   0.238    uneven6      first varying 0.0479      0.642
+Rule 1, without the layouts `short`
+        candidate holds_from cells above below.025 largest     layout       kind     tau  width not_normal
+         combined         NA   126    16   0.41270   0.115   uneven35      first    0.05 0.0768      0.615
+              CR2         NA   126   125   0.00794   0.189    uneven6      first varying 0.0515      0.642
+ CR2 exchangeable         NA   126   116   0.00794   0.182      long5      first varying 0.0555      0.642
+          printed         NA   126   126   0.00000   0.621 fine-long6 first-high    0.05 0.0181      0.993
+          two-way         NA   126   125   0.00000   0.238    uneven6      first varying 0.0489      0.642
+Rule 2, normal errors: no candidate holds
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate to look up
+Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+LOG SKILL, theories
+Rule 1
+ candidate holds_from cells above below.025 largest  layout kind  tau width not_normal
+  combined         NA   390    32    0.3846   0.244 short35 high 0.15  2.07      0.661
+      Hall         NA   390   175    0.0128   0.462 short35 high 0.15  1.59      0.572
+         t         NA   390   183    0.0923   0.247 short35 high 0.15  1.19      0.726
+Rule 1, without the layouts `short`
+ candidate holds_from cells above below.025 largest  layout kind     tau width not_normal
+  combined         NA   315    19    0.3873   0.109 equal35 sure    0.15  2.04      0.661
+      Hall         NA   315   135    0.0159   0.223 equal35 high    0.15  1.55      0.572
+         t         NA   315   152    0.0984   0.191   long5 sure varying  1.16      0.726
+Rule 2, normal errors: no candidate holds
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: no candidate holds
+Rule 4, shared sources, with the non-normal kinds: no candidate holds
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+LOG SKILL, first estimates
+Rule 1
+ candidate holds_from cells above below.025 largest       layout       kind  tau width not_normal
+  combined          5   156     0   0.93590  0.0372      short35 first-high 0.05 1.211      0.661
+      Hall         NA   156    95   0.00641  0.6520 fine-equal12 first-high 0.05 0.635      0.572
+         t         NA   156   139   0.00000  0.8240 fine-equal12 first-high 0.05 0.530      0.726
+Rule 2, normal errors: combined from 5 relations on [all that hold: combined 5]
+Rule 3, with the non-normal kinds that were tested: no candidate holds
+Rule 4, shared sources, normal errors: combined [combined holds (largest miss rate 0.026)]
+Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+Reported only: rule 2 with both ends of the range: no candidate holds
+
+Reported, not deciding. The largest miss rates of the main candidates and of the printed interval
+
+one source
+      estimand     candidate   kind  miss
+    mean skill   bootstrap-t  first 0.472
+ typical error          chi2  first 0.471
+ typical error        chi2-t  first 0.505
+    mean skill      combined  first 0.210
+    mean error          Hall  first 0.732
+    mean skill          Hall  first 0.465
+    mean error Hartung-Knapp  first 0.730
+     row skill       printed  first 0.341
+    mean error             t  first 0.732
+    mean skill             t  first 0.565
+    mean error       two-way  first 0.462
+    mean skill   bootstrap-t theory 0.471
+ typical error          chi2 theory 0.466
+ typical error        chi2-t theory 0.499
+    mean skill      combined theory 0.152
+    mean error          Hall theory 0.740
+    mean skill          Hall theory 0.469
+    mean error Hartung-Knapp theory 0.742
+     row skill       printed theory 0.308
+    mean error             t theory 0.743
+    mean skill             t theory 0.540
+    mean error       two-way theory 0.508
+
+founders of the sheet
+      estimand     candidate       kind   miss
+    mean skill   bootstrap-t      first 0.0856
+ typical error          chi2      first 0.1124
+ typical error        chi2-t      first 0.1109
+    mean skill      combined      first 0.0466
+    mean error          Hall      first 0.1301
+    mean skill          Hall      first 0.0854
+    mean error Hartung-Knapp      first 0.0990
+     row skill       printed      first 0.5325
+    mean error             t      first 0.1008
+    mean skill             t      first 0.1328
+    mean error       two-way      first 0.0735
+    mean skill   bootstrap-t first-high 0.1195
+ typical error          chi2 first-high 0.0472
+ typical error        chi2-t first-high 0.0423
+    mean skill      combined first-high 0.0386
+    mean error          Hall first-high 0.1289
+    mean skill          Hall first-high 0.1217
+    mean error Hartung-Knapp first-high 0.1120
+     row skill       printed first-high 0.5166
+    mean error             t first-high 0.1019
+    mean skill             t first-high 0.1515
+    mean error       two-way first-high 0.0744
+
+chosen
+      estimand     candidate   kind   miss
+    mean skill   bootstrap-t  first 0.9265
+ typical error          chi2  first 0.9719
+ typical error        chi2-t  first 0.9902
+    mean skill      combined  first 0.9583
+    mean error          Hall  first 0.0589
+    mean skill          Hall  first 0.8605
+    mean error Hartung-Knapp  first 0.0536
+     row skill       printed  first 0.9999
+    mean error             t  first 0.0540
+    mean skill             t  first 0.9924
+    mean error       two-way  first 0.0540
+    mean skill   bootstrap-t theory 0.9583
+ typical error          chi2 theory 0.9613
+ typical error        chi2-t theory 0.9835
+    mean skill      combined theory 0.9644
+    mean error          Hall theory 0.0570
+    mean skill          Hall theory 0.9427
+    mean error Hartung-Knapp theory 0.0591
+     row skill       printed theory 0.9991
+    mean error             t theory 0.0532
+    mean skill             t theory 0.9931
+    mean error       two-way theory 0.0532
+
+small too
+      estimand     candidate       kind   miss
+    mean skill   bootstrap-t      exact 0.1756
+ typical error          chi2      exact 0.9798
+ typical error        chi2-t      exact 0.1259
+    mean skill      combined      exact 0.1945
+    mean error          Hall      exact 0.0730
+    mean skill          Hall      exact 0.1729
+    mean error Hartung-Knapp      exact 0.0732
+     row skill       printed      exact 0.0566
+    mean error             t      exact 0.0488
+    mean skill             t      exact 0.1368
+    mean error       two-way      exact 0.0414
+    mean skill   bootstrap-t      first 0.0736
+ typical error          chi2      first 0.0978
+ typical error        chi2-t      first 0.1943
+    mean skill      combined      first 0.0314
+    mean error          Hall      first 0.0729
+    mean skill          Hall      first 0.0741
+    mean error Hartung-Knapp      first 0.0467
+     row skill       printed      first 0.5176
+    mean error             t      first 0.0498
+    mean skill             t      first 0.0669
+    mean error       two-way      first 0.0470
+    mean skill   bootstrap-t first-high 0.0747
+ typical error          chi2 first-high 0.0264
+ typical error        chi2-t first-high 0.0461
+    mean skill      combined first-high 0.0200
+    mean error          Hall first-high 0.0680
+    mean skill          Hall first-high 0.0760
+    mean error Hartung-Knapp first-high 0.0681
+     row skill       printed first-high 0.5831
+    mean error             t first-high 0.0506
+    mean skill             t first-high 0.0879
+    mean error       two-way first-high 0.0478
+    mean skill   bootstrap-t       high 0.1510
+ typical error          chi2       high 0.0150
+ typical error        chi2-t       high 0.0432
+    mean skill      combined       high 0.1017
+    mean error          Hall       high 0.0605
+    mean skill          Hall       high 0.1524
+    mean error Hartung-Knapp       high 0.0659
+     row skill       printed       high 0.5204
+    mean error             t       high 0.0498
+    mean skill             t       high 0.1174
+    mean error       two-way       high 0.0464
+    mean skill   bootstrap-t      mixed 0.1174
+ typical error          chi2      mixed 0.3160
+ typical error        chi2-t      mixed 0.4813
+    mean skill      combined      mixed 0.1148
+    mean error          Hall      mixed 0.0762
+    mean skill          Hall      mixed 0.1180
+    mean error Hartung-Knapp      mixed 0.0561
+     row skill       printed      mixed 0.7258
+    mean error             t      mixed 0.0471
+    mean skill             t      mixed 0.0737
+    mean error       two-way      mixed 0.0418
+    mean skill   bootstrap-t       sure 0.1241
+ typical error          chi2       sure 0.0782
+ typical error        chi2-t       sure 0.1765
+    mean skill      combined       sure 0.0965
+    mean error          Hall       sure 0.0524
+    mean skill          Hall       sure 0.1252
+    mean error Hartung-Knapp       sure 0.0554
+     row skill       printed       sure 0.6954
+    mean error             t       sure 0.0503
+    mean skill             t       sure 0.0848
+    mean error       two-way       sure 0.0465
+    mean skill   bootstrap-t     theory 0.1306
+ typical error          chi2     theory 0.1630
+ typical error        chi2-t     theory 0.1601
+    mean skill      combined     theory 0.1220
+    mean error          Hall     theory 0.0561
+    mean skill          Hall     theory 0.1281
+    mean error Hartung-Knapp     theory 0.0622
+     row skill       printed     theory 0.6048
+    mean error             t     theory 0.0531
+    mean skill             t     theory 0.0890
+    mean error       two-way     theory 0.0479
+
+RECORD: 
+  theories: outcome A. Default lines possible (rule 3): none
+  first estimates: outcome A. Default lines possible (rule 3): none
+  mean skill/theories
+    Rule 2, normal errors: combined from 12 relations on [all that hold: combined 12]
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: combined from 12 relations on [all that hold: combined 12]
+    Rule 4, shared sources, with the non-normal kinds: no candidate holds
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  mean skill/first estimates
+    Rule 2, normal errors: combined from 5 relations on [all that hold: combined 5]
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: combined [combined holds (largest miss rate 0.047)]
+    Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+    Reported only: rule 2 with both ends of the range: Hall from 20 relations on, if the median relation has 10 or more estimates [all that hold: bootstrap-t 20, Hall 20]
+  typical error/theories
+    Rule 2, normal errors: chi2-t from 20 relations on, if the median relation has 10 or more estimates [all that hold: chi2-t 20]
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate holds
+    Rule 4, shared sources, with the non-normal kinds: no candidate holds
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  typical error/first estimates
+    Rule 2, normal errors: no candidate holds
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate to look up
+    Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  mean error/theories
+    Rule 2, normal errors: t from 5 relations on [all that hold: Hall 35, t 5, two-way 5]
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: two-way from 5 relations on [all that hold: two-way 5]
+    Rule 4, shared sources, with the non-normal kinds: no candidate holds
+    Reported only: rule 2 with both ends of the range: t from 12 relations on [all that hold: Hall 35, t 12, two-way 20]
+  mean error/first estimates
+    Rule 2, normal errors: t from 5 relations on [all that hold: Hall 20, t 5, two-way 5]
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate holds [t does not hold (largest miss rate 0.102), two-way does not hold (largest miss rate 0.074)]
+    Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+    Reported only: rule 2 with both ends of the range: t from 5 relations on [all that hold: Hall 20, t 5, two-way 5]
+  SD of errors/theories
+    Rule 2, normal errors: no candidate holds
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate holds
+    Rule 4, shared sources, with the non-normal kinds: no candidate holds
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  SD of errors/first estimates
+    Rule 2, normal errors: no candidate holds
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate to look up
+    Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  row skill/theories
+    Rule 2, normal errors: no candidate holds
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate holds
+    Rule 4, shared sources, with the non-normal kinds: no candidate holds
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  row skill/first estimates
+    Rule 2, normal errors: no candidate holds
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate to look up
+    Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  log skill/theories
+    Rule 2, normal errors: no candidate holds
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: no candidate holds
+    Rule 4, shared sources, with the non-normal kinds: no candidate holds
+    Reported only: rule 2 with both ends of the range: no candidate holds
+  log skill/first estimates
+    Rule 2, normal errors: combined from 5 relations on [all that hold: combined 5]
+    Rule 3, with the non-normal kinds that were tested: no candidate holds
+    Rule 4, shared sources, normal errors: combined [combined holds (largest miss rate 0.026)]
+    Rule 4, shared sources, with the non-normal kinds: no candidate to look up
+    Reported only: rule 2 with both ends of the range: no candidate holds

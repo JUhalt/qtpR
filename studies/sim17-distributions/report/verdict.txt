@@ -1,0 +1,725 @@
+Code: 10b2367b7e4892a39d58b4f541dae5e2 (md5 of the md5 sums of DESCRIPTION, NAMESPACE, R/*.R and run.R). At the start: commit b95a631 ; package version 1.0.0.9000 ; R version 4.6.2 (2026-10-29 ucrt) 
+Gate 1, closed forms and statements, largest deviations: moments 1.8e-10 shapes 4.3e-12 loss 1.9e-10 crps 1.7e-16 bounds 0.0e+00 identity 4.6e-14 limit 9.9e-15 tau 1.9e-14 references 1.7e-16 ranks 1.1e-16 normal 2.7e-14 passed 
+Gate 2, programs with a known tau meet part A: largest deviation 2.22 Monte Carlo SEs in 105 comparisons, passed 
+Gate 3, the fast code equals the package: largest difference 1.8e-15 and 0 other notes in 119 cells; 0 programs of 3800 with other findings on the commitment; tests of programs in one fit and alone differ by 0 passed 
+Gate 4, failed programs: checks 0 forecasts 0 progress 0 passed 
+Blocks per cell: 100 of 100 programs; 4 workers. Seconds: 
+  part tasks elapsed processor
+ gate1     1    17.6      8.57
+ gate2    17    42.9     46.79
+ gate3   119   158.6    194.84
+ gate5     1    17.2      7.58
+     A    10    86.0    102.10
+     B 11900  2740.3   2144.89
+     C   380  1499.7   2280.80
+     D   192   128.2    189.89
+     E  1020  3682.5   3819.77
+     F  2400   567.2    178.69
+
+Rule 1. 95% intervals of a right theory. Band .925 to .975, by two Monte Carlo SEs. Outside: 11 , not settled: 0 of 119 cells 
+                              condition rho  tau  n value    mc_se    word control coverage50    z2 with_t
+                 few effects, right SEs  NA 0.25 10 0.909 0.000486 outside   0.949      0.563 1.149  0.946
+                 few effects, right SEs  NA 0.25 20 0.915 0.000275 outside   0.950      0.604 1.074  0.928
+                 few effects, right SEs  NA 0.25 40 0.917 0.000177 outside   0.950      0.625 1.037  0.922
+              normal effects, large SEs  NA 0.00 10 0.989 0.000427 outside   0.971      0.602 0.618  0.997
+              normal effects, large SEs  NA 0.00 20 0.987 0.000218 outside   0.965      0.601 0.630  0.992
+               normal effects, half SEs  NA 0.00 40 0.924 0.000192 outside   0.960      0.479 1.199  0.932
+              normal effects, large SEs  NA 0.00 40 0.986 0.000094 outside   0.960      0.601 0.639  0.989
+                  few effects, half SEs  NA 0.10 20 0.924 0.000311 outside   0.952      0.515 1.139  0.940
+                  few effects, half SEs  NA 0.25 20 0.911 0.000281 outside   0.950      0.597 1.128  0.925
+                 few effects, mixed SEs  NA 0.25 20 0.914 0.000355 outside   0.950      0.598 1.129  0.928
+ few effects, right SEs, shared sources  NA 0.25 20 0.915 0.000436 outside   0.950      0.602 1.072  0.928
+All cells, by condition: smallest and largest coverage (95%, 50%, 95% with t quantiles) and mean squared z 
+                                 condition            c95            c50            t95             z2
+                     few effects, half SEs 0.911 to 0.924 0.515 to 0.597 0.925 to 0.940 1.128 to 1.139
+                    few effects, mixed SEs 0.914 to 0.935 0.536 to 0.598 0.928 to 0.950 1.035 to 1.129
+                    few effects, right SEs 0.909 to 0.944 0.520 to 0.625 0.922 to 0.976 0.991 to 1.149
+    few effects, right SEs, shared sources 0.915 to 0.938 0.534 to 0.602 0.928 to 0.952 1.005 to 1.072
+                   Fisher z, large samples 0.951 to 0.952 0.485 to 0.486 0.966 to 0.967 1.007 to 1.014
+                   Fisher z, small samples 0.951 to 0.954 0.486 to 0.491 0.966 to 0.968 0.989 to 1.012
+                normal effects, eighty SEs 0.945 to 0.955 0.463 to 0.491 0.952 to 0.982 0.990 to 1.076
+                  normal effects, half SEs 0.924 to 0.945 0.457 to 0.486 0.932 to 0.974 1.048 to 1.199
+                 normal effects, large SEs 0.952 to 0.989 0.472 to 0.602 0.959 to 0.997 0.618 to 1.031
+                 normal effects, mixed SEs 0.942 to 0.949 0.466 to 0.521 0.949 to 0.977 1.011 to 1.101
+                 normal effects, right SEs 0.949 to 0.971 0.467 to 0.528 0.957 to 0.991 0.837 to 1.058
+ normal effects, right SEs, shared sources 0.950 to 0.952 0.486 to 0.486 0.965 to 0.966 1.007 to 1.021
+                      raw r, large samples 0.947 to 0.965 0.459 to 0.491 0.961 to 0.977 0.936 to 1.105
+                      raw r, small samples 0.947 to 0.965 0.463 to 0.498 0.963 to 0.977 0.928 to 1.087
+                  skew1 effects, right SEs 0.946 to 0.953 0.470 to 0.501 0.956 to 0.981 1.003 to 1.068
+                  skew2 effects, right SEs 0.933 to 0.950 0.487 to 0.535 0.950 to 0.978 1.003 to 1.117
+  skew2 effects, right SEs, shared sources 0.940 to 0.946 0.510 to 0.516 0.951 to 0.960 1.006 to 1.057
+                      t3 effects, half SEs 0.931 to 0.932 0.501 to 0.553 0.945 to 0.946 1.103 to 1.139
+                     t3 effects, mixed SEs 0.935 to 0.943 0.526 to 0.558 0.947 to 0.956 1.028 to 1.087
+                     t3 effects, right SEs 0.934 to 0.951 0.504 to 0.581 0.947 to 0.978 0.988 to 1.057
+     t3 effects, right SEs, shared sources 0.938 to 0.947 0.519 to 0.558 0.950 to 0.960 1.002 to 1.043
+                     t5 effects, right SEs 0.940 to 0.951 0.492 to 0.541 0.949 to 0.979 1.004 to 1.058
+                    two effects, right SEs 0.956 to 0.965 0.421 to 0.478 0.963 to 0.985 1.003 to 1.081
+                   wild effects, right SEs 0.941 to 0.952 0.508 to 0.554 0.956 to 0.971 1.033 to 1.076
+
+Rule 2. The 95% interval of the mean skill misses the expected skill of the same commitments 
+Miss rates : fails 31, as normal effects 2, not settled 60, holds 621 of 714 rates. Normal effects with right SEs above 0.075 in 0 of 66 
+                                condition rho  tau  n    of score  value   mc_se control              word
+                   few effects, right SEs  NA 0.25 10   off   log 0.2263 0.00672  0.0630             fails
+   few effects, right SEs, shared sources  NA 0.25 20   off   log 0.2023 0.00935  0.0244             fails
+                    few effects, half SEs  NA 0.25 20   off   log 0.1753 0.00715  0.0451             fails
+                   few effects, mixed SEs  NA 0.25 20   off   log 0.1740 0.00632  0.0451             fails
+                   few effects, right SEs  NA 0.25 20   off   log 0.1652 0.00729  0.0451             fails
+                 skew2 effects, right SEs  NA 0.25 10   off   log 0.1643 0.00757  0.0630             fails
+                   few effects, right SEs  NA 0.25 20 first   log 0.1494 0.01392  0.0683             fails
+                   few effects, mixed SEs  NA 0.25 20 first   log 0.1429 0.01209  0.0683             fails
+                   few effects, right SEs  NA 0.25 40 first   log 0.1427 0.01529  0.0739             fails
+                    few effects, half SEs  NA 0.25 20 first   log 0.1426 0.01304  0.0683             fails
+                    t3 effects, right SEs  NA 0.25 40 first   log 0.1318 0.01082  0.0739             fails
+                  wild effects, right SEs  NA 0.25 40 first   log 0.1306 0.01045  0.0739             fails
+                 skew2 effects, right SEs  NA 0.25 40 first   log 0.1305 0.01159  0.0739             fails
+                 skew2 effects, right SEs  NA 0.25 20   off   log 0.1194 0.00608  0.0451             fails
+ skew2 effects, right SEs, shared sources  NA 0.25 20   off   log 0.1193 0.00660  0.0244             fails
+                     t3 effects, half SEs  NA 0.25 20 first   log 0.1176 0.00751  0.0683             fails
+                   few effects, right SEs  NA 0.25 40   off   log 0.1146 0.00441  0.0417             fails
+                 skew2 effects, right SEs  NA 0.25 20 first   log 0.1132 0.00791  0.0683             fails
+                    t3 effects, mixed SEs  NA 0.25 20 first   log 0.1073 0.00700  0.0683             fails
+   few effects, right SEs, shared sources  NA 0.25 20 first   log 0.1066 0.01341  0.0795 as normal effects
+                   two effects, right SEs  NA 0.25 10   off   log 0.1049 0.00583  0.0630             fails
+                    t3 effects, right SEs  NA 0.25 20 first   log 0.1034 0.00684  0.0683             fails
+                    few effects, half SEs  NA 0.10 20 first   log 0.0985 0.00745  0.0586             fails
+                 skew2 effects, right SEs  NA 0.10 40 first   log 0.0959 0.00714  0.0582             fails
+                  wild effects, right SEs  NA 0.10 40 first   log 0.0931 0.00808  0.0582             fails
+Largest miss rate by condition 
+                                 condition    of   crps    log
+                     few effects, half SEs first 0.0520 0.1426
+                    few effects, mixed SEs first 0.0563 0.1429
+                    few effects, right SEs first 0.0550 0.1494
+    few effects, right SEs, shared sources first 0.0857 0.1066
+                   Fisher z, large samples first 0.0415 0.0672
+                   Fisher z, small samples first 0.0424 0.0638
+                normal effects, eighty SEs first 0.0434 0.0763
+                  normal effects, half SEs first 0.0442 0.0813
+                 normal effects, large SEs first 0.0454 0.0724
+                 normal effects, mixed SEs first 0.0441 0.0808
+                 normal effects, right SEs first 0.0414 0.0739
+ normal effects, right SEs, shared sources first 0.0586 0.0795
+                      raw r, large samples first 0.0437 0.0800
+                      raw r, small samples first 0.0477 0.0720
+                  skew1 effects, right SEs first 0.0486 0.0803
+                  skew2 effects, right SEs first 0.0654 0.1305
+  skew2 effects, right SEs, shared sources first 0.0761 0.0938
+                      t3 effects, half SEs first 0.0532 0.1176
+                     t3 effects, mixed SEs first 0.0509 0.1073
+                     t3 effects, right SEs first 0.0591 0.1318
+     t3 effects, right SEs, shared sources first 0.0701 0.0869
+                     t5 effects, right SEs first 0.0422 0.0907
+                    two effects, right SEs first 0.0496 0.0806
+                   wild effects, right SEs first 0.0512 0.1306
+                     few effects, half SEs   off 0.0637 0.1753
+                    few effects, mixed SEs   off 0.0628 0.1740
+                    few effects, right SEs   off 0.0848 0.2263
+    few effects, right SEs, shared sources   off 0.0841 0.2023
+                   Fisher z, large samples   off 0.0208 0.0454
+                   Fisher z, small samples   off 0.0217 0.0436
+                normal effects, eighty SEs   off 0.0311 0.0599
+                  normal effects, half SEs   off 0.0319 0.0606
+                 normal effects, large SEs   off 0.0276 0.0623
+                 normal effects, mixed SEs   off 0.0319 0.0724
+                 normal effects, right SEs   off 0.0294 0.0630
+ normal effects, right SEs, shared sources   off 0.0123 0.0282
+                      raw r, large samples   off 0.0242 0.0593
+                      raw r, small samples   off 0.0254 0.0907
+                  skew1 effects, right SEs   off 0.0355 0.0877
+                  skew2 effects, right SEs   off 0.0613 0.1643
+  skew2 effects, right SEs, shared sources   off 0.0543 0.1193
+                      t3 effects, half SEs   off 0.0323 0.0587
+                     t3 effects, mixed SEs   off 0.0346 0.0698
+                     t3 effects, right SEs   off 0.0434 0.0767
+     t3 effects, right SEs, shared sources   off 0.0427 0.0813
+                     t5 effects, right SEs   off 0.0324 0.0742
+                    two effects, right SEs   off 0.0334 0.1049
+                   wild effects, right SEs   off 0.0303 0.0522
+                     few effects, half SEs right 0.0133 0.0099
+                    few effects, mixed SEs right 0.0129 0.0102
+                    few effects, right SEs right 0.0240 0.0439
+    few effects, right SEs, shared sources right 0.0277 0.0115
+                   Fisher z, large samples right 0.0006 0.0009
+                   Fisher z, small samples right 0.0004 0.0005
+                normal effects, eighty SEs right 0.0014 0.0030
+                  normal effects, half SEs right 0.0021 0.0044
+                 normal effects, large SEs right 0.0018 0.0035
+                 normal effects, mixed SEs right 0.0020 0.0054
+                 normal effects, right SEs right 0.0019 0.0045
+ normal effects, right SEs, shared sources right 0.0010 0.0009
+                      raw r, large samples right 0.0023 0.0025
+                      raw r, small samples right 0.0015 0.0088
+                  skew1 effects, right SEs right 0.0025 0.0068
+                  skew2 effects, right SEs right 0.0126 0.0341
+  skew2 effects, right SEs, shared sources right 0.0172 0.0072
+                      t3 effects, half SEs right 0.0055 0.0004
+                     t3 effects, mixed SEs right 0.0061 0.0004
+                     t3 effects, right SEs right 0.0069 0.0015
+     t3 effects, right SEs, shared sources right 0.0081 0.0005
+                     t5 effects, right SEs right 0.0017 0.0029
+                    two effects, right SEs right 0.0047 0.0149
+                   wild effects, right SEs right 0.0030 0.0041
+Cells in which the interval is too wide (miss rate below .025 by two Monte Carlo SEs), of all cells 
+       kind too_wide cells smallest largest
+ first crps        0   119   0.0258  0.0857
+  first log        0   119   0.0305  0.1494
+   off crps       47   119   0.0075  0.0848
+    off log        1   119   0.0146  0.2263
+ right crps      117   119   0.0000  0.0277
+  right log      117   119   0.0000  0.0439
+
+Rule 3. Paired tests of two commitments with the same absolute errors, p < .05 
+equal: errors in turn up and down, so no score prefers one. side: one theory is always too low, the other always too high 
+Findings, equal : fails 46, as normal effects 14, not settled 41, holds 375 of 476 rates. Normal effects with right SEs above 0.075 in 2 of 44 
+                                condition rho  tau  n    of score  value   mc_se control              word
+                   few effects, right SEs  NA 0.25 10 equal   log 0.1688 0.00391  0.0928             fails
+                    few effects, half SEs  NA 0.25 20 equal   log 0.1553 0.00307  0.0694             fails
+                   few effects, mixed SEs  NA 0.25 20 equal   log 0.1543 0.00360  0.0694             fails
+                   few effects, right SEs  NA 0.25 20 equal   log 0.1538 0.00356  0.0694             fails
+                 skew2 effects, right SEs  NA 0.25 10 equal   log 0.1513 0.00371  0.0928             fails
+   few effects, right SEs, shared sources  NA 0.25 20 equal ranks 0.1460 0.00310  0.0691             fails
+   few effects, right SEs, shared sources  NA 0.25 20 equal   log 0.1359 0.00314  0.0678             fails
+                   two effects, right SEs  NA 0.25 10 equal   log 0.1283 0.00306  0.0928             fails
+                 skew2 effects, right SEs  NA 0.25 20 equal   log 0.1208 0.00357  0.0694             fails
+ skew2 effects, right SEs, shared sources  NA 0.25 20 equal ranks 0.1200 0.00375  0.0691             fails
+                     raw r, small samples 0.5 0.25 20 equal   log 0.1130 0.00320  0.0694             fails
+                   few effects, right SEs  NA 0.25 40 equal   log 0.1112 0.00336  0.0576             fails
+ skew2 effects, right SEs, shared sources  NA 0.25 20 equal   log 0.1099 0.00364  0.0678             fails
+                   few effects, right SEs  NA 0.25 40 equal ranks 0.1088 0.00324  0.0527             fails
+                 skew1 effects, right SEs  NA 0.25 10 equal   log 0.1058 0.00303  0.0928             fails
+                   few effects, mixed SEs  NA 0.25 20 equal ranks 0.1052 0.00304  0.0594             fails
+                    few effects, half SEs  NA 0.25 20 equal ranks 0.1051 0.00249  0.0594             fails
+                   few effects, right SEs  NA 0.25 20 equal ranks 0.1011 0.00281  0.0594             fails
+                 skew2 effects, right SEs  NA 0.25 40 equal ranks 0.0995 0.00269  0.0527             fails
+                   few effects, right SEs  NA 0.25 10 equal ranks 0.0986 0.00294  0.0669             fails
+                  wild effects, right SEs  NA 0.25 10 equal   log 0.0949 0.00253  0.0928 as normal effects
+                 skew2 effects, right SEs  NA 0.25 10 equal ranks 0.0949 0.00283  0.0669             fails
+                normal effects, mixed SEs  NA 0.10 10 equal   log 0.0945 0.00303  0.0820             fails
+                 skew2 effects, right SEs  NA 0.25 20 equal ranks 0.0943 0.00282  0.0594             fails
+                   two effects, right SEs  NA 0.10 10 equal   log 0.0936 0.00325  0.0820             fails
+Findings, side : fails 141, as normal effects 14, not settled 36, holds 285 of 476 rates. Normal effects with right SEs above 0.075 in 2 of 44 
+                condition rho  tau  n   of score value   mc_se control  word
+   few effects, right SEs  NA 0.25 40 side signs 0.961 0.00202  0.0457 fails
+ skew2 effects, right SEs  NA 0.25 40 side signs 0.871 0.00349  0.0457 fails
+   few effects, right SEs  NA 0.25 40 side ranks 0.858 0.00353  0.0552 fails
+   two effects, right SEs  NA 0.25 40 side signs 0.762 0.00467  0.0457 fails
+   few effects, mixed SEs  NA 0.25 20 side signs 0.750 0.00403  0.0472 fails
+   few effects, right SEs  NA 0.25 20 side signs 0.743 0.00457  0.0472 fails
+    few effects, half SEs  NA 0.25 20 side signs 0.742 0.00445  0.0472 fails
+   few effects, right SEs  NA 0.25 40 side  crps 0.625 0.00438  0.0530 fails
+ skew2 effects, right SEs  NA 0.25 20 side signs 0.587 0.00504  0.0472 fails
+   few effects, right SEs  NA 0.25 20 side ranks 0.584 0.00508  0.0614 fails
+    few effects, half SEs  NA 0.25 20 side ranks 0.581 0.00503  0.0614 fails
+   few effects, mixed SEs  NA 0.25 20 side ranks 0.580 0.00497  0.0614 fails
+ skew2 effects, right SEs  NA 0.25 40 side ranks 0.554 0.00479  0.0552 fails
+     raw r, small samples 0.5 0.10 20 side   log 0.473 0.00537  0.0728 fails
+   two effects, right SEs  NA 0.25 20 side signs 0.460 0.00484  0.0472 fails
+ skew2 effects, right SEs  NA 0.25 40 side  crps 0.434 0.00551  0.0530 fails
+    few effects, half SEs  NA 0.25 20 side  crps 0.411 0.00534  0.0567 fails
+   few effects, mixed SEs  NA 0.25 20 side  crps 0.409 0.00555  0.0567 fails
+   few effects, right SEs  NA 0.25 10 side signs 0.408 0.00501  0.0406 fails
+   few effects, right SEs  NA 0.25 20 side  crps 0.405 0.00516  0.0567 fails
+   few effects, right SEs  NA 0.25 10 side ranks 0.384 0.00565  0.0679 fails
+ skew2 effects, right SEs  NA 0.25 20 side ranks 0.347 0.00470  0.0614 fails
+ skew1 effects, right SEs  NA 0.25 40 side signs 0.344 0.00391  0.0457 fails
+   few effects, right SEs  NA 0.10 40 side signs 0.344 0.00476  0.0417 fails
+     raw r, small samples 0.5 0.25 20 side   log 0.341 0.00476  0.0757 fails
+Largest rate by condition 
+                                 condition    of   crps    log  ranks  signs
+                     few effects, half SEs equal 0.0892 0.1553 0.1051 0.0489
+                    few effects, mixed SEs equal 0.0896 0.1543 0.1052 0.0477
+                    few effects, right SEs equal 0.0878 0.1688 0.1088 0.0451
+    few effects, right SEs, shared sources equal 0.0829 0.1359 0.1460 0.0727
+                   Fisher z, large samples equal 0.0562 0.0730 0.0615 0.0520
+                   Fisher z, small samples equal 0.0583 0.0772 0.0640 0.0533
+                normal effects, eighty SEs equal 0.0605 0.0920 0.0678 0.0520
+                  normal effects, half SEs equal 0.0603 0.0902 0.0693 0.0482
+                 normal effects, large SEs equal 0.0595 0.0865 0.0636 0.0491
+                 normal effects, mixed SEs equal 0.0594 0.0945 0.0672 0.0486
+                 normal effects, right SEs equal 0.0595 0.0928 0.0669 0.0479
+ normal effects, right SEs, shared sources equal 0.0543 0.0750 0.0743 0.0270
+                      raw r, large samples equal 0.0592 0.0838 0.0668 0.0504
+                      raw r, small samples equal 0.0620 0.1130 0.0716 0.0530
+                  skew1 effects, right SEs equal 0.0645 0.1058 0.0739 0.0502
+                  skew2 effects, right SEs equal 0.0790 0.1513 0.0995 0.0485
+  skew2 effects, right SEs, shared sources equal 0.0739 0.1099 0.1200 0.0573
+                      t3 effects, half SEs equal 0.0525 0.0695 0.0566 0.0489
+                     t3 effects, mixed SEs equal 0.0551 0.0704 0.0564 0.0494
+                     t3 effects, right SEs equal 0.0605 0.0859 0.0630 0.0533
+     t3 effects, right SEs, shared sources equal 0.0571 0.0665 0.0670 0.0270
+                     t5 effects, right SEs equal 0.0593 0.0893 0.0650 0.0491
+                    two effects, right SEs equal 0.0698 0.1283 0.0928 0.0495
+                   wild effects, right SEs equal 0.0628 0.0949 0.0679 0.0481
+                     few effects, half SEs  side 0.4112 0.2307 0.5805 0.7416
+                    few effects, mixed SEs  side 0.4089 0.2279 0.5803 0.7498
+                    few effects, right SEs  side 0.6250 0.3398 0.8577 0.9613
+    few effects, right SEs, shared sources  side 0.2254 0.1674 0.2357 0.1624
+                   Fisher z, large samples  side 0.0585 0.0762 0.0630 0.0530
+                   Fisher z, small samples  side 0.0658 0.0780 0.0668 0.0534
+                normal effects, eighty SEs  side 0.0594 0.0930 0.0695 0.0475
+                  normal effects, half SEs  side 0.0608 0.0910 0.0688 0.0486
+                 normal effects, large SEs  side 0.0568 0.0889 0.0642 0.0505
+                 normal effects, mixed SEs  side 0.0592 0.0925 0.0670 0.0501
+                 normal effects, right SEs  side 0.0604 0.0942 0.0679 0.0477
+ normal effects, right SEs, shared sources  side 0.0585 0.0663 0.0678 0.0255
+                      raw r, large samples  side 0.1284 0.1588 0.1686 0.1625
+                      raw r, small samples  side 0.1601 0.4732 0.2878 0.1603
+                  skew1 effects, right SEs  side 0.1710 0.1282 0.1927 0.3444
+                  skew2 effects, right SEs  side 0.4342 0.2545 0.5545 0.8705
+  skew2 effects, right SEs, shared sources  side 0.1469 0.1190 0.1473 0.1015
+                      t3 effects, half SEs  side 0.0564 0.0694 0.0602 0.0508
+                     t3 effects, mixed SEs  side 0.0549 0.0727 0.0575 0.0477
+                     t3 effects, right SEs  side 0.0631 0.0871 0.0645 0.0482
+     t3 effects, right SEs, shared sources  side 0.0547 0.0589 0.0625 0.0243
+                     t5 effects, right SEs  side 0.0592 0.0871 0.0663 0.0494
+                    two effects, right SEs  side 0.1638 0.1462 0.1414 0.7621
+                   wild effects, right SEs  side 0.0939 0.1655 0.0889 0.0532
+side: share of findings that favor the theory that is too high (the others favor the one that is too low) 
+                                condition rho  tau  n score    all    value
+                    few effects, half SEs  NA 0.10 20  crps 0.1186 0.037943
+                    few effects, half SEs  NA 0.25 20  crps 0.4112 0.000486
+                    few effects, half SEs  NA 0.10 20   log 0.1031 0.131911
+                    few effects, half SEs  NA 0.25 20   log 0.2307 0.025141
+                   few effects, mixed SEs  NA 0.10 20  crps 0.1262 0.037242
+                   few effects, mixed SEs  NA 0.25 20  crps 0.4089 0.000978
+                   few effects, mixed SEs  NA 0.10 20   log 0.1186 0.106239
+                   few effects, mixed SEs  NA 0.25 20   log 0.2279 0.019307
+                   few effects, right SEs  NA 0.10 10  crps 0.0935 0.091979
+                   few effects, right SEs  NA 0.25 10  crps 0.2882 0.003817
+                   few effects, right SEs  NA 0.10 20  crps 0.1208 0.041391
+                   few effects, right SEs  NA 0.25 20  crps 0.4052 0.000494
+                   few effects, right SEs  NA 0.10 40  crps 0.1825 0.009863
+                   few effects, right SEs  NA 0.25 40  crps 0.6250 0.000160
+                   few effects, right SEs  NA 0.10 10   log 0.1253 0.102953
+                   few effects, right SEs  NA 0.25 10   log 0.3398 0.010889
+                   few effects, right SEs  NA 0.10 20   log 0.1148 0.100174
+                   few effects, right SEs  NA 0.25 20   log 0.2461 0.023568
+                   few effects, right SEs  NA 0.10 40   log 0.0979 0.126660
+                   few effects, right SEs  NA 0.25 40   log 0.1519 0.042133
+   few effects, right SEs, shared sources  NA 0.10 20  crps 0.1055 0.036967
+   few effects, right SEs, shared sources  NA 0.25 20  crps 0.2254 0.002218
+   few effects, right SEs, shared sources  NA 0.10 20   log 0.1067 0.071228
+   few effects, right SEs, shared sources  NA 0.25 20   log 0.1674 0.023895
+                  Fisher z, large samples 0.5 0.10 20   log 0.0762 0.560367
+                  Fisher z, small samples 0.5 0.10 20   log 0.0780 0.770513
+                  Fisher z, small samples 0.5 0.25 20   log 0.0755 0.651656
+               normal effects, eighty SEs  NA 0.10 10   log 0.0930 0.473118
+               normal effects, eighty SEs  NA 0.25 10   log 0.0888 0.522523
+                 normal effects, half SEs  NA 0.00 10   log 0.0846 0.479905
+                 normal effects, half SEs  NA 0.10 10   log 0.0910 0.493407
+                 normal effects, half SEs  NA 0.25 10   log 0.0875 0.461714
+                normal effects, large SEs  NA 0.10 10   log 0.0775 0.496774
+                normal effects, large SEs  NA 0.25 10   log 0.0889 0.514061
+                normal effects, mixed SEs  NA 0.00 10   log 0.0821 0.496955
+                normal effects, mixed SEs  NA 0.10 10   log 0.0904 0.496681
+                normal effects, mixed SEs  NA 0.25 10   log 0.0925 0.490811
+                normal effects, mixed SEs  NA 0.00 20   log 0.0755 0.492715
+                normal effects, mixed SEs  NA 0.10 20   log 0.0795 0.499371
+                normal effects, right SEs  NA 0.10 10   log 0.0852 0.503521
+                normal effects, right SEs  NA 0.25 10   log 0.0942 0.488323
+                normal effects, right SEs  NA 0.25 20   log 0.0757 0.516513
+                     raw r, large samples 0.5 0.10 20  crps 0.0805 0.886957
+                     raw r, large samples 0.3 0.25 20  crps 0.0770 0.874026
+                     raw r, large samples 0.5 0.25 20  crps 0.1284 0.967290
+                     raw r, large samples 0.3 0.10 20   log 0.0973 0.879753
+                     raw r, large samples 0.5 0.10 20   log 0.1588 0.965995
+                     raw r, large samples 0.3 0.25 20   log 0.0985 0.838579
+                     raw r, large samples 0.5 0.25 20   log 0.1456 0.949176
+                     raw r, small samples 0.5 0.10 20  crps 0.1215 0.959671
+                     raw r, small samples 0.3 0.25 20  crps 0.0894 0.914989
+                     raw r, small samples 0.5 0.25 20  crps 0.1601 0.982511
+                     raw r, small samples 0.3 0.10 20   log 0.2201 0.986824
+                     raw r, small samples 0.5 0.10 20   log 0.4732 1.000000
+                     raw r, small samples 0.3 0.25 20   log 0.1606 0.959527
+                     raw r, small samples 0.5 0.25 20   log 0.3413 0.995605
+                 skew1 effects, right SEs  NA 0.25 10  crps 0.0927 0.080906
+                 skew1 effects, right SEs  NA 0.25 20  crps 0.1233 0.045418
+                 skew1 effects, right SEs  NA 0.10 40  crps 0.0782 0.112532
+                 skew1 effects, right SEs  NA 0.25 40  crps 0.1710 0.010526
+                 skew1 effects, right SEs  NA 0.10 10   log 0.0956 0.278243
+                 skew1 effects, right SEs  NA 0.25 10   log 0.1282 0.111544
+                 skew1 effects, right SEs  NA 0.10 20   log 0.0815 0.246626
+                 skew1 effects, right SEs  NA 0.25 20   log 0.1063 0.154280
+                 skew2 effects, right SEs  NA 0.10 10  crps 0.0814 0.110565
+                 skew2 effects, right SEs  NA 0.25 10  crps 0.1983 0.010086
+                 skew2 effects, right SEs  NA 0.10 20  crps 0.0975 0.069744
+                 skew2 effects, right SEs  NA 0.25 20  crps 0.2753 0.003996
+                 skew2 effects, right SEs  NA 0.10 40  crps 0.1340 0.024627
+                 skew2 effects, right SEs  NA 0.25 40  crps 0.4342 0.000000
+                 skew2 effects, right SEs  NA 0.10 10   log 0.1134 0.128748
+                 skew2 effects, right SEs  NA 0.25 10   log 0.2545 0.021218
+                 skew2 effects, right SEs  NA 0.10 20   log 0.0983 0.135300
+                 skew2 effects, right SEs  NA 0.25 20   log 0.1831 0.037684
+                 skew2 effects, right SEs  NA 0.10 40   log 0.0862 0.174014
+                 skew2 effects, right SEs  NA 0.25 40   log 0.1256 0.051752
+ skew2 effects, right SEs, shared sources  NA 0.10 20  crps 0.0858 0.096737
+ skew2 effects, right SEs, shared sources  NA 0.25 20  crps 0.1469 0.019741
+ skew2 effects, right SEs, shared sources  NA 0.10 20   log 0.0897 0.138239
+ skew2 effects, right SEs, shared sources  NA 0.25 20   log 0.1190 0.061345
+                    t3 effects, right SEs  NA 0.10 10   log 0.0758 0.497361
+                    t3 effects, right SEs  NA 0.25 10   log 0.0871 0.459242
+                    t5 effects, right SEs  NA 0.10 10   log 0.0862 0.488399
+                    t5 effects, right SEs  NA 0.25 10   log 0.0871 0.479908
+                   two effects, right SEs  NA 0.25 10  crps 0.1061 0.071631
+                   two effects, right SEs  NA 0.25 20  crps 0.1157 0.035436
+                   two effects, right SEs  NA 0.25 40  crps 0.1638 0.009768
+                   two effects, right SEs  NA 0.10 10   log 0.0968 0.273760
+                   two effects, right SEs  NA 0.25 10   log 0.1462 0.123803
+                   two effects, right SEs  NA 0.10 20   log 0.0829 0.317250
+                   two effects, right SEs  NA 0.25 20   log 0.0969 0.182663
+                  wild effects, right SEs  NA 0.10 40  crps 0.0939 0.920128
+                  wild effects, right SEs  NA 0.25 40  crps 0.0900 0.922222
+                  wild effects, right SEs  NA 0.10 10   log 0.0893 0.723404
+                  wild effects, right SEs  NA 0.25 10   log 0.0995 0.701508
+                  wild effects, right SEs  NA 0.10 20   log 0.1023 0.886608
+                  wild effects, right SEs  NA 0.25 20   log 0.1015 0.891626
+                  wild effects, right SEs  NA 0.10 40   log 0.1651 0.977589
+                  wild effects, right SEs  NA 0.25 40   log 0.1655 0.975831
+
+Rule 4. Is the CRPS the better guide when single results are extreme? Programs with the note of `skill_log_tails` 
+Errors of the indices. pair: the near theory comes before the right one. reference: mean of a right theory with a skill below 0 and a wrong one with a skill above 0 
+   setting  shapes  note   crps    log median       crps_ahead                     crps_word     median_ahead                   median_word
+      pair extreme 0.430 0.1055 0.1214  0.123  0.0158 (0.0008)                        better -0.0017 (0.0012)           no difference shown
+      pair      t3 0.445 0.0814 0.0903  0.106  0.0088 (0.0011)           no difference shown -0.0154 (0.0018) worse, as with normal effects
+      pair     few 0.491 0.1077 0.1321  0.108  0.0245 (0.0014)                        better  0.0239 (0.0020)                        better
+      pair    wild 0.353 0.1328 0.1455  0.166  0.0127 (0.0017)           no difference shown -0.0201 (0.0025) worse, as with normal effects
+      pair  normal 0.451 0.1227 0.1232  0.163  0.0006 (0.0011)                       control -0.0398 (0.0019)                       control
+ reference extreme 0.458 0.0611 0.0458  0.160 -0.0153 (0.0007) worse, as with normal effects -0.1143 (0.0009) worse, as with normal effects
+ reference      t3 0.464 0.0378 0.0204  0.113 -0.0174 (0.0009) worse, as with normal effects -0.0929 (0.0013) worse, as with normal effects
+ reference     few 0.463 0.0538 0.0748  0.126  0.0210 (0.0013)                        better -0.0512 (0.0018) worse, as with normal effects
+ reference    wild 0.446 0.0895 0.0378  0.238 -0.0517 (0.0013)                         worse -0.2001 (0.0017)                         worse
+ reference  normal 0.444 0.0529 0.0291  0.170 -0.0238 (0.0010)                       control -0.1413 (0.0015)                       control
+The two parts of `reference`: errors with the right and with the wrong theory 
+  index theory extreme       t3     few    wild  normal
+   crps  right 0.01552 0.007195 0.02826 0.00900 0.01061
+    log  right 0.07636 0.033943 0.13471 0.05169 0.04214
+ median  right 0.00172 0.000522 0.00264 0.00197 0.00207
+   crps  wrong 0.10673 0.068380 0.07933 0.16998 0.09513
+    log  wrong 0.01527 0.006867 0.01489 0.02385 0.01604
+ median  wrong 0.31846 0.226155 0.24930 0.47372 0.33863
+Simulated expected skill over all cells, smallest and largest. right: 0.004 to 0.026 (CRPS), 0.044 to 0.120 (log); wrong: -0.024 to -0.001 (CRPS), -0.304 to -0.092 (log) 
+Cells in which that of `wrong` is above 0: CRPS, none ; log, none 
+Size: typical error of the mean skill of a right theory, as a share of its expected skill without gross errors 
+  shapes  crps   log       crps_ahead crps_word
+ extreme 0.503 0.428 -0.0755 (0.0074)     worse
+      t3 0.469 0.364 -0.1056 (0.0216)     worse
+     few 0.431 0.524  0.0924 (0.0038)    better
+    wild 0.610 0.396 -0.2134 (0.0027)     worse
+  normal 0.329 0.341  0.0115 (0.0016)   control
+Share of programs in which one row decides the sign of the mean skill of a right theory: CRPS, log 
+  shapes flip_crps flip_log
+ extreme   0.01108   0.0297
+      t3   0.00708   0.0180
+     few   0.01888   0.0487
+    wild   0.00728   0.0225
+  normal   0.01143   0.0224
+
+Rule 5. Power: a right theory against one that is off by .4 predictive SDs. Share of programs with p < .05 for the right one 
+                 condition rho  tau  n  crps   log ranks signs
+ normal effects, right SEs  NA 0.10 10 0.329 0.381 0.335 0.199
+      raw r, small samples 0.3 0.10 20 0.574 0.584 0.563 0.407
+      raw r, small samples 0.5 0.10 20 0.570 0.574 0.560 0.407
+      raw r, small samples 0.3 0.25 20 0.559 0.584 0.542 0.376
+      raw r, small samples 0.5 0.25 20 0.553 0.583 0.540 0.372
+      raw r, large samples 0.3 0.10 20 0.558 0.592 0.558 0.395
+      raw r, large samples 0.5 0.10 20 0.551 0.582 0.551 0.382
+      raw r, large samples 0.3 0.25 20 0.562 0.601 0.557 0.377
+      raw r, large samples 0.5 0.25 20 0.547 0.584 0.545 0.366
+   Fisher z, small samples 0.3 0.10 20 0.591 0.628 0.596 0.420
+   Fisher z, small samples 0.5 0.10 20 0.592 0.634 0.596 0.427
+   Fisher z, small samples 0.3 0.25 20 0.551 0.585 0.554 0.390
+   Fisher z, small samples 0.5 0.25 20 0.561 0.598 0.567 0.397
+   Fisher z, large samples 0.3 0.10 20 0.558 0.599 0.563 0.398
+   Fisher z, large samples 0.5 0.10 20 0.554 0.588 0.558 0.388
+   Fisher z, large samples 0.3 0.25 20 0.548 0.580 0.549 0.384
+   Fisher z, large samples 0.5 0.25 20 0.552 0.585 0.555 0.387
+CRPS more than .05 above the log score: 3 of 18 cells with extreme results, 0 of 30 others. More than .05 below: 0 and 3 
+Rank tests more than .05 ahead of both in at least half of the cells with extreme results, at or below 0.075 for equal errors: none 
+
+Rule 6. Checks on a RIGHT theory. Share of programs with a finding 
+6a. Findings about the commitment (part B, all programs). any: at least one of the five. * blames: more than .05 above chance, by two Monte Carlo SEs. ? not settled. Rates missing outside `shared`: 0 
+               condition rho  tau  n founder_deviation pit_commitment tails_commitment coverage_narrow coverage_wide    any
+   t5 effects, right SEs  NA 0.10 10            0.151          0.051            0.024           0.045         0.021  0.232 
+    raw r, small samples 0.3 0.10 20            0.114*         0.072            0.046           0.022         0.045  0.231*
+    raw r, small samples 0.5 0.10 20            0.176*         0.135*           0.104*          0.046         0.043  0.338*
+    raw r, small samples 0.3 0.25 20            0.002          0.088            0.016           0.041         0.069  0.189?
+    raw r, small samples 0.5 0.25 20            0.003          0.226*           0.111*          0.144*        0.033  0.383*
+    raw r, large samples 0.3 0.10 20            0.004          0.059            0.028           0.022         0.025  0.118 
+    raw r, large samples 0.5 0.10 20            0.005          0.083            0.038           0.029         0.023  0.152 
+    raw r, large samples 0.3 0.25 20            0.000          0.080            0.020           0.039         0.061  0.178 
+    raw r, large samples 0.5 0.25 20            0.000          0.226*           0.201*          0.123*        0.029  0.446*
+ Fisher z, small samples 0.3 0.10 20            0.095?         0.050            0.025           0.014         0.026  0.180 
+ Fisher z, small samples 0.5 0.10 20            0.103*         0.061            0.028           0.013         0.025  0.195?
+ Fisher z, small samples 0.3 0.25 20            0.001          0.053            0.039           0.023         0.020  0.117 
+ Fisher z, small samples 0.5 0.25 20            0.001          0.051            0.038           0.022         0.020  0.116 
+ Fisher z, large samples 0.3 0.10 20            0.004          0.050            0.035           0.019         0.018  0.110 
+ Fisher z, large samples 0.5 0.10 20            0.005          0.055            0.035           0.017         0.018  0.114 
+ Fisher z, large samples 0.3 0.25 20            0.000          0.052            0.040           0.023         0.022  0.120 
+ Fisher z, large samples 0.5 0.25 20            0.000          0.055            0.040           0.024         0.022  0.122 
+Chance: normal effects and right SEs 
+ shared  tau  n founder_deviation pit_commitment tails_commitment coverage_narrow coverage_wide   any
+  FALSE 0.10 10             0.148          0.064            0.022           0.052         0.007 0.226
+  FALSE 0.25 10             0.012          0.075            0.044           0.082         0.005 0.160
+  FALSE 0.10 20             0.040          0.052            0.033           0.018         0.023 0.143
+  FALSE 0.25 20             0.000          0.061            0.051           0.032         0.029 0.148
+  FALSE 0.10 40             0.002          0.046            0.013           0.017         0.025 0.097
+  FALSE 0.25 40             0.000          0.050            0.025           0.033         0.037 0.132
+  FALSE 0.00 10             0.148          0.037            0.002           0.015         0.065 0.232
+  FALSE 0.00 20             0.151          0.042            0.006           0.006         0.127 0.288
+  FALSE 0.00 40             0.137          0.045            0.004           0.008         0.118 0.272
+   TRUE 0.10 20             0.036             NA            0.080           0.023         0.024    NA
+   TRUE 0.25 20             0.000             NA            0.173           0.036         0.032    NA
+6b. `coverage_wide`: share of programs with a WARNING on a right theory 
+                                condition rho  tau  n  value   mc_se  word
+                   few effects, right SEs  NA 0.25 40 0.6122 0.00609 fails
+                    t3 effects, right SEs  NA 0.25 40 0.4651 0.00773 fails
+                normal effects, large SEs  NA 0.00 40 0.3673 0.00566 fails
+                  wild effects, right SEs  NA 0.25 40 0.3346 0.00781 fails
+                 skew2 effects, right SEs  NA 0.25 40 0.2876 0.00568 fails
+                  wild effects, right SEs  NA 0.10 40 0.2378 0.00449 fails
+                    t3 effects, right SEs  NA 0.25 20 0.1624 0.00710 fails
+                    t3 effects, mixed SEs  NA 0.25 20 0.1616 0.00370 fails
+                    t3 effects, right SEs  NA 0.10 40 0.1592 0.00873 fails
+                   few effects, mixed SEs  NA 0.25 20 0.1515 0.00479 fails
+                     t3 effects, half SEs  NA 0.25 20 0.1464 0.00489 fails
+                    t5 effects, right SEs  NA 0.25 40 0.1455 0.00484 fails
+                 skew2 effects, right SEs  NA 0.25 20 0.1026 0.00396 fails
+                  wild effects, right SEs  NA 0.25 20 0.1008 0.00607 fails
+                   few effects, right SEs  NA 0.25 20 0.0999 0.00306 fails
+    t3 effects, right SEs, shared sources  NA 0.25 20 0.0993 0.00302 fails
+                    few effects, half SEs  NA 0.25 20 0.0922 0.00373 fails
+   few effects, right SEs, shared sources  NA 0.25 20 0.0891 0.00328 fails
+                normal effects, large SEs  NA 0.00 20 0.0861 0.00377 fails
+ skew2 effects, right SEs, shared sources  NA 0.25 20 0.0654 0.00299 holds
+By condition: 
+     fails: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources; normal effects, large SEs; skew2 effects, right SEs; t3 effects, half SEs; t3 effects, mixed SEs; t3 effects, right SEs; t3 effects, right SEs, shared sources; t5 effects, right SEs; wild effects, right SEs 
+     not settled: none 
+     holds: Fisher z, large samples; Fisher z, small samples; normal effects, eighty SEs; normal effects, half SEs; normal effects, mixed SEs; normal effects, right SEs; normal effects, right SEs, shared sources; raw r, large samples; raw r, small samples; skew1 effects, right SEs; skew2 effects, right SEs, shared sources; two effects, right SEs 
+Other checks about the commitment that gave a warning in part C (none is expected): none 
+Findings about the shared model, and the Shapiro-Wilk test of all residuals (part C). Marks as above 
+                  condition  tau  n programs outliers pit_reference ref_coverage_narrow ref_coverage_wide tails_reference trend shapiro
+      t5 effects, right SEs 0.10 20      100    0.17?         0.04                0.00              0.01            0.06  0.28?   0.08?
+      t3 effects, right SEs 0.10 20      100    0.16?         0.05?               0.00              0.07?           0.07? 0.27?   0.17?
+   skew2 effects, right SEs 0.10 20      100    0.20*         0.03                0.01              0.04?           0.18? 0.28?   0.47*
+     two effects, right SEs 0.10 20      100    0.07?         0.09?               0.02              0.00            0.07? 0.32?   0.28*
+     few effects, right SEs 0.10 20      100    0.27*         0.07?               0.00              0.01            0.35* 0.25?   0.65*
+    wild effects, right SEs 0.10 20      100    0.51*         0.07?               0.00              0.09?           0.27* 0.26?   0.65*
+      t5 effects, right SEs 0.25 20      100    0.33*         0.11?               0.02              0.10?           0.19? 0.23?   0.31*
+      t3 effects, right SEs 0.25 20      100    0.59*         0.09?               0.03              0.21*           0.24* 0.24?   0.49*
+   skew2 effects, right SEs 0.25 20      100    0.65*         0.40*               0.03              0.16*           0.55* 0.19?   0.99*
+     two effects, right SEs 0.25 20      100    0.03          0.17*               0.06?             0.03?           0.24* 0.34?   0.92*
+     few effects, right SEs 0.25 20      100    0.92*         0.57*               0.03              0.35*           0.85* 0.31?   1.00*
+    wild effects, right SEs 0.25 20      100    0.58*         0.07?               0.03              0.17*           0.23? 0.16?   0.61*
+   normal effects, half SEs 0.00 20      100    0.10?         0.05?               0.07?             0.01            0.39* 0.31?   0.07?
+ normal effects, eighty SEs 0.00 20      100    0.05?         0.05?               0.00              0.01            0.07? 0.29?   0.06?
+  normal effects, large SEs 0.00 20      100    0.00          0.30*               0.00              0.31*           0.00  0.26?   0.03 
+  normal effects, mixed SEs 0.00 20      100    0.32*         0.04?               0.04?             0.02            0.09? 0.29?   0.05?
+   normal effects, half SEs 0.10 20      100    0.06?         0.06?               0.08?             0.02            0.27* 0.20    0.07?
+ normal effects, eighty SEs 0.10 20      100    0.07?         0.03                0.07?             0.00            0.07? 0.24?   0.04 
+  normal effects, large SEs 0.10 20      100    0.06?         0.05?               0.02              0.04?           0.03  0.28?   0.06?
+  normal effects, mixed SEs 0.10 20      100    0.12?         0.05?               0.05?             0.02            0.07? 0.23    0.05 
+   normal effects, half SEs 0.25 20      100    0.05          0.06?               0.04              0.00            0.14? 0.20?   0.05?
+ normal effects, eighty SEs 0.25 20      100    0.05          0.03                0.02              0.01            0.10? 0.22?   0.05?
+  normal effects, large SEs 0.25 20      100    0.05          0.03                0.03              0.01            0.07  0.32?   0.05?
+  normal effects, mixed SEs 0.25 20      100    0.08?         0.05?               0.07?             0.01            0.15? 0.24?   0.06?
+      t3 effects, right SEs 0.25 40      100    0.79*         0.29*               0.03?             0.56*           0.65* 0.23?   0.94*
+   skew2 effects, right SEs 0.25 40      100    0.85*         0.87*               0.05?             0.38*           0.85* 0.25?   1.00*
+     few effects, right SEs 0.25 40      100    0.97*         0.99*               0.07?             0.82*           0.98* 0.29?   1.00*
+       raw r, small samples 0.10 20      100    0.09?         0.08?               0.01              0.01            0.06  0.23    0.08?
+    Fisher z, small samples 0.10 20      200    0.02          0.02                0.02              0.00            0.06  0.24    0.06 
+Chance: normal effects and right SEs 
+  tau  n found.outliers found.pit_reference found.ref_coverage_narrow found.ref_coverage_wide found.tails_reference found.trend shapiro
+ 0.10 20          0.060               0.040                     0.010                   0.005                 0.070       0.295   0.055
+ 0.25 20          0.080               0.035                     0.045                   0.005                 0.090       0.200   0.050
+ 0.00 20          0.000               0.030                     0.005                   0.085                 0.015       0.260   0.035
+ 0.25 40          0.015               0.025                     0.015                   0.015                 0.040       0.240   0.025
+6c. `pit_interpretation` says of a right theory that the result `points to a finding about the commitments` (part B). The ten largest rates 
+                condition rho  tau  n value   mc_se chance   word
+   few effects, mixed SEs  NA 0.25 20 0.445 0.01480 0.0306 blames
+    few effects, half SEs  NA 0.25 20 0.439 0.01610 0.0306 blames
+   few effects, right SEs  NA 0.25 20 0.429 0.01648 0.0306 blames
+   two effects, right SEs  NA 0.25 40 0.363 0.01089 0.0251 blames
+   few effects, right SEs  NA 0.25 10 0.325 0.01360 0.0414 blames
+ skew2 effects, right SEs  NA 0.25 20 0.314 0.01504 0.0306 blames
+   two effects, right SEs  NA 0.25 20 0.268 0.00980 0.0306 blames
+   few effects, right SEs  NA 0.10 40 0.199 0.00754 0.0230 blames
+ skew1 effects, right SEs  NA 0.25 40 0.191 0.00811 0.0251 blames
+ skew2 effects, right SEs  NA 0.25 10 0.197 0.01113 0.0414 blames
+The message misleads in 24 of 102 cells, not settled in 1 ; largest excess over chance that is still possible: 0.444 
+6d. Share of the shape cells with 20 studies in which a check of the shared model or the Shapiro-Wilk test has a finding in at least .80 of programs, by two Monte Carlo SEs 
+                      rule  share
+            found.outliers 0.0833
+       found.pit_reference 0.0000
+ found.ref_coverage_narrow 0.0000
+   found.ref_coverage_wide 0.0000
+     found.tails_reference 0.0000
+               found.trend 0.0000
+                   shapiro 0.2500
+
+Rule 7. Raw correlations against Fisher z, the same samples 
+  size rho  tau scale coverage    z2   miss  equal   side  skill    lost      result
+ large 0.3 0.10     r    0.955 0.991 0.0604 0.0747 0.0973 0.0738 0.00192       fails
+ large 0.3 0.10     z    0.952 1.007 0.0607 0.0703 0.0696 0.0757 0.00000 not settled
+ large 0.3 0.25     r    0.965 0.936 0.0702 0.0796 0.0985 0.0733 0.00115       fails
+ large 0.3 0.25     z    0.951 1.014 0.0610 0.0703 0.0728 0.0744 0.00000 not settled
+ large 0.5 0.10     r    0.952 1.013 0.0683 0.0811 0.1588 0.0731 0.00369       fails
+ large 0.5 0.10     z    0.952 1.007 0.0662 0.0730 0.0762 0.0768 0.00000 not settled
+ large 0.5 0.25     r    0.947 1.105 0.0800 0.0838 0.1456 0.0728 0.00437       fails
+ large 0.5 0.25     z    0.951 1.014 0.0672 0.0639 0.0734 0.0772 0.00000 not settled
+ small 0.3 0.10     r    0.952 0.984 0.0591 0.0768 0.2201 0.0707 0.00841       fails
+ small 0.3 0.10     z    0.954 0.989 0.0590 0.0691 0.0681 0.0791 0.00000       holds
+ small 0.3 0.25     r    0.965 0.928 0.0673 0.0924 0.1606 0.0705 0.00624       fails
+ small 0.3 0.25     z    0.951 1.012 0.0620 0.0772 0.0749 0.0767 0.00000 not settled
+ small 0.5 0.10     r    0.949 1.015 0.0697 0.0832 0.4732 0.0581 0.02065       fails
+ small 0.5 0.10     z    0.954 0.989 0.0586 0.0676 0.0780 0.0787 0.00000 not settled
+ small 0.5 0.25     r    0.947 1.087 0.0907 0.1130 0.3413 0.0598 0.01589       fails
+ small 0.5 0.25     z    0.952 1.011 0.0638 0.0723 0.0755 0.0757 0.00000 not settled
+
+Rule 7b. References for correlations: mean error of the forecast mean (in r), and log score per result on the scale of r minus that of Fisher z 
+  size rho  tau          z_error    random_error random_log       size_error size_log     uwls3_error uwls3_log
+ large 0.3 0.10  0.0006 (0.0007) 0.0039 (0.0007)    -0.0074  0.0002 (0.0007)  -0.0103 0.0046 (0.0007)   -0.0108
+ large 0.3 0.25 -0.0033 (0.0016) 0.0010 (0.0016)    -0.0273 -0.0018 (0.0016)  -0.0314 0.0231 (0.0017)   -0.0413
+ large 0.5 0.10 -0.0005 (0.0007) 0.0041 (0.0007)    -0.0061 -0.0011 (0.0007)  -0.0116 0.0050 (0.0007)   -0.0101
+ large 0.5 0.25 -0.0019 (0.0016) 0.0053 (0.0016)    -0.0430  0.0002 (0.0016)  -0.0488 0.0355 (0.0017)   -0.0630
+ small 0.3 0.10  0.0025 (0.0012) 0.0136 (0.0011)    -0.0245 -0.0009 (0.0012)  -0.0276 0.0043 (0.0012)   -0.0262
+ small 0.3 0.25 -0.0007 (0.0020) 0.0093 (0.0020)    -0.0415 -0.0023 (0.0020)  -0.0453 0.0236 (0.0022)   -0.0517
+ small 0.5 0.10  0.0028 (0.0010) 0.0184 (0.0010)    -0.0126 -0.0019 (0.0010)  -0.0261 0.0052 (0.0010)   -0.0213
+ small 0.5 0.25 -0.0015 (0.0015) 0.0166 (0.0015)    -0.0425 -0.0032 (0.0015)  -0.0540 0.0317 (0.0016)   -0.0543
+
+Rule 8. Other forecasts of a new study from k earlier ones. Gains over the normal forecast (log score, and CRPS as a share of the normal CRPS), and 95% coverage 
+  shape  tau  k normal95 t with k - 2 df log t with k - 2 df crps t with k - 2 df 95 robust t log robust t crps robust t 95
+ normal 0.10  9    0.922            0.012572            -1.53e-03              0.960     -0.01531     -6.56e-03       0.912
+     t5 0.10  9    0.927            0.043856            -2.69e-03              0.955      0.00583      6.73e-04       0.921
+     t3 0.10  9    0.927            0.074532            -3.52e-03              0.956      0.01315      1.36e-02       0.919
+  skew1 0.10  9    0.923            0.020328            -1.59e-03              0.960     -0.00729     -1.24e-03       0.915
+  skew2 0.10  9    0.927            0.074358            -4.53e-03              0.960      0.01344      3.23e-03       0.922
+    two 0.10  9    0.921            0.011650            -1.35e-03              0.965     -0.01527     -2.41e-03       0.915
+    few 0.10  9    0.917            0.069052            -1.74e-03              0.948      0.00159      2.05e-03       0.911
+   wild 0.10  9    0.912            0.126951            -2.59e-03              0.946      0.03225      2.15e-02       0.908
+ normal 0.10 19    0.933            0.010167            -2.35e-04              0.950     -0.00282     -1.42e-03       0.932
+     t5 0.10 19    0.922            0.034758            -3.87e-05              0.939     -0.00130     -1.34e-03       0.921
+     t3 0.10 19    0.930            0.054287            -7.45e-04              0.946      0.01743      9.21e-03       0.929
+  skew1 0.10 19    0.932            0.022068            -2.41e-04              0.950      0.00118      7.17e-05       0.929
+  skew2 0.10 19    0.927            0.036583            -3.64e-04              0.940      0.00830      4.36e-03       0.925
+    two 0.10 19    0.938            0.002901             5.30e-05              0.954     -0.00575     -1.25e-03       0.936
+    few 0.10 19    0.930            0.026677            -1.23e-03              0.941      0.01247      1.68e-03       0.932
+   wild 0.10 19    0.926            0.100483            -1.06e-03              0.938      0.06517      1.55e-02       0.923
+ normal 0.10 39    0.943            0.002672            -1.30e-05              0.950     -0.00269     -6.94e-04       0.942
+     t5 0.10 39    0.950            0.011485            -2.53e-04              0.956      0.00820      9.14e-04       0.948
+     t3 0.10 39    0.935            0.024399            -2.99e-04              0.943      0.02961      6.76e-03       0.938
+  skew1 0.10 39    0.941            0.003782             1.47e-05              0.950     -0.00302     -1.71e-04       0.942
+  skew2 0.10 39    0.948            0.011301            -5.84e-04              0.955      0.01818      4.17e-03       0.950
+    two 0.10 39    0.938            0.002209             3.75e-04              0.950     -0.00634     -1.87e-03       0.938
+    few 0.10 39    0.938            0.011661            -4.35e-04              0.944      0.00783     -8.20e-04       0.936
+   wild 0.10 39    0.944            0.049719            -7.04e-04              0.948      0.06665      1.46e-02       0.945
+ normal 0.25  9    0.902            0.056625            -5.57e-04              0.947     -0.02481     -5.76e-03       0.896
+     t5 0.25  9    0.903            0.109221            -1.80e-03              0.940     -0.00682      5.55e-04       0.892
+     t3 0.25  9    0.907            0.328533            -4.89e-03              0.943      0.15409      2.13e-02       0.899
+  skew1 0.25  9    0.906            0.097336            -1.93e-03              0.949      0.02636     -5.56e-04       0.896
+  skew2 0.25  9    0.908            0.156028            -4.38e-03              0.937      0.01685      6.33e-03       0.897
+    two 0.25  9    0.922            0.046979            -3.46e-04              0.957     -0.02299     -1.53e-02       0.908
+    few 0.25  9    0.896            0.319827            -3.50e-03              0.925      0.07870      1.67e-02       0.883
+   wild 0.25  9    0.911            0.181960            -3.55e-03              0.945      0.03702      2.17e-02       0.899
+ normal 0.25 19    0.932            0.009331             9.16e-05              0.946     -0.00720     -2.88e-03       0.930
+     t5 0.25 19    0.930            0.033129            -9.60e-04              0.945      0.01444      6.92e-03       0.931
+     t3 0.25 19    0.915            0.197945            -1.45e-03              0.930      0.18387      2.87e-02       0.919
+  skew1 0.25 19    0.930            0.021789            -1.87e-04              0.942     -0.00713     -1.78e-03       0.927
+  skew2 0.25 19    0.933            0.080373            -1.68e-03              0.945      0.09526      1.33e-02       0.926
+    two 0.25 19    0.938            0.008980             4.43e-04              0.957     -0.00541     -5.80e-03       0.935
+    few 0.25 19    0.912            0.114749            -1.85e-03              0.923      0.14304      2.54e-02       0.909
+   wild 0.25 19    0.925            0.098108            -1.12e-03              0.935      0.06440      1.09e-02       0.924
+ normal 0.25 39    0.940            0.000715            -1.51e-04              0.950     -0.00308     -1.26e-03       0.941
+     t5 0.25 39    0.939            0.017623            -5.09e-04              0.941      0.03233      7.30e-03       0.940
+     t3 0.25 39    0.945            0.083568            -1.26e-03              0.950      0.16565      2.83e-02       0.945
+  skew1 0.25 39    0.946            0.008596            -3.03e-04              0.951      0.00751      3.49e-03       0.946
+  skew2 0.25 39    0.942            0.034565            -8.41e-04              0.947      0.06648      1.89e-02       0.937
+    two 0.25 39    0.961           -0.003040            -1.44e-05              0.967     -0.00987     -5.27e-03       0.960
+    few 0.25 39    0.917            0.036901            -8.73e-04              0.920      0.17060      3.31e-02       0.916
+   wild 0.25 39    0.952            0.041139            -9.72e-04              0.954      0.06559      1.19e-02       0.951
+Gains more than .02 (log score) in at least half of the cells with extreme results, and does not lose more than that with normal effects: t with k - 2 df; robust t 
+
+Rule 9. qtp_progress(): tests of a stable effect at .05. fails 6, as normal effects 0, not settled 32, holds 81 of 119 
+* fails, = above the limit but not above normal effects with right SEs, ? not settled 
+  shape    se  tau  n programs change pair_crps pair_log reference_crps reference_log relation_crps relation_log
+ normal right 0.25 18     1200 0.047     0.046    0.042          0.036         0.030         0.038        0.037 
+     t3 right 0.25 18     1200 0.077?    0.072?   0.062          0.040         0.034         0.062?       0.059 
+  skew2 right 0.25 18     1200 0.066?    0.093*   0.074?         0.062         0.048         0.086?       0.068?
+    two right 0.25 18     1200 0.043     0.067?   0.053          0.052         0.040         0.068?       0.051 
+    few right 0.25 18     1200 0.077?    0.107*   0.085?         0.072?        0.059         0.108*       0.085?
+   wild right 0.25 18     1200 0.070?    0.075?   0.067?         0.047         0.043         0.069?       0.066?
+ normal right 0.25 36     1200 0.048     0.050    0.045          0.047         0.038         0.058        0.049 
+     t3 right 0.25 36     1200 0.073?    0.078?   0.073?         0.058         0.054         0.087?       0.081?
+  skew2 right 0.25 36     1200 0.065?    0.087?   0.066?         0.070?        0.051         0.099*       0.070?
+    few right 0.25 36     1200 0.067?    0.102*   0.062          0.076?        0.046         0.101*       0.062?
+ normal right 0.10 18     1200 0.051     0.060    0.050          0.050         0.039         0.058        0.049 
+ normal  half 0.10 18     1200 0.049     0.053    0.048          0.040         0.030         0.048        0.042 
+ normal  half 0.25 18     1200 0.043     0.053    0.051          0.046         0.037         0.055        0.046 
+ normal large 0.10 18     1200 0.036     0.049    0.043          0.036         0.031         0.046        0.041 
+ normal large 0.25 18     1200 0.048     0.053    0.045          0.037         0.030         0.033        0.035 
+ normal mixed 0.10 18     1200 0.055     0.063?   0.056          0.048         0.042         0.060        0.057 
+ normal mixed 0.25 18     1200 0.046     0.051    0.045          0.042         0.034         0.052        0.047 
+Largest Monte Carlo SE: 0.009 . Largest rate that is still possible (rate plus two SEs) by condition 
+                 condition   most
+    few effects, right SEs 0.1263
+  normal effects, half SEs 0.0682
+ normal effects, large SEs 0.0640
+ normal effects, mixed SEs 0.0751
+ normal effects, right SEs 0.0713
+  skew2 effects, right SEs 0.1164
+     t3 effects, right SEs 0.1029
+    two effects, right SEs 0.0829
+   wild effects, right SEs 0.0880
+
+RECORD: 
+1  95% coverage in the band .925 to .975: 
+     outside: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources; normal effects, half SEs; normal effects, large SEs 
+     not settled: none 
+     passes: normal effects, eighty SEs; normal effects, mixed SEs; normal effects, right SEs; normal effects, right SEs, shared sources; skew1 effects, right SEs; skew2 effects, right SEs; skew2 effects, right SEs, shared sources; t3 effects, half SEs; t3 effects, mixed SEs; t3 effects, right SEs; t3 effects, right SEs, shared sources; t5 effects, right SEs; two effects, right SEs; wild effects, right SEs 
+2  interval of the mean CRPS skill: 
+     fails: few effects, right SEs 
+     as normal effects: none 
+     not settled: few effects, right SEs, shared sources; skew2 effects, right SEs, shared sources; t3 effects, right SEs, shared sources 
+     holds: few effects, half SEs; few effects, mixed SEs; normal effects, eighty SEs; normal effects, half SEs; normal effects, large SEs; normal effects, mixed SEs; normal effects, right SEs; normal effects, right SEs, shared sources; skew1 effects, right SEs; skew2 effects, right SEs; t3 effects, half SEs; t3 effects, mixed SEs; t3 effects, right SEs; t5 effects, right SEs; two effects, right SEs; wild effects, right SEs 
+2  interval of the mean log skill: 
+     fails: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources; skew1 effects, right SEs; skew2 effects, right SEs; skew2 effects, right SEs, shared sources; t3 effects, half SEs; t3 effects, mixed SEs; t3 effects, right SEs; two effects, right SEs; wild effects, right SEs 
+     as normal effects: t5 effects, right SEs 
+     not settled: normal effects, eighty SEs; normal effects, half SEs; normal effects, large SEs; normal effects, mixed SEs; normal effects, right SEs; normal effects, right SEs, shared sources; t3 effects, right SEs, shared sources 
+     holds: none 
+2  too wide for a right theory (miss rate below .025): CRPS 101 of 103 cells, log 101 of 103 cells 
+3a paired CRPS test, equal errors in turn: 
+     fails: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources 
+     as normal effects: none 
+     not settled: skew2 effects, right SEs; skew2 effects, right SEs, shared sources 
+     holds: normal effects, eighty SEs; normal effects, half SEs; normal effects, large SEs; normal effects, mixed SEs; normal effects, right SEs; normal effects, right SEs, shared sources; skew1 effects, right SEs; t3 effects, half SEs; t3 effects, mixed SEs; t3 effects, right SEs; t3 effects, right SEs, shared sources; t5 effects, right SEs; two effects, right SEs; wild effects, right SEs 
+3a paired log test, equal errors in turn: 
+     fails: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources; normal effects, eighty SEs; normal effects, half SEs; normal effects, mixed SEs; skew1 effects, right SEs; skew2 effects, right SEs; skew2 effects, right SEs, shared sources; two effects, right SEs 
+     as normal effects: normal effects, large SEs; normal effects, right SEs; t3 effects, right SEs; t5 effects, right SEs; wild effects, right SEs 
+     not settled: normal effects, right SEs, shared sources; t3 effects, mixed SEs 
+     holds: t3 effects, half SEs; t3 effects, right SEs, shared sources 
+3b one theory too low and one too high. `fails`: the test takes a side 
+   paired CRPS test: 
+     fails: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources; skew1 effects, right SEs; skew2 effects, right SEs; skew2 effects, right SEs, shared sources; two effects, right SEs; wild effects, right SEs 
+     as normal effects: none 
+     not settled: none 
+     holds: normal effects, eighty SEs; normal effects, half SEs; normal effects, large SEs; normal effects, mixed SEs; normal effects, right SEs; normal effects, right SEs, shared sources; t3 effects, half SEs; t3 effects, mixed SEs; t3 effects, right SEs; t3 effects, right SEs, shared sources; t5 effects, right SEs 
+   paired log test: 
+     fails: few effects, half SEs; few effects, mixed SEs; few effects, right SEs; few effects, right SEs, shared sources; normal effects, half SEs; normal effects, mixed SEs; skew1 effects, right SEs; skew2 effects, right SEs; skew2 effects, right SEs, shared sources; two effects, right SEs; wild effects, right SEs 
+     as normal effects: normal effects, eighty SEs; normal effects, large SEs; normal effects, right SEs; t3 effects, right SEs; t5 effects, right SEs 
+     not settled: t3 effects, mixed SEs 
+     holds: normal effects, right SEs, shared sources; t3 effects, half SEs; t3 effects, right SEs, shared sources 
+4  in every branch: the words `which is robust` go for skill against the reference (statement 6) 
+4a two commitments, CRPS against log after a note: better . Text: limited to `few`: the CRPS 
+4b against the reference, CRPS against log after a note: sign worse, as with normal effects ; size worse 
+4c median against mean log skill after a note: two commitments, no difference shown ; against the reference, worse, as with normal effects . Text: a description, no advice 
+5  CRPS test more powerful with extreme results: no ; less powerful with normal effects: no ; a rank test beats both: no 
+6a blames a right theory: coverage_wide; founder_deviation; pit_commitment; tails_commitment; coverage_narrow ; not settled: none 
+6b `coverage_wide` warns about a right theory that it blames in more than 0.075 of programs: yes ; below the limit in all cells: no ; largest rate 0.612 , largest rate that is still possible 0.624 
+6c the message about the commitments misleads: yes ; shown not to in all cells: no 
+6d finds the shape: none 
+7  raw r, samples of 20 to 100: fails ; of 100 to 400: fails . Fisher z: not settled and not settled 
+7b references on raw r that are as good as Fisher z in all cells with small samples: none . By the mean error alone: weights by sample size ; by the log score alone: none 
+8  better forecast with extreme results: t with k - 2 df; robust t 
+9  qtp_progress() tests of a stable effect: 
+     fails: few effects, right SEs; skew2 effects, right SEs 
+     as normal effects: none 
+     not settled: normal effects, mixed SEs; t3 effects, right SEs; two effects, right SEs; wild effects, right SEs 
+     holds: normal effects, half SEs; normal effects, large SEs; normal effects, right SEs 
