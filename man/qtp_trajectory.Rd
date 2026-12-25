@@ -46,10 +46,14 @@ programs with constant accuracy the CRPS skill per period fell in most
 that the commitments got better or worse; look at the CRPS and the signed
 errors, too. The log-score skill
 (\code{"skill_log"}) is the running sum of log predictive-density
-differences. It rewards honest uncertainty more sharply, but one
-observation far outside a narrow forecast can dominate it, and it is not
-a Bayes factor, because rows published in the same year are scored
-separately rather than jointly. The evidence-against-zero series are
+differences. It rewards honest uncertainty more sharply. One observation
+far outside a narrow forecast can dominate the score of its row and the
+comparison of two commitments. It changes the skill against the reference
+little unless it is the founding study, because the reference misses it
+too. The CRPS skill is not safe from it either: the observation stays in
+every later reference and makes it worse (\code{studies/sim17-distributions}).
+The log-score skill is not a Bayes factor, because rows published in the
+same year are scored separately rather than jointly. The evidence-against-zero series are
 legacy indices. \code{"hq_signed"} and \code{"hq_positive"} give Witte's (2025)
 cumulative TQ as qtpR reads it (see \code{\link[=qtp_hq]{qtp_hq()}}), with and without
 his subtraction for refuted hypotheses.

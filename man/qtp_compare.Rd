@@ -158,6 +158,17 @@ cells give \code{NA} for \code{log_score_gain} and \code{crps_gain}, and
 \link[=summary.qtp_comparison]{summary()} then leaves those observations out.
 }
 
+\section{Effects that are not normal}{
+
+When two commitments err as often upwards as downwards, a test of the mean
+CRPS gain keeps its error rate with more kinds of effects than one of the
+mean log score gain. With skewed effects the CRPS favors commitments between
+the mean and the median, so a small difference between two commitments on
+opposite sides of the mean is no evidence that one is closer to the mean.
+The test of the log score takes a side there too. See \code{\link[=qtp_versions]{qtp_versions()}} for
+the reasons and the numbers.
+}
+
 \examples{
 # tau = .05 is assumed here for illustration; with real data, estimate it
 # with qtp_tau() or take it from other evidence.

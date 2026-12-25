@@ -482,7 +482,29 @@ stacking_hint <- function(d, mapped = character()) {
 #' well these commitments forecast, not how well commitments of their kind
 #' do. In a calculation with the layout of the bundled TPB sheet, a known tau
 #' and honest commitments, it missed the first in 4% of programs and the
-#' second in 50% (`studies/skill-interval` in the package's repository).
+#' second in 50% (`studies/skill-interval` in the package's repository). In a
+#' simulation with an estimated tau, 5 to 35 relations and commitments whose
+#' errors were normal, it missed the second in 5% to 80% of programs. The mean
+#' over rows has no interval for commitments of their kind: none of the five
+#' that were tested holds (`studies/sim16-new-commitments`).
+#'
+#' If effects are skewed or have extreme values, use the interval of the CRPS
+#' skill and not that of the log skill. In a simulation with 10 to 40 rows per
+#' relation the interval of the log skill missed in up to 23% of programs, and
+#' that of the CRPS skill in up to 9%, and in 8% or less except when a tenth of the
+#' studies came from a second population. For a commitment close to
+#' the truth both intervals are too wide, so they hide a part of its advantage
+#' (`studies/sim17-distributions`).
+#'
+#' The interval speaks about the published record. It does not say what the
+#' skill would be if all studies that were done had been published. Read that way it missed in up to 100% of simulated programs.
+#' With very strong selection (one in 20 nonsignificant results published) it
+#' missed in up to 15% for the published record as well. Selection moves the
+#' skill in two directions. When half or more of the nonsignificant results are
+#' published, a right commitment can look better than on the complete record,
+#' if there are few later studies and the true effect is near 0. When one in
+#' five or fewer is published and there are 10 or more later studies, it nearly
+#' always looks worse (`studies/sim15-selection`).
 #'
 #' Each row is scored as a separate forecast. `ref_delta_se` treats the
 #' earlier rows as independent. The clustered standard errors allow for
@@ -509,7 +531,19 @@ stacking_hint <- function(d, mapped = character()) {
 #'   far too few (77% in the worst condition).
 #'
 #' The simulated estimates were normal, with an average tau of at most .15
-#' and no selective publication. Real data can be less kind.
+#' and no selective publication. A later simulation with 10 to 40 rows per
+#' relation tried other effects and wrong SEs (`studies/sim17-distributions`).
+#' The 95% intervals of a right commitment contained
+#' * 93% to 96% of the estimates with heavy tails, skewed effects, two
+#'   populations of studies (30% and 70%), gross errors in 2% of the rows, or
+#'   SEs that were too small in half of the studies;
+#' * 91% to 94% when a tenth of the studies came from a second population;
+#' * 92% to 95% when all SEs were half as large as they should be, because the
+#'   estimated tau takes up most of the error;
+#' * 99% when the SEs were too large and tau was 0.
+#'
+#' The coverage of the 50% intervals depends on the shape of the effects (42%
+#' to 63%). Selective publication is described in `studies/sim15-selection`.
 #'
 #' What this means for reading a fit:
 #' * **Coverage.** Do not read 95% coverage in a small relation as support for
@@ -994,7 +1028,8 @@ fit_issues <- function(fit, mapped = character()) {
 #' `skill_log` (mean log-score difference; positive favors the
 #' commitments) and `skill_crps` (mean CRPS reduction), each with a
 #' standard error clustered by source, which is unreliable with few
-#' sources. Evidence-against-zero columns: `signed_scored`, `signed_total`
+#' sources and is about the scored commitments only, not about others of
+#' their kind (see [qtp()]). Evidence-against-zero columns: `signed_scored`, `signed_total`
 #' (variance-scaled signed TQ), `bayes_scored` and `bayes_total` (sum of
 #' variance-scaled log Bayes factors, a descriptive index rather than a
 #' Bayes factor). `skill_log_se` and `skill_crps_se` are the standard
@@ -1116,10 +1151,14 @@ default_evidence <- function(fit) if (fit$evidence == "bayes") "bf_scaled" else 
 #' that the commitments got better or worse; look at the CRPS and the signed
 #' errors, too. The log-score skill
 #' (`"skill_log"`) is the running sum of log predictive-density
-#' differences. It rewards honest uncertainty more sharply, but one
-#' observation far outside a narrow forecast can dominate it, and it is not
-#' a Bayes factor, because rows published in the same year are scored
-#' separately rather than jointly. The evidence-against-zero series are
+#' differences. It rewards honest uncertainty more sharply. One observation
+#' far outside a narrow forecast can dominate the score of its row and the
+#' comparison of two commitments. It changes the skill against the reference
+#' little unless it is the founding study, because the reference misses it
+#' too. The CRPS skill is not safe from it either: the observation stays in
+#' every later reference and makes it worse (`studies/sim17-distributions`).
+#' The log-score skill is not a Bayes factor, because rows published in the
+#' same year are scored separately rather than jointly. The evidence-against-zero series are
 #' legacy indices. `"hq_signed"` and `"hq_positive"` give Witte's (2025)
 #' cumulative TQ as qtpR reads it (see [qtp_hq()]), with and without
 #' his subtraction for refuted hypotheses.

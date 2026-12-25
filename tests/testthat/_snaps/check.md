@@ -210,7 +210,8 @@
                rows and a Holm-adjusted p < 0.025]
                Try: Commitment intervals are too wide, so the scores are lenient: tau
                     may be inflated (see the heterogeneity checks) or the commitment
-                    SD too large.
+                    SD too large. Heavy tails, skew, gross errors and SEs that are
+                    too large can cause this although the commitment is right.
         [WARN] Att_to_Beh: reference intervals too wide (n 26; 50% coverage 0.96, 95%
                coverage 1.00; p 4.4e-07, Holm-adjusted over 10 tested relations
                3.9e-06; tau there is flagged: DL tau lies outside its CI, one
@@ -256,6 +257,9 @@
                     commitments are biased in that direction (see founder_deviation
                     and trend); when both forecasters miss, or many rows have |z| >
                     3, suspect the shared model (tau, SEs, normality) or outliers.
+                    Skewed or heavy-tailed effects, gross errors, SEs that are too
+                    small and selective publication can cause this although the
+                    commitment is right.
         [NOTE] Treated as correlations because every estimate and commitment lies in
                (-1, 1): in 168 of 341 scored rows (49%) the commitment's normal
                predictive puts more than 5% of its mass outside [-1, 1] (more than 1%
@@ -277,7 +281,9 @@
                     evidence. Use the coverage, tails and founder checks to tell bias
                     (location) from overconfidence (spread). With few estimates per
                     relation, the error of an estimated tau can cause this as well.
-                    It is not a reason to drop rows.
+                    So can skewed or heavy-tailed effects, wrong SEs and selective
+                    publication, although the commitment is right. It is not a reason
+                    to drop rows.
         [NOTE] Reference forecaster's (model check) PIT: Anderson-Darling A^2 = 4.82
                (p 0.003) and KS p 0.040 on all 339 rows (no one-row-per-source draws:
                B = 0; the asymptotic p treats each reference forecast as exact,
@@ -293,7 +299,9 @@
                dependence) is suspect, so commitment calibration cannot be
                interpreted on its own; skill, a difference, may still be.
                Try: Read the commitment calibration together with the reference
-                    result, as the message states.
+                    result, as the message states. Look at the distribution of the
+                    estimates as well: a wrong commitment and effects that are not
+                    normal can give the same finding.
         [NOTE] Att_to_Int: commitment intervals too narrow (n 48; 50% coverage 0.00,
                95% coverage 0.48; p 0.003, Holm-adjusted over 10 tested relations
                0.027). [cov95 = 0.479; threshold: joint 50%- and 95%-interval p >=
@@ -301,7 +309,9 @@
                was estimated]
                Try: Commitment intervals are too narrow: the commitment is off-center
                     or overconfident. Compare with founder_deviation; if
-                    overconfidence is the issue, state a larger commitment SD.
+                    overconfidence is the issue, state a larger commitment SD. Skewed
+                    effects, wrong SEs and selective publication can cause this
+                    although the commitment is right.
         [NOTE] Int_to_Beh: reference intervals too narrow (n 45; 50% coverage 0.42,
                95% coverage 0.84; p 0.010, Holm-adjusted over 10 tested relations
                0.101). [cov95 = 0.844; threshold: joint 50%- and 95%-interval p >=
@@ -343,7 +353,9 @@
                Try: The commitment lies far from the later evidence. Check that it
                     uses the same effect type and metric (for example a disattenuated
                     founder); for an empirical benchmark, consider a later or
-                    theory-derived starting point.
+                    theory-derived starting point. Skewed effects, SEs that are too
+                    large and selective publication can cause this although the
+                    commitment is right.
         [NOTE] Labels differing only in case are scored as separate relations:
                PBC_to_Int vs PBC_to_int. [labels = 2; untested cut-off: 0]
                Try: Harmonize relation labels: case variants split one relation into
@@ -401,10 +413,12 @@
                Try: The result depends on one unit: report it with and without that
                     unit, and check that unit's data (see data integrity).
         [NOTE] skill_log: mean -0.423, median -0.286, 10% trimmed mean -0.332. Its
-               mean is driven by tails; lead with skill_crps. [mean_minus_median =
-               -0.137; threshold: same sign and |mean - median| <= 1 SE]
-               Try: Log skill is driven by a few extreme rows: lead with CRPS skill,
-                    which is robust, and report the median log skill.
+               mean is driven by tails; report both, next to skill_crps.
+               [mean_minus_median = -0.137; threshold: same sign and |mean - median|
+               <= 1 SE]
+               Try: Mean and median log skill disagree. Report both, next to the CRPS
+                    skill, and see which rows cause it (influence). A few extreme
+                    rows can distort the CRPS skill against the reference as well.
         [PASS] influence_row (skill_crps, z), influence_source (skill_crps, z)
       
       7. Legacy HQ/TQ and Bayes factor assumptions: NOTE

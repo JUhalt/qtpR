@@ -83,6 +83,31 @@
 #' (`studies/stated-uncertainty`). So report both ways of clustering, and
 #' rely on a difference only if it holds with both.
 #'
+#' **Effects that are not normal** (`studies/sim17-distributions`, 6 relations
+#' with 10 to 40 studies). The CRPS test of two equally wrong commitments kept
+#' its error rate with heavy tails, mild skew, two populations of studies
+#' (30% and 70%), gross errors in 2% of the rows and wrong SEs. With
+#' strong skew this is not settled (up to 8%), and it rejected in up to 9% when
+#' a tenth of the studies came from a second population. The test of the log
+#' score rejected in up to 17%, and with 10 studies per relation in 8% to 9%
+#' even with normal effects. These rates are for two commitments that err as
+#' often upwards as downwards. In other cases neither score is safe:
+#' * With skewed effects the CRPS favors commitments between the mean and the
+#'   median. A small difference between two commitments on opposite sides of
+#'   the mean is then no evidence that one is closer to the mean. The CRPS test
+#'   found a difference in up to 43% of programs with strong skew, and in up to
+#'   63% when a tenth of the studies came from a second population.
+#' * The test of the log score takes a side there too (up to 26% and 34%), for
+#'   another reason. Its expected gain is 0 for a known tau, but its *t* test is made
+#'   on skewed rows and with an estimated tau.
+#' * Gross errors in one direction pull both tests in that direction, because
+#'   the record itself is off.
+#'
+#' The CRPS is no more powerful in general. With normal effects its test found
+#' the right commitment less often, by 2 to 5 percentage points. For two close
+#' commitments it needs about 5% more studies there, and fewer than the log
+#' score with heavy tails or strong skew.
+#'
 #' A revision that changes only a unique (partial) effect, such as the
 #' effect of one predictor controlling for the others, can be scored only
 #' if both versions commit to that unique effect as a relation of its own.

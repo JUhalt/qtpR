@@ -29,7 +29,8 @@ columns compare the commitments with the reference forecaster on the
 \code{skill_log} (mean log-score difference; positive favors the
 commitments) and \code{skill_crps} (mean CRPS reduction), each with a
 standard error clustered by source, which is unreliable with few
-sources. Evidence-against-zero columns: \code{signed_scored}, \code{signed_total}
+sources and is about the scored commitments only, not about others of
+their kind (see \code{\link[=qtp]{qtp()}}). Evidence-against-zero columns: \code{signed_scored}, \code{signed_total}
 (variance-scaled signed TQ), \code{bayes_scored} and \code{bayes_total} (sum of
 variance-scaled log Bayes factors, a descriptive index rather than a
 Bayes factor). \code{skill_log_se} and \code{skill_crps_se} are the standard

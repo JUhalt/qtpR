@@ -1,0 +1,716 @@
+"table","case","measure","value"
+"coverage","shape normal, rho 0.25","coverage95",0.95
+"coverage","shape normal, rho 0.25","coverage50",0.5
+"coverage","shape normal, rho 0.25","first95",0.95
+"coverage","shape normal, rho 0.25","first50",0.5
+"coverage","shape t5, rho 0.25","coverage95",0.949905
+"coverage","shape t5, rho 0.25","coverage50",0.506499
+"coverage","shape t5, rho 0.25","first95",0.949796
+"coverage","shape t5, rho 0.25","first50",0.504079
+"coverage","shape t3, rho 0.25","coverage95",0.953254
+"coverage","shape t3, rho 0.25","coverage50",0.517792
+"coverage","shape t3, rho 0.25","first95",0.95231
+"coverage","shape t3, rho 0.25","first50",0.513863
+"coverage","shape skew1, rho 0.25","coverage95",0.949768
+"coverage","shape skew1, rho 0.25","coverage50",0.503028
+"coverage","shape skew1, rho 0.25","first95",0.949678
+"coverage","shape skew1, rho 0.25","first50",0.502006
+"coverage","shape skew2, rho 0.25","coverage95",0.949717
+"coverage","shape skew2, rho 0.25","coverage50",0.509975
+"coverage","shape skew2, rho 0.25","first95",0.949168
+"coverage","shape skew2, rho 0.25","first50",0.506897
+"coverage","shape two, rho 0.25","coverage95",0.950581
+"coverage","shape two, rho 0.25","coverage50",0.497319
+"coverage","shape two, rho 0.25","first95",0.95018
+"coverage","shape two, rho 0.25","first50",0.498933
+"coverage","shape few, rho 0.25","coverage95",0.947944
+"coverage","shape few, rho 0.25","coverage50",0.51024
+"coverage","shape few, rho 0.25","first95",0.948616
+"coverage","shape few, rho 0.25","first50",0.505973
+"coverage","shape wild, rho 0.25","coverage95",0.931024
+"coverage","shape wild, rho 0.25","coverage50",0.49
+"coverage","shape wild, rho 0.25","first95",0.915016
+"coverage","shape wild, rho 0.25","first50",0.480482
+"coverage","shape normal, rho 0.5","coverage95",0.95
+"coverage","shape normal, rho 0.5","coverage50",0.5
+"coverage","shape normal, rho 0.5","first95",0.95
+"coverage","shape normal, rho 0.5","first50",0.5
+"coverage","shape t5, rho 0.5","coverage95",0.949943
+"coverage","shape t5, rho 0.5","coverage50",0.52101
+"coverage","shape t5, rho 0.5","first95",0.949543
+"coverage","shape t5, rho 0.5","first50",0.513611
+"coverage","shape t3, rho 0.5","coverage95",0.957136
+"coverage","shape t3, rho 0.5","coverage50",0.549676
+"coverage","shape t3, rho 0.5","first95",0.955253
+"coverage","shape t3, rho 0.5","first50",0.538909
+"coverage","shape skew1, rho 0.5","coverage95",0.950233
+"coverage","shape skew1, rho 0.5","coverage50",0.508791
+"coverage","shape skew1, rho 0.5","first95",0.948776
+"coverage","shape skew1, rho 0.5","first50",0.507889
+"coverage","shape skew2, rho 0.5","coverage95",0.950902
+"coverage","shape skew2, rho 0.5","coverage50",0.530087
+"coverage","shape skew2, rho 0.5","first95",0.947141
+"coverage","shape skew2, rho 0.5","first50",0.525909
+"coverage","shape two, rho 0.5","coverage95",0.953209
+"coverage","shape two, rho 0.5","coverage50",0.487041
+"coverage","shape two, rho 0.5","first95",0.950532
+"coverage","shape two, rho 0.5","first50",0.496802
+"coverage","shape few, rho 0.5","coverage95",0.940167
+"coverage","shape few, rho 0.5","coverage50",0.544545
+"coverage","shape few, rho 0.5","first95",0.941636
+"coverage","shape few, rho 0.5","first50",0.531029
+"coverage","shape wild, rho 0.5","coverage95",0.931024
+"coverage","shape wild, rho 0.5","coverage50",0.49
+"coverage","shape wild, rho 0.5","first95",0.915016
+"coverage","shape wild, rho 0.5","first50",0.480482
+"coverage","shape normal, rho 0.85","coverage95",0.95
+"coverage","shape normal, rho 0.85","coverage50",0.5
+"coverage","shape normal, rho 0.85","first95",0.95
+"coverage","shape normal, rho 0.85","first50",0.5
+"coverage","shape t5, rho 0.85","coverage95",0.948764
+"coverage","shape t5, rho 0.85","coverage50",0.554967
+"coverage","shape t5, rho 0.85","first95",0.948493
+"coverage","shape t5, rho 0.85","first50",0.535642
+"coverage","shape t3, rho 0.85","coverage95",0.958477
+"coverage","shape t3, rho 0.85","coverage50",0.624195
+"coverage","shape t3, rho 0.85","first95",0.956645
+"coverage","shape t3, rho 0.85","first50",0.595436
+"coverage","shape skew1, rho 0.85","coverage95",0.953768
+"coverage","shape skew1, rho 0.85","coverage50",0.511642
+"coverage","shape skew1, rho 0.85","first95",0.946305
+"coverage","shape skew1, rho 0.85","first50",0.523737
+"coverage","shape skew2, rho 0.85","coverage95",0.951628
+"coverage","shape skew2, rho 0.85","coverage50",0.558
+"coverage","shape skew2, rho 0.85","first95",0.940986
+"coverage","shape skew2, rho 0.85","first50",0.580462
+"coverage","shape two, rho 0.85","coverage95",0.96342
+"coverage","shape two, rho 0.85","coverage50",0.44976
+"coverage","shape two, rho 0.85","first95",0.952609
+"coverage","shape two, rho 0.85","first50",0.505672
+"coverage","shape few, rho 0.85","coverage95",0.916845
+"coverage","shape few, rho 0.85","coverage50",0.642125
+"coverage","shape few, rho 0.85","first95",0.911635
+"coverage","shape few, rho 0.85","first50",0.631072
+"coverage","shape wild, rho 0.85","coverage95",0.931024
+"coverage","shape wild, rho 0.85","coverage50",0.49
+"coverage","shape wild, rho 0.85","first95",0.915016
+"coverage","shape wild, rho 0.85","first50",0.480482
+"coverage","shape normal, rho 0.95","coverage95",0.95
+"coverage","shape normal, rho 0.95","coverage50",0.5
+"coverage","shape normal, rho 0.95","first95",0.95
+"coverage","shape normal, rho 0.95","first50",0.5
+"coverage","shape t5, rho 0.95","coverage95",0.947965
+"coverage","shape t5, rho 0.95","coverage50",0.568616
+"coverage","shape t5, rho 0.95","first95",0.947914
+"coverage","shape t5, rho 0.95","first50",0.544226
+"coverage","shape t3, rho 0.95","coverage95",0.957812
+"coverage","shape t3, rho 0.95","coverage50",0.655489
+"coverage","shape t3, rho 0.95","first95",0.956207
+"coverage","shape t3, rho 0.95","first50",0.618461
+"coverage","shape skew1, rho 0.95","coverage95",0.955149
+"coverage","shape skew1, rho 0.95","coverage50",0.50831
+"coverage","shape skew1, rho 0.95","first95",0.945297
+"coverage","shape skew1, rho 0.95","first50",0.530413
+"coverage","shape skew2, rho 0.95","coverage95",0.949438
+"coverage","shape skew2, rho 0.95","coverage50",0.554951
+"coverage","shape skew2, rho 0.95","first95",0.938651
+"coverage","shape skew2, rho 0.95","first50",0.603893
+"coverage","shape two, rho 0.95","coverage95",0.96845
+"coverage","shape two, rho 0.95","coverage50",0.431816
+"coverage","shape two, rho 0.95","first95",0.955966
+"coverage","shape two, rho 0.95","first50",0.518125
+"coverage","shape few, rho 0.95","coverage95",0.908752
+"coverage","shape few, rho 0.95","coverage50",0.683058
+"coverage","shape few, rho 0.95","first95",0.896133
+"coverage","shape few, rho 0.95","first50",0.682204
+"coverage","shape wild, rho 0.95","coverage95",0.931024
+"coverage","shape wild, rho 0.95","coverage50",0.49
+"coverage","shape wild, rho 0.95","first95",0.915016
+"coverage","shape wild, rho 0.95","first50",0.480482
+"bounds","rho 0.25","low95",0.945265
+"bounds","rho 0.25","high95",0.976277
+"bounds","rho 0.25","low50",0.492319
+"bounds","rho 0.25","high50",0.563866
+"bounds","rho 0.5","low95",0.929461
+"bounds","rho 0.5","high95",0.994326
+"bounds","rho 0.5","low50",0.456246
+"bounds","rho 0.5","high50",0.659786
+"bounds","rho 0.85","low95",0.869845
+"bounds","rho 0.85","high95",0.999902
+"bounds","rho 0.85","low50",0.261409
+"bounds","rho 0.85","high50",0.918317
+"bounds","rho 0.95","low95",0.830586
+"bounds","rho 0.95","high95",0.999995
+"bounds","rho 0.95","low50",0.0897187
+"bounds","rho 0.95","high50",0.997342
+"loss","shape normal, rho 0.5","best_mean",0
+"loss","shape normal, rho 0.5","best_sd",1
+"loss","shape normal, rho 0.5","crps_loss",-1.12443e-12
+"loss","shape normal, rho 0.5","log_loss",3.93019e-14
+"loss","shape t5, rho 0.5","best_mean",0
+"loss","shape t5, rho 0.5","best_sd",0.965642
+"loss","shape t5, rho 0.5","crps_loss",0.000384072
+"loss","shape t5, rho 0.5","log_loss",0.00821215
+"loss","shape t3, rho 0.5","best_mean",9.76493e-13
+"loss","shape t3, rho 0.5","best_sd",0.909711
+"loss","shape t3, rho 0.5","crps_loss",0.00238319
+"loss","shape t3, rho 0.5","log_loss",0.0494789
+"loss","shape skew1, rho 0.5","best_mean",-0.0280315
+"loss","shape skew1, rho 0.5","best_sd",0.982266
+"loss","shape skew1, rho 0.5","crps_loss",0.00121949
+"loss","shape skew1, rho 0.5","log_loss",0.00981269
+"loss","shape skew2, rho 0.5","best_mean",-0.0491597
+"loss","shape skew2, rho 0.5","best_sd",0.941711
+"loss","shape skew2, rho 0.5","crps_loss",0.00409545
+"loss","shape skew2, rho 0.5","log_loss",0.0337611
+"loss","shape two, rho 0.5","best_mean",-0.0230065
+"loss","shape two, rho 0.5","best_sd",1.0135
+"loss","shape two, rho 0.5","crps_loss",0.00129649
+"loss","shape two, rho 0.5","log_loss",0.00761479
+"loss","shape few, rho 0.5","best_mean",-0.0597031
+"loss","shape few, rho 0.5","best_sd",0.930399
+"loss","shape few, rho 0.5","crps_loss",0.00679483
+"loss","shape few, rho 0.5","log_loss",0.0424214
+"loss","shape normal, rho 0.85","best_mean",0
+"loss","shape normal, rho 0.85","best_sd",1
+"loss","shape normal, rho 0.85","crps_loss",-1.12299e-12
+"loss","shape normal, rho 0.85","log_loss",3.95239e-14
+"loss","shape t5, rho 0.85","best_mean",0
+"loss","shape t5, rho 0.85","best_sd",0.913331
+"loss","shape t5, rho 0.85","crps_loss",0.00246631
+"loss","shape t5, rho 0.85","log_loss",0.0307587
+"loss","shape t3, rho 0.85","best_mean",3.29036e-14
+"loss","shape t3, rho 0.85","best_sd",0.793209
+"loss","shape t3, rho 0.85","crps_loss",0.0136118
+"loss","shape t3, rho 0.85","log_loss",0.134035
+"loss","shape skew1, rho 0.85","best_mean",-0.0631015
+"loss","shape skew1, rho 0.85","best_sd",0.955344
+"loss","shape skew1, rho 0.85","crps_loss",0.00646628
+"loss","shape skew1, rho 0.85","log_loss",0.0474067
+"loss","shape skew2, rho 0.85","best_mean",-0.113572
+"loss","shape skew2, rho 0.85","best_sd",0.845198
+"loss","shape skew2, rho 0.85","crps_loss",0.0245168
+"loss","shape skew2, rho 0.85","log_loss",0.154062
+"loss","shape two, rho 0.85","best_mean",-0.0599057
+"loss","shape two, rho 0.85","best_sd",1.03743
+"loss","shape two, rho 0.85","crps_loss",0.0144743
+"loss","shape two, rho 0.85","log_loss",0.0861204
+"loss","shape few, rho 0.85","best_mean",-0.146117
+"loss","shape few, rho 0.85","best_sd",0.733056
+"loss","shape few, rho 0.85","crps_loss",0.0469544
+"loss","shape few, rho 0.85","log_loss",0.256366
+"close","shape normal, rho 0.5","centre",0
+"close","shape normal, rho 0.5","efficiency",0.95493
+"close","shape t5, rho 0.5","centre",0
+"close","shape t5, rho 0.5","efficiency",1.02883
+"close","shape t3, rho 0.5","centre",0
+"close","shape t3, rho 0.5","efficiency",1.16164
+"close","shape skew1, rho 0.5","centre",-0.0275551
+"close","shape skew1, rho 0.5","efficiency",0.992388
+"close","shape skew2, rho 0.5","centre",-0.046698
+"close","shape skew2, rho 0.5","efficiency",1.08256
+"close","shape two, rho 0.5","centre",-0.0234023
+"close","shape two, rho 0.5","efficiency",0.926135
+"close","shape few, rho 0.5","centre",-0.0558704
+"close","shape few, rho 0.5","efficiency",1.10815
+"close","shape wild, rho 0.5","centre",0.0361603
+"close","shape wild, rho 0.5","efficiency",1.31237
+"close","shape normal, rho 0.85","centre",0
+"close","shape normal, rho 0.85","efficiency",0.95493
+"close","shape t5, rho 0.85","centre",0
+"close","shape t5, rho 0.85","efficiency",1.15089
+"close","shape t3, rho 0.85","centre",0
+"close","shape t3, rho 0.85","efficiency",1.50163
+"close","shape skew1, rho 0.85","centre",-0.06035
+"close","shape skew1, rho 0.85","efficiency",1.05033
+"close","shape skew2, rho 0.85","centre",-0.0980795
+"close","shape skew2, rho 0.85","efficiency",1.32284
+"close","shape two, rho 0.85","centre",-0.0633875
+"close","shape two, rho 0.85","efficiency",0.876959
+"close","shape few, rho 0.85","centre",-0.118245
+"close","shape few, rho 0.85","efficiency",1.59946
+"close","shape wild, rho 0.85","centre",0.0361603
+"close","shape wild, rho 0.85","efficiency",1.31237
+"wide","shape normal, rho 0.5, n 10","finding",0.0627468
+"wide","shape normal, rho 0.5, n 10","warning",0.00584509
+"wide","shape t5, rho 0.5, n 10","finding",0.0868244
+"wide","shape t5, rho 0.5, n 10","warning",0.00881067
+"wide","shape t3, rho 0.5, n 10","finding",0.131092
+"wide","shape t3, rho 0.5, n 10","warning",0.0150137
+"wide","shape skew1, rho 0.5, n 10","finding",0.0720512
+"wide","shape skew1, rho 0.5, n 10","warning",0.00695475
+"wide","shape skew2, rho 0.5, n 10","finding",0.0993064
+"wide","shape skew2, rho 0.5, n 10","warning",0.0104645
+"wide","shape two, rho 0.5, n 10","finding",0.0508533
+"wide","shape two, rho 0.5, n 10","warning",0.0044977
+"wide","shape few, rho 0.5, n 10","finding",0.122092
+"wide","shape few, rho 0.5, n 10","warning",0.0136774
+"wide","shape wild, rho 0.5, n 10","finding",0.0533892
+"wide","shape wild, rho 0.5, n 10","warning",0.00477801
+"wide","shape normal, rho 0.85, n 10","finding",0.0627468
+"wide","shape normal, rho 0.85, n 10","warning",0.00584509
+"wide","shape t5, rho 0.85, n 10","finding",0.1409
+"wide","shape t5, rho 0.85, n 10","warning",0.0165126
+"wide","shape t3, rho 0.85, n 10","finding",0.323384
+"wide","shape t3, rho 0.85, n 10","warning",0.0526757
+"wide","shape skew1, rho 0.85, n 10","finding",0.0753
+"wide","shape skew1, rho 0.85, n 10","warning",0.00735318
+"wide","shape skew2, rho 0.85, n 10","finding",0.146769
+"wide","shape skew2, rho 0.85, n 10","warning",0.0174308
+"wide","shape two, rho 0.85, n 10","finding",0.0265945
+"wide","shape two, rho 0.85, n 10","warning",0.00203047
+"wide","shape few, rho 0.85, n 10","finding",0.387046
+"wide","shape few, rho 0.85, n 10","warning",0.0694094
+"wide","shape wild, rho 0.85, n 10","finding",0.0533892
+"wide","shape wild, rho 0.85, n 10","warning",0.00477801
+"wide","shape normal, rho 0.5, n 20","finding",0.11788
+"wide","shape normal, rho 0.5, n 20","warning",0.00770563
+"wide","shape t5, rho 0.5, n 20","finding",0.176972
+"wide","shape t5, rho 0.5, n 20","warning",0.0138111
+"wide","shape t3, rho 0.5, n 20","finding",0.28781
+"wide","shape t3, rho 0.5, n 20","warning",0.029004
+"wide","shape skew1, rho 0.5, n 20","finding",0.140435
+"wide","shape skew1, rho 0.5, n 20","warning",0.00987781
+"wide","shape skew2, rho 0.5, n 20","finding",0.20822
+"wide","shape skew2, rho 0.5, n 20","warning",0.0175857
+"wide","shape two, rho 0.5, n 20","finding",0.0898809
+"wide","shape two, rho 0.5, n 20","warning",0.00528356
+"wide","shape few, rho 0.5, n 20","finding",0.265229
+"wide","shape few, rho 0.5, n 20","warning",0.0255119
+"wide","shape wild, rho 0.5, n 20","finding",0.0956733
+"wide","shape wild, rho 0.5, n 20","warning",0.00576595
+"wide","shape normal, rho 0.85, n 20","finding",0.11788
+"wide","shape normal, rho 0.85, n 20","warning",0.00770563
+"wide","shape t5, rho 0.85, n 20","finding",0.311974
+"wide","shape t5, rho 0.85, n 20","warning",0.0330386
+"wide","shape t3, rho 0.85, n 20","finding",0.688738
+"wide","shape t3, rho 0.85, n 20","warning",0.149663
+"wide","shape skew1, rho 0.85, n 20","finding",0.148421
+"wide","shape skew1, rho 0.85, n 20","warning",0.0106923
+"wide","shape skew2, rho 0.85, n 20","finding",0.326393
+"wide","shape skew2, rho 0.85, n 20","warning",0.0355666
+"wide","shape two, rho 0.85, n 20","finding",0.0377562
+"wide","shape two, rho 0.85, n 20","warning",0.00164892
+"wide","shape few, rho 0.85, n 20","finding",0.77712
+"wide","shape few, rho 0.85, n 20","warning",0.208088
+"wide","shape wild, rho 0.85, n 20","finding",0.0956733
+"wide","shape wild, rho 0.85, n 20","warning",0.00576595
+"wide","shape normal, rho 0.5, n 40","finding",0.109947
+"wide","shape normal, rho 0.5, n 40","warning",0.0191211
+"wide","shape t5, rho 0.5, n 40","finding",0.195044
+"wide","shape t5, rho 0.5, n 40","warning",0.0407032
+"wide","shape t3, rho 0.5, n 40","finding",0.371326
+"wide","shape t3, rho 0.5, n 40","warning",0.10166
+"wide","shape skew1, rho 0.5, n 40","finding",0.141167
+"wide","shape skew1, rho 0.5, n 40","warning",0.0264573
+"wide","shape skew2, rho 0.5, n 40","finding",0.243433
+"wide","shape skew2, rho 0.5, n 40","warning",0.0551886
+"wide","shape two, rho 0.5, n 40","finding",0.0741434
+"wide","shape two, rho 0.5, n 40","warning",0.0115828
+"wide","shape few, rho 0.5, n 40","finding",0.334372
+"wide","shape few, rho 0.5, n 40","warning",0.0871027
+"wide","shape wild, rho 0.5, n 40","finding",0.0811035
+"wide","shape wild, rho 0.5, n 40","warning",0.0130046
+"wide","shape normal, rho 0.85, n 40","finding",0.109947
+"wide","shape normal, rho 0.85, n 40","warning",0.0191211
+"wide","shape t5, rho 0.85, n 40","finding",0.410243
+"wide","shape t5, rho 0.85, n 40","warning",0.118529
+"wide","shape t3, rho 0.85, n 40","finding",0.894061
+"wide","shape t3, rho 0.85, n 40","warning",0.545707
+"wide","shape skew1, rho 0.85, n 40","finding",0.152649
+"wide","shape skew1, rho 0.85, n 40","warning",0.02932
+"wide","shape skew2, rho 0.85, n 40","finding",0.433499
+"wide","shape skew2, rho 0.85, n 40","warning",0.129187
+"wide","shape two, rho 0.85, n 40","finding",0.0202035
+"wide","shape two, rho 0.85, n 40","warning",0.00234798
+"wide","shape few, rho 0.85, n 40","finding",0.946465
+"wide","shape few, rho 0.85, n 40","warning",0.683439
+"wide","shape wild, rho 0.85, n 40","finding",0.0811035
+"wide","shape wild, rho 0.85, n 40","warning",0.0130046
+"wrong_theory","n 10","right_crps",0.0796798
+"wrong_theory","n 10","right_log",0.127921
+"wrong_theory","n 10","wrong_crps",-0.020378
+"wrong_theory","n 10","wrong_log",-0.0520786
+"wrong_theory","n 20","right_crps",0.0482221
+"wrong_theory","n 20","right_log",0.0788351
+"wrong_theory","n 20","wrong_crps",-0.0518357
+"wrong_theory","n 20","wrong_log",-0.101165
+"wrong_theory","n 40","right_crps",0.028552
+"wrong_theory","n 40","right_log",0.0472933
+"wrong_theory","n 40","wrong_crps",-0.0715058
+"wrong_theory","n 40","wrong_log",-0.132707
+"extreme","n 10, D 0","any.crps",0.0796798
+"extreme","n 10, D 0","any.log",0.127921
+"extreme","n 10, D 0","first.crps",0.0796798
+"extreme","n 10, D 0","first.log",0.127921
+"extreme","n 10, D 0","last.crps",0.0796798
+"extreme","n 10, D 0","last.log",0.127921
+"extreme","n 20, D 0","any.crps",0.0482221
+"extreme","n 20, D 0","any.log",0.0788351
+"extreme","n 20, D 0","first.crps",0.0482221
+"extreme","n 20, D 0","first.log",0.0788351
+"extreme","n 20, D 0","last.crps",0.0482221
+"extreme","n 20, D 0","last.log",0.0788351
+"extreme","n 40, D 0","any.crps",0.028552
+"extreme","n 40, D 0","any.log",0.0472933
+"extreme","n 40, D 0","first.crps",0.028552
+"extreme","n 40, D 0","first.log",0.0472933
+"extreme","n 40, D 0","last.crps",0.028552
+"extreme","n 40, D 0","last.log",0.0472933
+"extreme","n 10, D 3","any.crps",0.127608
+"extreme","n 10, D 3","any.log",0.127921
+"extreme","n 10, D 3","first.crps",0.374913
+"extreme","n 10, D 3","first.log",0.577921
+"extreme","n 10, D 3","last.crps",0.0737019
+"extreme","n 10, D 3","last.log",0.0779214
+"extreme","n 20, D 3","any.crps",0.0632681
+"extreme","n 20, D 3","any.log",0.0788351
+"extreme","n 20, D 3","first.crps",0.194991
+"extreme","n 20, D 3","first.log",0.303835
+"extreme","n 20, D 3","last.crps",0.0468516
+"extreme","n 20, D 3","last.log",0.066993
+"extreme","n 40, D 3","any.crps",0.0331194
+"extreme","n 40, D 3","any.log",0.0472933
+"extreme","n 40, D 3","first.crps",0.101712
+"extreme","n 40, D 3","first.log",0.159793
+"extreme","n 40, D 3","last.crps",0.0282234
+"extreme","n 40, D 3","last.log",0.0444087
+"extreme","n 10, D 5","any.crps",0.21989
+"extreme","n 10, D 5","any.log",0.127921
+"extreme","n 10, D 5","first.crps",0.789464
+"extreme","n 10, D 5","first.log",1.37792
+"extreme","n 10, D 5","last.crps",0.0729163
+"extreme","n 10, D 5","last.log",-0.0109675
+"extreme","n 20, D 5","any.crps",0.0931794
+"extreme","n 20, D 5","any.log",0.0788351
+"extreme","n 20, D 5","first.crps",0.403587
+"extreme","n 20, D 5","first.log",0.703835
+"extreme","n 20, D 5","last.crps",0.0466828
+"extreme","n 20, D 5","last.log",0.0459403
+"extreme","n 40, D 5","any.crps",0.04238
+"extreme","n 40, D 5","any.log",0.0472933
+"extreme","n 40, D 5","first.crps",0.206278
+"extreme","n 40, D 5","first.log",0.359793
+"extreme","n 40, D 5","last.crps",0.0281842
+"extreme","n 40, D 5","last.log",0.0392805
+"extreme","n 10, D 10","any.crps",0.5646
+"extreme","n 10, D 10","any.log",0.127921
+"extreme","n 10, D 10","first.crps",2.09906
+"extreme","n 10, D 10","first.log",5.12792
+"extreme","n 10, D 10","last.crps",0.0728979
+"extreme","n 10, D 10","last.log",-0.427634
+"extreme","n 20, D 10","any.crps",0.212367
+"extreme","n 20, D 10","any.log",0.0788351
+"extreme","n 20, D 10","first.crps",1.08003
+"extreme","n 20, D 10","first.log",2.57884
+"extreme","n 20, D 10","last.crps",0.0466793
+"extreme","n 20, D 10","last.log",-0.0527439
+"extreme","n 40, D 10","any.crps",0.0807479
+"extreme","n 40, D 10","any.log",0.0472933
+"extreme","n 40, D 10","first.crps",0.54954
+"extreme","n 40, D 10","first.log",1.29729
+"extreme","n 40, D 10","last.crps",0.0281834
+"extreme","n 40, D 10","last.log",0.015242
+"limit","n 10","any.crps",0.0355322
+"limit","n 10","any.log",0.127921
+"limit","n 10","first.crps",0.142523
+"limit","n 10","first.log",0.627921
+"limit","n 10","last.crps",0.0089338
+"limit","n 10","last.log",0.0723658
+"limit","n 20","any.crps",0.0157291
+"limit","n 20","any.log",0.0788351
+"limit","n 20","first.crps",0.086415
+"limit","n 20","first.log",0.578835
+"limit","n 20","last.crps",0.00422245
+"limit","n 20","last.log",0.0525193
+"limit","n 40","any.crps",0.00662905
+"limit","n 40","any.log",0.0472933
+"limit","n 40","first.crps",0.051281
+"limit","n 40","first.log",0.547293
+"limit","n 40","last.crps",0.00182874
+"limit","n 40","last.log",0.0344728
+"wrong","se right, tau 0","z2_known",1
+"wrong","se right, tau 0","coverage_known",0.95
+"wrong","se right, tau 0","tau_long",0
+"wrong","se right, tau 0","z2_long",1
+"wrong","se right, tau 0","coverage_long",0.95
+"wrong","se half, tau 0","z2_known",4
+"wrong","se half, tau 0","coverage_known",0.672905
+"wrong","se half, tau 0","tau_long",0.074975
+"wrong","se half, tau 0","z2_long",1.21862
+"wrong","se half, tau 0","coverage_long",0.92165
+"wrong","se eighty, tau 0","z2_known",1.5625
+"wrong","se eighty, tau 0","coverage_known",0.883112
+"wrong","se eighty, tau 0","tau_long",0.0519442
+"wrong","se eighty, tau 0","z2_long",1.04898
+"wrong","se eighty, tau 0","coverage_long",0.943236
+"wrong","se large, tau 0","z2_known",0.64
+"wrong","se large, tau 0","coverage_known",0.985713
+"wrong","se large, tau 0","tau_long",0
+"wrong","se large, tau 0","z2_long",0.64
+"wrong","se large, tau 0","coverage_long",0.985713
+"wrong","se mixed, tau 0","z2_known",2.5
+"wrong","se mixed, tau 0","coverage_known",0.811452
+"wrong","se mixed, tau 0","tau_long",0.0670597
+"wrong","se mixed, tau 0","z2_long",1.02972
+"wrong","se mixed, tau 0","coverage_long",0.942324
+"wrong","se right, tau 0.1","z2_known",1
+"wrong","se right, tau 0.1","coverage_known",0.95
+"wrong","se right, tau 0.1","tau_long",0.1
+"wrong","se right, tau 0.1","z2_long",1
+"wrong","se right, tau 0.1","coverage_long",0.95
+"wrong","se half, tau 0.1","z2_known",1.60888
+"wrong","se half, tau 0.1","coverage_known",0.878451
+"wrong","se half, tau 0.1","tau_long",0.124985
+"wrong","se half, tau 0.1","z2_long",1.11886
+"wrong","se half, tau 0.1","coverage_long",0.935489
+"wrong","se eighty, tau 0.1","z2_known",1.21406
+"wrong","se eighty, tau 0.1","coverage_known",0.924703
+"wrong","se eighty, tau 0.1","tau_long",0.112686
+"wrong","se eighty, tau 0.1","z2_long",1.04318
+"wrong","se eighty, tau 0.1","coverage_long",0.944829
+"wrong","se large, tau 0.1","z2_known",0.790424
+"wrong","se large, tau 0.1","coverage_known",0.972363
+"wrong","se large, tau 0.1","tau_long",0.076053
+"wrong","se large, tau 0.1","z2_long",0.969714
+"wrong","se large, tau 0.1","coverage_long",0.952953
+"wrong","se mixed, tau 0.1","z2_known",1.30444
+"wrong","se mixed, tau 0.1","coverage_known",0.914226
+"wrong","se mixed, tau 0.1","tau_long",0.120403
+"wrong","se mixed, tau 0.1","z2_long",1.0021
+"wrong","se mixed, tau 0.1","coverage_long",0.948647
+"wrong","se right, tau 0.25","z2_known",1
+"wrong","se right, tau 0.25","coverage_known",0.95
+"wrong","se right, tau 0.25","tau_long",0.25
+"wrong","se right, tau 0.25","z2_long",1
+"wrong","se right, tau 0.25","coverage_long",0.95
+"wrong","se half, tau 0.25","z2_known",1.12319
+"wrong","se half, tau 0.25","coverage_known",0.93555
+"wrong","se half, tau 0.25","tau_long",0.261
+"wrong","se half, tau 0.25","z2_long",1.03412
+"wrong","se half, tau 0.25","coverage_long",0.945993
+"wrong","se eighty, tau 0.25","z2_known",1.05473
+"wrong","se eighty, tau 0.25","coverage_known",0.943652
+"wrong","se eighty, tau 0.25","tau_long",0.255339
+"wrong","se eighty, tau 0.25","z2_long",1.01523
+"wrong","se eighty, tau 0.25","coverage_long",0.948233
+"wrong","se large, tau 0.25","z2_known",0.926934
+"wrong","se large, tau 0.25","coverage_known",0.958189
+"wrong","se large, tau 0.25","tau_long",0.241421
+"wrong","se large, tau 0.25","z2_long",0.979857
+"wrong","se large, tau 0.25","coverage_long",0.952254
+"wrong","se mixed, tau 0.25","z2_known",1.0616
+"wrong","se mixed, tau 0.25","coverage_known",0.942775
+"wrong","se mixed, tau 0.25","tau_long",0.258838
+"wrong","se mixed, tau 0.25","z2_long",0.996344
+"wrong","se mixed, tau 0.25","coverage_long",0.950312
+"correlation","rho 0.3, tau 0, N 20","bias_r",0.0615185
+"correlation","rho 0.3, tau 0, N 20","bias_r_sd",0.291202
+"correlation","rho 0.3, tau 0, N 20","z2_r",1.486
+"correlation","rho 0.3, tau 0, N 20","coverage_r",0.904597
+"correlation","rho 0.3, tau 0, N 20","bias_z_sd",0.0348637
+"correlation","rho 0.3, tau 0, N 20","z2_z",0.997698
+"correlation","rho 0.3, tau 0, N 20","coverage_z",0.94911
+"correlation","rho 0.5, tau 0, N 20","bias_r",0.0794532
+"correlation","rho 0.5, tau 0, N 20","bias_r_sd",0.446391
+"correlation","rho 0.5, tau 0, N 20","z2_r",1.56423
+"correlation","rho 0.5, tau 0, N 20","coverage_r",0.903641
+"correlation","rho 0.5, tau 0, N 20","bias_z_sd",0.0582297
+"correlation","rho 0.5, tau 0, N 20","z2_z",0.995607
+"correlation","rho 0.5, tau 0, N 20","coverage_z",0.949751
+"correlation","rho 0.3, tau 0.1, N 20","bias_r",0.0517505
+"correlation","rho 0.3, tau 0.1, N 20","bias_r_sd",0.226903
+"correlation","rho 0.3, tau 0.1, N 20","z2_r",1.32757
+"correlation","rho 0.3, tau 0.1, N 20","coverage_r",0.911825
+"correlation","rho 0.3, tau 0.1, N 20","bias_z_sd",0.0319527
+"correlation","rho 0.3, tau 0.1, N 20","z2_z",1.00538
+"correlation","rho 0.3, tau 0.1, N 20","coverage_z",0.948782
+"correlation","rho 0.5, tau 0.1, N 20","bias_r",0.0667035
+"correlation","rho 0.5, tau 0.1, N 20","bias_r_sd",0.34559
+"correlation","rho 0.5, tau 0.1, N 20","z2_r",1.28917
+"correlation","rho 0.5, tau 0.1, N 20","coverage_r",0.915939
+"correlation","rho 0.5, tau 0.1, N 20","bias_z_sd",0.0534442
+"correlation","rho 0.5, tau 0.1, N 20","z2_z",1.0024
+"correlation","rho 0.5, tau 0.1, N 20","coverage_z",0.949139
+"correlation","rho 0.3, tau 0.25, N 20","bias_r",0.0341087
+"correlation","rho 0.3, tau 0.25, N 20","bias_r_sd",0.114989
+"correlation","rho 0.3, tau 0.25, N 20","z2_r",1.13807
+"correlation","rho 0.3, tau 0.25, N 20","coverage_r",0.934893
+"correlation","rho 0.3, tau 0.25, N 20","bias_z_sd",0.0230636
+"correlation","rho 0.3, tau 0.25, N 20","z2_z",1.02401
+"correlation","rho 0.3, tau 0.25, N 20","coverage_z",0.947023
+"correlation","rho 0.5, tau 0.25, N 20","bias_r",0.0484204
+"correlation","rho 0.5, tau 0.25, N 20","bias_r_sd",0.188948
+"correlation","rho 0.5, tau 0.25, N 20","z2_r",1.0542
+"correlation","rho 0.5, tau 0.25, N 20","coverage_r",0.951487
+"correlation","rho 0.5, tau 0.25, N 20","bias_z_sd",0.0388224
+"correlation","rho 0.5, tau 0.25, N 20","z2_z",1.01933
+"correlation","rho 0.5, tau 0.25, N 20","coverage_z",0.947578
+"correlation","rho 0.3, tau 0, N 50","bias_r",0.0209924
+"correlation","rho 0.3, tau 0, N 50","bias_r_sd",0.160696
+"correlation","rho 0.3, tau 0, N 50","z2_r",1.15039
+"correlation","rho 0.3, tau 0, N 50","coverage_r",0.932628
+"correlation","rho 0.3, tau 0, N 50","bias_z_sd",0.0215442
+"correlation","rho 0.3, tau 0, N 50","z2_z",0.999394
+"correlation","rho 0.3, tau 0, N 50","coverage_z",0.949727
+"correlation","rho 0.5, tau 0, N 50","bias_r",0.0282318
+"correlation","rho 0.5, tau 0, N 50","bias_r_sd",0.259914
+"correlation","rho 0.5, tau 0, N 50","z2_r",1.17268
+"correlation","rho 0.5, tau 0, N 50","coverage_r",0.932081
+"correlation","rho 0.5, tau 0, N 50","bias_z_sd",0.0359364
+"correlation","rho 0.5, tau 0, N 50","z2_z",0.998578
+"correlation","rho 0.5, tau 0, N 50","coverage_z",0.94982
+"correlation","rho 0.3, tau 0.1, N 50","bias_r",0.0187394
+"correlation","rho 0.3, tau 0.1, N 50","bias_r_sd",0.118673
+"correlation","rho 0.3, tau 0.1, N 50","z2_r",1.08863
+"correlation","rho 0.3, tau 0.1, N 50","coverage_r",0.938484
+"correlation","rho 0.3, tau 0.1, N 50","bias_z_sd",0.0176124
+"correlation","rho 0.3, tau 0.1, N 50","z2_z",1.00562
+"correlation","rho 0.3, tau 0.1, N 50","coverage_z",0.949289
+"correlation","rho 0.5, tau 0.1, N 50","bias_r",0.0251914
+"correlation","rho 0.5, tau 0.1, N 50","bias_r_sd",0.190843
+"correlation","rho 0.5, tau 0.1, N 50","z2_r",1.06152
+"correlation","rho 0.5, tau 0.1, N 50","coverage_r",0.941944
+"correlation","rho 0.5, tau 0.1, N 50","bias_z_sd",0.0294223
+"correlation","rho 0.5, tau 0.1, N 50","z2_z",1.00405
+"correlation","rho 0.5, tau 0.1, N 50","coverage_z",0.94915
+"correlation","rho 0.3, tau 0.25, N 50","bias_r",0.0136218
+"correlation","rho 0.3, tau 0.25, N 50","bias_r_sd",0.0541922
+"correlation","rho 0.3, tau 0.25, N 50","z2_r",1.03287
+"correlation","rho 0.3, tau 0.25, N 50","coverage_r",0.950816
+"correlation","rho 0.3, tau 0.25, N 50","bias_z_sd",0.0103047
+"correlation","rho 0.3, tau 0.25, N 50","z2_z",1.01343
+"correlation","rho 0.3, tau 0.25, N 50","coverage_z",0.948489
+"correlation","rho 0.5, tau 0.25, N 50","bias_r",0.0200148
+"correlation","rho 0.5, tau 0.25, N 50","bias_r_sd",0.0929716
+"correlation","rho 0.5, tau 0.25, N 50","z2_r",0.988848
+"correlation","rho 0.5, tau 0.25, N 50","coverage_r",0.959844
+"correlation","rho 0.5, tau 0.25, N 50","bias_z_sd",0.0173293
+"correlation","rho 0.5, tau 0.25, N 50","z2_z",1.01117
+"correlation","rho 0.5, tau 0.25, N 50","coverage_z",0.948476
+"correlation","rho 0.3, tau 0, N 100","bias_r",0.010004
+"correlation","rho 0.3, tau 0, N 100","bias_r_sd",0.109115
+"correlation","rho 0.3, tau 0, N 100","z2_r",1.06984
+"correlation","rho 0.3, tau 0, N 100","coverage_r",0.941373
+"correlation","rho 0.3, tau 0, N 100","bias_z_sd",0.0151165
+"correlation","rho 0.3, tau 0, N 100","z2_z",0.999738
+"correlation","rho 0.3, tau 0, N 100","coverage_z",0.950062
+"correlation","rho 0.5, tau 0, N 100","bias_r",0.0136036
+"correlation","rho 0.5, tau 0, N 100","bias_r_sd",0.179239
+"correlation","rho 0.5, tau 0, N 100","z2_r",1.07994
+"correlation","rho 0.5, tau 0, N 100","coverage_r",0.940653
+"correlation","rho 0.5, tau 0, N 100","bias_z_sd",0.0252043
+"correlation","rho 0.5, tau 0, N 100","z2_z",0.999334
+"correlation","rho 0.5, tau 0, N 100","coverage_z",0.949554
+"correlation","rho 0.3, tau 0.1, N 100","bias_r",0.00911107
+"correlation","rho 0.3, tau 0.1, N 100","bias_r_sd",0.0710799
+"correlation","rho 0.3, tau 0.1, N 100","z2_r",1.03219
+"correlation","rho 0.3, tau 0.1, N 100","coverage_r",0.946261
+"correlation","rho 0.3, tau 0.1, N 100","bias_z_sd",0.0106743
+"correlation","rho 0.3, tau 0.1, N 100","z2_z",1.00441
+"correlation","rho 0.3, tau 0.1, N 100","coverage_z",0.9495
+"correlation","rho 0.5, tau 0.1, N 100","bias_r",0.0124528
+"correlation","rho 0.5, tau 0.1, N 100","bias_r_sd",0.11669
+"correlation","rho 0.5, tau 0.1, N 100","z2_r",1.01107
+"correlation","rho 0.5, tau 0.1, N 100","coverage_r",0.94926
+"correlation","rho 0.5, tau 0.1, N 100","bias_z_sd",0.0178249
+"correlation","rho 0.5, tau 0.1, N 100","z2_z",1.00343
+"correlation","rho 0.5, tau 0.1, N 100","coverage_z",0.949611
+"correlation","rho 0.3, tau 0.25, N 100","bias_r",0.00684361
+"correlation","rho 0.3, tau 0.25, N 100","bias_r_sd",0.0290719
+"correlation","rho 0.3, tau 0.25, N 100","z2_r",1.01158
+"correlation","rho 0.3, tau 0.25, N 100","coverage_r",0.954298
+"correlation","rho 0.3, tau 0.25, N 100","bias_z_sd",0.00539697
+"correlation","rho 0.3, tau 0.25, N 100","z2_z",1.00761
+"correlation","rho 0.3, tau 0.25, N 100","coverage_z",0.949183
+"correlation","rho 0.5, tau 0.25, N 100","bias_r",0.010234
+"correlation","rho 0.5, tau 0.25, N 100","bias_r_sd",0.0509039
+"correlation","rho 0.5, tau 0.25, N 100","z2_r",0.985935
+"correlation","rho 0.5, tau 0.25, N 100","coverage_r",0.959158
+"correlation","rho 0.5, tau 0.25, N 100","bias_z_sd",0.00907331
+"correlation","rho 0.5, tau 0.25, N 100","z2_z",1.00638
+"correlation","rho 0.5, tau 0.25, N 100","coverage_z",0.949652
+"correlation","rho 0.3, tau 0, N 200","bias_r",0.00488723
+"correlation","rho 0.3, tau 0, N 200","bias_r_sd",0.075668
+"correlation","rho 0.3, tau 0, N 200","z2_r",1.03372
+"correlation","rho 0.3, tau 0, N 200","coverage_r",0.945537
+"correlation","rho 0.3, tau 0, N 200","bias_z_sd",0.0106477
+"correlation","rho 0.3, tau 0, N 200","z2_z",0.999879
+"correlation","rho 0.3, tau 0, N 200","coverage_z",0.949938
+"correlation","rho 0.5, tau 0, N 200","bias_r",0.00668016
+"correlation","rho 0.5, tau 0, N 200","bias_r_sd",0.125216
+"correlation","rho 0.5, tau 0, N 200","z2_r",1.03853
+"correlation","rho 0.5, tau 0, N 200","coverage_r",0.944755
+"correlation","rho 0.5, tau 0, N 200","bias_z_sd",0.0177497
+"correlation","rho 0.5, tau 0, N 200","z2_z",0.999678
+"correlation","rho 0.5, tau 0, N 200","coverage_z",0.949729
+"correlation","rho 0.3, tau 0.1, N 200","bias_r",0.00451166
+"correlation","rho 0.3, tau 0.1, N 200","bias_r_sd",0.0407262
+"correlation","rho 0.3, tau 0.1, N 200","z2_r",1.01085
+"correlation","rho 0.3, tau 0.1, N 200","coverage_r",0.949048
+"correlation","rho 0.3, tau 0.1, N 200","bias_z_sd",0.00612331
+"correlation","rho 0.3, tau 0.1, N 200","z2_z",1.00299
+"correlation","rho 0.3, tau 0.1, N 200","coverage_z",0.949759
+"correlation","rho 0.5, tau 0.1, N 200","bias_r",0.00623566
+"correlation","rho 0.5, tau 0.1, N 200","bias_r_sd",0.0677447
+"correlation","rho 0.5, tau 0.1, N 200","z2_r",0.996111
+"correlation","rho 0.5, tau 0.1, N 200","coverage_r",0.951437
+"correlation","rho 0.5, tau 0.1, N 200","bias_z_sd",0.0102233
+"correlation","rho 0.5, tau 0.1, N 200","z2_z",1.0024
+"correlation","rho 0.5, tau 0.1, N 200","coverage_z",0.949491
+"correlation","rho 0.3, tau 0.25, N 200","bias_r",0.00343722
+"correlation","rho 0.3, tau 0.25, N 200","bias_r_sd",0.0151286
+"correlation","rho 0.3, tau 0.25, N 200","z2_r",1.00437
+"correlation","rho 0.3, tau 0.25, N 200","coverage_r",0.955255
+"correlation","rho 0.3, tau 0.25, N 200","bias_z_sd",0.00276845
+"correlation","rho 0.3, tau 0.25, N 200","z2_z",1.00406
+"correlation","rho 0.3, tau 0.25, N 200","coverage_z",0.94965
+"correlation","rho 0.5, tau 0.25, N 200","bias_r",0.00519643
+"correlation","rho 0.5, tau 0.25, N 200","bias_r_sd",0.0268171
+"correlation","rho 0.5, tau 0.25, N 200","z2_r",0.990269
+"correlation","rho 0.5, tau 0.25, N 200","coverage_r",0.958092
+"correlation","rho 0.5, tau 0.25, N 200","bias_z_sd",0.00465361
+"correlation","rho 0.5, tau 0.25, N 200","z2_z",1.00342
+"correlation","rho 0.5, tau 0.25, N 200","coverage_z",0.949438
+"correlation","rho 0.3, tau 0, N 400","bias_r",0.00241588
+"correlation","rho 0.3, tau 0, N 400","bias_r_sd",0.052997
+"correlation","rho 0.3, tau 0, N 400","z2_r",1.01657
+"correlation","rho 0.3, tau 0, N 400","coverage_r",0.948401
+"correlation","rho 0.3, tau 0, N 400","bias_z_sd",0.0075145
+"correlation","rho 0.3, tau 0, N 400","z2_z",0.999942
+"correlation","rho 0.3, tau 0, N 400","coverage_z",0.950498
+"correlation","rho 0.5, tau 0, N 400","bias_r",0.00331042
+"correlation","rho 0.5, tau 0, N 400","bias_r_sd",0.0880161
+"correlation","rho 0.5, tau 0, N 400","z2_r",1.01892
+"correlation","rho 0.5, tau 0, N 400","coverage_r",0.948652
+"correlation","rho 0.5, tau 0, N 400","bias_z_sd",0.0125254
+"correlation","rho 0.5, tau 0, N 400","z2_z",0.999841
+"correlation","rho 0.5, tau 0, N 400","coverage_z",0.949345
+"correlation","rho 0.3, tau 0.1, N 400","bias_r",0.00225083
+"correlation","rho 0.3, tau 0.1, N 400","bias_r_sd",0.0222685
+"correlation","rho 0.3, tau 0.1, N 400","z2_r",1.00342
+"correlation","rho 0.3, tau 0.1, N 400","coverage_r",0.950624
+"correlation","rho 0.3, tau 0.1, N 400","bias_z_sd",0.00334061
+"correlation","rho 0.3, tau 0.1, N 400","z2_z",1.0018
+"correlation","rho 0.3, tau 0.1, N 400","coverage_z",0.949454
+"correlation","rho 0.5, tau 0.1, N 400","bias_r",0.0031345
+"correlation","rho 0.5, tau 0.1, N 400","bias_r_sd",0.0373592
+"correlation","rho 0.5, tau 0.1, N 400","z2_r",0.99424
+"correlation","rho 0.5, tau 0.1, N 400","coverage_r",0.952264
+"correlation","rho 0.5, tau 0.1, N 400","bias_z_sd",0.00557685
+"correlation","rho 0.5, tau 0.1, N 400","z2_z",1.00147
+"correlation","rho 0.5, tau 0.1, N 400","coverage_z",0.949454
+"correlation","rho 0.3, tau 0.25, N 400","bias_r",0.00172369
+"correlation","rho 0.3, tau 0.25, N 400","bias_r_sd",0.00772836
+"correlation","rho 0.3, tau 0.25, N 400","z2_r",1.00179
+"correlation","rho 0.3, tau 0.25, N 400","coverage_r",0.955627
+"correlation","rho 0.3, tau 0.25, N 400","bias_z_sd",0.00140302
+"correlation","rho 0.3, tau 0.25, N 400","z2_z",1.0021
+"correlation","rho 0.3, tau 0.25, N 400","coverage_z",0.949684
+"correlation","rho 0.5, tau 0.25, N 400","bias_r",0.00262204
+"correlation","rho 0.5, tau 0.25, N 400","bias_r_sd",0.0137936
+"correlation","rho 0.5, tau 0.25, N 400","z2_r",0.994358
+"correlation","rho 0.5, tau 0.25, N 400","coverage_r",0.957425
+"correlation","rho 0.5, tau 0.25, N 400","bias_z_sd",0.00235823
+"correlation","rho 0.5, tau 0.25, N 400","z2_z",1.00177
+"correlation","rho 0.5, tau 0.25, N 400","coverage_z",0.949647
