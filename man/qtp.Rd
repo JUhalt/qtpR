@@ -142,6 +142,16 @@ do. In a calculation with the layout of the bundled TPB sheet, a known tau
 and honest commitments, it missed the first in 4\% of programs and the
 second in 50\% (\code{studies/skill-interval} in the package's repository).
 
+If effects are skewed or have extreme values, use the interval of the CRPS
+skill and not that of the log skill. In a simulation with 10 to 40 rows per
+relation the interval of the log skill missed in up to 23\% of programs, and
+that of the CRPS skill in up to 9\%, and in 8\% or less except when a tenth of the
+studies came from a second population. For a commitment close to
+the truth both intervals are too wide, so they hide a part of its advantage
+(\code{studies/sim17-distributions}). The interval speaks about the published
+record. It does not say what the skill would be if all studies that were
+done had been published (\code{studies/sim15-selection}).
+
 Each row is scored as a separate forecast. \code{ref_delta_se} treats the
 earlier rows as independent. The clustered standard errors allow for
 several rows of one source, but not for primary studies that different
@@ -170,7 +180,21 @@ far too few (77\% in the worst condition).
 }
 
 The simulated estimates were normal, with an average tau of at most .15
-and no selective publication. Real data can be less kind.
+and no selective publication. A later simulation with 10 to 40 rows per
+relation tried other effects and wrong SEs (\code{studies/sim17-distributions}).
+The 95\% intervals of a right commitment contained
+\itemize{
+\item 93\% to 96\% of the estimates with heavy tails, skewed effects, two
+populations of studies (30\% and 70\%), gross errors in 2\% of the rows, or
+SEs that were too small in half of the studies;
+\item 91\% to 94\% when a tenth of the studies came from a second population;
+\item 92\% to 95\% when all SEs were half as large as they should be, because the
+estimated tau takes up most of the error;
+\item 99\% when the SEs were too large and tau was 0.
+}
+
+The coverage of the 50\% intervals depends on the shape of the effects (42\%
+to 63\%). Selective publication is described in \code{studies/sim15-selection}.
 
 What this means for reading a fit:
 \itemize{

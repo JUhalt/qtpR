@@ -12,15 +12,23 @@
 #' *t*, quantiles. The SE is also taken as unrelated to the estimate. For a raw
 #' correlation this does not hold: the SE is computed from the correlation, so
 #' a sample that overestimates it gets too small an SE and too much weight in
-#' the reference. With samples below about 100, use Fisher z
-#' ([qtp_fisher_z()]), whose SE depends on the sample size only.
+#' the reference. Use Fisher z ([qtp_fisher_z()]), whose SE depends on the
+#' sample size only. In a simulation with raw correlations, paired tests took
+#' the side of the higher one of two equally wrong commitments: with 20 to 100
+#' people per sample in up to 47% of programs by the log score and 16% by the
+#' CRPS, and with 100 to 400 people in up to 16% and 13%. Fisher z is not the
+#' only way out: a reference that weights raw correlations by sample size had
+#' as small a mean error (`studies/sim17-distributions`). The package does not
+#' offer it.
 #'
 #' The continuous ranked probability score (CRPS) is in effect-size units,
 #' lower is better, and reduces to the absolute error when the predictive
 #' spread is zero. The log score is the log predictive density, higher is
 #' better. The standardized error \eqn{z = (y - \delta) / \sigma} should have
 #' mean near 0 (no bias) and mean square near 1 (honest uncertainty) when
-#' the commitments are calibrated; `covered_95` should then be near .95.
+#' the commitments are calibrated; `covered_95` should then be near .95. The
+#' mean square checks the variance of the forecasts and not the shape of the
+#' distribution. The coverage of a 50% interval depends on the shape as well.
 #'
 #' @inheritParams qtp_hq
 #' @param delta_se Uncertainty (SD) of each commitment. Use 0 for an exact

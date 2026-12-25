@@ -631,8 +631,9 @@ test_that("pit_commitment compares twice the median p with its threshold", {
   # The commitments fail and the reference passes: only an estimated tau can be the cause as well
   say <- function(...) branch_flags(qtp_check(branch_fit(branch_data(y), ...), checks = "calibration", B = 20, seed = 1),
                                     "pit_interpretation")$message
-  expect_match(say(), "points to a finding about the commitments. When relations have few estimates, the error of", fixed = TRUE)
-  expect_match(say(tau = .05), "points to a finding about the commitments\\.$")
+  expect_match(say(), paste("points to a finding about the commitments, or to effects that are not normal. Selective",
+                            "publication can cause it too. When relations have few estimates, the error of"), fixed = TRUE)
+  expect_match(say(tau = .05), "Selective publication can cause it too\\.$")
 })
 
 test_that("sources with several rows but one row per relation leave dependence open", {

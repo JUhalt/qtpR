@@ -35,7 +35,7 @@
 #' | `cluster_df` | serious | Below 4 degrees of freedom, cluster-robust tests are unreliable (Tipton 2015; Fisher & Tipton 2015) |
 #' | `effect_type` | serious, warning | Observed, corrected and partial correlations estimate different quantities (Schmidt & Hunter 2015) |
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
-#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`) |
+#' | `coverage_wide`, `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects only: with an estimated tau and heavy tails, strong skew or gross errors, `coverage_wide` warned about a right commitment in up to .61 of programs with 40 studies per relation (`studies/sim17-distributions`), so look at the shape of the estimates first |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
 #' | `trend` | warning | With independent estimates the test keeps its level (Knapp & Hartung 2003; `studies/sim14-simple-methods`); .05 is divided by the number of relations tested. With two correlated estimates from each source it warned in up to .157 of sound programs, so check such a warning with one estimate per source |
 #'
@@ -283,7 +283,10 @@
 #' * `pet`: the same regression on the SE (descriptive), for relations with
 #'   at least `min_k_pet` rows from 3 or more years and 3 or more different
 #'   SEs. The table `trend` lists every relation with at least the smallest
-#'   of `min_k_trend`, `min_k_trend_flag` and `min_k_pet` rows.
+#'   of `min_k_trend`, `min_k_trend_flag` and `min_k_pet` rows. A clean `pet`
+#'   does not show that a record is free of selection: it missed even strong
+#'   selection in about half of the programs. And with 6 relations it gave a
+#'   finding by chance in about one program of four (`studies/sim15-selection`).
 #' * `labels_case`, `labels_variants`, `labels_single`: relation labels
 #'   differing only in case, or in punctuation (periods included) and
 #'   spacing, labels that extend another label (subgroups or moderators) and
@@ -311,7 +314,18 @@
 #' and a shift is past the cut-off (`top_shift_se` is infinite); the message says
 #' so.
 #' `skill_log_tails` notes a log-score skill whose mean and median differ in
-#' sign or by more than one SE.
+#' sign or by more than one SE. Neither score is safe from extreme results. When
+#' two commitments are compared, one extreme result has a limited effect on
+#' the CRPS and an unlimited one on the log score. In programs with this note
+#' the CRPS ranked two commitments wrongly less often when a tenth of the
+#' studies came from a second population (.108 against .132). For two other
+#' kinds of extreme results no advantage was shown. Against the running
+#' reference the log skill had the wrong sign less often than the CRPS skill
+#' (.046 against .061), with normal effects as well (.029 against .053). This
+#' comes from wrong commitments. For a right one the log skill was below 0 more
+#' often (.076 against .016). The median describes the rows and is no better
+#' guide: it was above 0 for a wrong commitment in .32
+#' (`studies/sim17-distributions`).
 #'
 #' @section Group 7, legacy HQ/TQ and Bayes factor (`"hq"`):
 #' With \eqn{U = \log((1 - \beta)/\alpha)} and \eqn{D = \log(\beta/(1 - \alpha))},
@@ -339,6 +353,31 @@
 #' `x$hq`, `top5_share` and `hq_unscaled_top5_share` are shares of the signed
 #' sum, which can lie outside 0 to 1; the checks use `top5_abs_share` and
 #' `hq_unscaled_top5_abs_share`.
+#'
+#' @section When a right commitment gets a finding:
+#' `pit_commitment`, `tails`, `coverage_narrow`, `coverage_wide` and
+#' `founder_deviation` ask whether the later estimates fit the commitment.
+#' They assume normal effects, right SEs and a complete record. If one of
+#' these is wrong, they often give a finding although the commitment states the
+#' true mean. Two simulations with 6 relations show how often at least one of
+#' the five did so:
+#'
+#' | The record | Studies per relation | Programs with a finding | By chance |
+#' |---|---|---|---|
+#' | Heavy tails (*t* with 3 df), tau .25 | 20 | .59 | .15 |
+#' | Mild skew (1), tau .25 | 20 | .41 | .15 |
+#' | Strong skew (2), tau .25 | 20 | .87 | .15 |
+#' | Gross errors in 2% of the rows, tau .25 | 20 | .57 | .15 |
+#' | SEs a quarter too large, tau 0 | 20 | .66 | .29 |
+#' | Half of the results that are not significant are unpublished, true mean .2, tau .10 | 20 | .85 | .14 |
+#'
+#' The rows on the shape of the effects and on the SEs are from
+#' `studies/sim17-distributions`, the last one is from `studies/sim15-selection`. With
+#' 40 studies the rates for the shapes are higher still. So look at the distribution of the estimates,
+#' the SEs and the completeness of the record before you read a finding as one
+#' about the commitment. A clean result is no evidence for normal effects or
+#' for a complete record: with 20 studies per relation no check found the
+#' shape of the effects reliably.
 #'
 #' @section Thresholds:
 #' [qtp_check_thresholds()] returns the defaults; override entries with
@@ -2766,7 +2805,7 @@ check_run <- function(cf, opt) {
       interp <- if (cfail && !rfail && opt$B == 0L && cal$shared_r2[1L] > 0)
         "The reference forecaster passes and the commitments fail on all rows, but with B = 0 the commitment test ignores the error that rows scored against one commitment share, so it rejects too often; rerun with B > 0 before reading this as a finding about the commitments." else
         if (cfail && !rfail)
-        paste0("The reference forecaster passes and the commitments fail. Both use the same normal model and tau, so this points to a finding about the commitments.",
+        paste0("The reference forecaster passes and the commitments fail. Both use the same normal model and tau, so this points to a finding about the commitments, or to effects that are not normal. Selective publication can cause it too.",
                if (cf$mode != "supplied") " When relations have few estimates, the error of the estimated tau can cause it too.") else
           if (cfail && rfail)
             "Both fail: the shared predictive model (tau, normality, SEs, dependence) is suspect, so commitment calibration cannot be interpreted on its own; skill, a difference, may still be." else
@@ -3143,7 +3182,7 @@ check_run <- function(cf, opt) {
       flag(A, "skill_log_tails", "program", NA, "mean_minus_median", sl$mean - sl$median,
            "same sign and |mean - median| <= 1 SE", if (tails) "note" else "ok",
            sprintf("skill_log: mean %.3f, median %.3f, 10%% trimmed mean %.3f.%s", sl$mean, sl$median,
-                   sl$trimmed10, if (apart) " Its mean is driven by tails; lead with skill_crps." else if (tails)
+                   sl$trimmed10, if (apart) " Its mean is driven by tails; report both, next to skill_crps." else if (tails)
                      " Mean and median do not have the same sign but are within 1 SE of each other, so the direction of log skill is unclear." else ""))
     }
   }

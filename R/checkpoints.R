@@ -227,6 +227,14 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' example shows this. Do not pass `fit$rows$delta_se` itself: its blank
 #' cells give `NA` for `log_score_gain` and `crps_gain`, and
 #' [summary()][summary.qtp_comparison] then leaves those observations out.
+#' @section Effects that are not normal:
+#' When two commitments err as often upwards as downwards, a test of the mean
+#' CRPS gain keeps its error rate with more kinds of effects than one of the
+#' mean log score gain. With skewed effects the CRPS favors commitments between
+#' the mean and the median, so a small difference between two commitments on
+#' opposite sides of the mean is no evidence that one is closer to the mean.
+#' The test of the log score takes a side there too. See [qtp_versions()] for
+#' the reasons and the numbers.
 #' @return A data frame of class `qtp_comparison` with one row per
 #'   observation and columns `estimate`, `predecessor`, `revised`,
 #'   `absolute_error_gain`, `squared_error_gain`,

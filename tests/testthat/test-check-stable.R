@@ -86,7 +86,7 @@ test_that("the text on log skill separates tails from a sign", {
     if (abs(r$row$mean - r$row$median) > r$row$se_cr2) {
       seen[["tails"]] <- TRUE
       expect_match(r$flag$message, "driven by tails")
-      expect_match(r$advice, "driven by a few extreme rows")
+      expect_match(r$advice, "^Mean and median log skill disagree")
     } else {
       seen[["sign"]] <- TRUE
       expect_match(r$flag$message, "the direction of log skill is unclear")

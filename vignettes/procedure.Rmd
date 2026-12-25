@@ -447,7 +447,7 @@ hs <- per_review$crps[per_review$component == "analysis" &
 
 `qtp_decompose(fit)` gives the same split per review, and `qtp_decompose(fit, "sample_set")` per stratum.
 
-**Publication.** Only `r sum(!samples$published)` of the `r n_samples` samples are unpublished, too few for a stratum; the small-study check of Step 4 is the available evidence here.
+**Publication.** Only `r sum(!samples$published)` of the `r n_samples` samples are unpublished, too few for a stratum; the small-study check of Step 4 is the available evidence here. It is weak evidence: in a simulation it missed even strong selection in about half of the programs (`studies/sim15-selection`).
 
 **Sensitivity.** Each refit changes one choice of the evaluation:
 

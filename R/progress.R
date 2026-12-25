@@ -314,6 +314,17 @@
 #'    errors, the generating model above, and that members missing from the
 #'    data are independent across reviews.
 #'
+#'     *Effects that are not normal, and wrong SEs* (`studies/sim17-distributions`,
+#'     one relation, three reviews with 10, 20 and 30 samples of their own, and
+#'     18 or 36 later samples). With normal effects and SEs that were all half
+#'     as large or a quarter too large, no test at .05 rejected a stable effect in more than 6% of
+#'     programs. With strong skew, or when a tenth of the samples came from a
+#'     second population, `p_stable_crps` and the CRPS test by relation
+#'     rejected in up to 11%. With heavy tails, two populations (30% and
+#'     70%), gross errors in 2% of the samples, or SEs that were wrong in half
+#'     of the samples it is not settled: rates of up to 10%, 8%, 9% and 8% are
+#'     possible.
+#'
 #'     *Reviews that ignore dependence.* A review that pools several samples
 #'     per paper as if they were independent states an SE that is too small,
 #'     and the tests then reject too often. With three samples per paper whose
