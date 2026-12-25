@@ -1,0 +1,559 @@
+Gate 1, no cell failed: passed 
+Gate 2, the redrawn programs give the stored values, largest gap 7.1e-15 : passed 
+Gate 3, mean scores meet their expected values (z below 4): passed 
+Gate 4, planted scores: passed 
+29760 programs in 1488 cells
+ study scenario programs hq_no_criterion crps_true_tau
+    2a     away      960          0.5414        -0.201
+    2a constant      960          1.7247        -0.282
+    2a   toward      960         -1.9363        -0.849
+    2b       D1     1920          0.5716        -0.569
+    2b       D2     1920          0.1127         0.572
+    2b       D3     1920          0.4780        -0.235
+    2b        M     1920          1.1406         0.218
+    2b  M_scope     1920         -0.2987        -0.226
+    2b       P1     1920         -1.2146         0.654
+    2b       P2     1920         -0.5296         0.281
+    2b       P3     1920         -1.1296         0.161
+    2b       S1     1920          1.3451         1.668
+    2b       S2     1920          0.9241         0.517
+   2bh       D4     1920         -0.2117         2.569
+   2bh       M2     1920         -0.0381        -1.310
+   2bh       P4     1920          1.4364         0.788
+   2bh       S3     1920          0.8648        -1.846
+    rows  what        scope truth                   pairs_of  score  pairs value   mc_se
+ planted level same setting error                        all chance 758400 0.503 0.00272
+ planted level same setting error                        all   same 758400 1.000 0.00000
+ planted level same setting error  better has larger effects chance 350524 0.503 0.00319
+ planted level same setting error  better has larger effects   same 350524 1.000 0.00000
+ planted level same setting error better has smaller effects chance 363968 0.502 0.00406
+ planted level same setting error better has smaller effects   same 363968 1.000 0.00000
+ planted level same setting error              equal effects chance  43908 0.504 0.00338
+ planted level same setting error              equal effects   same  43908 1.000 0.00000
+93.9 minutes to draw and score with 2 workers
+
+Rule 1. Same setting. Share of pairs in which the form ranks the more accurate (or more improved) program higher
+      rows  what            score equal equal_se larger larger_se smaller smaller_se informative turned_round
+   meta 2b level               hq 0.704  0.00256  0.944  0.001357  0.1452   0.000774        TRUE         TRUE
+   meta 2b level  hq_no_criterion 0.729  0.00308  0.968  0.000759  0.0970   0.000844        TRUE         TRUE
+   meta 2b level      hq_positive 0.671  0.00199  0.941  0.001323  0.1303   0.000753        TRUE         TRUE
+   meta 2b level        hq_scaled 0.725  0.00338  0.968  0.000796  0.0941   0.000789        TRUE         TRUE
+   meta 2b level               tq 0.685  0.00253  0.907  0.001614  0.2438   0.001214        TRUE         TRUE
+   meta 2b level   tq_accumulated 0.688  0.00248  0.907  0.001614  0.2464   0.001204        TRUE         TRUE
+   meta 2b level        tq_scaled 0.696  0.00298  0.935  0.001215  0.1802   0.000533        TRUE         TRUE
+   meta 2b level  tq_scaled_slope 0.709  0.00256  0.925  0.001161  0.2292   0.001030        TRUE         TRUE
+   meta 2b level         tq_slope 0.697  0.00282  0.897  0.001640  0.2875   0.001605        TRUE         TRUE
+   meta 2b trend               hq 0.665  0.00234  0.889  0.001440  0.3330   0.001378        TRUE         TRUE
+   meta 2b trend  hq_no_criterion 0.723  0.00390  0.940  0.000908  0.1942   0.001357        TRUE         TRUE
+   meta 2b trend      hq_positive 0.653  0.00287  0.882  0.001561  0.3050   0.000998        TRUE         TRUE
+   meta 2b trend        hq_scaled 0.720  0.00331  0.941  0.000947  0.1903   0.001456        TRUE         TRUE
+   meta 2b trend        tq_change 0.623  0.00378  0.699  0.002360  0.4755   0.001619        TRUE         TRUE
+   meta 2b trend tq_scaled_change 0.649  0.00370  0.721  0.001936  0.3805   0.001389        TRUE         TRUE
+   meta 2b trend  tq_scaled_slope 0.523  0.00532  0.449  0.002254  0.5440   0.001741        TRUE        FALSE
+   meta 2b trend         tq_slope 0.532  0.00568  0.449  0.001950  0.5817   0.002536        TRUE        FALSE
+  meta 2bh level               hq 0.839  0.00323  0.982  0.000751  0.4751   0.002031        TRUE         TRUE
+  meta 2bh level  hq_no_criterion 0.864  0.00145  0.993  0.000312  0.4640   0.001868        TRUE         TRUE
+  meta 2bh level      hq_positive 0.832  0.00311  0.981  0.000907  0.4609   0.002002        TRUE         TRUE
+  meta 2bh level        hq_scaled 0.861  0.00186  0.993  0.000405  0.4634   0.002211        TRUE         TRUE
+  meta 2bh level               tq 0.768  0.00301  0.957  0.000975  0.4507   0.001870        TRUE         TRUE
+  meta 2bh level   tq_accumulated 0.772  0.00296  0.957  0.000920  0.4526   0.001626        TRUE         TRUE
+  meta 2bh level        tq_scaled 0.768  0.00261  0.961  0.000953  0.4432   0.001942        TRUE         TRUE
+  meta 2bh level  tq_scaled_slope 0.853  0.00326  0.990  0.000640  0.4697   0.002428        TRUE         TRUE
+  meta 2bh level         tq_slope 0.831  0.00206  0.979  0.000824  0.4767   0.002332        TRUE         TRUE
+  meta 2bh trend               hq 0.763  0.00211  0.774  0.006973  0.4979   0.008769        TRUE        FALSE
+  meta 2bh trend  hq_no_criterion 0.867  0.00257  0.905  0.003458  0.4944   0.006780        TRUE        FALSE
+  meta 2bh trend      hq_positive 0.747  0.00245  0.765  0.007688  0.4705   0.009917        TRUE         TRUE
+  meta 2bh trend        hq_scaled 0.861  0.00280  0.900  0.004227  0.4822   0.007752        TRUE         TRUE
+  meta 2bh trend        tq_change 0.705  0.00254  0.584  0.010247  0.5457   0.005858        TRUE        FALSE
+  meta 2bh trend tq_scaled_change 0.755  0.00185  0.587  0.010682  0.5540   0.004683        TRUE        FALSE
+  meta 2bh trend  tq_scaled_slope 0.561  0.00207  0.519  0.008129  0.5259   0.005978        TRUE        FALSE
+  meta 2bh trend         tq_slope 0.559  0.00185  0.518  0.008072  0.5243   0.005861        TRUE        FALSE
+  study 2b level               hq 0.807  0.00181  0.994  0.000144  0.0979   0.000876        TRUE         TRUE
+  study 2b level  hq_no_criterion 0.833  0.00201  0.996  0.000139  0.1017   0.000770        TRUE         TRUE
+  study 2b level      hq_positive 0.670  0.00376  0.983  0.000186  0.0623   0.000781        TRUE         TRUE
+  study 2b level        hq_scaled 0.814  0.00227  0.995  0.000147  0.0960   0.000963        TRUE         TRUE
+  study 2b level               tq 0.724  0.00226  0.950  0.000867  0.1953   0.000974        TRUE         TRUE
+  study 2b level   tq_accumulated 0.731  0.00226  0.948  0.000835  0.2072   0.000876        TRUE         TRUE
+  study 2b level        tq_scaled 0.724  0.00185  0.951  0.000792  0.1911   0.000951        TRUE         TRUE
+  study 2b level  tq_scaled_slope 0.744  0.00105  0.941  0.000595  0.2456   0.001040        TRUE         TRUE
+  study 2b level         tq_slope 0.743  0.00167  0.938  0.000608  0.2502   0.001095        TRUE         TRUE
+  study 2b trend               hq 0.656  0.00413  0.941  0.001551  0.1828   0.001354        TRUE         TRUE
+  study 2b trend  hq_no_criterion 0.687  0.00395  0.951  0.000917  0.1906   0.001477        TRUE         TRUE
+  study 2b trend      hq_positive 0.622  0.00405  0.925  0.001647  0.1199   0.001111        TRUE         TRUE
+  study 2b trend        hq_scaled 0.669  0.00405  0.947  0.000738  0.1760   0.001210        TRUE         TRUE
+  study 2b trend        tq_change 0.593  0.00432  0.755  0.001077  0.3342   0.001561        TRUE         TRUE
+  study 2b trend tq_scaled_change 0.594  0.00357  0.756  0.001165  0.3329   0.001200        TRUE         TRUE
+  study 2b trend  tq_scaled_slope 0.547  0.00485  0.497  0.001503  0.5138   0.001847        TRUE        FALSE
+  study 2b trend         tq_slope 0.547  0.00509  0.500  0.001696  0.5126   0.002019        TRUE        FALSE
+ study 2bh level               hq 0.842  0.00368  0.988  0.000720  0.4605   0.002446        TRUE         TRUE
+ study 2bh level  hq_no_criterion 0.865  0.00283  0.993  0.000566  0.4610   0.001497        TRUE         TRUE
+ study 2bh level      hq_positive 0.791  0.00368  0.981  0.001287  0.4504   0.002642        TRUE         TRUE
+ study 2bh level        hq_scaled 0.843  0.00292  0.989  0.000808  0.4566   0.002366        TRUE         TRUE
+ study 2bh level               tq 0.740  0.00303  0.951  0.001345  0.4401   0.002204        TRUE         TRUE
+ study 2bh level   tq_accumulated 0.758  0.00326  0.952  0.001130  0.4414   0.001559        TRUE         TRUE
+ study 2bh level        tq_scaled 0.734  0.00236  0.951  0.001660  0.4378   0.002423        TRUE         TRUE
+ study 2bh level  tq_scaled_slope 0.807  0.00302  0.976  0.000620  0.4645   0.002921        TRUE         TRUE
+ study 2bh level         tq_slope 0.809  0.00281  0.975  0.000431  0.4663   0.002673        TRUE         TRUE
+ study 2bh trend               hq 0.829  0.00335  0.845  0.004994  0.4874   0.007873        TRUE        FALSE
+ study 2bh trend  hq_no_criterion 0.847  0.00273  0.858  0.006160  0.5029   0.008864        TRUE        FALSE
+ study 2bh trend      hq_positive 0.751  0.00380  0.811  0.005290  0.4210   0.008451        TRUE         TRUE
+ study 2bh trend        hq_scaled 0.834  0.00329  0.861  0.007347  0.4787   0.010044        TRUE         TRUE
+ study 2bh trend        tq_change 0.708  0.00328  0.589  0.009139  0.5476   0.005573        TRUE        FALSE
+ study 2bh trend tq_scaled_change 0.706  0.00203  0.584  0.009459  0.5480   0.005987        TRUE        FALSE
+ study 2bh trend  tq_scaled_slope 0.555  0.00135  0.518  0.008305  0.5202   0.007811        TRUE        FALSE
+ study 2bh trend         tq_slope 0.555  0.00147  0.517  0.008263  0.5194   0.007359        TRUE        FALSE
+
+Rule 2. The best HQ form of each set of pairs, chosen afterwards, against the accuracy score fixed in the protocol
+      rows  what        scope                   pairs_of  pairs     best_hq_form hq_value accuracy_value accuracy_minus_hq    mc_se                   verdict
+   meta 2b level  any setting                        all 758400         tq_slope   0.5843          0.741           0.15638 0.001581     accuracy score better
+   meta 2b level  any setting  better has larger effects 348480        hq_scaled   0.9676          0.766          -0.20205 0.000976                 HQ better
+   meta 2b level  any setting better has smaller effects 365091         tq_slope   0.3553          0.715           0.35934 0.001911     accuracy score better
+   meta 2b level  any setting              equal effects  44829  hq_no_criterion   0.7183          0.759           0.04107 0.003646     accuracy score better
+   meta 2b level  any setting           rank correlation     NA         tq_slope   0.2421          0.615           0.37318 0.004469     accuracy score better
+   meta 2b level  any setting true difference .02 to .05 165318         tq_slope   0.5612          0.698           0.13679 0.003301     accuracy score better
+   meta 2b level  any setting true difference .05 to .10 216148         tq_slope   0.5805          0.751           0.17080 0.002470     accuracy score better
+   meta 2b level  any setting  true difference above .10 225193         tq_slope   0.6574          0.867           0.20932 0.002142     accuracy score better
+   meta 2b level  any setting  true difference below .02 151741               hq   0.5143          0.585           0.07063 0.002908     accuracy score better
+   meta 2b level same setting                        all 758400         tq_slope   0.5917          0.797           0.20559 0.001244     accuracy score better
+   meta 2b level same setting  better has larger effects 348382        hq_scaled   0.9679          0.799          -0.16864 0.000862                 HQ better
+   meta 2b level same setting better has smaller effects 365039         tq_slope   0.2875          0.793           0.50514 0.001372     accuracy score better
+   meta 2b level same setting              equal effects  44979  hq_no_criterion   0.7293          0.819           0.09009 0.002832     accuracy score better
+   meta 2b level same setting           rank correlation     NA         tq_slope   0.2604          0.726           0.46586 0.003559     accuracy score better
+   meta 2b level same setting true difference .02 to .05 158325  tq_scaled_slope   0.5580          0.751           0.19348 0.002532     accuracy score better
+   meta 2b level same setting true difference .05 to .10 217459         tq_slope   0.5897          0.843           0.25322 0.002990     accuracy score better
+   meta 2b level same setting  true difference above .10 226311         tq_slope   0.6799          0.924           0.24377 0.002263     accuracy score better
+   meta 2b level same setting  true difference below .02 156305  hq_no_criterion   0.5104          0.597           0.08674 0.001424     accuracy score better
+   meta 2b trend  any setting                        all 726337               hq   0.5689          0.706           0.13717 0.002144     accuracy score better
+   meta 2b trend  any setting  better has larger effects 232836        hq_scaled   0.9388          0.731          -0.20816 0.001790                 HQ better
+   meta 2b trend  any setting better has smaller effects 378376         tq_slope   0.5321          0.673           0.14115 0.001920     accuracy score better
+   meta 2b trend  any setting              equal effects 115125  hq_no_criterion   0.7153          0.764           0.04909 0.002977     accuracy score better
+   meta 2b trend  any setting           rank correlation     NA               hq   0.1965          0.546           0.34973 0.005796     accuracy score better
+   meta 2b trend  any setting true difference .02 to .05  76141 tq_scaled_change   0.5789          0.604           0.02478 0.007608     accuracy score better
+   meta 2b trend  any setting true difference .05 to .10  80631               hq   0.5101          0.748           0.23780 0.005555     accuracy score better
+   meta 2b trend  any setting  true difference above .10 378035               hq   0.6218          0.799           0.17746 0.002142     accuracy score better
+   meta 2b trend  any setting  true difference below .02 191530 tq_scaled_change   0.5345          0.545           0.01071 0.003666 no difference that counts
+   meta 2b trend same setting                        all 728021        tq_change   0.5702          0.809           0.23857 0.001667     accuracy score better
+   meta 2b trend same setting  better has larger effects 233765        hq_scaled   0.9415          0.761          -0.18002 0.003656                 HQ better
+   meta 2b trend same setting better has smaller effects 380457         tq_slope   0.5817          0.836           0.25467 0.002769     accuracy score better
+   meta 2b trend same setting              equal effects 113799  hq_no_criterion   0.7226          0.814           0.09124 0.003934     accuracy score better
+   meta 2b trend same setting           rank correlation     NA        tq_change   0.1985          0.757           0.55835 0.004491     accuracy score better
+   meta 2b trend same setting true difference .02 to .05  73693 tq_scaled_change   0.6195          0.743           0.12306 0.005768     accuracy score better
+   meta 2b trend same setting true difference .05 to .10  79403               hq   0.5153          0.859           0.34344 0.003258     accuracy score better
+   meta 2b trend same setting  true difference above .10 383839               hq   0.6104          0.925           0.31484 0.002467     accuracy score better
+   meta 2b trend same setting  true difference below .02 191086 tq_scaled_change   0.5487          0.580           0.03094 0.002988     accuracy score better
+  meta 2bh level  any setting                        all 119040  hq_no_criterion   0.7303          0.915           0.18485 0.001427     accuracy score better
+  meta 2bh level  any setting  better has larger effects  48800  hq_no_criterion   0.9931          0.907          -0.08654 0.002115                 HQ better
+  meta 2bh level  any setting better has smaller effects  55509         tq_slope   0.5144          0.928           0.41349 0.002319     accuracy score better
+  meta 2bh level  any setting              equal effects  14731  hq_no_criterion   0.8636          0.896           0.03252 0.004594     accuracy score better
+  meta 2bh level  any setting           rank correlation     NA  hq_no_criterion   0.6363          0.950           0.31333 0.003108     accuracy score better
+  meta 2bh level  any setting true difference .02 to .05  29215  hq_no_criterion   0.6347          0.900           0.26490 0.004094     accuracy score better
+  meta 2bh level  any setting true difference .05 to .10  30233  hq_no_criterion   0.7392          0.995           0.25585 0.003451     accuracy score better
+  meta 2bh level  any setting  true difference above .10  39608        hq_scaled   0.8906          1.000           0.10940 0.002762     accuracy score better
+  meta 2bh level  any setting  true difference below .02  19984  hq_no_criterion   0.5405          0.649           0.10859 0.005433     accuracy score better
+  meta 2bh level same setting                        all 119040  tq_scaled_slope   0.7311          0.926           0.19478 0.002026     accuracy score better
+  meta 2bh level same setting  better has larger effects  49256  hq_no_criterion   0.9929          0.919          -0.07422 0.002225                 HQ better
+  meta 2bh level same setting better has smaller effects  55522         tq_slope   0.4767          0.933           0.45671 0.001575     accuracy score better
+  meta 2bh level same setting              equal effects  14262  hq_no_criterion   0.8644          0.921           0.05693 0.002909     accuracy score better
+  meta 2bh level same setting           rank correlation     NA  tq_scaled_slope   0.6453          0.954           0.30905 0.004227     accuracy score better
+  meta 2bh level same setting true difference .02 to .05  19736  tq_scaled_slope   0.6606          0.961           0.30029 0.004545     accuracy score better
+  meta 2bh level same setting true difference .05 to .10  31745  hq_no_criterion   0.7424          0.999           0.25670 0.002292     accuracy score better
+  meta 2bh level same setting  true difference above .10  40733  tq_scaled_slope   0.8895          1.000           0.11055 0.002062     accuracy score better
+  meta 2bh level same setting  true difference below .02  26826  tq_scaled_slope   0.5411          0.701           0.15960 0.005732     accuracy score better
+  meta 2bh trend  any setting                        all 111640  hq_no_criterion   0.7963          0.846           0.04979 0.003662     accuracy score better
+  meta 2bh trend  any setting  better has larger effects  20830  hq_no_criterion   0.9029          0.785          -0.11800 0.007898                 HQ better
+  meta 2bh trend  any setting better has smaller effects  20838        tq_change   0.5499          0.790           0.24033 0.004058     accuracy score better
+  meta 2bh trend  any setting              equal effects  69972  hq_no_criterion   0.8556          0.881           0.02532 0.002237     accuracy score better
+  meta 2bh trend  any setting           rank correlation     NA  hq_no_criterion   0.7387          0.839           0.09989 0.006202     accuracy score better
+  meta 2bh trend  any setting true difference .02 to .05   9890  hq_no_criterion   0.5584          0.578           0.01982 0.015805 no difference that counts
+  meta 2bh trend  any setting true difference .05 to .10   2535               hq   0.6544          0.579          -0.07495 0.044083 no difference that counts
+  meta 2bh trend  any setting  true difference above .10  74423  hq_no_criterion   0.9270          0.994           0.06734 0.002731     accuracy score better
+  meta 2bh trend  any setting  true difference below .02  24792  hq_no_criterion   0.5166          0.535           0.01843 0.004744 no difference that counts
+  meta 2bh trend same setting                        all 112320  hq_no_criterion   0.8042          0.875           0.07082 0.002533     accuracy score better
+  meta 2bh trend same setting  better has larger effects  21177  hq_no_criterion   0.9047          0.834          -0.07088 0.005100                 HQ better
+  meta 2bh trend same setting better has smaller effects  21041 tq_scaled_change   0.5540          0.827           0.27342 0.004054     accuracy score better
+  meta 2bh trend same setting              equal effects  70102  hq_no_criterion   0.8669          0.902           0.03493 0.002586     accuracy score better
+  meta 2bh trend same setting           rank correlation     NA  hq_no_criterion   0.7576          0.884           0.12619 0.004733     accuracy score better
+  meta 2bh trend same setting true difference .02 to .05   9390  hq_no_criterion   0.5512          0.665           0.11384 0.015632     accuracy score better
+  meta 2bh trend same setting true difference .05 to .10   2456               hq   0.6327          0.816           0.18282 0.026897     accuracy score better
+  meta 2bh trend same setting  true difference above .10  76760  hq_no_criterion   0.9272          0.999           0.07147 0.002041     accuracy score better
+  meta 2bh trend same setting  true difference below .02  23714  hq_no_criterion   0.5256          0.564           0.03833 0.006096     accuracy score better
+  study 2b level  any setting                        all 758400         tq_slope   0.5837          0.848           0.26405 0.001339     accuracy score better
+  study 2b level  any setting  better has larger effects 349994  hq_no_criterion   0.9959          0.862          -0.13363 0.000723                 HQ better
+  study 2b level  any setting better has smaller effects 364327         tq_slope   0.3741          0.835           0.46095 0.001985     accuracy score better
+  study 2b level  any setting              equal effects  44079  hq_no_criterion   0.8245          0.838           0.01320 0.001901 no difference that counts
+  study 2b level  any setting           rank correlation     NA         tq_slope   0.2411          0.868           0.62723 0.003646     accuracy score better
+  study 2b level  any setting true difference .02 to .05 167423         tq_slope   0.5535          0.773           0.21938 0.002205     accuracy score better
+  study 2b level  any setting true difference .05 to .10 216769  tq_scaled_slope   0.5874          0.919           0.33123 0.001890     accuracy score better
+  study 2b level  any setting  true difference above .10 220217         tq_slope   0.6527          0.995           0.34271 0.002164     accuracy score better
+  study 2b level  any setting  true difference below .02 153991               hq   0.5213          0.618           0.09686 0.002810     accuracy score better
+  study 2b level same setting                        all 758400         tq_slope   0.5968          0.901           0.30422 0.001205     accuracy score better
+  study 2b level same setting  better has larger effects 350524  hq_no_criterion   0.9959          0.894          -0.10148 0.001508                 HQ better
+  study 2b level same setting better has smaller effects 363968         tq_slope   0.2502          0.908           0.65753 0.001709     accuracy score better
+  study 2b level same setting              equal effects  43908  hq_no_criterion   0.8326          0.898           0.06550 0.002151     accuracy score better
+  study 2b level same setting           rank correlation     NA         tq_slope   0.2735          0.941           0.66718 0.002734     accuracy score better
+  study 2b level same setting true difference .02 to .05 160502         tq_slope   0.5684          0.896           0.32792 0.002260     accuracy score better
+  study 2b level same setting true difference .05 to .10 216985         tq_slope   0.5985          0.989           0.39085 0.002361     accuracy score better
+  study 2b level same setting  true difference above .10 221375         tq_slope   0.6733          0.999           0.32619 0.001666     accuracy score better
+  study 2b level same setting  true difference below .02 159538               hq   0.5188          0.649           0.13023 0.002046     accuracy score better
+  study 2b trend  any setting                        all 726337  hq_no_criterion   0.5111          0.760           0.24914 0.001923     accuracy score better
+  study 2b trend  any setting  better has larger effects 234410  hq_no_criterion   0.9508          0.806          -0.14457 0.002610                 HQ better
+  study 2b trend  any setting better has smaller effects 378811  tq_scaled_slope   0.4922          0.734           0.24185 0.002204     accuracy score better
+  study 2b trend  any setting              equal effects 113116  hq_no_criterion   0.6747          0.753           0.07801 0.004893     accuracy score better
+  study 2b trend  any setting           rank correlation     NA        tq_change   0.0322          0.672           0.64031 0.004845     accuracy score better
+  study 2b trend  any setting true difference .02 to .05  74060  tq_scaled_slope   0.5621          0.618           0.05636 0.008017     accuracy score better
+  study 2b trend  any setting true difference .05 to .10  84840  hq_no_criterion   0.5248          0.774           0.24907 0.003779     accuracy score better
+  study 2b trend  any setting  true difference above .10 376585  hq_no_criterion   0.5134          0.898           0.38489 0.003144     accuracy score better
+  study 2b trend  any setting  true difference below .02 190852  tq_scaled_slope   0.5279          0.537           0.00897 0.004438 no difference that counts
+  study 2b trend same setting                        all 728021         tq_slope   0.5138          0.820           0.30673 0.002009     accuracy score better
+  study 2b trend same setting  better has larger effects 234977  hq_no_criterion   0.9513          0.782          -0.16961 0.002556                 HQ better
+  study 2b trend same setting better has smaller effects 380455  tq_scaled_slope   0.5138          0.854           0.34069 0.002502     accuracy score better
+  study 2b trend same setting              equal effects 112589  hq_no_criterion   0.6875          0.787           0.09908 0.005435     accuracy score better
+  study 2b trend same setting           rank correlation     NA         tq_slope   0.0355          0.783           0.74720 0.004503     accuracy score better
+  study 2b trend same setting true difference .02 to .05  71617         tq_slope   0.5907          0.673           0.08210 0.004859     accuracy score better
+  study 2b trend same setting true difference .05 to .10  83414  hq_no_criterion   0.5247          0.853           0.32818 0.005235     accuracy score better
+  study 2b trend same setting  true difference above .10 382328  hq_no_criterion   0.5156          0.976           0.46081 0.003307     accuracy score better
+  study 2b trend same setting  true difference below .02 190662        tq_change   0.5379          0.549           0.01131 0.002840 no difference that counts
+ study 2bh level  any setting                        all 119040  hq_no_criterion   0.7291          0.880           0.15107 0.001878     accuracy score better
+ study 2bh level  any setting  better has larger effects  49009  hq_no_criterion   0.9922          0.870          -0.12214 0.002244                 HQ better
+ study 2bh level  any setting better has smaller effects  55309         tq_slope   0.5257          0.894           0.36849 0.004606     accuracy score better
+ study 2bh level  any setting              equal effects  14722  hq_no_criterion   0.8599          0.861           0.00115 0.004146 no difference that counts
+ study 2bh level  any setting           rank correlation     NA  hq_no_criterion   0.6339          0.906           0.27232 0.004037     accuracy score better
+ study 2bh level  any setting true difference .02 to .05  28281  hq_no_criterion   0.6342          0.828           0.19398 0.004671     accuracy score better
+ study 2bh level  any setting true difference .05 to .10  30439  hq_no_criterion   0.7391          0.967           0.22836 0.003861     accuracy score better
+ study 2bh level  any setting  true difference above .10  38975  hq_no_criterion   0.8909          1.000           0.10886 0.002732     accuracy score better
+ study 2bh level  any setting  true difference below .02  21345  hq_no_criterion   0.5451          0.606           0.06104 0.005183     accuracy score better
+ study 2bh level same setting                        all 119040  hq_no_criterion   0.7300          0.917           0.18723 0.002020     accuracy score better
+ study 2bh level same setting  better has larger effects  49358  hq_no_criterion   0.9931          0.910          -0.08323 0.002104                 HQ better
+ study 2bh level same setting better has smaller effects  55424         tq_slope   0.4663          0.924           0.45789 0.003407     accuracy score better
+ study 2bh level same setting              equal effects  14258  hq_no_criterion   0.8653          0.916           0.05064 0.003205     accuracy score better
+ study 2bh level same setting           rank correlation     NA  hq_no_criterion   0.6402          0.943           0.30267 0.003383     accuracy score better
+ study 2bh level same setting true difference .02 to .05  22932  hq_no_criterion   0.6506          0.923           0.27263 0.002847     accuracy score better
+ study 2bh level same setting true difference .05 to .10  30755  hq_no_criterion   0.7449          0.991           0.24572 0.003689     accuracy score better
+ study 2bh level same setting  true difference above .10  40041               hq   0.8894          1.000           0.11051 0.001968     accuracy score better
+ study 2bh level same setting  true difference below .02  25312  hq_no_criterion   0.5339          0.692           0.15815 0.005749     accuracy score better
+ study 2bh trend  any setting                        all 111640  hq_no_criterion   0.7771          0.834           0.05669 0.003949     accuracy score better
+ study 2bh trend  any setting  better has larger effects  20625        hq_scaled   0.8553          0.798          -0.05687 0.008011                 HQ better
+ study 2bh trend  any setting better has smaller effects  20793        tq_change   0.5629          0.796           0.23263 0.005508     accuracy score better
+ study 2bh trend  any setting              equal effects  70222  hq_no_criterion   0.8370          0.856           0.01854 0.003564 no difference that counts
+ study 2bh trend  any setting           rank correlation     NA  hq_no_criterion   0.6960          0.811           0.11508 0.006919     accuracy score better
+ study 2bh trend  any setting true difference .02 to .05   9798  hq_no_criterion   0.5616          0.600           0.03878 0.018438     accuracy score better
+ study 2bh trend  any setting true difference .05 to .10   2295               hq   0.6593          0.757           0.09760 0.031157     accuracy score better
+ study 2bh trend  any setting  true difference above .10  74441  hq_no_criterion   0.8998          0.973           0.07327 0.002998     accuracy score better
+ study 2bh trend  any setting  true difference below .02  25106        hq_scaled   0.5108          0.519           0.00836 0.008082 no difference that counts
+ study 2bh trend same setting                        all 112320  hq_no_criterion   0.7848          0.851           0.06601 0.002558     accuracy score better
+ study 2bh trend same setting  better has larger effects  21016        hq_scaled   0.8607          0.804          -0.05715 0.009471                 HQ better
+ study 2bh trend same setting better has smaller effects  20972 tq_scaled_change   0.5480          0.795           0.24685 0.006397     accuracy score better
+ study 2bh trend same setting              equal effects  70332  hq_no_criterion   0.8470          0.882           0.03465 0.003037     accuracy score better
+ study 2bh trend same setting           rank correlation     NA  hq_no_criterion   0.7166          0.840           0.12386 0.005023     accuracy score better
+ study 2bh trend same setting true difference .02 to .05   9352  hq_no_criterion   0.5596          0.622           0.06202 0.012985     accuracy score better
+ study 2bh trend same setting true difference .05 to .10   2211               hq   0.6341          0.751           0.11669 0.033718     accuracy score better
+ study 2bh trend same setting  true difference above .10  76789  hq_no_criterion   0.9018          0.976           0.07414 0.002746     accuracy score better
+ study 2bh trend same setting  true difference below .02  23968               hq   0.5144          0.548           0.03396 0.005235     accuracy score better
+
+Rising TQ by true path of the error (study-level and checkpoint rows)
+ study level     path  error    change effect  l_hq l_hq_scaled  l_crps l_skill_crps rising_tq rising_tq_scaled programs
+    2a  meta improved 0.0893 -0.036808  0.356 37.88      0.0594 -0.0703     -0.02132     1.000            1.000       14
+    2b  meta improved 0.0728 -0.119536  0.310 36.59      0.0496 -0.0601     -0.02438     0.999            0.999     2583
+   2bh  meta improved 0.0873 -0.173863  0.304 38.46      0.0482 -0.0700     -0.03080     0.998            0.998     2149
+    2a study improved 0.0918 -0.035983  0.368 10.51      0.0595 -0.1065     -0.01362     1.000            1.000       14
+    2b study improved 0.0777 -0.119248  0.310  9.37      0.0461 -0.1044     -0.01277     0.997            0.997     2621
+   2bh study improved 0.0955 -0.174269  0.304  9.15      0.0444 -0.1103     -0.02001     0.991            0.989     2138
+    2a  meta   stable 0.0633  0.001418  0.398 41.07      0.0759 -0.0603     -0.01026     1.000            1.000      894
+    2b  meta   stable 0.0773 -0.001603  0.322 42.81      0.0527 -0.0628     -0.02747     0.973            0.974    10800
+   2bh  meta   stable 0.1881  0.000410  0.305 22.53      0.0232 -0.1629     -0.13609     0.677            0.672     3413
+    2a study   stable 0.0632  0.001440  0.403 11.64      0.0731 -0.1013     -0.00677     1.000            1.000      897
+    2b study   stable 0.0772 -0.001499  0.322 10.63      0.0498 -0.1021     -0.01122     0.953            0.953    10758
+   2bh study   stable 0.1872  0.000426  0.305  4.99      0.0219 -0.1755     -0.09099     0.582            0.583     3440
+    2a  meta worsened 0.1802  0.213674  0.405 35.59      0.0755 -0.1100     -0.03355     0.879            0.841     1972
+    2b  meta worsened 0.1539  0.177758  0.357 37.68      0.0525 -0.0867     -0.03659     0.973            0.974     5817
+   2bh  meta worsened 0.1297  0.159377  0.305 34.70      0.0441 -0.1023     -0.08114     0.914            0.913     2118
+    2a study worsened 0.1701  0.215107  0.411 11.42      0.0749 -0.1500     -0.03336     0.765            0.713     1969
+    2b study worsened 0.1526  0.177806  0.355 10.59      0.0504 -0.1357     -0.03257     0.957            0.957     5821
+   2bh study worsened 0.1225  0.160160  0.306  8.76      0.0424 -0.1209     -0.03462     0.903            0.901     2102
+
+Other truths, all pairs of one setting: relative error, and gain over a prediction of zero
+     rows  what        scope    truth pairs_of           score  pairs value    mc_se
+ study 2b level same setting relative      all            crps 758400 0.809 0.000841
+ study 2b level same setting relative      all              hq 758400 0.705 0.000680
+ study 2b level same setting relative      all hq_no_criterion 758400 0.710 0.000710
+ study 2b level same setting relative      all       hq_scaled 758400 0.705 0.000716
+ study 2b level same setting relative      all       log_score 758400 0.799 0.000885
+ study 2b level same setting relative      all      similarity 758400 0.787 0.000809
+ study 2b level same setting relative      all      skill_crps 758400 0.815 0.000599
+ study 2b level same setting relative      all              tq 758400 0.715 0.000964
+ study 2b level same setting relative      all        tq_slope 758400 0.726 0.000708
+ study 2b level same setting     gain      all            crps 758400 0.553 0.001013
+ study 2b level same setting     gain      all              hq 758400 0.965 0.000276
+ study 2b level same setting     gain      all hq_no_criterion 758400 0.972 0.000210
+ study 2b level same setting     gain      all       hq_scaled 758400 0.968 0.000304
+ study 2b level same setting     gain      all       log_score 758400 0.555 0.001044
+ study 2b level same setting     gain      all      similarity 758400 0.781 0.001130
+ study 2b level same setting     gain      all      skill_crps 758400 0.570 0.000991
+ study 2b level same setting     gain      all              tq 758400 0.891 0.000575
+ study 2b level same setting     gain      all        tq_slope 758400 0.861 0.000564
+ study 2b trend same setting relative      all            crps 729600 0.783 0.000996
+ study 2b trend same setting relative      all              hq 729600 0.610 0.001065
+ study 2b trend same setting relative      all hq_no_criterion 729600 0.623 0.001360
+ study 2b trend same setting relative      all       hq_scaled 729600 0.610 0.001311
+ study 2b trend same setting relative      all       log_score 729600 0.786 0.001123
+ study 2b trend same setting relative      all      similarity 729600 0.767 0.001199
+ study 2b trend same setting relative      all      skill_crps 729600 0.754 0.001331
+ study 2b trend same setting relative      all        tq_slope 729600 0.482 0.001202
+ study 2b trend same setting     gain      all            crps 729600 0.528 0.001726
+ study 2b trend same setting     gain      all              hq 729600 0.884 0.001135
+ study 2b trend same setting     gain      all hq_no_criterion 729600 0.901 0.000674
+ study 2b trend same setting     gain      all       hq_scaled 729600 0.897 0.000797
+ study 2b trend same setting     gain      all       log_score 729600 0.530 0.001683
+ study 2b trend same setting     gain      all      similarity 729600 0.662 0.001435
+ study 2b trend same setting     gain      all      skill_crps 729600 0.597 0.001463
+ study 2b trend same setting     gain      all        tq_slope 729600 0.547 0.001254
+  meta 2b level same setting relative      all            crps 758400 0.747 0.000720
+  meta 2b level same setting relative      all              hq 758400 0.686 0.000988
+  meta 2b level same setting relative      all hq_no_criterion 758400 0.680 0.000983
+  meta 2b level same setting relative      all       hq_scaled 758400 0.678 0.001027
+  meta 2b level same setting relative      all       log_score 758400 0.715 0.000613
+  meta 2b level same setting relative      all      similarity 758400 0.792 0.001165
+  meta 2b level same setting relative      all      skill_crps 758400 0.725 0.000649
+  meta 2b level same setting relative      all              tq 758400 0.705 0.000951
+  meta 2b level same setting relative      all        tq_slope 758400 0.714 0.001198
+  meta 2b level same setting     gain      all            crps 758400 0.550 0.001268
+  meta 2b level same setting     gain      all              hq 758400 0.906 0.000877
+  meta 2b level same setting     gain      all hq_no_criterion 758400 0.942 0.000504
+  meta 2b level same setting     gain      all       hq_scaled 758400 0.942 0.000556
+  meta 2b level same setting     gain      all       log_score 758400 0.548 0.001128
+  meta 2b level same setting     gain      all      similarity 758400 0.691 0.001385
+  meta 2b level same setting     gain      all      skill_crps 758400 0.563 0.001068
+  meta 2b level same setting     gain      all              tq 758400 0.843 0.001248
+  meta 2b level same setting     gain      all        tq_slope 758400 0.818 0.001216
+  meta 2b trend same setting relative      all            crps 729600 0.767 0.001472
+  meta 2b trend same setting relative      all              hq 729600 0.660 0.001226
+  meta 2b trend same setting relative      all hq_no_criterion 729600 0.628 0.001346
+  meta 2b trend same setting relative      all       hq_scaled 729600 0.627 0.001360
+  meta 2b trend same setting relative      all       log_score 729600 0.748 0.001427
+  meta 2b trend same setting relative      all      similarity 729600 0.768 0.001601
+  meta 2b trend same setting relative      all      skill_crps 729600 0.701 0.001334
+  meta 2b trend same setting relative      all        tq_slope 729600 0.488 0.001498
+  meta 2b trend same setting     gain      all            crps 729600 0.525 0.002236
+  meta 2b trend same setting     gain      all              hq 729600 0.775 0.001283
+  meta 2b trend same setting     gain      all hq_no_criterion 729600 0.885 0.001035
+  meta 2b trend same setting     gain      all       hq_scaled 729600 0.885 0.000953
+  meta 2b trend same setting     gain      all       log_score 729600 0.537 0.002093
+  meta 2b trend same setting     gain      all      similarity 729600 0.597 0.001623
+  meta 2b trend same setting     gain      all      skill_crps 729600 0.583 0.001297
+  meta 2b trend same setting     gain      all        tq_slope 729600 0.493 0.001156
+
+Check with stored columns of other programs, checkpoint rows
+  what                   pairs_of            score    pairs value    mc_se
+ level                        all   absolute_error 76703998 0.810 0.000201
+ level                        all             crps 76703998 0.792 0.000223
+ level                        all        hq_scaled 76703998 0.531 0.000426
+ level                        all       skill_crps 76703998 0.746 0.000262
+ level                        all        skill_log 76703998 0.680 0.000309
+ level                        all        tq_scaled 76703998 0.554 0.000458
+ level                        all  tq_scaled_slope 76703998 0.572 0.000499
+ level  better has larger effects   absolute_error 34907102 0.810 0.000380
+ level  better has larger effects             crps 34907102 0.794 0.000414
+ level  better has larger effects        hq_scaled 34907102 0.964 0.000129
+ level  better has larger effects       skill_crps 34907102 0.770 0.000401
+ level  better has larger effects        skill_log 34907102 0.716 0.000452
+ level  better has larger effects        tq_scaled 34907102 0.930 0.000330
+ level  better has larger effects  tq_scaled_slope 34907102 0.920 0.000378
+ level better has smaller effects   absolute_error 37127678 0.807 0.000332
+ level better has smaller effects             crps 37127678 0.788 0.000361
+ level better has smaller effects        hq_scaled 37127678 0.101 0.000145
+ level better has smaller effects       skill_crps 37127678 0.719 0.000496
+ level better has smaller effects        skill_log 37127678 0.642 0.000478
+ level better has smaller effects        tq_scaled 37127678 0.185 0.000413
+ level better has smaller effects  tq_scaled_slope 37127678 0.230 0.000526
+ level              equal effects   absolute_error  4669218 0.826 0.000135
+ level              equal effects             crps  4669218 0.811 0.000193
+ level              equal effects        hq_scaled  4669218 0.705 0.000369
+ level              equal effects       skill_crps  4669218 0.776 0.000230
+ level              equal effects        skill_log  4669218 0.719 0.000401
+ level              equal effects        tq_scaled  4669218 0.676 0.000605
+ level              equal effects  tq_scaled_slope  4669218 0.692 0.000443
+ trend                        all   absolute_error 73651197 0.811 0.000409
+ trend                        all             crps 73651197 0.807 0.000350
+ trend                        all        hq_scaled 73651197 0.516 0.000418
+ trend                        all       skill_crps 73651197 0.712 0.000307
+ trend                        all tq_scaled_change 73651197 0.533 0.000501
+ trend                        all  tq_scaled_slope 73651197 0.510 0.000469
+ trend  better has larger effects   absolute_error 23831649 0.756 0.000443
+ trend  better has larger effects             crps 23831649 0.760 0.000411
+ trend  better has larger effects        hq_scaled 23831649 0.937 0.000409
+ trend  better has larger effects       skill_crps 23831649 0.734 0.000434
+ trend  better has larger effects tq_scaled_change 23831649 0.724 0.000638
+ trend  better has larger effects  tq_scaled_slope 23831649 0.454 0.000743
+ trend better has smaller effects   absolute_error 38351614 0.846 0.000628
+ trend better has smaller effects             crps 38351614 0.836 0.000532
+ trend better has smaller effects        hq_scaled 38351614 0.195 0.000469
+ trend better has smaller effects       skill_crps 38351614 0.681 0.000431
+ trend better has smaller effects tq_scaled_change 38351614 0.380 0.000598
+ trend better has smaller effects  tq_scaled_slope 38351614 0.541 0.000665
+ trend              equal effects   absolute_error 11467934 0.806 0.000504
+ trend              equal effects             crps 11467934 0.809 0.000521
+ trend              equal effects        hq_scaled 11467934 0.714 0.000750
+ trend              equal effects       skill_crps 11467934 0.773 0.000727
+ trend              equal effects tq_scaled_change 11467934 0.646 0.000670
+ trend              equal effects  tq_scaled_slope 11467934 0.524 0.000595
+
+Drift, study 2a
+     rows  what              pairs_of      score pairs   value    mc_se
+ study 2a level         away and away       crps   480 0.77292 0.014384
+ study 2a level         away and away         hq   480 0.53333 0.019444
+ study 2a level         away and away  hq_scaled   480 0.51875 0.029861
+ study 2a level         away and away  log_score   480 0.79167 0.013889
+ study 2a level         away and away skill_crps   480 0.80625 0.015851
+ study 2a level         away and away   tq_slope   480 0.52292 0.023334
+ study 2a level     away and constant       crps  1920 0.88854 0.007209
+ study 2a level     away and constant         hq  1920 0.23021 0.006004
+ study 2a level     away and constant  hq_scaled  1920 0.22187 0.006733
+ study 2a level     away and constant  log_score  1920 0.90417 0.006365
+ study 2a level     away and constant skill_crps  1920 0.91354 0.005663
+ study 2a level     away and constant   tq_slope  1920 0.22448 0.005986
+ study 2a level       away and toward       crps  1920 0.86354 0.011795
+ study 2a level       away and toward         hq  1920 0.65781 0.015856
+ study 2a level       away and toward  hq_scaled  1920 0.65781 0.015856
+ study 2a level       away and toward  log_score  1920 0.86771 0.010129
+ study 2a level       away and toward skill_crps  1920 0.88490 0.007425
+ study 2a level       away and toward   tq_slope  1920 0.65781 0.015856
+ study 2a level constant and constant       crps   480 0.68958 0.019752
+ study 2a level constant and constant         hq   480 0.51250 0.011703
+ study 2a level constant and constant  hq_scaled   480 0.49792 0.012973
+ study 2a level constant and constant  log_score   480 0.70833 0.018634
+ study 2a level constant and constant skill_crps   480 0.73125 0.015667
+ study 2a level constant and constant   tq_slope   480 0.50833 0.015278
+ study 2a level   constant and toward       crps  1920 0.99219 0.001779
+ study 2a level   constant and toward         hq  1920 0.99687 0.001152
+ study 2a level   constant and toward  hq_scaled  1920 0.99948 0.000521
+ study 2a level   constant and toward  log_score  1920 0.99062 0.002303
+ study 2a level   constant and toward skill_crps  1920 0.99010 0.002510
+ study 2a level   constant and toward   tq_slope  1920 0.99948 0.000521
+ study 2a level     toward and toward       crps   480 0.80208 0.012899
+ study 2a level     toward and toward         hq   480 0.59583 0.031088
+ study 2a level     toward and toward  hq_scaled   480 0.60208 0.026797
+ study 2a level     toward and toward  log_score   480 0.79792 0.012824
+ study 2a level     toward and toward skill_crps   480 0.81042 0.016854
+ study 2a level     toward and toward   tq_slope   480 0.63125 0.026544
+ study 2a trend         away and away       crps   444 0.59009 0.026228
+ study 2a trend         away and away         hq   444 0.48874 0.020948
+ study 2a trend         away and away  hq_scaled   444 0.49550 0.024162
+ study 2a trend         away and away  log_score   444 0.60360 0.031946
+ study 2a trend         away and away skill_crps   444 0.61712 0.020206
+ study 2a trend         away and away  tq_change   444 0.47072 0.021472
+ study 2a trend         away and away   tq_slope   444 0.51577 0.013539
+ study 2a trend     away and constant       crps  1920 0.93490 0.005771
+ study 2a trend     away and constant         hq  1920 0.37500 0.011278
+ study 2a trend     away and constant  hq_scaled  1920 0.04167 0.005545
+ study 2a trend     away and constant  log_score  1920 0.92812 0.007834
+ study 2a trend     away and constant skill_crps  1920 0.88229 0.006123
+ study 2a trend     away and constant  tq_change  1920 0.36042 0.009815
+ study 2a trend     away and constant   tq_slope  1920 0.00573 0.002740
+ study 2a trend       away and toward       crps  1765 0.68725 0.008660
+ study 2a trend       away and toward         hq  1765 0.50368 0.011936
+ study 2a trend       away and toward  hq_scaled  1765 0.62833 0.011733
+ study 2a trend       away and toward  log_score  1765 0.67082 0.010892
+ study 2a trend       away and toward skill_crps  1765 0.74391 0.008747
+ study 2a trend       away and toward  tq_change  1765 0.50822 0.012094
+ study 2a trend       away and toward   tq_slope  1765 0.62890 0.008322
+ study 2a trend constant and constant       crps   240 0.58750 0.033130
+ study 2a trend constant and constant         hq   240 0.47083 0.037294
+ study 2a trend constant and constant  hq_scaled   240 0.52500 0.038889
+ study 2a trend constant and constant  log_score   240 0.60833 0.016667
+ study 2a trend constant and constant skill_crps   240 0.57917 0.038011
+ study 2a trend constant and constant  tq_change   240 0.48333 0.035246
+ study 2a trend constant and constant   tq_slope   240 0.50000 0.030429
+ study 2a trend   constant and toward       crps  1920 0.96198 0.003728
+ study 2a trend   constant and toward         hq  1920 0.59062 0.009579
+ study 2a trend   constant and toward  hq_scaled  1920 0.87187 0.006597
+ study 2a trend   constant and toward  log_score  1920 0.93646 0.005368
+ study 2a trend   constant and toward skill_crps  1920 0.99167 0.001933
+ study 2a trend   constant and toward  tq_change  1920 0.60417 0.009252
+ study 2a trend   constant and toward   tq_slope  1920 0.99948 0.000521
+ study 2a trend     toward and toward       crps   360 0.56111 0.021380
+ study 2a trend     toward and toward         hq   360 0.48611 0.023347
+ study 2a trend     toward and toward  hq_scaled   360 0.45278 0.019056
+ study 2a trend     toward and toward  log_score   360 0.57222 0.023501
+ study 2a trend     toward and toward skill_crps   360 0.60278 0.028199
+ study 2a trend     toward and toward  tq_change   360 0.50556 0.026565
+ study 2a trend     toward and toward   tq_slope   360 0.50556 0.018330
+  meta 2a level         away and away       crps   480 0.74167 0.017067
+  meta 2a level         away and away         hq   480 0.58958 0.028976
+  meta 2a level         away and away  hq_scaled   480 0.56042 0.014384
+  meta 2a level         away and away  log_score   480 0.73542 0.013906
+  meta 2a level         away and away skill_crps   480 0.75208 0.019005
+  meta 2a level         away and away   tq_slope   480 0.59583 0.026206
+  meta 2a level     away and constant       crps  1920 0.89167 0.008024
+  meta 2a level     away and constant         hq  1920 0.28542 0.010087
+  meta 2a level     away and constant  hq_scaled  1920 0.19375 0.007439
+  meta 2a level     away and constant  log_score  1920 0.87500 0.008180
+  meta 2a level     away and constant skill_crps  1920 0.83385 0.009069
+  meta 2a level     away and constant   tq_slope  1920 0.28177 0.009460
+  meta 2a level       away and toward       crps  1920 0.86823 0.007285
+  meta 2a level       away and toward         hq  1920 0.65938 0.015859
+  meta 2a level       away and toward  hq_scaled  1920 0.65521 0.015851
+  meta 2a level       away and toward  log_score  1920 0.85156 0.005771
+  meta 2a level       away and toward skill_crps  1920 0.86250 0.006551
+  meta 2a level       away and toward   tq_slope  1920 0.65677 0.015381
+  meta 2a level constant and constant       crps   480 0.72292 0.013194
+  meta 2a level constant and constant         hq   480 0.50417 0.021695
+  meta 2a level constant and constant  hq_scaled   480 0.49167 0.023895
+  meta 2a level constant and constant  log_score   480 0.72292 0.010324
+  meta 2a level constant and constant skill_crps   480 0.69167 0.025947
+  meta 2a level constant and constant   tq_slope   480 0.47917 0.022822
+  meta 2a level   constant and toward       crps  1920 0.98698 0.003032
+  meta 2a level   constant and toward         hq  1920 0.97969 0.004623
+  meta 2a level   constant and toward  hq_scaled  1920 0.99583 0.001514
+  meta 2a level   constant and toward  log_score  1920 0.98125 0.003312
+  meta 2a level   constant and toward skill_crps  1920 0.97552 0.004185
+  meta 2a level   constant and toward   tq_slope  1920 0.98906 0.003243
+  meta 2a level     toward and toward       crps   480 0.80000 0.018686
+  meta 2a level     toward and toward         hq   480 0.57917 0.024414
+  meta 2a level     toward and toward  hq_scaled   480 0.59792 0.019898
+  meta 2a level     toward and toward  log_score   480 0.76042 0.025468
+  meta 2a level     toward and toward skill_crps   480 0.77917 0.022222
+  meta 2a level     toward and toward   tq_slope   480 0.60625 0.027507
+  meta 2a trend         away and away       crps   444 0.59685 0.019998
+  meta 2a trend         away and away         hq   444 0.51577 0.024959
+  meta 2a trend         away and away  hq_scaled   444 0.49775 0.019151
+  meta 2a trend         away and away  log_score   444 0.60586 0.020851
+  meta 2a trend         away and away skill_crps   444 0.58333 0.020061
+  meta 2a trend         away and away  tq_change   444 0.52477 0.022945
+  meta 2a trend         away and away   tq_slope   444 0.50225 0.017398
+  meta 2a trend     away and constant       crps  1920 0.92917 0.005501
+  meta 2a trend     away and constant         hq  1920 0.48073 0.008989
+  meta 2a trend     away and constant  hq_scaled  1920 0.06458 0.008994
+  meta 2a trend     away and constant  log_score  1920 0.83802 0.007897
+  meta 2a trend     away and constant skill_crps  1920 0.76354 0.010537
+  meta 2a trend     away and constant  tq_change  1920 0.36458 0.011516
+  meta 2a trend     away and constant   tq_slope  1920 0.12656 0.006815
+  meta 2a trend       away and toward       crps  1765 0.72408 0.009227
+  meta 2a trend       away and toward         hq  1765 0.50595 0.012040
+  meta 2a trend       away and toward  hq_scaled  1765 0.62380 0.008372
+  meta 2a trend       away and toward  log_score  1765 0.66289 0.008552
+  meta 2a trend       away and toward skill_crps  1765 0.72748 0.014102
+  meta 2a trend       away and toward  tq_change  1765 0.53994 0.008095
+  meta 2a trend       away and toward   tq_slope  1765 0.62436 0.007503
+  meta 2a trend constant and constant       crps   240 0.61250 0.038814
+  meta 2a trend constant and constant         hq   240 0.46667 0.038690
+  meta 2a trend constant and constant  hq_scaled   240 0.45833 0.034583
+  meta 2a trend constant and constant  log_score   240 0.63750 0.033478
+  meta 2a trend constant and constant skill_crps   240 0.52500 0.030556
+  meta 2a trend constant and constant  tq_change   240 0.51667 0.035789
+  meta 2a trend constant and constant   tq_slope   240 0.51250 0.024884
+  meta 2a trend   constant and toward       crps  1920 0.96667 0.004799
+  meta 2a trend   constant and toward         hq  1920 0.62448 0.007935
+  meta 2a trend   constant and toward  hq_scaled  1920 0.90938 0.006365
+  meta 2a trend   constant and toward  log_score  1920 0.84635 0.006175
+  meta 2a trend   constant and toward skill_crps  1920 0.98385 0.003917
+  meta 2a trend   constant and toward  tq_change  1920 0.73125 0.010537
+  meta 2a trend   constant and toward   tq_slope  1920 0.98906 0.003243
+  meta 2a trend     toward and toward       crps   360 0.62500 0.031602
+  meta 2a trend     toward and toward         hq   360 0.47222 0.025849
+  meta 2a trend     toward and toward  hq_scaled   360 0.48333 0.027402
+  meta 2a trend     toward and toward  log_score   360 0.59444 0.027991
+  meta 2a trend     toward and toward skill_crps   360 0.56389 0.021581
+  meta 2a trend     toward and toward  tq_change   360 0.48333 0.030023
+  meta 2a trend     toward and toward   tq_slope   360 0.50556 0.033639
+
+106.0 minutes

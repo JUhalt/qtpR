@@ -1,0 +1,118 @@
+"rows","what","scope","truth","pairs_of","score","pairs","value","mc_se"
+"stored","level","same setting","error","all","absolute_error",76703998,0.809667978454004,0.000201373689933755
+"stored","level","same setting","error","all","crps",76703998,0.792413102117572,0.000223044164987155
+"stored","level","same setting","error","all","hq_scaled",76703998,0.530687957099707,0.000426215503134493
+"stored","level","same setting","error","all","skill_crps",76703998,0.745936059291199,0.000261853064469328
+"stored","level","same setting","error","all","skill_log",76703998,0.680163086153606,0.000308565125963326
+"stored","level","same setting","error","all","tq_scaled",76703998,0.554221111134259,0.000457863980021911
+"stored","level","same setting","error","all","tq_scaled_slope",76703998,0.572143501568197,0.000498766286716778
+"stored","level","same setting","error","better has larger effects","absolute_error",34907102,0.810194183407147,0.000380111854992218
+"stored","level","same setting","error","better has larger effects","crps",34907102,0.794398171466655,0.000414245235216095
+"stored","level","same setting","error","better has larger effects","hq_scaled",34907102,0.964097936288151,0.000128599417094633
+"stored","level","same setting","error","better has larger effects","skill_crps",34907102,0.770144167224194,0.000401176975810185
+"stored","level","same setting","error","better has larger effects","skill_log",34907102,0.7157505942487,0.000452441705205192
+"stored","level","same setting","error","better has larger effects","tq_scaled",34907102,0.930317360633375,0.000329641496501926
+"stored","level","same setting","error","better has larger effects","tq_scaled_slope",34907102,0.920359959987512,0.000377681184178611
+"stored","level","same setting","error","better has smaller effects","absolute_error",37127678,0.807099248167365,0.000332035731802408
+"stored","level","same setting","error","better has smaller effects","crps",37127678,0.788147645538189,0.000360811003603201
+"stored","level","same setting","error","better has smaller effects","hq_scaled",37127678,0.101307116485981,0.000145379671767435
+"stored","level","same setting","error","better has smaller effects","skill_crps",37127678,0.719438743247019,0.00049550302208059
+"stored","level","same setting","error","better has smaller effects","skill_log",37127678,0.641824032195065,0.000478222505169601
+"stored","level","same setting","error","better has smaller effects","tq_scaled",37127678,0.185352609446785,0.000412854300934151
+"stored","level","same setting","error","better has smaller effects","tq_scaled_slope",37127678,0.229718594305844,0.000525741826745788
+"stored","level","same setting","error","equal effects","absolute_error",4669218,0.826159541062336,0.000135158086899907
+"stored","level","same setting","error","equal effects","crps",4669218,0.811489846907983,0.000192999239486077
+"stored","level","same setting","error","equal effects","hq_scaled",4669218,0.704770049288767,0.000369150832346227
+"stored","level","same setting","error","equal effects","skill_crps",4669218,0.775651725835033,0.000230061485316815
+"stored","level","same setting","error","equal effects","skill_log",4669218,0.718966859118593,0.000400952779649205
+"stored","level","same setting","error","equal effects","tq_scaled",4669218,0.675612061805639,0.00060485819727236
+"stored","level","same setting","error","equal effects","tq_scaled_slope",4669218,0.691695483055193,0.000443332897202747
+"stored","level","same setting","error","true difference .02 to .05","absolute_error",15075364,0.748128801400749,0.000312567486270034
+"stored","level","same setting","error","true difference .02 to .05","crps",15075364,0.719766434827046,0.000339831060449363
+"stored","level","same setting","error","true difference .02 to .05","hq_scaled",15075364,0.511494050823582,0.000628643163190539
+"stored","level","same setting","error","true difference .02 to .05","skill_crps",15075364,0.688083883082359,0.000478964125736556
+"stored","level","same setting","error","true difference .02 to .05","skill_log",15075364,0.644483476485211,0.000583813304651121
+"stored","level","same setting","error","true difference .02 to .05","tq_scaled",15075364,0.525817220731785,0.000599262594273873
+"stored","level","same setting","error","true difference .02 to .05","tq_scaled_slope",15075364,0.541920380827952,0.000631139602178818
+"stored","level","same setting","error","true difference .05 to .10","absolute_error",21674673,0.852692356650548,0.000269649359256842
+"stored","level","same setting","error","true difference .05 to .10","crps",21674673,0.835942576849948,0.000206382467007054
+"stored","level","same setting","error","true difference .05 to .10","hq_scaled",21674673,0.538417673014029,0.000332339386812247
+"stored","level","same setting","error","true difference .05 to .10","skill_crps",21674673,0.756167901587258,0.000432875701231563
+"stored","level","same setting","error","true difference .05 to .10","skill_log",21674673,0.679974733644194,0.00039385213652979
+"stored","level","same setting","error","true difference .05 to .10","tq_scaled",21674673,0.559701408182721,0.000524778160480021
+"stored","level","same setting","error","true difference .05 to .10","tq_scaled_slope",21674673,0.579190145106226,0.000528676831156512
+"stored","level","same setting","error","true difference above .10","absolute_error",24245072,0.923764383953985,0.000170026443692102
+"stored","level","same setting","error","true difference above .10","crps",24245072,0.921933042723074,0.00019833795871805
+"stored","level","same setting","error","true difference above .10","hq_scaled",24245072,0.552787552043566,0.000818596426260486
+"stored","level","same setting","error","true difference above .10","skill_crps",24245072,0.861141554869377,0.000405207315211473
+"stored","level","same setting","error","true difference above .10","skill_log",24245072,0.764605607275573,0.000556403635477003
+"stored","level","same setting","error","true difference above .10","tq_scaled",24245072,0.597873951457022,0.000925637501461301
+"stored","level","same setting","error","true difference above .10","tq_scaled_slope",24245072,0.622505142488337,0.000933648042921992
+"stored","level","same setting","error","true difference below .02","absolute_error",15708889,0.633265344226444,0.00051016364892249
+"stored","level","same setting","error","true difference below .02","crps",15708889,0.602168428333792,0.000440047325301025
+"stored","level","same setting","error","true difference below .02","hq_scaled",15708889,0.504334074803126,0.000320228446730707
+"stored","level","same setting","error","true difference below .02","skill_crps",15708889,0.609529547251878,0.000345431043506551
+"stored","level","same setting","error","true difference below .02","skill_log",15708889,0.5843352130122,0.000456272415975755
+"stored","level","same setting","error","true difference below .02","tq_scaled",15708889,0.506544224737981,0.000264350523784801
+"stored","level","same setting","error","true difference below .02","tq_scaled_slope",15708889,0.513696926625428,0.000276651832680008
+"stored","level","same setting","error","rank correlation","hq_scaled",NA,0.0844544155537743,0.00127955006393825
+"stored","level","same setting","error","rank correlation","tq_scaled",NA,0.157781144384601,0.00138329883044202
+"stored","level","same setting","error","rank correlation","tq_scaled_slope",NA,0.201439065236821,0.00147148546361072
+"stored","level","same setting","error","rank correlation","crps",NA,0.718265806958292,0.000449140521301806
+"stored","level","same setting","error","rank correlation","skill_crps",NA,0.600097908063138,0.000625442765234915
+"stored","level","same setting","error","rank correlation","skill_log",NA,0.440472308648139,0.000883582510116379
+"stored","level","same setting","error","rank correlation","absolute_error",NA,0.741481985323415,0.000420734819105718
+"stored","trend","same setting","error","all","absolute_error",73651197,0.810918348007297,0.000408749024920032
+"stored","trend","same setting","error","all","crps",73651197,0.806975153438443,0.000350269468163889
+"stored","trend","same setting","error","all","hq_scaled",73651197,0.515927500811698,0.000418092526698002
+"stored","trend","same setting","error","all","skill_crps",73651197,0.71227457443767,0.000307059899519249
+"stored","trend","same setting","error","all","tq_scaled_change",73651197,0.532738293445523,0.000500671615615589
+"stored","trend","same setting","error","all","tq_scaled_slope",73651197,0.51008713408962,0.000468863543057918
+"stored","trend","same setting","error","better has larger effects","absolute_error",23831649,0.756408841033199,0.000442983936442824
+"stored","trend","same setting","error","better has larger effects","crps",23831649,0.75961273179208,0.000411384728712817
+"stored","trend","same setting","error","better has larger effects","hq_scaled",23831649,0.937384190242144,0.000408597775222013
+"stored","trend","same setting","error","better has larger effects","skill_crps",23831649,0.734142652067425,0.0004337347603321
+"stored","trend","same setting","error","better has larger effects","tq_scaled_change",23831649,0.723856456596856,0.000638462128843641
+"stored","trend","same setting","error","better has larger effects","tq_scaled_slope",23831649,0.45365564086648,0.000743047318723698
+"stored","trend","same setting","error","better has smaller effects","absolute_error",38351614,0.846196433871075,0.000627506947831993
+"stored","trend","same setting","error","better has smaller effects","crps",38351614,0.835775047172721,0.000532351735592161
+"stored","trend","same setting","error","better has smaller effects","hq_scaled",38351614,0.194699967516361,0.000468502606768477
+"stored","trend","same setting","error","better has smaller effects","skill_crps",38351614,0.680592086685061,0.00043052131483728
+"stored","trend","same setting","error","better has smaller effects","tq_scaled_change",38351614,0.380131902662558,0.0005979923860526
+"stored","trend","same setting","error","better has smaller effects","tq_scaled_slope",38351614,0.54098367281231,0.000665334350603729
+"stored","trend","same setting","error","equal effects","absolute_error",11467934,0.806216533858671,0.000504355586584033
+"stored","trend","same setting","error","equal effects","crps",11467934,0.809085577227773,0.000520668522338696
+"stored","trend","same setting","error","equal effects","hq_scaled",11467934,0.71435787823683,0.000749618706070504
+"stored","trend","same setting","error","equal effects","skill_crps",11467934,0.772784356798705,0.000726783911883779
+"stored","trend","same setting","error","equal effects","tq_scaled_change",11467934,0.645926982139939,0.00067000480810918
+"stored","trend","same setting","error","equal effects","tq_scaled_slope",11467934,0.524032402000221,0.000594898453718217
+"stored","trend","same setting","error","true difference .02 to .05","absolute_error",8329089,0.722899827340061,0.00170163452304269
+"stored","trend","same setting","error","true difference .02 to .05","crps",8329089,0.730953889434967,0.00159725625963715
+"stored","trend","same setting","error","true difference .02 to .05","hq_scaled",8329089,0.502109534428075,0.00164216987100483
+"stored","trend","same setting","error","true difference .02 to .05","skill_crps",8329089,0.602872414978397,0.00128193666576439
+"stored","trend","same setting","error","true difference .02 to .05","tq_scaled_change",8329089,0.60276868214519,0.00171857109877691
+"stored","trend","same setting","error","true difference .02 to .05","tq_scaled_slope",8329089,0.575944019808169,0.00109834798129367
+"stored","trend","same setting","error","true difference .05 to .10","absolute_error",6267899,0.836185618179234,0.000870702643473465
+"stored","trend","same setting","error","true difference .05 to .10","crps",6267899,0.831063646686075,0.000942331769276869
+"stored","trend","same setting","error","true difference .05 to .10","hq_scaled",6267899,0.4931942904632,0.00129015543088497
+"stored","trend","same setting","error","true difference .05 to .10","skill_crps",6267899,0.717062447879265,0.00115284067701739
+"stored","trend","same setting","error","true difference .05 to .10","tq_scaled_change",6267899,0.463121374482901,0.00117477607285029
+"stored","trend","same setting","error","true difference .05 to .10","tq_scaled_slope",6267899,0.483173388722441,0.000682361305373185
+"stored","trend","same setting","error","true difference above .10","absolute_error",39248511,0.944499525090264,0.000213167125278019
+"stored","trend","same setting","error","true difference above .10","crps",39248511,0.934540574036044,0.000191014707912714
+"stored","trend","same setting","error","true difference above .10","hq_scaled",39248511,0.52786270032002,0.000853488957719407
+"stored","trend","same setting","error","true difference above .10","skill_crps",39248511,0.819019503695312,0.000340896206294082
+"stored","trend","same setting","error","true difference above .10","tq_scaled_change",39248511,0.518436865031644,0.000787976113294184
+"stored","trend","same setting","error","true difference above .10","tq_scaled_slope",39248511,0.487661557402776,0.000680064210959397
+"stored","trend","same setting","error","true difference below .02","absolute_error",19805698,0.575222494051964,0.000941902217878321
+"stored","trend","same setting","error","true difference below .02","crps",19805698,0.578528310388253,0.00086147738720186
+"stored","trend","same setting","error","true difference below .02","hq_scaled",19805698,0.50528115696806,0.000887157516474231
+"stored","trend","same setting","error","true difference below .02","skill_crps",19805698,0.54523329599391,0.000973311936915532
+"stored","trend","same setting","error","true difference below .02","tq_scaled_change",19805698,0.553660163857896,0.00104406429447895
+"stored","trend","same setting","error","true difference below .02","tq_scaled_slope",19805698,0.535349322200106,0.000744320472673688
+"stored","trend","same setting","error","rank correlation","hq_scaled",NA,0.0397427562652871,0.00143179113015707
+"stored","trend","same setting","error","rank correlation","tq_scaled_slope",NA,0.0269293291360406,0.00134511854140761
+"stored","trend","same setting","error","rank correlation","tq_scaled_change",NA,0.0870774448798204,0.00147723880675432
+"stored","trend","same setting","error","rank correlation","crps",NA,0.761288173316972,0.000724637197917306
+"stored","trend","same setting","error","rank correlation","skill_crps",NA,0.565185641074665,0.000692654019155379
+"stored","trend","same setting","error","rank correlation","absolute_error",NA,0.766922401392242,0.000843048559464155

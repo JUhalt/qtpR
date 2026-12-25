@@ -1,0 +1,252 @@
+within-program.R: counts made after the results of the run were known. Rows: study = primary samples, meta = reviews.
+
+Part 1. Share of programs whose trend has the right sign (stable: whose trend goes up), and programs
+                                                    hq hq_scaled hq_no_criterion similarity cumulative_tq tq_change  crps skill_crps log_score programs
+meta 2a | any | all changed                      0.866     0.722           0.683      0.953         0.127     0.763 0.996      0.945     0.995     1986
+meta 2a | away from zero | worsened              0.738     0.440           0.359      0.992         0.000     0.529 1.000      0.920     0.998      960
+meta 2a | none | improved                        0.000     0.000           0.000      0.214         1.000     0.571 0.429      0.000     0.500       14
+meta 2a | none | stable                          0.129     0.147           0.216      0.148         1.000     0.431 0.174      0.204     0.177      894
+meta 2a | none | worsened                        1.000     1.000           1.000      1.000         0.000     0.750 1.000      0.846     1.000       52
+meta 2a | toward zero | worsened                 1.000     0.999           1.000      0.923         0.248     1.000 1.000      0.990     1.000      960
+meta 2b | any | all changed                      0.633     0.529           0.536      0.914         0.326     0.501 0.954      0.833     0.954     8400
+meta 2b | both directions | improved             1.000     1.000           1.000      0.500         1.000     1.000 1.000      0.667     0.667        3
+meta 2b | both directions | stable               0.538     0.744           0.736      0.218         0.990     0.714 0.183      0.552     0.178     1956
+meta 2b | both directions | worsened             0.582     0.341           0.359      0.922         0.042     0.374 0.947      0.789     0.937     3801
+meta 2b | none | improved                        0.813     0.828           0.822      0.886         0.999     0.942 0.933      0.768     0.947     2580
+meta 2b | none | mean of improved and worsened   0.656     0.665           0.662      0.909         0.499     0.559 0.965      0.883     0.972     4596
+meta 2b | none | stable                          0.488     0.428           0.419      0.372         0.969     0.769 0.315      0.116     0.301     8844
+meta 2b | none | worsened                        0.500     0.501           0.501      0.933         0.000     0.175 0.997      0.999     0.996     2016
+meta 2bh | any | all changed                     0.825     0.928           0.933      0.969         0.545     0.763 0.978      0.946     0.975     4267
+meta 2bh | none | improved                       0.913     0.929           0.929      0.964         0.998     0.966 0.962      0.893     0.961     2149
+meta 2bh | none | mean of improved and worsened  0.824     0.928           0.933      0.969         0.542     0.761 0.978      0.946     0.975     4267
+meta 2bh | none | stable                         0.517     0.503           0.507      0.440         0.701     0.707 0.373      0.227     0.312     3413
+meta 2bh | none | worsened                       0.736     0.927           0.938      0.974         0.086     0.557 0.993      1.000     0.989     2118
+study 2a | any | all changed                     0.803     0.682           0.614      0.978         0.241     0.751 0.995      0.959     0.995     1983
+study 2a | away from zero | worsened             0.607     0.358           0.218      0.985         0.000     0.500 0.999      0.938     1.000      960
+study 2a | none | improved                       0.000     0.000           0.000      0.143         1.000     0.643 0.571      0.286     0.571       14
+study 2a | none | stable                         0.139     0.178           0.274      0.192         1.000     0.392 0.259      0.264     0.255      897
+study 2a | none | worsened                       1.000     1.000           0.980      0.969         0.000     0.816 0.959      0.837     0.959       49
+study 2a | toward zero | worsened                1.000     0.999           1.000      0.983         0.482     1.000 0.999      0.996     0.999      960
+study 2b | any | all changed                     0.501     0.502           0.522      0.860         0.339     0.435 0.961      0.917     0.964     8442
+study 2b | both directions | improved            1.000     1.000           1.000      0.333         1.000     1.000 1.000      1.000     1.000        3
+study 2b | both directions | stable              0.903     0.916           0.912      0.615         0.999     0.894 0.503      0.970     0.494     1956
+study 2b | both directions | worsened            0.319     0.308           0.341      0.926         0.066     0.285 0.984      0.957     0.982     3801
+study 2b | none | improved                       0.766     0.784           0.798      0.808         0.997     0.806 0.935      0.806     0.941     2618
+study 2b | none | mean of improved and worsened  0.633     0.643           0.650      0.806         0.499     0.520 0.943      0.896     0.951     4638
+study 2b | none | stable                         0.498     0.501           0.500      0.505         0.943     0.710 0.510      0.219     0.515     8802
+study 2b | none | worsened                       0.500     0.502           0.502      0.805         0.000     0.233 0.952      0.987     0.961     2020
+study 2bh | any | all changed                    0.900     0.907           0.918      0.910         0.548     0.763 0.972      0.950     0.975     4240
+study 2bh | none | improved                      0.898     0.902           0.912      0.909         0.991     0.849 0.967      0.909     0.971     2138
+study 2bh | none | mean of improved and worsened 0.900     0.907           0.918      0.910         0.544     0.762 0.972      0.950     0.975     4240
+study 2bh | none | stable                        0.502     0.503           0.517      0.521         0.711     0.678 0.489      0.281     0.483     3440
+study 2bh | none | worsened                      0.903     0.912           0.925      0.910         0.097     0.676 0.978      0.992     0.979     2102
+
+Part 2. Study rows of 2b, levels: pairs inside the tenths of the programs, as in pairs.csv
+           hq hq_no_criterion  crps expected_hq  pairs
+all     0.553           0.557 0.901       0.559 758400
+equal   0.807           0.833 0.898       0.894  43908
+larger  0.994           0.996 0.894       1.000 350524
+smaller 0.098           0.102 0.908       0.094 363968
+
+All pairs of a setting
+           hq hq_no_criterion  crps expected_hq   pairs
+all     0.553           0.557 0.899       0.559 7670400
+equal   0.795           0.820 0.888       0.886  457530
+larger  0.993           0.996 0.893       1.000 3539698
+smaller 0.098           0.102 0.905       0.094 3673172
+
+Equal effects, how the pairs are formed, the truth and the limit for equal effects
+                                                  hq hq_no_criterion  crps expected_hq  pairs
+inside the tenths, without pairs from one cell 0.817           0.843 0.907       0.904  41839
+all pairs, without pairs from one cell         0.814           0.839 0.906       0.905 416943
+all pairs, mean absolute error, .0005          0.800           0.828 0.889       0.956  22812
+all pairs, root mean square error, .01         0.797           0.824 0.893       0.896 457530
+all pairs, root mean square error, .0005       0.802           0.836 0.894       0.988  22812
+
+All pairs of a setting against the pairs of the run (_run). largest_shift: over all HQ and TQ forms and the CRPS. same_rule1: forms with the same verdict under rule 1, with the SEs
+of the run. same_rule2: the same verdict on the best form against the CRPS, by the limit of .02 only
+      rows  what     set    hq hq_run no_criterion no_criterion_run  crps crps_run largest_shift forms same_rule1 same_rule2
+  study 2b level     all 0.553  0.553        0.557            0.557 0.899    0.901         0.002     9          9       TRUE
+  study 2b level   equal 0.795  0.807        0.820            0.833 0.888    0.898         0.013     9          9       TRUE
+  study 2b level  larger 0.993  0.994        0.996            0.996 0.893    0.894         0.002     9          9       TRUE
+  study 2b level smaller 0.098  0.098        0.102            0.102 0.905    0.908         0.002     9          9       TRUE
+  study 2b trend     all 0.501  0.501        0.513            0.513 0.819    0.820         0.002     8          8       TRUE
+  study 2b trend   equal 0.655  0.656        0.685            0.687 0.783    0.787         0.004     8          8       TRUE
+  study 2b trend  larger 0.940  0.941        0.950            0.951 0.780    0.782         0.002     8          8       TRUE
+  study 2b trend smaller 0.183  0.183        0.191            0.191 0.853    0.854         0.001     8          8       TRUE
+ study 2bh level     all 0.719  0.725        0.724            0.730 0.910    0.917         0.007     9          9       TRUE
+ study 2bh level   equal 0.825  0.842        0.853            0.865 0.899    0.916         0.018     9          9       TRUE
+ study 2bh level  larger 0.987  0.988        0.992            0.993 0.903    0.910         0.007     9          9       TRUE
+ study 2bh level smaller 0.454  0.460        0.455            0.461 0.919    0.924         0.007     9          9       TRUE
+ study 2bh trend     all 0.762  0.768        0.779            0.785 0.845    0.851         0.006     8          8       TRUE
+ study 2bh trend   equal 0.821  0.829        0.839            0.847 0.874    0.882         0.008     8          8       TRUE
+ study 2bh trend  larger 0.842  0.845        0.856            0.858 0.801    0.804         0.003     8          8       TRUE
+ study 2bh trend smaller 0.485  0.487        0.500            0.503 0.791    0.795         0.004     8          8       TRUE
+   meta 2b level     all 0.545  0.545        0.534            0.534 0.796    0.797         0.001     9          9       TRUE
+   meta 2b level   equal 0.699  0.704        0.725            0.729 0.816    0.819         0.007     9          9       TRUE
+   meta 2b level  larger 0.944  0.944        0.967            0.968 0.798    0.799         0.001     9          9       TRUE
+   meta 2b level smaller 0.146  0.145        0.097            0.097 0.792    0.793         0.002     9          9       TRUE
+   meta 2b trend     all 0.563  0.564        0.517            0.516 0.807    0.809         0.002     8          8       TRUE
+   meta 2b trend   equal 0.662  0.665        0.720            0.723 0.810    0.814         0.004     8          8       TRUE
+   meta 2b trend  larger 0.888  0.889        0.940            0.940 0.760    0.761         0.001     8          8       TRUE
+   meta 2b trend smaller 0.333  0.333        0.194            0.194 0.835    0.836         0.001     8          8       TRUE
+  meta 2bh level     all 0.722  0.728        0.724            0.731 0.919    0.926         0.007     9          9       TRUE
+  meta 2bh level   equal 0.826  0.839        0.849            0.864 0.907    0.921         0.017     9          9       TRUE
+  meta 2bh level  larger 0.979  0.982        0.991            0.993 0.914    0.919         0.005     9          9       TRUE
+  meta 2bh level smaller 0.470  0.475        0.457            0.464 0.927    0.933         0.008     9          9       TRUE
+  meta 2bh trend     all 0.712  0.715        0.798            0.804 0.870    0.875         0.006     8          8       TRUE
+  meta 2bh trend   equal 0.758  0.763        0.858            0.867 0.894    0.902         0.009     8          8       TRUE
+  meta 2bh trend  larger 0.772  0.774        0.903            0.905 0.833    0.834         0.003     8          8       TRUE
+  meta 2bh trend smaller 0.498  0.498        0.491            0.494 0.824    0.827         0.004     8          8       TRUE
+
+Part 3. Cumulative TQ where the predictions do no better than zero, study rows: share of programs in which it rises, stays exactly the same, and falls
+2bh S3 0.255 0.460 0.285 
+2a toward 0.518 0.000 0.482 
+
+Programs in which cumulative TQ did not rise, and the share of them in which the predictions still did better than zero (true gain above 0)
+      rows better programs
+   meta 2a  0.227      238
+   meta 2b  0.330      454
+  meta 2bh  0.242     1291
+  study 2a  0.335      463
+  study 2b  0.392      763
+ study 2bh  0.373     1660
+
+Programs by scenario and true path of the error, study rows
+             
+              improved stable worsened
+  2a away            0      0      960
+  2a constant       14    897       49
+  2a toward          0      0      960
+  2b D1              0      1     1919
+  2b D2              3     35     1882
+  2b D3              0      8     1912
+  2b M               0   1920        0
+  2b M_scope        85   1743       92
+  2b P1           1920      0        0
+  2b P2            581   1339        0
+  2b P3              0   1920        0
+  2b S1              0   1920        0
+  2b S2             32   1872       16
+  2bh D4             0      0     1920
+  2bh M2           218   1520      182
+  2bh P4          1920      0        0
+  2bh S3             0   1920        0
+
+Stable programs without drift: share in which HQ per test and the CRPS go up, by the share of samples that reviews reuse and by the path of the precision
+     rows overlap   hq crps programs
+  meta 2b     0.0 0.54 0.51     2965
+ study 2b     0.0 0.49 0.52     2949
+  meta 2b     0.5 0.47 0.24     2937
+ study 2b     0.5 0.50 0.51     2938
+  meta 2b     0.8 0.46 0.19     2942
+ study 2b     0.8 0.50 0.49     2915
+     rows precision   hq   crps programs
+  meta 2a  constant 0.25 0.3392      457
+ study 2a  constant 0.27 0.4956      458
+  meta 2a declining 0.00 0.0023      437
+ study 2a declining 0.00 0.0114      439
+
+Programs of 2a that got worse with drift away from zero: the same by the path of the precision
+     rows precision   hq   crps programs
+  meta 2a  constant 0.52 0.0000      480
+ study 2a  constant 0.79 0.0021      480
+  meta 2a declining 0.00 0.0000      480
+ study 2a declining 0.00 0.0000      480
+
+Part 4. Which program gains more over a prediction of zero? Pairs inside the tenths. SE and hq_minus_crps from the ten tenths
+      rows  what     set  pairs    hq hq_scaled hq_no_criterion  crps skill_crps expected_hq largest_se hq_minus_crps its_se
+  study 2b level     all 758400 0.965     0.968           0.972 0.553      0.570           1     0.0010         0.412 0.0010
+  study 2b level   equal  43908 0.831     0.842           0.864 0.868      0.840           1     0.0021        -0.037 0.0018
+  study 2b level  larger 680164 0.983     0.985           0.986 0.510      0.532           1     0.0012         0.473 0.0013
+  study 2b level smaller  34328 0.770     0.779           0.839 0.994      0.967           1     0.0033        -0.223 0.0034
+  study 2b trend     all 729600 0.884     0.897           0.901 0.528      0.597           1     0.0017         0.356 0.0018
+  study 2b trend   equal 112695 0.676     0.691           0.707 0.771      0.758           1     0.0042        -0.095 0.0052
+  study 2b trend  larger 545322 0.945     0.955           0.953 0.428      0.524           1     0.0023         0.517 0.0021
+  study 2b trend smaller  71583 0.747     0.773           0.817 0.907      0.903           1     0.0054        -0.160 0.0054
+ study 2bh level     all 119040 0.937     0.937           0.962 0.730      0.730           1     0.0018         0.207 0.0025
+ study 2bh level   equal  14258 0.855     0.856           0.886 0.894      0.897           1     0.0038        -0.040 0.0048
+ study 2bh level  larger  79501 0.961     0.962           0.978 0.616      0.615           1     0.0023         0.344 0.0027
+ study 2bh level smaller  25281 0.909     0.904           0.955 0.995      0.996           1     0.0038        -0.087 0.0039
+ study 2bh trend     all 112320 0.814     0.824           0.832 0.822      0.813           1     0.0031        -0.008 0.0034
+ study 2bh trend   equal  70332 0.834     0.842           0.854 0.883      0.870           1     0.0032        -0.049 0.0043
+ study 2bh trend  larger  31989 0.800     0.819           0.811 0.646      0.643           1     0.0073         0.154 0.0069
+ study 2bh trend smaller   9999 0.710     0.718           0.750 0.947      0.960           1     0.0126        -0.238 0.0128
+   meta 2b level     all 758400 0.906     0.942           0.942 0.550      0.563           1     0.0013         0.356 0.0011
+   meta 2b level   equal  44979 0.720     0.759           0.762 0.792      0.747           1     0.0025        -0.072 0.0033
+   meta 2b level  larger 678132 0.929     0.968           0.967 0.517      0.538           1     0.0013         0.413 0.0011
+   meta 2b level smaller  35289 0.693     0.676           0.694 0.890      0.802           1     0.0037        -0.197 0.0032
+   meta 2b trend     all 729600 0.775     0.885           0.885 0.525      0.583           1     0.0022         0.250 0.0030
+   meta 2b trend   equal 113905 0.659     0.733           0.735 0.798      0.778           1     0.0038        -0.138 0.0035
+   meta 2b trend  larger 543587 0.811     0.937           0.936 0.424      0.515           1     0.0028         0.386 0.0033
+   meta 2b trend smaller  72108 0.692     0.726           0.739 0.855      0.788           1     0.0055        -0.164 0.0045
+  meta 2bh level     all 119040 0.937     0.955           0.963 0.729      0.726           1     0.0013         0.208 0.0013
+  meta 2bh level   equal  14262 0.852     0.879           0.888 0.893      0.892           1     0.0035        -0.041 0.0032
+  meta 2bh level  larger  79529 0.953     0.972           0.977 0.614      0.611           1     0.0018         0.339 0.0017
+  meta 2bh level smaller  25249 0.933     0.945           0.961 0.997      0.996           1     0.0023        -0.064 0.0023
+  meta 2bh trend     all 112320 0.748     0.856           0.864 0.837      0.826           1     0.0024        -0.090 0.0032
+  meta 2bh trend   equal  70102 0.765     0.867           0.873 0.901      0.891           1     0.0026        -0.136 0.0024
+  meta 2bh trend  larger  32264 0.734     0.859           0.863 0.655      0.642           1     0.0066         0.079 0.0084
+  meta 2bh trend smaller   9954 0.671     0.776           0.802 0.985      0.967           1     0.0081        -0.313 0.0082
+Largest difference of the rows of 2b from other-truths.csv: 4e-16 
+
+Part 5. 2bh without scenario S3: which program is more accurate (error), and which gains more over a prediction of zero (gain)?
+      rows truth  what     set pairs    hq hq_scaled hq_no_criterion  crps
+ study 2bh error level     all 66240 0.581     0.580           0.587 0.868
+ study 2bh error level   equal  7900 0.762     0.767           0.787 0.882
+ study 2bh error level  larger 29424 0.982     0.984           0.989 0.869
+ study 2bh error level smaller 28916 0.122     0.117           0.123 0.862
+ study 2bh error trend     all 66240 0.749     0.753           0.770 0.861
+ study 2bh error trend   equal 36324 0.771     0.776           0.791 0.835
+ study 2bh error trend  larger 14968 0.876     0.890           0.897 0.894
+ study 2bh error trend smaller 14948 0.567     0.562           0.594 0.892
+ study 2bh  gain level     all 66240 0.935     0.938           0.947 0.591
+ study 2bh  gain level   equal  7900 0.782     0.786           0.810 0.849
+ study 2bh  gain level  larger 55297 0.968     0.970           0.974 0.533
+ study 2bh  gain level smaller  3043 0.739     0.736           0.803 0.981
+ study 2bh  gain trend     all 66240 0.783     0.795           0.806 0.820
+ study 2bh  gain trend   equal 36324 0.776     0.783           0.797 0.839
+ study 2bh  gain trend  larger 20205 0.831     0.850           0.847 0.720
+ study 2bh  gain trend smaller  9711 0.713     0.723           0.756 0.955
+  meta 2bh error level     all 66240 0.589     0.588           0.588 0.882
+  meta 2bh error level   equal  7907 0.751     0.788           0.787 0.891
+  meta 2bh error level  larger 29363 0.971     0.989           0.989 0.880
+  meta 2bh error level smaller 28970 0.157     0.128           0.129 0.881
+  meta 2bh error trend     all 66240 0.698     0.782           0.791 0.886
+  meta 2bh error trend   equal 36158 0.712     0.801           0.806 0.850
+  meta 2bh error trend  larger 15049 0.797     0.931           0.937 0.931
+  meta 2bh error trend smaller 15033 0.564     0.589           0.607 0.929
+  meta 2bh  gain level     all 66240 0.918     0.946           0.947 0.588
+  meta 2bh  gain level   equal  7907 0.768     0.813           0.815 0.846
+  meta 2bh  gain level  larger 55309 0.946     0.972           0.972 0.529
+  meta 2bh  gain level smaller  3024 0.797     0.822           0.835 0.991
+  meta 2bh  gain trend     all 66240 0.720     0.827           0.835 0.835
+  meta 2bh  gain trend   equal 36158 0.715     0.805           0.811 0.850
+  meta 2bh  gain trend  larger 20424 0.752     0.886           0.889 0.734
+  meta 2bh  gain trend smaller  9658 0.670     0.783           0.809 0.990
+
+Share of programs in which cumulative TQ rises, by the true gain over a prediction of zero over all scored rows, and programs
+       gain      rows  rises programs
+ 0 or below   meta 2a 0.6068      468
+    above 0   meta 2a 0.9776     2412
+ 0 or below   meta 2b 0.4891      595
+    above 0   meta 2b 0.9919    18605
+ 0 or below  meta 2bh 0.1124     1103
+    above 0  meta 2bh 0.9526     6577
+ 0 or below  study 2a 0.0778      334
+    above 0  study 2a 0.9391     2546
+ 0 or below  study 2b 0.2041      583
+    above 0  study 2b 0.9839    18617
+ 0 or below study 2bh 0.0614     1108
+    above 0 study 2bh 0.9057     6572
+
+Stable programs: the share that a score equal to the true error would show going up
+           drift      rows    up
+            none   meta 2a 0.465
+ both directions   meta 2b 0.495
+            none   meta 2b 0.567
+            none  meta 2bh 0.486
+            none  study 2a 0.467
+ both directions  study 2b 0.495
+            none  study 2b 0.565
+            none study 2bh 0.485
