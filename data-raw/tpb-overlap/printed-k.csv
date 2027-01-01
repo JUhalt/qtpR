@@ -1,0 +1,77 @@
+source_id,relation,printed_k,unit
+Albarracin2001,Att_to_Int,65,samples
+Albarracin2001,SN_to_Int,58,samples
+Albarracin2001,PBC_to_Int,42,samples
+Albarracin2001,Int_to_Beh,41,samples
+Andrew2016,Att_to_Int,7,data sets
+Andrew2016,SN_to_Int,7,data sets
+Andrew2016,PBC_to_Int,6,data sets
+Andrew2016,Int_to_Beh,8,data sets
+ArmitageConner2001,Att_to_Int,115,tests
+ArmitageConner2001,SN_to_Int,137,tests
+ArmitageConner2001,PBC_to_Int,144,tests
+ArmitageConner2001,Int_to_Beh,48,tests
+Bamberg2007,Att_to_Int,23,samples
+Bamberg2007,SN_to_Int,22,samples
+Bamberg2007,PBC_to_Int,24,samples
+Bamberg2007,Int_to_Beh,15,samples
+Cooke2016,Att_to_Int,40,studies
+Cooke2016,SN_to_Int,40,studies
+Cooke2016,PBC_to_Int,22,studies
+Cooke2016,Int_to_Beh,19,studies
+DownsHausenblas2005,Att_to_Int,169,effect sizes
+DownsHausenblas2005,SN_to_Int,146,effect sizes
+DownsHausenblas2005,PBC_to_Int,161,effect sizes
+DownsHausenblas2005,Int_to_Beh,166,effect sizes
+HanStoel2017,Att_to_Int,30,data sets
+HanStoel2017,SN_to_Int,28,data sets
+HanStoel2017,PBC_to_Int,21,data sets
+Hausenblas1997,Att_to_Int,23,effect sizes
+Hausenblas1997,SN_to_Int,23,effect sizes
+Hausenblas1997,PBC_to_Int,10,effect sizes
+Hausenblas1997,Int_to_Beh,32,effect sizes
+Manning2009,Att_to_Int,162,samples
+Manning2009,SN_to_Int,160,samples
+Manning2009,PBC_to_Int,159,samples
+Manning2009,Int_to_Beh,165,samples
+McDermott2015,Att_to_Int,19,effect sizes
+McDermott2015,SN_to_Int,19,effect sizes
+McDermott2015,PBC_to_Int,18,effect sizes
+McDermott2015,Int_to_Beh,24,effect sizes
+McEachan2011,Att_to_Int,212,tests
+McEachan2011,SN_to_Int,199,tests
+McEachan2011,PBC_to_Int,217,tests
+McEachan2011,Int_to_Beh,237,tests
+Morren2021,Att_to_Int,171,correlation matrices
+Morren2021,SN_to_Int,159,correlation matrices
+Morren2021,PBC_to_Int,159,correlation matrices
+Morren2021,Int_to_Beh,73,correlation matrices
+Nguyen2019,Att_to_Int,26,studies
+Nguyen2019,SN_to_Int,26,studies
+Nguyen2019,PBC_to_Int,18,studies
+Nguyen2019,Int_to_Beh,11,studies
+Notani1998,Att_to_Int,63,tests
+Notani1998,SN_to_Int,63,tests
+Notani1998,PBC_to_Int,63,tests
+Notani1998,Int_to_Beh,45,tests
+OuelletteWood1998,Att_to_Int,37,studies
+OuelletteWood1998,SN_to_Int,34,studies
+OuelletteWood1998,PBC_to_Int,11,studies
+OuelletteWood1998,Int_to_Beh,19,studies
+Riebl2015,Att_to_Int,21,studies
+Riebl2015,SN_to_Int,21,studies
+Riebl2015,PBC_to_Int,21,studies
+Riebl2015,Int_to_Beh,17,studies
+Rivis2003,Att_to_Int,14,tests
+Rivis2003,SN_to_Int,14,tests
+TopaMoriano2010,Att_to_Int,27,studies
+TopaMoriano2010,SN_to_Int,25,studies
+TopaMoriano2010,PBC_to_Int,23,studies
+TopaMoriano2010,Int_to_Beh,18,studies
+Trafimow2002,Att_to_Int,12,tests
+Trafimow2002,SN_to_Int,12,tests
+Trafimow2002,PBC_to_Int,12,tests
+Trafimow2002,Int_to_Beh,9,tests
+VanDenPutte1993,Att_to_Int,88,groups
+VanDenPutte1993,SN_to_Int,57,groups
+VanDenPutte1993,Int_to_Beh,58,groups

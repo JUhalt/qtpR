@@ -1,0 +1,26 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+SandbergConner2008,Abraham; Henderson; Der,Abraham,2004,,,4162,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,5,Table 1 study 1; N at T1; T2 548 for behaviour
+SandbergConner2008,Abraham; Sheeran,Abraham,2003,,,384,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,5,Table 1 study 2; N at T1; T2 254 for behaviour
+SandbergConner2008,Conner; Abraham,Conner,2001,,(i)(a) health protection,173,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 3
+SandbergConner2008,Conner; Abraham,Conner,2001,,(ii)(a) exercising,123,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,5,Table 1 study 3; same sample as (ii)(b)
+SandbergConner2008,Conner; Abraham,Conner,2001,,(ii)(b) health protection,123,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,5,Table 1 study 3; same sample as (ii)(a)
+SandbergConner2008,Conner; Flesch,Conner,2001,,,384,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 4
+SandbergConner2008,Conner; Graham; Moore,Conner,1999,,(ii),200,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 5
+SandbergConner2008,Conner; Sandberg; McMillan; et al.,Conner,2006,,(i),347,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 6
+SandbergConner2008,Conner; Sandberg; McMillan; et al.,Conner,2006,,(ii),674,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,5,Table 1 study 6
+SandbergConner2008,Conner; Smith; McMillan,Conner,2003,,,158,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 7
+SandbergConner2008,Frost; Myers; Newman,Frost,2001,,,449,Att_to_Int; SN_to_Int,5,"Table 1 study 9; no PBC_to_Int: inferred, since N for PBC_to_Int is exactly 449 and k exactly 1 below the others"
+SandbergConner2008,Gagnon; Godin,Gagnon,2000,,,136,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 10
+SandbergConner2008,Godin; Gagnon; Alary; et al.,Godin,2001,,,957,Att_to_Int; SN_to_Int; PBC_to_Int,5,Table 1 study 11
+SandbergConner2008,Phillips; Abraham; Bond,Phillips,2003,,,125,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,6,Table 1 study 13
+SandbergConner2008,Rapaport; Orbell,Rapaport,2000,,(a) emotional support,185,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 14; same sample as (b)
+SandbergConner2008,Rapaport; Orbell,Rapaport,2000,,(b) practical support,185,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 14; same sample as (a)
+SandbergConner2008,Richard; van der Pligt; de Vries,Richard,1995,,(a) refraining from intercourse,584,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 15; same sample as (b)
+SandbergConner2008,Richard; van der Pligt; de Vries,Richard,1995,,(b) condom use with casual partners,584,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 15; same sample as (a)
+SandbergConner2008,Richard; de Vries; van der Pligt,Richard,1998,,,451,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 17
+SandbergConner2008,Sheeran; Orbell,Sheeran,1999,,(i),200,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 18
+SandbergConner2008,Sheeran; Orbell,Sheeran,1999,,(ii),111,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 18
+SandbergConner2008,Sheeran; Orbell,Sheeran,1999,,(iii),115,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,6,Table 1 study 18; N 66 for behaviour
+SandbergConner2008,Van Empelen; Kok; Jansen; et al.,Van Empelen,2001,,(a) steady partners,147,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 19; sample of 150
+SandbergConner2008,Van Empelen; Kok; Jansen; et al.,Van Empelen,2001,,(b) casual partners,141,Att_to_Int; SN_to_Int; PBC_to_Int,6,Table 1 study 19; sample of 150
+SandbergConner2008,Walsh,Walsh,2005,,,156,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Table 1 study 20

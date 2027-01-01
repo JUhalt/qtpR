@@ -1,0 +1,87 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+McEachan2016,Abraham; Henderson; Der,Abraham,2004,,,260,SN_to_Int; Int_to_Beh,6,"reference 44 of the paper; Table 1 ticks: injunctive/descriptive norm; n is for behavior, 2048 for intention; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Armitage; Conner,Armitage,1999,a,,94,Int_to_Beh,6,reference 45 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Armitage; Conner,Armitage,1999,b,,413,Int_to_Beh,6,reference 46 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Armitage; Conner; Loach; et al.,Armitage,1999,,,121,Int_to_Beh,6,reference 47 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Berg; Jonsson; Conner,Berg,2000,,,1086,SN_to_Int; Int_to_Beh,6,"reference 48 of the paper; Table 1 ticks: injunctive/descriptive norm; n is for behavior, 1500 for intention; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Bish; Sutton; Golombok,Bish,2000,,,133,SN_to_Int; Int_to_Beh,6,"reference 49 of the paper; Table 1 ticks: injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Blanchard; Fisher; Sparling; et al.,Blanchard,2009,a,,511,Int_to_Beh,6,reference 50 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Blanchard; Kupperman; Sparling; et al.,Blanchard,2009,b,Sample 1: Caucasian,176,Int_to_Beh,6,reference 51 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Blanchard; Kupperman; Sparling; et al.,Blanchard,2009,b,Sample 2: African American,237,Int_to_Beh,6,reference 51 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Blanchard; Fisher; Sparling; et al.,Blanchard,2008,a,Sample 1: Caucasian,197,Int_to_Beh,6,reference 52 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Blanchard; Fisher; Sparling; et al.,Blanchard,2008,a,Sample 2: African American,238,Int_to_Beh,6,reference 52 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Blanchard; Kupperman; Sparling; et al.,Blanchard,2008,b,Sample 1: Caucasian,273,Int_to_Beh,6,reference 53 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Blanchard; Kupperman; Sparling; et al.,Blanchard,2008,b,Sample 2: African American,280,Int_to_Beh,6,reference 53 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Boudreau; Godin; Pineau; et al.,Boudreau,1995,,,86,SN_to_Int; Int_to_Beh,6,reference 54 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Bryan; Rocheleau,Bryan,2002,,,204,SN_to_Int; Int_to_Beh,6,reference 55 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Chatzisarantis; Hagger; Wang; et al.,Chatzisarantis,2009,,,231,SN_to_Int; Int_to_Beh,6,reference 56 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Conner; Godin; Sheeran; et al.,Conner,2012,,,1070,SN_to_Int; Int_to_Beh,6,"reference 57 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; reference list gives 2013; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Conner; McMillan,Conner,1999,,,118,SN_to_Int; Int_to_Beh,6,reference 58 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Conner; Rhodes; Morris; et al.,Conner,2011,,Study 1: control group,61,SN_to_Int; Int_to_Beh,6,"reference 29 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Conner; Rhodes; Morris; et al.,Conner,2011,,Study 2: control group,32,SN_to_Int; Int_to_Beh,6,"reference 29 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Conner; Rodgers; Murray,Conner,2007,,,146,SN_to_Int; Int_to_Beh,7,"reference 59 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Conner; Sherlock; Orbell,Conner,1998,,Study 2,123,SN_to_Int; Int_to_Beh,7,"reference 60 of the paper; Table 1 ticks: injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,de Bruijn; Keer; van den Putte; et al.,de Bruijn,2012,,,109,Int_to_Beh,7,reference 61 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,de Bruijn; Rhodes; van Osch,de Bruijn,2012,,,415,Int_to_Beh,7,reference 62 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,de Bruijn; Verkooijen; de Vries; et al.,de Bruijn,2012,,,413,Int_to_Beh,7,reference 63 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,de Vries; Backbier; Kok; et al.,de Vries,1995,,,401,SN_to_Int,7,reference 40 of the paper; Table 1 ticks: injunctive/descriptive norm; no intention-behavior correlation (Table 1 note); SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Dunn; Mohr; Wilson; et al.,Dunn,2011,,,401,SN_to_Int; Int_to_Beh,7,"reference 64 of the paper; Table 1 ticks: injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Elliott; Ainsworth,Elliott,2012,,,120,SN_to_Int; Int_to_Beh,7,"reference 65 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Elliott; Thomson,Elliott,2010,,,1403,SN_to_Int; Int_to_Beh,7,"reference 66 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Ellis Gardner; Hausenblas,Ellis Gardner,2004,,,58,Int_to_Beh,7,reference 67 of the paper; Table 1 ticks: experiential/instrumental attitude; n pooled over two behaviors; reference list prints the first author as Gardner ER
+McEachan2016,Eves; Hoppe; McLaren,Eves,2003,,,133,Int_to_Beh,7,"reference 68 of the paper; Table 1 ticks: experiential/instrumental attitude; n is for behavior, 233 for intention"
+McEachan2016,Giles; Liddell; Bydawell,Giles,2005,,,32,Int_to_Beh,7,reference 69 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Giles; McClenahan; Cairns; et al.,Giles,2004,,,55,Int_to_Beh,7,"reference 70 of the paper; Table 1 ticks: capacity/autonomy; n is for behavior, 100 for intention"
+McEachan2016,Godin; Anderson; Lambert; et al.,Godin,2005,,,740,SN_to_Int; Int_to_Beh,7,reference 71 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Hagger; Chatzisarantis,Hagger,2005,,Study 1,523,SN_to_Int; Int_to_Beh,7,"reference 72 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Hagger; Chatzisarantis,Hagger,2005,,Study 2,596,SN_to_Int; Int_to_Beh,7,"reference 72 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Hoie; Moan; Rise; et al.,Hoie,2012,,Sample 1: Young people,174,SN_to_Int; Int_to_Beh,7,"reference 73 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Hoie; Moan; Rise; et al.,Hoie,2012,,Sample 2: General public,272,SN_to_Int; Int_to_Beh,7,"reference 73 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Jackson; Smith; Conner,Jackson,2003,,,85,SN_to_Int; Int_to_Beh,7,"reference 74 of the paper; Table 1 ticks: injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Karvinen; Courneya; Plotnikoff; et al.,Karvinen,2009,,,397,SN_to_Int; Int_to_Beh,7,"reference 75 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Kellar; Abraham,Kellar,2005,,control group,69,Int_to_Beh,8,reference 76 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Kraft; Rise; Sutton; et al.,Kraft,2005,,,110,Int_to_Beh,8,"reference 77 of the paper; Table 1 ticks: experiential/instrumental attitude, capacity/autonomy"
+McEachan2016,Lawton; Ashley; Dawson; et al.,Lawton,2012,,Sample 1: White British,71,SN_to_Int; Int_to_Beh,8,"reference 78 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Lawton; Ashley; Dawson; et al.,Lawton,2012,,Sample 2: South Asian,113,SN_to_Int; Int_to_Beh,8,"reference 78 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Lawton; Conner; McEachan,Lawton,2009,,,390,SN_to_Int; Int_to_Beh,8,"reference 25 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Lowe; Eves; Carroll,Lowe,2002,,,365,Int_to_Beh,8,reference 79 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,McEachan; Sutton; Myers,McEachan,2010,,,397,SN_to_Int; Int_to_Beh,8,"reference 80 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; n is for behavior, 418 for intention; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,McMillan; Conner,McMillan,2003,,,139,SN_to_Int; Int_to_Beh,8,reference 81 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,McMillan; Conner; Woolridge; et al.,McMillan,2008,,,248,SN_to_Int; Int_to_Beh,8,reference 82 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,McMillan; Higgins; Conner,McMillan,2005,,,620,SN_to_Int; Int_to_Beh,8,"reference 83 of the paper; Table 1 ticks: injunctive/descriptive norm; n is for behavior, 741 for intention; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Molla; Astrom; Berhane,Molla,2007,,,743,SN_to_Int; Int_to_Beh,8,reference 84 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Myers; Horswill,Myers,2006,,,46,Int_to_Beh,8,reference 85 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Norman,Norman,2011,,,109,Int_to_Beh,8,"reference 86 of the paper; Table 1 ticks: capacity/autonomy; n is for behavior, 137 for intention"
+McEachan2016,Norman; Armitage; Quigley,Norman,2007,,,79,Int_to_Beh,8,"reference 87 of the paper; Table 1 ticks: capacity/autonomy; n is for behavior, 94 for intention"
+McEachan2016,Norman; Conner,Norman,2006,,,273,Int_to_Beh,8,"reference 88 of the paper; Table 1 ticks: capacity/autonomy; n is for behavior, 398 for intention"
+McEachan2016,Norman; Hoyle,Norman,2004,,,95,Int_to_Beh,8,reference 89 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Payne; Jones; Harris,Payne,2002,,,199,Int_to_Beh,8,reference 90 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Payne; Jones; Harris,Payne,2004,,,296,Int_to_Beh,8,reference 91 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Plotnikoff; Courneya; Trinh; et al.,Plotnikoff,2008,,,244,SN_to_Int; Int_to_Beh,9,reference 92 of the paper; Table 1 ticks: injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Povey; Conner; Sparks; et al.,Povey,2000,a,,234,SN_to_Int; Int_to_Beh,9,"reference 93 of the paper; Table 1 ticks: injunctive/descriptive norm; n is for behavior, 242 for intention; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Povey; Conner; Sparks; et al.,Povey,2000,b,Sample 1,143,Int_to_Beh,9,reference 94 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Povey; Conner; Sparks; et al.,Povey,2000,b,Sample 2,144,Int_to_Beh,9,reference 94 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Raudsepp; Viira; Hannus,Raudsepp,2010,,,236,Int_to_Beh,9,reference 95 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Blanchard,Rhodes,2008,,sample 2,174,Int_to_Beh,9,reference 96 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Blanchard; Matheson; et al.,Rhodes,2006,,,230,Int_to_Beh,9,reference 97 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Courneya,Rhodes,2003,,,305,Int_to_Beh,9,reference 98 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Courneya,Rhodes,2005,,,585,Int_to_Beh,9,reference 99 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Courneya; Blanchard; et al.,Rhodes,2007,,,358,Int_to_Beh,9,reference 100 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; de Bruijn; Matheson,Rhodes,2010,a,,153,Int_to_Beh,9,reference 101 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Jones; Courneya,Rhodes,2002,,,192,Int_to_Beh,9,reference 102 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Matheson,Rhodes,2005,,,241,Int_to_Beh,9,reference 103 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Rhodes; Matheson; Mark,Rhodes,2010,,Sample 1,111,SN_to_Int; Int_to_Beh,9,"reference 104 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Rhodes; Matheson; Mark,Rhodes,2010,,Sample 2,100,SN_to_Int; Int_to_Beh,9,"reference 104 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Rhodes; Matheson; Mark,Rhodes,2010,,Sample 3,99,SN_to_Int; Int_to_Beh,9,"reference 104 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Rhodes; Matheson; Mark,Rhodes,2010,,Sample 4,101,SN_to_Int; Int_to_Beh,9,"reference 104 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm, capacity/autonomy; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Rise; Kovac; Kraft; et al.,Rise,2008,,,103,SN_to_Int; Int_to_Beh,9,"reference 105 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Rivis; Sheeran,Rivis,2003,b,,225,SN_to_Int; Int_to_Beh,9,"reference 106 of the paper; Table 1 ticks: injunctive/descriptive norm; n is for behavior, 333 for intention; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Rodgers; Conner; Murray,Rodgers,2008,,study 1,278,Int_to_Beh,9,reference 19 of the paper; Table 1 ticks: capacity/autonomy
+McEachan2016,Schutz; Godin; Vezina-Im; et al.,Schutz,2011,,,237,SN_to_Int,9,reference 107 of the paper; Table 1 ticks: injunctive/descriptive norm; no intention-behavior correlation (Table 1 note); SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Scott; Eves; French; et al.,Scott,2007,,study 2,130,Int_to_Beh,9,"reference 108 of the paper; Table 1 ticks: experiential/instrumental attitude; n is for behavior, 139 for intention"
+McEachan2016,Scott; Eves; Hoppe; et al.,Scott,2010,,,186,Int_to_Beh,9,reference 109 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Shankar; Conner; Bodansky,Shankar,2007,,,54,Int_to_Beh,10,"reference 110 of the paper; Table 1 ticks: experiential/instrumental attitude, capacity/autonomy"
+McEachan2016,Sieverding; Matterne; Ciccarello,Sieverding,2010,,,2307,SN_to_Int,10,reference 111 of the paper; Table 1 ticks: injunctive/descriptive norm; no intention-behavior correlation (Table 1 note); SN_to_Int is the injunctive norm-intention correlation
+McEachan2016,Victoir; Eertmans; Van den Bergh; et al.,Victoir,2005,,,80,Int_to_Beh,10,reference 112 of the paper; Table 1 ticks: experiential/instrumental attitude
+McEachan2016,Wilkinson; Abraham,Wilkinson,2004,,,225,SN_to_Int; Int_to_Beh,10,"reference 113 of the paper; Table 1 ticks: experiential/instrumental attitude, injunctive/descriptive norm; Table 1 note is ambiguous on a missing correlation with intention and behavior for this study; SN_to_Int is the injunctive norm-intention correlation"
+McEachan2016,Woolfson; Maguire,Woolfson,2010,,,62,Int_to_Beh,10,reference 114 of the paper; Table 1 ticks: capacity/autonomy

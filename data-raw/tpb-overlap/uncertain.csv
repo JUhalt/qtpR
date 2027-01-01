@@ -1,0 +1,7 @@
+source_id,authors,year,suffix,label,study_key,key_if_different,reason
+Sheeran1999,Agnew,1998,,,Agnew1998,Agnew1998,"both on condom use by undergraduates of both sexes, N = 84 (conference paper) and 83; the titles differ, so they are counted as two papers in both readings"
+Trafimow2002,Conner; et al.,in press,,healthy eating,ConnerEtAl2002,ConnerEtAlInPress,"only the first author is known and the entry is not in the reference list; healthy eating (N 235) fits this paper, but Conner; Povey; Sparks et al. (2003) is also about healthy eating"
+Albarracin2001,Rye,1996,,,Rye1995,Rye1996,"dissertation of 1996 and unpublished data of 1995 from the same university; women, N = 56 in Albarracin2001 and Sheeran1998, but N = 165 in Sheeran1999"
+Rivis2003,Rivis; Sheeran,2001,a,Study 1,RivisSheeran2003,RivisSheeran2001a,"the row covers 2001a (binge drinking) and 2001b (exercise, same sample); 2001b is probably the exercise article published in 2003, because N = 333 in both, but the review does not say so"
+Tang2025,Shepherd; Kardzhieva; Walker; et al.,2020,,N = 556,ShepherdEtAl2020,ShepherdEtAl2020x,"one name, two rows with different N; one reference: two samples of one paper, or a second paper"
+Morren2021,Tenkasi; Zhang,2018,,,ZhangTenkasi2017,TenkasiZhang2018,same title start with the authors exchanged: possibly one study listed twice
