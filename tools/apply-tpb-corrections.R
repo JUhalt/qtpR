@@ -43,7 +43,7 @@
 # plus `group`, `where_in_paper`, `statistic`, `reason` and `decision`:
 #
 #   Rscript tools/apply-tpb-corrections.R add --file=data-raw/tpb-additions-22.csv
-#   Rscript tools/apply-tpb-corrections.R add-preview --file=data-raw/tpb-additions-22-draft.csv F
+#   Rscript tools/apply-tpb-corrections.R add-preview --file=<additions file> F
 #
 # Every line must be marked "accept" or "reject" before anything is added.
 # The accepted lines are appended at the end of the sheet in file order, so
@@ -53,8 +53,10 @@
 # first in data order on a tie. A row of an existing label can thereby become
 # the label's benchmark, and the other rows of that label are re-anchored on it.
 # The step stops if a label that gains a row did not follow this rule before,
-# if an accepted line is already in the sheet, if the anchor columns stated in
-# the file differ from what the rule gives, or if `anchor_type` is not
+# if the sheet already has a row of the same source and relation (levels of a
+# moderator have relations of their own, so a second row would count one
+# estimate twice, even with another SE), if the anchor columns stated in the
+# file differ from what the rule gives, or if `anchor_type` is not
 # "historical" (the value of every row of the sheet). add-preview writes
 # nothing; like preview, it treats every line (or every line of one group) as
 # accepted, and lists the existing rows that would be re-anchored.
@@ -67,10 +69,13 @@
 # The converted rows whose SE conversion has been checked are listed in
 # data-raw/tpb-se-checked.csv. This step marks them in a `se_checked` column,
 # which stops qtp()'s reminder to check them. It rewrites the whole column
-# from the file, so the file must list every checked row. By convention it
-# comes after every step that changes rows, and only the moderator levels
-# follow it (the removals file describes the sheet without that column, and
-# would stop on a sheet that has it):
+# from the file, so the file must list every checked row. It comes after the
+# additions of issue 22 and before the moderator levels (the removals file
+# describes the sheet without that column, and would stop on a sheet that has
+# it). The ninth, tenth and eleventh corrections files and the additions of
+# data-raw/tpb-additions-23.csv come later. They keep the row numbers of this
+# file valid, because added rows go to the end of the sheet and no later step
+# changes a row listed here:
 #
 #   Rscript tools/apply-tpb-corrections.R checked --file=data-raw/tpb-se-checked.csv
 #
@@ -82,24 +87,33 @@
 # Like the checked step it rewrites the whole column from the file, and it
 # stops unless each listed row holds the source, relation, estimate and SE
 # recorded. The column changes no score: qtp() does not read it. It runs after
-# the checked rows, so the column is the last of the sheet:
+# the checked rows, so the column is the last of the sheet. Rows added later
+# are blank in both columns:
 #
 #   Rscript tools/apply-tpb-corrections.R levels --file=data-raw/tpb-moderator-levels.csv
 #
 # The same 93 rows are then set apart (issue 22, entry 22-1, decided on
 # 2026-12-20): data-raw/tpb-corrections-9.csv gives each its own label and
 # makes it its own commitment (blank for a row without an SE), so it is never
-# scored. It is an ordinary corrections file, applied after the levels step as
-# the last step of the rebuild (the levels step checks each row's original
-# relation):
+# scored. It is an ordinary corrections file, applied after the levels step
+# (the levels step checks each row's original relation):
 #
 #   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-9.csv
 #
-# Last comes data-raw/tpb-corrections-10.csv (issue 16, decided on 2026-12-21):
+# Then comes data-raw/tpb-corrections-10.csv (issue 16, decided on 2026-12-21):
 # the SEs of Rich et al. (2015) from the published Table 1, and row 336. It
 # replaces the two lines of data-raw/tpb-corrections-5-deferred.csv:
 #
 #   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-10.csv
+#
+# The last two steps were decided on 2027-01-01. data-raw/tpb-corrections-11.csv
+# gives the five rows of Hagger & Hamilton (2024) the values that are not
+# adjusted for study characteristics. data-raw/tpb-additions-23.csv then adds 55
+# printed estimates that the sheet lacked, as rows 502 to 556 (either order of
+# the two gives the same sheet):
+#
+#   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-11.csv
+#   Rscript tools/apply-tpb-corrections.R add --file=data-raw/tpb-additions-23.csv
 #
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
@@ -130,7 +144,8 @@
 #   round's removals, then the third round, then the fourth, the fifth and
 #   the sixth, then the additions of issue 22, then the checked rows, then
 #   the moderator levels, then the ninth file, which sets them apart, then
-#   the tenth).
+#   the tenth, then the eleventh, then the additions of
+#   data-raw/tpb-additions-23.csv).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back
@@ -237,13 +252,12 @@ add_rows <- function(tpb, ax, check_decisions = TRUE) {
     stop("Every row of the sheet has anchor_type 'historical'; the additions file differs", call. = FALSE)
   if (anyDuplicated(paste(ax$source_id, ax$relation)))
     stop("The additions file adds two rows with the same source_id and relation", call. = FALSE)
-  # A source can print the same value twice (an overall estimate and a level
-  # of a moderator), so a row counts as present only if its SE matches too.
+  # One row per source and relation. Levels of a moderator have relations of
+  # their own, so a second row would be a duplicate even if its SE differs.
   for (i in seq_len(nrow(ax))) {
     there <- which(tpb$source_id == ax$source_id[i] & tpb$relation == ax$relation[i])
-    same <- vapply(there, function(r) same_value(tpb$estimate[r], ax$estimate[i], "estimate") &&
-                     same_value(tpb$se[r], ax$se[i], "se"), logical(1))
-    if (any(same)) stop(line(i), " is already row ", there[same][1], " of the data", call. = FALSE)
+    if (length(there))
+      stop(line(i), ": the data already have this source and relation, in row ", there[1], call. = FALSE)
   }
   labels <- unique(ax$relation)
   ruled <- anchor_by_rule(tpb, labels)

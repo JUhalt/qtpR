@@ -678,7 +678,7 @@ before it ran, \code{studies/sim8-check-severity} in the source repository
 (60,000 programs in 30 designs). A check may warn when chance alone gives
 a warning in at most .05 of sound programs in every design, and when it
 finds the violation it is for in at least .80 of programs with the layout
-of the bundled TPB sheet. \code{pit_commitment} and \code{icc_z} met this rule
+of the TPB sheet of release 1.0.0. \code{pit_commitment} and \code{icc_z} met this rule
 there. Later simulations found other designs in which chance passes their
 cut-offs too often, so \strong{all seven give at most a note}. The simulations
 estimated tau. No warning was tested for a tau that you supply, so the
@@ -790,13 +790,14 @@ before they ran. The tests and their joint report are in the source
 repository, under \verb{studies/sim3-defaults/} (report sections \code{CHB-016}
 and \code{CHA-044} in \verb{report/sections/}); every number below comes from
 there. A \emph{false warning} is a warning on data that follow the model the
-check assumes. The TPB numbers of CHB-016 describe the bundled sheet as
-it was on 2026-12-20, with 264 scored rows (\code{report/RERUN-RULE5.md});
-three more rows gained an SE on 2026-12-21, so it now has 267. CHA-044 was
-made for an earlier sheet with ten tested groups. It was repeated for the
-twelve groups of the bundled sheet, with the same verdict
+check assumes. The TPB numbers of CHB-016 describe the TPB sheet as
+it was on 2026-12-20, with 264 scored rows (\code{report/RERUN-RULE5.md}).
+CHA-044 was made for an earlier sheet with ten tested groups. It was
+repeated for the twelve groups of the sheet of release 1.0.0 (267 scored
+rows), with the same verdict
 (\code{studies/sim7-coverage-release}, 2026-12-22); its numbers below are those
-of the repetition.
+of the repetition. The sheet now bundled has 319 scored rows; neither test
+was repeated for it.
 
 \strong{\code{tau_sensitivity} and \code{tau_hindsight} (test CHB-016).} Under a
 correctly specified normal random-effects model, the former rule (a

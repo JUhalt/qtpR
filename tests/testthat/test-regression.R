@@ -1,7 +1,7 @@
 # qtp() results must not change when new features are added. The snapshot was
 # saved by tools/make-regression-snapshot.R, first before the study-level
-# checkpoint functions existed and again on 2026-12-11 on the data corrected in
-# issue #8. Every value and attribute must match to 1e-10 (relative):
+# checkpoint functions existed and again after each change of the bundled data,
+# last on 2027-01-01. Every value and attribute must match to 1e-10 (relative):
 # the snapshot was made on Windows, and other platforms' math libraries differ
 # in the last binary digits of the CRPS, but any real change is far larger.
 

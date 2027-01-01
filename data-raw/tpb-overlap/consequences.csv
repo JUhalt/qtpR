@@ -1,9 +1,9 @@
 rows_kept,relations,n,covered_95,mean_z,mean_z2,mean_crps,skill_crps,skill_se
-all scored rows,the four relations,134,0.985,-0.463,0.615,0.0813,-0.0186,0.0031
-without rows that share a tenth or more of the founder's papers,the four relations,129,0.984,-0.474,0.625,0.0823,-0.0192,0.0031
-without any row that shares a paper with its founder,the four relations,112,0.982,-0.462,0.643,0.0856,-0.0196,0.0036
-only rows whose lists are known and share nothing,the four relations,100,0.98,-0.442,0.634,0.0858,-0.0185,0.0037
-all scored rows,all relations,267,0.963,-0.343,0.832,0.0917,-0.0209,0.0024
-without rows that share a tenth or more of the founder's papers,all relations,255,0.961,-0.359,0.851,0.0934,-0.0216,0.0025
-without any row that shares a paper with its founder,all relations,226,0.956,-0.352,0.897,0.0975,-0.023,0.0027
-only rows whose lists are known and share nothing,all relations,174,0.954,-0.335,0.873,0.0995,-0.022,0.0028
+all scored rows,the four relations,139,0.978,-0.477,0.621,0.0806,-0.0197,0.0028
+without rows that share a tenth or more of the founder's papers,the four relations,134,0.978,-0.488,0.631,0.0815,-0.0202,0.0029
+without any row that shares a paper with its founder,the four relations,117,0.974,-0.478,0.648,0.0846,-0.0208,0.0033
+only rows whose lists are known and share nothing,the four relations,100,0.97,-0.473,0.649,0.0858,-0.0204,0.0035
+all scored rows,all relations,319,0.962,-0.326,0.847,0.0899,-0.0219,0.0021
+without rows that share a tenth or more of the founder's papers,all relations,301,0.96,-0.35,0.869,0.0922,-0.023,0.0021
+without any row that shares a paper with its founder,all relations,258,0.953,-0.331,0.915,0.0972,-0.0252,0.0024
+only rows whose lists are known and share nothing,all relations,187,0.952,-0.33,0.909,0.0997,-0.0252,0.0027

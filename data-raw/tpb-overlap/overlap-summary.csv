@@ -1,25 +1,25 @@
 relation,lists,uncertain_matches,in_sheet,reviews,pairs,pairs_sharing,median_rho,mean_rho,largest_rho,largest_pair,cca,n_effective,se_factor
-Att_to_Int,stated only,same,40,20,190,20,0,0.0101,0.4062,Bednall2013 & Tang2025,0.0055,16.78,1.092
-Att_to_Int,stated only,different,40,20,190,20,0,0.0101,0.4025,Bednall2013 & Tang2025,0.0055,16.79,1.091
-Att_to_Int,all lists,same,40,37,666,135,0,0.0152,0.5057,Kim1993b & VanDenPutte1993,0.0079,23.92,1.244
-Att_to_Int,all lists,different,40,37,666,131,0,0.015,0.5057,Kim1993b & VanDenPutte1993,0.0078,24.03,1.241
-Att_to_Int,all but poor lists,same,40,34,561,127,0,0.0173,0.5057,Kim1993b & VanDenPutte1993,0.0086,21.64,1.253
-Att_to_Int,all but poor lists,different,40,34,561,123,0,0.0171,0.5057,Kim1993b & VanDenPutte1993,0.0085,21.75,1.25
-SN_to_Int,stated only,same,40,21,210,30,0,0.0132,0.4411,Bednall2013 & Tang2025,0.0069,16.62,1.124
-SN_to_Int,stated only,different,40,21,210,30,0,0.0131,0.4353,Bednall2013 & Tang2025,0.0069,16.64,1.124
-SN_to_Int,all lists,same,40,38,703,152,0,0.0161,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0075,23.84,1.262
-SN_to_Int,all lists,different,40,38,703,148,0,0.0158,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0074,23.98,1.259
-SN_to_Int,all but poor lists,same,40,35,595,142,0,0.0181,0.4755,DownsHausenblas2005 & Hausenblas1997,0.008,21.65,1.271
-SN_to_Int,all but poor lists,different,40,35,595,138,0,0.0178,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0079,21.79,1.267
-PBC_to_Int,stated only,same,38,17,136,18,0,0.0165,0.5539,Bednall2013 & Tang2025,0.0076,13.46,1.124
-PBC_to_Int,stated only,different,38,17,136,18,0,0.0163,0.5417,Bednall2013 & Tang2025,0.0076,13.48,1.123
-PBC_to_Int,all lists,same,38,35,595,119,0,0.0164,0.5539,Bednall2013 & Tang2025,0.0082,22.49,1.248
-PBC_to_Int,all lists,different,38,35,595,117,0,0.0163,0.5417,Bednall2013 & Tang2025,0.0081,22.54,1.246
-PBC_to_Int,all but poor lists,same,38,32,496,111,0,0.0188,0.5539,Bednall2013 & Tang2025,0.0089,20.22,1.258
-PBC_to_Int,all but poor lists,different,38,32,496,109,0,0.0187,0.5417,Bednall2013 & Tang2025,0.0089,20.27,1.256
-Int_to_Beh,stated only,same,36,16,120,26,0,0.0327,0.6899,RandallWolff1994 & Sheppard1988,0.0193,10.73,1.221
-Int_to_Beh,stated only,different,36,16,120,26,0,0.0327,0.6899,RandallWolff1994 & Sheppard1988,0.0193,10.73,1.221
-Int_to_Beh,all lists,same,36,32,496,131,0,0.0232,0.6899,RandallWolff1994 & Sheppard1988,0.0106,18.61,1.311
-Int_to_Beh,all lists,different,36,32,496,127,0,0.0229,0.6899,RandallWolff1994 & Sheppard1988,0.0105,18.72,1.308
-Int_to_Beh,all but poor lists,same,36,30,435,124,0,0.0257,0.6899,RandallWolff1994 & Sheppard1988,0.0113,17.19,1.321
-Int_to_Beh,all but poor lists,different,36,30,435,120,0,0.0254,0.6899,RandallWolff1994 & Sheppard1988,0.0112,17.29,1.317
+Att_to_Int,stated only,same,41,20,190,20,0,0.0101,0.4062,Bednall2013 & Tang2025,0.0055,16.78,1.092
+Att_to_Int,stated only,different,41,20,190,20,0,0.0101,0.4025,Bednall2013 & Tang2025,0.0055,16.79,1.091
+Att_to_Int,all lists,same,41,37,666,135,0,0.0152,0.5057,Kim1993b & VanDenPutte1993,0.0079,23.92,1.244
+Att_to_Int,all lists,different,41,37,666,131,0,0.015,0.5057,Kim1993b & VanDenPutte1993,0.0078,24.03,1.241
+Att_to_Int,all but poor lists,same,41,34,561,127,0,0.0173,0.5057,Kim1993b & VanDenPutte1993,0.0086,21.64,1.253
+Att_to_Int,all but poor lists,different,41,34,561,123,0,0.0171,0.5057,Kim1993b & VanDenPutte1993,0.0085,21.75,1.25
+SN_to_Int,stated only,same,41,21,210,30,0,0.0132,0.4411,Bednall2013 & Tang2025,0.0069,16.62,1.124
+SN_to_Int,stated only,different,41,21,210,30,0,0.0131,0.4353,Bednall2013 & Tang2025,0.0069,16.64,1.124
+SN_to_Int,all lists,same,41,38,703,152,0,0.0161,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0075,23.84,1.262
+SN_to_Int,all lists,different,41,38,703,148,0,0.0158,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0074,23.98,1.259
+SN_to_Int,all but poor lists,same,41,35,595,142,0,0.0181,0.4755,DownsHausenblas2005 & Hausenblas1997,0.008,21.65,1.271
+SN_to_Int,all but poor lists,different,41,35,595,138,0,0.0178,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0079,21.79,1.267
+PBC_to_Int,stated only,same,39,17,136,18,0,0.0165,0.5539,Bednall2013 & Tang2025,0.0076,13.46,1.124
+PBC_to_Int,stated only,different,39,17,136,18,0,0.0163,0.5417,Bednall2013 & Tang2025,0.0076,13.48,1.123
+PBC_to_Int,all lists,same,39,35,595,119,0,0.0164,0.5539,Bednall2013 & Tang2025,0.0082,22.49,1.248
+PBC_to_Int,all lists,different,39,35,595,117,0,0.0163,0.5417,Bednall2013 & Tang2025,0.0081,22.54,1.246
+PBC_to_Int,all but poor lists,same,39,32,496,111,0,0.0188,0.5539,Bednall2013 & Tang2025,0.0089,20.22,1.258
+PBC_to_Int,all but poor lists,different,39,32,496,109,0,0.0187,0.5417,Bednall2013 & Tang2025,0.0089,20.27,1.256
+Int_to_Beh,stated only,same,38,16,120,26,0,0.0327,0.6899,RandallWolff1994 & Sheppard1988,0.0193,10.73,1.221
+Int_to_Beh,stated only,different,38,16,120,26,0,0.0327,0.6899,RandallWolff1994 & Sheppard1988,0.0193,10.73,1.221
+Int_to_Beh,all lists,same,38,32,496,131,0,0.0232,0.6899,RandallWolff1994 & Sheppard1988,0.0106,18.61,1.311
+Int_to_Beh,all lists,different,38,32,496,127,0,0.0229,0.6899,RandallWolff1994 & Sheppard1988,0.0105,18.72,1.308
+Int_to_Beh,all but poor lists,same,38,30,435,124,0,0.0257,0.6899,RandallWolff1994 & Sheppard1988,0.0113,17.19,1.321
+Int_to_Beh,all but poor lists,different,38,30,435,120,0,0.0254,0.6899,RandallWolff1994 & Sheppard1988,0.0112,17.29,1.317

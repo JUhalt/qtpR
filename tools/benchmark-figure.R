@@ -2,13 +2,14 @@
 #
 # Written for tpb.csv as corrected on 2026-12-19 (NEWS.md), and revised for the
 # sheet of 2026-12-20, in which the 93 moderator-level rows are set apart (each
-# under its own label and anchored on itself, so never scored). The caption's
-# numbers are computed from the data. Its claims about particular rows are
+# under its own label and anchored on itself, so never scored) and for the
+# sheet of 2027-01-01 (556 rows). The caption's numbers are computed from the
+# data. Its claims about particular rows are
 # checked below with stopifnot(), so the script stops instead of drawing a
 # caption that the data no longer support. After a change to tpb.csv, read the
 # failing check and revise the caption. Two phrases are plain text that the
 # script cannot check: the date in the data line, and the subtitle's remark
-# that sources may share primary studies (the overlap has not been mapped).
+# that sources may share primary studies (data-raw/tpb-overlap maps which do).
 #
 # For each relation the founding meta-analysis sets the commitment delta, which
 # then stays fixed. Under qtp()'s default holdout = "source" the founding source
@@ -153,8 +154,7 @@ dl_outside <- tt$relation[tt$dl_outside_ci %in% TRUE]
 stopifnot(length(dl_outside) >= 1L)
 # Coverage too wide (commitment): the panels so flagged are named in the caption,
 # in panel order, as examples of coverage well above 95% (here, more than 97.5%
-# inside). On the sheet of 2026-12-19 they were the two right-hand panels; with
-# the moderator levels set apart, subjective norm is no longer flagged.
+# inside). On the sheet of 2027-01-01 they are the two right-hand panels.
 cv <- ck$coverage
 wide <- intersect(names(panels), cv$group[cv$forecaster == "commitment" & cv$verdict %in% "too wide"])
 stopifnot(length(wide) >= 1L,
@@ -328,7 +328,7 @@ caption_paragraphs <- c(
     paste0(number_words[sum(converted)], " plotted estimates (two per panel, including the perceived-control founding ",
            "value) were converted from Hedges' g; the conversion of their SEs has been checked. ",
            "Rows sharing a year are spread rightward by up to 0.8 years. ",
-           "Data: inst/extdata/tpb.csv as revised on 2026-12-21; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
+           "Data: inst/extdata/tpb.csv as revised on 2027-01-01; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
 )
 caption_width <- 123
 caption_lines <- unlist(lapply(caption_paragraphs, strwrap, width = caption_width))

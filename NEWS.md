@@ -1,6 +1,6 @@
 # qtpR (development version)
 
-`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. No score, interval or p-value of earlier versions changed.
+`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. With your own data, no score, interval or p-value of earlier versions changed. The bundled planned-behavior sheet `tpb.csv` changed, and its results changed with it.
 
 ## Two new tests in `qtp_check()`
 
@@ -22,6 +22,31 @@ Two checks of `qtp_check()` warned too often although nothing was wrong with the
 * **`trend` in a relation where a source gives several estimates.** The test takes the estimates as independent. With two correlated estimates from each source, chance alone gave a warning in up to .157 of sound programs (`studies/sim14-simple-methods`). With one estimate per source it can still warn. The table `trend` of the result has a new column `sources`, the number of sources in each relation.
 
 In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. In the intention-behavior example the warning of `trend` is now a note, because some papers give several samples.
+
+## The bundled planned-behavior data
+
+`tpb.csv` has 556 rows instead of 501. Five rows were corrected and 55 were added. 319 rows are scored instead of 267, in 46 relations instead of 35. The main message stays the same: the first published averages forecast later ones worse than a running meta-analysis does.
+
+| | 1.0.0 | now |
+|---|---|---|
+| Mean absolute error | .119 | .116 |
+| CRPS skill (SE) | −.0209 (.0024) | −.0219 (.0021) |
+| Log-score skill (SE) | −.279 (.028) | −.296 (.026) |
+| 95% coverage | .963 | .962 |
+| Mean z, mean z^2 | −.34, .83 | −.33, .85 |
+| Variance-scaled signed TQ | 17.59 | 20.26 |
+
+TQ rises mainly because it is a sum and there are more rows.
+
+* **Five corrected rows.** The rows of Hagger and Hamilton (2024) held correlations adjusted for study characteristics. They now hold the unadjusted correlations that the paper prints in its supplement, as the rows of other reviews do. They are .11 lower. With this step alone the CRPS skill is −.0218 and the coverage .959. See `data-raw/tpb-corrections-11.csv`.
+* **55 added rows.** The maintainer decided that every printed average over a review's full set of studies belongs in the sheet if it has a usable SE and fits the label rules. 38 such averages were known from an earlier audit, ten come from that supplement, and seven come from other reviews from 2015 on, which were searched on the same day. Each was checked against the page. See `data-raw/tpb-additions-23.csv`; `data-raw/README.md` says what was searched and what was left out.
+* **New relations.** Past behavior with attitude, subjective norm and perceived behavioral control (`PastBeh_to_Att`, `PastBeh_to_SN`, `PastBeh_to_PBC`). They and `Altruism_to_Int` start from an added row. No other starting point changed.
+* **Two choices about labels are ours,** not statements of the papers. Self-efficacy for starting a business counts as self-efficacy when it predicts intention. Altruism counts as one construct in a review of blood donation and a review of organ donation.
+* **Starting points from one kind of behavior.** 27 of the 46 relations start from a review of a single behavior domain (19 of 35 before).
+* **Shared primary studies.** 61 of the 319 scored rows share at least one listed study with their starting point, and for 71 a study list is missing. Without the 61 rows the CRPS skill is −.025 and the coverage .953. See `data-raw/tpb-overlap`.
+* **Nine points about the data are still open.** `tools/data-open-decisions.md` lists them.
+* The studies keep their published numbers. `studies/README.md` says which commit holds the sheet they used.
+* The regression fixture of the tests was made again from the new sheet. With the sheet of 1.0.0 the code still gives the old fixture.
 
 ## What the texts now say
 
