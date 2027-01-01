@@ -1,0 +1,29 @@
+"source_id","setting","year","estimate","se","averaged"
+"Goeree & Holt (2000)",games,2000,0.39,0.05,2
+"Charness & Haruvy (2002)",games,2002,0.14,0.018,1
+"Charness & Rabin (2002)",games,2002,0.4235,0.01579,2
+"Bellemare et al. (2008)",games,2008,2.0185,0.05739,4
+"Chen & Li (2009)",games,2009,0.408,0.02033,3
+"Messer et al. (2010)",games,2010,0.111,0.018,1
+"Bellemare et al. (2011)",games,2011,0.183,0.044,1
+"Morishima et al. (2012)",games,2012,0.275,0.043,1
+"Yang et al. (2016)",games,2016,0.255,0.0205,2
+"Tasch & Houser (2018)",games,2018,0.354,0.021,1
+"Bruhin et al. (2019)",games,2019,0.22874,0.01752,10
+"Alger & van Leeuwen (2024)",games,2024,0.15587,0.036,24
+"Cabrales et al. (2010)",individual decisions,2010,0.639,0.02567,3
+"Daruvala (2010)",individual decisions,2010,0.3444,0.0256,1
+"Blanco et al. (2011)",individual decisions,2011,0.4265,0.08,2
+"Aksoy & Weesie (2013)",individual decisions,2013,0.137,0.0205,2
+"Ponti & Rodriguez-Lara (2014)",individual decisions,2014,-0.047,0.21367,3
+"Beranek et al. (2015)",individual decisions,2015,0.52833,0.02657,3
+"Cueva et al. (2015)",individual decisions,2015,0.625,0.057,3
+"de Melo et al. (2016)",individual decisions,2016,0.175,0.0266,2
+"He & Wu (2016)",individual decisions,2016,-0.6825,0.29928,4
+"Yang et al. (2016)",individual decisions,2016,0.1,0.0215,4
+"Kerschbamer & Müller (2017)",individual decisions,2017,0.63,0.01,1
+"Hu et al. (2018)",individual decisions,2018,0.24333,0.05767,3
+"Müller & Rau (2019)",individual decisions,2019,0.472,0.021,1
+"Hedegaard et al. (2021)",individual decisions,2021,0.314,0.009,1
+"Diaz et al. (2023)",individual decisions,2023,0.435,0.031,1
+"Carpenter & Robbett (2024)",individual decisions,2024,0.2705,0.0225,8
