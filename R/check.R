@@ -309,10 +309,14 @@
 #'   one-sample t test: \eqn{t = (\bar y - \delta)/\sqrt{s^2/k + u^2}} with
 #'   \eqn{k - 1} df and \eqn{u} = `commitment_sd`. In a [qtp()] fit this is
 #'   the stated `delta_se`. A blank one of a theory-derived commitment counts
-#'   as 0, so the value is tested as exact. For a review it is the SD that
-#'   [qtp_reviews()] scores with. Only samples published after the review's
-#'   cutoff year enter, whatever `holdout` is. The test needs 3 or more
-#'   sources whose means are not all equal. The table `founder` has the number
+#'   as 0, so the value is tested as exact. (For a commitment copied from an
+#'   estimate of the data, which gets no p-value, it also includes tau.) For a
+#'   review it is the SD that [qtp_reviews()] scores with; with
+#'   `tau = "prequential"` it is the largest among the later samples. Only
+#'   scored samples published after the review's cutoff year enter. So
+#'   `holdout = "outside"` and `"none"` give the same test as the default, and
+#'   `"after_review"` tests with the samples after the review's own year. The
+#'   test needs 3 or more sources whose means are not all equal. The table `founder` has the number
 #'   of `sources`, their mean (`source_mean`) with its interval (`source_lo`
 #'   and `source_hi`, at `level`), `commitment_sd`, the p-value (`p_off`) and
 #'   the p-value after Holm's correction for the number of commitments
@@ -1403,11 +1407,12 @@ check_founder_keys_review <- function(s) {
   lapply(groups, function(i) {
     e <- s[i, , drop = FALSE]
     e <- e[!is.na(e$estimate) & !is.na(e$se), , drop = FALSE]
+    later <- e$status %in% c("after_cutoff", "after_review")
     # u adds the heterogeneity that a fixed-effect SE leaves out
     # (studies/direct-test-reviews). With a prequential tau it differs between
-    # rows: the largest is the most cautious.
-    list(relation = s$relation[i[1L]], anchor = s$review_id[i[1L]], u = max(s$.commitment_sd[i]),
-         later = e$status %in% c("after_cutoff", "after_review"),
+    # rows: the largest of the later ones is the most cautious.
+    u <- if (any(later)) e$.commitment_sd[later] else s$.commitment_sd[i]
+    list(relation = s$relation[i[1L]], anchor = s$review_id[i[1L]], u = max(u), later = later,
          anchor_type = if ("anchor_type" %in% names(s)) s$anchor_type[i[1L]] else "published_review",
          delta = s$delta[i[1L]], delta_se = if ("delta_se" %in% names(s)) s$delta_se[i[1L]] else NA,
          estimate = e$estimate, se = e$se, source = e$.cluster, label = s$.group[i[1L]])
@@ -2320,7 +2325,10 @@ check_founder_table <- function(keys, aux, level) {
   # One value tested against the same estimates is one test, however many
   # names it has. Holm's correction counts the tests; its first step is the
   # joint test of the study.
-  what <- lapply(keys[kept], function(k) list(k$relation, k$delta, k$estimate, k$source, k$later))
+  what <- lapply(keys[kept], function(k) {
+    use <- !is.na(k$estimate) & !is.na(k$se) & (k$later %||% TRUE)
+    list(k$relation, k$delta, k$estimate[use], k$source[use])
+  })
   out$.test <- match(Map(c, what, out$commitment_sd), unique(Map(c, what, out$commitment_sd)))
   out$.test[is.na(out$p_off)] <- NA
   first <- !is.na(out$.test) & !duplicated(out$.test)
