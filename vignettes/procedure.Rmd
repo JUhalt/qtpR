@@ -513,7 +513,7 @@ Under every choice of holdout, tau, within-paper correlation and cutoff year, th
 - **Run:** a `kind = "theory"` row in the reviews sheet, then `qtp_progress()`; `qtp_compare()` for two fixed values on any set of observations; `qtp_versions()` for whole theory versions.
 - **Report:** both values and their dates, the common samples published after both, the gain, its SE and the gain expected from precision.
 
-A revision earns credit only on samples published after it. A revision that moves its value to where earlier data already lie has accommodated them; in Lakatos's terms that is not progress until new data bear it out, and he also asks that the predicted fact be new.
+A revision earns credit only on samples published after it. A revision that moves its value to where earlier data already lie has accommodated them; in Lakatos's terms that is not progress until new data bear it out, and he also asks that the predicted fact be new. `vignette("lakatos", package = "qtpR")` works through one failed prediction and four ways to revise it.
 
 The TPB states no number for intention → behavior, so this step uses **two invented values** to show the mechanics. `Hypo1990` says r = .50, and `Hypo2000` revises it to r = .40, each with an uncertainty of .05 on the z scale. They are not claims about the TPB.
 

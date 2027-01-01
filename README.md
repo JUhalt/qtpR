@@ -26,6 +26,10 @@ The second family measures the gain over a prediction of zero. That mixes accura
 
 **A step-by-step procedure.** `vignette("procedure", package = "qtpR")` sets out what to decide, record, run and report at each of nine steps, works through the TPB example below, and shows which step answers which common objection (evidence against zero, the starting point, overlap, changes in measurement or publication, applicability beyond psychology, validation).
 
+**When does a program make progress?** `vignette("lakatos", package = "qtpR")` shows which part of Lakatos's question the scores answer and which part stays your judgment. It also shows what to do when a prediction fails: the miss counts against the theory together with the assumptions behind the number.
+
+**What comes next?** The [roadmap](https://github.com/JUhalt/qtpR/issues/87) lists the planned versions.
+
 [Install](#install) · [Quick start](#quick-start) · [History](#a-short-history) · [What the scores measure](#what-the-scores-measure) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data) · [Worked example](#worked-example-eight-tpb-intentionbehavior-reviews-19882011) · [Checking assumptions](#checking-assumptions) · [Your own data](#use-your-own-data) · [Theory revisions](#theory-revisions) · [Status](#status-and-validation)
 
 ## Install
@@ -117,7 +121,7 @@ The first row scores the data the way the original manuscript analysis did. On t
 
 ## A short history
 
-**Lakatos (1970)** judged research programs by their predictions. A program is *progressive* when its revisions predict new facts that are later corroborated. It is *degenerating* when revisions only accommodate results already known. He gave no numerical measure of it.
+**Lakatos (1970)** judged research programs by their predictions. A program is *progressive* when its revisions predict new facts that are later corroborated. It is *degenerating* when revisions only accommodate results already known. As far as we could find, he gave no numerical measure of it, and he doubted that there can be one.
 
 **Meehl (1978, 1990)** argued that the usual test in psychology, a significance test against zero, is too weak to appraise a theory. With large samples almost every directional prediction comes out "significant", whatever the theory's merit. A theory earns credit only for risky predictions: point values or narrow ranges that would be embarrassing if wrong. Meehl (1990) also sketched a corroboration index: how close the observed value came to the predicted one, times how narrow the prediction was, each relative to the range of values plausible beforehand (the *Spielraum*), averaged over experiments.
 
@@ -144,7 +148,8 @@ The chain rule of probability links this to Bayesian model comparison. The sum o
 **What they do not measure.**
 
 - Explanatory scope, coherence or parsimony, or whether a theory is true.
-- Whether a predicted number was new when it was stated. Lakatos asks for this; the origin of a number can be recorded, but it is not scored.
+- Whether a predicted number was new when it was stated. Lakatos asks for this; the origin of a number can be recorded, but it is not scored (`vignette("lakatos", package = "qtpR")`).
+- Which part was wrong when a number fails. A number follows from a theory only together with other assumptions, for example about the measures and the samples. The data speak about all of them at once.
 - Predictions that are not single numbers: a new qualitative fact, a sign, an ordering. A joint statement about several relations is scored relation by relation. A unique (partial) effect is a single number and can be scored as a relation of its own (`vignette("unique-effects", package = "qtpR")`).
 - Where a number came from. A good score for a benchmark taken from an earlier estimate says that the estimate generalized, not that a theory specified the magnitude (Step 1 of `vignette("procedure", package = "qtpR")`).
 - Whether a theory added anything to what was known. On the TPB sheet, the benchmarks forecast later estimates better on average than one constant, .25, used for all relations (mean CRPS .090 against .113), but neither forecasts them better than the running meta-analysis (next section).

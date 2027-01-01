@@ -1,0 +1,277 @@
+---
+title: "From Lakatos to a score"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From Lakatos to a score}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(width = 100)
+```
+
+Imre Lakatos (1970) asked when a research program makes progress. His answer: when its revisions predict something new, and some of that turns out to be true. This guide shows which part of his question qtpR can answer, which part stays your judgment, and what to do when a prediction fails.
+
+**In short**
+
+- qtpR answers one question: **did the number that a theory stated hold up in later studies, and did a revision do better?**
+- It cannot tell whether a prediction was new, or whether the theory is true. You have to argue for that.
+- A failed prediction counts against the theory **together with the assumptions** that were needed to get a number. Write these assumptions down before you see the data.
+- For Lakatos, a repair after a failed prediction earns credit only if it predicts something more and later studies confirm it. A better score alone does not show this.
+
+## Lakatos in brief
+
+- **A program is a series of theories.** It has a *hard core* that its followers do not give up, and a *protective belt* of other assumptions. When a prediction fails, they change the belt.
+- **Changing the belt is allowed, but it has to pay.** A revision is *theoretically progressive* if it predicts something new: something that the earlier version made unlikely or ruled out. It is *empirically progressive* if some of this is confirmed. A program that does both makes progress. Otherwise it is *degenerating*.
+- **Patchwork does not count.** Lakatos (1971) calls a repair *ad hoc* if it predicts nothing new, if nothing new is confirmed, or if it does not follow from the program's own plan. The last holds even when its predictions come true.
+- **One failed prediction ends nothing.** A theory counts as refuted only when a better one is available. Better means: it keeps what still held in the old one, it predicts something new, and some of that is confirmed.
+- **No verdict is final.** A program can recover after a bad phase. But its record should be kept in public, as Lakatos (1971) also asks.
+
+As far as we could find, Lakatos gave no numerical measure for any of this, and he doubted that there can be one (see Serlin & Lapsley, 1990, p. 170). Meehl (1990) disagreed and proposed two indexes. The numbers in this guide are ours.
+
+## What the package does with it
+
+Three words first. A *relation* is one effect, such as the correlation of autonomy with engagement. A *version* is the theory as it was stated at one time. A *commitment* is the number that a version states for a relation.
+
+| Question | In qtpR | What stays your judgment |
+|---|---|---|
+| Did the revision predict better? (Our question, not his) | `qtp_versions()` scores both versions on the same studies, published after both were stated | Whether the gain matters. A better score alone is not progress in his sense |
+| Did it predict something more? | If only one version states a number for a relation, the output shows how much of the gain comes from it. If both state one, `as.data.frame(result, what = "relations")` shows the score of each | Whether the prediction was *new* |
+| Was some of it confirmed? | `qtp_check()` shows whether a number missed the mean of the later studies (the check `commitment_off`), and the interval of that mean. No miss is not yet a confirmation: the interval must be narrow, too | Whether the prediction took a risk, and whether it followed from the theory or was patched on |
+| Did it only explain what was known? | By default, studies published before a commitment do not count as tests of it. Enter its year (`anchor_year`) | Whether the authors knew unpublished results, and whether a later meta-analysis pools older studies (see `?qtp_reviews`) |
+| Did it drop a prediction that failed? | A dropped number scores 0, like the running average of earlier studies. This *raises* the score if the number did worse. The output shows how much of a gain comes from it | Why it was dropped. For Lakatos, a version that only says less is no progress |
+| Which assumption was wrong? | Not answered | All of it: see the next section |
+| Is the program progressive? | Not answered: the package prints no such label | All of it |
+
+Why no label? We tested a common one. It called 69% of simulated programs "consistently progressive" when their predictions improved steadily, and 61% when their predictions got *worse* ([`studies/sim1-trajectory-labels`](https://github.com/JUhalt/qtpR/blob/main/studies/sim1-trajectory-labels/SUMMARY.md)).
+
+## A failed prediction counts against the theory and its assumptions
+
+A theory alone predicts no number. Meehl (1990, p. 109) lists what it takes: the theory, other theories that lead to what is observed, the assumption that other things are equal, the instruments, and the conditions of the study. If the prediction fails, at least one of these is wrong. The data do not say which.
+
+A prediction that holds rests on the same assumptions. It supports the theory together with them, not the theory alone.
+
+So do three things **before** you look at the data. St Quinton and Trafimow (2025) ask for the first one in preregistrations:
+
+1. **Write the important assumptions down** next to the number. The column `anchor_rationale` is made for this.
+2. **Turn an assumption into a number where you can.** The example below does this for the reliability of a scale.
+3. **Check it separately where you can,** for example with a validity study or a control condition (Scheel et al., 2021).
+
+| Assumption | If it is wrong | What you can do |
+|---|---|---|
+| The measures are reliable | The observed correlation is usually too small | State the correlation you expect with your actual scales |
+| The studies match what the theory is about | The number holds in some kinds of studies and fails in others | Give each kind its own relation, with its own number |
+| Other things are equal | A third variable adds to the effect or hides it | State the effect with the third variable controlled: `vignette("unique-effects", package = "qtpR")` |
+| Studies were published whatever they found | The estimates are usually too large | Look at the check `pet` of `qtp_check()`; collect unpublished results |
+| The standard errors are right | The scores are misleading | Look at the checks of `qtp_check()` on standard errors |
+
+An assumption that comes up only after a failed prediction is a weak defense. Meehl (1990, pp. 115, 122) adds a condition: protecting a theory in this way is reasonable only if it has earned it, by earlier risky predictions that came true or came close. The theory in the example below has no such record. So its repair must earn all its credit from a new prediction.
+
+## An example: one failed prediction, four answers
+
+**The studies in this example are made up.** They show the steps, and say nothing about a real theory.
+
+A theory says that two things, autonomy and engagement at work, correlate .50. Its authors assume perfect scales. So in 2000 they commit to .50 for the observed correlation. In our made-up world the theory is right, but the scales are not perfect. Ten studies follow, all with a short scale for autonomy.
+
+```{r studies}
+library(qtpR)
+# The correlation one observes if the true one is .50 (Spearman, 1904)
+observed <- function(reliability, outcome = .80) .50 * sqrt(reliability * outcome)
+
+set.seed(1)
+studies <- data.frame(
+  source_id = sprintf("study%02d", 1:34),
+  year = c(2001:2010, 2013:2024, 2013:2024),
+  relation = rep(c("short_scale", "better_scale"), c(22, 12)))
+truth <- atanh(observed(ifelse(studies$relation == "short_scale", .50, .90)))
+studies$se <- 1 / sqrt(300 - 3)                           # 300 people per study
+studies$estimate <- rnorm(34, truth, sqrt(.05^2 + studies$se^2))
+
+first <- transform(subset(studies, year <= 2010), theory_version = "original",
+                   anchor_type = "theory_derived", anchor_year = 2000,
+                   anchor_rationale = "core: true r = .50; assumes perfect scales",
+                   delta = atanh(.50), delta_se = 0)
+check <- qtp_check(qtp(first, commitment = "provided"))
+print(check$founder[c("relation", "sources", "source_mean", "source_lo", "source_hi", "p_off")],
+      digits = 2)
+```
+
+```{r miss-numbers, include = FALSE}
+num <- function(x, d = 2) sub("^(-?)0\\.", "\\1.", formatC(x, digits = d, format = "f"))
+miss <- check$founder
+back <- tanh(unlist(miss[c("source_mean", "source_lo", "source_hi")]))
+stopifnot(miss$p_off < .001, back["source_hi"] < .45)
+```
+
+`source_mean` is the average of the ten studies, with its 95% interval. `p_off` tests whether it differs from the stated number. The values are Fisher z, the usual transformation of *r* in meta-analysis. As a correlation, the studies average `r num(back[1])` (`r num(back[2])` to `r num(back[3])`). The number .50 is clearly off.
+
+In 2012 a better scale for autonomy is published. No study has related it to engagement yet. There are four ways to react:
+
+| Version | What it does | Short scale | Better scale |
+|---|---|---|---|
+| `original` | Nothing. It keeps .50 | .50 | .50 |
+| `lowered` | It takes a lower number that fits the ten studies | .32 | .32 |
+| `measurement` | It keeps the core (a true correlation of .50) and drops the assumption of perfect scales. Other studies of the scales give their reliability: .50 for the short autonomy scale, .90 for the better one, .80 for the engagement scale | .32 | .42 |
+| `withdrawn` | It gives up the prediction for the better scale | .32 | – |
+
+`lowered` and `measurement` explain the old studies equally well, and both state a new number for the better scale. The difference is where it comes from. `lowered` gives up the core and copies the old result. `measurement` keeps the core, and its number, `r num(observed(.90))`, follows from the theory and the reliabilities. This is what Lakatos asks of a repair. It holds only because the reliabilities come from other studies. If .50 had been chosen to fit the ten studies, only .42 would be a prediction.
+
+From 2013 on, twelve studies use the short scale and twelve the better one.
+
+```{r versions}
+versions <- data.frame(version = c("original", "lowered", "measurement", "withdrawn"),
+                       year   = c(2000, 2012, 2012, 2012),
+                       short  = c(.50, .32, .32, .32),
+                       better = c(.50, .32, .42, NA))
+# One copy of all studies for each version. delta is the number that the version
+# states, anchor_year the year it was stated, and delta_se = 0 means an exact number.
+commit <- function(v, data) {
+  rows <- transform(data, theory_version = v$version, anchor_type = "theory_derived",
+                    anchor_year = v$year, delta_se = 0,
+                    delta = atanh(ifelse(data$relation == "short_scale", v$short, v$better)))
+  rows[!is.na(rows$delta), ]
+}
+stack <- function(data) do.call(rbind, lapply(split(versions, 1:4), commit, data = data))
+
+# qtp() says that 30 rows are older than their commitment: that is intended
+fit <- suppressWarnings(qtp(stack(studies), commitment = "provided"))
+result <- qtp_versions(fit, versions = versions$version)
+print(as.data.frame(result, what = "versions")[c("version", "relations_silent", "n", "mean", "se")],
+      digits = 2)
+```
+
+```{r versions-numbers, include = FALSE}
+pairs <- result$pairs
+pick <- function(a, b, col, p = pairs) {
+  i <- which(p$version_a == a & p$version_b == b)
+  stopifnot(length(i) == 1)
+  p[[col]][i]
+}
+pv <- function(p) if (p < .001) "< .001" else paste("=", num(p, 3))
+v <- as.data.frame(result, what = "versions")
+skill <- setNames(v$mean, v$version)
+skill_n <- unique(v$n)
+skill_better <- sum(studies$relation == "better_scale") - 1       # the first one gets no skill
+later_better <- studies$relation == "better_scale"
+first_better <- min(studies$year[later_better])
+new_mean <- tanh(mean(studies$estimate[later_better]))
+stopifnot(length(skill_n) == 1, skill_n == 12 + skill_better, names(which.max(skill)) == "measurement", names(which.min(skill)) == "original",
+          pick("lowered", "measurement", "difference") > 0, pick("lowered", "measurement", "p_value") < .05,
+          pick("lowered", "withdrawn", "from_b_only") == 0, pick("lowered", "withdrawn", "from_a_only") > 0,
+          pick("measurement", "withdrawn", "p_value") > .05, pick("lowered", "withdrawn", "p_value") < .05,
+          pick("lowered", "withdrawn", "difference") > 0, abs(new_mean - .42) < .03)
+```
+
+`mean` is the *skill*: how much better a version forecast the later studies than a running average of all earlier studies did. 0 means equally good, and higher is better. `n` is the number of later studies scored. `relations_silent` counts the relations for which a version states no number.
+
+In the next table, `difference` is the skill of `version_b` minus that of `version_a`. Four comparisons matter:
+
+```{r pairs}
+keep <- paste(result$pairs$version_a, result$pairs$version_b) %in%
+  c("original lowered", "lowered measurement", "lowered withdrawn", "measurement withdrawn")
+print(result$pairs[keep, c("version_a", "version_b", "difference", "se", "p_value")], digits = 2)
+```
+
+- **`lowered` beats `original`** (p `r pv(pick("original", "lowered", "p_value"))`). In Lakatos's terms this is still no progress. The number for the short scale was fitted to the old studies. The only new claim of `lowered`, .32 for the better scale, was wrong.
+- **`measurement` beats `lowered`** (p `r pv(pick("lowered", "measurement", "p_value"))`). The two versions differ only for the better scale. `measurement` predicted .42 there, and the twelve studies average `r num(new_mean)`. This new prediction came true.
+- **`withdrawn` beats `lowered` as well** (p `r pv(pick("lowered", "withdrawn", "p_value"))`), only because it says nothing about the better scale. For Lakatos this is no progress. A score cannot tell it from progress. You have to look at where the gain comes from.
+- **`measurement` and `withdrawn` hardly differ** (`r num(pick("measurement", "withdrawn", "difference"), 3)`, p `r pv(pick("measurement", "withdrawn", "p_value"))`). See below why.
+
+### The repair took a risk
+
+What if the scale had nothing to do with the failed prediction? We repeat the example. Now the better scale gives the same correlation as the short one.
+
+```{r other-world}
+set.seed(1)
+same <- studies
+same$estimate <- rnorm(34, atanh(observed(.50)), sqrt(.05^2 + same$se^2))
+other <- qtp_versions(suppressWarnings(qtp(stack(same), commitment = "provided")),
+                      versions = versions$version)
+row <- other$pairs$version_a == "lowered" & other$pairs$version_b == "measurement"
+print(other$pairs[row, c("version_a", "version_b", "difference", "se", "p_value")], digits = 2)
+```
+
+```{r other-numbers, include = FALSE}
+stopifnot(pick("lowered", "measurement", "difference", other$pairs) < 0,
+          pick("lowered", "measurement", "p_value", other$pairs) < .05)
+```
+
+Now `measurement` loses to `lowered` (p `r pv(pick("lowered", "measurement", "p_value", other$pairs))`). The repair could fail, and that is why its success counts.
+
+### How many later studies does this take?
+
+This was one set of random numbers. We repeated the first example 500 times for each number of later studies ([`studies/lakatos-example`](https://github.com/JUhalt/qtpR/blob/main/studies/lakatos-example/README.md)):
+
+```{r power-numbers, include = FALSE}
+# Exact power of the t test of .32 when the better scale gives .424
+power <- function(k) {
+  ncp <- (atanh(observed(.90)) - atanh(.32)) / sqrt(.05^2 + 1 / 297) * sqrt(k)
+  cut <- qt(.975, k - 1)
+  pct <- 100 * (1 - pt(cut, k - 1, ncp) + pt(-cut, k - 1, ncp))
+  if (pct > 99) "over 99%" else paste0(round(pct), "%")
+}
+```
+
+| Later studies with the better scale | `measurement` beats `lowered` (p < .05) | `lowered` beats `measurement` | `commitment_off` finds that .32 is off |
+|---|---|---|---|
+| 5 | 13% | 0% | `r power(5)` |
+| 12 | 66% | 0% | `r power(12)` |
+| 30 | 99% | 0% | `r power(30)` |
+
+Five studies are far too few to compare the scores. To ask whether one number is off, use the check `commitment_off`: it needs fewer studies. If neither gives a clear answer, the question is open. It does not mean that there was no progress.
+
+## What the score misses
+
+**A correct new prediction earns little.** In the example, `measurement` is hardly better than `withdrawn`, which said nothing about the better scale. A version that says nothing is scored like the running average of earlier studies, and this average learns the new correlation after a few studies. So the score does not show what a new prediction is worth. Report the prediction itself beside the score.
+
+**The first study of a new relation gets no skill.** There is no earlier study to compare with. In the example this is one study from `r first_better`. Lakatos would care about this study most. Report how far it fell from the number (`signed_error` and `z` in `fit$rows`). The check `commitment_off` does count it.
+
+**The package does not know whether a prediction was new.** "New" has several meanings (Barnes, 2022). Lakatos first asked for the first and the third one below. Later he also accepted known facts that the theory was not built to explain:
+
+- **Nobody knew it yet.** qtpR compares the year of a commitment with the years of the studies. That is a stand-in for this meaning.
+- **It was not used to build the theory.** For Worrall (2014) this is what counts, not the date. State which results were known and which were used.
+- **The best rival does not predict it.** The running average of earlier studies is a forecasting rule, not a theory. If there is a rival theory, enter its number too, and compare the two.
+
+If a number was taken from earlier studies and holds in later ones, a fair sentence is: "The number held for data it was not fitted to." It is not: "The theory predicted a new fact."
+
+**If a theory shows no significant gain, that says little against it.** The running average is a strong rival for an effect that stays the same. With one relation, an exactly right number showed a clear gain over it in only 5% of simulated cases with 5 earlier and 10 later studies, and in 11% with 100 later ones ([`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md)).
+
+## What to report
+
+1. The core of the theory, and the assumptions that were needed to get the number. Say when each was written down.
+2. Every failed prediction, including those that you explain by an assumption.
+3. For each revision: what it changed, what it now predicts that the earlier version did not, and which results its authors knew.
+4. The scores of both versions on the studies published after both, and how much of the difference comes from added and from dropped predictions (`from_b_only` and `from_a_only` in `result$pairs`).
+5. How many later studies there were. With few, say that the question is open.
+
+A model text for the example:
+
+> The original number, .50, was too high for the ten studies up to 2010 (mean `r num(back[1])`). The revision kept the true correlation of .50 and dropped the assumption of perfect scales. This led to one further prediction: about .42 with a better scale. In the `r skill_n` later studies that could be compared, `r skill_better` of them with the better scale, this version forecast better than one that only lowered the number (difference in skill `r num(pick("lowered", "measurement", "difference"), 3)`, SE `r num(pick("lowered", "measurement", "se"), 3)`, p `r pv(pick("lowered", "measurement", "p_value"))`; skill is the gain in CRPS, a score for forecasts, over a running average of earlier studies). This supports the theory together with the revised assumptions about the scales. It does not show that the theory is true.
+
+## Your own theory
+
+The score needs a number. A direction alone cannot be scored. The bundled data on the theory of planned behavior show the problem. Adding perceived control to the theory of reasoned action can be read as a revision in Lakatos's sense: it says something that the earlier theory did not. But neither version states how large its effects are. The numbers that the package scores there are first estimates from meta-analyses. Their scores say how well early estimates hold up. They do not say whether the theory made progress.
+
+If your theory states a number, first read `vignette("when-to-use", package = "qtpR")`. Then follow Step 8 of `vignette("procedure", package = "qtpR")`.
+
+## References
+
+Barnes, E. C. (2022). Prediction versus accommodation. In *Stanford Encyclopedia of Philosophy*. https://plato.stanford.edu/entries/prediction-accommodation/
+
+Lakatos, I. (1970). Falsification and the methodology of scientific research programmes. In I. Lakatos & A. Musgrave (Eds.), *Criticism and the growth of knowledge* (pp. 91–196). Cambridge University Press. https://doi.org/10.1017/CBO9781139171434.009
+
+Lakatos, I. (1971). History of science and its rational reconstructions. In R. C. Buck & R. S. Cohen (Eds.), *PSA 1970* (pp. 91–136). Reidel. https://doi.org/10.1007/978-94-010-3142-4_7
+
+Meehl, P. E. (1990). Appraising and amending theories: The strategy of Lakatosian defense and two principles that warrant it. *Psychological Inquiry, 1*(2), 108–141. https://doi.org/10.1207/s15327965pli0102_1
+
+Scheel, A. M., Tiokhin, L., Isager, P. M., & Lakens, D. (2021). Why hypothesis testers should spend less time testing hypotheses. *Perspectives on Psychological Science, 16*(4), 744–755. https://doi.org/10.1177/1745691620966795
+
+Serlin, R. C., & Lapsley, D. K. (1990). Meehl on theory appraisal. *Psychological Inquiry, 1*(2), 169–172. https://doi.org/10.1207/s15327965pli0102_13
+
+Spearman, C. (1904). The proof and measurement of association between two things. *American Journal of Psychology, 15*(1), 72–101. https://doi.org/10.2307/1412159
+
+St Quinton, T., & Trafimow, D. (2025). The need to consider auxiliary assumptions in preregistration practices. *Frontiers in Psychology, 16*, Article 1633990. https://doi.org/10.3389/fpsyg.2025.1633990
+
+Worrall, J. (2014). Prediction and accommodation revisited. *Studies in History and Philosophy of Science Part A, 45*, 54–61. https://doi.org/10.1016/j.shpsa.2013.10.001
