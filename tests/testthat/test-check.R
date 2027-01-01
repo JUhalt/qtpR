@@ -230,13 +230,17 @@ test_that("scale, effect types, founder deviation, trend and labels have their k
                    c("observed", "corrected", "partial", "unrecognized", NA))
 
   fd <- check_founder_table(list(list(relation = "x", anchor = "A", anchor_type = "historical", delta = .7,
-                                      delta_se = NA, estimate = c(.1, .3, .5), se = rep(.1, 3), label = "x")), "PM")
+                                      delta_se = NA, estimate = c(.1, .3, .5), se = rep(.1, 3), source = 1:3,
+                                      label = "x")), "PM", .95)
   expect_equal(unlist(fd[c("tau_later", "later_mean", "dev_tau", "dev_z")], use.names = FALSE),
                c(sqrt(.03), .3, .4 / sqrt(.03), .4 / sqrt(.03 + .04 / 3)), tolerance = 1e-6)
   fd0 <- check_founder_table(list(list(relation = "x", anchor = "A", anchor_type = "historical", delta = .7,
-                                       delta_se = .1, estimate = c(.3, .3, .3), se = rep(.1, 3), label = "x")), "PM")
+                                       delta_se = .1, estimate = c(.3, .3, .3), se = rep(.1, 3), source = 1:3,
+                                       label = "x")), "PM", .95)
   expect_true(is.na(fd0$dev_tau))
   expect_equal(fd0$dev_z, .4 / sqrt(.01 / 3 + .01), tolerance = 1e-6)
+  # Without delta_se a commitment that is no theory value has no p-value
+  expect_true(is.na(fd$p_off))
 
   yr <- 2000:2011
   yv <- .3 + .01 * (yr - 2000) + c(.02, -.01, 0, .01, -.02, .03, -.03, 0, .01, -.01, .02, -.02)
@@ -716,7 +720,7 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_false(res$visible)
   expect_identical(res$value, chk)
   expect_true(all(nchar(out) < 70))
-  expect_true(any(grepl("^45 checks: 0 FAIL, 2 WARN", out)))
+  expect_true(any(grepl("^47 checks: 0 FAIL, 2 WARN", out)))
   expect_true(any(grepl("note past an untested cut-off: duplicate_values", out, fixed = TRUE)))
   expect_match(gsub(" +", " ", paste(out, collapse = " ")), "read these notes first", fixed = TRUE)
   expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),

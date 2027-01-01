@@ -1,6 +1,12 @@
 # qtpR (development version)
 
-The texts now say more exactly what the scores show and what they do not. Two checks of `qtp_check()` give a note where they gave a warning. No score, interval or p-value changed.
+`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. No score, interval or p-value of earlier versions changed.
+
+## Two new tests in `qtp_check()`
+
+* **Is a commitment off?** The new check `commitment_off` tests each commitment against the mean of its later estimates: a t test with one mean per source, from 3 sources on, corrected for the number of commitments. It gives at most a note, because a commitment that is off is a result. The table `founder` has five new columns: `sources`, `source_mean`, `source_lo`, `source_hi` and `p_off`. This test was chosen by rules fixed before the run (`studies/sim18-direct-test`). It keeps its level for any SEs and any number of estimates per source. The usual test of a random-effects meta-analysis rejected right commitments in up to .24 of programs. With strongly skewed effects the new test rejects too often as well (up to .11). In the intention-behavior example it rejects one of eight reviews, Van den Putte (1993).
+* **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply as a number, and gives the values of tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
+* `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
 
 ## Two checks that warned too often
 

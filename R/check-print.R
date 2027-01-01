@@ -12,6 +12,8 @@ check_collapse_labels <- function(x) {
     ref_coverage_narrow = "Reference intervals too narrow (model check)",
     ref_coverage_wide = "Reference intervals too wide (model check)",
     founder_deviation = "Commitment far from its later evidence", trend = "Estimates drift over time",
+    commitment_off = "Mean of the later estimates rejects a commitment",
+    tau_supplied = "The supplied tau does not fit the spread of the estimates",
     effect_type = "Effect types differ", published_vs_recomputed = "Published estimate differs from its members")
 }
 
@@ -54,6 +56,8 @@ check_advice <- c(
   scale_bounds = "Predictive intervals extend past |r| = 1: analyze correlations on the Fisher z scale (convert estimates and SEs with qtp_fisher_z(r, n), and the commitments with atanh()); forecasts on z map back inside the bounds.",
   effect_type = "Observed, corrected and partial effects are not comparable: convert them to one type, or score them as separate relations. Add an effect_type column if it is missing.",
   founder_deviation = "The commitment lies far from the later evidence. Check that it uses the same effect type and metric (for example a disattenuated founder); for an empirical benchmark, consider a later or theory-derived starting point. Skewed effects, SEs that are too large and selective publication can cause this although the commitment is right.",
+  commitment_off = "The mean of the later estimates differs from a commitment by more than chance explains. This is a result about the commitment: report the mean and its interval (source_mean, source_lo and source_hi in x$founder), and judge whether the miss is large enough to matter. First rule out another effect type or metric. Selective publication also moves this mean.",
+  tau_supplied = "The estimates spread more or less than the supplied tau says. Use a tau inside the printed interval, or estimate it (tau = \"relation\"). Estimates of one {cluster} that depend on each other, wrong SEs and effects that are not normal can also cause this.",
   trend = "Estimates drift over time: changes in measures, designs or populations may be confounded with theory change. If a {cluster} gives several estimates, repeat the test with one estimate per {cluster}. Check moderators, and compare the scores across years (qtp_aggregate(fit, \"year\")) or refit within periods.",
   pet = "Descriptive only: a small-study pattern in study-level data can come from selective publication. With several relations one p below .05 is often chance, and a clean result does not show that the record is free of selection. Compare scores on large studies only.",
   labels_case = "Harmonize relation labels: case variants split one relation into several.",

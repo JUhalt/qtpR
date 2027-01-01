@@ -298,14 +298,14 @@ test_that("the rescoring and the founder table of qtp_check() follow the same ru
   expect_silent(score_rows(rows, rows$tau, rows$tau_source, evidence_rows(rows)))
   key <- list(relation = "r", anchor = "external", anchor_type = "historical", delta = .3,
               delta_se = NA, anchor_tau_share = 0, rows = c(1, 2, 3), estimate = c(.1, .3, .5),
-              se = rep(.1, 3), label = "r")
-  expect_error(check_founder_table(list(key), "PM"), "row\\(s\\) 1, 2, 3\\. ")
+              se = rep(.1, 3), source = 1:3, label = "r")
+  expect_error(check_founder_table(list(key), "PM", .95), "row\\(s\\) 1, 2, 3\\. ")
   key$delta_se <- 0
-  expect_s3_class(check_founder_table(list(key), "PM"), "data.frame")
+  expect_s3_class(check_founder_table(list(key), "PM", .95), "data.frame")
   key$delta_se <- NA
   for (k in list(replace(key, "anchor_type", "theory_derived"), replace(key, "anchor_tau_share", 1)))
-    expect_equal(check_founder_table(list(k), "PM")$dev_z,
-                 check_founder_table(list(replace(k, "delta_se", 0)), "PM")$dev_z)
+    expect_equal(check_founder_table(list(k), "PM", .95)$dev_z,
+                 check_founder_table(list(replace(k, "delta_se", 0)), "PM", .95)$dev_z)
   # A doctored fit is stopped by qtp_check() too.
   bad <- fit
   bad$rows$delta_se[3] <- NA
