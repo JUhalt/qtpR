@@ -1,0 +1,18 @@
+"what","value"
+"rules that meet (a), (b), (d) and (e) in every cell",0
+"most cells met by one rule in one layout, of 96, design weights",47
+"sign of the slope: highest rate for S0 (program)",0.99999
+"sign of the slope: lowest rate for any rule (program)",0.49843
+"sign of the slope: cells and rules with at most half the rate of S0",0
+"largest bias (SDs) at which 6 instead of 3 studies cut the error by 25%",0.21822
+"TPB: median tau of the relations",0.05325
+"TPB: share of relations with tau of .10 or more",0.25714
+"TPB: relations with at most 4 rows",22
+"TPB: of these, never start with S2 f=.10 tau=.10",22
+"Intention-behavior: first sample, r",0.8
+"Intention-behavior: mean of the later samples, r",0.51281
+"Intention-behavior: difference in SDs",1.75184
+"Intention-behavior: two-sided p",0.0798
+"Intention-behavior, pool entered with its sampling SE: commitment_sd",0.07973
+"Intention-behavior, pool entered with its random-effects SE: commitment_sd",0.11049
+"Intention-behavior, pool entered with its random-effects SE: coverage",0.96
