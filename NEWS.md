@@ -1,6 +1,6 @@
 # qtpR (development version)
 
-`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. No score, interval or p-value of earlier versions changed.
+`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Its check for drift over time has a new test that holds with sources of any precision, and `coverage_wide` gives a note where it gave a warning. The texts say more exactly what the scores show and what they do not. No score changed.
 
 ## Two new tests in `qtp_check()`
 
@@ -8,14 +8,14 @@
 * **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
 * `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
 
-## Two checks that warned too often
+## Two checks that found too much
 
-Two checks of `qtp_check()` warned too often although nothing was wrong with the commitment. They now give at most a note where this can happen. The finding, its numbers and its p-value stay the same.
+Two checks of `qtp_check()` gave findings too often although nothing was wrong.
 
-* **`coverage_wide`, always.** With effects that are not normal, or with SEs that are too large, it warned about a right commitment in up to .61 of programs (`studies/sim17-distributions`). When effects are not normal, a supplied tau does not help: by calculation the rate is up to .68 with the true tau. And the warning seldom came when a stated uncertainty was too wide: in at most .015 of programs with 6 relations of 20 studies and the true tau (`studies/stated-uncertainty`). `ref_coverage_wide` can still warn. It is about the model that both forecasters share, and it finds a supplied tau that is much too large about as often (`studies/supplied-tau-too-large`).
-* **`trend` in a relation where a source gives several estimates.** The test takes the estimates as independent. With two correlated estimates from each source, chance alone gave a warning in up to .157 of sound programs (`studies/sim14-simple-methods`). With one estimate per source it can still warn. The table `trend` of the result has a new column `sources`, the number of sources in each relation.
+* **`coverage_wide` gives at most a note.** With effects that are not normal, or with SEs that are too large, it warned about a right commitment in up to .61 of programs (`studies/sim17-distributions`). When effects are not normal, a supplied tau does not help: by calculation the rate is up to .68 with the true tau. And the warning seldom came when a stated uncertainty was too wide: in at most .015 of programs with 6 relations of 20 studies and the true tau (`studies/stated-uncertainty`). `ref_coverage_wide` can still warn. It is about the model that both forecasters share, and it finds a supplied tau that is much too large about as often (`studies/supplied-tau-too-large`).
+* **`trend` has a new test.** It sorts the sources by year, pairs early with late ones and tests the differences, with one mean per source. With normal effects its p-value is right for any SEs and any number of estimates per source, and it needs 5 pairs. The old test, a meta-regression, found drift that was not there in up to .19 of simulated programs when a few sources were much more precise than the others, and the warning came in up to .53 of programs with 12 relations (`studies/sim19-trend-sources`). The new test finds less: for a drift of .10 per decade over two decades .20 on average instead of .35. So no finding is weak evidence. The table `trend` has the new columns `sources`, `pairs`, `pair_trend_per_decade` and `pair_trend_p`. The old columns stay as a description. The threshold `min_k_trend_flag` now counts the sources that stand in a pair.
 
-In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. In the intention-behavior example the warning of `trend` is now a note, because some papers give several samples.
+In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. `trend` gives notes for two relations of subjective norms (`SN_to_PBC`, as before, and `SN_to_Beh`). In the intention-behavior example `trend` still gives a warning (p = .006).
 
 ## What the texts now say
 

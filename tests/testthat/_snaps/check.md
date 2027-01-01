@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
+      47 checks: 0 FAIL, 1 WARN, 38 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
@@ -21,9 +21,9 @@
               warn: ref_coverage_wide; note past an untested cut-off: tails,
                 coverage_wide, scale_bounds; note: pit_commitment, pit_reference,
                 pit_interpretation, coverage_narrow, ref_coverage_narrow
-        WARN  5. Exchangeability and comparability (9 checks)
-              warn: trend; note past an untested cut-off: founder_deviation,
-                labels_case, labels_variants; note: effect_type, labels_single,
+        NOTE  5. Exchangeability and comparability (9 checks)
+              note past an untested cut-off: founder_deviation, labels_case,
+                labels_variants; note: effect_type, trend, labels_single,
                 converted_rows
         NOTE  6. Influence (4 checks)
               note past an untested cut-off: influence_row, influence_source; note:
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
+      47 checks: 0 FAIL, 1 WARN, 38 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -325,20 +325,7 @@
                     dependence.
         [PASS] tails (reference)
       
-      5. Exchangeability and comparability: WARN
-        [WARN] SN_to_PBC: estimates drift +0.174 per decade (random-effects weighted,
-               p = 0.001, k = 11); both forecasters assume a stable target.
-               [trend_per_decade = 0.174; threshold: p >= 0.05 (warning below
-               0.05/10)]
-        [NOTE] Att_to_Int: estimates drift -0.036 per decade (random-effects
-               weighted, p = 0.047, k = 49 from 40 sources); both forecasters assume
-               a stable target. [trend_per_decade = -0.0364; threshold: p >= 0.05 (at
-               most a note, because some sources give several estimates)]
-               Try: Estimates drift over time: changes in measures, designs or
-                    populations may be confounded with theory change. If a source
-                    gives several estimates, repeat the test with one estimate per
-                    source. Check moderators, and compare the scores across years
-                    (qtp_aggregate(fit, "year")) or refit within periods.
+      5. Exchangeability and comparability: NOTE
         [NOTE] Att_to_Int: the commitment (0.870, from Kim1993b) lies 3.9 predictive
                SDs above the random-effects mean of the 48 later estimates (0.509;
                4.0 tau units). An empirical founder this far out is not exchangeable
@@ -377,6 +364,18 @@
                Try: Observed, corrected and partial effects are not comparable:
                     convert them to one type, or score them as separate relations.
                     Add an effect_type column if it is missing.
+        [NOTE] SN_to_Int: estimates drift +0.053 per decade (19 pairs of an early and
+               a late source, p = 0.007); both forecasters assume a stable target.
+               [pair_trend_per_decade = 0.0531; threshold: p >= 0.05 (warning below
+               0.05/10)]
+        [NOTE] SN_to_PBC: estimates drift +0.139 per decade (5 pairs of an early and
+               a late source, p = 0.039); both forecasters assume a stable target.
+               [pair_trend_per_decade = 0.139; threshold: p >= 0.05 (warning below
+               0.05/10)]
+               Try: Estimates drift over time: changes in measures, designs or
+                    populations may be confounded with theory change. Check
+                    moderators, and compare the scores across years
+                    (qtp_aggregate(fit, "year")) or refit within periods.
         [NOTE] 108 of 144 labels have a single row (0 of them scored). [labels = 108;
                threshold: descriptive]
                Try: Single-row relations get no tau of their own (they borrow it or

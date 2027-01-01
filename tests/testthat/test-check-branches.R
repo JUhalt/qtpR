@@ -968,7 +968,8 @@ test_that("founder_deviation, trend and pet are skipped with too few estimates o
   f <- branch_flags(chk, c("founder_deviation", "trend", "pet"))
   expect_identical(f$word, rep("skipped", 3))
   expect_identical(f$message, c("No commitment has 3 or more later estimates to compare it with.",
-                                "No relation has 10 or more estimates from 3 or more years.",
+                                paste("No relation has 5 or more pairs of an early and a late source and",
+                                      "estimates from 3 or more years."),
                                 paste("PET: no relation has 10 or more estimates from 3 or more years with",
                                       "3 or more different SEs.")))
   # Twelve estimates, but from two years only; then from three
@@ -993,7 +994,9 @@ test_that("founder_deviation, trend and pet are skipped with too few estimates o
                unname(slope(se)[c(1, 2, 4)]))
   f <- branch_flags(chk, c("trend", "pet"))
   expect_identical(f$word, c("ok", "ok"))
-  expect_identical(f$message[1], "No relation with 10 or more estimates drifts over time (p >= 0.05).")
+  expect_identical(f$message[1],
+                   paste("No drift over time was found (p >= 0.05) in 1 relation(s) with 5 or more pairs of an early",
+                         "and a late source. With few pairs the test finds only strong drift."))
   expect_equal(f$value[2], slope(se)[[4]])
 })
 
@@ -1007,36 +1010,75 @@ test_that("trend and pet follow their own minimum number of estimates", {
   expect_null(qtp_check(fit, checks = "comparability", B = 0)$trend)
 })
 
-test_that("trend gives at most a note when a source gives several estimates", {
-  est <- .1 + .03 * (1:12) + rep(c(.01, -.01), 6)
-  trend <- function(source, checks = "comparability")
-    branch_flags(qtp_check(branch_fit(branch_data(est, source_id = source)), checks = checks, B = 0), "trend")
-  one <- trend(sprintf("S%02d", 1:12))
-  expect_identical(one$word, "warning")
-  expect_identical(one$threshold, "p >= 0.05 (warning below 0.05/1)")
-  expect_match(one$message, "k = 12); both forecasters assume a stable target.", fixed = TRUE)
-  # The same numbers, two of them from one source
-  two <- trend(sprintf("S%02d", c(1:11, 11)))
-  expect_identical(two$word, "past cut-off")
-  expect_equal(two$value, one$value)
-  expect_identical(two$threshold, "p >= 0.05 (at most a note, because some sources give several estimates)")
-  expect_match(two$message, paste("k = 12 from 11 sources); both forecasters assume a stable target; a note, not a",
-                                  "warning, because the test treats estimates of one source as independent, so its",
-                                  "p-value can be too small."), fixed = TRUE)
-  single <- trend(rep("S01", 12))
-  expect_identical(single$word, "past cut-off")
-  expect_match(single$message, "k = 12 from 1 source)", fixed = TRUE)
-  # A p-value (.039) that would not give a warning anyway, with .05 / 2 for
-  # two relations, is an ordinary note without this reason
-  d <- rbind(branch_data(est, source_id = sprintf("S%02d", c(1:11, 11))),
-             transform(branch_data(.3 + rep(c(.01, -.01), 6)), relation = "y"))
-  d$estimate[1:12] <- .3 + .006 * (1:12) + rep(c(.03, -.03, .02), 4)
+test_that("trend compares early with late sources in pairs", {
+  # Twelve sources in mixed order; two estimates from S03 and three from S10
+  m <- c(.21, .30, .25, .28, .19, .33, .31, .42, .36, .40, .29, .45)
+  year <- c(1990, 1991, 1991, 1993, 1994, 1996, 1997, 1999, 2000, 2002, 2002, 2003)
+  se <- c(.05, .09, .04, .05, .06, .03, .05, .08, .04, .07, .02, .05)
+  d <- branch_data(m, source_id = sprintf("S%02d", 1:12), year = year, se = se)
+  more <- d[c(3, 10, 10), ]
+  more$estimate <- c(.35, .44, .50)
+  d <- rbind(d, more)[c(7, 15, 2, 9, 4, 13, 1, 12, 6, 3, 14, 5, 8, 10, 11), ]
+  mean_of <- replace(m, c(3, 10), c((.25 + .35) / 2, (.40 + .44 + .50) / 3))
+  # 1991: S03 has the smaller SE (.04 * sqrt(2) / 2) and comes first; 2002: S11
+  o <- c(1, 3, 2, 4:9, 11, 10, 12)
+  late_minus_early <- mean_of[o][7:12] - mean_of[o][1:6]
   chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
-  expect_identical(chk$trend$sources, c(11L, 12L))
-  expect_gt(chk$trend$trend_p[1], .025)
-  weak <- branch_flags(chk, "trend")
-  expect_identical(c(weak$id, weak$word), c("x", "note"))
-  expect_no_match(weak$message, "not a warning")
+  tr <- chk$trend
+  expect_identical(c(tr$k, tr$sources, tr$pairs), c(15L, 12L, 6L))
+  expect_equal(tr$pair_trend_p, stats::t.test(late_minus_early)$p.value)
+  expect_equal(tr$pair_trend_per_decade, 10 * mean(late_minus_early) / mean(year[7:12] - year[1:6]))
+  f <- branch_flags(chk, "trend")
+  # Several estimates per source do not limit the finding any more
+  expect_identical(c(f$id, f$word), c("x", "warning"))
+  expect_equal(f$value, tr$pair_trend_per_decade)
+  expect_identical(f$threshold, "p >= 0.05 (warning below 0.05/1)")
+  expect_match(f$message, "x: estimates drift +0.1", fixed = TRUE)
+  expect_match(f$message, "per decade (6 pairs of an early and a late source, p = 0.022)", fixed = TRUE)
+  expect_match(f$message, "; both forecasters assume a stable target.", fixed = TRUE)
+  # A second relation without drift: the cut-off of the warning is .05 / 2
+  flat <- transform(branch_data(.3 + rep(c(.01, -.01), 6)), relation = "y")
+  two <- branch_flags(qtp_check(branch_fit(rbind(d, flat)), checks = "comparability", B = 0), "trend")
+  expect_identical(c(two$id, two$threshold), c("x", "p >= 0.05 (warning below 0.05/2)"))
+})
+
+test_that("trend leaves out the middle source and pairs from one year", {
+  p <- function(y, year, source = sprintf("S%02d", seq_along(y)), se = rep(.05, length(y)))
+    check_trend_pairs(y, se^2, year, source)
+  # Five sources: the third is in no pair
+  y <- c(.1, .3, 9, .2, .6)
+  expect_equal(p(y, 2001:2005), c(pairs = 2, trend = 10 * .2 / 3, p = stats::t.test(c(.1, .3))$p.value))
+  # Six sources, four of them from 2003: two pairs are left
+  y <- c(.1, .3, .2, .5, .4, .6)
+  year <- c(2001, 2002, 2003, 2003, 2003, 2003)
+  expect_equal(p(y, year), c(pairs = 2, trend = 10 * .25 / 1.5, p = stats::t.test(c(.4, .1))$p.value))
+  # Too few pairs for a test; a single source; years that are all the same
+  expect_identical(p(c(.1, .2), c(2001, 2002)), c(pairs = 1, trend = NA, p = NA))
+  expect_identical(p(c(.1, .2), c(2001, 2002), c("a", "a")), c(pairs = 0, trend = NA, p = NA))
+  expect_identical(p(y, rep(2001, 6)), c(pairs = 0, trend = NA, p = NA))
+  # The order of the rows does not matter, also with equal years and SEs
+  y <- c(.1, .3, .2, .5, .4, .6, .35)
+  year <- c(2001, 2001, 2001, 2004, 2004, 2004, 2004)
+  s <- c("b", "a", "C", "d", "f", "e", "g")
+  i <- c(5, 2, 7, 1, 4, 6, 3)
+  expect_identical(p(y[i], year[i], s[i]), p(y, year, s))
+})
+
+test_that("trend needs enough pairs, not enough estimates", {
+  trend <- function(d, ...) {
+    chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0, ...)
+    list(table = chk$trend, flag = branch_flags(chk, "trend"))
+  }
+  est <- c(.20, .24, .21, .26, .23, .31, .34, .33, .35, .36)
+  # Twenty estimates from ten sources, of which seven are from the last year
+  late <- branch_data(c(est, est + .01), source_id = rep(sprintf("S%02d", 1:10), 2), year = rep(c(2001, 2002, 2003, rep(2004, 7)), 2))
+  x <- trend(late)
+  expect_identical(c(x$table$k, x$table$sources, x$table$pairs), c(20L, 10L, 3L))
+  expect_identical(x$flag$word, "skipped")
+  expect_identical(x$flag$message, "No relation has 5 or more pairs of an early and a late source and estimates from 3 or more years.")
+  expect_match(trend(late, thresholds = list(min_k_trend_flag = 6))$flag$message, "3 pairs of an early and a late source", fixed = TRUE)
+  # An uneven number is rounded up to whole pairs
+  expect_identical(trend(late, thresholds = list(min_k_trend_flag = 7))$flag$word, "skipped")
 })
 
 test_that("trend counts the papers of a fit of reviews", {
@@ -1048,16 +1090,12 @@ test_that("trend counts the papers of a fit of reviews", {
   }
   samples <- ex("tpb-ib-samples.csv")
   x <- trend(samples)
-  expect_identical(c(x$table$k, x$table$sources), c(140L, 119L))
-  expect_identical(x$flag$word, "past cut-off")
-  expect_match(x$flag$threshold, "at most a note, because some papers give several estimates", fixed = TRUE)
-  expect_match(x$flag$message, "k = 140 from 119 papers", fixed = TRUE)
-  expect_match(x$flag$message, "the test treats estimates of one paper as independent", fixed = TRUE)
+  expect_identical(c(x$table$k, x$table$sources, x$table$pairs), c(140L, 119L, 59L))
+  expect_identical(x$flag$word, "warning")
+  expect_match(x$flag$message, "59 pairs of an early and a late paper", fixed = TRUE)
   # A sample without a paper counts as a paper of its own (see the help page)
   samples$paper_id <- NULL
-  y <- trend(samples)
-  expect_identical(y$table$sources, 140L)
-  expect_identical(y$flag$word, "warning")
+  expect_identical(trend(samples)$table$sources, 140L)
 })
 
 test_that("equal estimates have no trend", {
@@ -1065,8 +1103,9 @@ test_that("equal estimates have no trend", {
   for (est in c(.3, .17)) {
     fit <- branch_fit(branch_data(rep(est, 12), se = seq(.04, .062, by = .002)))
     chk <- qtp_check(fit, checks = "comparability", B = 0)
-    expect_identical(unlist(chk$trend[c("trend_per_decade", "trend_se", "trend_p", "pet_slope", "pet_p")], use.names = FALSE),
-                     c(0, 0, 1, 0, 1))
+    expect_identical(unlist(chk$trend[c("pair_trend_per_decade", "pair_trend_p", "trend_per_decade", "trend_se", "trend_p",
+                                        "pet_slope", "pet_p")], use.names = FALSE),
+                     c(0, 1, 0, 0, 1, 0, 1))
     expect_identical(branch_flags(chk, c("trend", "pet"))$word, c("ok", "ok"))
   }
 })

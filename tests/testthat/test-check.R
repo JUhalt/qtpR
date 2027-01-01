@@ -537,8 +537,12 @@ test_that("TPB comparability checks give the specified values", {
   expect_gte(min(tr$trend_p[!tr$relation %in% t3$relation]), .11)
   expect_identical(sum(!is.na(tr$pet_p)), 10L)
   expect_rounds(min(tr$pet_p, na.rm = TRUE), .426, 3)
-  expect_identical(severity_by_id(chk, "trend"), c(Att_to_Int = "note", SN_to_PBC = "warning"))
   expect_identical(t3$sources, c(11L, 40L, 39L))
+  expect_identical(t3$pairs, c(5L, 20L, 19L))
+  expect_rounds(t3$pair_trend_per_decade, c(.139, -.019, .053), 3)
+  expect_rounds(t3$pair_trend_p, c(.039, .395, .007), 3)
+  expect_gte(min(tr$pair_trend_p[!tr$relation %in% t3$relation]), .13)
+  expect_identical(severity_by_id(chk, "trend"), c(SN_to_Int = "note", SN_to_PBC = "note"))
 
   lb <- chk$labels
   expect_identical(lb$label[lb$case_duplicate], c("PBC_to_Int", "PBC_to_int"))
@@ -552,7 +556,7 @@ test_that("TPB comparability checks give the specified values", {
   expect_identical(chk$flags$value[chk$flags$check == "converted_rows"], 9)
   expect_identical(worst(chk)[c("effect_type", "founder_deviation", "trend", "pet", "labels_case",
                                 "labels_variants", "labels_single", "converted_rows")],
-                   c(effect_type = "note", founder_deviation = "past cut-off", trend = "warning", pet = "ok",
+                   c(effect_type = "note", founder_deviation = "past cut-off", trend = "note", pet = "ok",
                      labels_case = "past cut-off", labels_variants = "past cut-off", labels_single = "note",
                      converted_rows = "note"))
 })
@@ -720,7 +724,7 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_false(res$visible)
   expect_identical(res$value, chk)
   expect_true(all(nchar(out) < 70))
-  expect_true(any(grepl("^47 checks: 0 FAIL, 2 WARN", out)))
+  expect_true(any(grepl("^47 checks: 0 FAIL, 1 WARN", out)))
   expect_true(any(grepl("note past an untested cut-off: duplicate_values", out, fixed = TRUE)))
   expect_match(gsub(" +", " ", paste(out, collapse = " ")), "read these notes first", fixed = TRUE)
   expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),
