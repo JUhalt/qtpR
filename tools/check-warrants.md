@@ -71,7 +71,9 @@ The new test pairs early with late sources, one mean per source, and applies a *
 
 Sources from the same year are ordered by name. The first version ordered them by SE, as the frozen protocol says. A reader found that this breaks the level for raw correlations and *d* values, because their SE depends on the estimate: with equal sample sizes and many sources in one year it passed p < .05 without drift in up to .79 of programs. Ordered by name the largest rate in the same 54 cells is .056 (10,000 programs each), and the power is the same (`studies/trend-ties`).
 
-In the bundled data: the intention-behavior example gets a warning (59 pairs, p = .002) instead of a note. In the bundled planned-behavior sheet (`inst/extdata/tpb.csv`) the new test gives notes for `SN_to_PBC` (p = .028), `SN_to_Beh` (p = .031) and `SN_to_Int` (p = .043). The last two depend on the order of sources from the same year: with random orders p is below .05 in .57 and .22 of cases. The former test gave a note for the first only (p = .044).
+In the bundled data: the intention-behavior example gets a warning (59 pairs, p = .002) instead of a note. In the planned-behavior sheet of release 1.0.0 (`inst/extdata/tpb.csv`) the new test gives notes for `SN_to_PBC` (p = .028), `SN_to_Beh` (p = .031) and `SN_to_Int` (p = .043). The last two depend on the order of sources from the same year: with random orders p is below .05 in .57 and .22 of cases. The former test gave a note for the first only (p = .044).
+
+On the sheet completed on 2027-01-01 (556 rows) it gives a warning for `SN_to_PBC` (p = .0025, 8 pairs, cut-off .05/10) and notes for `SN_to_Beh` (p = .030) and `SN_to_Int` (p = .037). With random orders of the sources from one year, p for `SN_to_PBC` is below .05 always and below .005 in .62 of cases; for the other two it is below .05 in .36 and .42. So the warning is not a firm one.
 
 ## Checks that change to a note
 

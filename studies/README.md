@@ -50,7 +50,7 @@ Then run the script from the root of that copy. Their published results came fro
 On 2027-01-01 the sheet changed again: 5 rows corrected and 55 added (`data-raw/tpb-corrections-11.csv`, `data-raw/tpb-additions-23.csv`). The last commit with the sheet of release 1.0.0 (501 rows, 267 scored) is `77641fe`. Use it for the published numbers of the studies that read that sheet:
 
 - `sim7-coverage-release` and `sim8-check-severity` check the checksum and stop on the present sheet. So do `sim9-coverage-uneven`, `sim10-dependence-test` and `sim11-small-relations`, which load the code of sim8.
-- `sim16-new-commitments`, `proofs` (entry 13), `planning`, `skill-interval` and `start-rule` run on the present sheet too, but the numbers that come from the TPB data then differ. For example, entry 13 of `proofs` gives 266 estimates with a mean CRPS skill of -.021 on the sheet of 1.0.0, and 317 with -.022 on the present sheet.
+- `sim16-new-commitments`, `sim20-check-levels` (the programs with the layout of the sheet), `proofs` (entry 13), `planning`, `skill-interval`, `start-rule`, `reference-forms`, `stated-sds-together` and `trend-ties` (part `orders`) run on the present sheet too, but the numbers that come from the TPB data then differ. For example, entry 13 of `proofs` gives 266 estimates with a mean CRPS skill of -.021 on the sheet of 1.0.0, and 317 with -.022 on the present sheet.
 
 The studies `sim3-defaults` and `sim4-moderator-levels` used older sheets; their `FREEZE.md` names the commit. No conclusion of a study was tested again on the present sheet. The protocol of `sim7-coverage-release` asks for a rerun when the sheet changes; that rerun is still to be done.
 

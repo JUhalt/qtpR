@@ -29,7 +29,7 @@ In the 128 designs with drift of sim19, arm D, the mean power is .202 sorted by 
 
 ## p depends on the names
 
-With another order within the years the pairs are others. `orders.csv` has the p-values of the bundled data for 2,000 random orders (relations with 5 or more pairs):
+With another order within the years the pairs are others. `orders.csv` has the p-values of the bundled data of release 1.0.0 for 2,000 random orders (relations with 5 or more pairs):
 
 | Data | Relation | Pairs | p in the package | 90% of random orders | Share with p < .05 |
 |---|---|---|---|---|---|
