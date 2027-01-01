@@ -231,13 +231,20 @@ Correcting TPB rows changes the README's headline numbers. The README, the figur
 - **Decided 2027-01-01, on the open data questions of the TPB sheet** (`tools/data-open-decisions.md`). The maintainer was given eight questions. The answers:
   - Estimates the sheet lacked (additions F to J, 22-ND-M, 22-ND-SK, 22-ND-BD): "Add all that qualify". Every printed pooled correlation over a review's full set of studies enters, if it was checked against the page and fits the label rules.
   - The 17 benchmarks with a small SE (22-3): "Keep the printed SEs". They stay flagged, and the flag now gives the comparison.
-  - Starting points that rest on one behavior (22-7): "Simulate first". Done on the same day (`studies/sim21-one-behavior-start`): the earliest estimate stays the benchmark. The entry stays open only for the rest of the caveat (the figure caption and the sentence in "Quick start").
+  - Starting points that rest on one behavior (22-7): "Simulate first". Done on the same day (`studies/sim21-one-behavior-start`): the earliest estimate stays the benchmark. The rest of the caveat was settled on the same day: the sentence is in "Quick start", and the figure needs no clause, because none of its four starting values comes from a review of one behavior any more.
   - Our choices in carrying out the decisions of 2026-12-19, which still had to be confirmed (22-MC, P1-MC): "Confirm them all".
   - Hagger and Hamilton (2024): "Plain averages". Rows 100 to 104 take the unadjusted correlations of supplement Table E1, and the ten missing cells of that table came in on the same basis.
   - Subset rows of Rivis and Sheeran (2003) and Rivis et al. (2009) (22-A, 22-B, S7): "Keep, with a written exception". Rule 3 of `tools/data-labels-19.md` now has the exception, and the audit files mark all twelve rows as subset estimates.
   - Self-efficacy for starting a business, and self-efficacy in the health reviews: "Same construct". The two entrepreneurship reviews enter `SE_to_Int` (.23 and .253).
   - Altruism and knowledge (Bednall et al., 2013; Tang & Li, 2025): "Join altruism only".
   - *Applied:* `data-raw/tpb-corrections-11.csv` (9 cells in 5 rows) and `data-raw/tpb-additions-23.csv` (55 rows, appended as rows 502 to 556). The sheet went from 501 rows, 208 labels and 267 scored rows to 556, 211 and 319. CRPS skill -.0219 (SE .0021; before -.0209, .0024), coverage .962 (.963), signed TQ 20.26 (17.59). md5 bc66845aa866f91dac13716a765e278e. The corrections alone would have given -.0218, .959 and 17.32.
+
+- **Decided 2027-01-01, later on the same day, on the five new points of the TPB sheet** (issue #81; `tools/data-open-decisions.md`, Part 4). The maintainer was given three questions, each with a recommendation, and accepted all three. The effects on the scores were known before the decisions; the first question gave its effect.
+  - Kim and Hunter (1993b), the starting value of attitude and intention (23-KH): "Set it apart". By our comparison with Sheppard et al. (1988), about a quarter of its data, and possibly more, are multiple correlations, which are another kind of statistic (rule 3 of `tools/data-labels-19.md`). Van den Putte (1993), .60, is the new starting point.
+  - The SEs of Godin and Kok (1996) from their printed study correlations (23-GK), and the review's own random-effects SE for three values of Zaremohzzabieh et al. (2019) (23-NR): "Accept both". The new SE rule and its limits are in `data-raw/README.md`.
+  - No new labels for 1.1.0 (23-NL), and a published list that says on what each starting SE rests (23-SE): "Yes, close both". The list is `data-raw/tpb-benchmark-se-basis.csv`.
+  - *Applied:* `data-raw/tpb-corrections-12.csv` (389 cells in 111 rows, 380 of them commitments that follow from the other nine). The sheet keeps its 556 rows and now has 212 labels and 323 scored rows (319 before), in 46 relations. CRPS skill -.0184 (SE .0018; before -.0219, .0021), coverage .969 (.962), signed TQ 20.99 (20.26). md5 94be68bc5b42324cbd7b5469c9ea28d3.
+  - *Each step alone,* on the sheet with 319 scored rows: 23-KH gives -.0194, .965 and 20.32 (318 scored rows); 23-GK -.0210, .963 and 20.92 (324); 23-NR -.0218, .966 and 20.26 (319).
 
 - **Calls made without asking, 2027-01-01.** Each can be reversed.
   - *Trafimow et al. (2002) keep N 1,810.* Their own text implies about 1,950, but prints no such total. Accepted in substance on 2026-12-11. The choice hardly changes a score.
@@ -250,9 +257,9 @@ Correcting TPB rows changes the README's headline numbers. The README, the figur
   - *`ESE_to_PDes` and `ESE_to_PF` keep their names.* No other source has these outcomes, so nothing is joined or split by the name.
 
 - **Doubts that stay with the applied rows, 2027-01-01.**
-  - Zaremohzzabieh et al. (2019): some inputs of three of the five values look like regression coefficients, but the printed averages come out only if they are converted as p-values. That is our recomputation, not a statement of the paper. For these three the stored SEs, by the N rule, are a fifth to a sixth of the random-effects SEs we get. For the other two, both agree.
+  - Zaremohzzabieh et al. (2019): some inputs of three of the five values look like regression coefficients, but the printed averages come out only if they are converted as p-values. That is our recomputation, not a statement of the paper. For these three the SEs by the N rule were a fifth to a sixth of the random-effects SEs we get; they were replaced later on the same day (23-NR), and rows 489 to 493, 552, 553 and 556 have a flag. For the other two, both agree.
   - The altruism test is not independent of its starting point. One review is about blood donation and the other about organ donation, but the second pools studies of blood donation too. They share three altruism studies, and 19 papers over all relations (`data-raw/tpb-overlap/founder-overlap.csv`).
   - Hagger and Hamilton (2024): the correlation of behavior and intention at the first occasion is filed as past behavior, although the text of the paper lists it among its intention-behavior results.
   - Three starting points for descriptive norm rest on the Rivis and Sheeran (2003) subset.
 
-- **Open after 2027-01-01:** nine entries, listed at the head of `tools/data-open-decisions.md`.
+- **Open after 2027-01-01:** three entries, listed at the head of `tools/data-open-decisions.md`. They need data or papers that are not at hand.

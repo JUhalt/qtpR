@@ -1,0 +1,32 @@
+--- sim7 run: started ---
+mode: full
+started: 2027-01-01 17:44:08 EST
+cores: 7
+arguments: --repo=<repo> --out=<out> --mode=full --cores=7 --only=2926,2927,2928,2929,2930,2931,2932,2933,2934,2935,2936,2937,2938,2939,2940,2941,2942,2943,2944,2945,2946,2947,2948,2949,2950,2951,2952,2953,2954,2955,2956,2957,2958,2959,2960,2961,2962,2963,2964,2965,2966,2967,2968,2969,2970,2971,2972,2973,2974,2975,2976,2977,2978,2979,2980,2981,2982,2983,2984,2985,2986,2987,2988,2989,2990,2991,2992,2993,2994,2995,2996,2997,2998,2999,3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3012,3013,3014,3015,3016,3017,3018,3019,3020,3021,3022,3023,3024,3025,3026,3027,3028,3029,3030,3031,3032,3033,3034,3035,3036,3037,3038,3039,3040,3041,3042,3043,3044
+code stamp (in every cell file): run:dfd098f805899d87ff1608a16b6609ed pkg:42b4c6ca7d0abf4e45ac7af9cc32e4b1
+md5 run.R: dfd098f805899d87ff1608a16b6609ed
+md5 verdict.R (next to run.R): f50093b06dd46c5b20f4e70bfb848cd7
+md5 protocol.md (next to run.R): file not found
+package files hashed: 22 (DESCRIPTION, NAMESPACE, R/, data/, inst/extdata/tpb.csv; list in package_md5.txt)
+package stamp of repo: 42b4c6ca7d0abf4e45ac7af9cc32e4b1 (pinned, repository at 1d9a567: 42b4c6ca7d0abf4e45ac7af9cc32e4b1; same)
+md5 inst/extdata/tpb.csv of repo (the TPB sheet): 94be68bc5b42324cbd7b5469c9ea28d3 (pinned, release sheet: 94be68bc5b42324cbd7b5469c9ea28d3; same)
+R: R version 4.6.2 (2026-10-29 ucrt)
+package: qtpR 1.0.0.9000
+repo: <repo>
+git commit of repo: 1002de22557c9d430b72eda6aae35c33857daf14
+uncommitted changes under R/, inst/, DESCRIPTION, NAMESPACE: none
+replications per simulated cell: 50000
+seed scheme: RNGkind L'Ecuyer-CMRG, Inversion, Rejection; set.seed(4404401); cell c uses nextRNGStream() applied c times; chunk k of a cell uses nextRNGSubStream() applied k times; chunk size = floor(1e+06 / rows per program) programs; replications are generated in order within chunks; --reseed uses set.seed(4404402)
+
+--- sim7 run: ended ---
+mode: full
+started: 2027-01-01 17:44:08 EST
+ended: 2027-01-01 17:59:32 EST
+elapsed seconds: 924.4
+code stamp: run:dfd098f805899d87ff1608a16b6609ed pkg:42b4c6ca7d0abf4e45ac7af9cc32e4b1
+cells: 3044 in the design; 119 requested; 0 finished before this invocation; 0 files with another stamp, mode, size or seed (recomputed if requested); 119 computed by this invocation; 0 failures
+package files unchanged since the start: TRUE
+cells.csv and timing.csv written: FALSE (cells missing)
+TPB layouts: commitment 323 rows, 46 groups, 15 tested; reference 322 rows, 46 groups, 14 tested
+TPB sheet read by the TPB layouts: <repo>/inst/extdata/tpb.csv, md5 94be68bc5b42324cbd7b5469c9ea28d3 (pinned: 94be68bc5b42324cbd7b5469c9ea28d3)
+

@@ -65,18 +65,6 @@ Att_to_Int,Cooke2016,HanStoel2017,28,30,0,possible,0,0,0,stated (all gave it),wh
 Att_to_Int,CookeFrench2008,HanStoel2017,27,30,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,GodinKok1996,HanStoel2017,37,30,1,possible,1,0.03,1,stated,whole list,FALSE
 Att_to_Int,Hagger2024,HanStoel2017,85,30,0,possible,0,0,0,whole list,whole list,FALSE
-Att_to_Int,DownsHausenblas2005,Kim1993b,104,67,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Hausenblas1997,Kim1993b,31,67,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Albarracin2001,Kim1993b,40,67,1,possible,1,0.0193,1,whole list,stated,FALSE
-Att_to_Int,Andrew2016,Kim1993b,7,67,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,ArmitageConner2001,Kim1993b,160,67,1,possible,1,0.0097,1,whole list,stated,FALSE
-Att_to_Int,Bamberg2007,Kim1993b,44,67,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Bednall2013,Kim1993b,22,67,0,seen,0,0,0,stated,stated,FALSE
-Att_to_Int,Cooke2016,Kim1993b,28,67,0,seen,0,0,0,stated (all gave it),stated,FALSE
-Att_to_Int,CookeFrench2008,Kim1993b,27,67,0,seen,0,0,0,stated,stated,FALSE
-Att_to_Int,GodinKok1996,Kim1993b,37,67,0,seen,0,0,0,stated,stated,FALSE
-Att_to_Int,Hagger2024,Kim1993b,85,67,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,HanStoel2017,Kim1993b,30,67,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,DownsHausenblas2005,Leong2023,104,12,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,Hausenblas1997,Leong2023,31,12,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,Albarracin2001,Leong2023,40,12,0,possible,0,0,0,whole list,stated,FALSE
@@ -89,7 +77,6 @@ Att_to_Int,CookeFrench2008,Leong2023,27,12,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Leong2023,37,12,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Leong2023,85,12,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Leong2023,30,12,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Leong2023,67,12,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,DownsHausenblas2005,Limbu2022,104,37,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,Hausenblas1997,Limbu2022,31,37,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,Albarracin2001,Limbu2022,40,37,0,possible,0,0,0,whole list,stated,FALSE
@@ -102,7 +89,6 @@ Att_to_Int,CookeFrench2008,Limbu2022,27,37,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Limbu2022,37,37,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Limbu2022,85,37,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Limbu2022,30,37,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Limbu2022,67,37,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Limbu2022,12,37,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,DownsHausenblas2005,Lin2020,104,9,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,Hausenblas1997,Lin2020,31,9,0,possible,0,0,0,whole list,stated,FALSE
@@ -116,7 +102,6 @@ Att_to_Int,CookeFrench2008,Lin2020,27,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Lin2020,37,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Lin2020,85,9,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Lin2020,30,9,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Lin2020,67,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Lin2020,12,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Lin2020,37,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,DownsHausenblas2005,Manning2009,104,151,14,possible,14,0.1117,14,whole list,whole list,FALSE
@@ -131,7 +116,6 @@ Att_to_Int,CookeFrench2008,Manning2009,27,151,9,possible,9,0.141,9,stated,whole 
 Att_to_Int,GodinKok1996,Manning2009,37,151,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Hagger2024,Manning2009,85,151,6,possible,6,0.053,6,whole list,whole list,FALSE
 Att_to_Int,HanStoel2017,Manning2009,30,151,0,possible,0,0,0,whole list,whole list,FALSE
-Att_to_Int,Kim1993b,Manning2009,67,151,1,possible,1,0.0099,1,stated,whole list,FALSE
 Att_to_Int,Leong2023,Manning2009,12,151,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Limbu2022,Manning2009,37,151,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Lin2020,Manning2009,9,151,0,possible,0,0,0,stated,whole list,FALSE
@@ -147,7 +131,6 @@ Att_to_Int,CookeFrench2008,McDermott2015,27,12,0,possible,0,0,0,stated,whole lis
 Att_to_Int,GodinKok1996,McDermott2015,37,12,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Hagger2024,McDermott2015,85,12,0,possible,0,0,0,whole list,whole list,TRUE
 Att_to_Int,HanStoel2017,McDermott2015,30,12,0,possible,0,0,0,whole list,whole list,TRUE
-Att_to_Int,Kim1993b,McDermott2015,67,12,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Leong2023,McDermott2015,12,12,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Limbu2022,McDermott2015,37,12,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Lin2020,McDermott2015,9,12,0,possible,0,0,0,stated,whole list,TRUE
@@ -164,7 +147,6 @@ Att_to_Int,CookeFrench2008,Morren2021,27,199,0,possible,0,0,0,stated,whole list,
 Att_to_Int,GodinKok1996,Morren2021,37,199,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Hagger2024,Morren2021,85,199,1,possible,1,0.0077,1,whole list,whole list,FALSE
 Att_to_Int,HanStoel2017,Morren2021,30,199,8,possible,8,0.1035,8,whole list,whole list,FALSE
-Att_to_Int,Kim1993b,Morren2021,67,199,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Leong2023,Morren2021,12,199,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Limbu2022,Morren2021,37,199,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Lin2020,Morren2021,9,199,0,possible,0,0,0,stated,whole list,FALSE
@@ -182,7 +164,6 @@ Att_to_Int,CookeFrench2008,Nguyen2019,27,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Nguyen2019,37,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Nguyen2019,85,26,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Nguyen2019,30,26,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Nguyen2019,67,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Nguyen2019,12,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Nguyen2019,37,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Nguyen2019,9,26,0,seen,0,0,0,stated,stated,FALSE
@@ -201,7 +182,6 @@ Att_to_Int,CookeFrench2008,Notani1998,27,36,1,possible,1,0.0321,1,stated,whole l
 Att_to_Int,GodinKok1996,Notani1998,37,36,12,possible,12,0.3288,12,stated,whole list,FALSE
 Att_to_Int,Hagger2024,Notani1998,85,36,0,possible,0,0,0,whole list,whole list,FALSE
 Att_to_Int,HanStoel2017,Notani1998,30,36,1,possible,1,0.0304,1,whole list,whole list,FALSE
-Att_to_Int,Kim1993b,Notani1998,67,36,1,possible,1,0.0204,1,stated,whole list,FALSE
 Att_to_Int,Leong2023,Notani1998,12,36,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Limbu2022,Notani1998,37,36,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Lin2020,Notani1998,9,36,0,possible,0,0,0,stated,whole list,FALSE
@@ -221,7 +201,6 @@ Att_to_Int,CookeFrench2008,Rich2015,27,6,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,GodinKok1996,Rich2015,37,6,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Hagger2024,Rich2015,85,6,0,possible,0,0,0,whole list,whole list,TRUE
 Att_to_Int,HanStoel2017,Rich2015,30,6,0,possible,0,0,0,whole list,whole list,TRUE
-Att_to_Int,Kim1993b,Rich2015,67,6,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Leong2023,Rich2015,12,6,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Limbu2022,Rich2015,37,6,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Lin2020,Rich2015,9,6,0,possible,0,0,0,stated,whole list,TRUE
@@ -242,7 +221,6 @@ Att_to_Int,CookeFrench2008,Riebl2015,27,34,0,possible,0,0,0,stated,whole list,TR
 Att_to_Int,GodinKok1996,Riebl2015,37,34,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Hagger2024,Riebl2015,85,34,1,possible,1,0.0186,1,whole list,whole list,TRUE
 Att_to_Int,HanStoel2017,Riebl2015,30,34,0,possible,0,0,0,whole list,whole list,TRUE
-Att_to_Int,Kim1993b,Riebl2015,67,34,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Leong2023,Riebl2015,12,34,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Limbu2022,Riebl2015,37,34,0,possible,0,0,0,stated,whole list,TRUE
 Att_to_Int,Lin2020,Riebl2015,9,34,0,possible,0,0,0,stated,whole list,TRUE
@@ -264,7 +242,6 @@ Att_to_Int,CookeFrench2008,Rise2010,27,33,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Rise2010,37,33,2,seen,2,0.0572,2,stated,stated,FALSE
 Att_to_Int,Hagger2024,Rise2010,85,33,1,possible,1,0.0189,1,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Rise2010,30,33,2,possible,2,0.0636,2,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Rise2010,67,33,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Rise2010,12,33,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Rise2010,37,33,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Rise2010,9,33,0,seen,0,0,0,stated,stated,FALSE
@@ -287,7 +264,6 @@ Att_to_Int,CookeFrench2008,Rivis2003,27,17,0,possible,0,0,0,stated,whole list,FA
 Att_to_Int,GodinKok1996,Rivis2003,37,17,1,possible,1,0.0399,1,stated,whole list,FALSE
 Att_to_Int,Hagger2024,Rivis2003,85,17,0,possible,0,0,0,whole list,whole list,FALSE
 Att_to_Int,HanStoel2017,Rivis2003,30,17,0,possible,0,0,0,whole list,whole list,FALSE
-Att_to_Int,Kim1993b,Rivis2003,67,17,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Leong2023,Rivis2003,12,17,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Limbu2022,Rivis2003,37,17,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Lin2020,Rivis2003,9,17,0,possible,0,0,0,stated,whole list,FALSE
@@ -311,7 +287,6 @@ Att_to_Int,CookeFrench2008,SandbergConner2008,27,17,2,seen,2,0.0934,2,stated,sta
 Att_to_Int,GodinKok1996,SandbergConner2008,37,17,1,seen,1,0.0399,1,stated,stated,FALSE
 Att_to_Int,Hagger2024,SandbergConner2008,85,17,1,possible,1,0.0263,1,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,SandbergConner2008,30,17,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,SandbergConner2008,67,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,SandbergConner2008,12,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,SandbergConner2008,37,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,SandbergConner2008,9,17,0,seen,0,0,0,stated,stated,FALSE
@@ -336,7 +311,6 @@ Att_to_Int,CookeFrench2008,Scalco2017,27,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Scalco2017,37,17,1,seen,1,0.0399,1,stated,stated,FALSE
 Att_to_Int,Hagger2024,Scalco2017,85,17,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Scalco2017,30,17,7,possible,7,0.31,7,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Scalco2017,67,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Scalco2017,12,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Scalco2017,37,17,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Scalco2017,9,17,0,seen,0,0,0,stated,stated,FALSE
@@ -362,7 +336,6 @@ Att_to_Int,CookeFrench2008,Schlaegel2013,27,47,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Schlaegel2013,37,47,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Schlaegel2013,85,47,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Schlaegel2013,30,47,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Schlaegel2013,67,47,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Schlaegel2013,12,47,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Schlaegel2013,37,47,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Schlaegel2013,9,47,0,seen,0,0,0,stated,stated,FALSE
@@ -389,7 +362,6 @@ Att_to_Int,CookeFrench2008,Sheeran1999,27,24,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Sheeran1999,37,24,4,seen,4,0.1342,4,stated,stated,FALSE
 Att_to_Int,Hagger2024,Sheeran1999,85,24,1,possible,1,0.0221,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Sheeran1999,30,24,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Sheeran1999,67,24,1,seen,1,0.0249,1,stated,stated,FALSE
 Att_to_Int,Leong2023,Sheeran1999,12,24,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Sheeran1999,37,24,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Sheeran1999,9,24,0,seen,0,0,0,stated,stated,FALSE
@@ -417,7 +389,6 @@ Att_to_Int,CookeFrench2008,Sommestad2019,27,15,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Sommestad2019,37,15,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Sommestad2019,85,15,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Sommestad2019,30,15,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Sommestad2019,67,15,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Sommestad2019,12,15,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Sommestad2019,37,15,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Sommestad2019,9,15,0,seen,0,0,0,stated,stated,FALSE
@@ -446,7 +417,6 @@ Att_to_Int,CookeFrench2008,StarfeltSutton2016,27,26,0,seen,0,0,0,stated,stated,F
 Att_to_Int,GodinKok1996,StarfeltSutton2016,37,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,StarfeltSutton2016,85,26,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,StarfeltSutton2016,30,26,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,StarfeltSutton2016,67,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,StarfeltSutton2016,12,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,StarfeltSutton2016,37,26,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,StarfeltSutton2016,9,26,0,seen,0,0,0,stated,stated,FALSE
@@ -476,7 +446,6 @@ Att_to_Int,CookeFrench2008,Tang2025,27,54,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Tang2025,37,54,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Tang2025,85,54,1,possible,1,0.0148,1,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Tang2025,30,54,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Tang2025,67,54,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Tang2025,12,54,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Tang2025,37,54,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Tang2025,9,54,0,seen,0,0,0,stated,stated,FALSE
@@ -507,7 +476,6 @@ Att_to_Int,CookeFrench2008,TopaMoriano2010,27,24,0,possible,0,0,0,stated,whole l
 Att_to_Int,GodinKok1996,TopaMoriano2010,37,24,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Hagger2024,TopaMoriano2010,85,24,1,possible,1,0.0221,1,whole list,whole list,FALSE
 Att_to_Int,HanStoel2017,TopaMoriano2010,30,24,0,possible,0,0,0,whole list,whole list,FALSE
-Att_to_Int,Kim1993b,TopaMoriano2010,67,24,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Leong2023,TopaMoriano2010,12,24,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Limbu2022,TopaMoriano2010,37,24,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Lin2020,TopaMoriano2010,9,24,0,possible,0,0,0,stated,whole list,FALSE
@@ -539,7 +507,6 @@ Att_to_Int,CookeFrench2008,Trafimow2002,27,11,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,Trafimow2002,37,11,1,seen,1,0.0496,1,stated,stated,FALSE
 Att_to_Int,Hagger2024,Trafimow2002,85,11,1,possible,1,0.0327,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Trafimow2002,30,11,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Trafimow2002,67,11,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Trafimow2002,12,11,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Trafimow2002,37,11,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Trafimow2002,9,11,0,seen,0,0,0,stated,stated,FALSE
@@ -572,7 +539,6 @@ Att_to_Int,CookeFrench2008,VanDenPutte1993,27,113,0,possible,0,0,0,stated,whole 
 Att_to_Int,GodinKok1996,VanDenPutte1993,37,113,2,possible,2,0.0309,2,stated,whole list,FALSE
 Att_to_Int,Hagger2024,VanDenPutte1993,85,113,0,possible,0,0,0,whole list,whole list,FALSE
 Att_to_Int,HanStoel2017,VanDenPutte1993,30,113,0,possible,0,0,0,whole list,whole list,FALSE
-Att_to_Int,Kim1993b,VanDenPutte1993,67,113,44,possible,44,0.5057,44,stated,whole list,FALSE
 Att_to_Int,Leong2023,VanDenPutte1993,12,113,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Limbu2022,VanDenPutte1993,37,113,0,possible,0,0,0,stated,whole list,FALSE
 Att_to_Int,Lin2020,VanDenPutte1993,9,113,0,possible,0,0,0,stated,whole list,FALSE
@@ -606,7 +572,6 @@ Att_to_Int,CookeFrench2008,White2023,27,96,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,GodinKok1996,White2023,37,96,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,White2023,85,96,1,possible,1,0.0111,1,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,White2023,30,96,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,White2023,67,96,1,seen,1,0.0125,1,stated,stated,FALSE
 Att_to_Int,Leong2023,White2023,12,96,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,White2023,37,96,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,White2023,9,96,0,seen,0,0,0,stated,stated,FALSE
@@ -641,7 +606,6 @@ Att_to_Int,CookeFrench2008,Zaremohzzabieh2019,27,9,0,seen,0,0,0,stated,stated,FA
 Att_to_Int,GodinKok1996,Zaremohzzabieh2019,37,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Hagger2024,Zaremohzzabieh2019,85,9,0,possible,0,0,0,whole list,stated,FALSE
 Att_to_Int,HanStoel2017,Zaremohzzabieh2019,30,9,0,possible,0,0,0,whole list,stated,FALSE
-Att_to_Int,Kim1993b,Zaremohzzabieh2019,67,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Leong2023,Zaremohzzabieh2019,12,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Limbu2022,Zaremohzzabieh2019,37,9,0,seen,0,0,0,stated,stated,FALSE
 Att_to_Int,Lin2020,Zaremohzzabieh2019,9,9,0,seen,0,0,0,stated,stated,FALSE

@@ -736,12 +736,12 @@
 #' there. A *false warning* is a warning on data that follow the model the
 #' check assumes. The TPB numbers of CHB-016 describe the TPB sheet as
 #' it was on 2026-12-20, with 264 scored rows (`report/RERUN-RULE5.md`).
+#' It was not repeated for the sheet now bundled (323 scored rows).
 #' CHA-044 was made for an earlier sheet with ten tested groups. It was
-#' repeated for the twelve groups of the sheet of release 1.0.0 (267 scored
-#' rows), with the same verdict
-#' (`studies/sim7-coverage-release`, 2026-12-22); its numbers below are those
-#' of the repetition. The sheet now bundled has 319 scored rows; neither test
-#' was repeated for it.
+#' repeated for the sheet of release 1.0.0 (`studies/sim7-coverage-release`)
+#' and for the one now bundled, which has 15 tested groups of commitments and
+#' 14 of the reference (`studies/sim23-coverage-sheet`), each time with the
+#' same verdict. Its numbers below are those of the last repetition.
 #'
 #' **`tau_sensitivity` and `tau_hindsight` (test CHB-016).** Under a
 #' correctly specified normal random-effects model, the former rule (a
@@ -778,15 +778,15 @@
 #'   gets at least one false warning in a direction reached .716 (50 groups
 #'   of 100 rows). Under the cap its exact upper bound is at most .0247 in
 #'   the 276 layouts and scenarios computed.
-#' * Cost. The cap removes correct warnings too. With 3 of the 12 tested
+#' * Cost. The cap removes correct warnings too. With 3 of the 15 tested
 #'   relations of the TPB commitment layout 40% too narrow, the probability
-#'   that such a relation gets a warning falls from .168 to .034 (simulated;
-#'   Monte Carlo SE at most .0010), and in the TPB reference layout from
-#'   .564 to .357 (at most .0012). So the absence of a warning is no evidence
+#'   that such a relation gets a warning falls from .136 to .025 (simulated;
+#'   Monte Carlo SE at most .0009), and in the TPB reference layout from
+#'   .548 to .360 (at most .0012). So the absence of a warning is no evidence
 #'   that the intervals are right. Over the 77 layouts in which the uncapped rule can warn,
 #'   the mean share of groups with 10 or more rows that can reach a narrow
-#'   warning at all falls from 1.00 to .88, and for a wide warning from .95
-#'   to .75.
+#'   warning at all falls from 1.00 to .88, and for a wide warning from .96
+#'   to .77.
 #' * Where the cap cannot warn. With m tested groups, Holm's method rejects
 #'   nothing unless some group has a p-value below `cov_p`/m. The smallest
 #'   `p_wide50` a group can reach is the null probability that all its rows
@@ -800,7 +800,7 @@
 #'   18 of the 92 layouts computed are blind (W: in the "too wide"
 #'   direction; N: "too narrow"). In each, every group has n rows and one
 #'   forecast, and every row has the same r^2; "TPB sizes" draws the group
-#'   sizes from those of the TPB fit (5 to 35 rows).
+#'   sizes from those of the TPB fit (5 to 37 rows).
 #'
 #'   | Rows per group | r^2 | Tested groups | Blind |
 #'   |---|---|---|---|
@@ -816,7 +816,7 @@
 #'   | TPB sizes | .80 | 20 | N |
 #'   | TPB sizes | .80 | 50 | N, W |
 #'
-#'   The two TPB layouts themselves (12 tested groups) are not blind.
+#'   The two TPB layouts themselves (15 and 14 tested groups) are not blind.
 #' * Scope. Known loadings only. With a fitted tau, the loadings and z
 #'   depend on the estimate. A later simulation of `qtp()` fits with the
 #'   default tau (`studies/sim8-check-severity`) gives the share of sound

@@ -61,7 +61,7 @@
 #' relation label (`<relation>_Level_<source_id>_<n>`) and is its own
 #' commitment, so it stays in the data and is never scored. [qtp()] itself
 #' does not read the column.
-#' Twenty-seven of the 46 relations with scored rows take their benchmark
+#' Twenty-five of the 46 relations with scored rows take their benchmark
 #' from a review of a single behavior domain (exercise, condom use, blood
 #' donation, pro-environmental behavior or starting a business), and most of
 #' their later tests come from
@@ -72,12 +72,13 @@
 #' fair: in a simulation it added at most .012 to the miss rate (the share of
 #' later estimates outside the 95% interval, about .06 here), because most
 #' later reviews are about one behavior each, too
-#' (`studies/sim21-one-behavior-start` in the source repository). Fair does
-#' not mean that the start predicts well or that the theory is right. In
-#' eight relations it can add more: most clearly in `SE_to_Int`, and possibly
-#' in `DescNorm_to_Int`, `MoralNorm_to_Int`, `MoralNorm_to_Beh`,
-#' `PastBeh_to_PBC`, `PastBeh_to_SN`, `PBC_to_Beh` and `SN_to_Beh`. There a
-#' miss alone does not show that the theory failed, because differences
+#' (`studies/sim21-one-behavior-start` in the source repository; it used the
+#' sheet before its last corrections, when 27 relations had such a start).
+#' Fair does not mean that the start predicts well or that the theory is
+#' right. In seven relations it can add more: in `DescNorm_to_Int`,
+#' `MoralNorm_to_Int`, `MoralNorm_to_Beh`, `PastBeh_to_PBC`,
+#' `PastBeh_to_SN`, `SE_to_Int` and `SN_to_Beh`.
+#' There a miss alone does not show that the theory failed, because differences
 #' between behaviors may be the reason. The flags on single rows (the rows of Tang and
 #' Li, 2025; benchmarks with a small SE; the four rows of Topa and Moriano,
 #' 2010; five rows with a flag on their sign) are recorded in
@@ -97,9 +98,9 @@
 #' the correlations rather than a confidence interval, the SE is derived
 #' from the printed chi-square of heterogeneity. Such a row becomes the
 #' benchmark of its relation, because the benchmark is the earliest row
-#' with an SE. Three reviews are left out as benchmarks because they print
-#' no usable SE: Notani (1998, Table 2), Godin and Kok (1996) and Ouellette
-#' and Wood (1998, Table 1).
+#' with an SE. Two reviews are left out as benchmarks because they print
+#' no usable SE: Notani (1998, Table 2) and Ouellette and Wood (1998,
+#' Table 1).
 #'
 #' On 2027-01-01, 55 printed averages that the sheet lacked were added and
 #' five rows were corrected. *Completeness:* every printed correlation that is
@@ -114,6 +115,24 @@
 #' the health reviews, and altruism in a review of blood donation with
 #' altruism in a review of organ donation. The file `data-raw/README.md` in
 #' the source repository lists what was searched and what was left out.
+#'
+#' On the same day eight SEs were added or corrected and one starting value
+#' was set apart. *SE from the spread of the studies:* Godin and Kok (1996)
+#' print no SE, interval or N, but the correlation of every study, and they
+#' use the simple average. Their SE is the SD of these correlations divided
+#' by the square root of their number. For independent studies with one
+#' common mean this squared SE is right on average, whatever the sample sizes
+#' and however much the true effects differ. The rule is used only where a
+#' review prints nothing else. *Multiple correlations:* the value of Kim and
+#' Hunter (1993b) for attitude and intention (.65) is set apart under
+#' `Att_to_Int_PooledMultipleR`, because about a quarter of its data, and
+#' possibly more, are multiple correlations, by our comparison with an
+#' earlier review. They are another kind of statistic. So
+#' `Att_to_Int` starts from Van den Putte (1993, .60). Three SEs of
+#' Zaremohzzabieh et al. (2019) were five to six times too small; they now
+#' have the SE that the review's own random-effects method gives. The file
+#' `data-raw/tpb-benchmark-se-basis.csv` lists on what the SE of each
+#' benchmark with scored rows rests.
 #'
 #' @keywords internal
 "_PACKAGE"
