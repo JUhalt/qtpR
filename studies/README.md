@@ -72,6 +72,10 @@ These have no protocol that was fixed in advance. Each has a script that prints 
 
 [`unique-effects`](unique-effects/README.md): can a unique (partial) effect be scored with the functions that exist? Yes, as a partial correlation. One from n people with q covariates varies like a plain correlation from n - q people. If the covariate is measured with error, a part of its effect is left over, so a unique effect of 0 should not be entered as 0. Betas, pooled matrices and corrected correlations need another SE. Several relations are scored one by one, because a joint score needs values that are hardly ever known. Proved and calculated, in part simulated; not preregistered.
 
+[`stated-sds-together`](stated-sds-together/README.md): several commitments at once. Are their stated SDs right, are they too high or too low on average, and which of two programs on different studies is more accurate? The checks that exist and two short pieces of code answer what can be answered. Nothing shows reliably that a stated SD is too wide.
+
+[`reference-forms`](reference-forms/README.md): should the running reference use *t* quantiles, or weights by sample size for raw correlations? Neither. A *t* mostly makes the default worse, and Fisher z repairs more than such weights. The SE of a raw correlation also misleads the check `pet`.
+
 [`direct-test-reviews`](direct-test-reviews/README.md): does the test of sim18 keep its level when the commitment is a review? Yes, with the SD that `qtp_reviews()` scores with. Its rule was fixed in a commit before the run.
 
 [`trend-ties`](trend-ties/README.md): in which order should the test of sim19 take sources from the same year? By name and not by SE, because the SE of a correlation or a *d* depends on its value. Not preregistered.

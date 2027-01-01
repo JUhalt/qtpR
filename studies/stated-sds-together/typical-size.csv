@@ -1,0 +1,31 @@
+"misses_of","same","R","k","misses"
+"the same in all relations",0,5,3,0.0216
+"the same in all relations",0,5,10,0.0293
+"the same in all relations",0,12,3,0.0181
+"the same in all relations",0,12,10,0.0266
+"the same in all relations",0,35,3,0.011
+"the same in all relations",0,35,10,0.0241
+"the same in all relations",0.5,5,3,0.026
+"the same in all relations",0.5,5,10,0.029
+"the same in all relations",0.5,12,3,0.035
+"the same in all relations",0.5,12,10,0.03
+"the same in all relations",0.5,35,3,0.0573
+"the same in all relations",0.5,35,10,0.0365
+"the same in all relations",0.9,5,3,0.043
+"the same in all relations",0.9,5,10,0.0343
+"the same in all relations",0.9,12,3,0.0874
+"the same in all relations",0.9,12,10,0.0407
+"the same in all relations",0.9,35,3,0.1938
+"the same in all relations",0.9,35,10,0.0712
+"half exact, half .20",0,5,3,0.049
+"half exact, half .20",0,5,10,0.1057
+"half exact, half .20",0,12,3,0.0484
+"half exact, half .20",0,12,10,0.0848
+"half exact, half .20",0,35,3,0.0458
+"half exact, half .20",0,35,10,0.0814
+"one in five .40, the rest .05",0,5,3,0.1134
+"one in five .40, the rest .05",0,5,10,0.2071
+"one in five .40, the rest .05",0,12,3,0.1414
+"one in five .40, the rest .05",0,12,10,0.1836
+"one in five .40, the rest .05",0,35,3,0.1494
+"one in five .40, the rest .05",0,35,10,0.1976

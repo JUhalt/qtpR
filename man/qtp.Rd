@@ -146,6 +146,16 @@ errors were normal, it missed the second in 5\% to 80\% of programs. The mean
 over rows has no interval for commitments of their kind: none of the five
 that were tested holds (\code{studies/sim16-new-commitments}).
 
+An easier question has an answer: are commitments of their kind too high or
+too low on average? Take \code{f <- qtp_check(fit)$founder}, keep one row per
+relation, and read the interval of \code{t.test(f$delta - f$source_mean)}. If it
+lies above 0, they are too high. It needs commitments that were set
+independently, with normal errors, and sources that report one relation
+each. Then it missed in at most 6\% of the programs of that simulation (5 or
+more relations). With sources that report several relations it missed in up
+to 74\%, and with a few commitments far off to one side in up to 18\%. An
+average near 0 does not show that the single commitments are close.
+
 If effects are skewed or have extreme values, use the interval of the CRPS
 skill and not that of the log skill. In a simulation with 10 to 40 rows per
 relation the interval of the log skill missed in up to 23\% of programs, and
@@ -223,8 +233,13 @@ result with the true tau in up to 34\% of programs with 3 rows, and in up
 to 10\% with 10.
 \item \strong{\code{tau = "prequential"}} was calibrated in 11 of 56 conditions with 10
 rows and in 16 of 56 with 20, mostly because its intervals were too
-narrow. Use it to show results that no later evidence has touched, not
-to judge calibration.
+narrow. The tau of a few earlier studies is taken as known. This does
+most harm where that tau is estimated as 0: with a true tau of .25 and 4
+to 9 earlier studies, the 95\% intervals of the reference then held .54
+of the results, against .89 where it was above 0. Use this setting to
+show results that no later evidence has touched, not to judge
+calibration. Quantiles of a \emph{t} distribution are no general repair
+(\code{studies/reference-forms}).
 \item \strong{One tau shared by all relations} is not a safe way out. It did better
 when tau was unrelated to the number of rows, but still failed in many
 conditions with 2 or 3 rows. When small relations varied less or more

@@ -56,7 +56,8 @@ checkpoint_values <- function(x, ids, label, whose, positive = FALSE) {
 #' @param effects Optional named vector of sample effects.
 #' @param variances Optional named vector of sample sampling variances.
 #' @param previous_weights,current_weights Optional named weights; the
-#'   default is inverse-variance weighting.
+#'   default is inverse-variance weighting. With raw correlations it favors
+#'   the higher estimates, so use Fisher z ([qtp_fisher_z()]).
 #' @return A list with `shared`, `added`, `dropped`, `first_seen`, `counts`,
 #'   `jaccard`, `reused_fraction` and, when computable, `sampling`
 #'   (variances, covariance, correlation and SE of the change), `pooled`
