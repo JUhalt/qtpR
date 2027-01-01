@@ -1,0 +1,218 @@
+---
+title: "Scoring a unique (partial) effect"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Scoring a unique (partial) effect}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(width = 100)
+```
+
+Some theories say what one variable adds **beyond another**. An example: workload raises turnover intention, but only because it exhausts people. Among people who are equally exhausted, workload should then tell nothing more about turnover intention. Its *unique effect* is 0, although its plain correlation with turnover intention is not.
+
+qtpR can score such a claim with the functions it has. A unique effect, written as a partial correlation, is one more relation. Three things need care:
+
+1. The commitment must fit **measured** scores, not perfect ones. This matters most.
+2. Every study needs the correlations of the covariates too, or a regression with the same covariates.
+3. The name of the relation says what is controlled.
+
+**The studies in this guide are made up.** They show the steps and say nothing about workload. Numbers that the guide does not compute itself come from [`studies/unique-effects`](https://github.com/JUhalt/qtpR/blob/main/studies/unique-effects/README.md), with their proofs and calculations.
+
+## What a unique effect is
+
+With one covariate, the partial correlation follows from three plain correlations: predictor with outcome (`xy`), predictor with covariate (`xm`) and covariate with outcome (`my`). The function below can also take into account that scales are not perfectly reliable.
+
+```{r partial}
+library(qtpR)
+partial_r <- function(xy, xm, my, rel_x = 1, rel_m = 1, rel_y = 1) {
+  # The reliabilities turn correlations of true scores into those of measured scores
+  xy <- xy * sqrt(rel_x * rel_y)
+  xm <- xm * sqrt(rel_x * rel_m)
+  my <- my * sqrt(rel_m * rel_y)
+  (xy - xm * my) / sqrt((1 - xm^2) * (1 - my^2))
+}
+```
+
+So a unique effect cannot change while all these correlations stay the same. If a revision of a theory changes the unique effect and no stated correlation, one correlation was left unstated. State that one too, or commit to the unique effect.
+
+## Step 1. State the number for measured scores
+
+Both versions of our made-up theory expect a correlation of .49 between workload and turnover intention, and .70 between exhaustion and turnover intention.
+
+- The **direct** version (1995) expects .50 between workload and exhaustion. Workload then adds something of its own.
+- The **mediated** version (2005) expects .70. Workload then works through exhaustion only, because .70 × .70 = .49.
+
+```{r versions}
+round(c(direct = partial_r(.49, .50, .70), mediated = partial_r(.49, .70, .70)), 3)
+```
+
+These numbers hold for perfect scales. If each scale has a reliability of .80, the same two versions lead to other numbers:
+
+```{r measured}
+direct   <- partial_r(.49, .50, .70, .8, .8, .8)
+mediated <- partial_r(.49, .70, .70, .8, .8, .8)
+round(c(direct = direct, mediated = mediated), 3)
+```
+
+The mediated version no longer expects 0. Exhaustion is measured with error, so controlling for the exhaustion *score* removes only a part of what exhaustion does. Workload picks up the rest. Larger samples do not remove this leftover:
+
+| True correlations (`xm` and `my`) | Reliability .90 | .80 | .70 |
+|---|---|---|---|
+| .30 | .01 | .02 | .02 |
+| .50 | .03 | .05 | .06 |
+| .70 | .07 | .11 | .14 |
+
+The table gives the partial correlation that is left although the true unique effect is 0 (three scales with the same reliability). If .11 is left, a commitment of 0 is right for the theory and wrong for the data. With 15 studies of 100 people and a between-study SD of .10, a *t* test of the mean calls it off in about four of five cases. With a between-study SD of .05 it does so in about 19 of 20.
+
+**The function assumes that the errors of the scales are unrelated.** Then a perfect measure of the covariate leaves 0. Scales from one questionnaire often share errors, for example through the mood of the day. Then a unique effect can remain even with a perfect covariate, and the number from this function can be too low or too high. In one calculation (reliabilities .80, true correlations .50, errors of predictor and outcome correlated .30) it gave .05 where .12 was right.
+
+So state the number for measured scores, and say which reliabilities you assumed. They are not known exactly. Here we ask how far the number moves when the reliability of exhaustion is .75 or .85, and use half of that range as the SD of the commitment. This is a judgment, so report it.
+
+```{r uncertain}
+half_range <- function(xm) abs(diff(atanh(partial_r(.49, xm, .70, .8, c(.75, .85), .8)))) / 2
+round(c(direct = half_range(.50), mediated = half_range(.70)), 3)
+```
+
+Do this before you look at the studies. A reliability chosen afterwards can make many numbers fit.
+
+## Step 2. One partial correlation per study
+
+Each made-up study prints its sample size and the three correlations.
+
+```{r studies}
+studies <- data.frame(
+  source_id = sprintf("study%02d", 1:20),
+  year = rep(2006:2015, each = 2),
+  n  = c(130, 220, 275, 290, 250, 205, 145, 285, 295, 245, 235, 260, 300, 180, 80, 280, 85, 310, 155, 160),
+  xy = c(.40, .37, .44, .36, .32, .40, .41, .42, .40, .35, .37, .21, .35, .38, .44, .33, .40, .40, .33, .56),
+  xm = c(.50, .55, .60, .59, .62, .52, .48, .61, .55, .49, .56, .49, .52, .58, .58, .58, .59, .57, .53, .64),
+  my = c(.54, .51, .64, .52, .56, .51, .54, .50, .57, .61, .52, .42, .55, .58, .46, .55, .55, .57, .54, .55))
+
+q <- 1   # number of covariates
+unique_z <- qtp_fisher_z(with(studies, partial_r(xy, xm, my)), n = studies$n - q)
+head(unique_z, 3)
+```
+
+Enter `n - q` as the sample size. A partial correlation from `n` people with `q` covariates varies like a plain correlation from `n - q` people, so its SE on the Fisher z scale is `1 / sqrt(n - q - 3)`. This holds for normal scores, straight-line effects of the covariates and the same spread at all their values. If the spread grows with a covariate the SE is too small (the right one was 1.4 times as large in one simulation). The estimates are not corrected for unreliability, because the commitment already allows for it.
+
+**A study that prints only a regression** can be used if its covariates are the same. Take the *t* value of the predictor and the residual degrees of freedom:
+
+```{r from-t}
+t_value <- 2.1
+df <- 117                                  # n - q - 2
+qtp_fisher_z(t_value / sqrt(t_value^2 + df), n = df + 2)
+```
+
+Do not enter the standardized beta itself. It is another quantity, and its SE cannot be found from the sample size.
+
+## Step 3. Score the versions
+
+We score the two versions, and also the mediated version as its theory states it, with a commitment of 0.
+
+```{r fit}
+version <- function(name, stated, delta, delta_se) {
+  data.frame(studies[c("source_id", "year")], unique_z[c("estimate", "se")],
+             relation = "workload_to_turnover_given_exhaustion",
+             theory_version = name, anchor_year = stated, anchor_type = "theory_derived",
+             delta = delta, delta_se = delta_se, metric = "fisher_z",
+             effect_type = "partial_r", delta_effect_type = "partial_r")
+}
+unique_rows <- rbind(version("direct", 1995, atanh(direct), half_range(.50)),
+                     version("mediated_as_0", 2005, 0, 0),
+                     version("mediated", 2005, atanh(mediated), half_range(.70)))
+fit <- qtp(unique_rows, commitment = "provided")
+pairs <- qtp_versions(fit)$pairs
+pairs[c("version_a", "version_b", "n", "difference", "se", "p_value")]
+```
+
+```{r fit-numbers, include = FALSE}
+num <- function(x, d = 3) sub("^(-?)0\\.", "\\1.", formatC(x, digits = d, format = "f"))
+pick <- function(a, b, col) {
+  i <- which(pairs$version_a == a & pairs$version_b == b)
+  if (length(i)) return(pairs[[col]][i])
+  i <- which(pairs$version_a == b & pairs$version_b == a)
+  if (col == "difference") -pairs[[col]][i] else pairs[[col]][i]
+}
+stopifnot(pick("direct", "mediated_as_0", "p_value") > .05,
+          pick("direct", "mediated", "p_value") < .05,
+          pick("mediated_as_0", "mediated", "p_value") < .05)
+```
+
+The warnings concern the scores of evidence against zero, which are not used here.
+
+Positive differences favor the second version of a pair. The studies were drawn from a made-up world in which the mediated version is right. Yet the commitment of 0 does not forecast them clearly better than the direct version (`r num(pick("direct", "mediated_as_0", "difference"))`, *p* = `r num(pick("direct", "mediated_as_0", "p_value"), 2)`). The same theory, stated for measured scores, forecasts them better than both (by `r num(pick("direct", "mediated", "difference"))` and `r num(pick("mediated_as_0", "mediated", "difference"))`).
+
+`qtp_check()` shows the same from another side:
+
+```{r check}
+check <- qtp_check(fit, B = 0)
+found <- subset(check$flags, check %in% c("effect_type", "commitment_off"))
+writeLines(strwrap(paste0(found$check, ": ", found$message), 95, exdent = 2))
+```
+
+## Also score the correlation that moved
+
+The two versions differ because they expect another correlation between workload and exhaustion: .50 or .70, which is .40 or .56 for measured scores. The studies print it, so it is a relation too. Its SE uses the full sample size, because nothing is controlled. Put both relations into one `qtp()` call. Then the SE of the comparison takes into account that they come from the same studies.
+
+```{r moved}
+plain_z <- qtp_fisher_z(studies$xm, n = studies$n)
+moved <- function(name, stated, r) {
+  transform(version(name, stated, atanh(r * .80), abs(diff(atanh(r * sqrt(.80 * c(.75, .85))))) / 2),
+            relation = "workload_to_exhaustion", estimate = plain_z$estimate, se = plain_z$se,
+            effect_type = "observed", delta_effect_type = "observed")
+}
+both <- rbind(subset(unique_rows, theory_version != "mediated_as_0"),
+              moved("direct", 1995, .50), moved("mediated", 2005, .70))
+fit_both <- qtp(both, commitment = "provided")
+qtp_versions(fit_both)$pairs[c("version_a", "version_b", "n", "difference", "se", "p_value")]
+```
+
+The plain correlation can show such a revision with fewer studies than the unique effect. In the cases we calculated (a unique effect that changes from .20 to 0, 150 people per study, a correlation of .50 between covariate and outcome, log score) it needed 4 to 7 studies, and the unique effect 8 to 30 ([`studies/unique-effects`](https://github.com/JUhalt/qtpR/blob/main/studies/unique-effects/README.md), part 5). This is no general rule: with a correlation of .80 the plain correlation needed 8 to 24, and the unique effect 8 to 41. And if the unique effect is what the theory claims, score it in any case.
+
+The two relations are not independent confirmations. The unique effect is computed from the other correlation.
+
+## What can go wrong
+
+| Situation | What happens | What to do |
+|---|---|---|
+| The commitment is 0 and the covariate is measured with error | A right theory looks wrong, and more so with more studies | State the number for measured scores (Step 1) |
+| The scales share errors (one questionnaire, one occasion) | The number of Step 1 can be too low or too high | Say so. If the size of the shared error is known, compute the number with it |
+| Studies control for other variables | They estimate other quantities. In our calculations ([`studies/unique-effects`](https://github.com/JUhalt/qtpR/blob/main/studies/unique-effects/README.md)) a second covariate moved a partial correlation of .20 to values from .12 to .36 | Give each set of covariates its own relation |
+| A study prints only a beta | Its SE depends on the other correlations, not only on `n`. The same partial correlation of .20 went with betas from .17 to .27 | Use the *t* value and its degrees of freedom (Step 2) |
+| The partial correlation comes from a **pooled** correlation matrix | `1 / sqrt(N - q - 3)` with the total `N` is far too small. The right SE was 1.3 to 2.0 times as large with 100 people per study and a between-study SD of .10, and more with larger studies | Compute one partial correlation per study, or use the SE of a multivariate meta-analysis |
+| The three correlations of a study come from different people | The SE is too small (the right one was 1.2 to 1.8 times as large) | Leave the study out |
+| The estimates are corrected for unreliability | The SE is too small (the right one was 1.1 to 2.3 times as large) | Keep the estimates as observed, and put the unreliability into the commitment |
+
+`qtp_check()` cannot see which covariates a study used. The name of the relation is the safeguard. The check `effect_type` gives a note when partial correlations, semipartial correlations and betas are labelled as such and scored together.
+
+With more than one covariate, put the correlations in a matrix in the order predictor, outcome, covariates:
+
+```{r several}
+partial_R <- function(R, reliability = rep(1, nrow(R))) {
+  R <- R * sqrt(outer(reliability, reliability))
+  diag(R) <- 1
+  P <- solve(R)
+  -P[1, 2] / sqrt(P[1, 1] * P[2, 2])
+}
+R <- matrix(c(1, .49, .70,  .49, 1, .70,  .70, .70, 1), 3)
+round(c(partial_R(R), partial_R(R, c(.8, .8, .8))), 3)   # the mediated version again
+```
+
+## If a correlation is missing
+
+Without the correlation between predictor and covariate, the unique effect is open. The bundled integrated-threat data are a case. Of their 89 samples, 70 hold the correlations of realistic and of symbolic threat with attitudes, but none holds the correlation between the two threats. Take the pooled values of Riek et al. (2006), .42 and .45:
+
+```{r threats}
+between <- c(.3, .5, .7, .8)
+round(rbind(between_threats = between, unique_realistic = partial_r(.42, between, .45)), 2)
+```
+
+The unique effect of realistic threat is .33 or .11, depending on a number that the data do not hold. Riek et al. also report a regression with four predictors, among them a beta of .24 for negative stereotypes. It is not scored here either: it is one review, its betas come from a pooled matrix, and they have no SE.
+
+## What a score does not show
+
+A unique effect of 0 is what full mediation predicts. It does not prove mediation. Other causal orders and a common cause can give the same correlations.

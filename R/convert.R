@@ -7,6 +7,18 @@
 #' Convert a review's pooled correlation the same way, and its confidence
 #' limits with [qtp_se_from_ci()] (`transform = "fisher_z"`).
 #'
+#' A **partial correlation** from `n` people with `q` covariates varies like a
+#' plain correlation from `n - q` people (for normal scores, straight-line
+#' effects of the covariates and the same spread at all their values), so
+#' `qtp_fisher_z(partial_r, n - q)` gives its
+#' SE, \eqn{1/\sqrt{n - q - 3}} (see van Aert, 2023, for meta-analyses of
+#' partial correlations on this scale). A regression that prints the t value
+#' of the predictor and the residual degrees of freedom gives the partial
+#' correlation \eqn{t/\sqrt{t^2 + df}}, with `n - q = df + 2`. This does not
+#' hold for a standardized beta, for a partial correlation computed from
+#' pooled correlations, or for correlations corrected for unreliability.
+#' `vignette("unique-effects", package = "qtpR")` shows the steps.
+#'
 #' This SE is the sampling error of **one** correlation from `n` independent
 #' pairs. It is not the SE of a review's pooled correlation: with the total
 #' sample size as `n` it would leave out the spread between studies and be
@@ -23,9 +35,18 @@
 #' @references Borenstein, M., Hedges, L. V., Higgins, J. P. T., &
 #'   Rothstein, H. R. (2009). *Introduction to meta-analysis*. Wiley.
 #'   \doi{10.1002/9780470743386}
+#'
+#'   van Aert, R. C. M. (2023). Meta-analyzing partial correlation
+#'   coefficients using Fisher's *z* transformation. *Research Synthesis
+#'   Methods, 14*(5), 768-773. \doi{10.1002/jrsm.1654}
 #' @family conversion
 #' @examples
 #' qtp_fisher_z(c(.30, .45), n = c(103, 60))
+#'
+#' # A partial correlation from 120 people with 2 covariates
+#' qtp_fisher_z(.20, n = 120 - 2)
+#' # The same from a regression: t and its residual degrees of freedom
+#' qtp_fisher_z(2.19 / sqrt(2.19^2 + 116), n = 116 + 2)
 #' @export
 qtp_fisher_z <- function(r, n = NULL) {
   if (is.logical(r) && all(is.na(r))) r <- as.numeric(r)
@@ -77,7 +98,7 @@ qtp_fisher_z <- function(r, n = NULL) {
 #' |---|---|---|
 #' | The SE a paper prints | It belongs to this estimate, on this scale. For a pooled estimate, you know whether it includes the spread between studies (random effects) or not (fixed effect) | A fixed-effect SE of a varied literature is too small. Some reviews print the SD of the correlations, which is not an SE |
 #' | A confidence interval (this function) | The level, the quantile (normal, or t with `df`) and the scale on which the interval is symmetric are the ones you state | See the sizes below |
-#' | The sample size ([qtp_fisher_z()]) | One sample of `n` independent pairs; an observed correlation, neither corrected for unreliability nor partial | It holds sampling error only, so it is too small for a pooled estimate or for clustered data |
+#' | The sample size ([qtp_fisher_z()]) | One sample of `n` independent pairs; a correlation that is not corrected for unreliability. For a partial correlation with `q` covariates, enter `n - q` | It holds sampling error only, so it is too small for a pooled estimate, for clustered data and for a corrected correlation |
 #'
 #' How large the error is when an interval is read wrongly:
 #' * a 90% interval read as 95%: the SE is 16% too small; a 99% interval,

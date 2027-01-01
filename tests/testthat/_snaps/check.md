@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
+      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (74 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
+      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (74 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -152,13 +152,14 @@
                test.
       
       3. Independence and dependence: NOTE
-        [NOTE] F test of sources after relations, in the 10 of 35 relations with 5 or
-               more estimates and rows of several sources: F(50, 243) = 3.88, p <
-               1e-6. Relation-adjusted ICC of z within one source = 0.33, design
-               effect 5.54: the 341 scored rows carry the information of about 62
+        [NOTE] Sign-flip test of whether estimates of one source are alike in
+               different relations: p 0.002 (16 relations with rows of several
+               sources). It is not reliable when small studies give larger estimates.
+               Relation-adjusted ICC of z within one source = 0.33, design effect
+               5.54: the 341 scored rows carry the information of about 62
                independent rows. Mean z, coverage and the PIT tests on all rows treat
                the rows as independent; see the one-row-per-source results below.
-               [cluster_p = 8.19e-13; untested cut-off: p >= 0.025; design effect <=
+               [cluster_p = 0.00195; untested cut-off: p >= 0.05; design effect <=
                1.25]
                Try: Rows from the same source look correlated: read mean z, coverage
                     and the PIT tests on all rows as optimistic. Use the
@@ -326,19 +327,17 @@
         [PASS] tails (reference)
       
       5. Exchangeability and comparability: WARN
-        [WARN] SN_to_PBC: estimates drift +0.174 per decade (random-effects weighted,
-               p = 0.001, k = 11); both forecasters assume a stable target.
-               [trend_per_decade = 0.174; threshold: p >= 0.05 (warning below
+        [WARN] SN_to_Int: estimates drift +0.056 per decade (19 pairs of an early and
+               a late source, p = 0.004); both forecasters assume a stable target.
+               [pair_trend_per_decade = 0.056; threshold: p >= 0.05 (warning below
                0.05/10)]
-        [NOTE] Att_to_Int: estimates drift -0.036 per decade (random-effects
-               weighted, p = 0.047, k = 49 from 40 sources); both forecasters assume
-               a stable target. [trend_per_decade = -0.0364; threshold: p >= 0.05 (at
-               most a note, because some sources give several estimates)]
-               Try: Estimates drift over time: changes in measures, designs or
-                    populations may be confounded with theory change. If a source
-                    gives several estimates, repeat the test with one estimate per
-                    source. Check moderators, and compare the scores across years
-                    (qtp_aggregate(fit, "year")) or refit within periods.
+               Try: The estimates change over time. This does not say why: measures,
+                    designs or samples may have changed too. Report the change per
+                    decade and its p-value (pair_trend_per_decade and pair_trend_p in
+                    x$trend). Then compare early and late studies of the same kind,
+                    and look at the scores per year (qtp_aggregate(fit, "year")).
+                    Meta-analyses that share primary studies can cause this finding
+                    without any drift.
         [NOTE] Att_to_Int: the commitment (0.870, from Kim1993b) lies 3.9 predictive
                SDs above the random-effects mean of the 48 later estimates (0.509;
                4.0 tau units). An empirical founder this far out is not exchangeable

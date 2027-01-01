@@ -16,7 +16,7 @@ test_that("qtp_check() gives the same verdicts in every unit", {
   for (unit in c("1e-9", "1e9")) {
     u <- as.numeric(unit)
     chk <- quiet_check(scaled(u), commitment = "earliest")
-    expect_equal(chk$trend[c("trend_p", "pet_p")], one$trend[c("trend_p", "pet_p")], info = unit)
+    expect_equal(chk$trend[c("pair_trend_p", "trend_p", "pet_p")], one$trend[c("pair_trend_p", "trend_p", "pet_p")], info = unit)
     expect_equal(chk$trend$pet_slope, one$trend$pet_slope, info = unit)
     expect_identical(chk$flags$severity, one$flags$severity, info = unit)
     # Before, every very small SE counted as one from a rounded interval
@@ -100,14 +100,14 @@ test_that("the advice of icc_z does not claim a correlation that the test does n
   set.seed(5)
   hits <- 0L
   for (i in 1:40) {
-    d <- expand.grid(source_id = paste0("s", 1:6), relation = letters[1:4], stringsAsFactors = FALSE)
-    d <- transform(d, year = 2005, estimate = stats::rnorm(24, .3, .1), se = .05, delta = .3, delta_se = .02,
+    d <- expand.grid(source_id = paste0("s", 1:6), relation = letters[1:6], stringsAsFactors = FALSE)
+    d <- transform(d, year = 2005, estimate = stats::rnorm(36, .3, .1), se = .05, delta = .3, delta_se = .02,
                    anchor_type = "theory_derived")
     chk <- quiet_check(d, checks = "dependence")
     f <- flags_of(chk, "icc_z")
     if (f$severity == "note" && !f$untested_cutoff) {
       hits <- hits + 1L
-      expect_match(check_advice_for("icc_z", chk), "^The F test does not show")
+      expect_match(check_advice_for("icc_z", chk), "^The sign-flip test does not show")
     }
     if (f$untested_cutoff) expect_match(check_advice_for("icc_z", chk), "^Rows from the same source look correlated")
   }
