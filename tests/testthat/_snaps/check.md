@@ -237,9 +237,9 @@
                0.05, or fewer than 5 rows]
                Try: Too many estimates fall in the tails of a forecaster's predictive
                     distribution. When the commitments' misses fall in one tail, the
-                    commitments are biased in that direction (see founder_deviation
-                    and trend); when both forecasters miss, or many rows have |z| >
-                    3, suspect the shared model (tau, SEs, normality) or outliers.
+                    commitments are biased in that direction (see commitment_off and
+                    trend); when both forecasters miss, or many rows have |z| > 3,
+                    suspect the shared model (tau, SEs, normality) or outliers.
                     Skewed or heavy-tailed effects, gross errors, SEs that are too
                     small and selective publication can cause this although the
                     commitment is right.
@@ -311,10 +311,10 @@
                0.025 (shared forecast error included); at most a note, because tau
                was estimated]
                Try: Commitment intervals are too narrow: the commitment is off-center
-                    or overconfident. Compare with founder_deviation; if
-                    overconfidence is the issue, state a larger commitment SD. Skewed
-                    effects, wrong SEs and selective publication can cause this
-                    although the commitment is right.
+                    or overconfident. See commitment_off; if overconfidence is the
+                    issue, state a larger commitment SD. Skewed effects, wrong SEs
+                    and selective publication can cause this although the commitment
+                    is right.
         [NOTE] Int_to_Beh: reference intervals too narrow (n 45; 50% coverage 0.42,
                95% coverage 0.84; p 0.010, Holm-adjusted over 10 tested relations
                0.101). [cov95 = 0.844; threshold: joint 50%- and 95%-interval p >=
@@ -389,8 +389,8 @@
                     assumptions: check them, or score them separately.
         [PASS] pet
         [N/A]  No commitment could be tested against the mean of its later estimates.
-               The test needs later estimates from 3 or more sources, and a
-               commitment that is not itself an estimate from the data.
+               The test needs later estimates from 3 or more sources whose means
+               differ, and a commitment that is not itself an estimate from the data.
       
       6. Influence: NOTE
         [NOTE] skill_log: dropping one row moves the mean (-0.4229, SE 0.0468) by at

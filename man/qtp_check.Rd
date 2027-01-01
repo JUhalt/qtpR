@@ -433,12 +433,21 @@ commitment equals the mean: the next one does.
 its later estimates. The estimates are averaged within each source (for
 reviews, each paper), and the \eqn{k} source means, each counted once, get a
 one-sample t test: \eqn{t = (\bar y - \delta)/\sqrt{s^2/k + u^2}} with
-\eqn{k - 1} df and \eqn{u} = \code{delta_se}. It needs 3 or more sources. The
-table \code{founder} has the number of \code{sources}, their mean (\code{source_mean})
-with its interval (\code{source_lo} and \code{source_hi}, at \code{level}) and the
-p-value (\code{p_off}). The finding is a note if a p-value is below .05 after
-Holm's correction for the number of commitments. See "Is a commitment
-off?" below.
+\eqn{k - 1} df and \eqn{u} = \code{commitment_sd}. In a \code{\link[=qtp]{qtp()}} fit this is
+the stated \code{delta_se}. A blank one of a theory-derived commitment counts
+as 0, so the value is tested as exact. For a review it is the SD that
+\code{\link[=qtp_reviews]{qtp_reviews()}} scores with. Only samples published after the review's
+cutoff year enter, whatever \code{holdout} is. The test needs 3 or more
+sources whose means are not all equal. The table \code{founder} has the number
+of \code{sources}, their mean (\code{source_mean}) with its interval (\code{source_lo}
+and \code{source_hi}, at \code{level}), \code{commitment_sd}, the p-value (\code{p_off}) and
+the p-value after Holm's correction for the number of commitments
+(\code{p_holm}). One value with the same SD and the same later estimates counts
+once, also if it is listed under several anchors. The finding is a note
+if a corrected p-value is below .05. The interval is that of the mean. It
+includes neither \code{commitment_sd} nor the correction, so a commitment can
+lie outside it and still not be rejected. See "Is a commitment off?"
+below.
 \item \code{trend}: random-effects weighted regression of the estimates on
 publication decade, with residual scaling
 \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
@@ -537,24 +546,39 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
 
 \section{Is a commitment off?}{
 
-For this question \code{commitment_off} is the test to use. The scores and the
-other checks are made for other questions and find less
-(\code{studies/sim14-simple-methods}).
+For this question \code{commitment_off} is the test to use. The scores are made
+for another question and find less than a test of the mean error
+(\code{studies/sim14-simple-methods}, which tested a meta-analysis of the errors
+and not this t test). \code{pit_commitment} can find more when a relation has 5
+or 10 estimates, but it rejected right commitments too often there.
 \itemize{
 \item \strong{Its level.} For independent sources and normal effects the two-sided t
 test rejects a right commitment in at most .05 of cases, whatever the SEs
 and tau are and however many estimates a source gives (Bakirov & Szekely
 2005; Ibragimov & Muller 2010). In \code{studies/sim18-direct-test} it was at
-most .054, which is .05 within simulation error. The usual test of a
-random-effects meta-analysis rejected a right commitment in up to .24 of
-programs when one source was much more precise than the others.
-\item \strong{Strong skew breaks it.} With skewness 2 and precise studies it
-rejected a right commitment in up to .11 of programs with 3 to 5 sources
-and in .06 with 40. Selective publication moves the mean itself, and no
-test of this kind can see that.
-\item \strong{The price.} Precise sources count no more than others. When SEs differ
-widely and there are 10 or more sources, a meta-analysis with a robust
-variance can find more (.75 against .50 in one setting of that study).
+most .054, which is .05 within simulation error. The Knapp-Hartung test of
+a random-effects meta-analysis rejected a right commitment in up to .24 of
+programs there (3 sources, one of them much more precise).
+\item \strong{A commitment with its own uncertainty.} With a stated SD the level was
+at most .047 in that study (the proof covers equal variances only). With 3
+to 5 sources and an SD as large as the SEs the test is very cautious: it
+rejected right commitments in at most .01 of programs and can miss large
+errors.
+\item \strong{Reviews.} The stated SE of a fixed-effect review leaves out the
+differences between studies. With that SE a right review was rejected in up
+to .51 of programs, with \code{commitment_sd} in at most .052
+(\code{studies/direct-test-reviews}). If \code{\link[=qtp_reviews]{qtp_reviews()}} could only take the SE
+as stated (\code{tau_star_source} says so), the test trusts it too.
+\item \strong{Strong skew breaks it.} With skewness 2 it rejected a right commitment
+in up to .113 of programs (5 sources, SE .03, tau .25), in up to .097 with
+10 sources, .080 with 20 and .063 with 40. With SE .10 it was up to .085.
+Selective publication moves the mean itself, and no test of this kind can
+see that.
+\item \strong{The price.} Precise sources count no more than others. With 10 sources
+whose SEs are spread from .03 to .30, a meta-analysis with a robust
+variance found more (.75 against .50). With one very precise source among
+imprecise ones it found less (.39 against .47). Choose one test before you
+look: the level of using both was not studied.
 \item \strong{Not rejected is not confirmed.} With 3 sources a miss of .10 was found
 in at most .15 of programs. Read the interval.
 \item \strong{A note, not a warning.} A commitment that is off is a result. With many
@@ -640,7 +664,7 @@ tau it can do so far more often. The all-row tests reject too often when
 rows are dependent. With \code{B = 0} the all-row test treats each forecast as
 exact, so for commitments with an uncertainty (\code{commitment_sd} > 0) it
 rejects far too often. The commitment's location is tested by
-\code{founder_deviation}.
+\code{commitment_off}.
 }
 
 \section{The dependence and calibration rules and their evidence}{

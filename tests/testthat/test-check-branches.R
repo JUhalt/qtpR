@@ -1609,7 +1609,7 @@ test_that("commitment_off is the t test of one mean per source", {
   f <- branch_flags(chk, "commitment_off")
   expect_identical(f$word, "note")
   expect_equal(f$value, t$p.value, tolerance = 1e-12)
-  expect_match(f$message, sprintf("rejects 1 of 1 commitment(s) (t test of one mean per source): x: commitment 0.300, mean %.3f [%.3f, %.3f] from 6 sources, p = %.3f.",
+  expect_match(f$message, sprintf("rejects 1 of 1 commitment(s) (t test of one mean per source): x: commitment 0.300 (from external), mean %.3f [%.3f, %.3f] from 6 sources, p = %.3f.",
                                   mean(m), t$conf.int[1L], t$conf.int[2L], t$p.value), fixed = TRUE)
   # level sets the interval, not the cut-off
   wide <- qtp_check(branch_fit(d), checks = "comparability", B = 0, level = .99)
@@ -1672,6 +1672,48 @@ test_that("commitment_off averages the samples of a paper in a review fit", {
   m <- c(.12, .22, .18, .05)
   expect_identical(chk$founder$sources, 4L)
   expect_equal(chk$founder$source_mean, mean(m), tolerance = 1e-12)
-  expect_equal(chk$founder$p_off, 2 * stats::pt(-abs(mean(m) - .3) / sqrt(.03^2 + stats::var(m) / 4), 3), tolerance = 1e-12)
+  # The SD of the review is the one it was scored with, not its stated SE
+  u <- unique(fit$rows$commitment_sd[fit$rows$included])
+  expect_gt(u, .03)
+  expect_equal(chk$founder$commitment_sd, u, tolerance = 1e-12)
+  expect_equal(chk$founder$p_off, 2 * stats::pt(-abs(mean(m) - .3) / sqrt(u^2 + stats::var(m) / 4), 3), tolerance = 1e-12)
   expect_match(branch_flags(chk, "commitment_off")$message, "one mean per paper", fixed = TRUE)
+})
+
+test_that("commitment_off tests a review with later samples only, whatever the holdout", {
+  s <- branch_samples(c(.30, .32, .28, .10, .14, .22, .18, .05))
+  tested <- function(holdout, rv = branch_reviews("R1"), d = s)
+    qtp_check(branch_review_fit(d, rv, membership = FALSE, holdout = holdout), checks = "comparability", B = 0)
+  new <- c("sources", "source_mean", "source_lo", "source_hi", "p_off", "p_holm")
+  later <- tested("after_cutoff")
+  expect_identical(later$founder$sources, 5L)
+  all <- tested("none")
+  expect_identical(all$founder$k_later, 8L)
+  expect_equal(all$founder[new], later$founder[new], tolerance = 1e-12)
+  expect_equal(tested("outside")$founder[new], later$founder[new], tolerance = 1e-12)
+  # No sample is later than this review
+  old <- tested("none", transform(branch_reviews("R1"), year = 2009, cutoff_year = 2009))
+  expect_identical(old$founder$sources, 0L)
+  expect_true(all(is.na(old$founder[setdiff(new, "sources")])))
+  expect_identical(branch_flags(old, "commitment_off")$word, "skipped")
+})
+
+test_that("commitment_off counts one value tested against the same estimates once", {
+  d <- branch_data(c(.20, .14, .10, .24, .31, .18, .05, .16))
+  one <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  twice <- rbind(d, transform(d, anchor_id = "external2"), transform(d, delta_se = NA))
+  many <- qtp_check(branch_fit(twice), checks = "comparability", B = 0)
+  expect_identical(nrow(many$founder), 3L)
+  expect_equal(many$founder$p_holm, rep(one$founder$p_off, 3L), tolerance = 1e-12)
+  expect_false(".test" %in% names(many$founder))
+  f <- branch_flags(many, "commitment_off")
+  expect_equal(f$value, one$founder$p_off, tolerance = 1e-12)
+  expect_match(f$message, "of 1 commitment(s) (t test of one mean per source)", fixed = TRUE)
+  # Another stated SD or another year is another commitment, and is named
+  versions <- rbind(d, transform(d[5:8, ], anchor_year = 2004, delta_se = .02))
+  chk <- qtp_check(branch_fit(versions), checks = "comparability", B = 0)
+  expect_identical(chk$founder$sources, c(8L, 5L))
+  expect_equal(chk$founder$p_holm, stats::p.adjust(chk$founder$p_off, "holm"), tolerance = 1e-12)
+  expect_match(branch_flags(chk, "commitment_off")$message, "x: commitment 0.300 (delta_se 0.000, anchor_year 2000, from external), mean",
+               fixed = TRUE)
 })
