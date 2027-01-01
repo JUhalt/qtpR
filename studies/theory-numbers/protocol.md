@@ -71,6 +71,15 @@ So we expect "off" for 2.25. For beta we expect .24 to do better in games and .3
 
 Not known: the order in time, the averages with one row per article, and all scores. The script was tested with random numbers in place of every estimate and SE (`run.R ... random`). Before that, only design columns were read, and for the estimates only whether a cell is filled and how the number is written.
 
+## Amendments after the first run
+
+The first run (script of commit 7d469fb) gave an average beta of 769. The reason: two articles estimated only the other parameter of the theory, and the file marks the missing beta with the number 9999. The run does not count for beta. Two corrections were fixed by a commit before the second run:
+
+1. **Rows with 9999 are left out.** The code of the source does the same in every analysis, and its count of 148 estimates of beta is the 153 rows without these 5. The counts change to 12 articles for .315 in games, 9 for .24 in games, and 16 for both numbers in individual decisions.
+2. **Check C takes the imputed SEs from `data/dataset.xlsx`** of the same archive. The raw file still holds the values that the source replaced. This changes only the scores of check C.
+
+No other rule changed. What the first run had already shown: all results for loss aversion, which the corrections do not touch, and check A for individual decisions, which has no row with 9999. There .24 got "holds" and .315 "not decided", with a mean of .23 from 12 articles.
+
 ## References
 
 Brown, A. L., Imai, T., Vieider, F. M., & Camerer, C. F. (2024). Meta-analysis of empirical estimates of loss aversion. *Journal of Economic Literature, 62*(2), 485–516. https://doi.org/10.1257/jel.20221698

@@ -1,10 +1,10 @@
 # Two theories that state a number, against the studies that came later.
 # The rules are in protocol.md, which was fixed before any estimate was read.
 #
-#   Rscript studies/theory-numbers/run.R <folder with the two files> [random]
+#   Rscript studies/theory-numbers/run.R <folder with the three files> [random]
 #
-# The folder must hold "raw_dataset.csv" and "Data loss aversion.csv" (protocol.md
-# says where they come from). With `random`, every estimate and SE is replaced
+# The folder must hold "raw_dataset.csv", "dataset.xlsx" and "Data loss
+# aversion.csv" (protocol.md says where they come from). With `random`, every estimate and SE is replaced
 # by a random number as soon as it is read: this tests the script without
 # showing a result.
 
@@ -24,6 +24,14 @@ beta <- beta[nzchar(trimws(beta$paper_id)), ]
 number <- function(x) as.numeric(sub(",", ".", x, fixed = TRUE))
 beta$beta <- number(beta$beta)
 beta$beta_se <- number(beta$beta_se)
+# Amendment 2: the SEs that the source imputed are in its second file
+full <- suppressMessages(as.data.frame(readxl::read_excel(file.path(args[1], "dataset.xlsx"))))
+full <- full[match(beta$index, full$index), ]
+stopifnot(all.equal(as.numeric(full$beta), beta$beta))
+imputed <- beta$SE_Type == "Imputed"
+beta$beta_se[imputed] <- as.numeric(full$beta_se)[imputed]
+# Amendment 1: 9999 means "not estimated"
+beta <- beta[beta$beta != 9999, ]
 if (random) {
   set.seed(1)
   loss$la <- exp(rnorm(nrow(loss), .6, .4))
