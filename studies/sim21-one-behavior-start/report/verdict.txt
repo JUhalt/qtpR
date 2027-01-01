@@ -1,0 +1,68 @@
+VERDICT: KEEP the earliest start
+
+A start holds in a cell if (added miss rate + 2 SE) is at most .025, on all rows that can miss and on those that can miss with both starts.
+Added miss rate: miss rate of the cell minus that of its twin. The twin has no difference between behaviors and the same mean tau2 in every relation.
+Earliest start: holds in 30 of 30 deciding cells; largest upper end .0129.
+Broader start:  holds in 30 of 30 deciding cells; largest upper end .0011.
+
+Deciding cells. Per start: miss rate; added (SE) upper end on all rows that can miss; the same on the rows of both starts.
+world                                   share  total | EARLIEST                                            | BROADER
+broad reviews pool 3                      .10  .0057 | .0623;  .0015 (.0006)  .0027;  .0017 (.0006)  .0029 holds | .0618; -.0014 (.0007) -.0001; -.0014 (.0007)      0 holds
+broad reviews pool 3                      .39  .0057 | .0619;  .0015 (.0006)  .0027;  .0019 (.0006)  .0032 holds | .0550; -.0082 (.0006) -.0069; -.0082 (.0006) -.0069 holds
+broad reviews pool 3                      .73  .0128 | .0695;  .0041 (.0006)  .0052;  .0048 (.0006)  .0061 holds | .0516; -.0174 (.0006) -.0162; -.0172 (.0006) -.0159 holds
+broad reviews pool very many              .10  .0057 | .0619;  .0008 (.0006)  .0020;  .0008 (.0006)  .0021 holds | .0610; -.0024 (.0007) -.0011; -.0023 (.0007) -.0010 holds
+broad reviews pool very many              .39  .0057 | .0629;  .0032 (.0006)  .0043;  .0037 (.0006)  .0050 holds | .0494; -.0136 (.0006) -.0124; -.0136 (.0006) -.0124 holds
+broad reviews pool very many              .73  .0128 | .0722;  .0080 (.0006)  .0092;  .0102 (.0006)  .0115 holds | .0398; -.0289 (.0006) -.0278; -.0287 (.0006) -.0275 holds
+behaviors: long tails                     .10  .0057 | .0617;  .0011 (.0005)  .0021;  .0012 (.0006)  .0024 holds | .0616; -.0026 (.0006) -.0013; -.0027 (.0007) -.0014 holds
+behaviors: long tails                     .39  .0057 | .0621;  .0019 (.0005)  .0030;  .0024 (.0006)  .0036 holds | .0562; -.0069 (.0006) -.0057; -.0069 (.0006) -.0057 holds
+behaviors: long tails                     .73  .0128 | .0710;  .0061 (.0006)  .0072;  .0077 (.0006)  .0089 holds | .0552; -.0141 (.0006) -.0129; -.0138 (.0006) -.0125 holds
+behaviors: one in ten odd                 .10  .0057 | .0618;  .0009 (.0005)  .0020;  .0012 (.0006)  .0023 holds | .0618; -.0020 (.0006) -.0008; -.0021 (.0006) -.0008 holds
+behaviors: one in ten odd                 .39  .0057 | .0630;  .0026 (.0005)  .0037;  .0032 (.0006)  .0044 holds | .0558; -.0068 (.0006) -.0057; -.0069 (.0006) -.0057 holds
+behaviors: one in ten odd                 .73  .0128 | .0754;  .0094 (.0006)  .0105;  .0116 (.0006)  .0129 holds | .0597; -.0091 (.0006) -.0079; -.0085 (.0006) -.0073 holds
+broad reviews share behaviors             .10  .0057 | .0619;  .0006 (.0006)  .0017;  .0008 (.0006)  .0020 holds | .0607; -.0029 (.0007) -.0015; -.0030 (.0007) -.0016 holds
+broad reviews share behaviors             .39  .0057 | .0627;  .0020 (.0006)  .0031;  .0025 (.0006)  .0037 holds | .0512; -.0107 (.0006) -.0095; -.0106 (.0006) -.0094 holds
+broad reviews share behaviors             .73  .0128 | .0702;  .0051 (.0006)  .0063;  .0067 (.0006)  .0080 holds | .0445; -.0247 (.0006) -.0236; -.0244 (.0006) -.0232 holds
+fields pool 3 acts                        .10  .0057 | .0610; -.0005 (.0006)  .0006; -.0004 (.0006)  .0008 holds | .0609; -.0031 (.0007) -.0017; -.0031 (.0007) -.0018 holds
+fields pool 3 acts                        .39  .0057 | .0613;  .0018 (.0006)  .0030;  .0023 (.0006)  .0035 holds | .0526; -.0102 (.0006) -.0090; -.0103 (.0006) -.0090 holds
+fields pool 3 acts                        .73  .0128 | .0671;  .0026 (.0006)  .0038;  .0038 (.0006)  .0051 holds | .0450; -.0240 (.0006) -.0228; -.0239 (.0006) -.0227 holds
+domains: half of the differences          .10  .0057 | .0609;  .0009 (.0006)  .0021;  .0008 (.0006)  .0020 holds | .0619; -.0010 (.0007)  .0003; -.0011 (.0007)  .0002 holds
+domains: half of the differences          .39  .0057 | .0624;  .0031 (.0006)  .0042;  .0033 (.0006)  .0045 holds | .0556; -.0070 (.0006) -.0057; -.0071 (.0007) -.0058 holds
+domains: half of the differences          .73  .0128 | .0709;  .0074 (.0006)  .0085;  .0075 (.0006)  .0088 holds | .0495; -.0178 (.0006) -.0166; -.0183 (.0006) -.0170 holds
+domains: all of the differences           .10  .0057 | .0612;  .0006 (.0006)  .0017;  .0003 (.0006)  .0015 holds | .0631; -.0002 (.0007)  .0011; -.0003 (.0007)  .0011 holds
+domains: all of the differences           .39  .0057 | .0620;  .0027 (.0005)  .0038;  .0026 (.0006)  .0037 holds | .0583; -.0025 (.0006) -.0013; -.0028 (.0007) -.0015 holds
+domains: all of the differences           .73  .0128 | .0723;  .0104 (.0005)  .0115;  .0093 (.0006)  .0105 holds | .0586; -.0054 (.0006) -.0041; -.0067 (.0006) -.0054 holds
+primary studies shared as in the lists    .10  .0057 | .0604;  .0008 (.0005)  .0019;  .0007 (.0006)  .0019 holds | .0600; -.0023 (.0007) -.0010; -.0024 (.0007) -.0010 holds
+primary studies shared as in the lists    .39  .0057 | .0598;  .0010 (.0005)  .0020;  .0015 (.0006)  .0027 holds | .0517; -.0095 (.0006) -.0083; -.0096 (.0006) -.0084 holds
+primary studies shared as in the lists    .73  .0128 | .0686;  .0041 (.0006)  .0052;  .0054 (.0006)  .0066 holds | .0463; -.0211 (.0006) -.0199; -.0211 (.0006) -.0199 holds
+spread of each relation                   .10  .0057 | .0614;  .0008 (.0005)  .0019;  .0008 (.0006)  .0019 holds | .0601; -.0027 (.0006) -.0014; -.0027 (.0007) -.0013 holds
+spread of each relation                   .39  .0057 | .0629;  .0034 (.0005)  .0045;  .0040 (.0006)  .0052 holds | .0536; -.0075 (.0006) -.0063; -.0076 (.0006) -.0063 holds
+spread of each relation                   .73  .0128 | .0694;  .0044 (.0006)  .0056;  .0057 (.0007)  .0070 holds | .0474; -.0214 (.0006) -.0201; -.0211 (.0006) -.0198 holds
+
+Warnings by relation: simulated added miss rate minus 2 SE above .025 in a deciding cell. Shown is the cell where this value is largest.
+Calculated: the largest value by formula in the deciding cells with normal effects. It does not decide.
+SE_to_Int            Bednall2013         p  .80  calculated  .0974  simulated  .0910 (.0028) broad reviews pool very many             .73  WARNING
+MoralNorm_to_Beh     Bamberg2007         p 1.00  calculated  .0719  simulated  .0508 (.0025) domains: all of the differences          .73  WARNING
+DescNorm_to_Int      Sheeran1999         p  .40  calculated  .0667  simulated  .0385 (.0016) broad reviews pool very many             .73  WARNING
+PastBeh_to_SN        Albarracin2001      p    0  calculated  .0657  simulated  .0474 (.0029) domains: all of the differences          .73  WARNING
+PastBeh_to_Att       Albarracin2001      p    0  calculated  .0621  simulated      0 (0) broad reviews pool 3                     .10  above by formula only
+PastBeh_to_PBC       Albarracin2001      p    0  calculated  .0538  simulated  .0590 (.0038) domains: all of the differences          .73  WARNING
+MoralNorm_to_Int     Bamberg2007         p  .75  calculated  .0509  simulated  .0513 (.0027) domains: all of the differences          .73  WARNING
+PBC_to_Beh           Hausenblas1997      p  .81  calculated  .0373  simulated  .0279 (.0014) domains: all of the differences          .73  WARNING
+Att_to_MoralNorm     Bamberg2007         p  .50  calculated  .0262  simulated  .0232 (.0033) domains: all of the differences          .73  above by formula only
+PastBeh_to_Beh       SheeranAbraham1999  p  .60  calculated  .0222  simulated  .0219 (.0014) broad reviews pool very many             .73  
+SE_to_Beh            SheeranAbraham1999  p  .60  calculated  .0203  simulated  .0250 (.0010) domains: all of the differences          .73  
+SN_to_Beh            Hausenblas1997      p  .70  calculated  .0176  simulated  .0312 (.0023) behaviors: one in ten odd                .73  WARNING
+PastBeh_to_Int       Sheeran1999         p  .60  calculated  .0170  simulated  .0094 (.0018) domains: all of the differences          .73  
+Att_to_SN            Albarracin2001      p  .62  calculated  .0051  simulated  .0099 (.0011) behaviors: one in ten odd                .73  
+SN_to_PBC            Albarracin2001      p  .62  calculated  .0048  simulated  .0163 (.0013) behaviors: one in ten odd                .73  
+Att_to_PBC           Albarracin2001      p  .69  calculated  .0025  simulated  .0091 (.0011) behaviors: one in ten odd                .73  
+PBC_to_Int           Hausenblas1997      p  .82  calculated  .0024  simulated  .0026 (.0015) behaviors: one in ten odd                .10  
+DescNorm_to_Beh      SheeranAbraham1999  p  .33  calculated -.0003  simulated  .0010 (.0020) behaviors: long tails                    .39  
+
+If every relation counts once instead of every row: largest added miss rate .0224 (decides nothing).
+Where the rule fails: if all differences come from whole domains, the earliest start adds .0261 (SE .0005) with the larger total and .0397 (SE .0005) with a total of .03 (decides nothing).
+
+Finding on tau: without any difference between behaviors the earliest start misses .0588 to .0661 (the twins).
+  Relations with five or more estimates: .0626 with the SEs of the sheet, .0416 with equal SEs within each relation.
+Under the first version of the rule (level of .075; decides nothing): keep the earliest start; with the largest share added: broader start.
+Gates passed: 14 of 14. Sheets per cell: 10000. Minutes: 8.5, of these 0.9 before the simulation.
