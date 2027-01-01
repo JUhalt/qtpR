@@ -145,7 +145,7 @@ The chain rule of probability links this to Bayesian model comparison. The sum o
 
 - Explanatory scope, coherence or parsimony, or whether a theory is true.
 - Whether a predicted number was new when it was stated. Lakatos asks for this; the origin of a number can be recorded, but it is not scored.
-- Predictions that are not single numbers: a new qualitative fact, a sign, an ordering. Partial-effect and multivariate commitments are not handled yet either ([issue #10](https://github.com/JUhalt/qtpR/issues/10)).
+- Predictions that are not single numbers: a new qualitative fact, a sign, an ordering. A joint statement about several relations is scored relation by relation. A unique (partial) effect is a single number and can be scored as a relation of its own (`vignette("unique-effects", package = "qtpR")`).
 - Where a number came from. A good score for a benchmark taken from an earlier estimate says that the estimate generalized, not that a theory specified the magnitude (Step 1 of `vignette("procedure", package = "qtpR")`).
 - Whether a theory added anything to what was known. On the TPB sheet, the benchmarks forecast later estimates better on average than one constant, .25, used for all relations (mean CRPS .092 against .119), but neither forecasts them better than the running meta-analysis (next section).
 - A verdict. qtpR reports scores and diagnostics, not labels such as "progressive" ([Status and validation](#status-and-validation)).
@@ -703,7 +703,7 @@ x
 
 Both versions are scored on the same 24 observations: those published after 2002, when the later version was fixed, and included for every version that commits to their relation. The revision gains .052 (clustered SE .007). The output splits the gain: .036 comes from the two threats it no longer commits to, where the first version predicted worse than the meta-analysis, and .016 from better values for the two shared threats. `after = "each"` scores each version on its own included rows instead (descriptive, not paired), and a year, such as `after = 2005`, sets the cut-off when commitment dates are unknown. `as.data.frame(x, what = "relations")` gives the mean skill per version and relation.
 
-Commitments to zero-order effects cannot show a revision that changes only unique (partial) effects, such as the effect of one threat controlling for the others. Scoring such a revision needs both versions to commit to the unique effects as relations of their own ([issue #10](https://github.com/JUhalt/qtpR/issues/10)).
+A unique (partial) effect, such as the effect of one threat controlling for another, follows from the correlations among all the variables. If a revision changes it and no stated correlation, one correlation was left unstated. Commit to that correlation too, or to the unique effect as a relation of its own. `vignette("unique-effects", package = "qtpR")` shows how, and why a unique effect of 0 should not be entered as 0.
 
 ## Status and validation
 

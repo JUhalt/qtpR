@@ -27,6 +27,17 @@ Convert a review's pooled correlation the same way, and its confidence
 limits with \code{\link[=qtp_se_from_ci]{qtp_se_from_ci()}} (\code{transform = "fisher_z"}).
 }
 \details{
+A \strong{partial correlation} from \code{n} people with \code{q} covariates varies like a
+plain correlation from \code{n - q} people (for normal scores and straight-line
+effects of the covariates), so \code{qtp_fisher_z(partial_r, n - q)} gives its
+SE, \eqn{1/\sqrt{n - q - 3}} (see van Aert, 2023, for meta-analyses of
+partial correlations on this scale). A regression that prints the t value
+of the predictor and the residual degrees of freedom gives the partial
+correlation \eqn{t/\sqrt{t^2 + df}}, with \code{n - q = df + 2}. This does not
+hold for a standardized beta, for a partial correlation computed from
+pooled correlations, or for correlations corrected for unreliability.
+\code{vignette("unique-effects", package = "qtpR")} shows the steps.
+
 This SE is the sampling error of \strong{one} correlation from \code{n} independent
 pairs. It is not the SE of a review's pooled correlation: with the total
 sample size as \code{n} it would leave out the spread between studies and be
@@ -35,11 +46,20 @@ far too small. See "Where a standard error comes from" in
 }
 \examples{
 qtp_fisher_z(c(.30, .45), n = c(103, 60))
+
+# A partial correlation from 120 people with 2 covariates
+qtp_fisher_z(.20, n = 120 - 2)
+# The same from a regression: t and its residual degrees of freedom
+qtp_fisher_z(2.19 / sqrt(2.19^2 + 116), n = 116 + 2)
 }
 \references{
 Borenstein, M., Hedges, L. V., Higgins, J. P. T., &
 Rothstein, H. R. (2009). \emph{Introduction to meta-analysis}. Wiley.
 \doi{10.1002/9780470743386}
+
+van Aert, R. C. M. (2023). Meta-analyzing partial correlation
+coefficients using Fisher's \emph{z} transformation. \emph{Research Synthesis
+Methods, 14}(5), 768-773. \doi{10.1002/jrsm.1654}
 }
 \seealso{
 Other conversion:

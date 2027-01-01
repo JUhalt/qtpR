@@ -202,9 +202,10 @@ the right commitment less often, by 2 to 5 percentage points. For two close
 commitments it needs about 5\% more studies there, and fewer than the log
 score with heavy tails or strong skew.
 
-A revision that changes only a unique (partial) effect, such as the
-effect of one predictor controlling for the others, can be scored only
-if both versions commit to that unique effect as a relation of its own.
+A unique (partial) effect, such as the effect of one predictor controlling
+for another, is a relation of its own. Both versions must commit to it, as a
+partial correlation. \code{vignette("unique-effects", package = "qtpR")} shows
+how, and why a unique effect of 0 should not be entered as 0.
 }
 \examples{
 # Version A commits to two relations and predicts r2 badly; version B

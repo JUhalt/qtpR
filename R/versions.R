@@ -108,9 +108,10 @@
 #' commitments it needs about 5% more studies there, and fewer than the log
 #' score with heavy tails or strong skew.
 #'
-#' A revision that changes only a unique (partial) effect, such as the
-#' effect of one predictor controlling for the others, can be scored only
-#' if both versions commit to that unique effect as a relation of its own.
+#' A unique (partial) effect, such as the effect of one predictor controlling
+#' for another, is a relation of its own. Both versions must commit to it, as a
+#' partial correlation. `vignette("unique-effects", package = "qtpR")` shows
+#' how, and why a unique effect of 0 should not be entered as 0.
 #'
 #' @param fit A `qtp_fit` whose rows are stacked once per version.
 #' @param by Name of the column of `fit$rows` holding the version labels.
