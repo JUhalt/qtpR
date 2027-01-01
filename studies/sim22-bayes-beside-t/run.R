@@ -13,43 +13,43 @@ CUT <- c(3, 10)
 # u / s of the table of cut-offs; 0 is the exact number
 RATIO <- c(0, exp(seq(log(.01), log(30), length.out = 60)))
 
-# The functions of the package and of sim18 (SE patterns and shapes)
+# The functions of the package and of sim18 (SE patterns and shapes). sim18 gets
+# a place of its own, because it sets variables with the same names (OUT).
 set_up <- function(root) {
-  assign("SIM18_FUNCTIONS_ONLY", TRUE, envir = globalenv())
-  sys.source(file.path(root, "studies/sim18-direct-test/run.R"), envir = globalenv())
+  sim18 <- new.env(parent = globalenv())
+  assign("SIM18_FUNCTIONS_ONLY", TRUE, envir = sim18)
+  sys.source(file.path(root, "studies/sim18-direct-test/run.R"), envir = sim18)
+  for (f in c("se18", "shape18", "normal18")) assign(f, get(f, envir = sim18), envir = globalenv())
   sys.source(file.path(root, "R/bayes.R"), envir = globalenv())
 }
 
-# For one k and one ratio r = u / s: the distance |m - delta| / s at which the
-# Bayes factor crosses each level (3, 10, 1/3, 1/10), for every width. It falls
-# with the distance. It is computed at 30 distances and read off a monotone
-# curve through them. NA: not even a perfect hit reaches the level.
+# For one k and one ratio r = u / s: the log Bayes factor for every width at 30
+# distances z = |m - delta| / (s sqrt(r^2 + 1/k)). It is smooth in z and in r.
 levels22 <- c(CUT, 1 / CUT)
-cuts22 <- function(k, r) {
-  lb <- function(x) commitment_bf(x, 1, k, 0, r, WIDTH)$other
-  hi <- 3 * sqrt(r^2 + 1 / k) + .5
-  while (max(lb(hi)) > log(min(levels22))) hi <- 1.5 * hi
-  x <- hi * seq(0, 1, length.out = 30L)^1.5
-  y <- vapply(x, lb, numeric(length(WIDTH)))
-  out <- t(vapply(seq_along(WIDTH), function(w) {
-    f <- stats::splinefun(x, y[w, ], method = "monoH.FC")
-    c(y[w, 1L], vapply(log(levels22), function(l) if (y[w, 1L] < l) NA_real_ else
-      stats::uniroot(function(z) f(z) - l, c(0, hi), tol = 1e-8)$root, 0))
-  }, numeric(5L)))
-  data.frame(k = k, r = r, w = seq_along(WIDTH), top = out[, 1L], out[, -1L])
+table22 <- function(k, r) {
+  unit <- sqrt(r^2 + 1 / k)
+  lb <- function(z) commitment_bf(z * unit, 1, k, 0, r, WIDTH)$other
+  hi <- 4
+  while (max(lb(hi)) > log(min(levels22)) - .1) hi <- 1.4 * hi
+  z <- hi * seq(0, 1, length.out = 30L)^1.5
+  y <- vapply(z, lb, numeric(length(WIDTH)))
+  lapply(seq_along(WIDTH), function(w) stats::splinefun(z, y[w, ], method = "monoH.FC"))
 }
-# Is the log Bayes factor of each program at least (or at most) the level?
-side22 <- function(x, ratio, cuts, level) {
-  j <- match(level, levels22)
-  if (all(ratio == 0)) edge <- rep(cuts$x[1L, j], length(x)) else {
-    at <- log(pmax(ratio, RATIO[2L]))
-    y <- cuts$x[-1L, j]
-    top <- stats::approx(log(RATIO[-1L]), cuts$top[-1L], at, rule = 2)$y
-    # the square of the distance is nearly linear, also where it reaches 0
-    edge <- sqrt(pmax(stats::approx(log(RATIO[-1L]), ifelse(is.na(y), 0, y^2), at, rule = 2)$y, 0))
-    edge[top < log(level)] <- NA
+# The log Bayes factor of each program: read off the curves of the two
+# neighboring ratios, and a straight line in log(r) between them. Beyond the
+# last distance the curve goes on falling, so the side of every level is right.
+logbf22 <- function(x, ratio, k, curves) {
+  if (all(ratio == 0)) return(curves[[1L]](x * sqrt(k)))
+  r <- pmin(pmax(ratio, RATIO[2L]), RATIO[length(RATIO)])
+  z <- x / sqrt(r^2 + 1 / k)
+  i <- findInterval(log(r), log(RATIO[-1L]), rightmost.closed = TRUE) + 1L
+  out <- numeric(length(x))
+  for (j in unique(i)) {
+    in_j <- i == j
+    w <- (log(r[in_j]) - log(RATIO[j])) / (log(RATIO[j + 1L]) - log(RATIO[j]))
+    out[in_j] <- (1 - w) * curves[[j]](z[in_j]) + w * curves[[j + 1L]](z[in_j])
   }
-  list(above = !is.na(edge) & x <= edge, below = is.na(edge) | x >= edge)
+  out
 }
 
 cells22 <- function() {
@@ -83,11 +83,12 @@ draw22 <- function(c, n) {
 cell22 <- function(c, n, cuts) {
   d <- draw22(c, n)
   low <- 2 * stats::pt(-d$x / sqrt(d$u^2 + d$s^2 / c$k), c$k - 1) < .05
+  bf <- lapply(seq_along(WIDTH), function(w) logbf22(d$x / d$s, rep(d$u / d$s, length.out = n), c$k, cuts[[paste(c$k, w)]]))
   out <- NULL
   for (w in seq_along(WIDTH)) for (cut in CUT) {
-    table <- cuts[[paste(c$k, w)]]
-    yes <- side22(d$x / d$s, d$u / d$s, table, cut)$above
-    no <- side22(d$x / d$s, d$u / d$s, table, 1 / cut)$below
+    b <- bf[[w]]
+    yes <- b >= log(cut)
+    no <- b <= -log(cut)
     off <- low & no
     holds <- yes & !low
     mixed <- !off & !holds & (low | no | yes)
@@ -112,13 +113,11 @@ if (!exists("SIM22_FUNCTIONS_ONLY")) {
     set_up(root)
   }, file.path(ROOT, "studies/sim22-bayes-beside-t/run.R"), ROOT))
   grid <- expand.grid(r = RATIO, k = K)
-  edges <- do.call(rbind, parallel::clusterMap(cl, cuts22, grid$k, grid$r, .scheduling = "dynamic"))
-  cuts <- lapply(split(edges, paste(edges$k, edges$w)), function(x) {
-    x <- x[order(x$r), ]
-    list(x = unname(as.matrix(x[, -(1:4)])), top = x$top)
-  })
+  curves <- parallel::clusterMap(cl, table22, grid$k, grid$r, .scheduling = "dynamic")
+  cuts <- list()
+  for (k in K) for (w in seq_along(WIDTH)) cuts[[paste(k, w)]] <- lapply(curves[grid$k == k], function(f) f[[w]])
   say0 <- round(as.numeric(difftime(Sys.time(), started, units = "secs")))
-  cat("Cut-offs ready after", say0, "seconds\n")
+  cat("Table ready after", say0, "seconds\n")
   parallel::clusterExport(cl, "cuts")
   run <- parallel::parLapplyLB(cl, lapply(cells$id, function(i) cells[i, ]), function(c, n) cell22(c, n, cuts), n = N, chunk.size = 1L)
   all <- do.call(rbind, Map(function(i, r) data.frame(cells[rep(i, nrow(r)), ], r, row.names = NULL), cells$id, run))
@@ -141,8 +140,9 @@ if (!exists("SIM22_FUNCTIONS_ONLY")) {
   eq <- all[all$arm == "A" & all$se %in% "equal", ]
   exact <- t(vapply(seq_len(nrow(eq)), function(i) {
     r <- eq[i, ]
-    edge <- cuts[[paste(r$k, match(r$width, WIDTH))]]$x[1L, ] * sqrt(r$k)
-    names(edge) <- levels22
+    f <- cuts[[paste(r$k, match(r$width, WIDTH))]][[1L]]
+    edge <- vapply(log(levels22), function(l) if (f(0) < l) NA_real_ else
+      stats::uniroot(function(z) f(z) - l, c(0, 60), tol = 1e-8)$root, 0)
     P <- function(q) if (is.na(q)) 0 else diff(stats::pt(c(-q, q), r$k - 1, r$miss * sqrt(r$k)))
     t05 <- stats::qt(.975, r$k - 1)
     c(off = 1 - P(max(t05, edge[match(1 / r$cut, levels22)], na.rm = TRUE)),
@@ -153,26 +153,27 @@ if (!exists("SIM22_FUNCTIONS_ONLY")) {
   say("1. Equal SEs against the noncentral t, smallest p: off", format(g1[1L], digits = 3), ", holds", format(g1[2L], digits = 3),
       gate(all(g1 >= 1e-5)))
   say("2. 'off' at most as frequent as p < .05:", gate(all(all$off <= all$p_low)))
-  set.seed(if (N >= 20000L) 2299999L else 22999L)
-  differ <- vapply(c("A", "F"), function(a) {
+  # 300 different programs per arm: one from each of 300 cells
+  gate3 <- vapply(c("A", "F"), function(a) {
+    set.seed(if (N >= 20000L) 2299999L else 22999L)
     pick <- cells[cells$arm == a, ]
-    pick <- pick[sample(nrow(pick), 300L, replace = TRUE), ]
-    bad <- vapply(seq_len(300L), function(i) {
-      c <- pick[i, ]
-      d <- draw22(c, 50L)
-      j <- sample(50L, 1L)
-      x <- d$x[j] / d$s[j]
-      r <- d$u / d$s[j]
-      b <- commitment_bf(x, 1, c$k, 0, r, WIDTH[2L])$other
-      if (min(abs(b - log(levels22))) < .01) return(FALSE)
-      tab <- cuts[[paste(c$k, 2L)]]
-      any(vapply(CUT, function(cut) side22(x, r, tab, cut)$above != (b >= log(cut)) ||
-                   side22(x, r, tab, 1 / cut)$below != (b <= -log(cut)), NA))
-    }, NA)
-    sum(bad)
-  }, 0)
-  say("3. Readings from the table of cut-offs that differ from commitment_bf(), of 300: arm A", differ[["A"]], ", arm F", differ[["F"]],
-      gate(all(differ == 0)))
+    pick <- pick[sample(nrow(pick), 300L), ]
+    j <- sample(50L, 300L, replace = TRUE)
+    x <- r <- numeric(300L)
+    for (i in seq_len(300L)) {
+      d <- draw22(pick[i, ], 50L)
+      x[i] <- d$x[j[i]] / d$s[j[i]]
+      r[i] <- d$u / d$s[j[i]]
+    }
+    b <- unlist(parallel::clusterMap(cl, function(x, k, r) commitment_bf(x, 1, k, 0, r, WIDTH[2L])$other, x, pick$k, r))
+    b2 <- vapply(seq_len(300L), function(i) logbf22(x[i], r[i], pick$k[i], cuts[[paste(pick$k[i], 2L)]]), 0)
+    clear <- apply(abs(outer(b, log(levels22), "-")), 1L, min) >= .01
+    wrong <- rowSums(outer(b, log(levels22), ">=") != outer(b2, log(levels22), ">=")) > 0
+    c(wrong = sum(wrong & clear), error = max(abs(b - b2)[b > -3]))
+  }, numeric(2L))
+  say("3. Readings from the table that differ from commitment_bf(), of 300: arm A", gate3["wrong", "A"], ", arm F", gate3["wrong", "F"],
+      gate(all(gate3["wrong", ] == 0)))
+  say("   Largest error of a log Bayes factor above -3:", format(gate3["error", "A"], digits = 2), "and", format(gate3["error", "F"], digits = 2))
 
   say("\nRULE 1. Share of 'holds' for a number that is off by one spread (largest over the cells)")
   one <- main[abs(main$miss) == 1, ]
