@@ -239,7 +239,11 @@ to 9 earlier studies, the 95\% intervals of the reference then held .54
 of the results, against .89 where it was above 0. Use this setting to
 show results that no later evidence has touched, not to judge
 calibration. Quantiles of a \emph{t} distribution are no general repair
-(\code{studies/reference-forms}).
+(\code{studies/reference-forms}). With this setting read the CRPS skill and
+not the log skill. When only a few earlier studies exist, the log skill
+can make a wrong exact commitment look much worse than it is. A
+commitment with an SD of its own, such as a first estimate or a review,
+often looks better than it is (\code{studies/few-earlier-studies}).
 \item \strong{One tau shared by all relations} is not a safe way out. It did better
 when tau was unrelated to the number of rows, but still failed in many
 conditions with 2 or 3 rows. When small relations varied less or more
