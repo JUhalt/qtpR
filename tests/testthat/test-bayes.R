@@ -92,7 +92,7 @@ test_that("the reading needs both answers", {
 })
 
 test_that("bf_max says when a number could not have been supported", {
-  hit <- function(n, delta_se = 0) qtp_test(fit_of(theory(exact_sources(n, .30), delta_se = delta_se)))
+  hit <- function(n) qtp_test(fit_of(theory(exact_sources(n, .30))))
   # 9 sources are needed for a Bayes factor of 3
   expect_lt(hit(8)$bf_max, 3)
   expect_gt(hit(9)$bf_max, 3)

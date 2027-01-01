@@ -51,7 +51,7 @@ A number that is off by half a spread is called "holds" most often with about 13
 
 **Rule 5, other widths.** With the width .5 a right number got "holds" in .33 of programs with 20 sources instead of .62, and never with 15 or fewer. With the width 1 it was .75. But then a number that is off by one spread got "holds" in up to .061 (5 sources, skewed effects), which is above the limit of rule 1. So a width of 1 should not be used with few sources. The function prints the range of the Bayes factor over the three widths.
 
-*A note on the source.* Rouder et al. (2009) recommended the width 1. The width √2/2, which the protocol calls usual, is the later default of the R package BayesFactor (Morey & Rouder).
+*A note on the source.* Rouder et al. (2009) used the width 1. The width √2/2, which the protocol calls usual, is the later default of the R package BayesFactor (Morey & Rouder).
 
 ## The first run
 

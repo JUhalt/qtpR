@@ -75,8 +75,7 @@ later_sources <- function(fit, level = .95) {
 #' For a number without a stated SD this is the default Bayes factor of Rouder
 #' et al. (2009) for a one-sample t test. As in their article, values above 1
 #' favor the number (the R package BayesFactor prints the inverse). They
-#' recommended a `width` of 1. The default here is the later default of
-#' BayesFactor.
+#' used a `width` of 1. The default here is the later default of BayesFactor.
 #'
 #' `bf_zero` compares the number with a mean of exactly 0. Almost any number of
 #' the right sign beats zero. So a large value does not say that the number is
@@ -152,8 +151,8 @@ later_sources <- function(fit, level = .95) {
 #' @return A data frame of class `qtp_test` with one row per commitment:
 #'   * `relation`, `anchor`, `commitment`, and `commitment_sd`, its SD. For the
 #'     number of a theory this is the stated SD. For a review it is the SD that
-#'     [qtp_reviews()] scores with, which can be larger than the printed SE. For
-#'     a copied number that was not tested it includes tau.
+#'     [qtp_reviews()] scores with. It can differ from the printed SE, and it is
+#'     often larger. For a copied number that was not tested it includes tau.
 #'   * `sources`, the number of later sources; `mean`, their mean, with its
 #'     interval `lo` to `hi`; and `next_lo` to `next_hi`, in which the mean of
 #'     one further source of this kind is expected.

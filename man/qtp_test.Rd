@@ -36,8 +36,8 @@ A data frame of class \code{qtp_test} with one row per commitment:
 \itemize{
 \item \code{relation}, \code{anchor}, \code{commitment}, and \code{commitment_sd}, its SD. For the
 number of a theory this is the stated SD. For a review it is the SD that
-\code{\link[=qtp_reviews]{qtp_reviews()}} scores with, which can be larger than the printed SE. For
-a copied number that was not tested it includes tau.
+\code{\link[=qtp_reviews]{qtp_reviews()}} scores with. It can differ from the printed SE, and it is
+often larger. For a copied number that was not tested it includes tau.
 \item \code{sources}, the number of later sources; \code{mean}, their mean, with its
 interval \code{lo} to \code{hi}; and \code{next_lo} to \code{next_hi}, in which the mean of
 one further source of this kind is expected.
@@ -74,8 +74,7 @@ Cauchy distribution around the number: half of the other values lie within
 For a number without a stated SD this is the default Bayes factor of Rouder
 et al. (2009) for a one-sample t test. As in their article, values above 1
 favor the number (the R package BayesFactor prints the inverse). They
-recommended a \code{width} of 1. The default here is the later default of
-BayesFactor.
+used a \code{width} of 1. The default here is the later default of BayesFactor.
 
 \code{bf_zero} compares the number with a mean of exactly 0. Almost any number of
 the right sign beats zero. So a large value does not say that the number is
