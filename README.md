@@ -93,7 +93,7 @@ A row counts as a test of its commitment only if it comes from another source an
 
 The 93 rows that are levels of a moderator (one type of behavior, for example, or one category of a review) are set apart, because a level is not an estimate over all of a review's studies and a simulation found that scoring levels as tests of an overall benchmark makes the stated SE of the skill too small ([`studies/sim4-moderator-levels`](https://github.com/JUhalt/qtpR/blob/main/studies/sim4-moderator-levels/README.md)). Each sits alone under its own label and is its own commitment, so it stays in the data and is never scored: the 81 with an SE count among the founding rows above, and the 12 without one among the rows without a commitment.
 
-Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source; this SE is about these benchmarks, and says nothing on how early benchmarks forecast in general, see [`studies/skill-interval`](https://github.com/JUhalt/qtpR/blob/main/studies/skill-interval/README.md)). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
+Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source; this SE is about these benchmarks, and says nothing on how early benchmarks forecast in general, see [`studies/skill-interval`](https://github.com/JUhalt/qtpR/blob/main/studies/skill-interval/README.md)). Some later meta-analyses pooled studies that the benchmark's source had pooled too. Without the 36 rows where such a shared study was found these results hardly change (96% inside, mean z = −0.35, skill −.023), although for 88 rows the lists of studies are not known ([`data-raw/tpb-overlap`](https://github.com/JUhalt/qtpR/blob/main/data-raw/tpb-overlap/README.md)). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
 
 ```r
 plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis
@@ -138,7 +138,7 @@ The chain rule of probability links this to Bayesian model comparison. The sum o
 
 **What they establish.** How far later estimates fell from a commitment, given its stated uncertainty (CRPS, log score); whether that uncertainty was right (standardized error, interval coverage); whether the commitment forecast later evidence better than pooling what was already known (skill); and whether a revision forecast new evidence better than its predecessor (`qtp_compare()`, `qtp_versions()`).
 
-**When a simpler method is better.** The scores describe forecasts. They are not the best tests. A meta-analysis or a meta-regression of the errors tells as well or better whether a number is off, whether the effects drift, and which of two programs is more accurate. Whether commitments state the right uncertainty is best tested by comparing the pooled error of each relation with its stated SD (chi-square). In a simulation with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons ([`studies/sim14-simple-methods`](https://github.com/JUhalt/qtpR/blob/main/studies/sim14-simple-methods/report/RECORD.md)). In most of them a score could not have won: a proof excludes it, the best score is the same test as a simple one, or "more accurate" was defined by the pooled error. The scores answer another question: how well a commitment and its stated uncertainty forecast later studies, and whether they do so better than the evidence that was already there. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) gives the number of later studies that each question needs.
+**When a simpler method is better.** The scores describe forecasts. They are not the best tests. A test of the mean error tells better whether a number is off (`qtp_check()` runs it: check `commitment_off`). A meta-analysis or a meta-regression of the errors tells as well or better whether the effects drift, and which of two programs is more accurate. Whether commitments state the right uncertainty is best tested by comparing the pooled error of each relation with its stated SD (chi-square). In a simulation with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons ([`studies/sim14-simple-methods`](https://github.com/JUhalt/qtpR/blob/main/studies/sim14-simple-methods/report/RECORD.md)). In most of them a score could not have won: a proof excludes it, the best score is the same test as a simple one, or "more accurate" was defined by the pooled error. The scores answer another question: how well a commitment and its stated uncertainty forecast later studies, and whether they do so better than the evidence that was already there. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) gives the number of later studies that each question needs.
 
 **What they do not measure.**
 
@@ -552,18 +552,18 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-42 checks: 0 FAIL, 0 WARN, 12 NOTE, 25 PASS, 5 N/A (57 findings in x$flags)
+44 checks: 0 FAIL, 0 WARN, 13 NOTE, 25 PASS, 6 N/A (59 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
-  PASS  2. Heterogeneity (tau) (7 checks)
+  PASS  2. Heterogeneity (tau) (8 checks)
   NOTE  3. Independence and dependence (5 checks)
         note: icc_z, few_clusters_relation
   NOTE  4. Normality, calibration and scale (9 checks)
         note past an untested cut-off: pit_commitment, pit_reference; note:
           pit_interpretation, coverage_narrow, ref_coverage_narrow
-  NOTE  5. Exchangeability and comparability (8 checks)
+  NOTE  5. Exchangeability and comparability (9 checks)
         note past an untested cut-off: trend, published_vs_recomputed; note:
-          effect_type
+          effect_type, commitment_off
   NOTE  6. Influence (5 checks)
         note: influence_review, skill_log_tails
   N/A   7. Legacy HQ/TQ and Bayes factor assumptions (1 check)
@@ -594,10 +594,10 @@ Only a few checks can give FAIL or WARN: those whose rule rests on published wor
 | Assumption | What is checked |
 |---|---|
 | Data integrity | Values repeated across relations (copy or shift errors), estimates outside their own CI, sign flips, outliers, SEs rounded from intervals, implausible implied N |
-| Heterogeneity (τ) | DL τ against its Q-profile CI, agreement of DL, PM and REML, influential rows, small k, and whether the results change under another τ or a leave-one-out τ |
+| Heterogeneity (τ) | DL τ against its Q-profile CI, agreement of DL, PM and REML, influential rows, small k, whether the results change under another τ or a leave-one-out τ, and whether a supplied τ fits |
 | Independence | Clustering of scores within sources or papers (ICC, design effect), effective number of clusters, primary-study overlap |
 | Normality and calibration | PIT uniformity (Anderson–Darling and KS, with one row per cluster resampled), tails, 50% and 95% coverage per group, for the commitments and the reference model separately, and predictive mass beyond \|r\| = 1 |
-| Exchangeability | Effect types (observed, corrected, partial), commitments far from later evidence, time trends, small-study patterns, inconsistent relation labels, published against recomputed review estimates |
+| Exchangeability | Effect types (observed, corrected, partial), commitments far from later evidence or off their mean, time trends, small-study patterns, inconsistent relation labels, published against recomputed review estimates |
 | Influence | Whether one row, source, relation or review drives a mean score |
 | Legacy HQ/TQ | Decisions in the inconclusive zone, decisions that change once τ is allowed, concentration of TQ, misleading Bayes factors |
 

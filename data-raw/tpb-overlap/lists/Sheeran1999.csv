@@ -1,0 +1,70 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Sheeran1999,Abraham; Sheeran; Spears; et al.,Abraham,1992,,,351,none,9,
+Sheeran1999,Agnew,Agnew,1998,,,83,Att_to_Int; SN_to_Int,9,
+Sheeran1999,Bakker; Buunk; Siero,Bakker,1996,,women,473,Att_to_Int; SN_to_Int; PBC_to_Int,10,women/men analyzed separately; n is the largest N printed for the group; unpublished paper
+Sheeran1999,Bakker; Buunk; Siero,Bakker,1996,,men,223,Att_to_Int; SN_to_Int; PBC_to_Int,10,women/men analyzed separately; n is the largest N printed for the group; unpublished paper
+Sheeran1999,Basen-Engquist,Basen-Engquist,1992,,,209,PBC_to_Int,10,
+Sheeran1999,Basen-Engquist; Parcel,Basen-Engquist,1992,,,1720,Att_to_Int; SN_to_Int; PBC_to_Int,11,correlations rest on N 743
+Sheeran1999,Boldero; Moore; Rosenthal,Boldero,1992,,women,84,SN_to_Int,11,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Boldero; Moore; Rosenthal,Boldero,1992,,men,46,SN_to_Int,11,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Breakwell; Fife-Shaw; Clayden,Breakwell,1991,,,571,PBC_to_Int,12,
+Sheeran1999,Breakwell; Millward; Fife-Shaw,Breakwell,1994,,,63,SN_to_Int,12,
+Sheeran1999,Bridgers; Figler; Vaughan; et al.,Bridgers,1990,,,287,none,12,
+Sheeran1999,Bryan; Aiken; West,Bryan,1996,,,198,Att_to_Int; PBC_to_Int,13,
+Sheeran1999,Campbell; Peplau; DeBro,Campbell,1992,,,393,none,13,
+Sheeran1999,Conner; Graham,Conner,1994,,,218,Att_to_Int; SN_to_Int; PBC_to_Int,13,
+Sheeran1999,de Wit; van den Bergh,de Wit,1997,,,270,Att_to_Int,14,variable printed as affect toward condoms; counted as attitude because the printed k 32 is reached only with it
+Sheeran1999,Fisher,Fisher,1984,,,145,Att_to_Int; SN_to_Int,14,
+Sheeran1999,Fisher; Fisher; Rye,Fisher,1995,,gay men,126,SN_to_Int,14,"normative beliefs, taken as subjective norm"
+Sheeran1999,Fisher; Fisher; Rye,Fisher,1995,,"heterosexual students, women",134,Att_to_Int; SN_to_Int,14,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Fisher; Fisher; Rye,Fisher,1995,,"heterosexual students, men",129,Att_to_Int; SN_to_Int,14,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Gallois; Kashima; Terry; et al.,Gallois,1992,,,144,none,15,
+Sheeran1999,Gillmore; Morrison; Lowery; et al.,Gillmore,1994,,,201,none,15,
+Sheeran1999,Helweg-Larsen; Collins,Helweg-Larsen,1994,,women,160,none,16,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Helweg-Larsen; Collins,Helweg-Larsen,1994,,men,79,none,16,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Hinkle; Johnson; Gilbert; et al.,Hinkle,1992,,,155,none,16,
+Sheeran1999,Jemmott; Jemmott,Jemmott,1991,,,103,Att_to_Int; SN_to_Int,17,
+Sheeran1999,Jemmott; Jemmott,Jemmott,1992,,,109,PBC_to_Int,17,
+Sheeran1999,Jemmott; Jemmott; Hacker,Jemmott,1992,,,179,Att_to_Int; SN_to_Int; PBC_to_Int,18,
+Sheeran1999,Johnson; Hinkle; Gilbert; et al.,Johnson,1992,,,106,none,18,
+Sheeran1999,Kelly; Murphy; Roffman; et al.,Kelly,1992,,,1991,none,19,
+Sheeran1999,Kelly; Sikkema; Winett; et al.,Kelly,1995,,,3396,PBC_to_Int,19,correlations rest on N 161; text states a 30% sample overlap with Kelly 1992
+Sheeran1999,Krahe; Reiss,Krahe,1995,,women,78,Att_to_Int; SN_to_Int,20,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Krahe; Reiss,Krahe,1995,,men,77,Att_to_Int; SN_to_Int,20,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Lavoie; Godin,Lavoie,1991,,,77,Att_to_Int; SN_to_Int; PBC_to_Int,20,PBC row is misprinted as past behavioral control
+Sheeran1999,Morrison; Baker; Gillmore,Morrison,1994,,,119,none,20,
+Sheeran1999,Nguyen; Saucier; Pica,Nguyen,1996,,,879,none,21,
+Sheeran1999,Norris; Ford,Norris,1994,,,1435,none,21,
+Sheeran1999,Pendergrast; DuRant; Gaillard,Pendergrast,1992,,,105,PBC_to_Int,21,
+Sheeran1999,Pleck; Sonenstein; Ku,Pleck,1990,,,1880,none,22,
+Sheeran1999,Reinecke; Schmidt; Ajzen,Reinecke,1996,,,650,Att_to_Int; SN_to_Int; PBC_to_Int,22,
+Sheeran1999,Richard; van der Pligt; de Vries,Richard,1996,,Study 2,336,none,23,
+Sheeran1999,Rise,Rise,1992,,,1172,Att_to_Int; SN_to_Int,23,
+Sheeran1999,Rosenthal; Shepherd,Rosenthal,1993,,,223,none,23,
+Sheeran1999,Ross; McLaws,Ross,1992,,,173,SN_to_Int,24,"normative beliefs, taken as subjective norm"
+Sheeran1999,Rye,Rye,1995,,,165,Att_to_Int; SN_to_Int,24,unpublished data
+Sheeran1999,Sacco; Levine; Reed; et al.,Sacco,1991,,Study 1,248,Att_to_Int,24,
+Sheeran1999,Sacco; Levine; Reed; et al.,Sacco,1991,,Study 2,409,Att_to_Int,24,
+Sheeran1999,Sacco; Rickman; Thompson; et al.,Sacco,1993,,Study 1,248,none,25,same sample as Sacco 1991 (stated in the text)
+Sheeran1999,Sacco; Rickman; Thompson; et al.,Sacco,1993,,Study 2,409,none,25,same sample as Sacco 1991 (stated in the text)
+Sheeran1999,Schaalma; Kok; Peters,Schaalma,1993,,,1018,Att_to_Int; SN_to_Int; PBC_to_Int,25,
+Sheeran1999,Sheeran; Orbell,Sheeran,1996,,,200,PBC_to_Int,25,
+Sheeran1999,Sikkema; Koob; Cargill; et al.,Sikkema,1995,,,148,none,26,
+Sheeran1999,Stanton; Li; Black; et al.,Stanton,1996,,,119,none,26,
+Sheeran1999,Sutton; McVey; Glanz,Sutton,1999,,sample 1,509,Att_to_Int; SN_to_Int; PBC_to_Int,27,
+Sheeran1999,Sutton; McVey; Glanz,Sutton,1999,,sample 2,247,Att_to_Int; SN_to_Int; PBC_to_Int,27,"sample N printed as 147, correlations as 247"
+Sheeran1999,Tashakkori; Thompson,Tashakkori,1992,,,143,PBC_to_Int,27,
+Sheeran1999,Thompson; Anderson; Freedman; et al.,Thompson,1996,,,211,none,28,
+Sheeran1999,Trafimow,Trafimow,1994,,Study 1,72,Att_to_Int; SN_to_Int,28,
+Sheeran1999,Trafimow,Trafimow,1997,,Study 1,51,Att_to_Int; SN_to_Int; PBC_to_Int,28,unpublished manuscript
+Sheeran1999,Trafimow,Trafimow,1997,,Study 2,53,Att_to_Int; SN_to_Int,29,unpublished manuscript
+Sheeran1999,Trafimow; Finlay,Trafimow,1996,,,148,Att_to_Int; SN_to_Int,29,
+Sheeran1999,Treffke; Tiggeman; Ross,Treffke,1992,,homosexual men,83,Att_to_Int,29,
+Sheeran1999,Treffke; Tiggeman; Ross,Treffke,1992,,heterosexual male students,128,Att_to_Int,29,
+Sheeran1999,van der Velde; Hooykaas; van der Pligt,van der Velde,1996,,private partners,100,PBC_to_Int,30,
+Sheeran1999,van der Velde; Hooykaas; van der Pligt,van der Velde,1996,,prostitution partners,147,PBC_to_Int,30,
+Sheeran1999,White; Terry; Hogg,White,1994,,,211,Att_to_Int; SN_to_Int; PBC_to_Int,30,
+Sheeran1999,Wilson; Lavelle,Wilson,1992,,group 1,220,none,31,"groups printed as 220/343 without naming the sex; variable printed as social support; possibly counted as subjective norm, because the labelled samples give k 31 and the paper prints 32"
+Sheeran1999,Wilson; Lavelle,Wilson,1992,,group 2,343,none,31,"groups printed as 220/343 without naming the sex; variable printed as social support; possibly counted as subjective norm, because the labelled samples give k 31 and the paper prints 32"
+Sheeran1999,Wilson; Zenda; McMaster; et al.,Wilson,1992,,women,112,Att_to_Int; SN_to_Int; PBC_to_Int,32,women/men analyzed separately; n is the largest N printed for the group
+Sheeran1999,Wilson; Zenda; McMaster; et al.,Wilson,1992,,men,161,Att_to_Int; SN_to_Int; PBC_to_Int,32,women/men analyzed separately; n is the largest N printed for the group

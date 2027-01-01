@@ -1,0 +1,91 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+GodinKok1996,Boissonneault; Godin,Boissonneault,1990,,smoking at work site areas,,none,3,"reference 17; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Borland; Owen; Hill; et al.,Borland,1991,,smoking,,Att_to_Int; SN_to_Int; PBC_to_Int,3,"reference 18; behavior: two rows in Table 2 (attempt to quit, outcome), discriminant function only; in Table 2 without an intention-behavior correlation; behavior results in Table 2, PDF page 5"
+GodinKok1996,De Vries,De Vries,1989,,smoking,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 19; cited there through Kok et al. 1992; the three correlations equal those of De Vries et al. 1988; behavior results in Table 2, PDF page 5"
+GodinKok1996,De Vries; Backbier,De Vries,1994,,quitting smoking,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 20
+GodinKok1996,De Vries; Dijkstra; Kuhlman,De Vries,1988,,smoking,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 21
+GodinKok1996,De Vries; Backbier; Kok; et al.,De Vries,1995,,"smoking, baseline",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 22; behavior results in Table 2, PDF page 5"
+GodinKok1996,De Vries; Backbier; Kok; et al.,De Vries,1995,,"smoking, 6 months",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 22; behavior results in Table 2, PDF page 5"
+GodinKok1996,De Vries; Backbier; Kok; et al.,De Vries,1995,,"smoking, 12 months",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 22; behavior results in Table 2, PDF page 5"
+GodinKok1996,Godin; Lepage,Godin,1988,,smoking,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 23
+GodinKok1996,Godin; Valois; Lepage; et al.,Godin,1992,,"smoking, general population",,none,3,"reference 24; Table 2 prints reference number 34, which does not fit; taken as 24; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Godin; Valois; Lepage; et al.,Godin,1992,,"smoking, pregnant women",,none,3,"reference 24; Table 2 prints reference number 34, which does not fit; taken as 24; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Morojele; Stephenson,Morojele,1994,,"abstaining from alcohol and drugs, admission",,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 25
+GodinKok1996,Morojele; Stephenson,Morojele,1994,,"abstaining from alcohol and drugs, discharge",,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 25
+GodinKok1996,Schifter; Ajzen,Schifter,1985,,reducing weight,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 26; behavior results in Table 2, PDF page 5"
+GodinKok1996,Schlegel; D'Avernas; Zanna; et al.,Schlegel,1992,,"getting drunk, problem drinker: never",,none,3,"reference 27; first author printed Schlegel in Table 1, Schgel in the reference list; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Schlegel; D'Avernas; Zanna; et al.,Schlegel,1992,,"getting drunk, problem drinker: in the past",,none,3,"reference 27; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Schlegel; D'Avernas; Zanna; et al.,Schlegel,1992,,"getting drunk, problem drinker: at present",,none,3,"reference 27; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Parker; Manstead; Stradling; et al.,Parker,1992,,speeding,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 28
+GodinKok1996,Parker; Manstead; Stradling; et al.,Parker,1992,,drunk driving,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 28
+GodinKok1996,Parker; Manstead; Stradling; et al.,Parker,1992,,close following,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 28
+GodinKok1996,Parker; Manstead; Stradling; et al.,Parker,1992,,risky overtaking,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 28
+GodinKok1996,Parker; Manstead; Stradling,Parker,1995,,cutting in,,none,3,"reference 29; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Parker; Manstead; Stradling,Parker,1995,,reckless weaving,,none,3,"reference 29; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Parker; Manstead; Stradling,Parker,1995,,overtaking on inside,,none,3,"reference 29; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Richard; Dedobbeleer; Champagne; et al.,Richard,1994,,child restraint device,,none,3,"reference 30; Table 2 prints reference number 65, which does not fit; taken as 30; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Baumann; Brown; Fontana; et al.,Baumann,1993,,routine mammogram,,none,3,"reference 31; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Conner; Norman,Conner,1994,,health check,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 32; behavior results in Table 2, PDF page 5"
+GodinKok1996,De Vellis; Blalock; Sandler,De Vellis,1990,,"cancer screening, high risk",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 33; behavior results in Table 2, PDF page 5"
+GodinKok1996,De Vellis; Blalock; Sandler,De Vellis,1990,,"cancer screening, average risk",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 33; behavior results in Table 2, PDF page 5"
+GodinKok1996,Godin; Boyer; Duval; et al.,Godin,1992,,clinical exam of HIV patients,,none,3,"reference 34; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Godin; Fortin; Mahnès; et al.,Godin,1993,,seeking medical care promptly,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 35
+GodinKok1996,Hounsa; Godin; Alihonou; et al.,Hounsa,1993,,oral rehydration therapy,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 36
+GodinKok1996,McCaul; Sandgren; O'Neill; et al.,McCaul,1993,,breast self-exam,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 70; Table 1 prints reference number 37 (1988, dental hygiene), Table 2 prints 70; 70 fits the behavior; behavior results in Table 2, PDF page 5"
+GodinKok1996,McCaul; Sandgren; O'Neill; et al.,McCaul,1993,,testicular self-exam,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 70; Table 1 prints reference number 37 (1988, dental hygiene), Table 2 prints 70; 70 fits the behavior; behavior results in Table 2, PDF page 5"
+GodinKok1996,Montano; Taplin,Montano,1991,,mammogram,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,3,"reference 38; behavior results in Table 2, PDF page 5"
+GodinKok1996,Beale; Manstead,Beale,1991,,"infants' sugar intake, baseline",,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 39
+GodinKok1996,Beale; Manstead,Beale,1991,,"infants' sugar intake, 1 to 4 weeks later",,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 39
+GodinKok1996,Brug; Lechner; De Vries,Brug,in press,,boiled vegetables,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 40
+GodinKok1996,Brug; Lechner; De Vries,Brug,in press,,salads,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 40
+GodinKok1996,Brug; Lechner; De Vries,Brug,in press,,fruit,,Att_to_Int; SN_to_Int; PBC_to_Int,3,reference 40
+GodinKok1996,Madden; Ellen; Ajzen,Madden,1992,,avoiding caffeine,,none,4,"reference 41; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Madden; Ellen; Ajzen,Madden,1992,,taking vitamin supplements,,none,4,"reference 41; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Sparks; Hedderly; Shepherd,Sparks,1992,,whole wheat bread,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 42
+GodinKok1996,Sparks; Hedderly; Shepherd,Sparks,1992,,sweet biscuits,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 42
+GodinKok1996,Sparks; Shepherd,Sparks,1992,,organic vegetables,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 43
+GodinKok1996,Ajzen; Driver,Ajzen,1992,,jogging,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 44; behavior results in Table 2, PDF page 5"
+GodinKok1996,Ajzen; Driver,Ajzen,1992,,mountain climbing,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 44; behavior results in Table 2, PDF page 5"
+GodinKok1996,Ajzen; Driver,Ajzen,1992,,biking,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 44; behavior results in Table 2, PDF page 5"
+GodinKok1996,Biddle; Goudas; Page,Biddle,1994,,"exercising, men",,none,4,"reference 45; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Biddle; Goudas; Page,Biddle,1994,,"exercising, women",,none,4,"reference 45; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Boudreau; Godin; Pineau; et al.,Boudreau,1995,,exercising,,none,4,"reference 46; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Collette; Godin; Bradet; et al.,Collette,1994,,exercising,,none,4,"reference 47; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Courneya,Courneya,1995,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 48
+GodinKok1996,Dzewaltowski; Noble; Shaw,Dzewaltowski,1990,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 49; behavior results in Table 2, PDF page 5"
+GodinKok1996,Gatch; Kendzierski,Gatch,1990,,exercising,,none,4,"reference 50; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Godin; Gionet,Godin,1991,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 51
+GodinKok1996,Godin; Valois; Jobin; et al.,Godin,1991,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 52
+GodinKok1996,Godin; Valois; Lepage,Godin,1993,,"exercising, general population",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 53; polychoric correlations; Table 2 prints reference number 35, which does not fit; taken as 53; behavior results in Table 2, PDF page 5"
+GodinKok1996,Godin; Valois; Lepage,Godin,1993,,"exercising, pregnant women",,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 53; polychoric correlations; Table 2 prints reference number 35, which does not fit; taken as 53; behavior results in Table 2, PDF page 5"
+GodinKok1996,Godin; Vézina; Leclerc,Godin,1989,,"exercising, nullipara",,none,4,"reference 54; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Godin; Vézina; Leclerc,Godin,1989,,"exercising, pluripara",,none,4,"reference 54; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Horne,Horne,1994,,"exercising, inactive",,none,4,"reference 55; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Horne,Horne,1994,,"exercising, active",,none,4,"reference 55; tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Kimiecik,Kimiecik,1992,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 56; behavior results in Table 2, PDF page 5"
+GodinKok1996,Madden; Ellen; Ajzen,Madden,1992,,exercising,,none,4,"reference 41; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Theodorakis,Theodorakis,1994,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 57; behavior results in Table 2, PDF page 5"
+GodinKok1996,Wankel; Mummery; Stephens; et al.,Wankel,1994,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 58
+GodinKok1996,Yordy; Lent,Yordy,1993,,exercising,,Att_to_Int; SN_to_Int; PBC_to_Int,4,"reference 59; in Table 2 without an intention-behavior correlation; behavior results in Table 2, PDF page 5"
+GodinKok1996,Basen-Engquist; Parcel,Basen-Engquist,1992,,having or abstaining from sex,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 60
+GodinKok1996,Basen-Engquist; Parcel,Basen-Engquist,1992,,using condoms,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 60
+GodinKok1996,Boyd; Wandersman,Boyd,1991,,using condoms,,Int_to_Beh,4,"reference 61; behavior results in Table 2, PDF page 5"
+GodinKok1996,Chan; Fishbein,Chan,1993,,using condoms,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 62
+GodinKok1996,Lavoie; Godin,Lavoie,1991,,using condoms,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 63
+GodinKok1996,Nucifora; Gallois; Kashima,Nucifora,1993,,using condoms,,none,4,"reference 64; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Richard; Van des Pligt; De Vries,Richard,1995,,using contraceptives,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 65
+GodinKok1996,Schaalma; Kok; Peters,Schaalma,1993,,using condoms,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 66
+GodinKok1996,Terry,Terry,1993,,using condoms,,none,4,"reference 67; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,White; Terry; Hogg,White,1994,,using condoms,,none,4,"reference 68; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,White; Terry; Hogg,White,1994,,discussing condom use,,none,4,"reference 68; tables print no correlation (regression or other results only), so not in the pooled r; behavior results in Table 2, PDF page 5"
+GodinKok1996,Wilson; Zenda; McMaster; et al.,Wilson,1992,,"using condoms, men",,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 69
+GodinKok1996,Wilson; Zenda; McMaster; et al.,Wilson,1992,,"using condoms, women",,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 69
+GodinKok1996,McCaul; O'Neill; Glasgow,McCaul,1988,,brushing teeth,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 37; behavior results in Table 2, PDF page 5"
+GodinKok1996,McCaul; O'Neill; Glasgow,McCaul,1988,,flossing teeth,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 37; behavior results in Table 2, PDF page 5"
+GodinKok1996,McCaul; Sandgren; O'Neill; et al.,McCaul,1993,,brushing teeth,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 70; behavior results in Table 2, PDF page 5"
+GodinKok1996,McCaul; Sandgren; O'Neill; et al.,McCaul,1993,,flossing teeth,,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,4,"reference 70; behavior results in Table 2, PDF page 5"
+GodinKok1996,Tedesco; Keffer; Fleck-Kandath,Tedesco,1991,,brushing teeth,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 71
+GodinKok1996,Tedesco; Keffer; Fleck-Kandath,Tedesco,1991,,flossing teeth,,Att_to_Int; SN_to_Int; PBC_to_Int,4,reference 71
+GodinKok1996,Valois; Desharnais; Godin,Valois,1988,,exercising,,none,5,"reference 72; only in Table 2 (behavior); tables print no correlation (regression or other results only), so not in the pooled r"
+GodinKok1996,Tedesco; Keffer; Davis; et al.,Tedesco,1993,,brushing teeth,,Int_to_Beh,5,reference 73; only in Table 2 (behavior)
+GodinKok1996,Tedesco; Keffer; Davis; et al.,Tedesco,1993,,flossing teeth,,Int_to_Beh,5,reference 73; only in Table 2 (behavior)
