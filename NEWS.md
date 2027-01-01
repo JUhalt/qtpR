@@ -1,6 +1,12 @@
 # qtpR (development version)
 
-The texts now say more exactly what the scores show and what they do not. Two checks of `qtp_check()` give a note where they gave a warning. No score, interval or p-value changed.
+`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. No score, interval or p-value of earlier versions changed.
+
+## Two new tests in `qtp_check()`
+
+* **Is a commitment off?** The new check `commitment_off` tests each commitment against the mean of its later estimates: a t test with one mean per source, from 3 sources on, corrected for the number of commitments. It gives at most a note, because a commitment that is off is a result. The table `founder` has the new columns `sources`, `source_mean`, `source_lo`, `source_hi`, `commitment_sd`, `p_off` and `p_holm`. This test was chosen by rules fixed before the run (`studies/sim18-direct-test`). With independent sources and normal effects it keeps its level for any SEs and any number of estimates per source. The Knapp-Hartung test of a random-effects meta-analysis rejected right commitments in up to .24 of programs (3 sources, one of them much more precise). With strongly skewed effects the new test rejects too often as well (up to .11). For reviews it uses the SD that `qtp_reviews()` scores with, because the stated SE of a fixed-effect review is too small for this question (`studies/direct-test-reviews`). In the intention-behavior example it rejects one of eight reviews, Van den Putte (1993).
+* **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
+* `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
 
 ## Two checks that warned too often
 
@@ -15,7 +21,7 @@ In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int
 
 * **Progress in forecasting.** The README and the guides call what qtpR measures one mark of scientific progress and not a definition of it.
 * **HQ and TQ measure the gain over a prediction of zero,** which mixes accuracy with the size of the effect. "Not a measure of accuracy" was too strong: among simulated programs with equal effects, HQ per test ranked the more accurate program higher in .81 of pairs (CRPS .90). When the more accurate one had the smaller effects, it did so in .10 of pairs (CRPS .91). See `studies/hq-comparison`.
-* **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a meta-analysis of the errors. The scores say how well a commitment forecasts.
+* **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a t test of the mean error (the check `commitment_off`). The scores say how well a commitment forecasts.
 * **How many studies one needs** is in `vignette("when-to-use")`, with tables in `studies/planning`.
 * **Dates and stated uncertainties.** The procedure guide says how to date a theory value and why its stated uncertainty has to be reported. A stated SD twice as wide as it should be can cost little skill. See `studies/stated-uncertainty`.
 

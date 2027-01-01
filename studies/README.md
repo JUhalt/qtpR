@@ -22,6 +22,7 @@ Each folder holds one study. The protocols from sim2 on were fixed in a commit b
 | [`sim15-selection`](sim15-selection/report/RECORD.md) | What does selective publication do to the scores and checks, and can a user see it? | With weak selection the scores change little. With half of the nonsignificant results published, `qtp_check()` often blames a right theory (.83 to .85 of programs with 20 studies and a true mean of .1 or .2; chance .14). With one in five published, a right theory can look wrong and an inflated one right. The check `pet` misses even this in about half of the programs |
 | [`sim16-new-commitments`](sim16-new-commitments/report/RECORD.md) | Is there an interval for commitments of this kind, and not only for those that were scored? | Not the printed one: read that way it missed in up to .80 of programs with normal errors. If the commitments were set independently, were not chosen for their results and have normal errors, a new interval of the mean skill, with each commitment counted once, holds from 12 relations on for theories and from 5 on for first estimates. A t interval of their mean error holds from 5 on if each source reports one relation. If a few commitments are far off, both fail (up to .57 and .18), and the record may hold none of these few. So neither is a default |
 | [`sim17-distributions`](sim17-distributions/report/RECORD.md) | What still holds when effects are not normal or SEs are wrong? | With 20 or more studies the skill of a right commitment changes little, and the 95% intervals hold for six of seven shapes. But `qtp_check()` often blames a right commitment (at least one finding in .35 to 1.00 of programs with 20 studies and tau .25; chance .15). The interval of the log skill fails with six shapes, that of the CRPS skill with one. Raw correlations favor commitments that are too high |
+| [`sim18-direct-test`](sim18-direct-test/report/RECORD.md) | Which test shows whether a commitment is off? | A plain *t* test of the later estimates with one mean per source, from 3 sources on, also for commitments with a stated SD and for several relations. The Knapp-Hartung test of a random-effects meta-analysis rejected right commitments in up to .24 of programs (3 sources, one of them much more precise). With strongly skewed effects the chosen test rejects too often as well (up to .11) |
 
 ## Which package version a script needs
 
@@ -53,6 +54,8 @@ These have no protocol that was fixed in advance. Each has a script that prints 
 [`planning`](planning/README.md): how many later studies and relations does one need? For example 18 later studies to show that a number is off by .10 when SE and tau are .10, and 71 to 75 to show that it forecasts worse than a running mean.
 
 [`stated-uncertainty`](stated-uncertainty/README.md): what happens when the stated uncertainty or the date of a commitment is wrong, and what the paired tests mean for versions that state different uncertainties.
+
+[`direct-test-reviews`](direct-test-reviews/README.md): does the test of sim18 keep its level when the commitment is a review? Yes, with the SD that `qtp_reviews()` scores with. Its rule was fixed in a commit before the run.
 
 [`supplied-tau-too-large`](supplied-tau-too-large/README.md): which check of `qtp_check()` finds a supplied tau that is too large? A small test, not preregistered.
 

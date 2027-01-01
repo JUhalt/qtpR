@@ -256,6 +256,16 @@ commitment is one of them, \eqn{|z| \le 1} by construction) or on 3 to
 "Relations with few rows" in \code{\link[=qtp]{qtp()}}); notes.
 \item \code{tau_fallback}: scored rows whose tau came from other relations or was
 set to 0; note.
+\item \code{tau_supplied} (only when \code{tau} was supplied, as one number or one per
+relation): do the estimates spread as much as this tau says? \eqn{Q(\tau^2)} of each scored
+relation is \eqn{\chi^2_{k-1}} if the tau is right, and the sum over
+relations is \eqn{\chi^2} with \eqn{\sum (k - 1)} df. The test is
+two-sided at 1 - \code{level}, and the message gives the values of one tau for
+all relations that it does not reject. The commitments do not enter. A
+note, because the test assumes normal effects, right SEs and independent
+estimates. The table \code{tau} has \code{Q_supplied} and \code{p_supplied} of each
+relation. Look at them too: a tau that is too small for one relation and
+too large for another can pass the test of the sum.
 \item \code{tau_sensitivity} and \code{tau_hindsight}: the fit rescored with
 Paule-Mandel tau (in the fit's tau mode; relation mode for a supplied
 tau), and with each scored row left out of its own relation's tau. Each
@@ -416,7 +426,32 @@ its variance \eqn{V_L} from the later rows and \eqn{u} = \code{delta_se}.
 For empirical commitments \eqn{|dev_z|} above \code{dev_warning} is past the
 cut-off; for theory-derived values it is an ordinary note. With few later
 estimates and a large tau it is passed by chance more often than the
-normal distribution suggests.
+normal distribution suggests. This check asks whether the commitment
+looks like one more true effect of the field. It does not ask whether the
+commitment equals the mean: the next one does.
+\item \code{commitment_off}: a direct test of each commitment against the mean of
+its later estimates. The estimates are averaged within each source (for
+reviews, each paper), and the \eqn{k} source means, each counted once, get a
+one-sample t test: \eqn{t = (\bar y - \delta)/\sqrt{s^2/k + u^2}} with
+\eqn{k - 1} df and \eqn{u} = \code{commitment_sd}. In a \code{\link[=qtp]{qtp()}} fit this is
+the stated \code{delta_se}. A blank one of a theory-derived commitment counts
+as 0, so the value is tested as exact. (For a commitment copied from an
+estimate of the data, which gets no p-value, it also includes tau.) For a
+review it is the SD that \code{\link[=qtp_reviews]{qtp_reviews()}} scores with; with
+\code{tau = "prequential"} it is the largest among the later samples. Only
+scored samples published after the review's cutoff year enter. So
+\code{holdout = "outside"} and \code{"none"} give the same test as the default, and
+\code{"after_review"} tests with the samples after the review's own year. The
+test needs 3 or more sources whose means are not all equal. The table \code{founder} has the number
+of \code{sources}, their mean (\code{source_mean}) with its interval (\code{source_lo}
+and \code{source_hi}, at \code{level}), \code{commitment_sd}, the p-value (\code{p_off}) and
+the p-value after Holm's correction for the number of commitments
+(\code{p_holm}). One value with the same SD and the same later estimates counts
+once, also if it is listed under several anchors. The finding is a note
+if a corrected p-value is below .05. The interval is that of the mean. It
+includes neither \code{commitment_sd} nor the correction, so a commitment can
+lie outside it and still not be rejected. See "Is a commitment off?"
+below.
 \item \code{trend}: random-effects weighted regression of the estimates on
 publication decade, with residual scaling
 \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
@@ -435,6 +470,8 @@ of \code{min_k_trend}, \code{min_k_trend_flag} and \code{min_k_pet} rows. A clea
 does not show that a record is free of selection: it missed even strong
 selection in about half of the programs. And with 6 relations it gave a
 finding by chance in about one program of four (\code{studies/sim15-selection}).
+The message gives this chance for your number of relations R, as
+\eqn{1 - .95^R}, which takes the relations as independent.
 \item \code{labels_case}, \code{labels_variants}, \code{labels_single}: relation labels
 differing only in case, or in punctuation (periods included) and
 spacing, labels that extend another label (subgroups or moderators) and
@@ -511,6 +548,54 @@ sum, which can lie outside 0 to 1; the checks use \code{top5_abs_share} and
 \code{hq_unscaled_top5_abs_share}.
 }
 
+\section{Is a commitment off?}{
+
+For this question \code{commitment_off} is the test to use. The scores are made
+for another question and find less than a test of the mean error
+(\code{studies/sim14-simple-methods}, which tested a meta-analysis of the errors
+and not this t test). \code{pit_commitment} can find more when a relation has 5
+or 10 estimates, but it rejected right commitments too often there.
+\itemize{
+\item \strong{Its level.} For independent sources and normal effects the two-sided t
+test rejects a right commitment in at most .05 of cases, whatever the SEs
+and tau are and however many estimates a source gives (Bakirov & Szekely
+2005; Ibragimov & Muller 2010). In \code{studies/sim18-direct-test} it was at
+most .054, which is .05 within simulation error. The Knapp-Hartung test of
+a random-effects meta-analysis rejected a right commitment in up to .24 of
+programs there (3 sources, one of them much more precise).
+\item \strong{A commitment with its own uncertainty.} With a stated SD the level was
+at most .047 in that study (the proof covers equal variances only). With 3
+to 5 sources and an SD as large as the SEs the test is very cautious: it
+rejected right commitments in at most .01 of programs and can miss large
+errors.
+\item \strong{Reviews.} The stated SE of a fixed-effect review leaves out the
+differences between studies. With that SE a right review was rejected in up
+to .51 of programs, with \code{commitment_sd} in at most .052
+(\code{studies/direct-test-reviews}). If \code{\link[=qtp_reviews]{qtp_reviews()}} could only take the SE
+as stated (\code{tau_star_source} says so), the test trusts it too.
+\item \strong{Strong skew breaks it.} With skewness 2 it rejected a right commitment
+in up to .113 of programs (5 sources, SE .03, tau .25), in up to .097 with
+10 sources, .080 with 20 and .063 with 40. With SE .10 it was up to .085.
+Selective publication moves the mean itself, and no test of this kind can
+see that.
+\item \strong{The price.} Precise sources count no more than others. With 10 sources
+whose SEs are spread from .03 to .30, a meta-analysis with a robust
+variance found more (.75 against .50). With one very precise source among
+imprecise ones it found less (.39 against .47). Choose one test before you
+look: the level of using both was not studied.
+\item \strong{Not rejected is not confirmed.} With 3 sources a miss of .10 was found
+in at most .15 of programs. Read the interval.
+\item \strong{A note, not a warning.} A commitment that is off is a result. With many
+sources a small miss is found too, so judge its size.
+\item \strong{No p-value} for a commitment that was copied from an estimate in the
+data (\code{commitment = "earliest"}, or a commitment whose founding source is
+in the sheet): such an estimate does not claim to be the mean. Its
+interval is still given.
+\item \strong{Sources that share primary studies} are not independent. Then the
+p-value can be too small.
+}
+}
+
 \section{When a right commitment gets a finding}{
 
 \code{pit_commitment}, \code{tails}, \code{coverage_narrow}, \code{coverage_wide} and
@@ -583,7 +668,7 @@ tau it can do so far more often. The all-row tests reject too often when
 rows are dependent. With \code{B = 0} the all-row test treats each forecast as
 exact, so for commitments with an uncertainty (\code{commitment_sd} > 0) it
 rejects far too often. The commitment's location is tested by
-\code{founder_deviation}.
+\code{commitment_off}.
 }
 
 \section{The dependence and calibration rules and their evidence}{
@@ -889,6 +974,9 @@ as.data.frame(chk)[1:3, c("check", "severity", "message")]
 Anderson, T. W., & Darling, D. A. (1954). A test of goodness of fit.
 \emph{Journal of the American Statistical Association, 49}, 765-769.
 
+Bakirov, N. K., & Szekely, G. J. (2005). Student's t-test for Gaussian
+scale mixtures. \emph{Zapiski Nauchnykh Seminarov POMI, 328}, 5-19.
+
 Bell, R. M., & McCaffrey, D. F. (2002). Bias reduction in standard
 errors for linear regression with multi-stage samples. \emph{Survey
 Methodology, 28}, 169-181.
@@ -901,6 +989,10 @@ DerSimonian, R., & Laird, N. (1986). Meta-analysis in clinical trials.
 
 Fisher, Z., & Tipton, E. (2015). \emph{robumeta: An R-package for robust
 variance estimation in meta-analysis}. arXiv:1503.02220.
+
+Ibragimov, R., & Muller, U. K. (2010). t-statistic based correlation and
+heterogeneity robust inference. \emph{Journal of Business & Economic
+Statistics, 28}, 453-468.
 
 Knapp, G., & Hartung, J. (2003). Improved tests for a random effects
 meta-regression with a single covariate. \emph{Statistics in Medicine, 22},

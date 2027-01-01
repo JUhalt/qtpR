@@ -1,0 +1,1281 @@
+"pattern","tau","later","members","kind","scoring_tau","sd","rate","programs","mc_se"
+"equal",0,3,1,"fixed","estimated","stated SE",0,10000,0
+"equal",0,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0,3,1,"fixed","true","stated SE",0,10000,0
+"equal",0,3,1,"fixed","true","commitment_sd",0,10000,0
+"uneven",0,3,1,"fixed","estimated","stated SE",4e-04,10000,0.0001999599959992
+"uneven",0,3,1,"fixed","estimated","commitment_sd",1e-04,10000,9.99949998749937e-05
+"uneven",0,3,1,"fixed","true","stated SE",4e-04,10000,0.0001999599959992
+"uneven",0,3,1,"fixed","true","commitment_sd",4e-04,10000,0.0001999599959992
+"equal",0.05,3,1,"fixed","estimated","stated SE",2e-04,10000,0.000141407213394508
+"equal",0.05,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.05,3,1,"fixed","true","stated SE",2e-04,10000,0.000141407213394508
+"equal",0.05,3,1,"fixed","true","commitment_sd",0,10000,0
+"uneven",0.05,3,1,"fixed","estimated","stated SE",0.0028,10000,0.000528408932551296
+"uneven",0.05,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"uneven",0.05,3,1,"fixed","true","stated SE",0.0028,10000,0.000528408932551296
+"uneven",0.05,3,1,"fixed","true","commitment_sd",2e-04,10000,0.000141407213394508
+"equal",0.15,3,1,"fixed","estimated","stated SE",0.0114,10000,0.00106160444610976
+"equal",0.15,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.15,3,1,"fixed","true","stated SE",0.0114,10000,0.00106160444610976
+"equal",0.15,3,1,"fixed","true","commitment_sd",0,10000,0
+"uneven",0.15,3,1,"fixed","estimated","stated SE",0.0274,10000,0.0016324594941376
+"uneven",0.15,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"uneven",0.15,3,1,"fixed","true","stated SE",0.0274,10000,0.0016324594941376
+"uneven",0.15,3,1,"fixed","true","commitment_sd",1e-04,10000,9.99949998749937e-05
+"equal",0.25,3,1,"fixed","estimated","stated SE",0.0444,10000,0.00205982135147687
+"equal",0.25,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.25,3,1,"fixed","true","stated SE",0.0444,10000,0.00205982135147687
+"equal",0.25,3,1,"fixed","true","commitment_sd",0,10000,0
+"uneven",0.25,3,1,"fixed","estimated","stated SE",0.0498,10000,0.00217531514958178
+"uneven",0.25,3,1,"fixed","estimated","commitment_sd",0,10000,0
+"uneven",0.25,3,1,"fixed","true","stated SE",0.0498,10000,0.00217531514958178
+"uneven",0.25,3,1,"fixed","true","commitment_sd",0,10000,0
+"equal",0,5,1,"fixed","estimated","stated SE",0.0057,10000,0.000752828665766654
+"equal",0,5,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0,5,1,"fixed","true","stated SE",0.0057,10000,0.000752828665766654
+"equal",0,5,1,"fixed","true","commitment_sd",0.0057,10000,0.000752828665766654
+"uneven",0,5,1,"fixed","estimated","stated SE",0.0064,10000,0.000797435890840135
+"uneven",0,5,1,"fixed","estimated","commitment_sd",7e-04,10000,0.000264482513599671
+"uneven",0,5,1,"fixed","true","stated SE",0.0064,10000,0.000797435890840135
+"uneven",0,5,1,"fixed","true","commitment_sd",0.0064,10000,0.000797435890840135
+"equal",0.05,5,1,"fixed","estimated","stated SE",0.0125,10000,0.00111102430216445
+"equal",0.05,5,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.05,5,1,"fixed","true","stated SE",0.0125,10000,0.00111102430216445
+"equal",0.05,5,1,"fixed","true","commitment_sd",0.0063,10000,0.000791221208006964
+"uneven",0.05,5,1,"fixed","estimated","stated SE",0.0181,10000,0.00133313127635653
+"uneven",0.05,5,1,"fixed","estimated","commitment_sd",5e-04,10000,0.000223550889061082
+"uneven",0.05,5,1,"fixed","true","stated SE",0.0181,10000,0.00133313127635653
+"uneven",0.05,5,1,"fixed","true","commitment_sd",0.0062,10000,0.000784956049725079
+"equal",0.15,5,1,"fixed","estimated","stated SE",0.0776,10000,0.00267541099646391
+"equal",0.15,5,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.15,5,1,"fixed","true","stated SE",0.0776,10000,0.00267541099646391
+"equal",0.15,5,1,"fixed","true","commitment_sd",0.0061,10000,0.000778639197574846
+"uneven",0.15,5,1,"fixed","estimated","stated SE",0.0888,10000,0.00284454847032003
+"uneven",0.15,5,1,"fixed","estimated","commitment_sd",0.0013,10000,0.000360320690496674
+"uneven",0.15,5,1,"fixed","true","stated SE",0.0888,10000,0.00284454847032003
+"uneven",0.15,5,1,"fixed","true","commitment_sd",0.0069,10000,0.000827791640450663
+"equal",0.25,5,1,"fixed","estimated","stated SE",0.1602,10000,0.00366791439376657
+"equal",0.25,5,1,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.25,5,1,"fixed","true","stated SE",0.1602,10000,0.00366791439376657
+"equal",0.25,5,1,"fixed","true","commitment_sd",0.0065,10000,0.000803601269287201
+"uneven",0.25,5,1,"fixed","estimated","stated SE",0.1519,10000,0.00358923933445514
+"uneven",0.25,5,1,"fixed","estimated","commitment_sd",0.0043,10000,0.000654332484292198
+"uneven",0.25,5,1,"fixed","true","stated SE",0.1519,10000,0.00358923933445514
+"uneven",0.25,5,1,"fixed","true","commitment_sd",0.0065,10000,0.000803601269287201
+"equal",0,10,1,"fixed","estimated","stated SE",0.0256,10000,0.00157938722294439
+"equal",0,10,1,"fixed","estimated","commitment_sd",0.011,10000,0.00104302444841912
+"equal",0,10,1,"fixed","true","stated SE",0.0256,10000,0.00157938722294439
+"equal",0,10,1,"fixed","true","commitment_sd",0.0256,10000,0.00157938722294439
+"uneven",0,10,1,"fixed","estimated","stated SE",0.0252,10000,0.00156732128167775
+"uneven",0,10,1,"fixed","estimated","commitment_sd",0.0145,10000,0.00119539742345381
+"uneven",0,10,1,"fixed","true","stated SE",0.0252,10000,0.00156732128167775
+"uneven",0,10,1,"fixed","true","commitment_sd",0.0252,10000,0.00156732128167775
+"equal",0.05,10,1,"fixed","estimated","stated SE",0.0416,10000,0.0019967333322204
+"equal",0.05,10,1,"fixed","estimated","commitment_sd",0.012,10000,0.0010888526071053
+"equal",0.05,10,1,"fixed","true","stated SE",0.0416,10000,0.0019967333322204
+"equal",0.05,10,1,"fixed","true","commitment_sd",0.0241,10000,0.00153359675273522
+"uneven",0.05,10,1,"fixed","estimated","stated SE",0.0507,10000,0.00219384388687983
+"uneven",0.05,10,1,"fixed","estimated","commitment_sd",0.0179,10000,0.00132588046218353
+"uneven",0.05,10,1,"fixed","true","stated SE",0.0507,10000,0.00219384388687983
+"uneven",0.05,10,1,"fixed","true","commitment_sd",0.0214,10000,0.00144713648285157
+"equal",0.15,10,1,"fixed","estimated","stated SE",0.1739,10000,0.00379023468930355
+"equal",0.15,10,1,"fixed","estimated","commitment_sd",0.0168,10000,0.00128521437900453
+"equal",0.15,10,1,"fixed","true","stated SE",0.1739,10000,0.00379023468930355
+"equal",0.15,10,1,"fixed","true","commitment_sd",0.0254,10000,0.00157336709003335
+"uneven",0.15,10,1,"fixed","estimated","stated SE",0.1826,10000,0.00386338245582805
+"uneven",0.15,10,1,"fixed","estimated","commitment_sd",0.0236,10000,0.00151799341237042
+"uneven",0.15,10,1,"fixed","true","stated SE",0.1826,10000,0.00386338245582805
+"uneven",0.15,10,1,"fixed","true","commitment_sd",0.0253,10000,0.00157034741379097
+"equal",0.25,10,1,"fixed","estimated","stated SE",0.2925,10000,0.00454910705523622
+"equal",0.25,10,1,"fixed","estimated","commitment_sd",0.0194,10000,0.00137926212157081
+"equal",0.25,10,1,"fixed","true","stated SE",0.2925,10000,0.00454910705523622
+"equal",0.25,10,1,"fixed","true","commitment_sd",0.0251,10000,0.00156428865622685
+"uneven",0.25,10,1,"fixed","estimated","stated SE",0.2838,10000,0.0045084094756355
+"uneven",0.25,10,1,"fixed","estimated","commitment_sd",0.0247,10000,0.00155209245858615
+"uneven",0.25,10,1,"fixed","true","stated SE",0.2838,10000,0.0045084094756355
+"uneven",0.25,10,1,"fixed","true","commitment_sd",0.0251,10000,0.00156428865622685
+"equal",0,40,1,"fixed","estimated","stated SE",0.0421,10000,0.00200817305031215
+"equal",0,40,1,"fixed","estimated","commitment_sd",0.0331,10000,0.00178897708202201
+"equal",0,40,1,"fixed","true","stated SE",0.0421,10000,0.00200817305031215
+"equal",0,40,1,"fixed","true","commitment_sd",0.0421,10000,0.00200817305031215
+"uneven",0,40,1,"fixed","estimated","stated SE",0.0459,10000,0.00209268225012781
+"uneven",0,40,1,"fixed","estimated","commitment_sd",0.0388,10000,0.0019311799501859
+"uneven",0,40,1,"fixed","true","stated SE",0.0459,10000,0.00209268225012781
+"uneven",0,40,1,"fixed","true","commitment_sd",0.0459,10000,0.00209268225012781
+"equal",0.05,40,1,"fixed","estimated","stated SE",0.0716,10000,0.00257824436390347
+"equal",0.05,40,1,"fixed","estimated","commitment_sd",0.0381,10000,0.0019143769221342
+"equal",0.05,40,1,"fixed","true","stated SE",0.0716,10000,0.00257824436390347
+"equal",0.05,40,1,"fixed","true","commitment_sd",0.0418,10000,0.00200131856534636
+"uneven",0.05,40,1,"fixed","estimated","stated SE",0.0924,10000,0.00289589778825151
+"uneven",0.05,40,1,"fixed","estimated","commitment_sd",0.0399,10000,0.0019572427033968
+"uneven",0.05,40,1,"fixed","true","stated SE",0.0924,10000,0.00289589778825151
+"uneven",0.05,40,1,"fixed","true","commitment_sd",0.0416,10000,0.0019967333322204
+"equal",0.15,40,1,"fixed","estimated","stated SE",0.2546,10000,0.00435636132569373
+"equal",0.15,40,1,"fixed","estimated","commitment_sd",0.0437,10000,0.00204426783959441
+"equal",0.15,40,1,"fixed","true","stated SE",0.2546,10000,0.00435636132569373
+"equal",0.15,40,1,"fixed","true","commitment_sd",0.042,10000,0.0020058913230781
+"uneven",0.15,40,1,"fixed","estimated","stated SE",0.2812,10000,0.00449584875190436
+"uneven",0.15,40,1,"fixed","estimated","commitment_sd",0.0436,10000,0.0020420342798298
+"uneven",0.15,40,1,"fixed","true","stated SE",0.2812,10000,0.00449584875190436
+"uneven",0.15,40,1,"fixed","true","commitment_sd",0.0421,10000,0.00200817305031215
+"equal",0.25,40,1,"fixed","estimated","stated SE",0.4206,10000,0.00493655385871561
+"equal",0.25,40,1,"fixed","estimated","commitment_sd",0.0426,10000,0.00201953559017909
+"equal",0.25,40,1,"fixed","true","stated SE",0.4206,10000,0.00493655385871561
+"equal",0.25,40,1,"fixed","true","commitment_sd",0.0443,10000,0.00205760807735584
+"uneven",0.25,40,1,"fixed","estimated","stated SE",0.4168,10000,0.00493029167494176
+"uneven",0.25,40,1,"fixed","estimated","commitment_sd",0.0468,10000,0.00211210227025114
+"uneven",0.25,40,1,"fixed","true","stated SE",0.4168,10000,0.00493029167494176
+"uneven",0.25,40,1,"fixed","true","commitment_sd",0.0462,10000,0.00209917983984222
+"equal",0,3,3,"fixed","estimated","stated SE",3e-04,10000,0.000173179098045925
+"equal",0,3,3,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0,3,3,"fixed","true","stated SE",3e-04,10000,0.000173179098045925
+"equal",0,3,3,"fixed","true","commitment_sd",3e-04,10000,0.000173179098045925
+"uneven",0,3,3,"fixed","estimated","stated SE",0.0022,10000,0.000468525346166032
+"uneven",0,3,3,"fixed","estimated","commitment_sd",7e-04,10000,0.000264482513599671
+"uneven",0,3,3,"fixed","true","stated SE",0.0022,10000,0.000468525346166032
+"uneven",0,3,3,"fixed","true","commitment_sd",0.0022,10000,0.000468525346166032
+"equal",0.05,3,3,"fixed","estimated","stated SE",8e-04,10000,0.000282729552753157
+"equal",0.05,3,3,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.05,3,3,"fixed","true","stated SE",8e-04,10000,0.000282729552753157
+"equal",0.05,3,3,"fixed","true","commitment_sd",4e-04,10000,0.0001999599959992
+"uneven",0.05,3,3,"fixed","estimated","stated SE",0.0084,10000,0.000912657657613193
+"uneven",0.05,3,3,"fixed","estimated","commitment_sd",6e-04,10000,0.000244875478560022
+"uneven",0.05,3,3,"fixed","true","stated SE",0.0084,10000,0.000912657657613193
+"uneven",0.05,3,3,"fixed","true","commitment_sd",0.0017,10000,0.000411959949509658
+"equal",0.15,3,3,"fixed","estimated","stated SE",0.0148,10000,0.00120751645951515
+"equal",0.15,3,3,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.15,3,3,"fixed","true","stated SE",0.0148,10000,0.00120751645951515
+"equal",0.15,3,3,"fixed","true","commitment_sd",3e-04,10000,0.000173179098045925
+"uneven",0.15,3,3,"fixed","estimated","stated SE",0.0386,10000,0.00192639663620969
+"uneven",0.15,3,3,"fixed","estimated","commitment_sd",1e-04,10000,9.99949998749937e-05
+"uneven",0.15,3,3,"fixed","true","stated SE",0.0386,10000,0.00192639663620969
+"uneven",0.15,3,3,"fixed","true","commitment_sd",3e-04,10000,0.000173179098045925
+"equal",0.25,3,3,"fixed","estimated","stated SE",0.0373,10000,0.00189495936631897
+"equal",0.25,3,3,"fixed","estimated","commitment_sd",0,10000,0
+"equal",0.25,3,3,"fixed","true","stated SE",0.0373,10000,0.00189495936631897
+"equal",0.25,3,3,"fixed","true","commitment_sd",5e-04,10000,0.000223550889061082
+"uneven",0.25,3,3,"fixed","estimated","stated SE",0.0681,10000,0.002519174269478
+"uneven",0.25,3,3,"fixed","estimated","commitment_sd",3e-04,10000,0.000173179098045925
+"uneven",0.25,3,3,"fixed","true","stated SE",0.0681,10000,0.002519174269478
+"uneven",0.25,3,3,"fixed","true","commitment_sd",4e-04,10000,0.0001999599959992
+"equal",0,5,3,"fixed","estimated","stated SE",0.0091,10000,0.000949588858401361
+"equal",0,5,3,"fixed","estimated","commitment_sd",0.0019,10000,0.000435475602072033
+"equal",0,5,3,"fixed","true","stated SE",0.0091,10000,0.000949588858401361
+"equal",0,5,3,"fixed","true","commitment_sd",0.0091,10000,0.000949588858401361
+"uneven",0,5,3,"fixed","estimated","stated SE",0.009,10000,0.000944404574321832
+"uneven",0,5,3,"fixed","estimated","commitment_sd",0.0029,10000,0.000537735064878607
+"uneven",0,5,3,"fixed","true","stated SE",0.009,10000,0.000944404574321832
+"uneven",0,5,3,"fixed","true","commitment_sd",0.009,10000,0.000944404574321832
+"equal",0.05,5,3,"fixed","estimated","stated SE",0.0153,10000,0.00122743268654538
+"equal",0.05,5,3,"fixed","estimated","commitment_sd",0.0024,10000,0.000489309717867937
+"equal",0.05,5,3,"fixed","true","stated SE",0.0153,10000,0.00122743268654538
+"equal",0.05,5,3,"fixed","true","commitment_sd",0.0086,10000,0.000923365583070974
+"uneven",0.05,5,3,"fixed","estimated","stated SE",0.028,10000,0.0016497272501841
+"uneven",0.05,5,3,"fixed","estimated","commitment_sd",0.0052,10000,0.000719232924719107
+"uneven",0.05,5,3,"fixed","true","stated SE",0.028,10000,0.0016497272501841
+"uneven",0.05,5,3,"fixed","true","commitment_sd",0.0102,10000,0.00100478654449589
+"equal",0.15,5,3,"fixed","estimated","stated SE",0.0585,10000,0.0023468649300716
+"equal",0.15,5,3,"fixed","estimated","commitment_sd",0.0031,10000,0.000555912762940374
+"equal",0.15,5,3,"fixed","true","stated SE",0.0585,10000,0.0023468649300716
+"equal",0.15,5,3,"fixed","true","commitment_sd",0.0077,10000,0.000874111548945557
+"uneven",0.15,5,3,"fixed","estimated","stated SE",0.1034,10000,0.00304480606935811
+"uneven",0.15,5,3,"fixed","estimated","commitment_sd",0.0033,10000,0.000573507628545602
+"uneven",0.15,5,3,"fixed","true","stated SE",0.1034,10000,0.00304480606935811
+"uneven",0.15,5,3,"fixed","true","commitment_sd",0.0062,10000,0.000784956049725079
+"equal",0.25,5,3,"fixed","estimated","stated SE",0.1017,10000,0.00302253387077796
+"equal",0.25,5,3,"fixed","estimated","commitment_sd",0.0033,10000,0.000573507628545602
+"equal",0.25,5,3,"fixed","true","stated SE",0.1017,10000,0.00302253387077796
+"equal",0.25,5,3,"fixed","true","commitment_sd",0.0092,10000,0.000954743944730732
+"uneven",0.25,5,3,"fixed","estimated","stated SE",0.1535,10000,0.00360468791991762
+"uneven",0.25,5,3,"fixed","estimated","commitment_sd",0.003,10000,0.000546900356555013
+"uneven",0.25,5,3,"fixed","true","stated SE",0.1535,10000,0.00360468791991762
+"uneven",0.25,5,3,"fixed","true","commitment_sd",0.0064,10000,0.000797435890840135
+"equal",0,10,3,"fixed","estimated","stated SE",0.0238,10000,0.00152425588402997
+"equal",0,10,3,"fixed","estimated","commitment_sd",0.0129,10000,0.00112843209809009
+"equal",0,10,3,"fixed","true","stated SE",0.0238,10000,0.00152425588402997
+"equal",0,10,3,"fixed","true","commitment_sd",0.0238,10000,0.00152425588402997
+"uneven",0,10,3,"fixed","estimated","stated SE",0.0266,10000,0.00160911279902933
+"uneven",0,10,3,"fixed","estimated","commitment_sd",0.0181,10000,0.00133313127635653
+"uneven",0,10,3,"fixed","true","stated SE",0.0266,10000,0.00160911279902933
+"uneven",0,10,3,"fixed","true","commitment_sd",0.0266,10000,0.00160911279902933
+"equal",0.05,10,3,"fixed","estimated","stated SE",0.0409,10000,0.0019805855194866
+"equal",0.05,10,3,"fixed","estimated","commitment_sd",0.0198,10000,0.00139312454576036
+"equal",0.05,10,3,"fixed","true","stated SE",0.0409,10000,0.0019805855194866
+"equal",0.05,10,3,"fixed","true","commitment_sd",0.0255,10000,0.001576380347505
+"uneven",0.05,10,3,"fixed","estimated","stated SE",0.0646,10000,0.00245818713689581
+"uneven",0.05,10,3,"fixed","estimated","commitment_sd",0.0246,10000,0.00154902679124668
+"uneven",0.05,10,3,"fixed","true","stated SE",0.0646,10000,0.00245818713689581
+"uneven",0.05,10,3,"fixed","true","commitment_sd",0.0268,10000,0.00161498482965011
+"equal",0.15,10,3,"fixed","estimated","stated SE",0.1291,10000,0.003353105873664
+"equal",0.15,10,3,"fixed","estimated","commitment_sd",0.0194,10000,0.00137926212157081
+"equal",0.15,10,3,"fixed","true","stated SE",0.1291,10000,0.003353105873664
+"equal",0.15,10,3,"fixed","true","commitment_sd",0.0239,10000,0.00152737650891979
+"uneven",0.15,10,3,"fixed","estimated","stated SE",0.2183,10000,0.00413092132580615
+"uneven",0.15,10,3,"fixed","estimated","commitment_sd",0.0196,10000,0.0013862121049825
+"uneven",0.15,10,3,"fixed","true","stated SE",0.2183,10000,0.00413092132580615
+"uneven",0.15,10,3,"fixed","true","commitment_sd",0.0261,10000,0.00159432713079844
+"equal",0.25,10,3,"fixed","estimated","stated SE",0.201,10000,0.00400748050525514
+"equal",0.25,10,3,"fixed","estimated","commitment_sd",0.022,10000,0.00146683332386471
+"equal",0.25,10,3,"fixed","true","stated SE",0.201,10000,0.00400748050525514
+"equal",0.25,10,3,"fixed","true","commitment_sd",0.0247,10000,0.00155209245858615
+"uneven",0.25,10,3,"fixed","estimated","stated SE",0.295,10000,0.00456042761152943
+"uneven",0.25,10,3,"fixed","estimated","commitment_sd",0.0189,10000,0.00136171913403609
+"uneven",0.25,10,3,"fixed","true","stated SE",0.295,10000,0.00456042761152943
+"uneven",0.25,10,3,"fixed","true","commitment_sd",0.0242,10000,0.00153669645668883
+"equal",0,40,3,"fixed","estimated","stated SE",0.0404,10000,0.00196895505281355
+"equal",0,40,3,"fixed","estimated","commitment_sd",0.0312,10000,0.00173857872988254
+"equal",0,40,3,"fixed","true","stated SE",0.0404,10000,0.00196895505281355
+"equal",0,40,3,"fixed","true","commitment_sd",0.0404,10000,0.00196895505281355
+"uneven",0,40,3,"fixed","estimated","stated SE",0.0418,10000,0.00200131856534636
+"uneven",0,40,3,"fixed","estimated","commitment_sd",0.0333,10000,0.0017941881172274
+"uneven",0,40,3,"fixed","true","stated SE",0.0418,10000,0.00200131856534636
+"uneven",0,40,3,"fixed","true","commitment_sd",0.0418,10000,0.00200131856534636
+"equal",0.05,40,3,"fixed","estimated","stated SE",0.0682,10000,0.00252088793880252
+"equal",0.05,40,3,"fixed","estimated","commitment_sd",0.0386,10000,0.00192639663620969
+"equal",0.05,40,3,"fixed","true","stated SE",0.0682,10000,0.00252088793880252
+"equal",0.05,40,3,"fixed","true","commitment_sd",0.0419,10000,0.00200360649829252
+"uneven",0.05,40,3,"fixed","estimated","stated SE",0.1214,10000,0.00326591549186442
+"uneven",0.05,40,3,"fixed","estimated","commitment_sd",0.0433,10000,0.00203531594598971
+"uneven",0.05,40,3,"fixed","true","stated SE",0.1214,10000,0.00326591549186442
+"uneven",0.05,40,3,"fixed","true","commitment_sd",0.0434,10000,0.00203755834272298
+"equal",0.15,40,3,"fixed","estimated","stated SE",0.2214,10000,0.00415189161708251
+"equal",0.15,40,3,"fixed","estimated","commitment_sd",0.0413,10000,0.00198983190244804
+"equal",0.15,40,3,"fixed","true","stated SE",0.2214,10000,0.00415189161708251
+"equal",0.15,40,3,"fixed","true","commitment_sd",0.0427,10000,0.00202179895142915
+"uneven",0.15,40,3,"fixed","estimated","stated SE",0.3644,10000,0.00481261508953292
+"uneven",0.15,40,3,"fixed","estimated","commitment_sd",0.0368,10000,0.00188270443777031
+"uneven",0.15,40,3,"fixed","true","stated SE",0.3644,10000,0.00481261508953292
+"uneven",0.15,40,3,"fixed","true","commitment_sd",0.0394,10000,0.00194544699233878
+"equal",0.25,40,3,"fixed","estimated","stated SE",0.3755,10000,0.00484251742381997
+"equal",0.25,40,3,"fixed","estimated","commitment_sd",0.042,10000,0.0020058913230781
+"equal",0.25,40,3,"fixed","true","stated SE",0.3755,10000,0.00484251742381997
+"equal",0.25,40,3,"fixed","true","commitment_sd",0.0439,10000,0.00204872618961149
+"uneven",0.25,40,3,"fixed","estimated","stated SE",0.5085,10000,0.00499927744779183
+"uneven",0.25,40,3,"fixed","estimated","commitment_sd",0.0436,10000,0.0020420342798298
+"uneven",0.25,40,3,"fixed","true","stated SE",0.5085,10000,0.00499927744779183
+"uneven",0.25,40,3,"fixed","true","commitment_sd",0.0423,10000,0.00201272725424981
+"equal",0,3,10,"fixed","estimated","stated SE",0.0055,10000,0.000739577582137263
+"equal",0,3,10,"fixed","estimated","commitment_sd",0.0032,10000,0.000564779603031129
+"equal",0,3,10,"fixed","true","stated SE",0.0055,10000,0.000739577582137263
+"equal",0,3,10,"fixed","true","commitment_sd",0.0055,10000,0.000739577582137263
+"uneven",0,3,10,"fixed","estimated","stated SE",0.0052,10000,0.000719232924719107
+"uneven",0,3,10,"fixed","estimated","commitment_sd",0.0035,10000,0.000590571756859401
+"uneven",0,3,10,"fixed","true","stated SE",0.0052,10000,0.000719232924719107
+"uneven",0,3,10,"fixed","true","commitment_sd",0.0052,10000,0.000719232924719107
+"equal",0.05,3,10,"fixed","estimated","stated SE",0.0083,10000,0.000907254650029417
+"equal",0.05,3,10,"fixed","estimated","commitment_sd",0.0035,10000,0.000590571756859401
+"equal",0.05,3,10,"fixed","true","stated SE",0.0083,10000,0.000907254650029417
+"equal",0.05,3,10,"fixed","true","commitment_sd",0.0055,10000,0.000739577582137263
+"uneven",0.05,3,10,"fixed","estimated","stated SE",0.0123,10000,0.00110221186711086
+"uneven",0.05,3,10,"fixed","estimated","commitment_sd",0.0038,10000,0.000615269046840486
+"uneven",0.05,3,10,"fixed","true","stated SE",0.0123,10000,0.00110221186711086
+"uneven",0.05,3,10,"fixed","true","commitment_sd",0.0042,10000,0.000646711682281989
+"equal",0.15,3,10,"fixed","estimated","stated SE",0.0246,10000,0.00154902679124668
+"equal",0.15,3,10,"fixed","estimated","commitment_sd",0.0033,10000,0.000573507628545602
+"equal",0.15,3,10,"fixed","true","stated SE",0.0246,10000,0.00154902679124668
+"equal",0.15,3,10,"fixed","true","commitment_sd",0.0033,10000,0.000573507628545602
+"uneven",0.15,3,10,"fixed","estimated","stated SE",0.0465,10000,0.00210565310533335
+"uneven",0.15,3,10,"fixed","estimated","commitment_sd",0.0022,10000,0.000468525346166032
+"uneven",0.15,3,10,"fixed","true","stated SE",0.0465,10000,0.00210565310533335
+"uneven",0.15,3,10,"fixed","true","commitment_sd",0.0032,10000,0.000564779603031129
+"equal",0.25,3,10,"fixed","estimated","stated SE",0.0421,10000,0.00200817305031215
+"equal",0.25,3,10,"fixed","estimated","commitment_sd",0.0035,10000,0.000590571756859401
+"equal",0.25,3,10,"fixed","true","stated SE",0.0421,10000,0.00200817305031215
+"equal",0.25,3,10,"fixed","true","commitment_sd",0.0043,10000,0.000654332484292198
+"uneven",0.25,3,10,"fixed","estimated","stated SE",0.0619,10000,0.00240973836754117
+"uneven",0.25,3,10,"fixed","estimated","commitment_sd",0.001,10000,0.000316069612585582
+"uneven",0.25,3,10,"fixed","true","stated SE",0.0619,10000,0.00240973836754117
+"uneven",0.25,3,10,"fixed","true","commitment_sd",0.0018,10000,0.000423882059068322
+"equal",0,5,10,"fixed","estimated","stated SE",0.0194,10000,0.00137926212157081
+"equal",0,5,10,"fixed","estimated","commitment_sd",0.0152,10000,0.00122347701245262
+"equal",0,5,10,"fixed","true","stated SE",0.0194,10000,0.00137926212157081
+"equal",0,5,10,"fixed","true","commitment_sd",0.0194,10000,0.00137926212157081
+"uneven",0,5,10,"fixed","estimated","stated SE",0.0175,10000,0.00131124940419434
+"uneven",0,5,10,"fixed","estimated","commitment_sd",0.0134,10000,0.00114980172203733
+"uneven",0,5,10,"fixed","true","stated SE",0.0175,10000,0.00131124940419434
+"uneven",0,5,10,"fixed","true","commitment_sd",0.0175,10000,0.00131124940419434
+"equal",0.05,5,10,"fixed","estimated","stated SE",0.0251,10000,0.00156428865622685
+"equal",0.05,5,10,"fixed","estimated","commitment_sd",0.0164,10000,0.00127008031242123
+"equal",0.05,5,10,"fixed","true","stated SE",0.0251,10000,0.00156428865622685
+"equal",0.05,5,10,"fixed","true","commitment_sd",0.0184,10000,0.00134392856953039
+"uneven",0.05,5,10,"fixed","estimated","stated SE",0.0318,10000,0.00175467261903752
+"uneven",0.05,5,10,"fixed","estimated","commitment_sd",0.0161,10000,0.0012586020022231
+"uneven",0.05,5,10,"fixed","true","stated SE",0.0318,10000,0.00175467261903752
+"uneven",0.05,5,10,"fixed","true","commitment_sd",0.016,10000,0.00125475097130865
+"equal",0.15,5,10,"fixed","estimated","stated SE",0.0531,10000,0.0022423289232403
+"equal",0.15,5,10,"fixed","estimated","commitment_sd",0.0194,10000,0.00137926212157081
+"equal",0.15,5,10,"fixed","true","stated SE",0.0531,10000,0.0022423289232403
+"equal",0.15,5,10,"fixed","true","commitment_sd",0.0185,10000,0.00134750695731043
+"uneven",0.15,5,10,"fixed","estimated","stated SE",0.0813,10000,0.00273295279871424
+"uneven",0.15,5,10,"fixed","estimated","commitment_sd",0.0095,10000,0.000970038659023443
+"uneven",0.15,5,10,"fixed","true","stated SE",0.0813,10000,0.00273295279871424
+"uneven",0.15,5,10,"fixed","true","commitment_sd",0.0121,10000,0.00109332474590123
+"equal",0.25,5,10,"fixed","estimated","stated SE",0.0677,10000,0.00251230392269725
+"equal",0.25,5,10,"fixed","estimated","commitment_sd",0.0178,10000,0.0013222390101642
+"equal",0.25,5,10,"fixed","true","stated SE",0.0677,10000,0.00251230392269725
+"equal",0.25,5,10,"fixed","true","commitment_sd",0.0173,10000,0.00130386770801336
+"uneven",0.25,5,10,"fixed","estimated","stated SE",0.1035,10000,0.00304610817273451
+"uneven",0.25,5,10,"fixed","estimated","commitment_sd",0.0105,10000,0.00101930123123638
+"uneven",0.25,5,10,"fixed","true","stated SE",0.1035,10000,0.00304610817273451
+"uneven",0.25,5,10,"fixed","true","commitment_sd",0.0137,10000,0.00116242462121206
+"equal",0,10,10,"fixed","estimated","stated SE",0.0308,10000,0.00172775461220626
+"equal",0,10,10,"fixed","estimated","commitment_sd",0.0271,10000,0.0016237484411078
+"equal",0,10,10,"fixed","true","stated SE",0.0308,10000,0.00172775461220626
+"equal",0,10,10,"fixed","true","commitment_sd",0.0308,10000,0.00172775461220626
+"uneven",0,10,10,"fixed","estimated","stated SE",0.0312,10000,0.00173857872988254
+"uneven",0,10,10,"fixed","estimated","commitment_sd",0.0247,10000,0.00155209245858615
+"uneven",0,10,10,"fixed","true","stated SE",0.0312,10000,0.00173857872988254
+"uneven",0,10,10,"fixed","true","commitment_sd",0.0312,10000,0.00173857872988254
+"equal",0.05,10,10,"fixed","estimated","stated SE",0.0386,10000,0.00192639663620969
+"equal",0.05,10,10,"fixed","estimated","commitment_sd",0.0257,10000,0.00158238775273319
+"equal",0.05,10,10,"fixed","true","stated SE",0.0386,10000,0.00192639663620969
+"equal",0.05,10,10,"fixed","true","commitment_sd",0.029,10000,0.0016780643611018
+"uneven",0.05,10,10,"fixed","estimated","stated SE",0.0589,10000,0.00235437443920885
+"uneven",0.05,10,10,"fixed","estimated","commitment_sd",0.0305,10000,0.00171958570591872
+"uneven",0.05,10,10,"fixed","true","stated SE",0.0589,10000,0.00235437443920885
+"uneven",0.05,10,10,"fixed","true","commitment_sd",0.0297,10000,0.00169758387127117
+"equal",0.15,10,10,"fixed","estimated","stated SE",0.0866,10000,0.00281248004437365
+"equal",0.15,10,10,"fixed","estimated","commitment_sd",0.0288,10000,0.0016724401334577
+"equal",0.15,10,10,"fixed","true","stated SE",0.0866,10000,0.00281248004437365
+"equal",0.15,10,10,"fixed","true","commitment_sd",0.03,10000,0.0017058722109232
+"uneven",0.15,10,10,"fixed","estimated","stated SE",0.1527,10000,0.00359698081729664
+"uneven",0.15,10,10,"fixed","estimated","commitment_sd",0.0255,10000,0.001576380347505
+"uneven",0.15,10,10,"fixed","true","stated SE",0.1527,10000,0.00359698081729664
+"uneven",0.15,10,10,"fixed","true","commitment_sd",0.0271,10000,0.0016237484411078
+"equal",0.25,10,10,"fixed","estimated","stated SE",0.1129,10000,0.00316470519954071
+"equal",0.25,10,10,"fixed","estimated","commitment_sd",0.0302,10000,0.0017113725485703
+"equal",0.25,10,10,"fixed","true","stated SE",0.1129,10000,0.00316470519954071
+"equal",0.25,10,10,"fixed","true","commitment_sd",0.0298,10000,0.00170035172831976
+"uneven",0.25,10,10,"fixed","estimated","stated SE",0.1873,10000,0.00390152162623764
+"uneven",0.25,10,10,"fixed","estimated","commitment_sd",0.022,10000,0.00146683332386471
+"uneven",0.25,10,10,"fixed","true","stated SE",0.1873,10000,0.00390152162623764
+"uneven",0.25,10,10,"fixed","true","commitment_sd",0.0255,10000,0.001576380347505
+"equal",0,40,10,"fixed","estimated","stated SE",0.0419,10000,0.00200360649829252
+"equal",0,40,10,"fixed","estimated","commitment_sd",0.0351,10000,0.00184032578637588
+"equal",0,40,10,"fixed","true","stated SE",0.0419,10000,0.00200360649829252
+"equal",0,40,10,"fixed","true","commitment_sd",0.0419,10000,0.00200360649829252
+"uneven",0,40,10,"fixed","estimated","stated SE",0.0464,10000,0.00210349803898173
+"uneven",0,40,10,"fixed","estimated","commitment_sd",0.0382,10000,0.00191678793819243
+"uneven",0,40,10,"fixed","true","stated SE",0.0464,10000,0.00210349803898173
+"uneven",0,40,10,"fixed","true","commitment_sd",0.0464,10000,0.00210349803898173
+"equal",0.05,40,10,"fixed","estimated","stated SE",0.0636,10000,0.00244039013274517
+"equal",0.05,40,10,"fixed","estimated","commitment_sd",0.0421,10000,0.00200817305031215
+"equal",0.05,40,10,"fixed","true","stated SE",0.0636,10000,0.00244039013274517
+"equal",0.05,40,10,"fixed","true","commitment_sd",0.0434,10000,0.00203755834272298
+"uneven",0.05,40,10,"fixed","estimated","stated SE",0.1036,10000,0.00304740939159805
+"uneven",0.05,40,10,"fixed","estimated","commitment_sd",0.0416,10000,0.0019967333322204
+"uneven",0.05,40,10,"fixed","true","stated SE",0.1036,10000,0.00304740939159805
+"uneven",0.05,40,10,"fixed","true","commitment_sd",0.0407,10000,0.00197594306598141
+"equal",0.15,40,10,"fixed","estimated","stated SE",0.1804,10000,0.00384520272547495
+"equal",0.15,40,10,"fixed","estimated","commitment_sd",0.0435,10000,0.00203979778409528
+"equal",0.15,40,10,"fixed","true","stated SE",0.1804,10000,0.00384520272547495
+"equal",0.15,40,10,"fixed","true","commitment_sd",0.0451,10000,0.00207523468552354
+"uneven",0.15,40,10,"fixed","estimated","stated SE",0.3365,10000,0.00472512169155462
+"uneven",0.15,40,10,"fixed","estimated","commitment_sd",0.0402,10000,0.00196428002077097
+"uneven",0.15,40,10,"fixed","true","stated SE",0.3365,10000,0.00472512169155462
+"uneven",0.15,40,10,"fixed","true","commitment_sd",0.0435,10000,0.00203979778409528
+"equal",0.25,40,10,"fixed","estimated","stated SE",0.2666,10000,0.00442181455965761
+"equal",0.25,40,10,"fixed","estimated","commitment_sd",0.0444,10000,0.00205982135147687
+"equal",0.25,40,10,"fixed","true","stated SE",0.2666,10000,0.00442181455965761
+"equal",0.25,40,10,"fixed","true","commitment_sd",0.0449,10000,0.0020708449966137
+"uneven",0.25,40,10,"fixed","estimated","stated SE",0.426,10000,0.00494493680444958
+"uneven",0.25,40,10,"fixed","estimated","commitment_sd",0.0369,10000,0.00188516285768631
+"uneven",0.25,40,10,"fixed","true","stated SE",0.426,10000,0.00494493680444958
+"uneven",0.25,40,10,"fixed","true","commitment_sd",0.0426,10000,0.00201953559017909
+"equal",0,3,30,"fixed","estimated","stated SE",0.0177,10000,0.00131858674344921
+"equal",0,3,30,"fixed","estimated","commitment_sd",0.0153,10000,0.00122743268654538
+"equal",0,3,30,"fixed","true","stated SE",0.0177,10000,0.00131858674344921
+"equal",0,3,30,"fixed","true","commitment_sd",0.0177,10000,0.00131858674344921
+"uneven",0,3,30,"fixed","estimated","stated SE",0.0143,10000,0.00118724513054381
+"uneven",0,3,30,"fixed","estimated","commitment_sd",0.0127,10000,0.0011197638143823
+"uneven",0,3,30,"fixed","true","stated SE",0.0143,10000,0.00118724513054381
+"uneven",0,3,30,"fixed","true","commitment_sd",0.0143,10000,0.00118724513054381
+"equal",0.05,3,30,"fixed","estimated","stated SE",0.0225,10000,0.00148302899499639
+"equal",0.05,3,30,"fixed","estimated","commitment_sd",0.0166,10000,0.00127767131923668
+"equal",0.05,3,30,"fixed","true","stated SE",0.0225,10000,0.00148302899499639
+"equal",0.05,3,30,"fixed","true","commitment_sd",0.0177,10000,0.00131858674344921
+"uneven",0.05,3,30,"fixed","estimated","stated SE",0.0242,10000,0.00153669645668883
+"uneven",0.05,3,30,"fixed","estimated","commitment_sd",0.0131,10000,0.00113703078234496
+"uneven",0.05,3,30,"fixed","true","stated SE",0.0242,10000,0.00153669645668883
+"uneven",0.05,3,30,"fixed","true","commitment_sd",0.0127,10000,0.0011197638143823
+"equal",0.15,3,30,"fixed","estimated","stated SE",0.0357,10000,0.00185541127516246
+"equal",0.15,3,30,"fixed","estimated","commitment_sd",0.0175,10000,0.00131124940419434
+"equal",0.15,3,30,"fixed","true","stated SE",0.0357,10000,0.00185541127516246
+"equal",0.15,3,30,"fixed","true","commitment_sd",0.0174,10000,0.001307564147566
+"uneven",0.15,3,30,"fixed","estimated","stated SE",0.0462,10000,0.00209917983984222
+"uneven",0.15,3,30,"fixed","estimated","commitment_sd",0.0103,10000,0.00100964894889263
+"uneven",0.15,3,30,"fixed","true","stated SE",0.0462,10000,0.00209917983984222
+"uneven",0.15,3,30,"fixed","true","commitment_sd",0.0091,10000,0.000949588858401361
+"equal",0.25,3,30,"fixed","estimated","stated SE",0.0459,10000,0.00209268225012781
+"equal",0.25,3,30,"fixed","estimated","commitment_sd",0.0172,10000,0.00130015999015506
+"equal",0.25,3,30,"fixed","true","stated SE",0.0459,10000,0.00209268225012781
+"equal",0.25,3,30,"fixed","true","commitment_sd",0.0172,10000,0.00130015999015506
+"uneven",0.25,3,30,"fixed","estimated","stated SE",0.0554,10000,0.00228759349535707
+"uneven",0.25,3,30,"fixed","estimated","commitment_sd",0.0095,10000,0.000970038659023443
+"uneven",0.25,3,30,"fixed","true","stated SE",0.0554,10000,0.00228759349535707
+"uneven",0.25,3,30,"fixed","true","commitment_sd",0.0092,10000,0.000954743944730732
+"equal",0,5,30,"fixed","estimated","stated SE",0.0277,10000,0.0016411188256796
+"equal",0,5,30,"fixed","estimated","commitment_sd",0.0263,10000,0.00160025966642917
+"equal",0,5,30,"fixed","true","stated SE",0.0277,10000,0.0016411188256796
+"equal",0,5,30,"fixed","true","commitment_sd",0.0277,10000,0.0016411188256796
+"uneven",0,5,30,"fixed","estimated","stated SE",0.0228,10000,0.00149265401215419
+"uneven",0,5,30,"fixed","estimated","commitment_sd",0.0211,10000,0.00143717744207179
+"uneven",0,5,30,"fixed","true","stated SE",0.0228,10000,0.00149265401215419
+"uneven",0,5,30,"fixed","true","commitment_sd",0.0228,10000,0.00149265401215419
+"equal",0.05,5,30,"fixed","estimated","stated SE",0.0335,10000,0.00179938183829892
+"equal",0.05,5,30,"fixed","estimated","commitment_sd",0.0299,10000,0.00170311449996763
+"equal",0.05,5,30,"fixed","true","stated SE",0.0335,10000,0.00179938183829892
+"equal",0.05,5,30,"fixed","true","commitment_sd",0.0284,10000,0.00166112732805165
+"uneven",0.05,5,30,"fixed","estimated","stated SE",0.0331,10000,0.00178897708202201
+"uneven",0.05,5,30,"fixed","estimated","commitment_sd",0.0233,10000,0.00150854598869242
+"uneven",0.05,5,30,"fixed","true","stated SE",0.0331,10000,0.00178897708202201
+"uneven",0.05,5,30,"fixed","true","commitment_sd",0.0225,10000,0.00148302899499639
+"equal",0.15,5,30,"fixed","estimated","stated SE",0.0458,10000,0.00209051094232965
+"equal",0.15,5,30,"fixed","estimated","commitment_sd",0.0274,10000,0.0016324594941376
+"equal",0.15,5,30,"fixed","true","stated SE",0.0458,10000,0.00209051094232965
+"equal",0.15,5,30,"fixed","true","commitment_sd",0.0273,10000,0.00162956159748565
+"uneven",0.15,5,30,"fixed","estimated","stated SE",0.061,10000,0.00239330315672712
+"uneven",0.15,5,30,"fixed","estimated","commitment_sd",0.024,10000,0.00153049011757672
+"uneven",0.15,5,30,"fixed","true","stated SE",0.061,10000,0.00239330315672712
+"uneven",0.15,5,30,"fixed","true","commitment_sd",0.0237,10000,0.00152112819972545
+"equal",0.25,5,30,"fixed","estimated","stated SE",0.0546,10000,0.00227197799285116
+"equal",0.25,5,30,"fixed","estimated","commitment_sd",0.0302,10000,0.0017113725485703
+"equal",0.25,5,30,"fixed","true","stated SE",0.0546,10000,0.00227197799285116
+"equal",0.25,5,30,"fixed","true","commitment_sd",0.029,10000,0.0016780643611018
+"uneven",0.25,5,30,"fixed","estimated","stated SE",0.0692,10000,0.00253793932157568
+"uneven",0.25,5,30,"fixed","estimated","commitment_sd",0.0209,10000,0.00143049606780305
+"uneven",0.25,5,30,"fixed","true","stated SE",0.0692,10000,0.00253793932157568
+"uneven",0.25,5,30,"fixed","true","commitment_sd",0.0206,10000,0.00142040980002251
+"equal",0,10,30,"fixed","estimated","stated SE",0.0392,10000,0.00194070502653031
+"equal",0,10,30,"fixed","estimated","commitment_sd",0.0371,10000,0.00189006851727656
+"equal",0,10,30,"fixed","true","stated SE",0.0392,10000,0.00194070502653031
+"equal",0,10,30,"fixed","true","commitment_sd",0.0392,10000,0.00194070502653031
+"uneven",0,10,30,"fixed","estimated","stated SE",0.0294,10000,0.00168924953751659
+"uneven",0,10,30,"fixed","estimated","commitment_sd",0.0271,10000,0.0016237484411078
+"uneven",0,10,30,"fixed","true","stated SE",0.0294,10000,0.00168924953751659
+"uneven",0,10,30,"fixed","true","commitment_sd",0.0294,10000,0.00168924953751659
+"equal",0.05,10,30,"fixed","estimated","stated SE",0.041,10000,0.00198290191386261
+"equal",0.05,10,30,"fixed","estimated","commitment_sd",0.0352,10000,0.00184284996676344
+"equal",0.05,10,30,"fixed","true","stated SE",0.041,10000,0.00198290191386261
+"equal",0.05,10,30,"fixed","true","commitment_sd",0.0346,10000,0.00182764438554113
+"uneven",0.05,10,30,"fixed","estimated","stated SE",0.047,10000,0.00211638843315682
+"uneven",0.05,10,30,"fixed","estimated","commitment_sd",0.0359,10000,0.00186040828852164
+"uneven",0.05,10,30,"fixed","true","stated SE",0.047,10000,0.00211638843315682
+"uneven",0.05,10,30,"fixed","true","commitment_sd",0.0349,10000,0.00183526537590617
+"equal",0.15,10,30,"fixed","estimated","stated SE",0.0611,10000,0.0023951365305552
+"equal",0.15,10,30,"fixed","estimated","commitment_sd",0.0382,10000,0.00191678793819243
+"equal",0.15,10,30,"fixed","true","stated SE",0.0611,10000,0.0023951365305552
+"equal",0.15,10,30,"fixed","true","commitment_sd",0.0368,10000,0.00188270443777031
+"uneven",0.15,10,30,"fixed","estimated","stated SE",0.0884,10000,0.00283875747467092
+"uneven",0.15,10,30,"fixed","estimated","commitment_sd",0.0356,10000,0.00185290690537868
+"uneven",0.15,10,30,"fixed","true","stated SE",0.0884,10000,0.00283875747467092
+"uneven",0.15,10,30,"fixed","true","commitment_sd",0.034,10000,0.00181229136730273
+"equal",0.25,10,30,"fixed","estimated","stated SE",0.0749,10000,0.00263229918512315
+"equal",0.25,10,30,"fixed","estimated","commitment_sd",0.0377,10000,0.00190469708877816
+"equal",0.25,10,30,"fixed","true","stated SE",0.0749,10000,0.00263229918512315
+"equal",0.25,10,30,"fixed","true","commitment_sd",0.0371,10000,0.00189006851727656
+"uneven",0.25,10,30,"fixed","estimated","stated SE",0.1044,10000,0.00305778743538527
+"uneven",0.25,10,30,"fixed","estimated","commitment_sd",0.0281,10000,0.00165258554997918
+"uneven",0.25,10,30,"fixed","true","stated SE",0.1044,10000,0.00305778743538527
+"uneven",0.25,10,30,"fixed","true","commitment_sd",0.0293,10000,0.00168646108760327
+"equal",0,40,30,"fixed","estimated","stated SE",0.0441,10000,0.0020531729103999
+"equal",0,40,30,"fixed","estimated","commitment_sd",0.0398,10000,0.00195489027825093
+"equal",0,40,30,"fixed","true","stated SE",0.0441,10000,0.0020531729103999
+"equal",0,40,30,"fixed","true","commitment_sd",0.0441,10000,0.0020531729103999
+"uneven",0,40,30,"fixed","estimated","stated SE",0.0481,10000,0.00213977545550929
+"uneven",0,40,30,"fixed","estimated","commitment_sd",0.0442,10000,0.00205539193342778
+"uneven",0,40,30,"fixed","true","stated SE",0.0481,10000,0.00213977545550929
+"uneven",0,40,30,"fixed","true","commitment_sd",0.0481,10000,0.00213977545550929
+"equal",0.05,40,30,"fixed","estimated","stated SE",0.0587,10000,0.00235062353429893
+"equal",0.05,40,30,"fixed","estimated","commitment_sd",0.0451,10000,0.00207523468552354
+"equal",0.05,40,30,"fixed","true","stated SE",0.0587,10000,0.00235062353429893
+"equal",0.05,40,30,"fixed","true","commitment_sd",0.0458,10000,0.00209051094232965
+"uneven",0.05,40,30,"fixed","estimated","stated SE",0.0815,10000,0.00273601443709641
+"uneven",0.05,40,30,"fixed","estimated","commitment_sd",0.0486,10000,0.00215030323442997
+"uneven",0.05,40,30,"fixed","true","stated SE",0.0815,10000,0.00273601443709641
+"uneven",0.05,40,30,"fixed","true","commitment_sd",0.0484,10000,0.00214609971809327
+"equal",0.15,40,30,"fixed","estimated","stated SE",0.1151,10000,0.00319142585688592
+"equal",0.15,40,30,"fixed","estimated","commitment_sd",0.0442,10000,0.00205539193342778
+"equal",0.15,40,30,"fixed","true","stated SE",0.1151,10000,0.00319142585688592
+"equal",0.15,40,30,"fixed","true","commitment_sd",0.0439,10000,0.00204872618961149
+"uneven",0.15,40,30,"fixed","estimated","stated SE",0.2045,10000,0.00403335778229504
+"uneven",0.15,40,30,"fixed","estimated","commitment_sd",0.0452,10000,0.00207742532958468
+"uneven",0.15,40,30,"fixed","true","stated SE",0.2045,10000,0.00403335778229504
+"uneven",0.15,40,30,"fixed","true","commitment_sd",0.0459,10000,0.00209268225012781
+"equal",0.25,40,30,"fixed","estimated","stated SE",0.1555,10000,0.00362380670014282
+"equal",0.25,40,30,"fixed","estimated","commitment_sd",0.0449,10000,0.0020708449966137
+"equal",0.25,40,30,"fixed","true","stated SE",0.1555,10000,0.00362380670014282
+"equal",0.25,40,30,"fixed","true","commitment_sd",0.0448,10000,0.00206864593393843
+"uneven",0.25,40,30,"fixed","estimated","stated SE",0.2678,10000,0.00442812782110002
+"uneven",0.25,40,30,"fixed","estimated","commitment_sd",0.0412,10000,0.0019875250941812
+"uneven",0.25,40,30,"fixed","true","stated SE",0.2678,10000,0.00442812782110002
+"uneven",0.25,40,30,"fixed","true","commitment_sd",0.0421,10000,0.00200817305031215
+"equal",0,3,3,"random","estimated","stated SE",1e-04,10000,9.99949998749937e-05
+"equal",0,3,3,"random","estimated","commitment_sd",0,10000,0
+"equal",0,3,3,"random","true","stated SE",1e-04,10000,9.99949998749937e-05
+"equal",0,3,3,"random","true","commitment_sd",3e-04,10000,0.000173179098045925
+"uneven",0,3,3,"random","estimated","stated SE",9e-04,10000,0.000299864969611324
+"uneven",0,3,3,"random","estimated","commitment_sd",3e-04,10000,0.000173179098045925
+"uneven",0,3,3,"random","true","stated SE",9e-04,10000,0.000299864969611324
+"uneven",0,3,3,"random","true","commitment_sd",0.001,10000,0.000316069612585582
+"equal",0.05,3,3,"random","estimated","stated SE",0.0011,10000,0.000331480014480511
+"equal",0.05,3,3,"random","estimated","commitment_sd",0,10000,0
+"equal",0.05,3,3,"random","true","stated SE",0.0011,10000,0.000331480014480511
+"equal",0.05,3,3,"random","true","commitment_sd",8e-04,10000,0.000282729552753157
+"uneven",0.05,3,3,"random","estimated","stated SE",0.0026,10000,0.000509238647394323
+"uneven",0.05,3,3,"random","estimated","commitment_sd",7e-04,10000,0.000264482513599671
+"uneven",0.05,3,3,"random","true","stated SE",0.0026,10000,0.000509238647394323
+"uneven",0.05,3,3,"random","true","commitment_sd",0.001,10000,0.000316069612585582
+"equal",0.15,3,3,"random","estimated","stated SE",0.0058,10000,0.000759365524632242
+"equal",0.15,3,3,"random","estimated","commitment_sd",0,10000,0
+"equal",0.15,3,3,"random","true","stated SE",0.0058,10000,0.000759365524632242
+"equal",0.15,3,3,"random","true","commitment_sd",6e-04,10000,0.000244875478560022
+"uneven",0.15,3,3,"random","estimated","stated SE",0.0112,10000,0.00105235735375394
+"uneven",0.15,3,3,"random","estimated","commitment_sd",2e-04,10000,0.000141407213394508
+"uneven",0.15,3,3,"random","true","stated SE",0.0112,10000,0.00105235735375394
+"uneven",0.15,3,3,"random","true","commitment_sd",1e-04,10000,9.99949998749937e-05
+"equal",0.25,3,3,"random","estimated","stated SE",0.0093,10000,0.000959870303739
+"equal",0.25,3,3,"random","estimated","commitment_sd",0,10000,0
+"equal",0.25,3,3,"random","true","stated SE",0.0093,10000,0.000959870303739
+"equal",0.25,3,3,"random","true","commitment_sd",2e-04,10000,0.000141407213394508
+"uneven",0.25,3,3,"random","estimated","stated SE",0.0126,10000,0.00111540306616039
+"uneven",0.25,3,3,"random","estimated","commitment_sd",1e-04,10000,9.99949998749937e-05
+"uneven",0.25,3,3,"random","true","stated SE",0.0126,10000,0.00111540306616039
+"uneven",0.25,3,3,"random","true","commitment_sd",1e-04,10000,9.99949998749937e-05
+"equal",0,5,3,"random","estimated","stated SE",0.0059,10000,0.000765845284636525
+"equal",0,5,3,"random","estimated","commitment_sd",9e-04,10000,0.000299864969611324
+"equal",0,5,3,"random","true","stated SE",0.0059,10000,0.000765845284636525
+"equal",0,5,3,"random","true","commitment_sd",0.0073,10000,0.000851276100921434
+"uneven",0,5,3,"random","estimated","stated SE",0.0074,10000,0.000857043756175844
+"uneven",0,5,3,"random","estimated","commitment_sd",0.0049,10000,0.000698282893962039
+"uneven",0,5,3,"random","true","stated SE",0.0074,10000,0.000857043756175844
+"uneven",0,5,3,"random","true","commitment_sd",0.012,10000,0.0010888526071053
+"equal",0.05,5,3,"random","estimated","stated SE",0.0102,10000,0.00100478654449589
+"equal",0.05,5,3,"random","estimated","commitment_sd",0.0025,10000,0.000499374608885954
+"equal",0.05,5,3,"random","true","stated SE",0.0102,10000,0.00100478654449589
+"equal",0.05,5,3,"random","true","commitment_sd",0.0081,10000,0.000896347588829244
+"uneven",0.05,5,3,"random","estimated","stated SE",0.0157,10000,0.00124312147435397
+"uneven",0.05,5,3,"random","estimated","commitment_sd",0.0062,10000,0.000784956049725079
+"uneven",0.05,5,3,"random","true","stated SE",0.0157,10000,0.00124312147435397
+"uneven",0.05,5,3,"random","true","commitment_sd",0.0104,10000,0.00101448706250992
+"equal",0.15,5,3,"random","estimated","stated SE",0.0264,10000,0.00160321676637939
+"equal",0.15,5,3,"random","estimated","commitment_sd",0.0043,10000,0.000654332484292198
+"equal",0.15,5,3,"random","true","stated SE",0.0264,10000,0.00160321676637939
+"equal",0.15,5,3,"random","true","commitment_sd",0.0085,10000,0.000918027777357526
+"uneven",0.15,5,3,"random","estimated","stated SE",0.0383,10000,0.00191919540432964
+"uneven",0.15,5,3,"random","estimated","commitment_sd",0.0058,10000,0.000759365524632242
+"uneven",0.15,5,3,"random","true","stated SE",0.0383,10000,0.00191919540432964
+"uneven",0.15,5,3,"random","true","commitment_sd",0.0089,10000,0.000939190608982011
+"equal",0.25,5,3,"random","estimated","stated SE",0.0372,10000,0.00189251578593152
+"equal",0.25,5,3,"random","estimated","commitment_sd",0.0034,10000,0.000582103083654433
+"equal",0.25,5,3,"random","true","stated SE",0.0372,10000,0.00189251578593152
+"equal",0.25,5,3,"random","true","commitment_sd",0.01,10000,0.00099498743710662
+"uneven",0.25,5,3,"random","estimated","stated SE",0.0397,10000,0.00195253450673733
+"uneven",0.25,5,3,"random","estimated","commitment_sd",0.0066,10000,0.000809718469592981
+"uneven",0.25,5,3,"random","true","stated SE",0.0397,10000,0.00195253450673733
+"uneven",0.25,5,3,"random","true","commitment_sd",0.0057,10000,0.000752828665766654
+"equal",0,10,3,"random","estimated","stated SE",0.021,10000,0.00143384099536873
+"equal",0,10,3,"random","estimated","commitment_sd",0.0159,10000,0.00125088728509007
+"equal",0,10,3,"random","true","stated SE",0.021,10000,0.00143384099536873
+"equal",0,10,3,"random","true","commitment_sd",0.0274,10000,0.0016324594941376
+"uneven",0,10,3,"random","estimated","stated SE",0.0197,10000,0.00138967298311509
+"uneven",0,10,3,"random","estimated","commitment_sd",0.0222,10000,0.00147333499245759
+"uneven",0,10,3,"random","true","stated SE",0.0197,10000,0.00138967298311509
+"uneven",0,10,3,"random","true","commitment_sd",0.0313,10000,0.00174127281033157
+"equal",0.05,10,3,"random","estimated","stated SE",0.0293,10000,0.00168646108760327
+"equal",0.05,10,3,"random","estimated","commitment_sd",0.0177,10000,0.00131858674344921
+"equal",0.05,10,3,"random","true","stated SE",0.0293,10000,0.00168646108760327
+"equal",0.05,10,3,"random","true","commitment_sd",0.0254,10000,0.00157336709003335
+"uneven",0.05,10,3,"random","estimated","stated SE",0.04,10000,0.00195959179422654
+"uneven",0.05,10,3,"random","estimated","commitment_sd",0.0277,10000,0.0016411188256796
+"uneven",0.05,10,3,"random","true","stated SE",0.04,10000,0.00195959179422654
+"uneven",0.05,10,3,"random","true","commitment_sd",0.0289,10000,0.001675254905977
+"equal",0.15,10,3,"random","estimated","stated SE",0.0623,10000,0.0024169962763728
+"equal",0.15,10,3,"random","estimated","commitment_sd",0.0219,10000,0.00146357063375841
+"equal",0.15,10,3,"random","true","stated SE",0.0623,10000,0.0024169962763728
+"equal",0.15,10,3,"random","true","commitment_sd",0.0258,10000,0.00158538197290117
+"uneven",0.15,10,3,"random","estimated","stated SE",0.0787,10000,0.00269269957477621
+"uneven",0.15,10,3,"random","estimated","commitment_sd",0.025,10000,0.0015612494995996
+"uneven",0.15,10,3,"random","true","stated SE",0.0787,10000,0.00269269957477621
+"uneven",0.15,10,3,"random","true","commitment_sd",0.0222,10000,0.00147333499245759
+"equal",0.25,10,3,"random","estimated","stated SE",0.0722,10000,0.00258818778298639
+"equal",0.25,10,3,"random","estimated","commitment_sd",0.0196,10000,0.0013862121049825
+"equal",0.25,10,3,"random","true","stated SE",0.0722,10000,0.00258818778298639
+"equal",0.25,10,3,"random","true","commitment_sd",0.0226,10000,0.00148624493270793
+"uneven",0.25,10,3,"random","estimated","stated SE",0.09,10000,0.00286181760425084
+"uneven",0.25,10,3,"random","estimated","commitment_sd",0.0241,10000,0.00153359675273522
+"uneven",0.25,10,3,"random","true","stated SE",0.09,10000,0.00286181760425084
+"uneven",0.25,10,3,"random","true","commitment_sd",0.0226,10000,0.00148624493270793
+"equal",0,40,3,"random","estimated","stated SE",0.0298,10000,0.00170035172831976
+"equal",0,40,3,"random","estimated","commitment_sd",0.0355,10000,0.00185039860570635
+"equal",0,40,3,"random","true","stated SE",0.0298,10000,0.00170035172831976
+"equal",0,40,3,"random","true","commitment_sd",0.0429,10000,0.00202631660902239
+"uneven",0,40,3,"random","estimated","stated SE",0.0308,10000,0.00172775461220626
+"uneven",0,40,3,"random","estimated","commitment_sd",0.0435,10000,0.00203979778409528
+"uneven",0,40,3,"random","true","stated SE",0.0308,10000,0.00172775461220626
+"uneven",0,40,3,"random","true","commitment_sd",0.0523,10000,0.00222631332026739
+"equal",0.05,40,3,"random","estimated","stated SE",0.0504,10000,0.00218768919181862
+"equal",0.05,40,3,"random","estimated","commitment_sd",0.042,10000,0.0020058913230781
+"equal",0.05,40,3,"random","true","stated SE",0.0504,10000,0.00218768919181862
+"equal",0.05,40,3,"random","true","commitment_sd",0.0441,10000,0.0020531729103999
+"uneven",0.05,40,3,"random","estimated","stated SE",0.0689,10000,0.00253284010549423
+"uneven",0.05,40,3,"random","estimated","commitment_sd",0.0472,10000,0.00212066404694379
+"uneven",0.05,40,3,"random","true","stated SE",0.0689,10000,0.00253284010549423
+"uneven",0.05,40,3,"random","true","commitment_sd",0.0453,10000,0.00207961318518613
+"equal",0.15,40,3,"random","estimated","stated SE",0.1066,10000,0.00308604018120309
+"equal",0.15,40,3,"random","estimated","commitment_sd",0.0406,10000,0.00197361698411825
+"equal",0.15,40,3,"random","true","stated SE",0.1066,10000,0.00308604018120309
+"equal",0.15,40,3,"random","true","commitment_sd",0.0408,10000,0.00197826590730367
+"uneven",0.15,40,3,"random","estimated","stated SE",0.1472,10000,0.00354305179188789
+"uneven",0.15,40,3,"random","estimated","commitment_sd",0.0381,10000,0.0019143769221342
+"uneven",0.15,40,3,"random","true","stated SE",0.1472,10000,0.00354305179188789
+"uneven",0.15,40,3,"random","true","commitment_sd",0.034,10000,0.00181229136730273
+"equal",0.25,40,3,"random","estimated","stated SE",0.136,10000,0.00342788564570057
+"equal",0.25,40,3,"random","estimated","commitment_sd",0.04,10000,0.00195959179422654
+"equal",0.25,40,3,"random","true","stated SE",0.136,10000,0.00342788564570057
+"equal",0.25,40,3,"random","true","commitment_sd",0.041,10000,0.00198290191386261
+"uneven",0.25,40,3,"random","estimated","stated SE",0.1543,10000,0.00361236086237242
+"uneven",0.25,40,3,"random","estimated","commitment_sd",0.0416,10000,0.0019967333322204
+"uneven",0.25,40,3,"random","true","stated SE",0.1543,10000,0.00361236086237242
+"uneven",0.25,40,3,"random","true","commitment_sd",0.0389,10000,0.00193356639399841
+"equal",0,3,10,"random","estimated","stated SE",0.0029,10000,0.000537735064878607
+"equal",0,3,10,"random","estimated","commitment_sd",0.0019,10000,0.000435475602072033
+"equal",0,3,10,"random","true","stated SE",0.0029,10000,0.000537735064878607
+"equal",0,3,10,"random","true","commitment_sd",0.0037,10000,0.000607149899118825
+"uneven",0,3,10,"random","estimated","stated SE",0.0044,10000,0.000661864034375641
+"uneven",0,3,10,"random","estimated","commitment_sd",0.0037,10000,0.000607149899118825
+"uneven",0,3,10,"random","true","stated SE",0.0044,10000,0.000661864034375641
+"uneven",0,3,10,"random","true","commitment_sd",0.0056,10000,0.000746233207516256
+"equal",0.05,3,10,"random","estimated","stated SE",0.0046,10000,0.000676671264352196
+"equal",0.05,3,10,"random","estimated","commitment_sd",0.0027,10000,0.000518913287553903
+"equal",0.05,3,10,"random","true","stated SE",0.0046,10000,0.000676671264352196
+"equal",0.05,3,10,"random","true","commitment_sd",0.0049,10000,0.000698282893962039
+"uneven",0.05,3,10,"random","estimated","stated SE",0.0078,10000,0.000879724957017817
+"uneven",0.05,3,10,"random","estimated","commitment_sd",0.0049,10000,0.000698282893962039
+"uneven",0.05,3,10,"random","true","stated SE",0.0078,10000,0.000879724957017817
+"uneven",0.05,3,10,"random","true","commitment_sd",0.0047,10000,0.000683952483729681
+"equal",0.15,3,10,"random","estimated","stated SE",0.0066,10000,0.000809718469592981
+"equal",0.15,3,10,"random","estimated","commitment_sd",0.0033,10000,0.000573507628545602
+"equal",0.15,3,10,"random","true","stated SE",0.0066,10000,0.000809718469592981
+"equal",0.15,3,10,"random","true","commitment_sd",0.0031,10000,0.000555912762940374
+"uneven",0.15,3,10,"random","estimated","stated SE",0.0085,10000,0.000918027777357526
+"uneven",0.15,3,10,"random","estimated","commitment_sd",0.0033,10000,0.000573507628545602
+"uneven",0.15,3,10,"random","true","stated SE",0.0085,10000,0.000918027777357526
+"uneven",0.15,3,10,"random","true","commitment_sd",0.004,10000,0.00063118935352238
+"equal",0.25,3,10,"random","estimated","stated SE",0.0063,10000,0.000791221208006964
+"equal",0.25,3,10,"random","estimated","commitment_sd",0.0031,10000,0.000555912762940374
+"equal",0.25,3,10,"random","true","stated SE",0.0063,10000,0.000791221208006964
+"equal",0.25,3,10,"random","true","commitment_sd",0.0045,10000,0.000669309345519693
+"uneven",0.25,3,10,"random","estimated","stated SE",0.0092,10000,0.000954743944730732
+"uneven",0.25,3,10,"random","estimated","commitment_sd",0.0046,10000,0.000676671264352196
+"uneven",0.25,3,10,"random","true","stated SE",0.0092,10000,0.000954743944730732
+"uneven",0.25,3,10,"random","true","commitment_sd",0.0049,10000,0.000698282893962039
+"equal",0,5,10,"random","estimated","stated SE",0.0132,10000,0.00114130451677017
+"equal",0,5,10,"random","estimated","commitment_sd",0.0122,10000,0.00109777775528565
+"equal",0,5,10,"random","true","stated SE",0.0132,10000,0.00114130451677017
+"equal",0,5,10,"random","true","commitment_sd",0.0168,10000,0.00128521437900453
+"uneven",0,5,10,"random","estimated","stated SE",0.0112,10000,0.00105235735375394
+"uneven",0,5,10,"random","estimated","commitment_sd",0.0107,10000,0.00102885907684192
+"uneven",0,5,10,"random","true","stated SE",0.0112,10000,0.00105235735375394
+"uneven",0,5,10,"random","true","commitment_sd",0.0133,10000,0.00114556143440673
+"equal",0.05,5,10,"random","estimated","stated SE",0.0165,10000,0.00127388186265446
+"equal",0.05,5,10,"random","estimated","commitment_sd",0.0152,10000,0.00122347701245262
+"equal",0.05,5,10,"random","true","stated SE",0.0165,10000,0.00127388186265446
+"equal",0.05,5,10,"random","true","commitment_sd",0.0166,10000,0.00127767131923668
+"uneven",0.05,5,10,"random","estimated","stated SE",0.0187,10000,0.00135463316067487
+"uneven",0.05,5,10,"random","estimated","commitment_sd",0.0146,10000,0.00119945154133045
+"uneven",0.05,5,10,"random","true","stated SE",0.0187,10000,0.00135463316067487
+"uneven",0.05,5,10,"random","true","commitment_sd",0.0147,10000,0.0012034911715505
+"equal",0.15,5,10,"random","estimated","stated SE",0.0182,10000,0.00133674081257363
+"equal",0.15,5,10,"random","estimated","commitment_sd",0.0148,10000,0.00120751645951515
+"equal",0.15,5,10,"random","true","stated SE",0.0182,10000,0.00133674081257363
+"equal",0.15,5,10,"random","true","commitment_sd",0.0158,10000,0.00124701082593536
+"uneven",0.15,5,10,"random","estimated","stated SE",0.0225,10000,0.00148302899499639
+"uneven",0.15,5,10,"random","estimated","commitment_sd",0.0177,10000,0.00131858674344921
+"uneven",0.15,5,10,"random","true","stated SE",0.0225,10000,0.00148302899499639
+"uneven",0.15,5,10,"random","true","commitment_sd",0.0154,10000,0.00123137484138665
+"equal",0.25,5,10,"random","estimated","stated SE",0.0215,10000,0.00145043958853859
+"equal",0.25,5,10,"random","estimated","commitment_sd",0.0188,10000,0.00135818113666771
+"equal",0.25,5,10,"random","true","stated SE",0.0215,10000,0.00145043958853859
+"equal",0.25,5,10,"random","true","commitment_sd",0.0181,10000,0.00133313127635653
+"uneven",0.25,5,10,"random","estimated","stated SE",0.0258,10000,0.00158538197290117
+"uneven",0.25,5,10,"random","estimated","commitment_sd",0.0214,10000,0.00144713648285157
+"uneven",0.25,5,10,"random","true","stated SE",0.0258,10000,0.00158538197290117
+"uneven",0.25,5,10,"random","true","commitment_sd",0.0195,10000,0.00138274184141509
+"equal",0,10,10,"random","estimated","stated SE",0.0237,10000,0.00152112819972545
+"equal",0,10,10,"random","estimated","commitment_sd",0.0225,10000,0.00148302899499639
+"equal",0,10,10,"random","true","stated SE",0.0237,10000,0.00152112819972545
+"equal",0,10,10,"random","true","commitment_sd",0.0279,10000,0.00164686338231196
+"uneven",0,10,10,"random","estimated","stated SE",0.0246,10000,0.00154902679124668
+"uneven",0,10,10,"random","estimated","commitment_sd",0.0258,10000,0.00158538197290117
+"uneven",0,10,10,"random","true","stated SE",0.0246,10000,0.00154902679124668
+"uneven",0,10,10,"random","true","commitment_sd",0.03,10000,0.0017058722109232
+"equal",0.05,10,10,"random","estimated","stated SE",0.032,10000,0.00176
+"equal",0.05,10,10,"random","estimated","commitment_sd",0.0293,10000,0.00168646108760327
+"equal",0.05,10,10,"random","true","stated SE",0.032,10000,0.00176
+"equal",0.05,10,10,"random","true","commitment_sd",0.0313,10000,0.00174127281033157
+"uneven",0.05,10,10,"random","estimated","stated SE",0.0371,10000,0.00189006851727656
+"uneven",0.05,10,10,"random","estimated","commitment_sd",0.0331,10000,0.00178897708202201
+"uneven",0.05,10,10,"random","true","stated SE",0.0371,10000,0.00189006851727656
+"uneven",0.05,10,10,"random","true","commitment_sd",0.0304,10000,0.00171685293487823
+"equal",0.15,10,10,"random","estimated","stated SE",0.0365,10000,0.00187530664159225
+"equal",0.15,10,10,"random","estimated","commitment_sd",0.0286,10000,0.00166679452842874
+"equal",0.15,10,10,"random","true","stated SE",0.0365,10000,0.00187530664159225
+"equal",0.15,10,10,"random","true","commitment_sd",0.0291,10000,0.00168086852549508
+"uneven",0.15,10,10,"random","estimated","stated SE",0.0401,10000,0.00196193756271702
+"uneven",0.15,10,10,"random","estimated","commitment_sd",0.03,10000,0.0017058722109232
+"uneven",0.15,10,10,"random","true","stated SE",0.0401,10000,0.00196193756271702
+"uneven",0.15,10,10,"random","true","commitment_sd",0.0264,10000,0.00160321676637939
+"equal",0.25,10,10,"random","estimated","stated SE",0.0384,10000,0.00192159933388831
+"equal",0.25,10,10,"random","estimated","commitment_sd",0.0305,10000,0.00171958570591872
+"equal",0.25,10,10,"random","true","stated SE",0.0384,10000,0.00192159933388831
+"equal",0.25,10,10,"random","true","commitment_sd",0.0294,10000,0.00168924953751659
+"uneven",0.25,10,10,"random","estimated","stated SE",0.0393,10000,0.00194307771331977
+"uneven",0.25,10,10,"random","estimated","commitment_sd",0.0314,10000,0.00174396215555269
+"uneven",0.25,10,10,"random","true","stated SE",0.0393,10000,0.00194307771331977
+"uneven",0.25,10,10,"random","true","commitment_sd",0.0275,10000,0.00163535164414263
+"equal",0,40,10,"random","estimated","stated SE",0.0356,10000,0.00185290690537868
+"equal",0,40,10,"random","estimated","commitment_sd",0.0392,10000,0.00194070502653031
+"equal",0,40,10,"random","true","stated SE",0.0356,10000,0.00185290690537868
+"equal",0,40,10,"random","true","commitment_sd",0.0439,10000,0.00204872618961149
+"uneven",0,40,10,"random","estimated","stated SE",0.0357,10000,0.00185541127516246
+"uneven",0,40,10,"random","estimated","commitment_sd",0.0402,10000,0.00196428002077097
+"uneven",0,40,10,"random","true","stated SE",0.0357,10000,0.00185541127516246
+"uneven",0,40,10,"random","true","commitment_sd",0.0459,10000,0.00209268225012781
+"equal",0.05,40,10,"random","estimated","stated SE",0.0432,10000,0.00203307058411655
+"equal",0.05,40,10,"random","estimated","commitment_sd",0.0396,10000,0.00195017537672898
+"equal",0.05,40,10,"random","true","stated SE",0.0432,10000,0.00203307058411655
+"equal",0.05,40,10,"random","true","commitment_sd",0.043,10000,0.00202857092555326
+"uneven",0.05,40,10,"random","estimated","stated SE",0.0568,10000,0.00231460061349685
+"uneven",0.05,40,10,"random","estimated","commitment_sd",0.042,10000,0.0020058913230781
+"uneven",0.05,40,10,"random","true","stated SE",0.0568,10000,0.00231460061349685
+"uneven",0.05,40,10,"random","true","commitment_sd",0.0399,10000,0.0019572427033968
+"equal",0.15,40,10,"random","estimated","stated SE",0.0589,10000,0.00235437443920885
+"equal",0.15,40,10,"random","estimated","commitment_sd",0.0422,10000,0.00201045169054121
+"equal",0.15,40,10,"random","true","stated SE",0.0589,10000,0.00235437443920885
+"equal",0.15,40,10,"random","true","commitment_sd",0.0415,10000,0.00199443601050523
+"uneven",0.15,40,10,"random","estimated","stated SE",0.075,10000,0.00263391343821318
+"uneven",0.15,40,10,"random","estimated","commitment_sd",0.0448,10000,0.00206864593393843
+"uneven",0.15,40,10,"random","true","stated SE",0.075,10000,0.00263391343821318
+"uneven",0.15,40,10,"random","true","commitment_sd",0.0438,10000,0.00204649847300212
+"equal",0.25,40,10,"random","estimated","stated SE",0.064,10000,0.00244752936652454
+"equal",0.25,40,10,"random","estimated","commitment_sd",0.0409,10000,0.0019805855194866
+"equal",0.25,40,10,"random","true","stated SE",0.064,10000,0.00244752936652454
+"equal",0.25,40,10,"random","true","commitment_sd",0.0401,10000,0.00196193756271702
+"uneven",0.25,40,10,"random","estimated","stated SE",0.0707,10000,0.00256323057878139
+"uneven",0.25,40,10,"random","estimated","commitment_sd",0.0439,10000,0.00204872618961149
+"uneven",0.25,40,10,"random","true","stated SE",0.0707,10000,0.00256323057878139
+"uneven",0.25,40,10,"random","true","commitment_sd",0.0421,10000,0.00200817305031215
+"equal",0,3,30,"random","estimated","stated SE",0.0156,10000,0.00123921910895531
+"equal",0,3,30,"random","estimated","commitment_sd",0.0156,10000,0.00123921910895531
+"equal",0,3,30,"random","true","stated SE",0.0156,10000,0.00123921910895531
+"equal",0,3,30,"random","true","commitment_sd",0.0169,10000,0.00128896819200475
+"uneven",0,3,30,"random","estimated","stated SE",0.0101,10000,0.000999899494949367
+"uneven",0,3,30,"random","estimated","commitment_sd",0.0102,10000,0.00100478654449589
+"uneven",0,3,30,"random","true","stated SE",0.0101,10000,0.000999899494949367
+"uneven",0,3,30,"random","true","commitment_sd",0.0112,10000,0.00105235735375394
+"equal",0.05,3,30,"random","estimated","stated SE",0.0179,10000,0.00132588046218353
+"equal",0.05,3,30,"random","estimated","commitment_sd",0.0183,10000,0.00134033988226867
+"equal",0.05,3,30,"random","true","stated SE",0.0179,10000,0.00132588046218353
+"equal",0.05,3,30,"random","true","commitment_sd",0.0179,10000,0.00132588046218353
+"uneven",0.05,3,30,"random","estimated","stated SE",0.0179,10000,0.00132588046218353
+"uneven",0.05,3,30,"random","estimated","commitment_sd",0.0171,10000,0.00129644089722594
+"uneven",0.05,3,30,"random","true","stated SE",0.0179,10000,0.00132588046218353
+"uneven",0.05,3,30,"random","true","commitment_sd",0.0156,10000,0.00123921910895531
+"equal",0.15,3,30,"random","estimated","stated SE",0.0174,10000,0.001307564147566
+"equal",0.15,3,30,"random","estimated","commitment_sd",0.0177,10000,0.00131858674344921
+"equal",0.15,3,30,"random","true","stated SE",0.0174,10000,0.001307564147566
+"equal",0.15,3,30,"random","true","commitment_sd",0.0177,10000,0.00131858674344921
+"uneven",0.15,3,30,"random","estimated","stated SE",0.0142,10000,0.00118314665194134
+"uneven",0.15,3,30,"random","estimated","commitment_sd",0.0135,10000,0.0011540255629751
+"uneven",0.15,3,30,"random","true","stated SE",0.0142,10000,0.00118314665194134
+"uneven",0.15,3,30,"random","true","commitment_sd",0.013,10000,0.00113274004078606
+"equal",0.25,3,30,"random","estimated","stated SE",0.0172,10000,0.00130015999015506
+"equal",0.25,3,30,"random","estimated","commitment_sd",0.0167,10000,0.00128144878945668
+"equal",0.25,3,30,"random","true","stated SE",0.0172,10000,0.00130015999015506
+"equal",0.25,3,30,"random","true","commitment_sd",0.0164,10000,0.00127008031242123
+"uneven",0.25,3,30,"random","estimated","stated SE",0.0177,10000,0.00131858674344921
+"uneven",0.25,3,30,"random","estimated","commitment_sd",0.0171,10000,0.00129644089722594
+"uneven",0.25,3,30,"random","true","stated SE",0.0177,10000,0.00131858674344921
+"uneven",0.25,3,30,"random","true","commitment_sd",0.0161,10000,0.0012586020022231
+"equal",0,5,30,"random","estimated","stated SE",0.029,10000,0.0016780643611018
+"equal",0,5,30,"random","estimated","commitment_sd",0.0291,10000,0.00168086852549508
+"equal",0,5,30,"random","true","stated SE",0.029,10000,0.0016780643611018
+"equal",0,5,30,"random","true","commitment_sd",0.0307,10000,0.00172503652135252
+"uneven",0,5,30,"random","estimated","stated SE",0.0216,10000,0.00145373450120715
+"uneven",0,5,30,"random","estimated","commitment_sd",0.0217,10000,0.0014570212764404
+"uneven",0,5,30,"random","true","stated SE",0.0216,10000,0.00145373450120715
+"uneven",0,5,30,"random","true","commitment_sd",0.0231,10000,0.00150221136994765
+"equal",0.05,5,30,"random","estimated","stated SE",0.0269,10000,0.00161791192590944
+"equal",0.05,5,30,"random","estimated","commitment_sd",0.0269,10000,0.00161791192590944
+"equal",0.05,5,30,"random","true","stated SE",0.0269,10000,0.00161791192590944
+"equal",0.05,5,30,"random","true","commitment_sd",0.0272,10000,0.00162665792347377
+"uneven",0.05,5,30,"random","estimated","stated SE",0.0283,10000,0.00165828556045091
+"uneven",0.05,5,30,"random","estimated","commitment_sd",0.0282,10000,0.00165543831053893
+"uneven",0.05,5,30,"random","true","stated SE",0.0283,10000,0.00165828556045091
+"uneven",0.05,5,30,"random","true","commitment_sd",0.0274,10000,0.0016324594941376
+"equal",0.15,5,30,"random","estimated","stated SE",0.0315,10000,0.00174664678741868
+"equal",0.15,5,30,"random","estimated","commitment_sd",0.0318,10000,0.00175467261903752
+"equal",0.15,5,30,"random","true","stated SE",0.0315,10000,0.00174664678741868
+"equal",0.15,5,30,"random","true","commitment_sd",0.0304,10000,0.00171685293487823
+"uneven",0.15,5,30,"random","estimated","stated SE",0.0322,10000,0.00176530903810069
+"uneven",0.15,5,30,"random","estimated","commitment_sd",0.0324,10000,0.00177059989833954
+"uneven",0.15,5,30,"random","true","stated SE",0.0322,10000,0.00176530903810069
+"uneven",0.15,5,30,"random","true","commitment_sd",0.0311,10000,0.00173587989215844
+"equal",0.25,5,30,"random","estimated","stated SE",0.0319,10000,0.00175733861278924
+"equal",0.25,5,30,"random","estimated","commitment_sd",0.0318,10000,0.00175467261903752
+"equal",0.25,5,30,"random","true","stated SE",0.0319,10000,0.00175733861278924
+"equal",0.25,5,30,"random","true","commitment_sd",0.0313,10000,0.00174127281033157
+"uneven",0.25,5,30,"random","estimated","stated SE",0.0304,10000,0.00171685293487823
+"uneven",0.25,5,30,"random","estimated","commitment_sd",0.0307,10000,0.00172503652135252
+"uneven",0.25,5,30,"random","true","stated SE",0.0304,10000,0.00171685293487823
+"uneven",0.25,5,30,"random","true","commitment_sd",0.0289,10000,0.001675254905977
+"equal",0,10,30,"random","estimated","stated SE",0.0351,10000,0.00184032578637588
+"equal",0,10,30,"random","estimated","commitment_sd",0.0353,10000,0.00184537015257102
+"equal",0,10,30,"random","true","stated SE",0.0351,10000,0.00184032578637588
+"equal",0,10,30,"random","true","commitment_sd",0.0375,10000,0.00189983551919633
+"uneven",0,10,30,"random","estimated","stated SE",0.0343,10000,0.00181998653841175
+"uneven",0,10,30,"random","estimated","commitment_sd",0.0348,10000,0.00183272911255319
+"uneven",0,10,30,"random","true","stated SE",0.0343,10000,0.00181998653841175
+"uneven",0,10,30,"random","true","commitment_sd",0.036,10000,0.0018629009635512
+"equal",0.05,10,30,"random","estimated","stated SE",0.0363,10000,0.00187035584849515
+"equal",0.05,10,30,"random","estimated","commitment_sd",0.0366,10000,0.00187777634450964
+"equal",0.05,10,30,"random","true","stated SE",0.0363,10000,0.00187035584849515
+"equal",0.05,10,30,"random","true","commitment_sd",0.0362,10000,0.00186787472813355
+"uneven",0.05,10,30,"random","estimated","stated SE",0.0332,10000,0.00179158477332221
+"uneven",0.05,10,30,"random","estimated","commitment_sd",0.0334,10000,0.00179678713263425
+"uneven",0.05,10,30,"random","true","stated SE",0.0332,10000,0.00179158477332221
+"uneven",0.05,10,30,"random","true","commitment_sd",0.0329,10000,0.00178374858093847
+"equal",0.15,10,30,"random","estimated","stated SE",0.0388,10000,0.0019311799501859
+"equal",0.15,10,30,"random","estimated","commitment_sd",0.0382,10000,0.00191678793819243
+"equal",0.15,10,30,"random","true","stated SE",0.0388,10000,0.0019311799501859
+"equal",0.15,10,30,"random","true","commitment_sd",0.0377,10000,0.00190469708877816
+"uneven",0.15,10,30,"random","estimated","stated SE",0.0387,10000,0.00192879003522934
+"uneven",0.15,10,30,"random","estimated","commitment_sd",0.0388,10000,0.0019311799501859
+"uneven",0.15,10,30,"random","true","stated SE",0.0387,10000,0.00192879003522934
+"uneven",0.15,10,30,"random","true","commitment_sd",0.0379,10000,0.00190954418644869
+"equal",0.25,10,30,"random","estimated","stated SE",0.0398,10000,0.00195489027825093
+"equal",0.25,10,30,"random","estimated","commitment_sd",0.039,10000,0.0019359493795035
+"equal",0.25,10,30,"random","true","stated SE",0.0398,10000,0.00195489027825093
+"equal",0.25,10,30,"random","true","commitment_sd",0.0391,10000,0.00193832891945614
+"uneven",0.25,10,30,"random","estimated","stated SE",0.0388,10000,0.0019311799501859
+"uneven",0.25,10,30,"random","estimated","commitment_sd",0.038,10000,0.0019119623427254
+"uneven",0.25,10,30,"random","true","stated SE",0.0388,10000,0.0019311799501859
+"uneven",0.25,10,30,"random","true","commitment_sd",0.0367,10000,0.00188024227162353
+"equal",0,40,30,"random","estimated","stated SE",0.0438,10000,0.00204649847300212
+"equal",0,40,30,"random","estimated","commitment_sd",0.0459,10000,0.00209268225012781
+"equal",0,40,30,"random","true","stated SE",0.0438,10000,0.00204649847300212
+"equal",0,40,30,"random","true","commitment_sd",0.0488,10000,0.00215449669296567
+"uneven",0,40,30,"random","estimated","stated SE",0.0413,10000,0.00198983190244804
+"uneven",0,40,30,"random","estimated","commitment_sd",0.0422,10000,0.00201045169054121
+"uneven",0,40,30,"random","true","stated SE",0.0413,10000,0.00198983190244804
+"uneven",0,40,30,"random","true","commitment_sd",0.0457,10000,0.00208833689810816
+"equal",0.05,40,30,"random","estimated","stated SE",0.0466,10000,0.00210780549387272
+"equal",0.05,40,30,"random","estimated","commitment_sd",0.0452,10000,0.00207742532958468
+"equal",0.05,40,30,"random","true","stated SE",0.0466,10000,0.00210780549387272
+"equal",0.05,40,30,"random","true","commitment_sd",0.0455,10000,0.0020839805661282
+"uneven",0.05,40,30,"random","estimated","stated SE",0.0514,10000,0.00220812227922278
+"uneven",0.05,40,30,"random","estimated","commitment_sd",0.0504,10000,0.00218768919181862
+"uneven",0.05,40,30,"random","true","stated SE",0.0514,10000,0.00220812227922278
+"uneven",0.05,40,30,"random","true","commitment_sd",0.047,10000,0.00211638843315682
+"equal",0.15,40,30,"random","estimated","stated SE",0.0495,10000,0.00216909543358516
+"equal",0.15,40,30,"random","estimated","commitment_sd",0.0457,10000,0.00208833689810816
+"equal",0.15,40,30,"random","true","stated SE",0.0495,10000,0.00216909543358516
+"equal",0.15,40,30,"random","true","commitment_sd",0.0475,10000,0.00212705782714058
+"uneven",0.15,40,30,"random","estimated","stated SE",0.0483,10000,0.00214399416976819
+"uneven",0.15,40,30,"random","estimated","commitment_sd",0.0451,10000,0.00207523468552354
+"uneven",0.15,40,30,"random","true","stated SE",0.0483,10000,0.00214399416976819
+"uneven",0.15,40,30,"random","true","commitment_sd",0.042,10000,0.0020058913230781
+"equal",0.25,40,30,"random","estimated","stated SE",0.044,10000,0.00205095099892708
+"equal",0.25,40,30,"random","estimated","commitment_sd",0.0422,10000,0.00201045169054121
+"equal",0.25,40,30,"random","true","stated SE",0.044,10000,0.00205095099892708
+"equal",0.25,40,30,"random","true","commitment_sd",0.04,10000,0.00195959179422654
+"uneven",0.25,40,30,"random","estimated","stated SE",0.0514,10000,0.00220812227922278
+"uneven",0.25,40,30,"random","estimated","commitment_sd",0.046,10000,0.00209485083001153
+"uneven",0.25,40,30,"random","true","stated SE",0.0514,10000,0.00220812227922278
+"uneven",0.25,40,30,"random","true","commitment_sd",0.0437,10000,0.00204426783959441
+"equal",0,3,3,"recomputed","estimated","stated SE",0,10000,0
+"equal",0,3,3,"recomputed","estimated","commitment_sd",0,10000,0
+"equal",0,3,3,"recomputed","true","stated SE",2e-04,10000,0.000141407213394508
+"equal",0,3,3,"recomputed","true","commitment_sd",2e-04,10000,0.000141407213394508
+"uneven",0,3,3,"recomputed","estimated","stated SE",4e-04,10000,0.0001999599959992
+"uneven",0,3,3,"recomputed","estimated","commitment_sd",4e-04,10000,0.0001999599959992
+"uneven",0,3,3,"recomputed","true","stated SE",0.0015,10000,0.000387007751860347
+"uneven",0,3,3,"recomputed","true","commitment_sd",0.0015,10000,0.000387007751860347
+"equal",0.05,3,3,"recomputed","estimated","stated SE",0,10000,0
+"equal",0.05,3,3,"recomputed","estimated","commitment_sd",0,10000,0
+"equal",0.05,3,3,"recomputed","true","stated SE",5e-04,10000,0.000223550889061082
+"equal",0.05,3,3,"recomputed","true","commitment_sd",5e-04,10000,0.000223550889061082
+"uneven",0.05,3,3,"recomputed","estimated","stated SE",1e-04,10000,9.99949998749937e-05
+"uneven",0.05,3,3,"recomputed","estimated","commitment_sd",1e-04,10000,9.99949998749937e-05
+"uneven",0.05,3,3,"recomputed","true","stated SE",7e-04,10000,0.000264482513599671
+"uneven",0.05,3,3,"recomputed","true","commitment_sd",7e-04,10000,0.000264482513599671
+"equal",0.15,3,3,"recomputed","estimated","stated SE",0,10000,0
+"equal",0.15,3,3,"recomputed","estimated","commitment_sd",0,10000,0
+"equal",0.15,3,3,"recomputed","true","stated SE",2e-04,10000,0.000141407213394508
+"equal",0.15,3,3,"recomputed","true","commitment_sd",2e-04,10000,0.000141407213394508
+"uneven",0.15,3,3,"recomputed","estimated","stated SE",3e-04,10000,0.000173179098045925
+"uneven",0.15,3,3,"recomputed","estimated","commitment_sd",3e-04,10000,0.000173179098045925
+"uneven",0.15,3,3,"recomputed","true","stated SE",3e-04,10000,0.000173179098045925
+"uneven",0.15,3,3,"recomputed","true","commitment_sd",3e-04,10000,0.000173179098045925
+"equal",0.25,3,3,"recomputed","estimated","stated SE",0,10000,0
+"equal",0.25,3,3,"recomputed","estimated","commitment_sd",0,10000,0
+"equal",0.25,3,3,"recomputed","true","stated SE",5e-04,10000,0.000223550889061082
+"equal",0.25,3,3,"recomputed","true","commitment_sd",5e-04,10000,0.000223550889061082
+"uneven",0.25,3,3,"recomputed","estimated","stated SE",1e-04,10000,9.99949998749937e-05
+"uneven",0.25,3,3,"recomputed","estimated","commitment_sd",1e-04,10000,9.99949998749937e-05
+"uneven",0.25,3,3,"recomputed","true","stated SE",4e-04,10000,0.0001999599959992
+"uneven",0.25,3,3,"recomputed","true","commitment_sd",4e-04,10000,0.0001999599959992
+"equal",0,5,3,"recomputed","estimated","stated SE",0.0014,10000,0.000373903730925488
+"equal",0,5,3,"recomputed","estimated","commitment_sd",0.0014,10000,0.000373903730925488
+"equal",0,5,3,"recomputed","true","stated SE",0.0099,10000,0.000990049998737437
+"equal",0,5,3,"recomputed","true","commitment_sd",0.0099,10000,0.000990049998737437
+"uneven",0,5,3,"recomputed","estimated","stated SE",0.0045,10000,0.000669309345519693
+"uneven",0,5,3,"recomputed","estimated","commitment_sd",0.0045,10000,0.000669309345519693
+"uneven",0,5,3,"recomputed","true","stated SE",0.0096,10000,0.000975081535052326
+"uneven",0,5,3,"recomputed","true","commitment_sd",0.0096,10000,0.000975081535052326
+"equal",0.05,5,3,"recomputed","estimated","stated SE",0.0035,10000,0.000590571756859401
+"equal",0.05,5,3,"recomputed","estimated","commitment_sd",0.0035,10000,0.000590571756859401
+"equal",0.05,5,3,"recomputed","true","stated SE",0.0099,10000,0.000990049998737437
+"equal",0.05,5,3,"recomputed","true","commitment_sd",0.0099,10000,0.000990049998737437
+"uneven",0.05,5,3,"recomputed","estimated","stated SE",0.0052,10000,0.000719232924719107
+"uneven",0.05,5,3,"recomputed","estimated","commitment_sd",0.0052,10000,0.000719232924719107
+"uneven",0.05,5,3,"recomputed","true","stated SE",0.0106,10000,0.00102409179276079
+"uneven",0.05,5,3,"recomputed","true","commitment_sd",0.0106,10000,0.00102409179276079
+"equal",0.15,5,3,"recomputed","estimated","stated SE",0.0034,10000,0.000582103083654433
+"equal",0.15,5,3,"recomputed","estimated","commitment_sd",0.0034,10000,0.000582103083654433
+"equal",0.15,5,3,"recomputed","true","stated SE",0.0094,10000,0.000964968393264774
+"equal",0.15,5,3,"recomputed","true","commitment_sd",0.0094,10000,0.000964968393264774
+"uneven",0.15,5,3,"recomputed","estimated","stated SE",0.0059,10000,0.000765845284636525
+"uneven",0.15,5,3,"recomputed","estimated","commitment_sd",0.0059,10000,0.000765845284636525
+"uneven",0.15,5,3,"recomputed","true","stated SE",0.0093,10000,0.000959870303739
+"uneven",0.15,5,3,"recomputed","true","commitment_sd",0.0093,10000,0.000959870303739
+"equal",0.25,5,3,"recomputed","estimated","stated SE",0.0036,10000,0.000598919026246453
+"equal",0.25,5,3,"recomputed","estimated","commitment_sd",0.0036,10000,0.000598919026246453
+"equal",0.25,5,3,"recomputed","true","stated SE",0.0084,10000,0.000912657657613193
+"equal",0.25,5,3,"recomputed","true","commitment_sd",0.0084,10000,0.000912657657613193
+"uneven",0.25,5,3,"recomputed","estimated","stated SE",0.0085,10000,0.000918027777357526
+"uneven",0.25,5,3,"recomputed","estimated","commitment_sd",0.0085,10000,0.000918027777357526
+"uneven",0.25,5,3,"recomputed","true","stated SE",0.0091,10000,0.000949588858401361
+"uneven",0.25,5,3,"recomputed","true","commitment_sd",0.0091,10000,0.000949588858401361
+"equal",0,10,3,"recomputed","estimated","stated SE",0.0186,10000,0.00135107512744481
+"equal",0,10,3,"recomputed","estimated","commitment_sd",0.0186,10000,0.00135107512744481
+"equal",0,10,3,"recomputed","true","stated SE",0.0299,10000,0.00170311449996763
+"equal",0,10,3,"recomputed","true","commitment_sd",0.0299,10000,0.00170311449996763
+"uneven",0,10,3,"recomputed","estimated","stated SE",0.0177,10000,0.00131858674344921
+"uneven",0,10,3,"recomputed","estimated","commitment_sd",0.0177,10000,0.00131858674344921
+"uneven",0,10,3,"recomputed","true","stated SE",0.0245,10000,0.00154595439777504
+"uneven",0,10,3,"recomputed","true","commitment_sd",0.0245,10000,0.00154595439777504
+"equal",0.05,10,3,"recomputed","estimated","stated SE",0.0178,10000,0.0013222390101642
+"equal",0.05,10,3,"recomputed","estimated","commitment_sd",0.0178,10000,0.0013222390101642
+"equal",0.05,10,3,"recomputed","true","stated SE",0.0257,10000,0.00158238775273319
+"equal",0.05,10,3,"recomputed","true","commitment_sd",0.0257,10000,0.00158238775273319
+"uneven",0.05,10,3,"recomputed","estimated","stated SE",0.0226,10000,0.00148624493270793
+"uneven",0.05,10,3,"recomputed","estimated","commitment_sd",0.0226,10000,0.00148624493270793
+"uneven",0.05,10,3,"recomputed","true","stated SE",0.0229,10000,0.00149584725156013
+"uneven",0.05,10,3,"recomputed","true","commitment_sd",0.0229,10000,0.00149584725156013
+"equal",0.15,10,3,"recomputed","estimated","stated SE",0.0185,10000,0.00134750695731043
+"equal",0.15,10,3,"recomputed","estimated","commitment_sd",0.0185,10000,0.00134750695731043
+"equal",0.15,10,3,"recomputed","true","stated SE",0.0226,10000,0.00148624493270793
+"equal",0.15,10,3,"recomputed","true","commitment_sd",0.0226,10000,0.00148624493270793
+"uneven",0.15,10,3,"recomputed","estimated","stated SE",0.0248,10000,0.00155515143957108
+"uneven",0.15,10,3,"recomputed","estimated","commitment_sd",0.0248,10000,0.00155515143957108
+"uneven",0.15,10,3,"recomputed","true","stated SE",0.0257,10000,0.00158238775273319
+"uneven",0.15,10,3,"recomputed","true","commitment_sd",0.0257,10000,0.00158238775273319
+"equal",0.25,10,3,"recomputed","estimated","stated SE",0.0248,10000,0.00155515143957108
+"equal",0.25,10,3,"recomputed","estimated","commitment_sd",0.0248,10000,0.00155515143957108
+"equal",0.25,10,3,"recomputed","true","stated SE",0.0257,10000,0.00158238775273319
+"equal",0.25,10,3,"recomputed","true","commitment_sd",0.0257,10000,0.00158238775273319
+"uneven",0.25,10,3,"recomputed","estimated","stated SE",0.0257,10000,0.00158238775273319
+"uneven",0.25,10,3,"recomputed","estimated","commitment_sd",0.0257,10000,0.00158238775273319
+"uneven",0.25,10,3,"recomputed","true","stated SE",0.0236,10000,0.00151799341237042
+"uneven",0.25,10,3,"recomputed","true","commitment_sd",0.0236,10000,0.00151799341237042
+"equal",0,40,3,"recomputed","estimated","stated SE",0.0334,10000,0.00179678713263425
+"equal",0,40,3,"recomputed","estimated","commitment_sd",0.0334,10000,0.00179678713263425
+"equal",0,40,3,"recomputed","true","stated SE",0.0424,10000,0.00201499975186103
+"equal",0,40,3,"recomputed","true","commitment_sd",0.0424,10000,0.00201499975186103
+"uneven",0,40,3,"recomputed","estimated","stated SE",0.0348,10000,0.00183272911255319
+"uneven",0,40,3,"recomputed","estimated","commitment_sd",0.0348,10000,0.00183272911255319
+"uneven",0,40,3,"recomputed","true","stated SE",0.0444,10000,0.00205982135147687
+"uneven",0,40,3,"recomputed","true","commitment_sd",0.0444,10000,0.00205982135147687
+"equal",0.05,40,3,"recomputed","estimated","stated SE",0.0379,10000,0.00190954418644869
+"equal",0.05,40,3,"recomputed","estimated","commitment_sd",0.0379,10000,0.00190954418644869
+"equal",0.05,40,3,"recomputed","true","stated SE",0.0405,10000,0.00197128765024286
+"equal",0.05,40,3,"recomputed","true","commitment_sd",0.0405,10000,0.00197128765024286
+"uneven",0.05,40,3,"recomputed","estimated","stated SE",0.0451,10000,0.00207523468552354
+"uneven",0.05,40,3,"recomputed","estimated","commitment_sd",0.0451,10000,0.00207523468552354
+"uneven",0.05,40,3,"recomputed","true","stated SE",0.0451,10000,0.00207523468552354
+"uneven",0.05,40,3,"recomputed","true","commitment_sd",0.0451,10000,0.00207523468552354
+"equal",0.15,40,3,"recomputed","estimated","stated SE",0.0418,10000,0.00200131856534636
+"equal",0.15,40,3,"recomputed","estimated","commitment_sd",0.0418,10000,0.00200131856534636
+"equal",0.15,40,3,"recomputed","true","stated SE",0.0426,10000,0.00201953559017909
+"equal",0.15,40,3,"recomputed","true","commitment_sd",0.0426,10000,0.00201953559017909
+"uneven",0.15,40,3,"recomputed","estimated","stated SE",0.0449,10000,0.0020708449966137
+"uneven",0.15,40,3,"recomputed","estimated","commitment_sd",0.0449,10000,0.0020708449966137
+"uneven",0.15,40,3,"recomputed","true","stated SE",0.0438,10000,0.00204649847300212
+"uneven",0.15,40,3,"recomputed","true","commitment_sd",0.0438,10000,0.00204649847300212
+"equal",0.25,40,3,"recomputed","estimated","stated SE",0.0414,10000,0.00199213553755762
+"equal",0.25,40,3,"recomputed","estimated","commitment_sd",0.0414,10000,0.00199213553755762
+"equal",0.25,40,3,"recomputed","true","stated SE",0.0424,10000,0.00201499975186103
+"equal",0.25,40,3,"recomputed","true","commitment_sd",0.0424,10000,0.00201499975186103
+"uneven",0.25,40,3,"recomputed","estimated","stated SE",0.0435,10000,0.00203979778409528
+"uneven",0.25,40,3,"recomputed","estimated","commitment_sd",0.0435,10000,0.00203979778409528
+"uneven",0.25,40,3,"recomputed","true","stated SE",0.0432,10000,0.00203307058411655
+"uneven",0.25,40,3,"recomputed","true","commitment_sd",0.0432,10000,0.00203307058411655
+"equal",0,3,10,"recomputed","estimated","stated SE",0.0028,10000,0.000528408932551296
+"equal",0,3,10,"recomputed","estimated","commitment_sd",0.0028,10000,0.000528408932551296
+"equal",0,3,10,"recomputed","true","stated SE",0.0046,10000,0.000676671264352196
+"equal",0,3,10,"recomputed","true","commitment_sd",0.0046,10000,0.000676671264352196
+"uneven",0,3,10,"recomputed","estimated","stated SE",0.005,10000,0.000705336798983294
+"uneven",0,3,10,"recomputed","estimated","commitment_sd",0.005,10000,0.000705336798983294
+"uneven",0,3,10,"recomputed","true","stated SE",0.006,10000,0.000772269383052313
+"uneven",0,3,10,"recomputed","true","commitment_sd",0.006,10000,0.000772269383052313
+"equal",0.05,3,10,"recomputed","estimated","stated SE",0.0028,10000,0.000528408932551296
+"equal",0.05,3,10,"recomputed","estimated","commitment_sd",0.0028,10000,0.000528408932551296
+"equal",0.05,3,10,"recomputed","true","stated SE",0.0043,10000,0.000654332484292198
+"equal",0.05,3,10,"recomputed","true","commitment_sd",0.0043,10000,0.000654332484292198
+"uneven",0.05,3,10,"recomputed","estimated","stated SE",0.0055,10000,0.000739577582137263
+"uneven",0.05,3,10,"recomputed","estimated","commitment_sd",0.0055,10000,0.000739577582137263
+"uneven",0.05,3,10,"recomputed","true","stated SE",0.0059,10000,0.000765845284636525
+"uneven",0.05,3,10,"recomputed","true","commitment_sd",0.0059,10000,0.000765845284636525
+"equal",0.15,3,10,"recomputed","estimated","stated SE",0.003,10000,0.000546900356555013
+"equal",0.15,3,10,"recomputed","estimated","commitment_sd",0.003,10000,0.000546900356555013
+"equal",0.15,3,10,"recomputed","true","stated SE",0.0045,10000,0.000669309345519693
+"equal",0.15,3,10,"recomputed","true","commitment_sd",0.0045,10000,0.000669309345519693
+"uneven",0.15,3,10,"recomputed","estimated","stated SE",0.003,10000,0.000546900356555013
+"uneven",0.15,3,10,"recomputed","estimated","commitment_sd",0.003,10000,0.000546900356555013
+"uneven",0.15,3,10,"recomputed","true","stated SE",0.0033,10000,0.000573507628545602
+"uneven",0.15,3,10,"recomputed","true","commitment_sd",0.0033,10000,0.000573507628545602
+"equal",0.25,3,10,"recomputed","estimated","stated SE",0.0041,10000,0.000638998435052857
+"equal",0.25,3,10,"recomputed","estimated","commitment_sd",0.0041,10000,0.000638998435052857
+"equal",0.25,3,10,"recomputed","true","stated SE",0.0042,10000,0.000646711682281989
+"equal",0.25,3,10,"recomputed","true","commitment_sd",0.0042,10000,0.000646711682281989
+"uneven",0.25,3,10,"recomputed","estimated","stated SE",0.0042,10000,0.000646711682281989
+"uneven",0.25,3,10,"recomputed","estimated","commitment_sd",0.0042,10000,0.000646711682281989
+"uneven",0.25,3,10,"recomputed","true","stated SE",0.0037,10000,0.000607149899118825
+"uneven",0.25,3,10,"recomputed","true","commitment_sd",0.0037,10000,0.000607149899118825
+"equal",0,5,10,"recomputed","estimated","stated SE",0.013,10000,0.00113274004078606
+"equal",0,5,10,"recomputed","estimated","commitment_sd",0.013,10000,0.00113274004078606
+"equal",0,5,10,"recomputed","true","stated SE",0.0163,10000,0.00126626655961531
+"equal",0,5,10,"recomputed","true","commitment_sd",0.0163,10000,0.00126626655961531
+"uneven",0,5,10,"recomputed","estimated","stated SE",0.0133,10000,0.00114556143440673
+"uneven",0,5,10,"recomputed","estimated","commitment_sd",0.0133,10000,0.00114556143440673
+"uneven",0,5,10,"recomputed","true","stated SE",0.0159,10000,0.00125088728509007
+"uneven",0,5,10,"recomputed","true","commitment_sd",0.0159,10000,0.00125088728509007
+"equal",0.05,5,10,"recomputed","estimated","stated SE",0.0166,10000,0.00127767131923668
+"equal",0.05,5,10,"recomputed","estimated","commitment_sd",0.0166,10000,0.00127767131923668
+"equal",0.05,5,10,"recomputed","true","stated SE",0.0178,10000,0.0013222390101642
+"equal",0.05,5,10,"recomputed","true","commitment_sd",0.0178,10000,0.0013222390101642
+"uneven",0.05,5,10,"recomputed","estimated","stated SE",0.0166,10000,0.00127767131923668
+"uneven",0.05,5,10,"recomputed","estimated","commitment_sd",0.0166,10000,0.00127767131923668
+"uneven",0.05,5,10,"recomputed","true","stated SE",0.0169,10000,0.00128896819200475
+"uneven",0.05,5,10,"recomputed","true","commitment_sd",0.0169,10000,0.00128896819200475
+"equal",0.15,5,10,"recomputed","estimated","stated SE",0.0179,10000,0.00132588046218353
+"equal",0.15,5,10,"recomputed","estimated","commitment_sd",0.0179,10000,0.00132588046218353
+"equal",0.15,5,10,"recomputed","true","stated SE",0.0165,10000,0.00127388186265446
+"equal",0.15,5,10,"recomputed","true","commitment_sd",0.0165,10000,0.00127388186265446
+"uneven",0.15,5,10,"recomputed","estimated","stated SE",0.0185,10000,0.00134750695731043
+"uneven",0.15,5,10,"recomputed","estimated","commitment_sd",0.0185,10000,0.00134750695731043
+"uneven",0.15,5,10,"recomputed","true","stated SE",0.0174,10000,0.001307564147566
+"uneven",0.15,5,10,"recomputed","true","commitment_sd",0.0174,10000,0.001307564147566
+"equal",0.25,5,10,"recomputed","estimated","stated SE",0.0188,10000,0.00135818113666771
+"equal",0.25,5,10,"recomputed","estimated","commitment_sd",0.0188,10000,0.00135818113666771
+"equal",0.25,5,10,"recomputed","true","stated SE",0.0177,10000,0.00131858674344921
+"equal",0.25,5,10,"recomputed","true","commitment_sd",0.0177,10000,0.00131858674344921
+"uneven",0.25,5,10,"recomputed","estimated","stated SE",0.0198,10000,0.00139312454576036
+"uneven",0.25,5,10,"recomputed","estimated","commitment_sd",0.0198,10000,0.00139312454576036
+"uneven",0.25,5,10,"recomputed","true","stated SE",0.0181,10000,0.00133313127635653
+"uneven",0.25,5,10,"recomputed","true","commitment_sd",0.0181,10000,0.00133313127635653
+"equal",0,10,10,"recomputed","estimated","stated SE",0.0237,10000,0.00152112819972545
+"equal",0,10,10,"recomputed","estimated","commitment_sd",0.0237,10000,0.00152112819972545
+"equal",0,10,10,"recomputed","true","stated SE",0.029,10000,0.0016780643611018
+"equal",0,10,10,"recomputed","true","commitment_sd",0.029,10000,0.0016780643611018
+"uneven",0,10,10,"recomputed","estimated","stated SE",0.0267,10000,0.00161205179817523
+"uneven",0,10,10,"recomputed","estimated","commitment_sd",0.0267,10000,0.00161205179817523
+"uneven",0,10,10,"recomputed","true","stated SE",0.0313,10000,0.00174127281033157
+"uneven",0,10,10,"recomputed","true","commitment_sd",0.0313,10000,0.00174127281033157
+"equal",0.05,10,10,"recomputed","estimated","stated SE",0.0283,10000,0.00165828556045091
+"equal",0.05,10,10,"recomputed","estimated","commitment_sd",0.0283,10000,0.00165828556045091
+"equal",0.05,10,10,"recomputed","true","stated SE",0.0299,10000,0.00170311449996763
+"equal",0.05,10,10,"recomputed","true","commitment_sd",0.0299,10000,0.00170311449996763
+"uneven",0.05,10,10,"recomputed","estimated","stated SE",0.0307,10000,0.00172503652135252
+"uneven",0.05,10,10,"recomputed","estimated","commitment_sd",0.0307,10000,0.00172503652135252
+"uneven",0.05,10,10,"recomputed","true","stated SE",0.031,10000,0.0017331762749357
+"uneven",0.05,10,10,"recomputed","true","commitment_sd",0.031,10000,0.0017331762749357
+"equal",0.15,10,10,"recomputed","estimated","stated SE",0.029,10000,0.0016780643611018
+"equal",0.15,10,10,"recomputed","estimated","commitment_sd",0.029,10000,0.0016780643611018
+"equal",0.15,10,10,"recomputed","true","stated SE",0.0294,10000,0.00168924953751659
+"equal",0.15,10,10,"recomputed","true","commitment_sd",0.0294,10000,0.00168924953751659
+"uneven",0.15,10,10,"recomputed","estimated","stated SE",0.0306,10000,0.00172231356030196
+"uneven",0.15,10,10,"recomputed","estimated","commitment_sd",0.0306,10000,0.00172231356030196
+"uneven",0.15,10,10,"recomputed","true","stated SE",0.0292,10000,0.00168366742559212
+"uneven",0.15,10,10,"recomputed","true","commitment_sd",0.0292,10000,0.00168366742559212
+"equal",0.25,10,10,"recomputed","estimated","stated SE",0.0317,10000,0.00175200199771576
+"equal",0.25,10,10,"recomputed","estimated","commitment_sd",0.0317,10000,0.00175200199771576
+"equal",0.25,10,10,"recomputed","true","stated SE",0.0299,10000,0.00170311449996763
+"equal",0.25,10,10,"recomputed","true","commitment_sd",0.0299,10000,0.00170311449996763
+"uneven",0.25,10,10,"recomputed","estimated","stated SE",0.0293,10000,0.00168646108760327
+"uneven",0.25,10,10,"recomputed","estimated","commitment_sd",0.0293,10000,0.00168646108760327
+"uneven",0.25,10,10,"recomputed","true","stated SE",0.0273,10000,0.00162956159748565
+"uneven",0.25,10,10,"recomputed","true","commitment_sd",0.0273,10000,0.00162956159748565
+"equal",0,40,10,"recomputed","estimated","stated SE",0.0363,10000,0.00187035584849515
+"equal",0,40,10,"recomputed","estimated","commitment_sd",0.0363,10000,0.00187035584849515
+"equal",0,40,10,"recomputed","true","stated SE",0.0433,10000,0.00203531594598971
+"equal",0,40,10,"recomputed","true","commitment_sd",0.0433,10000,0.00203531594598971
+"uneven",0,40,10,"recomputed","estimated","stated SE",0.0386,10000,0.00192639663620969
+"uneven",0,40,10,"recomputed","estimated","commitment_sd",0.0386,10000,0.00192639663620969
+"uneven",0,40,10,"recomputed","true","stated SE",0.0454,10000,0.00208179826111946
+"uneven",0,40,10,"recomputed","true","commitment_sd",0.0454,10000,0.00208179826111946
+"equal",0.05,40,10,"recomputed","estimated","stated SE",0.0386,10000,0.00192639663620969
+"equal",0.05,40,10,"recomputed","estimated","commitment_sd",0.0386,10000,0.00192639663620969
+"equal",0.05,40,10,"recomputed","true","stated SE",0.0384,10000,0.00192159933388831
+"equal",0.05,40,10,"recomputed","true","commitment_sd",0.0384,10000,0.00192159933388831
+"uneven",0.05,40,10,"recomputed","estimated","stated SE",0.0454,10000,0.00208179826111946
+"uneven",0.05,40,10,"recomputed","estimated","commitment_sd",0.0454,10000,0.00208179826111946
+"uneven",0.05,40,10,"recomputed","true","stated SE",0.0442,10000,0.00205539193342778
+"uneven",0.05,40,10,"recomputed","true","commitment_sd",0.0442,10000,0.00205539193342778
+"equal",0.15,40,10,"recomputed","estimated","stated SE",0.0466,10000,0.00210780549387272
+"equal",0.15,40,10,"recomputed","estimated","commitment_sd",0.0466,10000,0.00210780549387272
+"equal",0.15,40,10,"recomputed","true","stated SE",0.0458,10000,0.00209051094232965
+"equal",0.15,40,10,"recomputed","true","commitment_sd",0.0458,10000,0.00209051094232965
+"uneven",0.15,40,10,"recomputed","estimated","stated SE",0.0419,10000,0.00200360649829252
+"uneven",0.15,40,10,"recomputed","estimated","commitment_sd",0.0419,10000,0.00200360649829252
+"uneven",0.15,40,10,"recomputed","true","stated SE",0.0418,10000,0.00200131856534636
+"uneven",0.15,40,10,"recomputed","true","commitment_sd",0.0418,10000,0.00200131856534636
+"equal",0.25,40,10,"recomputed","estimated","stated SE",0.0448,10000,0.00206864593393843
+"equal",0.25,40,10,"recomputed","estimated","commitment_sd",0.0448,10000,0.00206864593393843
+"equal",0.25,40,10,"recomputed","true","stated SE",0.0467,10000,0.00210995521279481
+"equal",0.25,40,10,"recomputed","true","commitment_sd",0.0467,10000,0.00210995521279481
+"uneven",0.25,40,10,"recomputed","estimated","stated SE",0.043,10000,0.00202857092555326
+"uneven",0.25,40,10,"recomputed","estimated","commitment_sd",0.043,10000,0.00202857092555326
+"uneven",0.25,40,10,"recomputed","true","stated SE",0.0437,10000,0.00204426783959441
+"uneven",0.25,40,10,"recomputed","true","commitment_sd",0.0437,10000,0.00204426783959441
+"equal",0,3,30,"recomputed","estimated","stated SE",0.0191,10000,0.00136876550219532
+"equal",0,3,30,"recomputed","estimated","commitment_sd",0.0191,10000,0.00136876550219532
+"equal",0,3,30,"recomputed","true","stated SE",0.0202,10000,0.00140683900997946
+"equal",0,3,30,"recomputed","true","commitment_sd",0.0202,10000,0.00140683900997946
+"uneven",0,3,30,"recomputed","estimated","stated SE",0.0131,10000,0.00113703078234496
+"uneven",0,3,30,"recomputed","estimated","commitment_sd",0.0131,10000,0.00113703078234496
+"uneven",0,3,30,"recomputed","true","stated SE",0.0147,10000,0.0012034911715505
+"uneven",0,3,30,"recomputed","true","commitment_sd",0.0147,10000,0.0012034911715505
+"equal",0.05,3,30,"recomputed","estimated","stated SE",0.0162,10000,0.00126244049364713
+"equal",0.05,3,30,"recomputed","estimated","commitment_sd",0.0162,10000,0.00126244049364713
+"equal",0.05,3,30,"recomputed","true","stated SE",0.0151,10000,0.00121950768755265
+"equal",0.05,3,30,"recomputed","true","commitment_sd",0.0151,10000,0.00121950768755265
+"uneven",0.05,3,30,"recomputed","estimated","stated SE",0.0153,10000,0.00122743268654538
+"uneven",0.05,3,30,"recomputed","estimated","commitment_sd",0.0153,10000,0.00122743268654538
+"uneven",0.05,3,30,"recomputed","true","stated SE",0.0139,10000,0.00117076000956644
+"uneven",0.05,3,30,"recomputed","true","commitment_sd",0.0139,10000,0.00117076000956644
+"equal",0.15,3,30,"recomputed","estimated","stated SE",0.0162,10000,0.00126244049364713
+"equal",0.15,3,30,"recomputed","estimated","commitment_sd",0.0162,10000,0.00126244049364713
+"equal",0.15,3,30,"recomputed","true","stated SE",0.0153,10000,0.00122743268654538
+"equal",0.15,3,30,"recomputed","true","commitment_sd",0.0153,10000,0.00122743268654538
+"uneven",0.15,3,30,"recomputed","estimated","stated SE",0.017,10000,0.00129271033104868
+"uneven",0.15,3,30,"recomputed","estimated","commitment_sd",0.017,10000,0.00129271033104868
+"uneven",0.15,3,30,"recomputed","true","stated SE",0.0164,10000,0.00127008031242123
+"uneven",0.15,3,30,"recomputed","true","commitment_sd",0.0164,10000,0.00127008031242123
+"equal",0.25,3,30,"recomputed","estimated","stated SE",0.0185,10000,0.00134750695731043
+"equal",0.25,3,30,"recomputed","estimated","commitment_sd",0.0185,10000,0.00134750695731043
+"equal",0.25,3,30,"recomputed","true","stated SE",0.0187,10000,0.00135463316067487
+"equal",0.25,3,30,"recomputed","true","commitment_sd",0.0187,10000,0.00135463316067487
+"uneven",0.25,3,30,"recomputed","estimated","stated SE",0.0166,10000,0.00127767131923668
+"uneven",0.25,3,30,"recomputed","estimated","commitment_sd",0.0166,10000,0.00127767131923668
+"uneven",0.25,3,30,"recomputed","true","stated SE",0.0163,10000,0.00126626655961531
+"uneven",0.25,3,30,"recomputed","true","commitment_sd",0.0163,10000,0.00126626655961531
+"equal",0,5,30,"recomputed","estimated","stated SE",0.0299,10000,0.00170311449996763
+"equal",0,5,30,"recomputed","estimated","commitment_sd",0.0299,10000,0.00170311449996763
+"equal",0,5,30,"recomputed","true","stated SE",0.032,10000,0.00176
+"equal",0,5,30,"recomputed","true","commitment_sd",0.032,10000,0.00176
+"uneven",0,5,30,"recomputed","estimated","stated SE",0.02,10000,0.0014
+"uneven",0,5,30,"recomputed","estimated","commitment_sd",0.02,10000,0.0014
+"uneven",0,5,30,"recomputed","true","stated SE",0.0216,10000,0.00145373450120715
+"uneven",0,5,30,"recomputed","true","commitment_sd",0.0216,10000,0.00145373450120715
+"equal",0.05,5,30,"recomputed","estimated","stated SE",0.0313,10000,0.00174127281033157
+"equal",0.05,5,30,"recomputed","estimated","commitment_sd",0.0313,10000,0.00174127281033157
+"equal",0.05,5,30,"recomputed","true","stated SE",0.0315,10000,0.00174664678741868
+"equal",0.05,5,30,"recomputed","true","commitment_sd",0.0315,10000,0.00174664678741868
+"uneven",0.05,5,30,"recomputed","estimated","stated SE",0.0255,10000,0.001576380347505
+"uneven",0.05,5,30,"recomputed","estimated","commitment_sd",0.0255,10000,0.001576380347505
+"uneven",0.05,5,30,"recomputed","true","stated SE",0.0249,10000,0.00155820377358034
+"uneven",0.05,5,30,"recomputed","true","commitment_sd",0.0249,10000,0.00155820377358034
+"equal",0.15,5,30,"recomputed","estimated","stated SE",0.0321,10000,0.00176265680153568
+"equal",0.15,5,30,"recomputed","estimated","commitment_sd",0.0321,10000,0.00176265680153568
+"equal",0.15,5,30,"recomputed","true","stated SE",0.0308,10000,0.00172775461220626
+"equal",0.15,5,30,"recomputed","true","commitment_sd",0.0308,10000,0.00172775461220626
+"uneven",0.15,5,30,"recomputed","estimated","stated SE",0.0301,10000,0.00170862488569024
+"uneven",0.15,5,30,"recomputed","estimated","commitment_sd",0.0301,10000,0.00170862488569024
+"uneven",0.15,5,30,"recomputed","true","stated SE",0.0297,10000,0.00169758387127117
+"uneven",0.15,5,30,"recomputed","true","commitment_sd",0.0297,10000,0.00169758387127117
+"equal",0.25,5,30,"recomputed","estimated","stated SE",0.0307,10000,0.00172503652135252
+"equal",0.25,5,30,"recomputed","estimated","commitment_sd",0.0307,10000,0.00172503652135252
+"equal",0.25,5,30,"recomputed","true","stated SE",0.0295,10000,0.0016920328011005
+"equal",0.25,5,30,"recomputed","true","commitment_sd",0.0295,10000,0.0016920328011005
+"uneven",0.25,5,30,"recomputed","estimated","stated SE",0.0309,10000,0.00173046785581241
+"uneven",0.25,5,30,"recomputed","estimated","commitment_sd",0.0309,10000,0.00173046785581241
+"uneven",0.25,5,30,"recomputed","true","stated SE",0.0305,10000,0.00171958570591872
+"uneven",0.25,5,30,"recomputed","true","commitment_sd",0.0305,10000,0.00171958570591872
+"equal",0,10,30,"recomputed","estimated","stated SE",0.0361,10000,0.00186538977160271
+"equal",0,10,30,"recomputed","estimated","commitment_sd",0.0361,10000,0.00186538977160271
+"equal",0,10,30,"recomputed","true","stated SE",0.0377,10000,0.00190469708877816
+"equal",0,10,30,"recomputed","true","commitment_sd",0.0377,10000,0.00190469708877816
+"uneven",0,10,30,"recomputed","estimated","stated SE",0.0301,10000,0.00170862488569024
+"uneven",0,10,30,"recomputed","estimated","commitment_sd",0.0301,10000,0.00170862488569024
+"uneven",0,10,30,"recomputed","true","stated SE",0.0309,10000,0.00173046785581241
+"uneven",0,10,30,"recomputed","true","commitment_sd",0.0309,10000,0.00173046785581241
+"equal",0.05,10,30,"recomputed","estimated","stated SE",0.0339,10000,0.00180971793382284
+"equal",0.05,10,30,"recomputed","estimated","commitment_sd",0.0339,10000,0.00180971793382284
+"equal",0.05,10,30,"recomputed","true","stated SE",0.0341,10000,0.00181486060070739
+"equal",0.05,10,30,"recomputed","true","commitment_sd",0.0341,10000,0.00181486060070739
+"uneven",0.05,10,30,"recomputed","estimated","stated SE",0.035,10000,0.00183779759494891
+"uneven",0.05,10,30,"recomputed","estimated","commitment_sd",0.035,10000,0.00183779759494891
+"uneven",0.05,10,30,"recomputed","true","stated SE",0.0347,10000,0.00183018878807625
+"uneven",0.05,10,30,"recomputed","true","commitment_sd",0.0347,10000,0.00183018878807625
+"equal",0.15,10,30,"recomputed","estimated","stated SE",0.0382,10000,0.00191678793819243
+"equal",0.15,10,30,"recomputed","estimated","commitment_sd",0.0382,10000,0.00191678793819243
+"equal",0.15,10,30,"recomputed","true","stated SE",0.0384,10000,0.00192159933388831
+"equal",0.15,10,30,"recomputed","true","commitment_sd",0.0384,10000,0.00192159933388831
+"uneven",0.15,10,30,"recomputed","estimated","stated SE",0.0406,10000,0.00197361698411825
+"uneven",0.15,10,30,"recomputed","estimated","commitment_sd",0.0406,10000,0.00197361698411825
+"uneven",0.15,10,30,"recomputed","true","stated SE",0.0403,10000,0.00196661918021766
+"uneven",0.15,10,30,"recomputed","true","commitment_sd",0.0403,10000,0.00196661918021766
+"equal",0.25,10,30,"recomputed","estimated","stated SE",0.0412,10000,0.0019875250941812
+"equal",0.25,10,30,"recomputed","estimated","commitment_sd",0.0412,10000,0.0019875250941812
+"equal",0.25,10,30,"recomputed","true","stated SE",0.04,10000,0.00195959179422654
+"equal",0.25,10,30,"recomputed","true","commitment_sd",0.04,10000,0.00195959179422654
+"uneven",0.25,10,30,"recomputed","estimated","stated SE",0.0421,10000,0.00200817305031215
+"uneven",0.25,10,30,"recomputed","estimated","commitment_sd",0.0421,10000,0.00200817305031215
+"uneven",0.25,10,30,"recomputed","true","stated SE",0.0408,10000,0.00197826590730367
+"uneven",0.25,10,30,"recomputed","true","commitment_sd",0.0408,10000,0.00197826590730367
+"equal",0,40,30,"recomputed","estimated","stated SE",0.037,10000,0.00188761754600872
+"equal",0,40,30,"recomputed","estimated","commitment_sd",0.037,10000,0.00188761754600872
+"equal",0,40,30,"recomputed","true","stated SE",0.0409,10000,0.0019805855194866
+"equal",0,40,30,"recomputed","true","commitment_sd",0.0409,10000,0.0019805855194866
+"uneven",0,40,30,"recomputed","estimated","stated SE",0.0442,10000,0.00205539193342778
+"uneven",0,40,30,"recomputed","estimated","commitment_sd",0.0442,10000,0.00205539193342778
+"uneven",0,40,30,"recomputed","true","stated SE",0.0469,10000,0.00211424667434999
+"uneven",0,40,30,"recomputed","true","commitment_sd",0.0469,10000,0.00211424667434999
+"equal",0.05,40,30,"recomputed","estimated","stated SE",0.0433,10000,0.00203531594598971
+"equal",0.05,40,30,"recomputed","estimated","commitment_sd",0.0433,10000,0.00203531594598971
+"equal",0.05,40,30,"recomputed","true","stated SE",0.0436,10000,0.0020420342798298
+"equal",0.05,40,30,"recomputed","true","commitment_sd",0.0436,10000,0.0020420342798298
+"uneven",0.05,40,30,"recomputed","estimated","stated SE",0.0446,10000,0.0020642393272099
+"uneven",0.05,40,30,"recomputed","estimated","commitment_sd",0.0446,10000,0.0020642393272099
+"uneven",0.05,40,30,"recomputed","true","stated SE",0.0429,10000,0.00202631660902239
+"uneven",0.05,40,30,"recomputed","true","commitment_sd",0.0429,10000,0.00202631660902239
+"equal",0.15,40,30,"recomputed","estimated","stated SE",0.0434,10000,0.00203755834272298
+"equal",0.15,40,30,"recomputed","estimated","commitment_sd",0.0434,10000,0.00203755834272298
+"equal",0.15,40,30,"recomputed","true","stated SE",0.0423,10000,0.00201272725424981
+"equal",0.15,40,30,"recomputed","true","commitment_sd",0.0423,10000,0.00201272725424981
+"uneven",0.15,40,30,"recomputed","estimated","stated SE",0.0444,10000,0.00205982135147687
+"uneven",0.15,40,30,"recomputed","estimated","commitment_sd",0.0444,10000,0.00205982135147687
+"uneven",0.15,40,30,"recomputed","true","stated SE",0.0435,10000,0.00203979778409528
+"uneven",0.15,40,30,"recomputed","true","commitment_sd",0.0435,10000,0.00203979778409528
+"equal",0.25,40,30,"recomputed","estimated","stated SE",0.0462,10000,0.00209917983984222
+"equal",0.25,40,30,"recomputed","estimated","commitment_sd",0.0462,10000,0.00209917983984222
+"equal",0.25,40,30,"recomputed","true","stated SE",0.0452,10000,0.00207742532958468
+"equal",0.25,40,30,"recomputed","true","commitment_sd",0.0452,10000,0.00207742532958468
+"uneven",0.25,40,30,"recomputed","estimated","stated SE",0.0436,10000,0.0020420342798298
+"uneven",0.25,40,30,"recomputed","estimated","commitment_sd",0.0436,10000,0.0020420342798298
+"uneven",0.25,40,30,"recomputed","true","stated SE",0.0418,10000,0.00200131856534636
+"uneven",0.25,40,30,"recomputed","true","commitment_sd",0.0418,10000,0.00200131856534636
