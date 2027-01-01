@@ -28,8 +28,9 @@ limits with \code{\link[=qtp_se_from_ci]{qtp_se_from_ci()}} (\code{transform = "
 }
 \details{
 A \strong{partial correlation} from \code{n} people with \code{q} covariates varies like a
-plain correlation from \code{n - q} people (for normal scores and straight-line
-effects of the covariates), so \code{qtp_fisher_z(partial_r, n - q)} gives its
+plain correlation from \code{n - q} people (for normal scores, straight-line
+effects of the covariates and the same spread at all their values), so
+\code{qtp_fisher_z(partial_r, n - q)} gives its
 SE, \eqn{1/\sqrt{n - q - 3}} (see van Aert, 2023, for meta-analyses of
 partial correlations on this scale). A regression that prints the t value
 of the predictor and the residual degrees of freedom gives the partial

@@ -8,8 +8,9 @@
 #' limits with [qtp_se_from_ci()] (`transform = "fisher_z"`).
 #'
 #' A **partial correlation** from `n` people with `q` covariates varies like a
-#' plain correlation from `n - q` people (for normal scores and straight-line
-#' effects of the covariates), so `qtp_fisher_z(partial_r, n - q)` gives its
+#' plain correlation from `n - q` people (for normal scores, straight-line
+#' effects of the covariates and the same spread at all their values), so
+#' `qtp_fisher_z(partial_r, n - q)` gives its
 #' SE, \eqn{1/\sqrt{n - q - 3}} (see van Aert, 2023, for meta-analyses of
 #' partial correlations on this scale). A regression that prints the t value
 #' of the predictor and the residual degrees of freedom gives the partial

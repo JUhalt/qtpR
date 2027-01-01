@@ -20,7 +20,7 @@ qtpR can score such a claim with the functions it has. A unique effect, written 
 2. Every study needs the correlations of the covariates too, or a regression with the same covariates.
 3. The name of the relation says what is controlled.
 
-**The studies in this guide are made up.** They show the steps and say nothing about workload.
+**The studies in this guide are made up.** They show the steps and say nothing about workload. Numbers that the guide does not compute itself come from [`studies/unique-effects`](https://github.com/JUhalt/qtpR/blob/main/studies/unique-effects/README.md), with their proofs and calculations.
 
 ## What a unique effect is
 
@@ -66,7 +66,7 @@ The mediated version no longer expects 0. Exhaustion is measured with error, so 
 | .50 | .03 | .05 | .06 |
 | .70 | .07 | .11 | .14 |
 
-The table gives the partial correlation that is left although the true unique effect is 0 (three scales with the same reliability). If .11 is left, a commitment of 0 is right for the theory and wrong for the data. With 15 studies of 100 people and a between-study SD of .10, a *t* test of the mean calls it off in about four of five cases. With a between-study SD of .05 it does so almost always.
+The table gives the partial correlation that is left although the true unique effect is 0 (three scales with the same reliability). If .11 is left, a commitment of 0 is right for the theory and wrong for the data. With 15 studies of 100 people and a between-study SD of .10, a *t* test of the mean calls it off in about four of five cases. With a between-study SD of .05 it does so in about 19 of 20.
 
 **The function assumes that the errors of the scales are unrelated.** Then a perfect measure of the covariate leaves 0. Scales from one questionnaire often share errors, for example through the mood of the day. Then a unique effect can remain even with a perfect covariate, and the number from this function can be too low or too high. In one calculation (reliabilities .80, true correlations .50, errors of predictor and outcome correlated .30) it gave .05 where .12 was right.
 
@@ -97,7 +97,7 @@ unique_z <- qtp_fisher_z(with(studies, partial_r(xy, xm, my)), n = studies$n - q
 head(unique_z, 3)
 ```
 
-Enter `n - q` as the sample size. A partial correlation from `n` people with `q` covariates varies like a plain correlation from `n - q` people, so its SE on the Fisher z scale is `1 / sqrt(n - q - 3)`. This holds for normal scores and straight-line effects of the covariates. The estimates are not corrected for unreliability, because the commitment already allows for it.
+Enter `n - q` as the sample size. A partial correlation from `n` people with `q` covariates varies like a plain correlation from `n - q` people, so its SE on the Fisher z scale is `1 / sqrt(n - q - 3)`. This holds for normal scores, straight-line effects of the covariates and the same spread at all their values. If the spread grows with a covariate the SE is too small (the right one was 1.4 times as large in one simulation). The estimates are not corrected for unreliability, because the commitment already allows for it.
 
 **A study that prints only a regression** can be used if its covariates are the same. Take the *t* value of the predictor and the residual degrees of freedom:
 
@@ -171,7 +171,7 @@ fit_both <- qtp(both, commitment = "provided")
 qtp_versions(fit_both)$pairs[c("version_a", "version_b", "n", "difference", "se", "p_value")]
 ```
 
-The plain correlation can show such a revision with fewer studies than the unique effect. In the case we calculated (a unique effect that changes from .20 to 0, 150 people per study, a correlation of .50 between covariate and outcome) it needed 4 to 7 studies, and the unique effect 8 to 26. This is no general rule. And if the unique effect is what the theory claims, score it in any case.
+The plain correlation can show such a revision with fewer studies than the unique effect. In the cases we calculated (a unique effect that changes from .20 to 0, 150 people per study, a correlation of .50 between covariate and outcome, log score) it needed 4 to 7 studies, and the unique effect 8 to 30 ([`studies/unique-effects`](https://github.com/JUhalt/qtpR/blob/main/studies/unique-effects/README.md), part 5). This is no general rule: with a correlation of .80 the plain correlation needed 8 to 24, and the unique effect 8 to 41. And if the unique effect is what the theory claims, score it in any case.
 
 The two relations are not independent confirmations. The unique effect is computed from the other correlation.
 
@@ -181,9 +181,9 @@ The two relations are not independent confirmations. The unique effect is comput
 |---|---|---|
 | The commitment is 0 and the covariate is measured with error | A right theory looks wrong, and more so with more studies | State the number for measured scores (Step 1) |
 | The scales share errors (one questionnaire, one occasion) | The number of Step 1 can be too low or too high | Say so. If the size of the shared error is known, compute the number with it |
-| Studies control for other variables | They estimate other quantities. In our calculations a second covariate moved a partial correlation of .20 to values from .12 to .36 | Give each set of covariates its own relation |
+| Studies control for other variables | They estimate other quantities. In our calculations ([`studies/unique-effects`](https://github.com/JUhalt/qtpR/blob/main/studies/unique-effects/README.md)) a second covariate moved a partial correlation of .20 to values from .12 to .36 | Give each set of covariates its own relation |
 | A study prints only a beta | Its SE depends on the other correlations, not only on `n`. The same partial correlation of .20 went with betas from .17 to .27 | Use the *t* value and its degrees of freedom (Step 2) |
-| The partial correlation comes from a **pooled** correlation matrix | `1 / sqrt(N - q - 3)` with the total `N` is far too small. The right SE was 1.6 to 2.1 times as large with 20 studies and a between-study SD of .10 | Compute one partial correlation per study, or use the SE of a multivariate meta-analysis |
+| The partial correlation comes from a **pooled** correlation matrix | `1 / sqrt(N - q - 3)` with the total `N` is far too small. The right SE was 1.3 to 2.0 times as large with 100 people per study and a between-study SD of .10, and more with larger studies | Compute one partial correlation per study, or use the SE of a multivariate meta-analysis |
 | The three correlations of a study come from different people | The SE is too small (the right one was 1.2 to 1.8 times as large) | Leave the study out |
 | The estimates are corrected for unreliability | The SE is too small (the right one was 1.1 to 2.3 times as large) | Keep the estimates as observed, and put the unreliability into the commitment |
 
