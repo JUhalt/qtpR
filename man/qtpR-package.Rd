@@ -76,7 +76,17 @@ their later tests come from
 other domains. For these relations a score measures how well one
 domain's early estimate anticipated later estimates from many domains.
 The benchmark is the earliest estimate with a standard error by design,
-not because of its scope. The flags on single rows (the rows of Tang and
+not because of its scope. Over these relations together such a start is
+fair: in a simulation it added at most .012 to the miss rate (the share of
+later estimates outside the 95\% interval, about .06 here), because most
+later reviews are about one behavior each, too
+(\code{studies/sim21-one-behavior-start} in the source repository). Fair does
+not mean that the start predicts well or that the theory is right. In
+eight relations it can add more: most clearly in \code{SE_to_Int}, and possibly
+in \code{DescNorm_to_Int}, \code{MoralNorm_to_Int}, \code{MoralNorm_to_Beh},
+\code{PastBeh_to_PBC}, \code{PastBeh_to_SN}, \code{PBC_to_Beh} and \code{SN_to_Beh}. There a
+miss alone does not show that the theory failed, because differences
+between behaviors may be the reason. The flags on single rows (the rows of Tang and
 Li, 2025; benchmarks with a small SE; the four rows of Topa and Moriano,
 2010; five rows with a flag on their sign) are recorded in
 \verb{data-raw/tpb-design-audit-22.csv} in the source repository.

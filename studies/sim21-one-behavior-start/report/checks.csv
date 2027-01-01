@@ -1,0 +1,286 @@
+"world","share","spread","start","beyond_1.96"
+"no difference between behaviors",0,0.0057,"earliest several",0.085525
+"no difference between behaviors",0,0.0057,"earliest one",0.123461538461538
+"no difference between behaviors",0,0.0057,"broad one",0.148258333333333
+"no difference between behaviors",0,0.0128,"earliest several",0.087175
+"no difference between behaviors",0,0.0128,"earliest one",0.130038461538462
+"no difference between behaviors",0,0.0128,"broad one",0.153558333333333
+"broad reviews pool 3",0.1,0.0057,"earliest several",0.078925
+"broad reviews pool 3",0.1,0.0057,"earliest one",0.126592307692308
+"broad reviews pool 3",0.1,0.0057,"broad one",0.143633333333333
+"broad reviews pool 3",0.39,0.0057,"earliest several",0.0635
+"broad reviews pool 3",0.39,0.0057,"earliest one",0.127661538461538
+"broad reviews pool 3",0.39,0.0057,"broad one",0.128675
+"broad reviews pool 3",0.73,0.0128,"earliest several",0.04235
+"broad reviews pool 3",0.73,0.0128,"earliest one",0.137538461538462
+"broad reviews pool 3",0.73,0.0128,"broad one",0.110575
+"broad reviews pool very many",0.1,0.0057,"earliest several",0.078725
+"broad reviews pool very many",0.1,0.0057,"earliest one",0.127223076923077
+"broad reviews pool very many",0.1,0.0057,"broad one",0.14015
+"broad reviews pool very many",0.39,0.0057,"earliest several",0.0523
+"broad reviews pool very many",0.39,0.0057,"earliest one",0.134592307692308
+"broad reviews pool very many",0.39,0.0057,"broad one",0.115866666666667
+"broad reviews pool very many",0.73,0.0128,"earliest several",0.016975
+"broad reviews pool very many",0.73,0.0128,"earliest one",0.155223076923077
+"broad reviews pool very many",0.73,0.0128,"broad one",0.0805333333333333
+"behaviors: long tails",0.1,0.0057,"earliest several",0.07935
+"behaviors: long tails",0.1,0.0057,"earliest one",0.126484615384615
+"behaviors: long tails",0.1,0.0057,"broad one",0.140933333333333
+"behaviors: long tails",0.39,0.0057,"earliest several",0.0651
+"behaviors: long tails",0.39,0.0057,"earliest one",0.126746153846154
+"behaviors: long tails",0.39,0.0057,"broad one",0.128308333333333
+"behaviors: long tails",0.73,0.0128,"earliest several",0.0464
+"behaviors: long tails",0.73,0.0128,"earliest one",0.138753846153846
+"behaviors: long tails",0.73,0.0128,"broad one",0.111816666666667
+"behaviors: one in ten odd",0.1,0.0057,"earliest several",0.079925
+"behaviors: one in ten odd",0.1,0.0057,"earliest one",0.126
+"behaviors: one in ten odd",0.1,0.0057,"broad one",0.140416666666667
+"behaviors: one in ten odd",0.39,0.0057,"earliest several",0.06285
+"behaviors: one in ten odd",0.39,0.0057,"earliest one",0.129738461538462
+"behaviors: one in ten odd",0.39,0.0057,"broad one",0.1266
+"behaviors: one in ten odd",0.73,0.0128,"earliest several",0.048625
+"behaviors: one in ten odd",0.73,0.0128,"earliest one",0.137107692307692
+"behaviors: one in ten odd",0.73,0.0128,"broad one",0.114633333333333
+"broad reviews share behaviors",0.1,0.0057,"earliest several",0.079075
+"broad reviews share behaviors",0.1,0.0057,"earliest one",0.126815384615385
+"broad reviews share behaviors",0.1,0.0057,"broad one",0.141291666666667
+"broad reviews share behaviors",0.39,0.0057,"earliest several",0.057525
+"broad reviews share behaviors",0.39,0.0057,"earliest one",0.133376923076923
+"broad reviews share behaviors",0.39,0.0057,"broad one",0.121141666666667
+"broad reviews share behaviors",0.73,0.0128,"earliest several",0.0274
+"broad reviews share behaviors",0.73,0.0128,"earliest one",0.148923076923077
+"broad reviews share behaviors",0.73,0.0128,"broad one",0.09075
+"fields pool 3 acts",0.1,0.0057,"earliest several",0.0757
+"fields pool 3 acts",0.1,0.0057,"earliest one",0.126892307692308
+"fields pool 3 acts",0.1,0.0057,"broad one",0.142725
+"fields pool 3 acts",0.39,0.0057,"earliest several",0.0599
+"fields pool 3 acts",0.39,0.0057,"earliest one",0.128538461538462
+"fields pool 3 acts",0.39,0.0057,"broad one",0.125133333333333
+"fields pool 3 acts",0.73,0.0128,"earliest several",0.03565
+"fields pool 3 acts",0.73,0.0128,"earliest one",0.143553846153846
+"fields pool 3 acts",0.73,0.0128,"broad one",0.1043
+"domains: half of the differences",0.1,0.0057,"earliest several",0.082825
+"domains: half of the differences",0.1,0.0057,"earliest one",0.122430769230769
+"domains: half of the differences",0.1,0.0057,"broad one",0.142808333333333
+"domains: half of the differences",0.39,0.0057,"earliest several",0.0646
+"domains: half of the differences",0.39,0.0057,"earliest one",0.125961538461538
+"domains: half of the differences",0.39,0.0057,"broad one",0.127441666666667
+"domains: half of the differences",0.73,0.0128,"earliest several",0.039925
+"domains: half of the differences",0.73,0.0128,"earliest one",0.132930769230769
+"domains: half of the differences",0.73,0.0128,"broad one",0.106758333333333
+"domains: all of the differences",0.1,0.0057,"earliest several",0.0819
+"domains: all of the differences",0.1,0.0057,"earliest one",0.122561538461538
+"domains: all of the differences",0.1,0.0057,"broad one",0.144125
+"domains: all of the differences",0.39,0.0057,"earliest several",0.074275
+"domains: all of the differences",0.39,0.0057,"earliest one",0.118253846153846
+"domains: all of the differences",0.39,0.0057,"broad one",0.132508333333333
+"domains: all of the differences",0.73,0.0128,"earliest several",0.05445
+"domains: all of the differences",0.73,0.0128,"earliest one",0.113484615384615
+"domains: all of the differences",0.73,0.0128,"broad one",0.123258333333333
+"primary studies shared as in the lists",0,0.0057,"earliest several",0.076575
+"primary studies shared as in the lists",0,0.0057,"earliest one",0.125415384615385
+"primary studies shared as in the lists",0,0.0057,"broad one",0.157291666666667
+"primary studies shared as in the lists",0,0.0128,"earliest several",0.077
+"primary studies shared as in the lists",0,0.0128,"earliest one",0.129046153846154
+"primary studies shared as in the lists",0,0.0128,"broad one",0.161683333333333
+"primary studies shared as in the lists",0.1,0.0057,"earliest several",0.071625
+"primary studies shared as in the lists",0.1,0.0057,"earliest one",0.126238461538462
+"primary studies shared as in the lists",0.1,0.0057,"broad one",0.152525
+"primary studies shared as in the lists",0.39,0.0057,"earliest several",0.052475
+"primary studies shared as in the lists",0.39,0.0057,"earliest one",0.127769230769231
+"primary studies shared as in the lists",0.39,0.0057,"broad one",0.129225
+"primary studies shared as in the lists",0.73,0.0128,"earliest several",0.0288
+"primary studies shared as in the lists",0.73,0.0128,"earliest one",0.141238461538462
+"primary studies shared as in the lists",0.73,0.0128,"broad one",0.1014
+"spread of each relation",0,0.0057,"earliest several",0.0853
+"spread of each relation",0,0.0057,"earliest one",0.126184615384615
+"spread of each relation",0,0.0057,"broad one",0.149691666666667
+"spread of each relation",0,0.0128,"earliest several",0.08695
+"spread of each relation",0,0.0128,"earliest one",0.128976923076923
+"spread of each relation",0,0.0128,"broad one",0.152408333333333
+"spread of each relation",0.1,0.0057,"earliest several",0.078475
+"spread of each relation",0.1,0.0057,"earliest one",0.129192307692308
+"spread of each relation",0.1,0.0057,"broad one",0.141333333333333
+"spread of each relation",0.39,0.0057,"earliest several",0.059275
+"spread of each relation",0.39,0.0057,"earliest one",0.134153846153846
+"spread of each relation",0.39,0.0057,"broad one",0.126825
+"spread of each relation",0.73,0.0128,"earliest several",0.034175
+"spread of each relation",0.73,0.0128,"earliest one",0.140876923076923
+"spread of each relation",0.73,0.0128,"broad one",0.101141666666667
+"many primary studies shared",0,0.0057,"earliest several",0.064275
+"many primary studies shared",0,0.0057,"earliest one",0.125623076923077
+"many primary studies shared",0,0.0057,"broad one",0.140891666666667
+"many primary studies shared",0,0.0128,"earliest several",0.0665
+"many primary studies shared",0,0.0128,"earliest one",0.132823076923077
+"many primary studies shared",0,0.0128,"broad one",0.145625
+"many primary studies shared",0.1,0.0057,"earliest several",0.057175
+"many primary studies shared",0.1,0.0057,"earliest one",0.124992307692308
+"many primary studies shared",0.1,0.0057,"broad one",0.13615
+"many primary studies shared",0.39,0.0057,"earliest several",0.04365
+"many primary studies shared",0.39,0.0057,"earliest one",0.128161538461538
+"many primary studies shared",0.39,0.0057,"broad one",0.118608333333333
+"many primary studies shared",0.73,0.0128,"earliest several",0.026625
+"many primary studies shared",0.73,0.0128,"earliest one",0.139715384615385
+"many primary studies shared",0.73,0.0128,"broad one",0.0963833333333333
+"means drift over the years",0,0.0057,"earliest several",0.1251
+"means drift over the years",0,0.0057,"earliest one",0.145853846153846
+"means drift over the years",0,0.0057,"broad one",0.163916666666667
+"means drift over the years",0,0.0128,"earliest several",0.10865
+"means drift over the years",0,0.0128,"earliest one",0.140815384615385
+"means drift over the years",0,0.0128,"broad one",0.161525
+"means drift over the years",0.1,0.0057,"earliest several",0.12365
+"means drift over the years",0.1,0.0057,"earliest one",0.145523076923077
+"means drift over the years",0.1,0.0057,"broad one",0.157983333333333
+"means drift over the years",0.39,0.0057,"earliest several",0.111825
+"means drift over the years",0.39,0.0057,"earliest one",0.151
+"means drift over the years",0.39,0.0057,"broad one",0.14055
+"means drift over the years",0.73,0.0128,"earliest several",0.06505
+"means drift over the years",0.73,0.0128,"earliest one",0.155284615384615
+"means drift over the years",0.73,0.0128,"broad one",0.111308333333333
+"equal SEs within each relation",0,0.0057,"earliest several",0.0595
+"equal SEs within each relation",0,0.0057,"earliest one",0.0955
+"equal SEs within each relation",0,0.0057,"broad one",0.111483333333333
+"equal SEs within each relation",0.39,0.0057,"earliest several",0.0358
+"equal SEs within each relation",0.39,0.0057,"earliest one",0.105553846153846
+"equal SEs within each relation",0.39,0.0057,"broad one",0.0850166666666667
+"start from a behavior 2 SDs too high",0.1,0.0057,"earliest several",0.07755
+"start from a behavior 2 SDs too high",0.1,0.0057,"earliest one",0.151576923076923
+"start from a behavior 2 SDs too high",0.1,0.0057,"broad one",0.141933333333333
+"start from a behavior 2 SDs too high",0.39,0.0057,"earliest several",0.060275
+"start from a behavior 2 SDs too high",0.39,0.0057,"earliest one",0.233869230769231
+"start from a behavior 2 SDs too high",0.39,0.0057,"broad one",0.120658333333333
+"start from a behavior 2 SDs too high",0.73,0.0128,"earliest several",0.03315
+"start from a behavior 2 SDs too high",0.73,0.0128,"earliest one",0.367130769230769
+"start from a behavior 2 SDs too high",0.73,0.0128,"broad one",0.0914916666666667
+"largest possible share",1,0.0128,"earliest several",0.009225
+"largest possible share",1,0.0128,"earliest one",0.0551692307692308
+"largest possible share",1,0.0128,"broad one",0.1011
+"largest possible share",1,0.03,"earliest several",0.005875
+"largest possible share",1,0.03,"earliest one",0.0617692307692308
+"largest possible share",1,0.03,"broad one",0.108916666666667
+"twin: broad reviews pool 3",0,NA,"earliest several",0.08845
+"twin: broad reviews pool 3",0,NA,"earliest one",0.123630769230769
+"twin: broad reviews pool 3",0,NA,"broad one",0.146391666666667
+"twin: broad reviews pool 3",0,NA,"earliest several",0.083625
+"twin: broad reviews pool 3",0,NA,"earliest one",0.122376923076923
+"twin: broad reviews pool 3",0,NA,"broad one",0.145491666666667
+"twin: broad reviews pool 3",0,NA,"earliest several",0.0877
+"twin: broad reviews pool 3",0,NA,"earliest one",0.126815384615385
+"twin: broad reviews pool 3",0,NA,"broad one",0.15035
+"twin: broad reviews pool very many",0,NA,"earliest several",0.084275
+"twin: broad reviews pool very many",0,NA,"earliest one",0.124907692307692
+"twin: broad reviews pool very many",0,NA,"broad one",0.146275
+"twin: broad reviews pool very many",0,NA,"earliest several",0.0842
+"twin: broad reviews pool very many",0,NA,"earliest one",0.121892307692308
+"twin: broad reviews pool very many",0,NA,"broad one",0.144791666666667
+"twin: broad reviews pool very many",0,NA,"earliest several",0.08415
+"twin: broad reviews pool very many",0,NA,"earliest one",0.124976923076923
+"twin: broad reviews pool very many",0,NA,"broad one",0.152175
+"twin: behaviors: long tails",0,NA,"earliest several",0.08835
+"twin: behaviors: long tails",0,NA,"earliest one",0.121961538461538
+"twin: behaviors: long tails",0,NA,"broad one",0.14905
+"twin: behaviors: long tails",0,NA,"earliest several",0.084825
+"twin: behaviors: long tails",0,NA,"earliest one",0.121515384615385
+"twin: behaviors: long tails",0,NA,"broad one",0.14555
+"twin: behaviors: long tails",0,NA,"earliest several",0.08575
+"twin: behaviors: long tails",0,NA,"earliest one",0.127315384615385
+"twin: behaviors: long tails",0,NA,"broad one",0.152141666666667
+"twin: behaviors: one in ten odd",0,NA,"earliest several",0.0856
+"twin: behaviors: one in ten odd",0,NA,"earliest one",0.1221
+"twin: behaviors: one in ten odd",0,NA,"broad one",0.146308333333333
+"twin: behaviors: one in ten odd",0,NA,"earliest several",0.084375
+"twin: behaviors: one in ten odd",0,NA,"earliest one",0.122423076923077
+"twin: behaviors: one in ten odd",0,NA,"broad one",0.144508333333333
+"twin: behaviors: one in ten odd",0,NA,"earliest several",0.086125
+"twin: behaviors: one in ten odd",0,NA,"earliest one",0.127384615384615
+"twin: behaviors: one in ten odd",0,NA,"broad one",0.1516
+"twin: broad reviews share behaviors",0,NA,"earliest several",0.08335
+"twin: broad reviews share behaviors",0,NA,"earliest one",0.123153846153846
+"twin: broad reviews share behaviors",0,NA,"broad one",0.145941666666667
+"twin: broad reviews share behaviors",0,NA,"earliest several",0.087925
+"twin: broad reviews share behaviors",0,NA,"earliest one",0.122207692307692
+"twin: broad reviews share behaviors",0,NA,"broad one",0.144
+"twin: broad reviews share behaviors",0,NA,"earliest several",0.0868
+"twin: broad reviews share behaviors",0,NA,"earliest one",0.1264
+"twin: broad reviews share behaviors",0,NA,"broad one",0.152266666666667
+"twin: fields pool 3 acts",0,NA,"earliest several",0.083475
+"twin: fields pool 3 acts",0,NA,"earliest one",0.124992307692308
+"twin: fields pool 3 acts",0,NA,"broad one",0.147316666666667
+"twin: fields pool 3 acts",0,NA,"earliest several",0.08805
+"twin: fields pool 3 acts",0,NA,"earliest one",0.121430769230769
+"twin: fields pool 3 acts",0,NA,"broad one",0.146266666666667
+"twin: fields pool 3 acts",0,NA,"earliest several",0.0859
+"twin: fields pool 3 acts",0,NA,"earliest one",0.123976923076923
+"twin: fields pool 3 acts",0,NA,"broad one",0.152866666666667
+"twin: domains: half of the differences",0,NA,"earliest several",0.0854
+"twin: domains: half of the differences",0,NA,"earliest one",0.1223
+"twin: domains: half of the differences",0,NA,"broad one",0.145216666666667
+"twin: domains: half of the differences",0,NA,"earliest several",0.0866
+"twin: domains: half of the differences",0,NA,"earliest one",0.1212
+"twin: domains: half of the differences",0,NA,"broad one",0.143941666666667
+"twin: domains: half of the differences",0,NA,"earliest several",0.08555
+"twin: domains: half of the differences",0,NA,"earliest one",0.125261538461538
+"twin: domains: half of the differences",0,NA,"broad one",0.150058333333333
+"twin: domains: all of the differences",0,NA,"earliest several",0.08585
+"twin: domains: all of the differences",0,NA,"earliest one",0.1229
+"twin: domains: all of the differences",0,NA,"broad one",0.14655
+"twin: domains: all of the differences",0,NA,"earliest several",0.085025
+"twin: domains: all of the differences",0,NA,"earliest one",0.121715384615385
+"twin: domains: all of the differences",0,NA,"broad one",0.142908333333333
+"twin: domains: all of the differences",0,NA,"earliest several",0.0872
+"twin: domains: all of the differences",0,NA,"earliest one",0.125938461538462
+"twin: domains: all of the differences",0,NA,"broad one",0.146208333333333
+"twin: primary studies shared as in the lists",0,NA,"earliest several",0.0797
+"twin: primary studies shared as in the lists",0,NA,"earliest one",0.124184615384615
+"twin: primary studies shared as in the lists",0,NA,"broad one",0.156383333333333
+"twin: primary studies shared as in the lists",0,NA,"earliest several",0.076575
+"twin: primary studies shared as in the lists",0,NA,"earliest one",0.123984615384615
+"twin: primary studies shared as in the lists",0,NA,"broad one",0.1541
+"twin: primary studies shared as in the lists",0,NA,"earliest several",0.075825
+"twin: primary studies shared as in the lists",0,NA,"earliest one",0.126723076923077
+"twin: primary studies shared as in the lists",0,NA,"broad one",0.163466666666667
+"twin: spread of each relation",0,NA,"earliest several",0.087275
+"twin: spread of each relation",0,NA,"earliest one",0.127776923076923
+"twin: spread of each relation",0,NA,"broad one",0.148675
+"twin: spread of each relation",0,NA,"earliest several",0.084275
+"twin: spread of each relation",0,NA,"earliest one",0.126115384615385
+"twin: spread of each relation",0,NA,"broad one",0.147316666666667
+"twin: spread of each relation",0,NA,"earliest several",0.0869
+"twin: spread of each relation",0,NA,"earliest one",0.124661538461538
+"twin: spread of each relation",0,NA,"broad one",0.150675
+"twin: many primary studies shared",0,NA,"earliest several",0.0603
+"twin: many primary studies shared",0,NA,"earliest one",0.124838461538462
+"twin: many primary studies shared",0,NA,"broad one",0.1417
+"twin: many primary studies shared",0,NA,"earliest several",0.06315
+"twin: many primary studies shared",0,NA,"earliest one",0.123015384615385
+"twin: many primary studies shared",0,NA,"broad one",0.140975
+"twin: many primary studies shared",0,NA,"earliest several",0.062525
+"twin: many primary studies shared",0,NA,"earliest one",0.129546153846154
+"twin: many primary studies shared",0,NA,"broad one",0.146658333333333
+"twin: means drift over the years",0,NA,"earliest several",0.131375
+"twin: means drift over the years",0,NA,"earliest one",0.144469230769231
+"twin: means drift over the years",0,NA,"broad one",0.161941666666667
+"twin: means drift over the years",0,NA,"earliest several",0.12715
+"twin: means drift over the years",0,NA,"earliest one",0.143076923076923
+"twin: means drift over the years",0,NA,"broad one",0.159333333333333
+"twin: means drift over the years",0,NA,"earliest several",0.115525
+"twin: means drift over the years",0,NA,"earliest one",0.139261538461538
+"twin: means drift over the years",0,NA,"broad one",0.159416666666667
+"twin: equal SEs within each relation",0,NA,"earliest several",0.05975
+"twin: equal SEs within each relation",0,NA,"earliest one",0.0957692307692308
+"twin: equal SEs within each relation",0,NA,"broad one",0.109333333333333
+"twin: start from a behavior 2 SDs too high",0,NA,"earliest several",0.084875
+"twin: start from a behavior 2 SDs too high",0,NA,"earliest one",0.124238461538462
+"twin: start from a behavior 2 SDs too high",0,NA,"broad one",0.147766666666667
+"twin: start from a behavior 2 SDs too high",0,NA,"earliest several",0.084875
+"twin: start from a behavior 2 SDs too high",0,NA,"earliest one",0.121438461538462
+"twin: start from a behavior 2 SDs too high",0,NA,"broad one",0.146233333333333
+"twin: start from a behavior 2 SDs too high",0,NA,"earliest several",0.0846
+"twin: start from a behavior 2 SDs too high",0,NA,"earliest one",0.127823076923077
+"twin: start from a behavior 2 SDs too high",0,NA,"broad one",0.153416666666667
+"twin: largest possible share",0,NA,"earliest several",0.084325
+"twin: largest possible share",0,NA,"earliest one",0.115523076923077
+"twin: largest possible share",0,NA,"broad one",0.131575
+"twin: largest possible share",0,NA,"earliest several",0.0851
+"twin: largest possible share",0,NA,"earliest one",0.125930769230769
+"twin: largest possible share",0,NA,"broad one",0.142266666666667

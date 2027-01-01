@@ -231,7 +231,7 @@ Correcting TPB rows changes the README's headline numbers. The README, the figur
 - **Decided 2027-01-01, on the open data questions of the TPB sheet** (`tools/data-open-decisions.md`). The maintainer was given eight questions. The answers:
   - Estimates the sheet lacked (additions F to J, 22-ND-M, 22-ND-SK, 22-ND-BD): "Add all that qualify". Every printed pooled correlation over a review's full set of studies enters, if it was checked against the page and fits the label rules.
   - The 17 benchmarks with a small SE (22-3): "Keep the printed SEs". They stay flagged, and the flag now gives the comparison.
-  - Starting points that rest on one behavior (22-7): "Simulate first". Nothing changed; the entry stays open.
+  - Starting points that rest on one behavior (22-7): "Simulate first". Done on the same day (`studies/sim21-one-behavior-start`): the earliest estimate stays the benchmark. The entry stays open only for the rest of the caveat (the figure caption and the sentence in "Quick start").
   - Our choices in carrying out the decisions of 2026-12-19, which still had to be confirmed (22-MC, P1-MC): "Confirm them all".
   - Hagger and Hamilton (2024): "Plain averages". Rows 100 to 104 take the unadjusted correlations of supplement Table E1, and the ten missing cells of that table came in on the same basis.
   - Subset rows of Rivis and Sheeran (2003) and Rivis et al. (2009) (22-A, 22-B, S7): "Keep, with a written exception". Rule 3 of `tools/data-labels-19.md` now has the exception, and the audit files mark all twelve rows as subset estimates.
