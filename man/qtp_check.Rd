@@ -1033,6 +1033,7 @@ heterogeneity in meta-analysis. \emph{Statistics in Medicine, 26}, 37-52.
 }
 \seealso{
 Other program:
+\code{\link[=plot.qtp_check]{plot.qtp_check()}},
 \code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},

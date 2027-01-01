@@ -53,6 +53,7 @@ qtp_aggregate(fit, by = "year")[1:3, c("group", "scored_sources", "mean_crps")]
 }
 \seealso{
 Other program:
+\code{\link[=plot.qtp_check]{plot.qtp_check()}},
 \code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_check]{qtp_check()}},

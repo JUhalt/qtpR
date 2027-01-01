@@ -96,6 +96,7 @@ The 93 rows that are levels of a moderator (one type of behavior, for example, o
 Allowing for between-study heterogeneity, including that of the founding estimate itself, 96% of later effects fall inside the benchmarks' 95% predictive intervals, so their stated uncertainty is about right, if anything a little wide (mean z² = 0.83). They do overpredict later effects (mean z = −0.34). They also predict later evidence worse than a meta-analysis of the rows published before each observation, by .021 CRPS per observation (SE .002, clustered by source; this SE is about these benchmarks, and says nothing on how early benchmarks forecast in general, see [`studies/skill-interval`](https://github.com/JUhalt/qtpR/blob/main/studies/skill-interval/README.md)). Some later meta-analyses pooled studies that the benchmark's source had pooled too. Without the 36 rows where such a shared study was found these results hardly change (96% inside, mean z = −0.35, skill −.023), although for 88 rows the lists of studies are not known ([`data-raw/tpb-overlap`](https://github.com/JUhalt/qtpR/blob/main/data-raw/tpb-overlap/README.md)). Meanwhile their evidence-against-zero TQ rises in every year with scored rows but one (2010):
 
 ```r
+plot(fit, type = "benchmark")  # each commitment and the estimates it had to forecast
 plot(fit, type = "accuracy")   # cumulative CRPS skill against the running meta-analysis
 plot(fit, type = "evidence")   # cumulative variance-scaled signed TQ (legacy)
 ```

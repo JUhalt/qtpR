@@ -1022,11 +1022,21 @@ test_that("plots leave out reviews that have nothing to draw", {
   fit <- quiet_fit(x_samples(), rv, tau = .05)
   p <- plot(fit)
   drawn <- ggplot2::ggplot_build(p)$data
-  layer <- function(geom) {
-    drawn[[which(vapply(p$layers, function(l) inherits(l$geom, geom), logical(1)))[1]]]
+  layer <- function(geom, n = 1L) {
+    drawn[[which(vapply(p$layers, function(l) inherits(l$geom, geom), logical(1)))[n]]]
   }
-  expect_identical(layer("GeomText")$label, c("R1", "R3"))
-  segments <- layer("GeomSegment")
+  expect_identical(trimws(layer("GeomText")$label), c("R1", "R3"))
+  # The lines of the cutoff years, from the bottom up to below the names
+  cutoffs <- layer("GeomSegment")
+  expect_equal(cutoffs$x, c(2003, 2008))
+  expect_true(all(cutoffs$y == -Inf & cutoffs$yend < layer("GeomText")$y))
+  # The lines that join a commitment to its name
+  joins <- layer("GeomSegment", 3L)
+  expect_equal(joins$x, c(2004, 2009))
+  expect_equal(joins$y, c(.25, .25))
+  expect_equal(joins$yend, layer("GeomText")$y)
+  # The commitments
+  segments <- layer("GeomSegment", 2L)
   expect_equal(segments$x, c(2004, 2009))
   expect_equal(segments$xend, c(2009, 2009))
   expect_equal(segments$y, c(.25, .25))

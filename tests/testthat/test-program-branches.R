@@ -503,3 +503,52 @@ test_that("qtp_simulate() checks its years and parameters", {
   expect_error(qtp_simulate(se = 0), "^se must be positive and tau nonnegative$")
   expect_error(qtp_simulate(tau = -.1), "^se must be positive and tau nonnegative$")
 })
+
+benchmark_data <- function() {
+  a <- data.frame(relation = "a", year = c(2001, 2002, 2002, 2003, 2004), estimate = c(.30, .32, .90, .28, .31),
+                  se = c(.05, .05, .05, .05, NA), source_id = c("f", "s1", "s2", "s3", "s4"),
+                  delta = .3, delta_se = .02, anchor_id = "f", anchor_year = 2001)
+  b <- transform(a[1:2, ], relation = "b", delta = .1, estimate = .12, anchor_id = "external", anchor_year = NA)
+  rbind(a, b)
+}
+
+test_that("the benchmark plot shows each commitment and the estimates it forecast", {
+  skip_if_not_installed("ggplot2")
+  fit <- suppressWarnings(qtp(benchmark_data(), commitment = "provided", tau = .05))
+  p <- plot(fit, type = "benchmark")
+  d <- p$data
+  expect_identical(as.character(d$state), c("not scored", "inside its interval", "outside its interval", "inside its interval",
+                                            "not scored", "inside its interval", "inside its interval"))
+  expect_identical(levels(d$panel), c("a\n2 of 3 scored estimates inside", "b\n2 of 2 scored estimates inside"))
+  expect_null(p$labels$subtitle)
+  # The pale bars are the predictive intervals of the scored rows
+  bars <- ggplot2::layer_data(p, 1)
+  scored <- fit$rows[fit$rows$included & !is.na(fit$rows$crps), ]
+  expect_equal(bars$ymin, scored$delta - stats::qnorm(.975) * scored$pred_sd)
+  expect_equal(bars$ymax, scored$delta + stats::qnorm(.975) * scored$pred_sd)
+  # A line from the year of the commitment, or from its first estimate without one
+  lines <- ggplot2::layer_data(p, 2)
+  expect_equal(lines$y, c(.3, .1))
+  expect_equal(lines$x, c(2001, 2001))
+  expect_equal(lines$xend, c(2004, 2002))
+  # Two estimates of one year stand side by side, and no SE gives no bar
+  expect_equal(d$x[2:3], c(2001.9, 2002.1))
+  expect_identical(nrow(ggplot2::layer_data(p, 4)), 6L)
+  expect_identical(nrow(ggplot2::layer_data(p, 5)), 7L)
+})
+
+test_that("the benchmark plot draws the asked relations, by default the four with most scores", {
+  skip_if_not_installed("ggplot2")
+  d <- benchmark_data()
+  fit <- suppressWarnings(qtp(d, commitment = "provided", tau = .05))
+  one <- plot(fit, type = "benchmark", relations = "b")
+  expect_identical(unique(one$data$relation), "b")
+  expect_identical(one$labels$subtitle, "1 of 2 relations with scored estimates")
+  expect_error(plot(fit, type = "benchmark", relations = c("b", "zz")), "^relations not in the fit: 'zz'$")
+  six <- do.call(rbind, lapply(1:6, function(i) transform(d[seq_len(if (i == 6) 4 else 3), ], relation = paste0("r", i))))
+  many <- plot(suppressWarnings(qtp(six, commitment = "provided", tau = .05)), type = "benchmark")
+  expect_identical(sub("\n.*", "", levels(many$data$panel)), c("r6", "r1", "r2", "r3"))
+  expect_identical(many$labels$subtitle, "4 of 6 relations with scored estimates")
+  fit$rows$crps <- NA_real_
+  expect_error(plot(fit, type = "benchmark"), "^No included row has a 'crps' score to plot$")
+})

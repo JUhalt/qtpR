@@ -1736,3 +1736,39 @@ test_that("commitment_off counts one value tested against the same estimates onc
   expect_match(branch_flags(chk, "commitment_off")$message, "x: commitment 0.300 (delta_se 0.000, anchor_year 2000, from external), mean",
                fixed = TRUE)
 })
+
+test_that("the plot of the checks shows each commitment next to its later sources", {
+  skip_if_not_installed("ggplot2")
+  off <- branch_data(c(.10, .14, .12, .09, .11, .13))
+  right <- transform(branch_data(c(.28, .33, .30, .26, .34, .31)), relation = "y")
+  few <- transform(branch_data(c(.2, .3)), relation = "z")
+  chk <- qtp_check(branch_fit(rbind(off, right, few)), checks = "comparability", B = 0)
+  p <- plot(chk)
+  # The relation with two later sources has no interval and is left out
+  expect_identical(as.character(p$data$name), c("x (external)\n6 later sources", "y (external)\n6 later sources"))
+  expect_identical(as.character(p$data$state), c("rejected", "not rejected"))
+  bars <- ggplot2::layer_data(p, 1)
+  expect_equal(bars$xmin, chk$founder$source_lo[1:2])
+  expect_equal(bars$xmax, chk$founder$source_hi[1:2])
+  expect_equal(ggplot2::layer_data(p, 2)$x, chk$founder$source_mean[1:2])
+  expect_equal(ggplot2::layer_data(p, 4)$x, c(.3, .3))
+  expect_match(p$labels$caption, "mean of the later sources with its 95% interval", fixed = TRUE)
+  # Two versions of one commitment are told apart by year, equal ones by number
+  two <- rbind(off, transform(off[3:6, ], anchor_year = 2002), transform(off, delta_se = .01))
+  names <- as.character(plot(qtp_check(branch_fit(two), checks = "comparability", B = 0))$data$name)
+  expect_identical(anyDuplicated(names), 0L)
+  expect_setequal(sub("\n.*", "", names), c("x (external) 2000", "x (external) 2000 #2", "x (external) 2002"))
+  # A copied commitment is drawn but not tested
+  copied <- qtp_check(suppressWarnings(qtp(off[c("relation", "source_id", "year", "estimate", "se")], commitment = "earliest")),
+                      checks = "comparability", B = 0)
+  expect_identical(as.character(plot(copied)$data$state), "not tested (copied from an estimate)")
+  # Reviews carry their own names and have papers
+  s <- branch_samples(c(.30, .32, .28, .10, .14, .22, .18, .05))
+  rv <- plot(qtp_check(branch_review_fit(s, branch_reviews("R1"), membership = FALSE), checks = "comparability", B = 0))
+  expect_match(as.character(rv$data$name), "^R1 .*\n5 later papers$")
+  expect_error(plot(qtp_check(branch_fit(few), checks = "comparability", B = 0)), "^The result has no commitment with later estimates")
+  expect_error(plot(qtp_check(branch_fit(off), checks = "integrity", B = 0)), "The check group 'comparability' makes this table.", fixed = TRUE)
+  bare <- plot.qtp_check
+  environment(bare) <- list2env(list(requireNamespace = function(...) FALSE), parent = environment(bare))
+  expect_error(bare(chk), "^Install ggplot2 to plot checks$")
+})

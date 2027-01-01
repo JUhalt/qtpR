@@ -1553,11 +1553,21 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 #' sum when `evidence = "bayes"`); choose another with `score` (see
 #' [qtp_trajectory()]). `"trajectory"` is an alias of `"evidence"`.
 #'
+#' `"benchmark"` shows, for a few relations, each commitment as a line from
+#' the year it was made, with the estimates by publication year. A pale bar
+#' is the 95% predictive interval of a scored estimate. Estimates outside
+#' their interval have another color and shape. Hollow points were not scored
+#' (the founding source, estimates before the commitment or without an SE, and
+#' all others that `holdout` leaves out). With a right commitment and a right
+#' tau about 1 estimate in 20 lies outside.
+#'
 #' @param x A `qtp_fit`.
 #' @param y Unused.
 #' @param type The plot to draw.
 #' @param score For `"accuracy"` and `"evidence"`, the column passed to
 #'   [qtp_trajectory()].
+#' @param relations For `"benchmark"`, the relations to draw. By default the
+#'   four with the most scored estimates.
 #' @param ... Unused.
 #' @return A ggplot object.
 #' @examples
@@ -1566,10 +1576,11 @@ print.qtp_summary <- function(x, digits = 3, ...) {
 #'   fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
 #'   plot(fit)
 #'   plot(fit, type = "calibration")
+#'   plot(fit, type = "benchmark")
 #' }
 #' @export
-plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "trajectory"),
-                         score = NULL, ...) {
+plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "trajectory", "benchmark"),
+                         score = NULL, relations = NULL, ...) {
   type <- match.arg(type)
   if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 to plot fits", call. = FALSE)
   if (type == "calibration") {
@@ -1583,6 +1594,7 @@ plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "
                                        nrow(d), 100 * covered)) +
       ggplot2::theme_minimal())
   }
+  if (type == "benchmark") return(benchmark_plot(x$rows, relations))
   if (type == "trajectory") type <- "evidence"
   if (is.null(score)) score <- if (type == "evidence") default_evidence(x) else default_score(x)
   t <- qtp_trajectory(x, score)
@@ -1615,6 +1627,56 @@ plot.qtp_fit <- function(x, y, type = c("accuracy", "calibration", "evidence", "
     ggplot2::geom_line(colour = "#246777") + ggplot2::geom_point(colour = "#246777") + years +
     ggplot2::labs(x = "Publication year", y = paste("Mean", score_label(score))) +
     ggplot2::theme_minimal(base_size = 12)
+}
+
+plot_colours <- c(main = "#246777", contrast = "#913E24")
+
+# The commitments of some relations as lines and the estimates they forecast.
+benchmark_plot <- function(d, relations) {
+  d$scored <- d$included & !is.na(d$crps)
+  counts <- table(factor(d$relation[d$scored], unique(d$relation)))
+  counts <- counts[order(-counts)]
+  if (!any(counts > 0L)) stop("No included row has a 'crps' score to plot", call. = FALSE)
+  if (is.null(relations)) relations <- utils::head(names(counts)[counts > 0L], 4L)
+  unknown <- setdiff(relations, d$relation)
+  if (length(unknown)) stop("relations not in the fit: ", list_items(paste0("'", unknown, "'")), call. = FALSE)
+  relations <- unique(as.character(relations))
+  d <- d[d$relation %in% relations & !is.na(d$estimate), , drop = FALSE]
+  half <- stats::qnorm(.975)
+  states <- c("inside its interval", "outside its interval", "not scored")
+  d$state <- factor(ifelse(!d$scored, states[3L], ifelse(d$covered_95, states[1L], states[2L])), states)
+  # Estimates of one year side by side, in the order of the sheet
+  place <- stats::ave(d$year, d$relation, d$year, FUN = function(v) (seq_along(v) - (length(v) + 1) / 2) / max(4, length(v)))
+  d$x <- d$year + .8 * place
+  panel <- vapply(relations, function(r) {
+    own <- d[d$relation == r & d$scored, , drop = FALSE]
+    sprintf("%s\n%d of %d scored estimates inside", r, sum(own$covered_95), nrow(own))
+  }, "")
+  d$panel <- factor(panel[d$relation], panel)
+  lines <- unique(d[!is.na(d$delta), c("panel", "relation", "delta", "anchor_id", "anchor_year")])
+  lines$end <- vapply(seq_len(nrow(lines)), function(i) max(d$x[d$relation == lines$relation[i] & d$delta %in% lines$delta[i]]), 0)
+  # A commitment without a year starts with the first estimate it forecasts
+  lines$start <- ifelse(is.na(lines$anchor_year), vapply(seq_len(nrow(lines)), function(i)
+    min(d$x[d$relation == lines$relation[i] & d$delta %in% lines$delta[i]]), 0), lines$anchor_year)
+  aes <- ggplot2::aes
+  ggplot2::ggplot(d, aes(x = .data$x)) +
+    ggplot2::geom_linerange(data = d[d$scored, ], aes(ymin = .data$delta - half * .data$pred_sd, ymax = .data$delta + half * .data$pred_sd),
+                            colour = plot_colours[["main"]], alpha = .18, linewidth = 2.2) +
+    ggplot2::geom_segment(data = lines, aes(x = .data$start, xend = .data$end, y = .data$delta, yend = .data$delta), colour = "grey15") +
+    ggplot2::geom_point(data = lines, aes(x = .data$start, y = .data$delta), shape = 18, size = 3.5, colour = "grey15") +
+    ggplot2::geom_linerange(data = d[!is.na(d$se), ], aes(ymin = .data$estimate - half * .data$se, ymax = .data$estimate + half * .data$se,
+                                                          colour = .data$state), show.legend = FALSE) +
+    ggplot2::geom_point(aes(y = .data$estimate, colour = .data$state, shape = .data$state), fill = "white", size = 1.8) +
+    ggplot2::scale_colour_manual(values = stats::setNames(c(plot_colours, "grey55"), states), name = NULL, drop = FALSE) +
+    ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17, 21), states), name = NULL, drop = FALSE) +
+    ggplot2::facet_wrap(~panel) +
+    ggplot2::scale_x_continuous(breaks = function(lim) unique(round(pretty(lim)))) +
+    ggplot2::labs(x = "Publication year", y = "Estimate (analysis scale)",
+                  subtitle = if (length(relations) < sum(counts > 0L))
+                    sprintf("%d of %d relations with scored estimates", length(relations), sum(counts > 0L)),
+                  caption = paste("Diamond and line: the commitment. Pale bars: 95% predictive intervals.",
+                                  "Thin lines: 95% sampling intervals.")) +
+    ggplot2::theme_minimal(base_size = 12) + ggplot2::theme(legend.position = "bottom")
 }
 
 score_label <- function(score) {
