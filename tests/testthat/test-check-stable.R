@@ -16,7 +16,7 @@ test_that("qtp_check() gives the same verdicts in every unit", {
   for (unit in c("1e-9", "1e9")) {
     u <- as.numeric(unit)
     chk <- quiet_check(scaled(u), commitment = "earliest")
-    expect_equal(chk$trend[c("trend_p", "pet_p")], one$trend[c("trend_p", "pet_p")], info = unit)
+    expect_equal(chk$trend[c("pair_trend_p", "trend_p", "pet_p")], one$trend[c("pair_trend_p", "trend_p", "pet_p")], info = unit)
     expect_equal(chk$trend$pet_slope, one$trend$pet_slope, info = unit)
     expect_identical(chk$flags$severity, one$flags$severity, info = unit)
     # Before, every very small SE counted as one from a rounded interval

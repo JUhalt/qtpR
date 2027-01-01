@@ -139,7 +139,7 @@ The chain rule of probability links this to Bayesian model comparison. The sum o
 
 **What they establish.** How far later estimates fell from a commitment, given its stated uncertainty (CRPS, log score); whether that uncertainty was right (standardized error, interval coverage); whether the commitment forecast later evidence better than pooling what was already known (skill); and whether a revision forecast new evidence better than its predecessor (`qtp_compare()`, `qtp_versions()`).
 
-**When a simpler method is better.** The scores describe forecasts. They are not the best tests. A test of the mean error tells better whether a number is off (`qtp_check()` runs it: check `commitment_off`). A meta-analysis or a meta-regression of the errors tells as well or better whether the effects drift, and which of two programs is more accurate. Whether commitments state the right uncertainty is best tested by comparing the pooled error of each relation with its stated SD (chi-square). In a simulation with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons ([`studies/sim14-simple-methods`](https://github.com/JUhalt/qtpR/blob/main/studies/sim14-simple-methods/report/RECORD.md)). In most of them a score could not have won: a proof excludes it, the best score is the same test as a simple one, or "more accurate" was defined by the pooled error. The scores answer another question: how well a commitment and its stated uncertainty forecast later studies, and whether they do so better than the evidence that was already there. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) gives the number of later studies that each question needs.
+**When a simpler method is better.** The scores describe forecasts. They are not the best tests. A test of the mean error tells better whether a number is off (`qtp_check()` runs it: check `commitment_off`). To test whether the estimates drift over time, use the check `trend`. A meta-regression on the year finds more, but it also finds drift that is not there when a few studies are much more precise than the others ([`studies/sim19-trend-sources`](https://github.com/JUhalt/qtpR/blob/main/studies/sim19-trend-sources/report/RECORD.md)). A meta-analysis of the errors tells as well or better which of two programs is more accurate. Whether commitments state the right uncertainty is best tested by comparing the pooled error of each relation with its stated SD (chi-square). In a simulation with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons ([`studies/sim14-simple-methods`](https://github.com/JUhalt/qtpR/blob/main/studies/sim14-simple-methods/report/RECORD.md)). In most of them a score could not have won: a proof excludes it, the best score is the same test as a simple one, or "more accurate" was defined by the pooled error. The scores answer another question: how well a commitment and its stated uncertainty forecast later studies, and whether they do so better than the evidence that was already there. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) gives the number of later studies that each question needs.
 
 **What they do not measure.**
 
@@ -553,7 +553,7 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-44 checks: 0 FAIL, 0 WARN, 13 NOTE, 25 PASS, 6 N/A (59 findings in x$flags)
+44 checks: 0 FAIL, 1 WARN, 12 NOTE, 25 PASS, 6 N/A (59 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (8 checks)
@@ -562,9 +562,9 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   NOTE  4. Normality, calibration and scale (9 checks)
         note past an untested cut-off: pit_commitment, pit_reference; note:
           pit_interpretation, coverage_narrow, ref_coverage_narrow
-  NOTE  5. Exchangeability and comparability (9 checks)
-        note past an untested cut-off: trend, published_vs_recomputed; note:
-          effect_type, commitment_off
+  WARN  5. Exchangeability and comparability (9 checks)
+        warn: trend; note past an untested cut-off: published_vs_recomputed;
+          note: effect_type, commitment_off
   NOTE  6. Influence (5 checks)
         note: influence_review, skill_log_tails
   N/A   7. Legacy HQ/TQ and Bayes factor assumptions (1 check)
@@ -607,7 +607,7 @@ In the intention–behavior example calibration is the weak point, in two ways:
 - **The forecasts are too high.** Later samples fall below the reviews' forecasts more often than chance allows: 58% of the PIT values fall in the lowest four deciles, where 40% are expected, and the mean z is −.26. The test resamples one sample per paper, and its null includes the error that all samples scored against one review share through that review's estimate. Its median p is .011 (`B = 200, seed = 1`). The check compares twice this value, .021, with .05. The finding is a note and not a warning, because the error of an estimated τ can cause it as well. So can skew: these samples have a skewness of 1.1, and in a simulation with a skewness of 1 and τ = .25 this check gave a finding against a right commitment in 18% of programs with 20 studies per relation and in 38% with 40 (chance: 5% to 6%) ([`studies/sim17-distributions`](https://github.com/JUhalt/qtpR/blob/main/studies/sim17-distributions/report/RECORD.md)).
 - **The spread is not normal.** 95% coverage is about right, but for two reviews only a third of samples fall inside the central 50% interval, where half should. The coverage check gives notes. With an estimated τ it never gives more, and across the eight review groups the finding would not be strong enough for a warning anyway (Holm-adjusted p .16).
 
-The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check finds sample estimates falling by .07 (z) per decade (p = .005), in line with the shift towards domain-specific samples noted above. This is a note and not a warning, because some papers give several samples and the test treats them as independent. With only the largest sample of each paper the result is the same (.07 per decade, p = .007), and the check then gives a warning. So take this drift seriously.
+The reference meta-analysis fits worse still (median p < .001), so the shared normal model with one τ is part of the problem, not only the reviews. Skill, being a difference between the two forecasters, is less affected. The trend check compares early with late papers in pairs. It finds sample estimates falling by .11 (z) per decade (p = .002), in line with the shift towards domain-specific samples noted above. This is the one warning here, so take the drift seriously.
 
 ## Use your own data
 

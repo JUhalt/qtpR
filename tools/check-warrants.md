@@ -22,12 +22,12 @@ A scratch calculation made for the register is not enough, since the register ca
 | `effect_type`: mixed types | WARN | same | CHB-030 |
 | `overlap`: sources known to share primary studies | WARN | `studies/sim2-validation`: false positives of .19 to .38 instead of .05 | CHB-022 |
 | `ref_coverage_wide`; `coverage_narrow`, `ref_coverage_narrow` only with a supplied tau (since 2026-12-22). `coverage_wide` no longer warns (since 2026-12-25). See below | WARN | `studies/sim3-defaults`, repeated for the bundled sheet in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
-| `trend`, only in a relation with one estimate per source (since 2026-12-25, see below) | WARN | Knapp & Hartung (2003) for the test; .05 divided by the number of relations | CHB-033, CHB-034 |
+| `trend`, with a new test (proposed 2027-01-01, see below) | WARN | A proof for normal effects (Bakirov & Székely, 2005) and `studies/sim19-trend-sources`; .05 divided by the number of relations | CHB-033, CHB-034 |
 
 Two of these are judgment calls:
 
 - **Coverage.** The frozen test ended in record C, which is not a warrant for the rule as a default. It did measure the false-warning rate, and the maintainer chose the rule on 2026-12-19 with that rate in view, so it keeps WARN. It was tested with known tau only.
-- **Trend.** The literature supports the test. The level .05 and the minimum of 10 estimates are conventions.
+- **Trend.** The level .05 is a convention. The minimum of 5 pairs follows from a rule of sim19 that was fixed before its run: a power of .50 for a drift of 3 SDs. The .50 and the 3 are judgment.
 
 ## Tested since: which notes may warn again (2026-12-22)
 
@@ -59,9 +59,19 @@ The maintainer accepted these changes on 2026-12-25. The reasons differ. `trend`
 
 - **`coverage_wide` gives at most a note.** For an estimated tau, `studies/sim17-distributions` had fixed before its run that the check should lose its warning if it warned about a right commitment in more than .075 of the programs of a cell in which it blames a right commitment. It did so in up to .612. The effects were not normal there, or the SEs were too large. With normal effects and right SEs the rate was at most .02.
 - **The same with a supplied tau.** When effects are not normal, a known tau does not help. By the exact calculation in the protocol of sim17 (statement 5), with six relations of 40 studies, the check warned about a right commitment in .546 of programs with t effects (3 df) and in .683 with a second population, when tau is large against the SEs. With normal effects the rate is .019. The warning also seldom found a stated SD that is too wide: with six relations of 20 studies it came in at most .015 of programs whose stated SD was 2 to 10 times too wide (`studies/stated-uncertainty`, exact, known tau). It did find a supplied tau that is much too large, but `ref_coverage_wide` finds that about as often (`studies/supplied-tau-too-large`).
-- **`trend` gives at most a note in a relation where a source has several estimates.** The test treats all estimates as independent. In `studies/sim14-simple-methods` it warned in .064 to .157 of sound programs with two estimates per source whose true effects correlate .5 (10 or more estimates per relation), and in .045 to .055 with one estimate per source (mean .050). The other way out is one mean per source, which needs a test of its own (issue 67).
+- **`trend` gives at most a note in a relation where a source has several estimates.** The test treats all estimates as independent. In `studies/sim14-simple-methods` it warned in .064 to .157 of sound programs with two estimates per source whose true effects correlate .5 (10 or more estimates per relation), and in .045 to .055 with one estimate per source (mean .050). The other way out is one mean per source, which needs a test of its own (issue 67). **Answered on 2027-01-01, see the next section.**
 
 **`ref_coverage_wide` keeps its warning.** It warned in up to .52 of 100 programs per cell in `studies/sim17-distributions` (a second population, tau .25, 40 studies). Its message is that the model that both forecasters share does not fit, and in these programs that is true, because the effects are not normal. It says nothing about the commitment. With normal effects and right SEs it warned in at most .02. The protocol fixed no rule for this check. The maintainer kept the warning on 2026-12-25.
+
+## A new test for `trend` (proposed 2027-01-01)
+
+`studies/sim19-trend-sources` (rules fixed before the run) tested the check also with sources of very different precision. Its test, the meta-regression of Knapp and Hartung (2003), passed p < .05 without drift in up to .188 of programs for one relation, and the cut-off of the warning in up to .529 with 12 relations, although each source gave one estimate. So by the rule of issue 45 it has no warrant as a warning at all. The earlier simulation had SEs that differ by a factor of 5 or less.
+
+The new test pairs early with late sources, one mean per source, and applies a *t* test to the differences. By a theorem it keeps its level for independent sources and normal effects with any SEs. It did so in all 1,152 cells, 72 of them with effects that are not normal, for one and for 12 relations. So it may warn below .05 divided by the number of relations, also where a source gives several estimates. It finds less: mean power .20 against .35.
+
+Sources from the same year are ordered by name. The first version ordered them by SE, as the frozen protocol says. A reader found that this breaks the level for raw correlations and *d* values, because their SE depends on the estimate: with equal sample sizes and many sources in one year it passed p < .05 without drift in up to .79 of programs. Ordered by name the largest rate in the same 54 cells is .056 (10,000 programs each), and the power is the same (`studies/trend-ties`).
+
+In the bundled data: the intention-behavior example gets a warning (59 pairs, p = .002) instead of a note. In the bundled planned-behavior sheet (`inst/extdata/tpb.csv`) the new test gives notes for `SN_to_PBC` (p = .028), `SN_to_Beh` (p = .031) and `SN_to_Int` (p = .043). The last two depend on the order of sources from the same year: with random orders p is below .05 in .57 and .22 of cases. The former test gave a note for the first only (p = .044).
 
 ## Checks that change to a note
 

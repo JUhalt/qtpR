@@ -142,7 +142,7 @@ because the data contradict themselves.\tabular{lll}{
    \code{overlap} \tab warning \tab Simulation: shared primary studies make the standard errors too small (\code{studies/sim2-validation}) \cr
    \code{ref_coverage_wide} \tab warning \tab Simulation: false warnings stay below .025 per direction with a known tau (\code{studies/sim3-defaults}), and at most .02 of sound programs had one with an estimated tau (\code{studies/sim8-check-severity}). Both hold for normal effects and right SEs only. A warning means that the model that both forecasters share does not fit. The cause can be tau, the shape of the effects or the SEs. With tau .25 it came in .17 to .52 of programs with heavy tails, strong skew or a second population when each relation had 40 studies, and in .03 to .15 with 20 studies (100 programs each; \code{studies/sim17-distributions}) \cr
    \code{coverage_narrow}, \code{ref_coverage_narrow} \tab warning, with a supplied tau only \tab The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note \cr
-   \code{trend} \tab warning, for relations with one estimate per source only \tab With independent estimates the test keeps its level (Knapp & Hartung 2003; \code{studies/sim14-simple-methods}); .05 is divided by the number of relations tested. With two correlated estimates from each source, chance passed the cut-off for a warning in up to .157 of sound programs. So the finding is at most a note where a source gives several estimates. To test such a relation, use one estimate per source \cr
+   \code{trend} \tab warning \tab For independent sources and normal effects the test keeps its level with any SEs and any number of estimates per source (a theorem of Bakirov & Szekely 2005). In simulations it did so with effects that are not normal too (\code{studies/sim19-trend-sources}). .05 is divided by the number of relations tested \cr
 }
 
 
@@ -177,8 +177,7 @@ listed below under each group. Some checks have a lower level, or only one
 level, that gives an ordinary note (\code{untested_cutoff = FALSE}); the
 column \code{untested_cutoff} of \code{x$flags} says which it is. A check that can
 warn also gets \code{untested_cutoff = TRUE} where its warning was not tested,
-for example \code{coverage_narrow} with an estimated tau, or \code{trend} where a
-source gives several estimates of a relation.
+for example \code{coverage_narrow} with an estimated tau.
 }
 
 \section{Group 1, data integrity (\code{"integrity"})}{
@@ -471,18 +470,55 @@ if a corrected p-value is below .05. The interval is that of the mean. It
 includes neither \code{commitment_sd} nor the correction, so a commitment can
 lie outside it and still not be rejected. See "Is a commitment off?"
 below.
-\item \code{trend}: random-effects weighted regression of the estimates on
-publication decade, with residual scaling
-\eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
-when p < \code{trend_p} / R for the R relations with at least
-\code{min_k_trend_flag} rows from 3 or more years, note when p < \code{trend_p}.
-The test treats the estimates as independent. When a source (for reviews,
-a paper) gives several estimates of the relation, the finding is at most
-a note. The table \code{trend} has the number of estimates (\code{k}) and of
-\code{sources}. In \code{qtp_reviews()} a sample without a \code{paper_id} counts as a
-paper of its own, so fill in \code{paper_id}: without it the check cannot see
-that a paper gives several samples, and it may warn. Estimates that are all equal have no trend (p = 1).
-\item \code{pet}: the same regression on the SE (descriptive), for relations with
+\item \code{trend}: do the estimates drift over time? One mean per source (for
+reviews, per paper). The sources are sorted by year (ties: by name) and cut
+in the middle, and each early source is paired with a late one: the first
+with the first of the late half, and so on. A t test of the differences
+late minus early gives p. Two sources from the same year are no pair. A
+relation is tested if 5 pairs or more remain (that is 10 sources,
+\code{min_k_trend_flag}) and its estimates come from 3 or more years. With R
+such relations the check gives a warning when p is below .05 / R and a
+note when it is below .05 (the threshold \code{trend_p}). A source with
+estimates from several years counts once, at its mean year, so a change
+inside a source is not tested.
+
+\emph{What to report:} the columns \code{pairs}, \code{pair_trend_per_decade} (the mean
+difference per decade) and \code{pair_trend_p} of the table \code{trend}. The
+finding rests on them. The columns \code{trend_per_decade}, \code{trend_se} and
+\code{trend_p} are a random-effects regression of all estimates on the year
+(Knapp & Hartung 2003), the test of version 1.0.0 and earlier. They only
+describe. That test found drift that was not there in up to .19 of
+simulated programs when a few sources were much more precise than the
+others, and in up to .34 with several correlated estimates per source.
+The two slopes can differ, because the regression gives precise sources
+more weight.
+
+\emph{When the check finds nothing, drift is still possible.} The test finds
+less than the old one. That is the price for a correct p-value. In
+simulations with a drift of .10 per decade over two decades it gave a
+finding in .20 of programs on average (the old test in .35): .11 with 10
+sources and .33 with 40. If one source is early and all others are much
+later it finds almost nothing (.08). A warning is rarer than a note. For a
+strong drift (3 SDs from the first to the last source) and 10 sources it
+came in .52 of programs with one relation, .27 with 3, .16 with 6 and .09
+with 12. With 20 sources it was .88, .71, .58 and .45
+(\code{studies/sim19-trend-sources}).
+
+\emph{Sources from the same year} have no order in time, so their names decide
+which pairs they form. Other names can give another p. In the
+intention-behavior example p is .002, and with random names it was .0004 to
+.006 in 90\% of cases. So a p close to .05 is weak evidence. The names must
+not follow the size of the estimates, as numbers do that were given after
+sorting a sheet by effect (\code{studies/trend-ties}).
+
+\emph{When a finding can be wrong.} The sources must be independent.
+Meta-analyses that share primary studies are not, and then p can be much
+too small. In \code{qtp_reviews()} fill in \code{paper_id}: a sample without one
+counts as a paper of its own. And drift is a change over time, not its
+cause: methods, samples or the selection of what is published may have
+changed.
+\item \code{pet}: a random-effects weighted regression of the estimates on their SE
+(descriptive), for relations with
 at least \code{min_k_pet} rows from 3 or more years and 3 or more different
 SEs. The table \code{trend} lists every relation with at least the smallest
 of \code{min_k_trend}, \code{min_k_trend_flag} and \code{min_k_pet} rows. A clean \code{pet}

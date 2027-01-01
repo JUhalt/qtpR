@@ -1,0 +1,236 @@
+sim19, 10000 programs per cell, 50000 in arm E, 1920 cells
+
+RULE 1. The present test, one estimate per source, 10 or more sources (arms A, P and R)
+Cells above the limit: 88 of 594 ; largest rate, one relation 0.188 ; 12 relations 0.529
+Largest rate by SE pattern and number of sources, one relation
+               se   n10   n15   n20   n40
+             ends 0.073 0.069 0.062 0.057
+            equal 0.053 0.052 0.052 0.056
+       first 0.30 0.068    NA 0.084 0.107
+      later_large 0.064 0.061 0.058 0.055
+      later_small 0.072 0.076 0.070 0.063
+    precise_first 0.080 0.088 0.088 0.110
+     precise_last 0.065 0.070 0.079 0.092
+    quarters 0.15 0.130    NA 0.122 0.110
+    quarters 0.30 0.170    NA 0.177 0.169
+           random 0.102    NA 0.066 0.064
+ second_last 0.15 0.129    NA 0.135 0.128
+ second_last 0.30 0.174    NA 0.188 0.183
+           uneven 0.061 0.062 0.062 0.058
+      vague_first 0.063 0.058 0.058 0.053
+The same, 12 relations
+               se   n10   n15   n20   n40
+             ends 0.095 0.091 0.082 0.069
+            equal 0.065 0.060 0.056 0.070
+       first 0.30 0.070    NA 0.146 0.206
+      later_large 0.084 0.098 0.072 0.061
+      later_small 0.098 0.107 0.113 0.083
+    precise_first 0.113 0.138 0.158 0.274
+     precise_last 0.074 0.098 0.111 0.171
+    quarters 0.15 0.209    NA 0.248 0.248
+    quarters 0.30 0.310    NA 0.404 0.458
+           random 0.162    NA 0.119 0.095
+ second_last 0.15 0.216    NA 0.299 0.334
+ second_last 0.30 0.325    NA 0.472 0.529
+           uneven 0.066 0.078 0.081 0.062
+      vague_first 0.087 0.078 0.070 0.060
+The present test may warn with one estimate per source: no
+
+RULE 2. Which test
+Largest rate without drift by number of sources, one relation (arms A, B, P and R)
+  n pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm  rank
+  4 0.050 0.326 0.140   0.000 0.058 0.081     0.081   0.058 0.125 0.000
+  6 0.050 0.540 0.188   0.000 0.105 0.317     0.161   0.095 0.248 0.147
+  8 0.050 0.594 0.122   0.000 0.124 0.077     0.077   0.056 0.283 0.125
+ 10 0.050 0.616 0.105   0.089 0.134 0.341     0.174   0.090 0.392 0.116
+ 15 0.050 0.637 0.084   0.076 0.143 0.088     0.088   0.065 0.478 0.103
+ 20 0.050 0.643 0.091   0.091 0.146 0.323     0.188   0.087 0.575 0.108
+ 40 0.050 0.641 0.075   0.075 0.148 0.313     0.183   0.087 0.621 0.112
+The same, 12 relations
+  n pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm  rank
+  4 0.049 0.305 0.124   0.000 0.079 0.080     0.080   0.069 0.000 0.000
+  6 0.049 0.898 0.060   0.000 0.341 0.763     0.250   0.067 0.347 0.222
+  8 0.049 0.987 0.080   0.000 0.479 0.105     0.105   0.048 0.414 0.349
+ 10 0.049 0.996 0.174   0.174 0.542 0.847     0.340   0.056 0.497 0.331
+ 15 0.049 0.999 0.083   0.083 0.597 0.138     0.138   0.067 0.414 0.222
+ 20 0.049 0.999 0.085   0.085 0.627 0.851     0.472   0.082 0.544 0.236
+ 40 0.049 1.000 0.104   0.104 0.614 0.829     0.529   0.135 0.710 0.240
+By SE pattern (arm A, 10 or more sources), one relation
+            se pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm
+          ends 0.050 0.254 0.074   0.074 0.087 0.073     0.073   0.053 0.213
+         equal 0.050 0.050 0.050   0.050 0.073 0.056     0.056   0.055 0.061
+   later_large 0.050 0.347 0.099   0.075 0.143 0.064     0.064   0.053 0.267
+   later_small 0.050 0.114 0.089   0.089 0.076 0.076     0.076   0.053 0.119
+ precise_first 0.050 0.049 0.049   0.049 0.047 0.110     0.110   0.068 0.048
+  precise_last 0.050 0.055 0.049   0.049 0.077 0.092     0.092   0.067 0.053
+        uneven 0.050 0.186 0.048   0.048 0.120 0.062     0.062   0.051 0.126
+   vague_first 0.049 0.643 0.105   0.054 0.146 0.063     0.063   0.052 0.621
+  rank
+ 0.116
+ 0.052
+ 0.080
+ 0.080
+ 0.048
+ 0.048
+ 0.053
+ 0.076
+By years (arm A, 10 or more sources), one relation
+   years pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm  rank
+    even 0.050 0.195 0.074   0.074 0.069 0.092     0.092   0.067 0.213 0.110
+ founder 0.050 0.643 0.105   0.000 0.146 0.110     0.110   0.061 0.621 0.116
+  growth 0.050 0.513 0.090   0.075 0.128 0.103     0.103   0.063 0.457 0.112
+  shared 0.050 0.145 0.089   0.089 0.076 0.090     0.090   0.068 0.146 0.104
+Several estimates per source (arm B, 10 or more sources), one relation
+       order pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+ later_fewer 0.050 0.261 0.064   0.060 0.135 0.341     0.161   0.056
+  later_more 0.050 0.336 0.099   0.068 0.143 0.217     0.066   0.056
+       mixed 0.050 0.372 0.095   0.063 0.148 0.319     0.073   0.057
+One or two precise sources (arm P, SE of the others .15 or .30), one relation
+               se pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+       first 0.30 0.050 0.047 0.049   0.049 0.047 0.107     0.107   0.087
+    quarters 0.15 0.050 0.056 0.051   0.051 0.048 0.130     0.130   0.072
+    quarters 0.30 0.050 0.056 0.051   0.051 0.049 0.177     0.177   0.088
+ second_last 0.15 0.050 0.044 0.048   0.048 0.046 0.135     0.135   0.076
+ second_last 0.30 0.050 0.042 0.047   0.047 0.046 0.188     0.188   0.095
+The same, mean rate
+               se pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+       first 0.30 0.049 0.038 0.037   0.032 0.035 0.067     0.067   0.054
+    quarters 0.15 0.047 0.046 0.043   0.036 0.040 0.098     0.098   0.063
+    quarters 0.30 0.044 0.043 0.039   0.035 0.037 0.157     0.157   0.082
+ second_last 0.15 0.049 0.033 0.034   0.030 0.032 0.110     0.110   0.060
+ second_last 0.30 0.049 0.027 0.028   0.026 0.026 0.162     0.162   0.073
+Largest rate, 12 relations
+               se pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+       first 0.30 0.049 0.041 0.042   0.042 0.048 0.206     0.206   0.135
+    quarters 0.15 0.049 0.058 0.048   0.048 0.062 0.248     0.248   0.052
+    quarters 0.30 0.048 0.059 0.048   0.048 0.060 0.458     0.458   0.065
+ second_last 0.15 0.049 0.038 0.041   0.041 0.047 0.334     0.334   0.049
+ second_last 0.30 0.048 0.034 0.037   0.037 0.043 0.529     0.529   0.067
+Random designs (arm R), one relation
+  n pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+  6 0.050 0.368 0.188   0.000 0.099 0.116     0.116   0.047
+ 10 0.050 0.463 0.088   0.088 0.109 0.102     0.102   0.054
+ 20 0.049 0.301 0.091   0.091 0.122 0.066     0.066   0.055
+ 40 0.050 0.301 0.074   0.074 0.095 0.064     0.064   0.053
+Mean rate by number of sources (arms A, B, P and R), one relation
+  n pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm  rank
+  4 0.042 0.070 0.041   0.000 0.019 0.055     0.055   0.033 0.016 0.000
+  6 0.043 0.078 0.036   0.000 0.037 0.087     0.058   0.033 0.074 0.044
+  8 0.044 0.099 0.035   0.000 0.044 0.055     0.055   0.032 0.079 0.058
+ 10 0.044 0.076 0.035   0.026 0.043 0.094     0.058   0.035 0.083 0.057
+ 15 0.046 0.106 0.037   0.024 0.055 0.054     0.054   0.036 0.092 0.058
+ 20 0.047 0.077 0.038   0.031 0.053 0.095     0.057   0.039 0.092 0.058
+ 40 0.049 0.084 0.041   0.037 0.060 0.093     0.056   0.042 0.098 0.059
+Largest exact level that the search found for SDs of 1 or 10 (arm W)
+   years  n pairs   ols   hc2
+    even  6 0.050 0.171 0.069
+ founder  6 0.050 0.751 0.154
+  growth  6 0.050 0.679 0.111
+  shared  6 0.050 0.146 0.097
+    even 10 0.050 0.236 0.080
+ founder 10 0.050 0.800 0.119
+  growth 10 0.050 0.731 0.125
+  shared 10 0.050 0.197 0.115
+    even 20 0.050 0.257 0.075
+ founder 20 0.050 0.816 0.110
+  growth 20 0.050 0.718 0.101
+  shared 20 0.050 0.200 0.079
+Mean power by number of sources, drift .10 per decade (arm D)
+  n pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm  rank
+ 10 0.114 0.229 0.139   0.111 0.160 0.242     0.242   0.156 0.212 0.174
+ 15 0.166 0.286 0.188   0.148 0.224 0.294     0.294   0.218 0.270 0.218
+ 20 0.197 0.329 0.235   0.188 0.274 0.356     0.356   0.278 0.315 0.269
+ 40 0.329 0.474 0.378   0.366 0.418 0.498     0.498   0.442 0.462 0.416
+By years
+   years pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm  rank
+    even 0.267 0.364 0.328   0.328 0.321 0.424     0.424   0.389 0.357 0.350
+ founder 0.076 0.235 0.043   0.000 0.138 0.183     0.183   0.040 0.201 0.099
+  growth 0.143 0.277 0.158   0.074 0.220 0.269     0.269   0.183 0.264 0.199
+  shared 0.322 0.442 0.411   0.411 0.397 0.513     0.513   0.481 0.436 0.428
+By SE pattern
+           se pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2  perm
+        equal 0.256 0.394 0.296   0.261 0.339 0.394     0.394   0.296 0.383
+  later_large 0.183 0.360 0.208   0.167 0.232 0.289     0.289   0.250 0.333
+ precise_last 0.179 0.271 0.211   0.187 0.247 0.318     0.318   0.235 0.261
+       uneven 0.190 0.294 0.225   0.198 0.259 0.389     0.389   0.312 0.281
+  rank
+ 0.324
+ 0.246
+ 0.225
+ 0.281
+pairs      within the limit from    4 sources (of 1600 cells 0 above, 0 not settled); mean power 0.202
+ols        within the limit from  Inf sources (of 1600 cells 515 above, 0 not settled); mean power 0.330
+hc2        within the limit from  Inf sources (of 1600 cells 83 above, 0 not settled); mean power 0.235
+hc2_df4    within the limit from  Inf sources (of 1600 cells 15 above, 0 not settled); mean power 0.203
+hc3        within the limit from  Inf sources (of 1600 cells 477 above, 0 not settled); mean power 0.269
+now        within the limit from  Inf sources (of 1600 cells 520 above, 30 not settled); mean power 0.347
+now_means  within the limit from  Inf sources (of 1600 cells 139 above, 34 not settled); mean power 0.347
+wls_cr2    within the limit from  Inf sources (of 1600 cells 16 above, 17 not settled); mean power 0.273
+perm       within the limit from  Inf sources (of 672 cells 228 above, 24 not settled); mean power 0.315
+rank       within the limit from  Inf sources (of 672 cells 111 above, 32 not settled); mean power 0.269
+Chosen: pairs
+Other ways to pair, mean exact power over arm D
+        scale
+how       none    se years
+  ends   0.192 0.197 0.161
+  halves 0.202 0.213 0.177
+  thirds 0.200 0.210 0.178
+
+RULE 3. From how many sources on
+Power for a drift of 3 SDs from the first to the last source (equal SDs, even years):
+4: 0.13, 5: 0.14, 6: 0.25, 7: 0.29, 8: 0.39, 9: 0.45, 10: 0.52, 11: 0.58, 12: 0.62, 13: 0.68, 14: 0.71, 15: 0.76, 16: 0.78, 17: 0.82, 18: 0.84, 19: 0.87, 20: 0.88
+From 10 sources on with even years, that is from 5 usable pairs on
+The same power at the cut-off of the warning, .05/R:
+10 sources, R = 1, 3, 6, 12: 0.52, 0.27, 0.16, 0.09
+15 sources, R = 1, 3, 6, 12: 0.76, 0.52, 0.38, 0.25
+20 sources, R = 1, 3, 6, 12: 0.88, 0.71, 0.58, 0.45
+40 sources, R = 1, 3, 6, 12: 1.00, 0.98, 0.96, 0.93
+10 sources, 7 of them in the last of 4 years: 0.20, 0.07, 0.04, 0.02
+
+RULE 4. May it warn
+Largest rate with effects that are not normal (arm E), one relation
+ shape pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+   few 0.052 0.253 0.059   0.059 0.136 0.058     0.058   0.050
+ skew2 0.051 0.260 0.060   0.059 0.128 0.063     0.063   0.051
+    t3 0.050 0.267 0.064   0.060 0.131 0.063     0.063   0.049
+12 relations
+ shape pairs   ols   hc2 hc2_df4   hc3   now now_means wls_cr2
+   few 0.053 0.646 0.063   0.063 0.557 0.093     0.093   0.047
+ skew2 0.047 0.670 0.062   0.062 0.538 0.185     0.185   0.053
+    t3 0.049 0.694 0.060   0.060 0.545 0.167     0.167   0.040
+Cells within the limit for one and for 12 relations: arm E 72 of 72 ; arms A, B, P and R 1080 of 1080 ; the finding is a warning below .05/R
+
+RULE 5. A joint test of a common direction, added to the test of each relation
+Largest rate without drift
+ shared pairs_min pairs_common pairs_both wls_cr2_min wls_cr2_common
+  FALSE     0.048        0.055      0.046       0.045          0.055
+   TRUE     0.045        0.051      0.041       0.044          0.047
+ wls_cr2_both
+        0.043
+        0.035
+Mean power by kind of drift
+ drift pairs_min pairs_common pairs_both wls_cr2_min wls_cr2_common
+   all     0.217        0.497      0.436       0.360          0.622
+  half     0.132        0.193      0.177       0.234          0.235
+ mixed     0.232        0.050      0.152       0.387          0.045
+   one     0.252        0.117      0.205       0.441          0.109
+ wls_cr2_both
+        0.565
+        0.252
+        0.273
+        0.362
+By number of relations
+  R pairs_min pairs_common pairs_both wls_cr2_min wls_cr2_common wls_cr2_both
+  3     0.215        0.174      0.202       0.369          0.225        0.336
+  6     0.210        0.212      0.243       0.362          0.250        0.368
+ 12     0.200        0.257      0.283       0.335          0.283        0.385
+With pairs : mean power of `both` minus that of `min`: 0.034 ; `both` within the limit: TRUE ; added: no
+
+GATES
+1. Largest exact level of pairs: 0.05 ; its joint tests without drift, smallest p 0.0156 pass
+2. Simulation against the exact values, 8640 rates, smallest p 0.000192 pass
+3. Exact values of ols with equal SDs against the t distribution, largest difference 2.11e-11 pass
+4. Largest differences: tau^2 1.04e-10 ; p of the check 2.35e-09 ; p with CR2 4e-15 ; p of t.test() and lm(), number of pairs 1.78e-15 pass
+5. Missing values: 0 pass
+
+Minutes: 9.9
