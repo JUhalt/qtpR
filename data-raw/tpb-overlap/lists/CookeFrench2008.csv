@@ -1,0 +1,34 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+CookeFrench2008,Armitage; Norman; Conner,Armitage,2002,,health check,201,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,31,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,Barling; Moore,Barling,1996,,cervical smear,72,Att_to_Int; SN_to_Int,31,
+CookeFrench2008,Bish; Sutton; Golombok,Bish,2000,,cervical smear,142,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,31,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,Braithwaite; Sutton; Steggles,Braithwaite,2002,,"breast cancer sample, genetic test",124,Att_to_Int; SN_to_Int,31,
+CookeFrench2008,Braithwaite; Sutton; Steggles,Braithwaite,2002,,"colon cancer sample, genetic test",168,Att_to_Int; SN_to_Int,31,
+CookeFrench2008,Conner; Sheeran; Norman; et al.,Conner,2000,,health check,201,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,31,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,DeVellis; Blalock; Sandler,DeVellis,1990,,"high risk sample, colorectal screening",96,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,31,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,DeVellis; Blalock; Sandler,DeVellis,1990,,"low risk sample, colorectal screening",144,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,31,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,Drossaert; Boer; Seydel,Drossaert,2003,,mammogram,2657,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,31,"Table 2 (PDF page 34) gives Int_to_Beh, N = 2039"
+CookeFrench2008,Frost; Myers; Newman,Frost,2001,,genetic test,449,Att_to_Int; SN_to_Int,32,
+CookeFrench2008,Godin; Gagné; Maziade; et al.,Godin,2001,,mammogram,354,Att_to_Int; SN_to_Int; PBC_to_Int,32,
+CookeFrench2008,Godin; Gagné; Maziade; et al.,Godin,2001,,clinical breast exam,344,Att_to_Int; SN_to_Int; PBC_to_Int,32,
+CookeFrench2008,Hill; Gardner; Rassaby,Hill,1985,,cervical smear,123,Att_to_Int; SN_to_Int,32,
+CookeFrench2008,Jennings-Dozier,Jennings-Dozier,1999,,"African American sample, cervical smear",108,Att_to_Int; PBC_to_Int,32,
+CookeFrench2008,Jennings-Dozier,Jennings-Dozier,1999,,"Latina sample, cervical smear",96,Att_to_Int; PBC_to_Int,32,
+CookeFrench2008,Michels; Taplin; Carter; et al.,Michels,1995,,mammogram,309,Att_to_Int; SN_to_Int,32,
+CookeFrench2008,Michie; Dormandy; French; et al.,Michie,2004,,"routine testing, prenatal screening",446,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,32,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,Michie; Dormandy; French; et al.,Michie,2004,,"separate testing, prenatal screening",597,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,32,Table 2 (PDF page 34) gives Int_to_Beh
+CookeFrench2008,Montano; Taplin,Montano,1991,,mammogram,665,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,32,Table 2 (PDF page 34) gives Int_to_Beh; Table 1 prints 1996; Table 2 and the reference list print 1991
+CookeFrench2008,Montano; Thompson; Taylor; et al.,Montano,1997,,mammogram,361,Att_to_Int; SN_to_Int,32,
+CookeFrench2008,Norman; Conner,Norman,1996,,health check,262,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,32,"Table 2 (PDF page 35) gives Int_to_Beh, N = 268"
+CookeFrench2008,Orbell; Hagger,Orbell,2006,a,diabetes screening,210,Att_to_Int; SN_to_Int; PBC_to_Int,33,
+CookeFrench2008,Orbell; Hagger,Orbell,2006,b,cervical smear,660,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh
+CookeFrench2008,Orbell; Perugini; Rakow,Orbell,2004,,colorectal screening,220,Att_to_Int; SN_to_Int; PBC_to_Int,33,
+CookeFrench2008,Poss,Poss,2000,,tuberculosis screening,206,Att_to_Int; SN_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh
+CookeFrench2008,Rutter,Rutter,2000,,mammogram,1108,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,"Table 2 (PDF page 35) gives Int_to_Beh, N = 600"
+CookeFrench2008,Sheeran; Conner; Norman,Sheeran,2001,,health check,389,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh; both tables print 2000; the reference list prints 2001
+CookeFrench2008,Sheeran; Orbell,Sheeran,2000,,cervical smear,114,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,"Table 2 (PDF page 35) gives Int_to_Beh, N = 55; Int_to_Beh from the control group only; reference lacks an asterisk"
+CookeFrench2008,Steadman; Rutter,Steadman,2004,,mammogram,785,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh
+CookeFrench2008,Steadman; Rutter; Field,Steadman,2002,,"individual condition, mammogram",228,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh
+CookeFrench2008,Steadman; Rutter; Field,Steadman,2002,,"modal condition, mammogram",270,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh
+CookeFrench2008,Tolma; Reininger; Ureda; et al.,Tolma,2003,,mammogram,293,Att_to_Int; SN_to_Int; PBC_to_Int,33,
+CookeFrench2008,Walsh,Walsh,2005,,cervical smear,156,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,33,Table 2 (PDF page 35) gives Int_to_Beh

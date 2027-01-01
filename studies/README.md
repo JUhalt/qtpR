@@ -56,6 +56,8 @@ These have no protocol that was fixed in advance. Each has a script that prints 
 
 [`stated-uncertainty`](stated-uncertainty/README.md): what happens when the stated uncertainty or the date of a commitment is wrong, and what the paired tests mean for versions that state different uncertainties.
 
+[`start-rule`](start-rule/README.md): should a first estimate count as a commitment only once it is precise enough? No. Such a rule averages more studies, which the running reference does already, and it does not remove the bias of a selected literature. In the TPB sheet it would leave 0 to 29 of 35 relations without a commitment, depending on a guessed tau.
+
 [`direct-test-reviews`](direct-test-reviews/README.md): does the test of sim18 keep its level when the commitment is a review? Yes, with the SD that `qtp_reviews()` scores with. Its rule was fixed in a commit before the run.
 
 [`trend-ties`](trend-ties/README.md): in which order should the test of sim19 take sources from the same year? By name and not by SE, because the SE of a correlation or a *d* depends on its value. Not preregistered.

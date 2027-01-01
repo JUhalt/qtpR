@@ -489,7 +489,8 @@ qtp_sensitivity.qtp_review_fit <- function(fit, ...) {
 #' review's year (or the last sample year), with a band of
 #' \eqn{\pm 1.96 \sqrt{u^2 + \tau^2}} (the commitment's uncertainty and the
 #' heterogeneity of true effects, the median over its rows) and a dashed
-#' line at its cutoff year. Theory values are drawn in a second color.
+#' line at its cutoff year. A thin line joins each review to its name at the
+#' top. Theory values are drawn in a second color.
 #'
 #' `type = "accuracy"` draws, for each review, the cumulative CRPS skill
 #' against the reference by sample year ([qtp_trajectory()] on the review's
@@ -555,20 +556,26 @@ review_checkpoint_plot <- function(x) {
   if (!nrow(points) && is.null(lines)) stop("The fit has no usable sample or commitment to plot",
                                             call. = FALSE)
   colours <- stats::setNames(review_colours, c("review", "theory value"))
+  if (!is.null(lines)) lines <- place_labels(lines, points)
   aes <- ggplot2::aes
   p <- ggplot2::ggplot()
   if (!is.null(lines)) {
     p <- p +
-      ggplot2::geom_vline(data = lines, aes(xintercept = .data$cutoff, colour = .data$kind),
-                          linetype = "dashed", alpha = .6) +
+      ggplot2::geom_segment(data = lines, aes(x = .data$cutoff, xend = .data$cutoff, y = -Inf,
+                                              yend = .data$top, colour = .data$kind),
+                            linetype = "dashed", alpha = .6) +
       ggplot2::geom_rect(data = lines, aes(xmin = .data$start, xmax = .data$end,
                                            ymin = .data$lower, ymax = .data$upper,
                                            fill = .data$kind), alpha = .15) +
       ggplot2::geom_segment(data = lines, aes(x = .data$start, xend = .data$end, y = .data$delta,
                                               yend = .data$delta, colour = .data$kind)) +
-      ggplot2::geom_text(data = lines, aes(x = .data$start, y = .data$upper,
-                                           label = .data$review_id, colour = .data$kind),
-                         hjust = 0, vjust = -.4, size = 3, show.legend = FALSE) +
+      ggplot2::geom_segment(data = lines, aes(x = .data$start, xend = .data$start, y = .data$delta,
+                                              yend = .data$label_y, colour = .data$kind),
+                            linewidth = .25, show.legend = FALSE) +
+      ggplot2::geom_text(data = lines, aes(x = .data$start, y = .data$label_y,
+                                           label = paste0(" ", .data$review_id), colour = .data$kind),
+                         hjust = 0, size = 3, show.legend = FALSE) +
+      ggplot2::expand_limits(x = max(lines$label_end)) +
       ggplot2::scale_colour_manual(values = colours, name = NULL) +
       ggplot2::scale_fill_manual(values = colours, name = NULL)
   }
@@ -584,6 +591,32 @@ review_checkpoint_plot <- function(x) {
                   caption = paste("Bars: 95% sampling intervals. Bands: commitment +/- 1.96",
                                   "predictive SD of a true effect. Dashed: cutoff years.")) +
     ggplot2::theme_minimal(base_size = 12) + ggplot2::theme(legend.position = "bottom")
+}
+
+# Heights of the review names above the panel's data. Each name starts at its
+# review's year and stands higher than every later review that starts within its
+# width, so no name covers another and no joining line crosses a name. The width
+# of a name is a guess for a plot about 7 inches wide.
+place_labels <- function(lines, points) {
+  columns <- ggplot2::wrap_dims(length(unique(c(points$relation, lines$relation))))[2L]
+  years <- range(points$year, lines$start, lines$end, lines$cutoff, na.rm = TRUE)
+  lines$label_end <- lines$start + max(1, diff(years)) * .015 * columns * (nchar(lines$review_id) + 1)
+  lines$top <- lines$label_y <- NA_real_
+  for (r in unique(lines$relation)) {
+    own <- points$relation == r
+    i <- which(lines$relation == r)
+    i <- i[order(-lines$start[i])]
+    y <- range(points$lower[own], points$upper[own], lines$lower[i], lines$upper[i], na.rm = TRUE)
+    row <- integer()
+    for (k in seq_along(i)) {
+      later <- lines$start[i[seq_len(k - 1L)]] < lines$label_end[i[k]]
+      row[k] <- max(0L, row[later]) + 1L
+    }
+    step <- .065 * max(diff(y), 1e-8)
+    lines$top[i] <- y[2L] + .4 * step
+    lines$label_y[i] <- y[2L] + step * row
+  }
+  lines
 }
 
 review_accuracy_plot <- function(x, score) {

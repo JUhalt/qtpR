@@ -1,0 +1,99 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Schlaegel2013,Abebe,Abebe,2012,,,186,SN_to_Int,5,variables printed: SN
+Schlaegel2013,Ali; Lu; Wang,Ali,2012,,,490,none,5,variables printed: PD PF
+Schlaegel2013,Almobaireek; Manolova,Almobaireek,2012,,,950,SN_to_Int,5,variables printed: SN PD PF
+Schlaegel2013,Altinay; Madanoglu; Daniele; et al.,Altinay,2012,,,205,Att_to_Int,5,variables printed: ATB PA
+Schlaegel2013,Ang; Hong,Ang,2000,,,205,none,5,variables printed: PA
+Schlaegel2013,Autio; Keeley; Klofsten; et al.,Autio,2001,,,3542,Att_to_Int; SN_to_Int; PBC_to_Int,5,2 independent samples in one row; variables printed: ATB SN PBC
+Schlaegel2013,Basu,Basu,2010,,,231,Att_to_Int; SN_to_Int; PBC_to_Int,5,variables printed: ATB SN PBC
+Schlaegel2013,Borchers; Park,Borchers,2010,,,191,none,5,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PA"
+Schlaegel2013,Brännback; Krueger; Carsrud; et al.,Brännback,2007,,,421,none,5,variables printed: PD PF
+Schlaegel2013,Byabashaija; Katono,Byabashaija,2011,,,167,none,5,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PD PF"
+Schlaegel2013,Carr; Sequeira,Carr,2007,,,308,Att_to_Int; SN_to_Int,5,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB SN ESE"
+Schlaegel2013,Chen; Greene; Crick,Chen,1998,,,315,none,5,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PA"
+Schlaegel2013,Chowdhury; Shamsudin; Ismail,Chowdhury,2012,,,101,Att_to_Int; SN_to_Int; PBC_to_Int,5,variables printed: ATB SN PBC
+Schlaegel2013,Chuluunbaatar; Ottavia; Kung,Chuluunbaatar,2011,,,361,none,5,variables printed: PD PF
+Schlaegel2013,Criaco,Criaco,2012,,,16783,none,5,variables printed: PD PF
+Schlaegel2013,De Clercq; Honig; Martin,De Clercq,2013,,,946,none,5,variables printed: PD PF
+Schlaegel2013,De Pillis; Reardon,De Pillis,2007,,,206,Att_to_Int,5,2 independent samples in one row; variables printed: ATB PA
+Schlaegel2013,De Pillis; DeWitt,De Pillis,2008,,,244,Att_to_Int,5,variables printed: ATB PA
+Schlaegel2013,Devonish; Alleyne; Charles-Soverall; et al.,Devonish,2010,,,376,none,5,variables printed: PD PF
+Schlaegel2013,Dohse; Walter,Dohse,2010,,,1949,Att_to_Int; SN_to_Int; PBC_to_Int,5,variables printed: ATB SN PBC
+Schlaegel2013,Drennan; Saleh,Drennan,2008,,,378,SN_to_Int,5,variables printed: SN PD PF
+Schlaegel2013,Emin,Emin,2004,,,744,SN_to_Int,5,variables printed: SN PD PF
+Schlaegel2013,Engle; Dimitriadi; Gavidia; et al.,Engle,2010,,,1748,Att_to_Int; SN_to_Int,5,"14 independent samples in one row; entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB SN ESE"
+Schlaegel2013,Espíritu-Olmos; Sastre-Castillo,Espíritu-Olmos,2012,,,1210,none,5,variables printed: PA
+Schlaegel2013,Ferreira; Raposo; Rodrigues; et al.,Ferreira,2012,,,74,none,5,variables printed: PA
+Schlaegel2013,Fini; Grimaldi; Marzocchi; et al.,Fini,2009,,,200,Att_to_Int; SN_to_Int; PBC_to_Int,5,variables printed: ATB SN PBC
+Schlaegel2013,Fitzsimmons; Douglas,Fitzsimmons,2011,,,414,none,5,variables printed: PD PF
+Schlaegel2013,Frank; Lueger; Korunka,Frank,2007,,,1249,none,5,variables printed: PA
+Schlaegel2013,Garg; Matshediso; Garg,Garg,2011,,,127,none,5,variables printed: PA
+Schlaegel2013,Gird; Bagraim,Gird,2008,,,227,Att_to_Int; SN_to_Int; PBC_to_Int,5,variables printed: ATB SN PBC PA
+Schlaegel2013,Godsey; Sebora,Godsey,2010,,,84,none,5,variables printed: PD PF
+Schlaegel2013,Goethner; Obschonka; Silbereisen; et al.,Goethner,2009,,,402,Att_to_Int; SN_to_Int; PBC_to_Int,5,variables printed: ATB SN PBC
+Schlaegel2013,Göksel; Belgin,Göksel,2011,,,175,none,6,variables printed: PA
+Schlaegel2013,Griffiths; Kickul; Carsrud,Griffiths,2009,,,1473,none,6,variables printed: PD PF
+Schlaegel2013,Grundstén,Grundstén,2004,,,271,SN_to_Int,6,variables printed: SN PD PF
+Schlaegel2013,Gurel; Altinay; Daniele,Gurel,2010,,,409,none,6,2 independent samples in one row; variables printed: PA
+Schlaegel2013,Hack; Rettberg; Witt,Hack,2008,,,111,SN_to_Int; PBC_to_Int,6,variables printed: SN PBC
+Schlaegel2013,Hmieleski; Corbett,Hmieleski,2006,,,430,none,6,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PA"
+Schlaegel2013,Hulsink; Rauch,Hulsink,2010,,,121,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Iakovleva; Kolvereid; Stephan,Iakovleva,2011,,,2225,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Iakovleva; Kolvereid,Iakovleva,2009,,,317,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC PD/PF
+Schlaegel2013,Izquierdo; Buelens,Izquierdo,2011,,,236,Att_to_Int,6,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB ESE"
+Schlaegel2013,Katono; Heintze; Byabashaija,Katono,2010,,,217,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Kautonen; Kibler; Tornikoski,Kautonen,2010,,,1143,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Kennedy; Drennan; Renfrow; et al.,Kennedy,2003,,,1034,SN_to_Int,6,variables printed: SN PD PF
+Schlaegel2013,Kolvereid,Kolvereid,1996,,,128,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Kolvereid; Isaksen,Kolvereid,2006,,,297,Att_to_Int; SN_to_Int,6,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB SN ESE"
+Schlaegel2013,Kristiansen; Indarti,Kristiansen,2004,,,251,Att_to_Int,6,"2 independent samples in one row; entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB ESE PA"
+Schlaegel2013,Krueger,Krueger,1993,,,126,none,6,variables printed: PD PF PA
+Schlaegel2013,Krueger; Kickul,Krueger,2006,,,528,none,6,variables printed: PD PF
+Schlaegel2013,Krueger; Reilly; Carsrud,Krueger,2000,,,97,Att_to_Int; SN_to_Int,6,variables printed: ATB SN PD PF
+Schlaegel2013,Leffel; Darling,Leffel,2009,,,86,Att_to_Int; SN_to_Int; PBC_to_Int,6,2 independent samples in one row; variables printed: ATB SN PBC
+Schlaegel2013,Lepoutre; Tilleuil; Crijns,Lepoutre,2011,,,2160,Att_to_Int,6,variables printed: ATB PD PF
+Schlaegel2013,Leroy; Maes; Sels; et al.,Leroy,2009,,,423,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Liñán; Chen,Liñán,2006,,,533,Att_to_Int; SN_to_Int; PBC_to_Int,6,2 independent samples in one row; variables printed: ATB SN PBC
+Schlaegel2013,Lucas; Cooper,Lucas,2012,,,311,none,6,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PD PF"
+Schlaegel2013,Lüthje; Franke,Lüthje,2003,,,512,Att_to_Int; SN_to_Int,6,variables printed: ATB SN PA
+Schlaegel2013,Mokhtar; Zainuddin,Mokhtar,2011,,,138,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC PA
+Schlaegel2013,Moriano; Gorgievski; Laguna; et al.,Moriano,2012,,,1074,Att_to_Int; SN_to_Int,6,"6 independent samples in one row; entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB SN ESE"
+Schlaegel2013,Mueller,Mueller,2011,,,464,Att_to_Int; SN_to_Int; PBC_to_Int,6,variables printed: ATB SN PBC
+Schlaegel2013,Mushtaq; Hunjra; Niazi; et al.,Mushtaq,2011,,,225,SN_to_Int,6,variables printed: SN PD PF
+Schlaegel2013,Nistorescu; Ogarcă,Nistorescu,2011,,,62,Att_to_Int,6,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB ESE"
+Schlaegel2013,Nwankwo; Kanu; Marire; et al.,Nwankwo,2012,,,350,none,6,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE"
+Schlaegel2013,Oruoch,Oruoch,2006,,,528,SN_to_Int,7,variables printed: SN PD PF
+Schlaegel2013,Plant; Ren,Plant,2010,,,181,SN_to_Int; PBC_to_Int,7,variables printed: SN PBC
+Schlaegel2013,Pruett; Shinnar; Toney; et al.,Pruett,2009,,,1056,SN_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: SN ESE"
+Schlaegel2013,Rasheed; Rasheed,Rasheed,2003,,,224,none,7,variables printed: PA
+Schlaegel2013,Rittippant; Kokchang; Vanichkitpisan; et al.,Rittippant,2011,,,1500,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC PD PF
+Schlaegel2013,Sánchez; Lanero; Villanueva; et al.,Sánchez,2007,,,907,Att_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB ESE PA"
+Schlaegel2013,Santos; Liñán,Santos,2010,,,816,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Scherer; Brodzinski; Wiebe,Scherer,1991,,,337,Att_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB ESE PA"
+Schlaegel2013,Schwarz; Wdowiak; Almer-Jarz; et al.,Schwarz,2009,,,2124,Att_to_Int; SN_to_Int,7,variables printed: ATB SN
+Schlaegel2013,Segal; Borgia; Schoenfeld,Segal,2005,,,115,none,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PD PA"
+Schlaegel2013,Shiri; Mohammadi; Hosseini,Shiri,2012,,,100,SN_to_Int,7,variables printed: SN PD
+Schlaegel2013,Shook; Bratianu,Shook,2010,,,302,SN_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: SN ESE PD PF"
+Schlaegel2013,Solesvik,Solesvik,2013,,,321,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Solesvik; Westhead; Kolvereid; et al.,Solesvik,2012,,,192,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN ESE PBC PD PF
+Schlaegel2013,Souitaris; Zerbinati; Al-Laham,Souitaris,2007,,,250,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Thompson,Thompson,2009,,,131,none,7,variables printed: PA
+Schlaegel2013,Thun; Kelloway,Thun,2006,,,238,SN_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: SN ESE"
+Schlaegel2013,Tkachev; Kolvereid,Tkachev,1999,,,512,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Urbig; Weitzel; Rosenkranz; et al.,Urbig,2013,,,111,none,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE"
+Schlaegel2013,Van Gelderen; Brand; Van Praag; et al.,Van Gelderen,2008,,,1235,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Van Praag,Van Praag,2011,,,818,none,7,variables printed: PA
+Schlaegel2013,Varamäki; Tornikoski; Joensuu; et al.,Varamäki,2011,,,1204,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Vazquez; Naghiu; Gutierrez; et al.,Vazquez,2009,,,1156,none,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PD PF"
+Schlaegel2013,Wagner,Wagner,2011,,,313,Att_to_Int,7,2 independent samples in one row; variables printed: ATB
+Schlaegel2013,Wagner,Wagner,2012,,,129,Att_to_Int,7,variables printed: ATB
+Schlaegel2013,Wang; Wong; Lu,Wang,2002,,,7844,Att_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB ESE PD PF"
+Schlaegel2013,Wang; Lu; Millington,Wang,2011,,,399,none,7,variables printed: PD PF
+Schlaegel2013,Wilson; Kickul; Marlino,Wilson,2007,,,933,none,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE"
+Schlaegel2013,Wurthmann,Wurthmann,2013,,,314,none,7,variables printed: PD PF
+Schlaegel2013,Yan,Yan,2010,,,207,none,7,variables printed: PA
+Schlaegel2013,Yang; Hsiung; Chen,Yang,2011,,,270,Att_to_Int; SN_to_Int,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ATB SN ESE"
+Schlaegel2013,Zali; Ebrahim; Schøtt,Zali,2011,,,32050,none,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE"
+Schlaegel2013,Zapkau; Schwens; Steinmetz; et al.,Zapkau,2011,,,372,Att_to_Int; SN_to_Int; PBC_to_Int,7,variables printed: ATB SN PBC
+Schlaegel2013,Zellweger; Sieger; Halter,Zellweger,2011,,,5363,none,7,"entrepreneurial self-efficacy measured, pooled apart from PBC; variables printed: ESE PA"
+Schlaegel2013,Zhang; Duysters; Cloodt,Zhang,2013,,,494,none,7,variables printed: PD PF

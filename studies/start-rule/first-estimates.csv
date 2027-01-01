@@ -1,0 +1,4 @@
+"relation","year","delta","delta_se","tau","commitment_sd","k_needed","samples","skill","expected","luck"
+"RealisticThreat_to_Attitudes",1998,0.49493,0.05564,0.28705,0.17551,36,69,-0.00493,-0.02256,0.03568
+"SymbolicThreat_to_Attitudes",1998,0.5165,0.05564,0.23124,0.14518,25,65,0.00297,-0.0186,0.02965
+"Int_to_Beh",1956,1.09861,0.06325,0.2959,0.30258,38,140,-0.19855,-0.06572,0.08425

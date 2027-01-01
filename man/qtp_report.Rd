@@ -34,6 +34,7 @@ qtp_report(fit)[c("topic", "report")]
 }
 \seealso{
 Other program:
+\code{\link[=plot.qtp_check]{plot.qtp_check()}},
 \code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},

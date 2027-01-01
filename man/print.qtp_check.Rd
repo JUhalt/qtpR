@@ -83,6 +83,7 @@ as.data.frame(chk, what = "dependence")
 }
 \seealso{
 Other program:
+\code{\link[=plot.qtp_check]{plot.qtp_check()}},
 \code{\link[=qtp]{qtp()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},
 \code{\link[=qtp_check]{qtp_check()}},
