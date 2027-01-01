@@ -408,7 +408,7 @@ plot(progress)
 
 - **Decide:** what other than learning could produce a gain or a loss: a change in the samples (populations, domains, measures, designs), in how reviews pooled (estimator, corrections, metric), in which samples they selected, in publication practice, or in this evaluation's own choices (holdout, tau, dates).
 - **Record:** the moderators (Step 3), and each sensitivity analysis you ran, including those that change the conclusion.
-- **Run:** `qtp_progress(fit, by = )` for strata; `qtp_decompose()`; refits with other settings; the trend, effect-type and small-study checks of `qtp_check()` (Step 4).
+- **Run:** `qtp_progress(fit, by = )` for strata; a split of the relation by a feature whose mix changed, or a rival forecast of your own (`vignette("when-to-use", package = "qtpR")`); `qtp_decompose()`; refits with other settings; the trend, effect-type and small-study checks of `qtp_check()` (Step 4).
 - **Report:** the strata, the decomposition, and a table of sensitivity analyses.
 
 ::: {.concern}

@@ -65,7 +65,10 @@
 #' source rejected in 19% and 38% of simulated programs without a difference.
 #' Clustered by relation, with 4 to 16 relations, it rejected in about 5%
 #' (`studies/sim2-validation`, study 2c, in the package's repository). For
-#' such rows use `cluster = "relation"`.
+#' such rows use `cluster = "relation"`, unless the same sources report several
+#' relations. If their errors correlate, clustering by relation rejects too
+#' often as well: with a correlation of .5 in up to 24% of simulated programs
+#' with 4 relations and in up to 45% with 8 (`studies/rivals`).
 #'
 #' If the SEs are equal and both versions state the same spread, the paired
 #' test of the log score is a *t* test of the later mean against the midpoint
