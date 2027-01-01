@@ -1,0 +1,37 @@
+"more_accurate","less_accurate","k_more_accurate","k_less_accurate","absolute","squared","squared_pooled","crps","crps_minus_expected"
+"noisy field, right","precise field, off by .05",3,40,0.0701,0.6485,0.689,0,0.7695
+"noisy field, right","precise field, off by .05",5,40,0.2019,0.744,0.757,0,0.8721
+"noisy field, right","precise field, off by .05",10,40,0.56,0.8654,0.8684,0,0.9709
+"noisy field, right","precise field, off by .05",20,40,0.9041,0.9634,0.9635,0,0.9985
+"noisy field, right","precise field, off by .05",40,40,0.9963,0.9978,0.9978,0,1
+"same field, right","same field, off by .05",3,40,0.2588,0.7246,0.774,0.7064,0.7804
+"same field, right","same field, off by .05",5,40,0.5118,0.8313,0.8491,0.7294,0.8433
+"same field, right","same field, off by .05",10,40,0.8495,0.9427,0.9452,0.7554,0.9245
+"same field, right","same field, off by .05",20,40,0.9831,0.9895,0.9897,0.7901,0.9795
+"same field, right","same field, off by .05",40,40,0.9995,0.9987,0.9987,0.8233,0.9964
+"uneven SEs, right","uneven SEs, off by .05",3,40,0.236,0.6498,0.6703,0.3719,0.5935
+"uneven SEs, right","uneven SEs, off by .05",5,40,0.4959,0.748,0.7895,0.5037,0.618
+"uneven SEs, right","uneven SEs, off by .05",10,40,0.8453,0.875,0.9294,0.6252,0.6803
+"uneven SEs, right","uneven SEs, off by .05",20,40,0.9789,0.9528,0.9864,0.7083,0.7533
+"uneven SEs, right","uneven SEs, off by .05",40,40,0.9988,0.9872,0.9981,0.7765,0.8094
+"precise field, right, many studies","noisy field, off by .05",40,3,1,0.5599,0.5224,1,0.5788
+"precise field, right, many studies","noisy field, off by .05",40,5,1,0.6225,0.6071,1,0.6748
+"precise field, right, many studies","noisy field, off by .05",40,10,1,0.7603,0.7582,1,0.8262
+"precise field, right, many studies","noisy field, off by .05",40,20,1,0.9106,0.9105,1,0.9328
+"precise field, right, many studies","noisy field, off by .05",40,40,1,0.9927,0.9927,1,0.9848
+"noisy field, right","precise field, off by .05",3,3,0.129,0.6386,0.6699,7e-04,0.7301
+"noisy field, right","precise field, off by .05",5,5,0.2503,0.7295,0.7413,0,0.8309
+"noisy field, right","precise field, off by .05",10,10,0.5611,0.8604,0.8616,0,0.9578
+"noisy field, right","precise field, off by .05",20,20,0.8917,0.9614,0.9615,0,0.997
+"same field, right","same field, off by .05",3,3,0.6562,0.6313,0.6333,0.6058,0.6475
+"same field, right","same field, off by .05",5,5,0.7207,0.7091,0.7132,0.636,0.7099
+"same field, right","same field, off by .05",10,10,0.8587,0.8478,0.8494,0.6811,0.8292
+"same field, right","same field, off by .05",20,20,0.9685,0.9646,0.9648,0.748,0.9517
+"uneven SEs, right","uneven SEs, off by .05",3,3,0.6349,0.571,0.6128,0.5708,0.5893
+"uneven SEs, right","uneven SEs, off by .05",5,5,0.7261,0.6388,0.705,0.6111,0.6157
+"uneven SEs, right","uneven SEs, off by .05",10,10,0.8626,0.7577,0.8516,0.6466,0.6644
+"uneven SEs, right","uneven SEs, off by .05",20,20,0.9721,0.9059,0.9679,0.7078,0.7374
+"precise field, right, many studies","noisy field, off by .05",3,3,0.9897,0.5808,0.5476,1,0.6187
+"precise field, right, many studies","noisy field, off by .05",5,5,0.9922,0.635,0.6238,1,0.6979
+"precise field, right, many studies","noisy field, off by .05",10,10,0.9972,0.7593,0.7574,1,0.8171
+"precise field, right, many studies","noisy field, off by .05",20,20,0.9994,0.9135,0.9137,1,0.9266

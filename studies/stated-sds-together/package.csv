@@ -1,0 +1,16 @@
+"what","value"
+"TPB sheet, earliest: scored relations",35
+"TPB sheet, earliest: relations in the table founder",15
+"TPB sheet, earliest: fewest sources of a relation in founder",3
+"TPB sheet, earliest: commitments with a p-value",0
+"TPB sheet, earliest: scored sources",47
+"TPB sheet, earliest: of these with two or more relations",42
+"TPB sheet, earliest: mean squared error of the commitments (noise taken out)",0.013375
+"TPB sheet, earliest: mean absolute pooled error",0.101677
+"TPB sheet, earliest: CRPS minus its expected value",-0.026319
+"tpb-ib reviews: commitments tested",8
+"tpb-ib reviews: smallest Holm-corrected p",0.000327
+"itt reviews: commitments tested",4
+"itt reviews: smallest Holm-corrected p",0.017562
+"12 stated SDs of .60, misses of about .01: commitment_off and coverage_wide pass, smallest Holm-corrected p",1
+"12 stated SDs of .60, misses of about .01: mean z^2",0.024238

@@ -23,6 +23,11 @@ those with a missing \code{group}, with a warning.
 DerSimonian-Laird estimate of the between-study SD \eqn{\tau} of true
 effects, optionally within groups such as relations.
 }
+\details{
+With raw correlations from small samples it finds differences that are not
+there, because the SE depends on the correlation
+(\code{studies/reference-forms}). Use Fisher z (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}).
+}
 \examples{
 qtp_tau(c(.2, .35, .5, .3), se = .05)
 }

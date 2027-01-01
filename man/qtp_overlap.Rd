@@ -27,7 +27,8 @@ pass the union of all earlier checkpoints for a third or later review.}
 \item{variances}{Optional named vector of sample sampling variances.}
 
 \item{previous_weights, current_weights}{Optional named weights; the
-default is inverse-variance weighting.}
+default is inverse-variance weighting. With raw correlations it favors
+the higher estimates, so use Fisher z (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}).}
 }
 \value{
 A list with \code{shared}, \code{added}, \code{dropped}, \code{first_seen}, \code{counts},

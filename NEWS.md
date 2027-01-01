@@ -6,7 +6,7 @@
 
 * **Is a commitment off?** The new check `commitment_off` tests each commitment against the mean of its later estimates: a t test with one mean per source, from 3 sources on, corrected for the number of commitments. It gives at most a note, because a commitment that is off is a result. The table `founder` has the new columns `sources`, `source_mean`, `source_lo`, `source_hi`, `commitment_sd`, `p_off` and `p_holm`. This test was chosen by rules fixed before the run (`studies/sim18-direct-test`). With independent sources and normal effects it keeps its level for any SEs and any number of estimates per source. The Knapp-Hartung test of a random-effects meta-analysis rejected right commitments in up to .24 of programs (3 sources, one of them much more precise). With strongly skewed effects the new test rejects too often as well (up to .11). For reviews it uses the SD that `qtp_reviews()` scores with, because the stated SE of a fixed-effect review is too small for this question (`studies/direct-test-reviews`). In the intention-behavior example it rejects one of eight reviews, Van den Putte (1993).
 * **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
-* `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
+* `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six). If the estimates are raw correlations, it also says that this alone can give a finding or hide one, because their SE depends on the correlation.
 
 ## New pictures
 
@@ -28,6 +28,9 @@ In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int
 * **Progress in forecasting.** The README and the guides call what qtpR measures one mark of scientific progress and not a definition of it.
 * **HQ and TQ measure the gain over a prediction of zero,** which mixes accuracy with the size of the effect. "Not a measure of accuracy" was too strong: among simulated programs with equal effects, HQ per test ranked the more accurate program higher in .81 of pairs (CRPS .90). When the more accurate one had the smaller effects, it did so in .10 of pairs (CRPS .91). See `studies/hq-comparison`.
 * **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a t test of the mean error (the check `commitment_off`). The scores say how well a commitment forecasts.
+* **Comparing two programs on different studies.** `?qtp_aggregate` has the code for a measure that does not count noisy studies as errors: the squared error of each later mean minus its squared SE. It needs 10 to 20 later sources per relation in both programs. See `studies/stated-sds-together`.
+* **Are commitments of one kind too high or too low on average?** `?qtp` shows a *t* interval for this, with its conditions.
+* **Are the stated SDs right?** `commitment_off` shows when a commitment misses by more than it states. Nothing in the package shows reliably that a stated SD is too wide. A chi-square test of the pooled errors, which the README recommended for a while, rejected right SDs in up to .84 of simulated programs.
 * **How many studies one needs** is in `vignette("when-to-use")`, with tables in `studies/planning`.
 * **Dates and stated uncertainties.** The procedure guide says how to date a theory value and why its stated uncertainty has to be reported. A stated SD twice as wide as it should be can cost little skill. See `studies/stated-uncertainty`.
 
@@ -46,12 +49,13 @@ In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int
 * `qtp()`: the interval of the mean skill is about the commitments that were scored. Read as an interval for commitments of their kind it missed in up to 80% of simulated programs with normal errors, and none of the five intervals that were tested for this mean is right for that question. See `studies/sim16-new-commitments`.
 * `qtp_aggregate()`: its standard errors, too, are about the scored commitments only.
 * `qtp_versions()` and `qtp_compare()`: how the paired tests do when effects are not normal. The CRPS test keeps its error rate with more kinds of effects when two commitments err as often upwards as downwards. With skewed effects both tests take a side between commitments on opposite sides of the mean.
-* `qtp_accuracy()`: use Fisher z for correlations. The old text asked for it only with samples below about 100.
+* Use Fisher z for correlations. `qtp_accuracy()` asked for it only with samples below about 100. Now it says how far off the reference is with raw correlations, and why weights by sample size do not repair everything. `qtp_tau()`, `qtp_hq()`, `qtp_founders()`, `qtp_overlap()` and the check `pet` say what raw correlations do to them (`studies/reference-forms`).
+* `qtp()`: why the intervals of `tau = "prequential"` are often too narrow.
 * `qtp_progress()`: how often the tests of a stable effect reject when effects are not normal.
 
 ## Studies
 
-* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments` and `studies/sim17-distributions`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together` and `studies/reference-forms`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
 
 # qtpR 1.0.0
 

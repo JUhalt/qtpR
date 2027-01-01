@@ -1,0 +1,21 @@
+"sds","R","misses"
+"equal",2,0.0501
+"equal",3,0.0492
+"equal",5,0.0504
+"equal",12,0.0511
+"equal",35,0.0509
+"one precise",2,0.0152
+"one precise",3,0.0106
+"one precise",5,0.0343
+"one precise",12,0.0492
+"one precise",35,0.0498
+"one imprecise",2,0.0097
+"one imprecise",3,0.0099
+"one imprecise",5,0.0116
+"one imprecise",12,0.0175
+"one imprecise",35,0.0278
+"spread",2,0.0049
+"spread",3,0.0034
+"spread",5,0.0097
+"spread",12,0.0292
+"spread",35,0.0445

@@ -67,12 +67,12 @@ checked.}
 \item{scale}{The effect scale: \code{"auto"} (correlations when a \code{metric}
 column says so or, without one, when every estimate and commitment
 lies in (-1, 1); Fisher z when \code{metric} says so), \code{"r"}, \code{"fisher_z"}
-or \code{"other"}. Used by \code{implied_n} and \code{scale_bounds}. \code{"auto"} reads
-the metrics \code{r}, \code{cor}, \code{corr}, \code{correlation}, \code{Pearson}, \verb{Pearson r}
-and \verb{Pearson's r} as correlations, and \code{z}, \code{zr}, \code{fz}, \verb{Fisher z},
-\verb{Fisher's z} and \verb{Fisher r-to-z} as Fisher z. Case, spaces and
-punctuation do not matter. Any other metric, or a mix of the two, is
-\code{"other"}.}
+or \code{"other"}. Used by \code{implied_n}, \code{scale_bounds} and the message of
+\code{pet}. \code{"auto"} reads the metrics \code{r}, \code{cor}, \code{corr}, \code{correlation},
+\code{Pearson}, \verb{Pearson r} and \verb{Pearson's r} as correlations, and \code{z}, \code{zr},
+\code{fz}, \verb{Fisher z}, \verb{Fisher's z} and \verb{Fisher r-to-z} as Fisher z. Case,
+spaces and punctuation do not matter. Any other metric, or a mix of the
+two, is \code{"other"}.}
 
 \item{effect_type}{Name of an optional column classifying each
 estimate as observed, corrected or partial; \code{NULL} skips the check.
@@ -508,6 +508,17 @@ selection in about half of the programs. And with 6 relations it gave a
 finding by chance in about one program of four (\code{studies/sim15-selection}).
 The message gives this chance for your number of relations R, as
 \eqn{1 - .95^R}, which takes the relations as independent.
+The check tests whether the estimates change with their SE, so it needs
+SEs that do not depend on the estimate. The SE of a raw correlation
+does. Without any selection, samples of 20 to 100 people and a
+correlation of .30 gave a finding in .20 of relations with 10 samples
+and in .79 with 40. In the layout of the bundled sheet, whose rows are
+meta-analyses, it was .05 to .15. So use Fisher z (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}})
+here. The message says so when the estimates are read as raw
+correlations. The SE of \emph{d} and \emph{g} depends on the estimate too. Do not
+read the check when studies with \emph{d} or \emph{g} have nearly the same size:
+with 100 people in each, .77 or more of the relations gave a finding
+(\code{studies/reference-forms}).
 \item \code{labels_case}, \code{labels_variants}, \code{labels_single}: relation labels
 differing only in case, or in punctuation (periods included) and
 spacing, labels that extend another label (subgroups or moderators) and
@@ -621,6 +632,11 @@ imprecise ones it found less (.39 against .47). Choose one test before you
 look: the level of using both was not studied.
 \item \strong{Not rejected is not confirmed.} With 3 sources a miss of .10 was found
 in at most .15 of programs. Read the interval.
+\item \strong{Several commitments with stated SDs.} \code{p_holm} tests for misses that
+are larger than stated, also when the same sources report several
+relations. Nothing in the package finds reliably that a stated SD is too
+wide. Read \code{mean_z2} of \code{\link[=qtp_aggregate]{qtp_aggregate()}}: with many relations, a value
+well below 1 is a hint (\code{studies/stated-sds-together}).
 \item \strong{A note, not a warning.} A commitment that is off is a result. With many
 sources a small miss is found too, so judge its size.
 \item \strong{No p-value} for a commitment that was copied from an estimate in the
