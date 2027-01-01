@@ -372,9 +372,10 @@
 #'     condition was reported only and is not settled). The selection tested
 #'     gives a correlation of -.06 to -.19 between published estimate and
 #'     precision; stronger selection, other selection mechanisms and real
-#'     literatures are untested. A bias-adjusted reference (issue #12) is
-#'     planned, but the rates that exceeded do not use a reference, so the
-#'     run gives no evidence that it would remove them.
+#'     literatures are untested. The rates that exceeded do not use a
+#'     reference, so another reference would not lower them. Why the package has
+#'     no reference that corrects for selective publication is in
+#'     `vignette("when-to-use", package = "qtpR")`.
 #'
 #'     *Sheets that differ from the generator's.* The simulations behind the
 #'     size of these tests, except those of limitation 1, use the idealized
@@ -404,9 +405,14 @@
 #' checkpoints estimate the mean of all samples, so a stable null within a
 #' stratum would be misspecified when the mix of samples changes. Gains in
 #' new-method samples only point to a change in methods or measures; gains
-#' in every stratum point to a change in the effect. A reference that
-#' adjusts for moderators by meta-regression (Raudenbush, 2009) and a
-#' small-study reference are planned.
+#' in every stratum point to a change in the effect. The reference stays the
+#' pool of all kinds of samples. To give each kind a reference of its own, split
+#' the relation: write for example `paste(relation, method)` as `relation` in
+#' the samples sheet, and give every review one row per kind, with the value
+#' that it states for this kind. If it states none, use
+#' `commitment = "recomputed"`, which pools the review's members of that kind.
+#' The scores are then no longer about the value that the review stated, and a
+#' review without members of a kind has no score there.
 #'
 #' @param fit A fit returned by [qtp_reviews()].
 #' @param pairs Which checkpoints are paired within a block: `"successive"`
@@ -496,11 +502,6 @@
 #'   for random-effects meta-analysis: A confidence distribution approach.
 #'   *Statistical Methods in Medical Research, 28*(6), 1689-1702.
 #'   \doi{10.1177/0962280218773520}
-#'
-#'   Raudenbush, S. W. (2009). Analyzing effect sizes: Random-effects
-#'   models. In H. Cooper, L. V. Hedges, & J. C. Valentine (Eds.), *The
-#'   handbook of research synthesis and meta-analysis* (2nd ed., pp.
-#'   295-315). Russell Sage Foundation.
 #'
 #'   Viechtbauer, W. (2007). Confidence intervals for the amount of
 #'   heterogeneity in meta-analysis. *Statistics in Medicine, 26*(1), 37-52.

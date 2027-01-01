@@ -8,6 +8,11 @@
 * **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
 * `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
 
+## Unique (partial) effects
+
+* The new guide `vignette("unique-effects")` shows how to score what one variable adds beyond another: as a partial correlation, with the sample size minus the number of covariates, with the functions that exist. It also shows why a unique effect of 0 should be stated for measured scores. If the covariate is measured with error, a part of its effect is left over, and a commitment of 0 is then wrong although the theory is right. The texts no longer say that such effects cannot be scored.
+* `qtp_check()`, check `effect_type`: a note when a relation compares partial correlations, semipartial correlations and betas with each other. Before, this passed.
+
 ## New pictures
 
 * `plot(fit, type = "benchmark")` draws each commitment of a `qtp()` fit as a line from its year on, with the estimates it had to forecast, and marks those outside their 95% predictive interval.
@@ -29,12 +34,13 @@ In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int
 * **HQ and TQ measure the gain over a prediction of zero,** which mixes accuracy with the size of the effect. "Not a measure of accuracy" was too strong: among simulated programs with equal effects, HQ per test ranked the more accurate program higher in .81 of pairs (CRPS .90). When the more accurate one had the smaller effects, it did so in .10 of pairs (CRPS .91). See `studies/hq-comparison`.
 * **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a t test of the mean error (the check `commitment_off`). The scores say how well a commitment forecasts.
 * **How many studies one needs** is in `vignette("when-to-use")`, with tables in `studies/planning`.
+* **A rival of your own.** `?qtp_compare` shows how to compare a commitment with another forecast than the running meta-analysis, for example a meta-regression. `vignette("when-to-use")` says when to split a relation by a feature of the studies. It also says why the package has no reference that corrects for selective publication: if the later studies are selected as strongly as the earlier ones, a correction usually forecasts them worse. If selection became weaker or ended, a correction can help, and you can enter it as a rival (`studies/rivals`).
 * **Dates and stated uncertainties.** The procedure guide says how to date a theory value and why its stated uncertainty has to be reported. A stated SD twice as wide as it should be can cost little skill. See `studies/stated-uncertainty`.
 
 ## Limits that the help pages now state
 
 * `coverage_wide` can hardly show that a commitment states too much uncertainty.
-* `qtp_versions()`: when the paired tests reject too often, with an estimated tau or with versions that state different uncertainties.
+* `qtp_versions()`: when the paired tests reject too often, with an estimated tau or with versions that state different uncertainties. Clustered by relation they can also do so when the same sources report several relations.
 * `qtp_progress()`: `excess_*` and `p_stable_*` look better for a checkpoint that states too much uncertainty.
 * `qtp_trajectory()`: a trend in the skill alone does not show that commitments got better or worse, because the running meta-analysis changes too.
 * `qtp_hq()`: the Bayes factor does not include tau, so a commitment can raise it by stating too much uncertainty.

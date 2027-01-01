@@ -414,7 +414,10 @@ relation (column \code{effect_type}; the commitment's type from
 \code{delta_effect_type} or, where that is blank, from the founding source's
 rows). A commitment of another type than its scored rows is serious;
 mixed types a warning; no column, a blank type, or a label that is not
-recognized, a note. A commitment whose type is not known is also a note,
+recognized, a note. Partial correlations (\code{partial}, \code{partial_r}),
+semipartial correlations (\code{semipartial}) and betas (\code{beta}) count as one
+type, but a relation that compares two of these kinds gives a note,
+because they are different numbers for the same data. A commitment whose type is not known is also a note,
 because it was not compared: an external commitment without
 \code{delta_effect_type}, or a founding source with several types. For
 \code{qtp_reviews()} fits see Study-level fits.

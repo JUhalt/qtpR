@@ -57,6 +57,10 @@ These have no protocol that was fixed in advance. Each has a script that prints 
 
 [`start-rule`](start-rule/README.md): should a first estimate count as a commitment only once it is precise enough? No. Such a rule averages more studies, which the running reference does already, and it does not remove the bias of a selected literature. In the TPB sheet it would leave 0 to 29 of 35 relations without a commitment, depending on a guessed tau.
 
+[`rivals`](rivals/README.md): should the package offer a reference that corrects for selective publication, or one that allows for moderators? No. If later studies are selected as strongly as the earlier ones, a correction usually forecasts them worse. If selection became weaker or ended it can help, and a user can enter it as a rival. Splitting a relation already gives the reference of a meta-regression on one feature, and `qtp_compare()` already takes a rival forecast from any model. Proved, calculated and simulated; not preregistered.
+
+[`unique-effects`](unique-effects/README.md): can a unique (partial) effect be scored with the functions that exist? Yes, as a partial correlation. One from n people with q covariates varies like a plain correlation from n - q people. If the covariate is measured with error, a part of its effect is left over, so a unique effect of 0 should not be entered as 0. Betas, pooled matrices and corrected correlations need another SE. Several relations are scored one by one, because a joint score needs values that are hardly ever known. Proved and calculated, in part simulated; not preregistered.
+
 [`direct-test-reviews`](direct-test-reviews/README.md): does the test of sim18 keep its level when the commitment is a review? Yes, with the SD that `qtp_reviews()` scores with. Its rule was fixed in a commit before the run.
 
 [`supplied-tau-too-large`](supplied-tau-too-large/README.md): which check of `qtp_check()` finds a supplied tau that is too large? A small test, not preregistered.

@@ -288,7 +288,10 @@
 #'   `delta_effect_type` or, where that is blank, from the founding source's
 #'   rows). A commitment of another type than its scored rows is serious;
 #'   mixed types a warning; no column, a blank type, or a label that is not
-#'   recognized, a note. A commitment whose type is not known is also a note,
+#'   recognized, a note. Partial correlations (`partial`, `partial_r`),
+#'   semipartial correlations (`semipartial`) and betas (`beta`) count as one
+#'   type, but a relation that compares two of these kinds gives a note,
+#'   because they are different numbers for the same data. A commitment whose type is not known is also a note,
 #'   because it was not compared: an external commitment without
 #'   `delta_effect_type`, or a founding source with several types. For
 #'   `qtp_reviews()` fits see Study-level fits.
@@ -1987,6 +1990,39 @@ chk_effect_type_map <- function(x) {
   out
 }
 
+# Partial correlations, semipartial correlations and betas are one type above,
+# but different numbers for the same data.
+chk_partial_kind <- function(x) {
+  x <- tolower(trimws(as.character(x)))
+  out <- rep(NA_character_, length(x))
+  out[x %in% c("partial", "pr", "partial_r")] <- "partial r"
+  out[x %in% c("semipartial", "semi-partial", "sr")] <- "semipartial r"
+  out[x %in% c("beta", "standardized_beta")] <- "beta"
+  out
+}
+# The relations whose scored rows are of several such kinds, or of another kind
+# than the commitment: a text for each. The commitment has the kind of
+# `delta_effect_type` or, where that is blank, of the founding source's rows.
+# A reviews sheet does not name the kind, so there only the rows are compared.
+check_partial_kinds <- function(rows, col, reviews) {
+  kind <- chk_partial_kind(rows[[col]])
+  own <- rows$.scored %in% TRUE & !is.na(kind)
+  label <- if (reviews || is.null(rows$delta_effect_type)) rep("", nrow(rows)) else rows$delta_effect_type
+  out <- lapply(chk_sort(rows$relation[own]), function(r) {
+    x <- rows$relation == r
+    of_rows <- chk_sort(kind[x & own])
+    stated <- x & !is.na(rows$delta)
+    of_commitment <- if (!reviews && all(is.na(chk_effect_type_map(label[stated])))) kind[x & rows$same_source %in% TRUE] else
+      chk_partial_kind(label[stated])
+    of_commitment <- chk_sort(of_commitment[!is.na(of_commitment)])
+    if (length(union(of_rows, of_commitment)) < 2L) return(NULL)
+    paste0(r, ": ", paste(of_rows, collapse = ", "),
+           if (length(of_commitment) && !identical(of_rows, of_commitment))
+             paste0("; commitment: ", paste(of_commitment, collapse = ", ")))
+  })
+  unlist(out)
+}
+
 # Weighted least squares with Knapp-Hartung-type residual scaling.
 # With the weights as shares of the largest and x taken from its mean, the
 # result is the same in every unit.
@@ -3170,6 +3206,11 @@ check_run <- function(cf, opt) {
           flag(A, "effect_type", scope, et$relation[i], "mixed", 1, "one type", "warning",
                sprintf("%s: scored rows mix %s effects.", et$relation[i], et$scored_types[i]))
       }
+      kinds <- check_partial_kinds(er, opt$effect_type, !is.null(rt))
+      if (length(kinds))
+        flag(A, "effect_type", "program", NA, "partial_kinds", length(kinds), "0", "note",
+             sprintf("Partial effects of several kinds are compared in %d %s (%s). They are different numbers for the same data: use partial correlations throughout (from a regression, t / sqrt(t^2 + df)).",
+                     length(kinds), if (length(kinds) == 1L) "relation" else "relations", chk_list(kinds)))
       raw <- er[[opt$effect_type]]
       unrec <- chk_effect_type_map(raw) %in% "unrecognized"
       if (any(unrec))
@@ -3201,7 +3242,7 @@ check_run <- function(cf, opt) {
                               if (any(no_flag) && cf$old_fit) "This fit is from a version before 0.3.0 and does not show whether the column was blank, so fit again. ",
                               if (!all(no_flag)) "The reviews sheet states only whether a published estimate is corrected, and a recomputed one needs members of one type; compare the others yourself.")))
       }
-      if ((is.null(et) || !any(cm$mismatch) && !any(et$mixed)) && !any(unrec) && !any(blank) && !length(open))
+      if ((is.null(et) || !any(cm$mismatch) && !any(et$mixed)) && !any(unrec) && !any(blank) && !length(open) && !length(kinds))
         flag(A, "effect_type", "program", NA, "relations", 0, "0", "ok",
              "Each relation uses one effect type, matching its commitment.")
     }

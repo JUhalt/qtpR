@@ -1,0 +1,6 @@
+"data","n","q","true_partial","mean_partial","sd_over_se","coverage_95"
+"normal scores",40,3,0.3,0.3032,0.9982,0.9492
+"yes/no covariates",40,3,0.3,0.3026,0.9959,0.9501
+"skewed X and Y",40,3,0.3,0.3081,1.0667,0.935
+"unequal spread",40,3,0.3,0.3061,1.4174,0.8365
+"curved effect of a covariate",40,3,0.3,0.4591,1.0991,0.7872

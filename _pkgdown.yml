@@ -19,6 +19,7 @@ articles:
       - getting-started
       - procedure
       - itt
+      - unique-effects
 
 reference:
   - title: Read and prepare data
