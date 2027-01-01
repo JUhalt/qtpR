@@ -3,7 +3,9 @@
 # Written for tpb.csv as corrected on 2026-12-19 (NEWS.md), and revised for the
 # sheet of 2026-12-20, in which the 93 moderator-level rows are set apart (each
 # under its own label and anchored on itself, so never scored) and for the
-# sheet of 2027-01-01 (556 rows). The caption's numbers are computed from the
+# sheet of 2027-01-01 (556 rows; after the last corrections of that day, the
+# perceived-control value is founded by Godin & Kok, 1996, and the attitude
+# value by Van den Putte, 1993). The caption's numbers are computed from the
 # data. Its claims about particular rows are
 # checked below with stopifnot(), so the script stops instead of drawing a
 # caption that the data no longer support. After a change to tpb.csv, read the
@@ -272,7 +274,8 @@ wide_where <- if (length(wide) == length(panels)) "all four panels" else
 converted <- d$original_metric %in% c("g", "d")
 stopifnot(sum(converted) == 8L, all(tapply(converted, d$relation, sum) == 2L),
           all(d$original_metric[converted] == "g"),
-          any(converted & d$role == roles[["founding"]] & d$relation == "PBC_to_Int"),
+          # "none of them a founding value"
+          !any(converted & d$role == roles[["founding"]]),
           # "the conversion of their SEs has been checked"
           all(d$se_checked[converted] %in% c(TRUE, "TRUE")))
 number_words <- c("One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine")
@@ -325,8 +328,8 @@ caption_paragraphs <- c(
             of(sum(ranking_preq$inside), sum(ranking_preq$scored)),
             pct(sum(ranking_preq$inside), sum(ranking_preq$scored)),
             plain_relation(lowest$relation), of(lowest$inside, lowest$scored)),
-    paste0(number_words[sum(converted)], " plotted estimates (two per panel, including the perceived-control founding ",
-           "value) were converted from Hedges' g; the conversion of their SEs has been checked. ",
+    paste0(number_words[sum(converted)], " plotted estimates (two per panel, none of them a founding value) were ",
+           "converted from Hedges' g; the conversion of their SEs has been checked. ",
            "Rows sharing a year are spread rightward by up to 0.8 years. ",
            "Data: inst/extdata/tpb.csv as revised on 2027-01-01; qtp(tpb,\u00a0commitment\u00a0=\u00a0\"provided\")."))
 )

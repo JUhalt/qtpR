@@ -618,8 +618,11 @@ test_that("the corrected bundled TPB data no longer fail the checks that found t
   # until row 445 joined that label (data-raw/tpb-corrections-6.csv, group C).
   expect_identical(unname(verdict[c("duplicate_values", "founder_deviation")]), c("NOTE", "PASS"))
   expect_false(any(chk$flags$check == "duplicate_values" & chk$flags$untested_cutoff))
-  kim <- chk$founder[chk$founder$anchor %in% c("Kim1993a", "Kim1993b"), ]
-  expect_identical(sort(kim$relation), c("Att_to_Beh", "Att_to_Int"))
+  # Row 112 (Kim & Hunter, 1993b) is set apart since data-raw/tpb-corrections-12.csv,
+  # so Att_to_Int starts from Van den Putte (1993)
+  kim <- chk$founder[chk$founder$anchor %in% c("Kim1993a", "Kim1993b", "VanDenPutte1993"), ]
+  expect_true(all(c("Att_to_Beh", "Att_to_Int") %in% kim$relation))
+  expect_identical(kim$anchor[match(c("Att_to_Beh", "Att_to_Int"), kim$relation)], c("Kim1993a", "VanDenPutte1993"))
   expect_true(all(abs(kim$dev_z) <= 2))
   expect_false("FAIL" %in% s$verdict)
 })

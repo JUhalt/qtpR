@@ -25,10 +25,9 @@ fit <- qtp(tpb, commitment = "provided")
 fit
 ```
 
-Of 556 rows, 343 count as tests of a commitment, and 319 of those have the estimate and SE needed for a score. The 93 rows that are levels of a moderator are set apart: each is its own commitment and is never scored (`?qtpR`). The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
+Of 556 rows, 344 count as tests of a commitment, and 323 of those have the estimate and SE needed for a score. The 93 rows that are levels of a moderator are set apart: each is its own commitment and is never scored (`?qtpR`). The warning (also in `fit$issues`) lists issues worth reviewing before any interpretation:
 
 - **No commitment.** Thirteen rows have a blank `delta` and are not scored; twelve of them are moderator levels set apart without an SE.
-- **Retrodictions.** Rows published before their commitment can't test it.
 - **No score.** Some included rows lack an estimate or SE.
 - **Thin relations.** Many relations are scored on only one later source.
 - **Misleading Bayes factors.** A few scored rows favor the commitment although their estimate is closer to zero.
@@ -53,7 +52,7 @@ summary(fit)
 
 The two blocks of numbers around it answer different questions.
 
-**Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Each benchmark here is a meta-analytic estimate in the data, so it also carries its own between-study deviation (`commitment_sd`). The benchmarks overpredict later effects (negative mean z), but their stated uncertainty is about right, if anything a little wide: mean z² is somewhat below 1 and coverage is near 95%. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
+**Prediction accuracy** treats each commitment as a forecast of the next observed effect. Its predictive spread combines the observation's sampling error, the commitment's own uncertainty and the between-study heterogeneity `tau` of the relation. Each benchmark here is a meta-analytic estimate in the data, so it also carries its own between-study deviation (`commitment_sd`). The benchmarks overpredict later effects (negative mean z), but their stated uncertainty is about right, if anything too wide: mean z² is below 1 and coverage is a little above 95%. The **skill** rows compare each commitment with a meta-analysis of all earlier evidence on the same relation. Negative values mean the fixed benchmarks forecast later evidence worse than simply updating on the accumulating literature.
 
 **Evidence against zero** is a variance-scaled form of Witte's theory quality (TQ), as used in the original analysis scripts. It sums, over scored rows, how much better the commitment did than a prediction of zero. It is large here. On average it is positive for any commitment that comes closer to the effects than zero does, and it grows with the number of rows and the size of the effects, so it should not be read as accuracy alone.
 

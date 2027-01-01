@@ -1,0 +1,7 @@
+"what","form","rows","coverage_commitment","coverage_reference","skill_log","skill_crps"
+"as scored","normal",244,0.89754,0.92623,-0.32454,-0.02817
+"as scored","t",244,0.94262,0.95082,-0.36996,-0.02806
+"as scored, 3 or more others","normal",229,0.90393,0.9345,-0.34704,-0.02919
+"as scored, 3 or more others","t",229,0.94323,0.95197,-0.38168,-0.02904
+"first estimate left out","normal",229,0.89083,0.93013,-0.77547,-0.03035
+"first estimate left out","t",229,0.9345,0.95197,-0.4104,-0.03015
