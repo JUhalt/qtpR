@@ -142,6 +142,16 @@
 #'   "Relations with few rows" in [qtp()]); notes.
 #' * `tau_fallback`: scored rows whose tau came from other relations or was
 #'   set to 0; note.
+#' * `tau_supplied` (only when `tau` was supplied, as one number or one per
+#'   relation): do the estimates spread as much as this tau says? \eqn{Q(\tau^2)} of each scored
+#'   relation is \eqn{\chi^2_{k-1}} if the tau is right, and the sum over
+#'   relations is \eqn{\chi^2} with \eqn{\sum (k - 1)} df. The test is
+#'   two-sided at 1 - `level`, and the message gives the values of one tau for
+#'   all relations that it does not reject. The commitments do not enter. A
+#'   note, because the test assumes normal effects, right SEs and independent
+#'   estimates. The table `tau` has `Q_supplied` and `p_supplied` of each
+#'   relation. Look at them too: a tau that is too small for one relation and
+#'   too large for another can pass the test of the sum.
 #' * `tau_sensitivity` and `tau_hindsight`: the fit rescored with
 #'   Paule-Mandel tau (in the fit's tau mode; relation mode for a supplied
 #'   tau), and with each scored row left out of its own relation's tau. Each
@@ -290,7 +300,32 @@
 #'   For empirical commitments \eqn{|dev_z|} above `dev_warning` is past the
 #'   cut-off; for theory-derived values it is an ordinary note. With few later
 #'   estimates and a large tau it is passed by chance more often than the
-#'   normal distribution suggests.
+#'   normal distribution suggests. This check asks whether the commitment
+#'   looks like one more true effect of the field. It does not ask whether the
+#'   commitment equals the mean: the next one does.
+#' * `commitment_off`: a direct test of each commitment against the mean of
+#'   its later estimates. The estimates are averaged within each source (for
+#'   reviews, each paper), and the \eqn{k} source means, each counted once, get a
+#'   one-sample t test: \eqn{t = (\bar y - \delta)/\sqrt{s^2/k + u^2}} with
+#'   \eqn{k - 1} df and \eqn{u} = `commitment_sd`. In a [qtp()] fit this is
+#'   the stated `delta_se`. A blank one of a theory-derived commitment counts
+#'   as 0, so the value is tested as exact. (For a commitment copied from an
+#'   estimate of the data, which gets no p-value, it also includes tau.) For a
+#'   review it is the SD that [qtp_reviews()] scores with; with
+#'   `tau = "prequential"` it is the largest among the later samples. Only
+#'   scored samples published after the review's cutoff year enter. So
+#'   `holdout = "outside"` and `"none"` give the same test as the default, and
+#'   `"after_review"` tests with the samples after the review's own year. The
+#'   test needs 3 or more sources whose means are not all equal. The table `founder` has the number
+#'   of `sources`, their mean (`source_mean`) with its interval (`source_lo`
+#'   and `source_hi`, at `level`), `commitment_sd`, the p-value (`p_off`) and
+#'   the p-value after Holm's correction for the number of commitments
+#'   (`p_holm`). One value with the same SD and the same later estimates counts
+#'   once, also if it is listed under several anchors. The finding is a note
+#'   if a corrected p-value is below .05. The interval is that of the mean. It
+#'   includes neither `commitment_sd` nor the correction, so a commitment can
+#'   lie outside it and still not be rejected. See "Is a commitment off?"
+#'   below.
 #' * `trend`: random-effects weighted regression of the estimates on
 #'   publication decade, with residual scaling
 #'   \eqn{\hat\sigma^2 = \sum w e^2/(k - 2)} (Knapp & Hartung 2003); warning
@@ -309,6 +344,8 @@
 #'   does not show that a record is free of selection: it missed even strong
 #'   selection in about half of the programs. And with 6 relations it gave a
 #'   finding by chance in about one program of four (`studies/sim15-selection`).
+#'   The message gives this chance for your number of relations R, as
+#'   \eqn{1 - .95^R}, which takes the relations as independent.
 #' * `labels_case`, `labels_variants`, `labels_single`: relation labels
 #'   differing only in case, or in punctuation (periods included) and
 #'   spacing, labels that extend another label (subgroups or moderators) and
@@ -376,6 +413,51 @@
 #' `x$hq`, `top5_share` and `hq_unscaled_top5_share` are shares of the signed
 #' sum, which can lie outside 0 to 1; the checks use `top5_abs_share` and
 #' `hq_unscaled_top5_abs_share`.
+#'
+#' @section Is a commitment off?:
+#' For this question `commitment_off` is the test to use. The scores are made
+#' for another question and find less than a test of the mean error
+#' (`studies/sim14-simple-methods`, which tested a meta-analysis of the errors
+#' and not this t test). `pit_commitment` can find more when a relation has 5
+#' or 10 estimates, but it rejected right commitments too often there.
+#'
+#' * **Its level.** For independent sources and normal effects the two-sided t
+#'   test rejects a right commitment in at most .05 of cases, whatever the SEs
+#'   and tau are and however many estimates a source gives (Bakirov & Szekely
+#'   2005; Ibragimov & Muller 2010). In `studies/sim18-direct-test` it was at
+#'   most .054, which is .05 within simulation error. The Knapp-Hartung test of
+#'   a random-effects meta-analysis rejected a right commitment in up to .24 of
+#'   programs there (3 sources, one of them much more precise).
+#' * **A commitment with its own uncertainty.** With a stated SD the level was
+#'   at most .047 in that study (the proof covers equal variances only). With 3
+#'   to 5 sources and an SD as large as the SEs the test is very cautious: it
+#'   rejected right commitments in at most .01 of programs and can miss large
+#'   errors.
+#' * **Reviews.** The stated SE of a fixed-effect review leaves out the
+#'   differences between studies. With that SE a right review was rejected in up
+#'   to .51 of programs, with `commitment_sd` in at most .052
+#'   (`studies/direct-test-reviews`). If [qtp_reviews()] could only take the SE
+#'   as stated (`tau_star_source` says so), the test trusts it too.
+#' * **Strong skew breaks it.** With skewness 2 it rejected a right commitment
+#'   in up to .113 of programs (5 sources, SE .03, tau .25), in up to .097 with
+#'   10 sources, .080 with 20 and .063 with 40. With SE .10 it was up to .085.
+#'   Selective publication moves the mean itself, and no test of this kind can
+#'   see that.
+#' * **The price.** Precise sources count no more than others. With 10 sources
+#'   whose SEs are spread from .03 to .30, a meta-analysis with a robust
+#'   variance found more (.75 against .50). With one very precise source among
+#'   imprecise ones it found less (.39 against .47). Choose one test before you
+#'   look: the level of using both was not studied.
+#' * **Not rejected is not confirmed.** With 3 sources a miss of .10 was found
+#'   in at most .15 of programs. Read the interval.
+#' * **A note, not a warning.** A commitment that is off is a result. With many
+#'   sources a small miss is found too, so judge its size.
+#' * **No p-value** for a commitment that was copied from an estimate in the
+#'   data (`commitment = "earliest"`, or a commitment whose founding source is
+#'   in the sheet): such an estimate does not claim to be the mean. Its
+#'   interval is still given.
+#' * **Sources that share primary studies** are not independent. Then the
+#'   p-value can be too small.
 #'
 #' @section When a right commitment gets a finding:
 #' `pit_commitment`, `tails`, `coverage_narrow`, `coverage_wide` and
@@ -446,7 +528,7 @@
 #' rows are dependent. With `B = 0` the all-row test treats each forecast as
 #' exact, so for commitments with an uncertainty (`commitment_sd` > 0) it
 #' rejects far too often. The commitment's location is tested by
-#' `founder_deviation`.
+#' `commitment_off`.
 #'
 #' @section The dependence and calibration rules and their evidence:
 #' Seven checks were tested by a simulation whose decision rule was frozen
@@ -770,6 +852,9 @@
 #' Anderson, T. W., & Darling, D. A. (1954). A test of goodness of fit.
 #' *Journal of the American Statistical Association, 49*, 765-769.
 #'
+#' Bakirov, N. K., & Szekely, G. J. (2005). Student's t-test for Gaussian
+#' scale mixtures. *Zapiski Nauchnykh Seminarov POMI, 328*, 5-19.
+#'
 #' Bell, R. M., & McCaffrey, D. F. (2002). Bias reduction in standard
 #' errors for linear regression with multi-stage samples. *Survey
 #' Methodology, 28*, 169-181.
@@ -782,6 +867,10 @@
 #'
 #' Fisher, Z., & Tipton, E. (2015). *robumeta: An R-package for robust
 #' variance estimation in meta-analysis*. arXiv:1503.02220.
+#'
+#' Ibragimov, R., & Muller, U. K. (2010). t-statistic based correlation and
+#' heterogeneity robust inference. *Journal of Business & Economic
+#' Statistics, 28*, 453-468.
 #'
 #' Knapp, G., & Hartung, J. (2003). Improved tests for a random effects
 #' meta-regression with a single covariate. *Statistics in Medicine, 22*,
@@ -1177,12 +1266,13 @@ check_founder_keys_fit <- function(d, s, later) {
     rows <- Reduce(`&`, lapply(parts, function(p) s[[p]] %in% k[[p]]))
     e <- d[later(k), , drop = FALSE]
     list(relation = k$relation, anchor = k$anchor_id, anchor_type = k$anchor_type, delta = k$delta,
-         delta_se = s$delta_se[rows][1L], anchor_year = k$anchor_year %||% NA_real_, anchor_tau_share = s$anchor_tau_share[rows][1L],
-         rows = s$.row[rows], estimate = e$estimate, se = e$se, label = k$relation)
+         delta_se = s$delta_se[rows][1L], u = max(s$.commitment_sd[rows]), anchor_year = k$anchor_year %||% NA_real_,
+         anchor_tau_share = s$anchor_tau_share[rows][1L],
+         rows = s$.row[rows], estimate = e$estimate, se = e$se, source = e$source_id, label = k$relation)
   })
   # Another anchor_year (or a blank one) that leaves the later evidence the
   # same is one comparison
-  same <- lapply(out, `[`, c("relation", "anchor", "anchor_type", "delta", "delta_se", "estimate", "se"))
+  same <- lapply(out, `[`, c("relation", "anchor", "anchor_type", "delta", "delta_se", "estimate", "se", "source"))
   unname(lapply(split(out, match(same, unique(same))), function(o) {
     o[[1L]]$rows <- sort(unlist(lapply(o, `[[`, "rows")))
     o[[1L]]
@@ -1317,10 +1407,15 @@ check_founder_keys_review <- function(s) {
   lapply(groups, function(i) {
     e <- s[i, , drop = FALSE]
     e <- e[!is.na(e$estimate) & !is.na(e$se), , drop = FALSE]
-    list(relation = s$relation[i[1L]], anchor = s$review_id[i[1L]],
+    later <- e$status %in% c("after_cutoff", "after_review")
+    # u adds the heterogeneity that a fixed-effect SE leaves out
+    # (studies/direct-test-reviews). With a prequential tau it differs between
+    # rows: the largest of the later ones is the most cautious.
+    u <- if (any(later)) e$.commitment_sd[later] else s$.commitment_sd[i]
+    list(relation = s$relation[i[1L]], anchor = s$review_id[i[1L]], u = max(u), later = later,
          anchor_type = if ("anchor_type" %in% names(s)) s$anchor_type[i[1L]] else "published_review",
          delta = s$delta[i[1L]], delta_se = if ("delta_se" %in% names(s)) s$delta_se[i[1L]] else NA,
-         estimate = e$estimate, se = e$se, label = s$.group[i[1L]])
+         estimate = e$estimate, se = e$se, source = e$.cluster, label = s$.group[i[1L]])
   })
 }
 
@@ -2031,6 +2126,28 @@ check_tau_table <- function(ev, s, level, method) {
   out
 }
 
+# Does a supplied tau (one value per relation in `tau`) fit the evidence? Q of
+# each relation at its tau is chi-square with k - 1 df if the tau is right,
+# effects are normal and the estimates are independent, whatever the
+# commitments are. The interval holds the values of one tau for all relations
+# that the summed Q does not reject.
+check_supplied_tau <- function(ev, relations, tau, level) {
+  i <- split(seq_len(nrow(ev)), factor(ev$relation, levels = relations))
+  q <- function(t2) mapply(function(j, t) tau_q_gen(ev$estimate[j], ev$se[j]^2, t), i, t2)
+  df <- lengths(i) - 1
+  p <- function(q, df) 2 * pmin(stats::pchisq(q, df), stats::pchisq(q, df, lower.tail = FALSE), .5)
+  root <- function(target) {
+    if (sum(q(0)) <= target) return(0)
+    hi <- max(ev$se)^2
+    while (sum(q(hi)) > target) hi <- 2 * hi
+    sqrt(stats::uniroot(function(t) sum(q(t)) - target, c(0, hi), tol = 1e-10 * hi, maxiter = 1000L)$root)
+  }
+  own <- q(tau^2)
+  a <- (1 - level) / 2
+  list(Q = unname(own), p = unname(p(own, df)), Q_all = sum(own), df_all = sum(df),
+       p_all = p(sum(own), sum(df)), lo = root(stats::qchisq(1 - a, sum(df))), hi = root(stats::qchisq(a, sum(df))))
+}
+
 chk_program_scores <- function(r, sc) {
   sk <- sc & !is.na(r$skill_log) & !is.na(r$skill_crps)
   data.frame(n = sum(sc), mean_z = mean(r$z[sc]), mean_z2 = mean(r$z[sc]^2),
@@ -2153,7 +2270,24 @@ check_effect_type_table <- function(rows, col, reviews = NULL) {
   do.call(rbind, out)
 }
 
-check_founder_table <- function(keys, aux) {
+# The direct test of a commitment: a one-sample t test of the later estimates,
+# one mean per source (studies/sim18-direct-test). Every source counts the same,
+# so the level holds for any SEs, tau and number of estimates per source
+# (Bakirov & Szekely 2005). u is the SD of the commitment. p is NA if `claim`
+# is FALSE: a commitment copied from an estimate does not claim to be the mean.
+check_source_mean <- function(y, source, delta, u, claim, level) {
+  y <- as.vector(tapply(y, as.character(source), mean))
+  k <- length(y)
+  out <- c(sources = k, source_mean = if (k) mean(y) else NA_real_, source_lo = NA_real_, source_hi = NA_real_, p_off = NA_real_)
+  # Equal means have no spread to judge them by
+  if (k < 3L || stats::sd(y) <= 1e-10 * max(abs(y))) return(out)
+  V <- stats::var(y) / k
+  out[3:4] <- mean(y) + c(-1, 1) * stats::qt((1 + level) / 2, k - 1) * sqrt(V)
+  if (claim) out[["p_off"]] <- 2 * stats::pt(-abs(mean(y) - delta) / sqrt(u^2 + V), k - 1)
+  out
+}
+
+check_founder_table <- function(keys, aux, level) {
   # A blank delta_se of a commitment that is neither theory-derived nor
   # copied from the data (anchor_tau_share 0) is not read as 0, as in qtp().
   # Review fits carry no anchor_tau_share and keep the former reading.
@@ -2170,14 +2304,35 @@ check_founder_table <- function(keys, aux) {
     rm <- re_mean(y, v, t)
     dse <- if (is.na(k$delta_se)) 0 else k$delta_se
     dev <- k$delta - rm[["mu"]]
+    claim <- !isTRUE(k$anchor_tau_share > 0) && (!is.na(k$delta_se) || identical(k$anchor_type, "theory_derived"))
+    u <- k$u %||% dse
+    # A review fit can score samples that are not later than the review
+    # (holdout = "outside" or "none"): they say nothing new about it
+    use <- (k$later %||% rep(TRUE, length(ok)))[ok]
+    own <- check_source_mean(y[use], k$source[ok][use], k$delta, u, claim, level)
     data.frame(relation = k$label, anchor = k$anchor, anchor_type = k$anchor_type, delta = k$delta,
                delta_se = as.numeric(k$delta_se %||% NA), anchor_year = as.numeric(k$anchor_year %||% NA),
                k_later = length(y), later_mean = rm[["mu"]], tau_later = t, dev = dev,
                dev_tau = if (t > 0) dev / t else NA_real_,
-               dev_z = dev / sqrt(t^2 + rm[["var"]] + dse^2), stringsAsFactors = FALSE)
+               dev_z = dev / sqrt(t^2 + rm[["var"]] + dse^2), sources = as.integer(own[["sources"]]),
+               source_mean = own[["source_mean"]], source_lo = own[["source_lo"]], source_hi = own[["source_hi"]],
+               commitment_sd = u, p_off = own[["p_off"]], stringsAsFactors = FALSE)
   })
+  kept <- !vapply(out, is.null, logical(1))
   out <- do.call(rbind, out)
-  if (!is.null(out)) rownames(out) <- NULL
+  if (is.null(out)) return(NULL)
+  rownames(out) <- NULL
+  # One value tested against the same estimates is one test, however many
+  # names it has. Holm's correction counts the tests; its first step is the
+  # joint test of the study.
+  what <- lapply(keys[kept], function(k) {
+    use <- !is.na(k$estimate) & !is.na(k$se) & (k$later %||% TRUE)
+    list(k$relation, k$delta, k$estimate[use], k$source[use])
+  })
+  out$.test <- match(Map(c, what, out$commitment_sd), unique(Map(c, what, out$commitment_sd)))
+  out$.test[is.na(out$p_off)] <- NA
+  first <- !is.na(out$.test) & !duplicated(out$.test)
+  out$p_holm <- stats::p.adjust(out$p_off[first], "holm")[match(out$.test, out$.test[first])]
   out
 }
 
@@ -2550,6 +2705,34 @@ check_run <- function(cf, opt) {
   if (run("heterogeneity")) {
     A <- "heterogeneity"
     tt <- tau_tab
+    if (cf$mode == "supplied" && any(tt$scored > 0)) {
+      own <- tt$scored > 0
+      given <- s$tau[match(tt$relation[own], s$relation)]
+      one <- length(unique(given)) == 1L
+      says <- if (one) "it says" else "they say"
+      st <- check_supplied_tau(cf$evidence[cf$evidence$relation %in% tt$relation[own], , drop = FALSE],
+                               tt$relation[own], given, opt$level)
+      tt$Q_supplied <- tt$p_supplied <- NA_real_
+      tt$Q_supplied[own] <- st$Q
+      tt$p_supplied[own] <- st$p
+      off <- st$p_all < 1 - opt$level
+      flag(A, "tau_supplied", "program", NA, "p", st$p_all, sprintf("p >= %s", format(1 - opt$level)),
+           if (off) "note" else "ok",
+           sprintf("The supplied %s the estimates: %s (Q = %s, df = %d, p = %s). %s.",
+                   if (one) sprintf("tau (%s) %s", decimals(given[1L], 3), if (off) "does not fit" else "fits") else
+                     sprintf("values of tau (%s to %s) %s", decimals(min(given), 3), decimals(max(given), 3),
+                             if (off) "do not fit" else "fit"),
+                   if (!off) sprintf("they spread about as much as %s", says) else
+                     sprintf("they spread %s than %s", if (st$Q_all > st$df_all) "more" else "less", says),
+                   decimals(st$Q_all, 1), as.integer(st$df_all), chk_pf(st$p_all),
+                   if (!one) "x$tau has the test of each relation (p_supplied)" else
+                     if (st$hi > 0) sprintf("One tau for all relations fits if it lies in [%s, %s] (%s%% interval)",
+                                            decimals(st$lo, 3), decimals(st$hi, 3), format(100 * opt$level)) else
+                       "No tau fits: even with a tau of 0 they would spread less than their SEs say"))
+    } else {
+      skip(A, "tau_supplied", if (cf$mode == "supplied") "No scored relation has two or more estimates, so the supplied tau cannot be tested." else
+        "The fit estimated tau from the data, so there is no supplied tau to test.")
+    }
     out$tau <- tt
     tm <- paste0("tau_", method)
     if (is.null(tt)) {
@@ -3022,19 +3205,21 @@ check_run <- function(cf, opt) {
         flag(A, "effect_type", "program", NA, "relations", 0, "0", "ok",
              "Each relation uses one effect type, matching its commitment.")
     }
-    fd <- check_founder_table(cf$founder_keys(), aux)
-    out$founder <- fd
+    fd <- check_founder_table(cf$founder_keys(), aux, opt$level)
+    out$founder <- fd[names(fd) != ".test"]
+    theory <- fd$anchor_type %in% "theory_derived"
+    # Commitments of one relation, source and value are told apart by what differs
+    twin <- paste(fd$relation, fd$anchor, fd$delta, sep = "\r")
+    apart <- function(i, column) {
+      v <- fd[[column]]
+      if (length(unique(v[twin == twin[i]])) < 2L) "" else
+        sprintf("%s %s, ", column, if (is.na(v[i])) "blank" else if (column == "delta_se") decimals(v[i], 3) else format(v[i]))
+    }
+    name <- function(i) paste0(apart(i, "delta_se"), apart(i, "anchor_year"), "from ",
+                               if (!is.na(fd$anchor[i])) fd$anchor[i] else if (theory[i]) "theory" else "an unnamed source")
     if (is.null(fd)) {
       skip(A, "founder_deviation", "No commitment has 3 or more later estimates to compare it with.")
     } else {
-      theory <- fd$anchor_type %in% "theory_derived"
-      # Commitments of one relation, source and value are told apart by what differs
-      twin <- paste(fd$relation, fd$anchor, fd$delta, sep = "\r")
-      apart <- function(i, column) {
-        v <- fd[[column]]
-        if (length(unique(v[twin == twin[i]])) < 2L) "" else
-          sprintf("%s %s, ", column, if (is.na(v[i])) "blank" else if (column == "delta_se") decimals(v[i], 3) else format(v[i]))
-      }
       later <- if (cf$class == "qtp_fit") "later estimates" else "scored samples"
       for (i in seq_len(nrow(fd))) {
         a <- abs(fd$dev_z[i])
@@ -3042,10 +3227,8 @@ check_run <- function(cf, opt) {
         flag(A, "founder_deviation", scope, fd$relation[i], "dev_z", fd$dev_z[i],
              sprintf("|dev_z| <= %s", th$dev_warning),
              if (theory[i]) "note" else "warning",
-             sprintf("%s: the commitment (%s, %sfrom %s) lies %.1f predictive SDs %s the random-effects mean of the %d %s (%s; %s).%s",
-                     fd$relation[i], decimals(fd$delta[i], 3),
-                     paste0(apart(i, "delta_se"), apart(i, "anchor_year")),
-                     if (!is.na(fd$anchor[i])) fd$anchor[i] else if (theory[i]) "theory" else "an unnamed source",
+             sprintf("%s: the commitment (%s, %s) lies %.1f predictive SDs %s the random-effects mean of the %d %s (%s; %s).%s",
+                     fd$relation[i], decimals(fd$delta[i], 3), name(i),
                      a, if (fd$dev[i] > 0) "above" else "below",
                      fd$k_later[i], later, decimals(fd$later_mean[i], 3),
                      if (is.na(fd$dev_tau[i])) "their tau is 0" else sprintf("%.1f tau units", fd$dev_tau[i]),
@@ -3057,6 +3240,26 @@ check_run <- function(cf, opt) {
         flag(A, "founder_deviation", "program", NA, "max_abs_dev_z", max(abs(fd$dev_z)),
              sprintf("|dev_z| <= %s", th$dev_warning), "ok",
              sprintf("Every commitment lies within %s predictive SDs of its later evidence.", th$dev_warning))
+    }
+    off <- which(!is.na(fd$p_off) & !duplicated(fd$.test))
+    if (!length(off)) {
+      skip(A, "commitment_off", sprintf("No commitment could be tested against the mean of its later estimates. The test needs later estimates from 3 or more %s whose means differ, and a commitment that is not itself an estimate from the data.",
+                                        w$clusters))
+    } else {
+      named <- vapply(off, name, "")
+      bad <- off[fd$p_holm[off] < .05]
+      bad <- bad[order(fd$p_holm[bad], fd$p_off[bad])]
+      how <- sprintf("t test of one mean per %s%s", w$cluster,
+                     if (length(off) > 1L) sprintf(", p corrected for %d commitments", length(off)) else "")
+      lowest <- min(fd$p_holm[off])
+      flag(A, "commitment_off", "program", NA, "p", lowest, "p >= 0.05", if (length(bad)) "note" else "ok",
+           if (!length(bad)) sprintf("The mean of the later estimates rejects none of %d commitment(s) (%s, smallest p = %s).",
+                                     length(off), how, chk_pf(lowest)) else
+             sprintf("The mean of the later estimates rejects %d of %d commitment(s) (%s): %s. This is a result, not a violated assumption. Judge the size of the miss too.",
+                     length(bad), length(off), how,
+                     chk_list(sprintf("%s: commitment %s (%s), mean %s [%s, %s] from %d %s, p = %s", fd$relation[bad], decimals(fd$delta[bad], 3),
+                                      named[match(bad, off)], decimals(fd$source_mean[bad], 3), decimals(fd$source_lo[bad], 3),
+                                      decimals(fd$source_hi[bad], 3), fd$sources[bad], w$clusters, chk_pf(fd$p_holm[bad])), 3L)))
     }
     # Each of the two checks has its own minimum, so the table must not leave
     # out relations that one of them admits
@@ -3098,8 +3301,8 @@ check_run <- function(cf, opt) {
                              th$min_k_pet))
     } else {
       flag(A, "pet", "program", NA, "min_p", min(pe$pet_p), "descriptive", if (any(pe$pet_p < .05)) "note" else "ok",
-           sprintf("PET slopes (random-effects weights, %d relation(s) with k >= %d): %d with p < .05 (smallest p %s). Descriptive only: %s.",
-                   nrow(pe), th$min_k_pet, sum(pe$pet_p < .05), chk_pf(min(pe$pet_p)),
+           sprintf("PET slopes (random-effects weights, %d relation(s) with k >= %d): %d with p < .05 (smallest p %s). Chance alone gives one or more in about %.0f%% of programs with %d such relation(s). Descriptive only: %s.",
+                   nrow(pe), th$min_k_pet, sum(pe$pet_p < .05), chk_pf(min(pe$pet_p)), 100 * (1 - .95^nrow(pe)), nrow(pe),
                    if (cf$class == "qtp_fit") "the units are meta-analyses whose SEs vary with their size, not small studies" else
                      "a small-study check"))
     }

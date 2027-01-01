@@ -1522,3 +1522,217 @@ test_that("icc_z words an F statistic without a useful size and too few observat
                    year = c(2001, 2002, 2001, 2002))
   expect_match(icc(d), "could not be computed: too few observations", fixed = TRUE)
 })
+
+test_that("a supplied tau is tested against the spread of the estimates", {
+  # Equal SEs: Q = sum of squares / (se^2 + tau^2), so the limits are exact
+  y <- c(.10, .20, .30, .40, .50, .15, .25, .36, .30)
+  d <- branch_data(y, se = .05, source_id = LETTERS[1:9], relation = rep(c("x", "y"), c(5, 4)),
+                   year = c(2001:2005, 2001:2004))
+  ss <- c(x = .1, y = sum((y[6:9] - mean(y[6:9]))^2))
+  tested <- function(tau, ...) qtp_check(branch_fit(d, tau = tau), checks = "heterogeneity", B = 0, ...)
+  chk <- tested(.1)
+  f <- branch_flags(chk, "tau_supplied")
+  q <- sum(ss) / .0125
+  expect_equal(f$value, 2 * stats::pchisq(q, 7, lower.tail = FALSE), tolerance = 1e-12)
+  expect_identical(f$word, "ok")
+  expect_equal(chk$tau$Q_supplied, unname(ss) / .0125, tolerance = 1e-12)
+  expect_equal(chk$tau$p_supplied, 2 * c(stats::pchisq(8, 4, lower.tail = FALSE), stats::pchisq(ss[["y"]] / .0125, 3)),
+               tolerance = 1e-12)
+  limits <- sprintf("%.3f", sqrt(pmax(0, sum(ss) / stats::qchisq(c(.975, .025), 7) - .0025)))
+  expect_match(f$message, sprintf("The supplied tau (0.100) fits the estimates: they spread about as much as it says (Q = %.1f, df = 7, p = %.3f). One tau for all relations fits if it lies in [%s, %s] (95%% interval).",
+                                  q, f$value, limits[1L], limits[2L]), fixed = TRUE)
+  # The interval and the p-value agree at another level too
+  wide <- branch_flags(tested(.1, level = .5), "tau_supplied")
+  expect_identical(wide$threshold, "p >= 0.5")
+  # Both directions are at most a note, without an untested cut-off
+  large <- branch_flags(tested(.5), "tau_supplied")
+  expect_identical(large$word, "note")
+  expect_match(large$message, "does not fit the estimates: they spread less than it says", fixed = TRUE)
+  small <- branch_flags(tested(0), "tau_supplied")
+  expect_identical(small$word, "note")
+  expect_match(small$message, "does not fit the estimates: they spread more than it says", fixed = TRUE)
+})
+
+test_that("a supplied tau for each relation is tested with its own value", {
+  y <- c(.10, .20, .30, .40, .50, .29, .30, .31, .30)
+  d <- branch_data(y, se = .05, source_id = LETTERS[1:9], relation = rep(c("x", "y"), c(5, 4)),
+                   year = c(2001:2005, 2001:2004))
+  tested <- function(tau) qtp_check(branch_fit(d, tau = tau), checks = "heterogeneity", B = 0)
+  chk <- tested(c(y = 0, x = .15))
+  q <- c(.1 / .025, .0002 / .0025)
+  expect_equal(chk$tau$Q_supplied, q, tolerance = 1e-12)
+  f <- branch_flags(chk, "tau_supplied")
+  expect_equal(f$value, 2 * stats::pchisq(sum(q), 7), tolerance = 1e-12)
+  expect_match(f$message, "The supplied values of tau (0.000 to 0.150) fit the estimates: they spread about as much as they say", fixed = TRUE)
+  expect_match(f$message, "x$tau has the test of each relation (p_supplied).", fixed = TRUE)
+  f <- branch_flags(tested(c(x = .6, y = .4)), "tau_supplied")
+  expect_identical(f$word, "note")
+  expect_match(f$message, "(0.400 to 0.600) do not fit the estimates: they spread less than they say", fixed = TRUE)
+})
+
+test_that("a supplied tau: no value fits, nothing to test, and an estimated tau", {
+  d <- branch_data(c(.30, .30, .30, .30, .30, .30, .30, .301), se = .1)
+  f <- branch_flags(qtp_check(branch_fit(d, tau = 0), checks = "heterogeneity", B = 0), "tau_supplied")
+  expect_identical(f$word, "note")
+  expect_match(f$message, "No tau fits: even with a tau of 0 they would spread less than their SEs say.", fixed = TRUE)
+  one <- branch_data(c(.30, .35), relation = c("x", "y"))
+  f <- branch_flags(qtp_check(branch_fit(one, tau = .1), checks = "heterogeneity", B = 0), "tau_supplied")
+  expect_identical(f$word, "skipped")
+  expect_match(f$message, "cannot be tested", fixed = TRUE)
+  chk <- qtp_check(branch_fit(d), checks = "heterogeneity", B = 0)
+  expect_match(branch_flags(chk, "tau_supplied")$message, "no supplied tau to test", fixed = TRUE)
+  expect_false("Q_supplied" %in% names(chk$tau))
+})
+
+test_that("pet says how often chance gives a finding", {
+  set.seed(5)
+  d <- branch_data(stats::rnorm(20, .3, .1), se = rep(seq(.05, .15, length.out = 10), 2),
+                   source_id = paste0("S", 1:20), relation = rep(c("x", "y"), each = 10), year = rep(2001:2010, 2))
+  say <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "comparability", B = 0), "pet")$message
+  expect_match(say(d), "Chance alone gives one or more in about 10% of programs with 2 such relation(s).", fixed = TRUE)
+  expect_match(say(d[1:10, ]), "Chance alone gives one or more in about 5% of programs with 1 such relation(s).", fixed = TRUE)
+})
+
+test_that("commitment_off is the t test of one mean per source", {
+  # Source A gives three estimates; the others one each
+  y <- c(.20, .26, .14, .10, .24, .31, .18, .05)
+  d <- branch_data(y, source_id = c("A", "A", "A", "B", "C", "D", "E", "F"), year = c(2001, 2001, 2001, 2002:2006),
+                   se = c(.05, .1, .2, .05, .02, .1, .1, .05))
+  chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  m <- c(mean(y[1:3]), y[4:8])
+  t <- stats::t.test(m, mu = .3)
+  fd <- chk$founder
+  expect_identical(fd$sources, 6L)
+  expect_equal(fd$source_mean, mean(m), tolerance = 1e-12)
+  expect_equal(c(fd$source_lo, fd$source_hi), as.vector(t$conf.int), tolerance = 1e-12)
+  expect_equal(fd$p_off, t$p.value, tolerance = 1e-12)
+  f <- branch_flags(chk, "commitment_off")
+  expect_identical(f$word, "note")
+  expect_equal(f$value, t$p.value, tolerance = 1e-12)
+  expect_match(f$message, sprintf("rejects 1 of 1 commitment(s) (t test of one mean per source): x: commitment 0.300 (from external), mean %.3f [%.3f, %.3f] from 6 sources, p = %.3f.",
+                                  mean(m), t$conf.int[1L], t$conf.int[2L], t$p.value), fixed = TRUE)
+  # level sets the interval, not the cut-off
+  wide <- qtp_check(branch_fit(d), checks = "comparability", B = 0, level = .99)
+  expect_equal(c(wide$founder$source_lo, wide$founder$source_hi),
+               as.vector(stats::t.test(m, conf.level = .99)$conf.int), tolerance = 1e-12)
+  expect_identical(branch_flags(wide, "commitment_off")$word, "note")
+  # A stated SD enters the SE of the difference, with the same df
+  s <- branch_fit(transform(d, delta_se = .08))
+  p <- 2 * stats::pt(-abs(mean(m) - .3) / sqrt(.08^2 + stats::var(m) / 6), 5)
+  chk <- qtp_check(s, checks = "comparability", B = 0)
+  expect_equal(chk$founder$p_off, p, tolerance = 1e-12)
+  expect_identical(branch_flags(chk, "commitment_off")$word, "ok")
+  expect_match(branch_flags(chk, "commitment_off")$message, "rejects none of 1 commitment(s)", fixed = TRUE)
+})
+
+test_that("commitment_off corrects for the number of commitments and names those that fail", {
+  one <- c(.30, .36, .24, .33, .27, .31)
+  shift <- c(a = 0, b = -.2, c = -.052, d = -.15, e = -.18)
+  d <- do.call(rbind, lapply(names(shift), function(r)
+    branch_data(one + shift[[r]], relation = r, source_id = paste0(r, 1:6))))
+  chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  p <- vapply(shift, function(x) stats::t.test(one + x, mu = .3)$p.value, 0)
+  h <- stats::p.adjust(p, "holm")
+  expect_lt(p[["c"]], .05)
+  expect_gt(h[["c"]], .05)
+  f <- branch_flags(chk, "commitment_off")
+  expect_equal(f$value, min(h), tolerance = 1e-12)
+  expect_match(f$message, "rejects 3 of 5 commitment\\(s\\) \\(t test of one mean per source, p corrected for 5 commitments\\): b: .*, e: .*, d: ")
+  expect_false(grepl("c: commitment", f$message, fixed = TRUE))
+})
+
+test_that("commitment_off leaves the p-value blank where it has nothing to test", {
+  off <- function(d, ...) {
+    chk <- qtp_check(branch_fit(d, ...), checks = "comparability", B = 0)
+    list(table = chk$founder[c("sources", "source_lo", "p_off")], flag = branch_flags(chk, "commitment_off"))
+  }
+  # Four estimates from two sources: no interval either
+  two <- off(branch_data(c(.1, .2, .1, .2), source_id = c("A", "A", "B", "B"), year = rep(2001:2002, each = 2)))
+  expect_identical(two$table$sources, 2L)
+  expect_true(is.na(two$table$source_lo) && is.na(two$table$p_off))
+  expect_identical(two$flag$word, "skipped")
+  # Source means without any spread
+  same <- off(branch_data(c(.2, .2, .2, .2)))
+  expect_true(is.na(same$table$source_lo) && is.na(same$table$p_off))
+  # A commitment copied from the first estimate: an interval, but no p-value
+  d <- branch_data(c(.30, .10, .15, .20, .12))
+  first <- qtp_check(suppressWarnings(qtp(d[setdiff(names(d), c("delta", "delta_se", "anchor_type", "anchor_id", "anchor_year"))],
+                                          commitment = "earliest")), checks = "comparability", B = 0)
+  expect_identical(first$founder$sources, 4L)
+  expect_false(is.na(first$founder$source_lo))
+  expect_true(is.na(first$founder$p_off))
+  expect_match(branch_flags(first, "commitment_off")$message, "not itself an estimate from the data", fixed = TRUE)
+})
+
+test_that("commitment_off averages the samples of a paper in a review fit", {
+  s <- branch_samples(c(.30, .32, .28, .10, .14, .22, .18, .05), paper_id = c("a", "b", "c", "d", "d", "e", "f", "g"),
+                      year = c(2001, 2002, 2003, 2005, 2005, 2006, 2007, 2008))
+  fit <- branch_review_fit(s, branch_reviews("R1"), membership = FALSE)
+  chk <- qtp_check(fit, checks = "comparability", B = 0)
+  m <- c(.12, .22, .18, .05)
+  expect_identical(chk$founder$sources, 4L)
+  expect_equal(chk$founder$source_mean, mean(m), tolerance = 1e-12)
+  # The SD of the review is the one it was scored with, not its stated SE
+  u <- unique(fit$rows$commitment_sd[fit$rows$included])
+  expect_gt(u, .03)
+  expect_equal(chk$founder$commitment_sd, u, tolerance = 1e-12)
+  expect_equal(chk$founder$p_off, 2 * stats::pt(-abs(mean(m) - .3) / sqrt(u^2 + stats::var(m) / 4), 3), tolerance = 1e-12)
+  expect_match(branch_flags(chk, "commitment_off")$message, "one mean per paper", fixed = TRUE)
+})
+
+test_that("commitment_off tests a review with later samples only, whatever the holdout", {
+  s <- branch_samples(c(.30, .32, .28, .10, .14, .22, .18, .05))
+  tested <- function(holdout, rv = branch_reviews("R1"), d = s)
+    qtp_check(branch_review_fit(d, rv, membership = FALSE, holdout = holdout), checks = "comparability", B = 0)
+  new <- c("sources", "source_mean", "source_lo", "source_hi", "p_off", "p_holm")
+  later <- tested("after_cutoff")
+  expect_identical(later$founder$sources, 5L)
+  all <- tested("none")
+  expect_identical(all$founder$k_later, 8L)
+  expect_equal(all$founder[new], later$founder[new], tolerance = 1e-12)
+  expect_equal(tested("outside")$founder[new], later$founder[new], tolerance = 1e-12)
+  # With a prequential tau the SD differs between samples: that of the later ones counts
+  spread <- branch_samples(c(.05, .60, .28, .30, .31, .22, .25, .27), year = c(1998, 1999, 2000, 2005, 2006, 2007, 2008, 2009))
+  running <- lapply(c("after_cutoff", "outside", "none"), function(holdout) {
+    fit <- branch_review_fit(spread, branch_reviews("R1"), membership = FALSE, holdout = holdout, tau = "prequential")
+    list(fit = fit, founder = qtp_check(fit, checks = "comparability", B = 0)$founder)
+  })
+  sds <- running[[3]]$fit$rows$commitment_sd
+  expect_gt(max(sds), max(sds[running[[3]]$fit$rows$status %in% c("after_cutoff", "after_review")]))
+  for (i in 2:3) expect_equal(running[[i]]$founder[c(new, "commitment_sd")], running[[1]]$founder[c(new, "commitment_sd")], tolerance = 1e-12)
+  # No sample is later than this review
+  old <- tested("none", transform(branch_reviews("R1"), year = 2009, cutoff_year = 2009))
+  expect_identical(old$founder$sources, 0L)
+  expect_true(all(is.na(old$founder[setdiff(new, "sources")])))
+  expect_identical(branch_flags(old, "commitment_off")$word, "skipped")
+})
+
+test_that("commitment_off counts one value tested against the same estimates once", {
+  d <- branch_data(c(.20, .14, .10, .24, .31, .18, .05, .16))
+  one <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  twice <- rbind(d, transform(d, anchor_id = "external2"), transform(d, delta_se = NA))
+  many <- qtp_check(branch_fit(twice), checks = "comparability", B = 0)
+  expect_identical(nrow(many$founder), 3L)
+  expect_equal(many$founder$p_holm, rep(one$founder$p_off, 3L), tolerance = 1e-12)
+  expect_false(".test" %in% names(many$founder))
+  f <- branch_flags(many, "commitment_off")
+  expect_equal(f$value, one$founder$p_off, tolerance = 1e-12)
+  expect_match(f$message, "of 1 commitment(s) (t test of one mean per source)", fixed = TRUE)
+  # Two reviews with one value and the same later samples are one test, also
+  # when holdout = "outside" scores other earlier samples for each
+  s <- branch_samples(c(.30, .32, .28, .10, .14, .22, .18, .05))
+  rv <- rbind(branch_reviews("R1"), branch_reviews("R2"))
+  members <- data.frame(review_id = c("R1", "R1", "R1", "R2"), relation = "x", sample_id = c("s01", "s02", "s03", "s03"))
+  for (holdout in c("after_cutoff", "outside", "none")) {
+    both <- qtp_check(branch_review_fit(s, transform(rv, model = "other"), membership = members, holdout = holdout),
+                      checks = "comparability", B = 0)$founder
+    expect_equal(both$p_holm, both$p_off, tolerance = 1e-12)
+  }
+  # Another stated SD or another year is another commitment, and is named
+  versions <- rbind(d, transform(d[5:8, ], anchor_year = 2004, delta_se = .02))
+  chk <- qtp_check(branch_fit(versions), checks = "comparability", B = 0)
+  expect_identical(chk$founder$sources, c(8L, 5L))
+  expect_equal(chk$founder$p_holm, stats::p.adjust(chk$founder$p_off, "holm"), tolerance = 1e-12)
+  expect_match(branch_flags(chk, "commitment_off")$message, "x: commitment 0.300 (delta_se 0.000, anchor_year 2000, from external), mean",
+               fixed = TRUE)
+})

@@ -90,6 +90,8 @@ The maintainer accepted these changes on 2026-12-25. The reasons differ. `trend`
 
 The other checks gave at most a note before and still do.
 
+**Two checks added on 2027-01-01 give at most a note by design.** `commitment_off` holds its level for independent sources and normal effects, by proof and in `studies/sim18-direct-test`. A commitment that is off is a result and not a violated assumption, so it does not warn. `tau_supplied` is an exact chi-square test for normal effects, right SEs and independent estimates. What happens without these three was not studied.
+
 ## What this costs
 
 A real data error can now appear as a note. The clearest case is `duplicate_values`, which found the shifted block of McEachan et al. (2011) in the original TPB sheet. That block is still reported, first among the notes and with the same advice, but no longer as FAIL.

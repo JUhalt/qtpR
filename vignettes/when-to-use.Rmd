@@ -24,7 +24,7 @@ The method is not specific to psychology. Effect sizes, rates, risks, elasticiti
 
 **How many later studies?** That depends on the question. For one relation, studies with an SE of .10 (about 100 participants), a tau of .10 and a number that is off by .10, a power of .80 needs
 
-- 18 later studies to show that the number is off (a t test of the errors);
+- 18 later studies to show that the number is off (a t test of the errors, the check `commitment_off` of `qtp_check()`);
 - 31 to show that a new number that halves the error is better;
 - 71 to 75 to show that it forecasts worse than a running meta-analysis.
 
