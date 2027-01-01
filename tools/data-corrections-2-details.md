@@ -894,7 +894,7 @@ The paper's model also has within-occasion paths at T2. But T1 is the occasion w
 - The domain label for rows 110-114 ('Health behaviors' to a mixed, mostly-health label): confirmed, but it is not a tpb.csv column.
 - The source label, 'Hagger et al. (2024)' to 'Hagger & Hamilton (2024)': `source` is outside this group's columns. No row anchors on it, so changing it would not change any score.
 - The within-T2 cells.
-- Covariate-unadjusted correlations: these are in supplementary Table E1, which is not in the PDF.
+- Covariate-unadjusted correlations: these are in supplementary Table E1, which is not in the PDF. *2027-01-01: the supplement was read, and rows 100 to 104 now hold its unadjusted values (`data-raw/tpb-corrections-11.csv`).*
 - Publication-bias-corrected estimates (supplementary Table J1): not in the PDF. The paper reports that they did not differ substantially from the uncorrected ones (p. 232, PDF p. 36).
 - Relations the paper reports that tpb.csv does not carry: Att-SN, Att-PBC, SN-PBC, Att-Beh .399 and SN-Beh .378 across occasions, past behavior, and the stability correlations.
 

@@ -306,6 +306,69 @@ Bamberg2007,ThogersenOlander2006,Thøgersen; Ölander,2006,,,,not stated
 Bamberg2007,TongletEtAl2004,Tonglet; Phillips; Read,2004,,,,not stated
 Bamberg2007,VerplankenEtAl1994,Verplanken; Aarts; Van Knippenberg; et al.,1994,,,,not stated
 Bamberg2007,WernerMakela1998,Werner; Makela,1998,,,,not stated
+Bednall2013,Ahlering1978,Ahlering,1978,,,117,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh
+Bednall2013,AllenButler1993,Allen; Butler,1993,,,430,Knowledge_to_Int
+Bednall2013,AmponsahAfuwapeEtAl2002,Amponsah-Afuwape; Myers; Newman,2002,,,146,SN_to_Int; Att_to_Int; PBC_to_Int
+Bednall2013,Armitage2003,Armitage,2003,,,136,Att_to_Int
+Bednall2013,ArmitageConner2001b,Armitage; Conner,2001,,Sample 1,136,SN_to_Int; Att_to_Int; PBC_to_Int; SE_to_Int; SI_to_Int
+Bednall2013,ArmitageConner2001b,Armitage; Conner,2001,,Sample 2,172,SN_to_Int; Att_to_Int; PBC_to_Int; SE_to_Int; SI_to_Int; MoralNorm_to_Int
+Bednall2013,BoveBednall2009,Bove; Bednall,2009,,Sample 1,999,Int_to_Beh; SN_to_Int; SN_to_Beh; SI_to_Int; RoleIdentity_to_Beh; DescNorm_to_Int; DescNorm_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; Altruism_to_Int; Altruism_to_Beh
+Bednall2013,BoveBednall2009,Bove; Bednall,2009,,Sample 2,470,Int_to_Beh; SN_to_Int; SN_to_Beh; SI_to_Int; RoleIdentity_to_Beh; DescNorm_to_Int; DescNorm_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; Altruism_to_Int; Altruism_to_Beh
+Bednall2013,Bowen1976,Bowen,1976,,,120,Altruism_to_Int; Altruism_to_Beh
+Bednall2013,CusterEtAl2007,Custer; Chinn; Hirschler; et al.,2007,,,5281,none of the four
+Bednall2013,CusterEtAl2007,Custer; Chinn; Hirschler; et al.,2007,,,8487,none of the four
+Bednall2013,CusterEtAl2012,Custer; Rios; Schlumpf; et al.,2012,,Sample 1,89675,none of the four
+Bednall2013,CusterEtAl2012,Custer; Rios; Schlumpf; et al.,2012,,Sample 2,59568,none of the four
+Bednall2013,CusterEtAl2012,Custer; Rios; Schlumpf; et al.,2012,,Sample 3,175722,none of the four
+Bednall2013,CusterEtAl2012,Custer; Rios; Schlumpf; et al.,2012,,Sample 4,46289,none of the four
+Bednall2013,CusterEtAl2012,Custer; Rios; Schlumpf; et al.,2012,,Sample 5,75124,none of the four
+Bednall2013,CusterEtAl2012,Custer; Rios; Schlumpf; et al.,2012,,Sample 6,219123,none of the four
+Bednall2013,DelageDubac2007,Delage; Dubac,2007,,,383070,none of the four
+Bednall2013,Evans1982,Evans,1982,,,247,SE_to_Int; SE_to_Beh
+Bednall2013,FarleyStasson2003,Farley; Stasson,2003,,,264,Att_to_Int; PastBeh_to_Int
+Bednall2013,FergusonBibby2002,Ferguson; Bibby,2002,,,559,Int_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,FergusonChandler2005,Ferguson; Chandler,2005,,,396,PastBeh_to_Int
+Bednall2013,FergusonEtAl2008,Ferguson; Farrell; Lawrence,2008,,Sample 1,930,PastBeh_to_Beh
+Bednall2013,FergusonEtAl2008,Ferguson; Farrell; Lawrence,2008,,Sample 2,295,Altruism_to_Int; PastBeh_to_Int
+Bednall2013,FerrariLeippe1992,Ferrari; Leippe,1992,,,112,MoralNorm_to_Int
+Bednall2013,FranceEtAl2008,France; Ditto; France; et al.,2008,,Sample 1,583,Int_to_Beh
+Bednall2013,FranceEtAl2008,France; Ditto; France; et al.,2008,,Sample 2,464,none of the four
+Bednall2013,FranceEtAl2010,France; France; Kowalsky; et al.,2010,,,331,Att_to_Int; SE_to_Int
+Bednall2013,FranceEtAl2005,France; Rader; Carlson,2005,,,89544,none of the four
+Bednall2013,FranceEtAl2007,France; France; Himawan,2007,,,227,SN_to_Int; Att_to_Int; SE_to_Int; MoralNorm_to_Int
+Bednall2013,FranceEtAl2008a,France; France; Himawan,2008,a,,464,SN_to_Int; Att_to_Int; SE_to_Int; MoralNorm_to_Int
+Bednall2013,FranceEtAl2008b,France; France; Himawan,2008,b,,282,SN_to_Int; Att_to_Int; SE_to_Int; MoralNorm_to_Int
+Bednall2013,GilesCairns1995,Giles; Cairns,1995,,,141,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; PBC_to_Int; PBC_to_Beh
+Bednall2013,GilesEtAl2004,Giles; McClenahan; Cairns; et al.,2004,,,100,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; PBC_to_Int; PBC_to_Beh; SE_to_Int; SE_to_Beh; SI_to_Int; RoleIdentity_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,GodinEtAl2007,Godin; Conner; Sheeran; et al.,2007,,,2231,Int_to_Beh; Att_to_Int; Att_to_Beh; SN_to_Int; SN_to_Beh; DescNorm_to_Int; DescNorm_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; AnticRegret_to_Int; AnticRegret_to_Beh; PBC_to_Int; PBC_to_Beh
+Bednall2013,GorlinPetersen2004,Gorlin; Petersen,2004,,,2250,none of the four
+Bednall2013,Hall1995,Hall,1995,,,347,none of the four
+Bednall2013,HalperinEtAl1998,Halperin; Baetens; Newman,1998,,,5586,none of the four
+Bednall2013,Hillgrove2009,Hillgrove,2009,,,69686,none of the four
+Bednall2013,Jun1994,Jun,1994,,Sample 1,655,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,Jun1994,Jun,1994,,Sample 2,330,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,Jun1994,Jun,1994,,Sample 3,249,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,Jun1994,Jun,1994,,Sample 4,238,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,Knowles2005,Knowles,2005,,,208,SN_to_Int; Att_to_Int; PBC_to_Int; SE_to_Int; SI_to_Int; MoralNorm_to_Int; PastBeh_to_Int
+Bednall2013,LemmensEtAl2005,Lemmens; Abraham; Hoekstra; et al.,2005,,,284,SN_to_Int; Att_to_Int; SE_to_Int; MoralNorm_to_Int; Knowledge_to_Int
+Bednall2013,LemmensEtAl2009,Lemmens; Abraham; Ruiter; et al.,2009,,Sample 1,246,SN_to_Int; Att_to_Int; SE_to_Int; DescNorm_to_Int; MoralNorm_to_Int; Altruism_to_Int; Knowledge_to_Int
+Bednall2013,LemmensEtAl2009,Lemmens; Abraham; Ruiter; et al.,2009,,Sample 2,678,SN_to_Int; Att_to_Int; SE_to_Int; DescNorm_to_Int; MoralNorm_to_Int; Altruism_to_Int; Knowledge_to_Int
+Bednall2013,LemmensEtAl2007,Lemmens; Ruiter; Veldhuizen; et al.,2007,,,1278,MoralNorm_to_Int
+Bednall2013,MasserEtAl2012,Masser; Bednall; White; et al.,2012,,,256,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; PBC_to_Int; PBC_to_Beh; SE_to_Int; SE_to_Beh; SI_to_Int; RoleIdentity_to_Beh; DescNorm_to_Int; DescNorm_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; AnticRegret_to_Int; AnticRegret_to_Beh
+Bednall2013,MasserEtAl2011,Masser; White; Hamilton; et al.,2011,,,172,SN_to_Int; Att_to_Int; PBC_to_Int
+Bednall2013,MasserEtAl2009,Masser; White; Hyde; et al.,2009,,,178,Int_to_Beh; SN_to_Int; SN_to_Beh; Att_to_Int; Att_to_Beh; SE_to_Int; SE_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; AnticRegret_to_Int; AnticRegret_to_Beh
+Bednall2013,MasserEtAl2007,Masser; White; Robinson; et al.,2007,,Sample 1,181,SN_to_Int; Att_to_Int; PBC_to_Int; DescNorm_to_Int; MoralNorm_to_Int; AnticRegret_to_Int
+Bednall2013,MasserEtAl2007,Masser; White; Robinson; et al.,2007,,Sample 2,312,SN_to_Int; Att_to_Int; PBC_to_Int; SI_to_Int; DescNorm_to_Int; MoralNorm_to_Int; AnticRegret_to_Int
+Bednall2013,McCombie1991,McCombie,1991,,,434,DescNorm_to_Int
+Bednall2013,McMahonByrne2008,McMahon; Byrne,2008,,,147,Int_to_Beh; Att_to_Int; Att_to_Beh; PBC_to_Int; PBC_to_Beh; SI_to_Int; RoleIdentity_to_Beh; MoralNorm_to_Int; MoralNorm_to_Beh; AnticRegret_to_Int; AnticRegret_to_Beh; PastBeh_to_Int; PastBeh_to_Beh
+Bednall2013,OlatunjiEtAl2010,Olatunji; Etzel; Ciesielski,2010,,,446,none of the four
+Bednall2013,Piliavin1987,Piliavin,1987,,Sample 1,432,none of the four
+Bednall2013,Piliavin1987,Piliavin,1987,,Sample 2,842,none of the four
+Bednall2013,PiliavinEtAl1991,Piliavin; Howard; Callero,1991,,,624,PastBeh_to_Beh
+Bednall2013,RaderEtAl2007,Rader; France; Carlson,2007,,,45296,none of the four
+Bednall2013,ReidWood2008,Reid; Wood,2008,,,188,SN_to_Int; PBC_to_Int; Altruism_to_Int
+Bednall2013,RobinsonEtAl2008,Robinson; Masser; White; et al.,2008,,,195,SN_to_Int; Att_to_Int; PBC_to_Int; DescNorm_to_Int; MoralNorm_to_Int; AnticRegret_to_Int
+Bednall2013,ZuckermanEtAl1977,Zuckerman; Siegelbaum; Williams,1977,,,180,MoralNorm_to_Int
 Conner2015,ConnerAbraham2001,Conner; Abraham,2001,,exercise,123,SN_to_Int; PBC_to_Int; Int_to_Beh
 Conner2015,ConnerEtAl2006,Conner; Sandberg; McMillan; et al.,2006,,smoking initiation,672,SN_to_Int; PBC_to_Int; Int_to_Beh
 Conner2015,ConnerLawtonEtAl2007,Conner; Lawton; Parker; et al.,2007,,"Study 1, speeding",315,SN_to_Int; PBC_to_Int; Int_to_Beh
@@ -343,7 +406,7 @@ Cooke2016,NormanEtAl2007,Norman; Armitage; Quigley,2007,,,,not stated
 Cooke2016,NormanConner2006,Norman; Conner,2006,,,,not stated
 Cooke2016,NormanEtAl2012,Norman; Conner; Stride,2012,,,,not stated
 Cooke2016,OCallaghanEtAl1997,O'Callaghan; Chant; Callan; et al.,1997,,,,not stated
-Cooke2016,ParkEtAl2009,Park; Klein; Smith; et al.,2009,,,,not stated
+Cooke2016,ParkKleinEtAl2009,Park; Klein; Smith; et al.,2009,,,,not stated
 Cooke2016,RiseWilhelmsen1998,Rise; Wilhelmsen,1998,,,,not stated
 Cooke2016,SpijkermanEtAl2004,Spijkerman; van den Eijnden; Vitale; et al.,2004,,,,not stated
 Cooke2016,ToddMullan2011,Todd; Mullan,2011,,,,not stated
@@ -577,6 +640,102 @@ GodinKok1996,TedescoEtAl1991,Tedesco; Keffer; Fleck-Kandath,1991,,flossing teeth
 GodinKok1996,ValoisEtAl1988,Valois; Desharnais; Godin,1988,,exercising,,none
 GodinKok1996,TedescoEtAl1993,Tedesco; Keffer; Davis; et al.,1993,,brushing teeth,,Int_to_Beh
 GodinKok1996,TedescoEtAl1993,Tedesco; Keffer; Davis; et al.,1993,,flossing teeth,,Int_to_Beh
+Hagger2024,AndrewsPeterson2006,Andrews; Peterson,2006,,Grade 1,186,not stated
+Hagger2024,AndrewsPeterson2006,Andrews; Peterson,2006,,Grade 2,205,not stated
+Hagger2024,AndrewsPeterson2006,Andrews; Peterson,2006,,Grade 3,199,not stated
+Hagger2024,AndrewsPeterson2006,Andrews; Peterson,2006,,Grade 4,200,not stated
+Hagger2024,AndrewsPeterson2006,Andrews; Peterson,2006,,Grade 5,195,not stated
+Hagger2024,AraujoSoaresEtAl2009,Araújo-Soares; McIntyre; Sniehotta,2009,,,157,not stated
+Hagger2024,ArchambaultEtAl2014,Archambault; Gagnon; Gagnon; et al.,2014,,,51,not stated
+Hagger2024,ArchambaultEtAl2010,Archambault; Legare; Lavoie; et al.,2010,,,,not stated
+Hagger2024,Armitage2005,Armitage,2005,,,94,not stated
+Hagger2024,Armitage2007b,Armitage,2007,,,46,not stated
+Hagger2024,ArmitageConner1999b,Armitage; Conner,1999,,,413,not stated
+Hagger2024,AsareSharma2010,Asare; Sharma,2010,,,30,not stated
+Hagger2024,AstromOkullo2004,Åstrøm; Okullo,2004,,,372,not stated
+Hagger2024,BaumannEtAl2015,Baumann; Gaertner; Schnuerer; et al.,2015,,,277,not stated
+Hagger2024,BeauchampEtAl2011,Beauchamp; Rhodes; Kreutzer; et al.,2011,,,20,not stated
+Hagger2024,BoykoEtAl2011,Boyko; Lavis; Dobbins; et al.,2011,,,37,not stated
+Hagger2024,BrownHaggerEtAl2020,Brown; Hagger; Hamilton,2020,,"alcohol behavior, mean age 23.47",177,not stated
+Hagger2024,BrownHaggerEtAl2020,Brown; Hagger; Hamilton,2020,,"other behavior, mean age 32.5",177,not stated
+Hagger2024,BrownHaggerEtAl2020,Brown; Hagger; Hamilton,2020,,"other behavior, mean age 35.12",100,not stated
+Hagger2024,Burns2017,Burns,2017,,,22,not stated
+Hagger2024,ChatzisarantisEtAl2005,Chatzisarantis; Hagger; Biddle; et al.,2005,,,146,not stated
+Hagger2024,CloughEtAl2017,Clough; Nazareth; Casey,2017,,,51,not stated
+Hagger2024,ConnerAbraham2001,Conner; Abraham,2001,,,123,not stated
+Hagger2024,ConnerBlackEtAl1998,Conner; Black; Stratton,1998,,,61,not stated
+Hagger2024,ConnerEtAl2002,Conner; Norman; Bell,2002,,,144,not stated
+Hagger2024,ConnerRodgersEtAl2007,Conner; Rodgers; Murray,2007,,,146,not stated
+Hagger2024,ConnerEtAl2000,Conner; Sheeran; Norman; et al.,2000,,N = 201,201,not stated
+Hagger2024,ConnerEtAl2000,Conner; Sheeran; Norman; et al.,2000,,N = 407,407,not stated
+Hagger2024,CourneyaPlotnikoffEtAl2001,Courneya; Plotnikoff; Hotz; et al.,2001,,,683,not stated
+Hagger2024,CourtoisEtAl2014,Courtois; Montrieux; De Grove; et al.,2014,,,352,not stated
+Hagger2024,CoussonGelieEtAl2018,Cousson-Gelie; Lareyre; Margueritte; et al.,2018,,,620,not stated
+Hagger2024,DavisEtAl2013,Davis; Jacques-Tiura; Stappenbeck; et al.,2013,,,,not stated
+Hagger2024,DavisonEtAl2017,Davison; McLaughlin; Giles,2017,,,97,not stated
+Hagger2024,DeBruijnVerkooijenEtAl2012,de Bruijn; Verkooijen; de Vries; et al.,2012,,,413,not stated
+Hagger2024,DishmanEtAl2006,Dishman; Saunders; Felton; et al.,2006,,,431,not stated
+Hagger2024,Dodge2003,Dodge,2003,,,199,not stated
+Hagger2024,EcksteinEtAl2013,Eckstein; Noack; Gniewosz,2013,,,428,not stated
+Hagger2024,EdwardsEtAl2007,Edwards; Walsh; Courtney; et al.,2007,,,,not stated
+Hagger2024,EggersEtAl2014,Eggers; Aaro; Bos; et al.,2014,,,1066,not stated
+Hagger2024,EggersEtAl2015,Eggers; Taylor; Sathiparsad; et al.,2015,,,298,not stated
+Hagger2024,FlackMorris2017,Flack; Morris,2017,,,805,not stated
+Hagger2024,Galvin1997,Galvin,1997,,,,not stated
+Hagger2024,GardnerHausenblas2006,Gardner; Hausenblas,2006,,,,not stated
+Hagger2024,GhazanfariEtAl2010,Ghazanfari; Niknami; Ghofranipour; et al.,2010,,,16,not stated
+Hagger2024,GilesEtAl2015,Giles; Millar; Armour; et al.,2015,,,,not stated
+Hagger2024,GretebeckAlexander2004,Gretebeck; Alexander,2004,,,,not stated
+Hagger2024,GuerreroHatala2015,Guerrero; Hatala,2015,,,119,not stated
+Hagger2024,HaggerEtAl2001,Hagger; Chatzisarantis; Biddle; et al.,2001,,,70,not stated
+Hagger2024,HamiltonEtAl2021,Hamilton; Ng; Zhang; et al.,2021,,N = 167,167,not stated
+Hagger2024,HamiltonEtAl2021,Hamilton; Ng; Zhang; et al.,2021,,N = 202,202,not stated
+Hagger2024,HamiltonEtAl2019,Hamilton; Phipps; Peden,2019,,,44,not stated
+Hagger2024,HamiltonPhippsLoxtonEtAl2022,Hamilton; Phipps; Loxton; et al.,2022,,,105,not stated
+Hagger2024,HamiltonPhippsSchmidtEtAl2022,Hamilton; Phipps; Schmidt; et al.,2022,,,109,not stated
+Hagger2024,HigginsConner2003,Higgins; Conner,2003,,,196,not stated
+Hagger2024,HsuHuang2010,Hsu; Huang,2010,,,,not stated
+Hagger2024,JoensuuEtAl2013,Joensuu; Viljamaa; Varamäki; et al.,2013,,,192,not stated
+Hagger2024,KnowldenEtAl2012,Knowlden; Sharma; Bernard,2012,,,37,not stated
+Hagger2024,KoniakGriffinStein2006,Koniak-Griffin; Stein,2006,,,,not stated
+Hagger2024,KotheMullan2014,Kothe; Mullan,2014,,,67,not stated
+Hagger2024,KridliLibbus2002,Kridli; Libbus,2002,,,80,not stated
+Hagger2024,LegareEtAl2003,Légaré; Godin; Dodin; et al.,2003,,N = 172,172,not stated
+Hagger2024,LegareEtAl2003,Légaré; Godin; Dodin; et al.,2003,,N = 209,209,not stated
+Hagger2024,LemoyneEtAl2016,Lemoyne; Valois; Wittman,2016,,,195,not stated
+Hagger2024,MalmbergEtAl2012,Malmberg; Overbeek; Vermulst; et al.,2012,,,1023,not stated
+Hagger2024,MasserEtAl2012,Masser; Bednall; White; et al.,2012,,,253,not stated
+Hagger2024,MasseyEtAl2016,Massey; Gregoor; Nette; et al.,2016,,,40,not stated
+Hagger2024,MistryEtAl2015,Mistry; Sweet; Latimer-Cheung; et al.,2015,,,337,not stated
+Hagger2024,MouCohen2014,Mou; Cohen,2014,,,74,not stated
+Hagger2024,MouEtAl2017,Mou; Shin; Cohen,2017,,,436,not stated
+Hagger2024,MurugesanJayavelu2015,Murugesan; Jayavelu,2015,,N = 100,100,not stated
+Hagger2024,MurugesanJayavelu2015,Murugesan; Jayavelu,2015,,N = 250,250,not stated
+Hagger2024,NiepelEtAl2018,Niepel; Burrus; Greiff; et al.,2018,,,514,not stated
+Hagger2024,NormanEtAl2018,Norman; Cameron; Epton; et al.,2018,,,440,not stated
+Hagger2024,NorwichDuncan1990,Norwich; Duncan,1990,,,82,not stated
+Hagger2024,PhippsEtAl2020,Phipps; Hagger; Hamilton,2020,,,205,not stated
+Hagger2024,PhippsEtAl2022,Phipps; Hagger; Hamilton,2022,,N = 93,93,not stated
+Hagger2024,PhippsEtAl2022,Phipps; Hagger; Hamilton,2022,,N = 261,261,not stated
+Hagger2024,PhippsEtAl2021,Phipps; Hannan; Rhodes; et al.,2021,,,114,not stated
+Hagger2024,ReineckeEtAl1996,Plies; Schmidt,1996,,,650,not stated
+Hagger2024,PlotnikoffEtAl2012,Plotnikoff; Lubans; Trinh; et al.,2012,,,1427,not stated
+Hagger2024,PratiEtAl2014,Prati; Mazzoni; Zani,2014,,,958,not stated
+Hagger2024,RauchHulsink2015,Rauch; Hulsink,2015,,,142,not stated
+Hagger2024,RhodesEtAl2015,Rhodes; Spence; Berry; et al.,2015,,,724,not stated
+Hagger2024,RojjanasriratEtAl2010,Rojjanasrirat; Wambach; Sousa; et al.,2010,,,16,not stated
+Hagger2024,RowanEtAl2017,Rowan; McDermott; Allen,2017,,,163,not stated
+Hagger2024,RussellEtAl2017,Russell; Young; Unsworth; et al.,2017,,,172,not stated
+Hagger2024,SasEtAl2022,Sas; Phipps; Hagger; et al.,2022,,,69,not stated
+Hagger2024,SchwabEtAl2014,Schwab; Harton; Cullum,2014,,,553,not stated
+Hagger2024,ShinnarEtAl2018,Shinnar; Hsu; Powell; et al.,2018,,,160,not stated
+Hagger2024,TeyeKwadjoEtAl2017,Teye-Kwadjo; Kagee; Swart,2017,,,684,not stated
+Hagger2024,TrainaEtAl2016,Traina; Mathias; Colwell; et al.,2016,,,529,not stated
+Hagger2024,VanLettowEtAl2015,van Lettow; de Vries; Burdorf; et al.,2015,,,410,not stated
+Hagger2024,VanSchootenEtAl2004,van Schooten; De Glopper; Stoel,2004,,,447,not stated
+Hagger2024,VanZundertEtAl2006,Van Zundert; Engels; Van den Eijnden,2006,,,371,not stated
+Hagger2024,VincentEtAl2015,Vincent; Riley; Wilkie,2015,,,20,not stated
+Hagger2024,WanbergEtAl2005,Wanberg; Glomb; Song; et al.,2005,,,903,not stated
 HanStoel2017,ArvolaEtAl2008,Arvola; Vassallo; Dean; et al.,2008,,Italy,202,not stated
 HanStoel2017,ArvolaEtAl2008,Arvola; Vassallo; Dean; et al.,2008,,Finland,270,not stated
 HanStoel2017,ArvolaEtAl2008,Arvola; Vassallo; Dean; et al.,2008,,UK,200,not stated
@@ -748,7 +907,7 @@ Leong2023,Ghosh2019,Ghosh,2019,,,327,none
 Leong2023,HajliEtAl2015,Hajli; Shanmugam; Powell; et al.,2015,,,200,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh
 Leong2023,HansenEtAl2018,Hansen; Saridakis; Benson,2018,,,318,Att_to_Int; PBC_to_Int
 Leong2023,HoRezaei2018,Ho; Rezaei,2018,,,230,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh
-Leong2023,HongEtAl2019,Hong; He; Qiu,2019,,,273,none
+Leong2023,HongHeEtAl2019,Hong; He; Qiu,2019,,,273,none
 Leong2023,HungEtAl2018,Hung; Yu; Chiu,2018,,,166,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh
 Leong2023,Ko2017,Ko,2017,,,248,PBC_to_Int
 Leong2023,LiebanaCabanillasEtAl2014,Liébana-Cabanillas; Villarejo Ramos; Sánchez Franco,2014,,,353,none
@@ -785,7 +944,7 @@ Limbu2022,HusainEtAl2021,Husain; Shahnawaz; Khan; et al.,2021,,,400,Att_to_Int; 
 Limbu2022,IrfanEtAl2021,Irfan; Shahid; Ahmad; et al.,2021,,,754,Att_to_Int
 Limbu2022,KaidaEtAl2022,Kaida; Brotto; Murray; et al.,2022,,,69,Att_to_Int; SN_to_Int; PBC_to_Int
 Limbu2022,KhayyamEtAl2022,Khayyam; Chuanmin; Salim; et al.,2022,,,680,Att_to_Int; SN_to_Int; PBC_to_Int
-Limbu2022,LiEtAl2022,Li; Lau; Chan,2022,,,11141,Att_to_Int; SN_to_Int; PBC_to_Int
+Limbu2022,LiLauEtAl2022,Li; Lau; Chan,2022,,,11141,Att_to_Int; SN_to_Int; PBC_to_Int
 Limbu2022,MirEtAl2021,Mir; Parveen; Mullick; et al.,2021,,,254,Att_to_Int; SN_to_Int; PBC_to_Int
 Limbu2022,OgilvieEtAl2021,Ogilvie; Gordon; Smith; et al.,2021,,,4948,Att_to_Int; SN_to_Int; PBC_to_Int
 Limbu2022,OkaiAbekahNkrumah2022,Okai; Abekah-Nkrumah,2022,,,362,none of the four
@@ -1051,7 +1210,7 @@ McEachan2011,ConnerEtAl2002,Conner; Norman; Bell,2002,,,,not stated
 McEachan2011,ConnerPoveyEtAl2003,Conner; Povey; Sparks; et al.,2003,,,,not stated
 McEachan2011,ConnerRodgersEtAl2007,Conner; Rodgers; Murray,2007,,,,not stated
 McEachan2011,ConnerEtAl2006,Conner; Sandberg; McMillan; et al.,2006,,,,not stated
-McEachan2011,ConnerEtAl1998,Conner; Sherlock; Orbell,1998,,,,not stated
+McEachan2011,ConnerSherlockEtAl1998,Conner; Sherlock; Orbell,1998,,,,not stated
 McEachan2011,ConnerWarrenEtAl1999,Conner; Warren; Close; et al.,1999,,,,not stated
 McEachan2011,CookeEtAl2007,Cooke; Sniehotta; Schuz,2007,,,,not stated
 McEachan2011,CornelioEtAl2009,Cornelio; Gallani; Godin; et al.,2009,,,,not stated
@@ -1234,7 +1393,7 @@ McEachan2016,ConnerMcMillan1999,Conner; McMillan,1999,,,118,SN_to_Int; Int_to_Be
 McEachan2016,ConnerRhodesEtAl2011,Conner; Rhodes; Morris; et al.,2011,,Study 1: control group,61,SN_to_Int; Int_to_Beh
 McEachan2016,ConnerRhodesEtAl2011,Conner; Rhodes; Morris; et al.,2011,,Study 2: control group,32,SN_to_Int; Int_to_Beh
 McEachan2016,ConnerRodgersEtAl2007,Conner; Rodgers; Murray,2007,,,146,SN_to_Int; Int_to_Beh
-McEachan2016,ConnerEtAl1998,Conner; Sherlock; Orbell,1998,,Study 2,123,SN_to_Int; Int_to_Beh
+McEachan2016,ConnerSherlockEtAl1998,Conner; Sherlock; Orbell,1998,,Study 2,123,SN_to_Int; Int_to_Beh
 McEachan2016,DeBruijnKeerEtAl2012,de Bruijn; Keer; van den Putte; et al.,2012,,,109,Int_to_Beh
 McEachan2016,DeBruijnRhodesEtAl2012,de Bruijn; Rhodes; van Osch,2012,,,415,Int_to_Beh
 McEachan2016,DeBruijnVerkooijenEtAl2012,de Bruijn; Verkooijen; de Vries; et al.,2012,,,413,Int_to_Beh
@@ -1958,7 +2117,7 @@ Schlaegel2013,VazquezEtAl2009,Vazquez; Naghiu; Gutierrez; et al.,2009,,,1156,non
 Schlaegel2013,Wagner2011,Wagner,2011,,,313,Att_to_Int
 Schlaegel2013,Wagner2012,Wagner,2012,,,129,Att_to_Int
 Schlaegel2013,WangEtAl2002,Wang; Wong; Lu,2002,,,7844,Att_to_Int
-Schlaegel2013,WangEtAl2011,Wang; Lu; Millington,2011,,,399,none
+Schlaegel2013,WangLuEtAl2011,Wang; Lu; Millington,2011,,,399,none
 Schlaegel2013,WilsonEtAl2007,Wilson; Kickul; Marlino,2007,,,933,none
 Schlaegel2013,Wurthmann2013,Wurthmann,2013,,,314,none
 Schlaegel2013,Yan2010,Yan,2010,,,207,none
@@ -2182,7 +2341,7 @@ StarfeltSutton2016,JacksonAiken2000,Jackson; Aiken,2000,,Study 1,202,SN_to_Int; 
 StarfeltSutton2016,JacksonAiken2000,Jackson; Aiken,2000,,Study 2,207,SN_to_Int; PBC_to_Int
 StarfeltSutton2016,JonesEtAl2001,Jones; Abraham; Harris; et al.,2001,,Australian sample,113,PBC_to_Int
 StarfeltSutton2016,JonesEtAl2001,Jones; Abraham; Harris; et al.,2001,,UK sample,376,PBC_to_Int
-StarfeltSutton2016,KidwellJewell2003,Kidwell; Jewell,2003,,Study 1,150,PBC_to_Int
+StarfeltSutton2016,KidwellJewell2003b,Kidwell; Jewell,2003,,Study 1,150,PBC_to_Int
 StarfeltSutton2016,VanDerDoefGebhardt2003,van der Doef; Gebhardt,2003,,,209,Att_to_Int; SN_to_Int; PBC_to_Int
 StarfeltSutton2016,FigueirasEtAl2004,Figueiras; Alves; Barracho,2004,,,348,Att_to_Int; SN_to_Int; PBC_to_Int
 StarfeltSutton2016,Bewerse2005,Bewerse,2005,,,619,PBC_to_Int
@@ -2218,7 +2377,7 @@ Tang2025,SiegelEtAl2021,Siegel; Blazek; McManus; et al.,2021,,,458,Att_to_Int
 Tang2025,BresnahanEtAl2007a,Bresnahan; Lee; Smith; et al.,2007,a,,146,Att_to_Int
 Tang2025,BresnahanEtAl2007b,Bresnahan; Lee; Smith; et al.,2007,b,,146,Att_to_Int; Int_to_Beh
 Tang2025,FeeleyServoss2005,Feeley; Servoss,2005,,,502,Att_to_Int; Int_to_Beh
-Tang2025,HydeWhite2009a,Hyde; White,2009,a,,284,Att_to_Int; SN_to_Int
+Tang2025,HydeWhite2009c,Hyde; White,2009,a,,284,Att_to_Int; SN_to_Int
 Tang2025,AlsalemEtAl2020,Alsalem; Fry; Thaichon,2020,,,423,Att_to_Int; SN_to_Int
 Tang2025,RonanEtAl2019,Ronan; Quigley; Miller,2019,,,420,none of the four
 Tang2025,LiEtAl2023,Li; Zang; Niu,2023,,,621,none of the four
@@ -2229,7 +2388,7 @@ Tang2025,DemirKumkale2013,Demir; Kumkale,2013,,,367,Att_to_Int; SN_to_Int; PBC_t
 Tang2025,DoggenweilerGuic2014,Doggenweiler; Guic,2014,,,3297,Att_to_Int; SN_to_Int
 Tang2025,HabibEtAl2021,Habib; White; Hoegg,2021,,,404,none of the four
 Tang2025,Hill2016,Hill,2016,,,336,none of the four
-Tang2025,HydeWhite2013,Hyde; White,2013,,,174,Att_to_Int; SN_to_Int; PBC_to_Int
+Tang2025,HydeWhite2013b,Hyde; White,2013,,,174,Att_to_Int; SN_to_Int; PBC_to_Int
 Tang2025,HydeWhite2014,Hyde; White,2014,,,210,Att_to_Int; SN_to_Int
 Tang2025,Kong2022,Kong,2022,,,284,none of the four
 Tang2025,BlazekEtAl2020,Blazek; Siegel; Tan; et al.,2020,,,260,Att_to_Int
@@ -2237,12 +2396,12 @@ Tang2025,KatzEtAl2019,Katz; Blekher; Bosch,2019,,,423,none of the four
 Tang2025,MohsHubner2013,Mohs; Hübner,2013,,,121,Att_to_Int; Int_to_Beh
 Tang2025,ParkEtAl2020,Park; Ryu; Oh,2020,,,318,none of the four
 Tang2025,CoelhoEtAl2019,Coelho; Ibiapina; Leocadi; et al.,2019,,,335,Att_to_Int; SN_to_Int; PBC_to_Int
-Tang2025,TylusQuick2017,Tylus; Quick,2017,,,115,Att_to_Int; SN_to_Int; PBC_to_Int
+Tang2025,ReynoldsTylusQuick2017,Tylus; Quick,2017,,,115,Att_to_Int; SN_to_Int; PBC_to_Int
 Tang2025,Rocheleau2013,Rocheleau,2013,,,157,Att_to_Int; SN_to_Int; PBC_to_Int
 Tang2025,Shi2019,Shi,2019,,,804,Att_to_Int; SN_to_Int; Int_to_Beh
 Tang2025,SiegelEtAl2014,Siegel; Navarro; Tan; et al.,2014,,,358,Att_to_Int
 Tang2025,Wang2020b,Wang,2020,,N = 352,352,none of the four
-Tang2025,HydeWhite2009,Hyde; White,2009,,,303,Att_to_Int; SN_to_Int; PBC_to_Int
+Tang2025,HydeWhite2009b,Hyde; White,2009,,,303,Att_to_Int; SN_to_Int; PBC_to_Int
 Tang2025,HydeWhite2010,Hyde; White,2010,,,404,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh
 Tang2025,MorganMiller2003,Morgan; Miller,2003,,,798,Att_to_Int; SN_to_Int
 Tang2025,PeltierEtAl2012,Peltier; D’Alessandro; Dahl; et al.,2012,,,981,Int_to_Beh
@@ -2273,7 +2432,7 @@ Tang2025,FergusonChandler2005,Ferguson; Chandler,2005,,,399,Int_to_Beh
 Tang2025,NotPrintednotprinted,not printed,not printed,,,957,Int_to_Beh
 Tang2025,FranceEtAl2010,France; France; Kowalsky; et al.,2010,,,345,none of the four
 Tang2025,FranceEtAl2007,France; France; Himawan,2007,,,227,Att_to_Int; SN_to_Int; Int_to_Beh
-Tang2025,FranceEtAl2008,France; France; Himawan,2008,,,464,Att_to_Int; SN_to_Int
+Tang2025,FranceEtAl2008a,France; France; Himawan,2008,,,464,Att_to_Int; SN_to_Int
 Tang2025,GilesCairns1995,Giles; Cairns,1995,,,141,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh
 Tang2025,GilesEtAl2004,Giles; McClenahan; Cairns; et al.,2004,,,100,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh
 Tang2025,LemmensEtAl2005,Lemmens; Abraham; Hoekstra; et al.,2005,,,311,Att_to_Int; SN_to_Int
@@ -2318,7 +2477,7 @@ TopaMoriano2010,MaherRickwood1997,Maher; Rickwood,1997,,,,not stated
 TopaMoriano2010,SpijkermanEtAl2004,Spijkerman; van den Eijnden; Vitale; et al.,2004,,,,not stated
 Trafimow2002,ChanFishbein1993,Chan; Fishbein,1993,,tell partner to use a condom,312,Att_to_Int; SN_to_Int
 Trafimow2002,ConnerEtAl2002,Conner; et al.,in press,,healthy eating,235,Att_to_Int; SN_to_Int
-Trafimow2002,ConnerEtAl1998,Conner; Sherlock; Orbell,1998,,ecstasy use,123,Att_to_Int; SN_to_Int
+Trafimow2002,ConnerSherlockEtAl1998,Conner; Sherlock; Orbell,1998,,ecstasy use,123,Att_to_Int; SN_to_Int
 Trafimow2002,GuthrieSparks1998,Guthrie; Sparks,1998,,reducing fat intake,149,Att_to_Int; SN_to_Int
 Trafimow2002,MansteadVanEekelen1998,Manstead; van Eekelen,1998,,studying,156,Att_to_Int; SN_to_Int
 Trafimow2002,Norman1998,Norman,1998,,30 different behaviours,187,Att_to_Int; SN_to_Int
@@ -2441,6 +2600,407 @@ VanDenPutte1993,WilsonEtAl1975,Wilson; Mathews; Harvey,1975,,,,not stated
 VanDenPutte1993,WittenbrakerEtAl1983,Wittenbraker; Gibbs; Kahle,1983,,,,not stated
 VanDenPutte1993,WoolgroveEtAl1987,Woolgrove; Cumberbatch; Gelbier,1987,,,,not stated
 VanDenPutte1993,ZuckermanReis1978,Zuckerman; Reis,1978,,,,not stated
+White2023,Alhidari2014,Alhidari,2014,,,432,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,AmponsahAfuwapeEtAl2002,Amponsah-Afuwape; Myers; Newman,2002,,,146,Att_to_Int; SN_to_Int; PBC_to_Int
+White2023,ArmitageConner2001b,Armitage; Conner,2001,,Study 1,134,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,ArmitageConner2001b,Armitage; Conner,2001,,Study 2,172,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,BaeKang2008,Bae; Kang,2008,,,2058,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,BagotEtAl2015,Bagot; Masser; White,2015,,Sample 1,527,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,BagotEtAl2015,Bagot; Masser; White,2015,,Sample 2,166,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,BangEtAl2014,Bang; Odio; Reio,2014,,,107,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,BorgidaEtAl1992,Borgida; Conner; Manteufel,1992,,,201,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,BrayleyEtAl2015,Brayley; Obst; White; et al.,2015,,,186,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,BrittEtAl2017,Britt; Britt; Anderson,2017,,,150,SN_to_Int
+White2023,BrowneDesmond2008,Browne; Desmond,2008,,,135,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,Chafey1989,Chafey,1989,,,67,Att_to_Int; SN_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_MoralNorm; SN_to_MoralNorm
+White2023,CharngEtAl1988,Charng; Piliavin; Callero,1988,,,658,Att_to_Int; Int_to_Beh; Att_to_Beh
+White2023,ClowesMasser2012,Clowes; Masser,2012,,,76,Att_to_Int; SN_to_Int
+White2023,ConnerEtAl2013,Conner; Godin; Sheeran; et al.,2013,,,1108,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,DelaneyWhite2015,Delaney; White,2015,,,221,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,EvansFerguson2014,Evans; Ferguson,2014,,,410,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,FaqahEtAl2015,Faqah; Moiz; Shahid; et al.,2015,,,391,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Fortini1987,Fortini,1987,,,135,Att_to_Int; SN_to_Int; Int_to_Beh; Att_to_Beh; SN_to_Beh
+White2023,FranceEtAl2008a,France; France; Himawan,2008,,,464,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,FranceEtAl2014,France; Kowalsky; France; et al.,2014,,,433,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,GilesCairns1995,Giles; Cairns,1995,,,144,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,GilesEtAl2004,Giles; McClenahan; Cairns; et al.,2004,,,100,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,GodinGermain2013,Godin; Germain,2013,,,252,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,GranoEtAl2008,Grano; Lucidi; Zelli; et al.,2008,,,615,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,GreensladeWhite2005,Greenslade; White,2005,,,135,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,Harrison1995,Harrison,1995,,sample 1,49,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Harrison1995,Harrison,1995,,sample 2,50,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Harrison1995,Harrison,1995,,sample 3,49,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Henning2008,Henning,2008,,,110,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,HuckinsBarker2014,Huckins-Barker,2014,,,390,Att_to_Int
+White2023,Hughes1984,Hughes,1984,,sample 1,19,Att_to_Int
+White2023,Hughes1984,Hughes,1984,,sample 2,35,Att_to_Int; Int_to_Beh; Att_to_Beh
+White2023,Hughes1984,Hughes,1984,,sample 3,15,Att_to_Int; Int_to_Beh; Att_to_Beh
+White2023,Hughes1984,Hughes,1984,,sample 4,19,Att_to_Int; Int_to_Beh; Att_to_Beh
+White2023,HydeKnowles2013,Hyde; Knowles,2013,,volunteering,235,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,HydeEtAl2013,Hyde; Knowles; White,2013,,blood donation,258,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,HydeEtAl2013,Hyde; Knowles; White,2013,,organ donation,258,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,HydeWhite2009a,Hyde; White,2009,a,registering behaviour,359,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,HydeWhite2009b,Hyde; White,2009,b,registering behaviour,303,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,HydeWhite2010,Hyde; White,2010,,registering behaviour,339,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,HydeWhite2013a,Hyde; White,2013,a,"registering behaviour, control group",52,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,HydeWhite2013b,Hyde; White,2013,b,,174,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,JiranekEtAl2013,Jiranek; Kals; Humm; et al.,2013,,,502,SN_to_Int; PBC_to_Int; SN_to_PBC
+White2023,Jun1994,Jun,1993,,US sample,658,Att_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_Beh; Att_to_MoralNorm; MoralNorm_to_Beh
+White2023,Jun1994,Jun,1993,,"Polish sample, men",886,Att_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_Beh; Att_to_MoralNorm; MoralNorm_to_Beh
+White2023,Jun1994,Jun,1993,,"Korean sample, men",176,Att_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_Beh; Att_to_MoralNorm; MoralNorm_to_Beh
+White2023,KashifDeRun2015,Kashif; De Run,2015,,,223,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,KidwellJewell2003a,Kidwell; Jewell,2003,,"Study 1, blood donation behaviour",139,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,KimLee2014,Kim; Lee,2014,,,290,Att_to_Int; SN_to_Int; Att_to_SN
+White2023,KinnallyBrinkerhoff2011,Kinnally; Brinkerhoff,2011,,,609,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,KnowlesEtAl2012,Knowles; Hyde; White,2012,,,210,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Lee2011,Lee,2011,,,291,SN_to_Int
+White2023,LeeEtAl2014,Lee; Won; Bang,2014,,,262,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,LemmensEtAl2005,Lemmens; Abraham; Hoekstra; et al.,2005,,,284,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,LemmensEtAl2009,Lemmens; Abraham; Ruiter; et al.,2009,,Study 1,246,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,LemmensEtAl2009,Lemmens; Abraham; Ruiter; et al.,2009,,Study 2,678,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Lu2010,Lu,2010,,,244,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,MacGillivrayLyndStevenson2013,MacGillivray; Lynd-Stevenson,2013,,,144,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,MasserEtAl2012,Masser; Bednall; White; et al.,2012,,,253,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,MasserEtAl2009,Masser; White; Hyde; et al.,2009,,,178,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,McGladeEtAl2012,McGlade; McClenahan; Pierscionek,2012,,,92,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,McMahonByrne2008,McMahon; Byrne,2008,,,172,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh
+White2023,NewtonEtAl2013,Newton; Newton; Ewing; et al.,2013,,,352,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,OBrienEtAl2013,O'Brien; Fan; Yi; et al.,2013,,,520,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,ParkSmith2007,Park; Smith,2007,,registering behaviour,246,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,ParkSmithEtAl2009,Park; Smith; Yun,2009,,,2100,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,PavlovaSilbereisen2015,Pavlova; Silbereisen,2015,,Civic volunteering,689,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,PavlovaSilbereisen2015,Pavlova; Silbereisen,2015,,Political volunteering,684,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,PolonskyEtAl2013,Polonsky; Renzaho; Ferdous; et al.,2013,,,425,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,ReuveniWerner2015,Reuveni; Werner,2015,,,258,Att_to_Int
+White2023,RobinsonEtAl2008,Robinson; Masser; White; et al.,2008,,,195,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,SiegelEtAl2014,Siegel; Navarro; Tan; et al.,2014,,Study 2,358,Att_to_Int
+White2023,SmithMcSweeney2007,Smith; McSweeney,2007,,,227,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,Stevenson2010,Stevenson,2010,,,315,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,VanDerLinden2011,van der Linden,2011,,,143,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,VeldhuizenEtAl2012,Veldhuizen; Atsma; Van Dongen; et al.,2012,,,12051,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,VeldhuizenVanDongen2013,Veldhuizen; Van Dongen,2013,,Whole blood sample,2245,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,VeldhuizenVanDongen2013,Veldhuizen; Van Dongen,2013,,Plasma sample,220,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,VeludoDeOliveiraEtAl2013,Veludo-de-Oliveira; Pallister; Foxall,2013,,,237,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,WangWeiEtAl2011,Wang; Wei; Harada; et al.,2011,,,198,PBC_to_Int
+White2023,WarburtonTerry2000,Warburton; Terry,2000,,,296,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,WeberEtAl2007,Weber; Martin; Corrigan,2007,,,370,Att_to_Int; SN_to_Int; Int_to_Beh
+White2023,Weberling2011,Weberling,2011,,,514,SN_to_Int
+White2023,YunPark2010,Yun; Park,2010,,,582,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,Gellermann2018,Gellermann,2018,,,3231,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,Holdershaw2005,Holdershaw,2005,,pilot study,100,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,Holdershaw2005,Holdershaw,2005,,main study,1262,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,OCarrollEtAl2016,O'Carroll; Shepherd; Hayes; et al.,2016,,"TPB/AR condition, time 1 measurement",446,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,ZuckermanReis1978,Zuckerman; Reis,1978,,,251,Att_to_Int; SN_to_Int; MoralNorm_to_Int; Int_to_Beh; Att_to_SN; Att_to_Beh; Att_to_MoralNorm; SN_to_Beh; SN_to_MoralNorm; MoralNorm_to_Beh
+White2023,Charsetad2016,Charsetad,2016,,,242,SN_to_Int; PBC_to_Int; SN_to_PBC
+White2023,Chen2017,Chen,2017,,,208,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,FoxEtAl2018,Fox; Himawan; France,2018,,Study 2,241,Att_to_Int; PBC_to_Int; Att_to_PBC
+White2023,GilchristEtAl2019,Gilchrist; Masser; Horsley; et al.,2019,,,347,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,HossainParashEtAl2020,Hossain Parash; Suki; Shimmi; et al.,2020,,,455,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,HuEtAl2017,Hu; Wang; Fu,2017,,Sample 2,861,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,KassieEtAl2020,Kassie; Azale; Nigusie,2020,,,515,Att_to_Int
+White2023,LiWu2019,Li; Wu,2019,,,284,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,LuEtAl2019,Lu; Cheng; Lin; et al.,2019,,,347,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,MackayEtAl2016,Mackay; White; Obst,2016,,,303,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,Poplaski2017,Poplaski,2017,,main study,250,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm; PBC_to_MoralNorm
+White2023,ReynoldsTylusQuick2017,Reynolds-Tylus; Quick,2017,,,307,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,VeludoDeOliveiraEtAl2017,Veludo-de-Oliveira; Alhaidari; Yani-de-Soriano; et al.,2017,,,432,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; Att_to_MoralNorm; SN_to_PBC; SN_to_Beh; SN_to_MoralNorm; PBC_to_MoralNorm; MoralNorm_to_Beh
+White2023,WhiteEtAl2017,White; Poulsen; Hyde,2017,,,190,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh; PBC_to_Beh; Att_to_SN; Att_to_PBC; Att_to_Beh; SN_to_PBC; SN_to_Beh
+White2023,AjiEtAl2021,Aji; Albari Muthohar; Sumadi; et al.,2021,,,560,Att_to_Int; SN_to_Int; Att_to_SN
+White2023,AlsalemEtAl2020,Alsalem; Fry; Thaichon,2020,,,423,Att_to_Int; SN_to_Int; Att_to_SN
+White2023,AschaleEtAl2021,Aschale; Fufa; Kekeba; et al.,2021,,,595,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,ChetiouiEtAl2022,Chetioui; Satt; Lebdaoui; et al.,2022,,,377,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,CostaEtAl2020,Costa; Alves; Paco,2020,,,200,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm
+White2023,DuhDabula2021,Duh; Dabula,2021,,,650,Att_to_Int
+White2023,FernandesEtAl2021,Fernandes; Alessandri; Abbad; et al.,2021,,Sample 1 (Multiparous),90,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,FernandesEtAl2021,Fernandes; Alessandri; Abbad; et al.,2021,,Sample 2 (Primiparous),275,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,LiMaoEtAl2022,Li; Mao; Liu,2022,,,721,Att_to_Int; SN_to_Int; PBC_to_Int; MoralNorm_to_Int; Att_to_SN; Att_to_PBC; Att_to_MoralNorm; SN_to_PBC; SN_to_MoralNorm
+White2023,MasserEtAl2020,Masser; Hyde; Ferguson,2020,,Sample 1 (donors),272,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,MasserEtAl2020,Masser; Hyde; Ferguson,2020,,Sample 2 (non-donors),235,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,MengChuaEtAl2020,Meng; Chua; Ryu; et al.,2020,,,375,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+White2023,MengRyuEtAl2020,Meng; Ryu; Chua; et al.,2020,,,320,Att_to_Int; SN_to_Int; PBC_to_Int; Att_to_SN; Att_to_PBC; SN_to_PBC
+Widman2025,AklinEtAl2005,Aklin; Lejuez; Zvolensky; et al.,2005,,,51,none of the four
+Widman2025,AllenEtAl2016,Allen; Ruiz; O'Rourke,2016,,,52,none of the four
+Widman2025,AmmonEtAl2005,Ammon; Sterling; Mertens; et al.,2005,,,237,none of the four
+Widman2025,AnastarioEtAl2020,Anastario; FireMoon; Rink,2020,,,145,none of the four
+Widman2025,AtekaSelwyn2007,Ateka; Selwyn,2007,,,99,none of the four
+Widman2025,AuslanderEtAl2007,Auslander; Perfect; Succop; et al.,2007,,,106,none of the four
+Widman2025,Bachanas2002,Bachanas,2002,,old (16-19 years),92,SN_to_Beh; SE_to_Beh
+Widman2025,Bachanas2002,Bachanas,2002,,young (12-15 years),72,SN_to_Beh; SE_to_Beh
+Widman2025,BaileyEtAl2008,Bailey; Fleming; Henson; et al.,2008,,,834,none of the four
+Widman2025,BallardEtAl2017,Ballard; Jameson; Martz,2017,,,1512,none of the four
+Widman2025,BanksEtAl2022,Banks; Hahn; Goodrum; et al.,2022,,,94,none of the four
+Widman2025,BelenkoEtAl2008,Belenko; Dembo; Weiland; et al.,2008,,,1404,none of the four
+Widman2025,BersaminEtAl2011,Bersamin; Todd; Remer,2011,,,247,none of the four
+Widman2025,BhatiaEtAl2020,Bhatia; Mikulich-Gilbertson; Sakai,2020,,,14765,none of the four
+Widman2025,BiswasVaughn2011,Biswas; Vaughn,2011,,,227,none of the four
+Widman2025,BlackEtAl2011,Black; Sun; Rohrbach; et al.,2011,,boys,763,SE_to_Beh
+Widman2025,BlackEtAl2011,Black; Sun; Rohrbach; et al.,2011,,girls,541,SE_to_Beh
+Widman2025,BleakleyEtAl2018,Bleakley; Khurana; Hennessy; et al.,2018,,,522,none of the four
+Widman2025,BonafideEtAl2020,Bonafide; Vanable; Carey,2020,,,125,none of the four
+Widman2025,BonarEtAl2014,Bonar; Cunningham; Chermack; et al.,2014,,,2125,none of the four
+Widman2025,BootheEtAl2014,Boothe; Wilson; Lassiter; et al.,2014,,,6742,none of the four
+Widman2025,BoydEtAl2021,Boyd; Opara; Quinn; et al.,2021,,,342,none of the four
+Widman2025,BradyEtAl2009,Brady; Dolcini; Harper; et al.,2009,,,647,none of the four
+Widman2025,BradyEtAl2016,Brady; Gruber; Wolfson,2016,,,111,none of the four
+Widman2025,BrakefieldEtAl2012,Brakefield; Wilson; Donenberg,2012,,,214,none of the four
+Widman2025,BralockKoniakGriffin2007,Bralock; Koniak-Griffin,2007,,,126,Int_to_Beh; SE_to_Beh
+Widman2025,BraunCourvilleRojas2009,Braun-Courville; Rojas,2009,,,394,none of the four
+Widman2025,BrawnerEtAl2012a,Brawner; Gomes; Jemmott; et al.,2012,a,,88,none of the four
+Widman2025,BrawnerEtAl2017,Brawner; Sweet Jemmott; Wingood; et al.,2017,,,53,none of the four
+Widman2025,BriggsEtAl2018,Briggs; Kim; Mowbray; et al.,2018,,,545,none of the four
+Widman2025,Brooks2007,Brooks,2007,,,102,SN_to_Beh
+Widman2025,BrownVanable2007,Brown; Vanable,2007,,,328,none of the four
+Widman2025,BrownEtAl2008a,Brown; DiClemente; Crosby; et al.,2008,a,,1350,Att_to_Beh; SN_to_Beh
+Widman2025,BrownEisenbergEtAl2020,Brown; Eisenberg; McMorris; et al.,2020,,,16035,none of the four
+Widman2025,BrowneEtAl2009,Browne; Clubb; Wang; et al.,2009,,,1706,none of the four
+Widman2025,BruederleEtAl2019,Bruederle; Delany-Moretlwe; Mmari; et al.,2019,,,318,none of the four
+Widman2025,BruineDeBruinEtAl2007,Bruine de Bruin; Downs; Fischhoff,2007,,,42,none of the four
+Widman2025,BryanEtAl2002,Bryan; Fisher; Fisher,2002,,boys,170,Int_to_Beh; Att_to_Beh; SN_to_Beh
+Widman2025,BryanEtAl2002,Bryan; Fisher; Fisher,2002,,girls,123,Int_to_Beh; Att_to_Beh; SN_to_Beh
+Widman2025,BryanEtAl2004,Bryan; Aiken; West,2004,,,147,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,BryanEtAl2005,Bryan; Rocheleau; Robbins; et al.,2005,,,230,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,BryanEtAl2007,Bryan; Ray; Cooper,2007,,,230,none of the four
+Widman2025,BryanEtAl2012,Bryan; Schmiege; Magnan,2012,,,637,none of the four
+Widman2025,BuziEtAl2009,Buzi; Smith; Weinman,2009,,black,401,none of the four
+Widman2025,BuziEtAl2009,Buzi; Smith; Weinman,2009,,hispanic,251,none of the four
+Widman2025,Caal2008,Caal,2008,,,77,none of the four
+Widman2025,CadelyEtAl2022,Cadely; Spears; Finnegan; et al.,2022,,boys,372,none of the four
+Widman2025,CadelyEtAl2022,Cadely; Spears; Finnegan; et al.,2022,,girls,429,none of the four
+Widman2025,CainEtAl2023,Cain; Salsabilian; Jones; et al.,2023,,,2892,none of the four
+Widman2025,CallahanEtAl2013a,Callahan; Caldwell Hooper; Thayer; et al.,2013,a,,596,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,CallahanEtAl2013b,Callahan; Montanaro; Magnan; et al.,2013,b,,282,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,CalvertEtAl2010,Calvert; Keenan Bucholz; Steger-May,2010,,,318,none of the four
+Widman2025,CarmackEtAl2015,Carmack; Lewis; Roncancio,2015,,,107,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,CastrucciMartin2002,Castrucci; Martin,2002,,,198,none of the four
+Widman2025,ChampionCollins2013a,Champion; Collins,2013,a,,546,none of the four
+Widman2025,ChanEtAl2011,Chan; Passetti; Garner; et al.,2011,,,9519,none of the four
+Widman2025,ClementsNolleEtAl2017,Clements-Nolle; Larson; Buttar; et al.,2017,,,232,none of the four
+Widman2025,ConradEtAl2017,Conrad; Queenan; Brown; et al.,2017,,,43,none of the four
+Widman2025,Cooper2015,Cooper,2015,,,81,SE_to_Beh
+Widman2025,CordovaEtAl2016a,Córdova; Heinze; Mistry; et al.,2016,a,,513,none of the four
+Widman2025,CoyleEtAl2012,Coyle; Franks; Glassman; et al.,2012,,,543,none of the four
+Widman2025,CrosbyEtAl2004c,Crosby; Salazar; DiClemente; et al.,2004,c,,211,none of the four
+Widman2025,CrosbyEtAl2009,Crosby; Hanson; Rager,2009,,,73,none of the four
+Widman2025,CrosbyEtAl2013a,Crosby; DiClemente; Salazar; et al.,2013,a,,242,SN_to_Beh
+Widman2025,CrosbyEtAl2013b,Crosby; Voisin; DiClemente; et al.,2013,b,,566,SE_to_Beh
+Widman2025,CrosbyEtAl2020,Crosby; Kipke; Kubicek,2020,,,399,none of the four
+Widman2025,CubillaBatista2018,Cubilla-Batista,2018,,,53,none of the four
+Widman2025,DeRosaEtAl2010,De Rosa; Ethier; Kim; et al.,2010,,,362,none of the four
+Widman2025,DeardorffEtAl2010,Deardorff; Tschann; Flores; et al.,2010,,boys,347,none of the four
+Widman2025,DeardorffEtAl2010,Deardorff; Tschann; Flores; et al.,2010,,girls,403,none of the four
+Widman2025,DemboEtAl2009,Dembo; Belenko; Childs; et al.,2009,,,940,none of the four
+Widman2025,DePadillaEtAl2011,DePadilla; Windle; Wingood; et al.,2011,,calibration sample,300,SN_to_Beh
+Widman2025,DePadillaEtAl2011,DePadilla; Windle; Wingood; et al.,2011,,validation sample,400,SN_to_Beh
+Widman2025,DiamantWilsonLeathers2020,Diamant-Wilson; Leathers,2020,,,113,none of the four
+Widman2025,DiFioreEtAl2023,DiFiore; Wood; Jenssen; et al.,2023,,,40197,none of the four
+Widman2025,DonenbergEtAl2002,Donenberg; Wilson; Emerson; et al.,2002,,boys,93,none of the four
+Widman2025,DonenbergEtAl2002,Donenberg; Wilson; Emerson; et al.,2002,,girls,76,none of the four
+Widman2025,DonenbergEtAl2011,Donenberg; Emerson; Mackesy-Amiti,2011,,,82,none of the four
+Widman2025,DudleyEtAl2002,Dudley; O'Sullivan; Moreau,2002,,,106,none of the four
+Widman2025,DudleyEtAl2004,Dudley; Rostosky; Korfhage; et al.,2004,,,154,none of the four
+Widman2025,EatonEtAl2006,Eaton; Kann; Kinchen; et al.,2006,,boys,2172,none of the four
+Widman2025,EatonEtAl2006,Eaton; Kann; Kinchen; et al.,2006,,girls,2431,none of the four
+Widman2025,EatonEtAl2008,Eaton; Kann; Kinchen; et al.,2008,,boys,2429,none of the four
+Widman2025,EatonEtAl2008,Eaton; Kann; Kinchen; et al.,2008,,girls,2520,none of the four
+Widman2025,EatonEtAl2010,Eaton; Kann; Kinchen; et al.,2010,,boys,2627,none of the four
+Widman2025,EatonEtAl2010,Eaton; Kann; Kinchen; et al.,2010,,girls,2779,none of the four
+Widman2025,Eaton2012,Eaton,2012,,boys,2472,none of the four
+Widman2025,Eaton2012,Eaton,2012,,girls,2523,none of the four
+Widman2025,EllisHernandez2009,Ellis-Hernandez,2009,,,80,SN_to_Beh; SE_to_Beh
+Widman2025,ElzeEtAl2001,Elze; Auslander; McMillen; et al.,2001,,,119,none of the four
+Widman2025,EspinosaHernandez2010,Espinosa-Hernandez,2010,,,155,Att_to_Beh; SE_to_Beh
+Widman2025,EstradaMartinezEtAl2021,Estrada-Martínez; Grossman; Richer,2021,,,474,none of the four
+Widman2025,EvansPaulson2020,Evans-Paulson,2020,,,272,none of the four
+Widman2025,EvansPaulsonunderreview,Evans-Paulson,under review,,,886,SN_to_Beh; SE_to_Beh
+Widman2025,FasulaEtAl2018,Fasula; Gray; Vereen; et al.,2018,,,188,none of the four
+Widman2025,FedinaEtAl2016,Fedina; Howard; Wang; et al.,2016,,,513,none of the four
+Widman2025,FeldsteinEwingEtAl2018,Feldstein Ewing; Hudson; Caouette; et al.,2018,,,169,none of the four
+Widman2025,FiniganCarrEtAl2021,Finigan-Carr; Craddock; Johnson,2021,,,228,none of the four
+Widman2025,FortenberryEtAl2010,Fortenberry; Schick; Herbenick; et al.,2010,,,231,none of the four
+Widman2025,GershEtAl2022,Gersh; Richardson; Coker; et al.,2022,,,420,none of the four
+Widman2025,GhobadzadehEtAl2016,Ghobadzadeh; Sieving; Gloppen,2016,,,253,none of the four
+Widman2025,GillmanEtAl2018,Gillman; Yeater; Feldstein Ewing; et al.,2018,,,301,none of the four
+Widman2025,GoldsteinEtAl2013,Goldstein; Upadhyay; Raine,2013,,,1194,Att_to_Beh
+Widman2025,GrigsbyEtAl2018,Grigsby; Forster; Tsai; et al.,2018,,boys,631,none of the four
+Widman2025,GrigsbyEtAl2018,Grigsby; Forster; Tsai; et al.,2018,,girls,470,none of the four
+Widman2025,GrossmanEtAl2008,Grossman; Hadley; Brown; et al.,2008,,,466,none of the four
+Widman2025,Grossman2018,Grossman,2018,,,302,none of the four
+Widman2025,GrossmanEtAl2019,Grossman; Lynch; Richer; et al.,2019,,,306,none of the four
+Widman2025,GrossmanEtAl2021,Grossman; DeSouza; Richer; et al.,2021,,,206,none of the four
+Widman2025,GrunbaumEtAl2002,Grunbaum; Kann; Kinchen; et al.,2002,,boys,2218,none of the four
+Widman2025,GrunbaumEtAl2002,Grunbaum; Kann; Kinchen; et al.,2002,,girls,2316,none of the four
+Widman2025,GrunbaumEtAl2004,Grunbaum; Kann; Kinchen; et al.,2004,,boys,2503,none of the four
+Widman2025,GrunbaumEtAl2004,Grunbaum; Kann; Kinchen; et al.,2004,,girls,2541,none of the four
+Widman2025,Ha2009,Ha,2009,,,146,Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,HabelEtAl2010,Habel; Dittus; De Rosa; et al.,2010,,,3188,none of the four
+Widman2025,HadleyEtAl2009,Hadley; Brown; Lescano; et al.,2009,,,485,none of the four
+Widman2025,HaleyEtAl2013b,Haley; Puskar; Terhorst; et al.,2013,b,,613,Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,HalpernFelsherEtAl2004,Halpern-Felsher; Kropp; Boyer; et al.,2004,,boys,144,Int_to_Beh; Att_to_Beh
+Widman2025,HalpernFelsherEtAl2004,Halpern-Felsher; Kropp; Boyer; et al.,2004,,girls,112,Int_to_Beh; Att_to_Beh
+Widman2025,HarperEtAl2017,Harper; Dittus; Steiner; et al.,2017,,,1126,none of the four
+Widman2025,HatcherEtAl2017,Hatcher; King; Evans; et al.,2017,,,105,none of the four
+Widman2025,Hernandez2013,Hernandez,2013,,,110,none of the four
+Widman2025,HigginsWang2015,Higgins; Wang,2015,,boys,1090,none of the four
+Widman2025,HigginsWang2015,Higgins; Wang,2015,,girls,1183,none of the four
+Widman2025,HoehnEtAl2016,Hoehn; FitzGerald; Bhatt; et al.,2016,,,106,none of the four
+Widman2025,HogbenEtAl2006,Hogben; Liddon; Pierce; et al.,2006,,,519,Int_to_Beh; Att_to_Beh
+Widman2025,HongEtAl2016,Hong; Voisin; Cho; et al.,2016,,,638,none of the four
+Widman2025,HongKimEtAl2019,Hong; Kim; Lee; et al.,2019,,,277,none of the four
+Widman2025,HoustonEtAl2007,Houston; Fang; Husman; et al.,2007,,,390,none of the four
+Widman2025,HutchinsonEtAl2003,Hutchinson; Jemmott; Sweet Jemmott; et al.,2003,,,219,none of the four
+Widman2025,HutchinsonMontgomery2007,Hutchinson; Montgomery,2007,,,488,none of the four
+Widman2025,Kamke2018,Kamke,2018,,,19,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,KanEtAl2021,Kan; Knowles; Peniche; et al.,2021,,,1093,none of the four
+Widman2025,KannEtAl2014,Kann; Kinchen; Shanklin; et al.,2014,,boys,2299,none of the four
+Widman2025,KannEtAl2014,Kann; Kinchen; Shanklin; et al.,2014,,girls,2248,none of the four
+Widman2025,KannEtAl2016,Kann; Olsen; McManus; et al.,2016,,boys,2072,none of the four
+Widman2025,KannEtAl2016,Kann; Olsen; McManus; et al.,2016,,girls,2073,none of the four
+Widman2025,KannEtAl2018,Kann; McManus; Harris; et al.,2018,,boys,1678,none of the four
+Widman2025,KannEtAl2018,Kann; McManus; Harris; et al.,2018,,girls,1906,none of the four
+Widman2025,Kantor2016,Kantor,2016,,,180,none of the four
+Widman2025,KapadiaEtAl2012,Kapadia; Frye; Bonner; et al.,2012,,,92,SN_to_Beh; SE_to_Beh
+Widman2025,KapunguEtAl2010,Kapungu; Baptiste; Holmbeck; et al.,2010,,,149,none of the four
+Widman2025,KattariEtAl2019,Kattari; Walls; Atteberry-Ash; et al.,2019,,,4834,none of the four
+Widman2025,KatzEtAl2021,Katz; Hamilton; Rosenthal; et al.,2021,,AMIS,1386,none of the four
+Widman2025,KatzEtAl2021,Katz; Hamilton; Rosenthal; et al.,2021,,YRBS,953,none of the four
+Widman2025,KazemiEtAl2012,Kazemi; Sun; Nies; et al.,2012,,,184,none of the four
+Widman2025,KellyEtAl2000,Kelly; Bair; Baillargeon; et al.,2000,,,200,none of the four
+Widman2025,KennedyEtAl2012,Kennedy; Tucker; Green; et al.,2012,,,240,Att_to_Beh
+Widman2025,KerriganEtAl2006,Kerrigan; Witt; Glass; et al.,2006,,,343,none of the four
+Widman2025,KimEtAl2018,Kim; Harty; Takahashi; et al.,2018,,,638,none of the four
+Widman2025,KingEtAl2015,King; Hatcher; Blakey; et al.,2015,,,104,none of the four
+Widman2025,KingreePhan2002,Kingree; Phan,2002,,,205,none of the four
+Widman2025,KingreeBetz2003,Kingree; Betz,2003,,,210,Att_to_Beh
+Widman2025,KnoppEtAl2023,Knopp; Huntington; Owen; et al.,2023,,,955,SE_to_Beh
+Widman2025,KnowlesEtAl2020,Knowles; Rinehart; Steinberg; et al.,2020,,,752,none of the four
+Widman2025,KoenigEtAl2010,Koenig; Pals; Chandwani; et al.,2010,,,65,none of the four
+Widman2025,KoniakGriffinEtAl2003,Koniak-Griffin; Lesser; Uman; et al.,2003,,,572,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,KuoEtAl2014,Kuo; Zlotnick; Raker; et al.,2014,,,111,none of the four
+Widman2025,Lantos2017,Lantos,2017,,boys,177,none of the four
+Widman2025,Lantos2017,Lantos,2017,,girls,103,none of the four
+Widman2025,LebronEtAl2017,Lebron; Stoutenberg; Janowsky; et al.,2017,,,550,none of the four
+Widman2025,LefkowitzEtAl2014,Lefkowitz; Shearer; Gillen; et al.,2014,,boys,109,none of the four
+Widman2025,LefkowitzEtAl2014,Lefkowitz; Shearer; Gillen; et al.,2014,,girls,136,none of the four
+Widman2025,LescanoEtAl2006,Lescano; Vazquez; Brown; et al.,2006,,,1206,none of the four
+Widman2025,LescanoEtAl2007,Lescano; Brown; Miller; et al.,2007,,,90,SE_to_Beh
+Widman2025,LesterEtAl2010,Lester; Stein; Bursch; et al.,2010,,,264,none of the four
+Widman2025,LevyEtAl2009,Levy; Sherritt; Gabrielli; et al.,2009,,,305,none of the four
+Widman2025,LiverpoolEtAl2002,Liverpool; McGhee; Loulis; et al.,2002,,,37,none of the four
+Widman2025,LopezEtAl2011,Lopez; Kopak; Robillard; et al.,2011,,,813,SE_to_Beh
+Widman2025,Macapagal2018,Macapagal,2018,,,234,none of the four
+Widman2025,ManloveEtAl2008,Manlove; Ikramullah; Terry-Humen,2008,,,285,none of the four
+Widman2025,ManningEtAl2009,Manning; Flanigan; Giordano; et al.,2009,,,269,none of the four
+Widman2025,MarkhamEtAl2003,Markham; Tortolero; Escobar-Chaves; et al.,2003,,,664,none of the four
+Widman2025,MarkhamEtAl2009,Markham; Fleschler Peskin; Addy; et al.,2009,,,95,none of the four
+Widman2025,MarsigliaEtAl2006,Marsiglia; Nieri; Stiffman,2006,,,89,none of the four
+Widman2025,MartinezGarcia2011,Martínez-García,2011,,boys,256,Int_to_Beh
+Widman2025,MartinezGarcia2011,Martínez-García,2011,,girls,247,Int_to_Beh
+Widman2025,McCauley2018,McCauley,2018,,,135,none of the four
+Widman2025,MecaEtAl2017,Meca; Sabet; Farrelly; et al.,2017,,LA,302,none of the four
+Widman2025,Mendez2011,Mendez,2011,,,181,SE_to_Beh
+Widman2025,MillerEtAl2020,Miller; Briggs; Elkins; et al.,2020,,,2111,none of the four
+Widman2025,MpofuEtAl2023,Mpofu; Underwood; Thornton; et al.,2023,,boys,1529,none of the four
+Widman2025,MpofuEtAl2023,Mpofu; Underwood; Thornton; et al.,2023,,girls,1720,none of the four
+Widman2025,NelsonEtAl2019a,Nelson; Pantalone; Carey,2019,a,,118,none of the four
+Widman2025,NelsonEtAl2020,Nelson; Perry; Stout; et al.,2020,,,35,none of the four
+Widman2025,NicholsEtAl2016,Nichols; Javdani; Rodriguez; et al.,2016,,no pregnant sibling,159,none of the four
+Widman2025,NicholsEtAl2016,Nichols; Javdani; Rodriguez; et al.,2016,,pregnant sibling,52,none of the four
+Widman2025,OcasioEtAl2016,Ocasio; Feaster; Prado,2016,,,291,none of the four
+Widman2025,Ortega2011,Ortega,2011,,,586,SE_to_Beh
+Widman2025,OshriEtAl2011,Oshri; Tubman; Jaccard,2011,,,394,none of the four
+Widman2025,OshriEtAl2012,Oshri; Tubman; Burnette,2012,,,394,none of the four
+Widman2025,Parks2014,Parks,2014,,,132,SE_to_Beh
+Widman2025,PearsonEtAl2022,Pearson; Wall; Sharp,2022,,,180,Att_to_Beh
+Widman2025,Poindexter2017,Poindexter,2017,,,139,none of the four
+Widman2025,Prinstein2012,Prinstein,2012,,,323,Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,PuckettEtAl2017b,Puckett; Newcomb; Garofalo; et al.,2017,b,,450,none of the four
+Widman2025,RasberryEtAl2018,Rasberry; Condron; Lesesne; et al.,2018,,,322,none of the four
+Widman2025,ReganTubman2020,Regan; Tubman,2020,,,383,none of the four
+Widman2025,RichEtAl2014,Rich; Robertson; Wilson,2014,,,273,none of the four
+Widman2025,RizzoEtAl2012,Rizzo; Hunter; Lang; et al.,2012,,,261,SE_to_Beh
+Widman2025,RizzoEtAl2020,Rizzo; Joppa; Barker; et al.,2020,,,39,none of the four
+Widman2025,RobbinsBryan2004,Robbins; Bryan,2004,,,300,none of the four
+Widman2025,RobbinsEtAl2020,Robbins; Wejnert; Balaji; et al.,2020,,all (13-18 years),568,none of the four
+Widman2025,RobbinsEtAl2020,Robbins; Wejnert; Balaji; et al.,2020,,old (16-18 years),443,none of the four
+Widman2025,RobertsonEtAl2006,Robertson; Stein; Baird-Thomas,2006,,boys,328,Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,RobertsonEtAl2006,Robertson; Stein; Baird-Thomas,2006,,girls,195,Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,RobinsonEtAl2007,Robinson; Holmbeck; Paikoff,2007,,,189,none of the four
+Widman2025,RobinsonEspelage2013,Robinson; Espelage,2013,,,11337,none of the four
+Widman2025,Rosenbaum2014,Rosenbaum,2014,,,64,none of the four
+Widman2025,RosengardEtAl2001,Rosengard; Adler; Gurvey; et al.,2001,,,193,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,SaftnerEtAl2021,Saftner; Pruitt; McRee,2021,,boys,410,none of the four
+Widman2025,SaftnerEtAl2021,Saftner; Pruitt; McRee,2021,,girls,327,none of the four
+Widman2025,SaintEloiCadelyEtAl2020,Saint-Eloi Cadely; Finnegan; Spears; et al.,2020,,c1,878,none of the four
+Widman2025,SaintEloiCadelyEtAl2020,Saint-Eloi Cadely; Finnegan; Spears; et al.,2020,,c2,789,none of the four
+Widman2025,SalazarEtAl2009a,Salazar; Crosby; DiClemente; et al.,2009,a,,194,none of the four
+Widman2025,SalesEtAl2007,Sales; DiClemente; Rose; et al.,2007,,,192,none of the four
+Widman2025,SalesEtAl2012,Sales; Brown; DiClemente; et al.,2012,,,701,none of the four
+Widman2025,SalesEtAl2014,Sales; Monahan; Brooks; et al.,2014,,,352,none of the four
+Widman2025,Schmid2012,Schmid,2012,,,32,none of the four
+Widman2025,SchmiegeEtAl2009,Schmiege; Levin; Bryan,2009,,,409,none of the four
+Widman2025,SchusterEtAl2013,Schuster; Mermelstein; Wakschlag,2013,,boys,484,none of the four
+Widman2025,SchusterEtAl2013,Schuster; Mermelstein; Wakschlag,2013,,girls,661,none of the four
+Widman2025,SchwartzEtAl2012,Schwartz; Unger; Rosiers; et al.,2012,,Los Angeles,150,none of the four
+Widman2025,SchwartzEtAl2012,Schwartz; Unger; Rosiers; et al.,2012,,Miami,152,none of the four
+Widman2025,Schweitzer2011,Schweitzer,2011,,,102,none of the four
+Widman2025,Scull2020,Scull,2020,,,160,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,Scull2022,Scull,2022,,,46,Int_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,SilvermanEtAl2011,Silverman; McCauley; Decker; et al.,2011,,,256,none of the four
+Widman2025,SmallEtAl2010,Small; Weinman; Buzi; et al.,2010,,,188,none of the four
+Widman2025,SmithEtAl2010,Smith; Buzi; Weinman,2010,,,759,none of the four
+Widman2025,SoEtAl2016,So; Voisin; Burnside; et al.,2016,,,638,none of the four
+Widman2025,SolorioEtAl2008,Solorio; Rosenthal; Milburn; et al.,2008,,,261,none of the four
+Widman2025,Somers2011,Somers,2011,,,194,none of the four
+Widman2025,SpitalnickEtAl2007,Spitalnick; DiClemente; Wingood; et al.,2007,,,715,none of the four
+Widman2025,StarasEtAl2012,Staras; Maldonado-Molina; Livingston; et al.,2012,,,1586,none of the four
+Widman2025,SteinbergEtAl2011,Steinberg; Grella; Boudov; et al.,2011,,,539,none of the four
+Widman2025,StickleyEtAl2014,Stickley; Koyanagi; Koposov; et al.,2014,,,671,none of the four
+Widman2025,StorholmEtAl2016,Storholm; Satre; Kapadia; et al.,2016,,,509,none of the four
+Widman2025,StorholmEtAl2018,Storholm; Ewing; Holliday; et al.,2018,,,616,none of the four
+Widman2025,StultsEtAl2016,Stults; Javdani; Greenbaum; et al.,2016,,,528,none of the four
+Widman2025,SwensonEtAl2010,Swenson; Rizzo; Brown; et al.,2010,,,564,Int_to_Beh; SE_to_Beh
+Widman2025,TassiopoulosEtAl2013,Tassiopoulos; Moscicki; Mellins; et al.,2013,,,99,none of the four
+Widman2025,TeitelmanEtAl2008a,Teitelman; Ratcliffe; Cederbaum,2008,a,,118,none of the four
+Widman2025,TeitelmanEtAl2008b,Teitelman; Ratcliffe; Morales-Aleman; et al.,2008,b,,56,none of the four
+Widman2025,Tercek2008,Tercek,2008,,,93,none of the four
+Widman2025,TevendaleEtAl2009,Tevendale; Lightfoot; Slocum,2009,,boys,107,none of the four
+Widman2025,TevendaleEtAl2009,Tevendale; Lightfoot; Slocum,2009,,girls,85,none of the four
+Widman2025,ThayerEtAl2014,Thayer; Montanaro; Weiland; et al.,2014,,,175,none of the four
+Widman2025,ThomaHuebner2014,Thoma; Huebner,2014,,,206,none of the four
+Widman2025,Thoma2017,Thoma,2017,,,367,none of the four
+Widman2025,ThomaHuebner2018,Thoma; Huebner,2018,,,838,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,ThompsonAuslander2011,Thompson; Auslander,2011,,,316,none of the four
+Widman2025,Thornell2002,Thornell,2002,,,27,none of the four
+Widman2025,ThorntonEtAl2019,Thornton; Frick; Ray; et al.,2019,,,1179,none of the four
+Widman2025,TolouShamsEtAl2012a,Tolou-Shams; Hadley; Conrad; et al.,2012,a,,53,none of the four
+Widman2025,TolouShamsEtAl2012b,Tolou-Shams; Houck; Nugent; et al.,2012,b,,52,none of the four
+Widman2025,TolouShamsEtAl2019,Tolou-Shams; Brown; Marshall; et al.,2019,,,423,none of the four
+Widman2025,TschannEtAl2010,Tschann; Flores; de Groat; et al.,2010,,,395,none of the four
+Widman2025,TuckerEtAl2019,Tucker; Shih; Pedersen; et al.,2019,,,754,none of the four
+Widman2025,Turner2009,Turner,2009,,,611,none of the four
+Widman2025,TurnerEtAl2011,Turner; Latkin; Sonenstein; et al.,2011,,,617,none of the four
+Widman2025,TzilosWernetteEtAl2018,Tzilos Wernette; Bonar; Blow; et al.,2018,,,646,none of the four
+Widman2025,UdellEtAl2011b,Udell; Donenberg; Emerson,2011,b,,40,none of the four
+Widman2025,UdellEtAl2017,Udell; Hotton; Emerson; et al.,2017,,,229,none of the four
+Widman2025,UdoEtAl2016,Udo; Lewis; Tobin; et al.,2016,,,1233,none of the four
+Widman2025,UnderwoodEtAl2020,Underwood; Brener; Thornton; et al.,2020,,boys,1455,none of the four
+Widman2025,UnderwoodEtAl2020,Underwood; Brener; Thornton; et al.,2020,,girls,1630,none of the four
+Widman2025,VillarruelEtAl2007,Villarruel; Jemmott; Jemmott; et al.,2007,,,164,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,Voisin2012,Voisin,2012,,,550,none of the four
+Widman2025,VoisinEtAl2014,Voisin; Hotton; Neilands,2014,,,324,none of the four
+Widman2025,VoisinEtAl2017,Voisin; Harty; Kim; et al.,2017,,,638,none of the four
+Widman2025,VolpeEtAl2013,Volpe; Hardie; Cerulli; et al.,2013,,,155,none of the four
+Widman2025,WashingtonEtAl2009,Washington; Wang; Browne,2009,,,1865,none of the four
+Widman2025,WeinmanEtAl2008,Weinman; Small; Buzi; et al.,2008,,,277,SN_to_Beh
+Widman2025,WescheDicksonGomez2019a,Wesche; Dickson-Gomez,2019,a,,155,none of the four
+Widman2025,WidmanEtAl2014a,Widman; Choukas-Bradley; Helms; et al.,2014,a,,55,none of the four
+Widman2025,WidmanEtAl2014b,Widman; Nesi; Choukas-Bradley; et al.,2014,b,,64,none of the four
+Widman2025,Widman2015,Widman,2015,,,50,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,Widman2018,Widman,2018,,,111,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,Widman2019,Widman,2019,,,78,Int_to_Beh; Att_to_Beh; SN_to_Beh; SE_to_Beh
+Widman2025,WienerEtAl2007,Wiener; Battles; Wood,2007,,,16,none of the four
+Widman2025,WintersEtAl2008,Winters; Botzet; Fahnhorst; et al.,2008,,,89,none of the four
+Widman2025,WrightEtAl2020,Wright; Herbenick; Paul,2020,,,96,none of the four
 Zaremohzzabieh2019,ChinchillaGarcia2017,Chinchilla; Garcia,2017,,,184,none of the four
 Zaremohzzabieh2019,UrbanKujinga2017,Urban; Kujinga,2017,,,1200,none of the four
 Zaremohzzabieh2019,UrbanTeise2015,Urban; Teise,2015,,,249,none of the four

@@ -227,3 +227,32 @@ Correcting TPB rows changes the README's headline numbers. The README, the figur
   - **`icc_z`.** The F test of 62 took a commitment that is off for dependence within sources (up to .874 of sound programs). By `studies/sim10-dependence-test` the test now takes the estimates without the commitments, and by `studies/sim11-small-relations` only relations with at least five estimates. Both rules were frozen before the runs. A check made afterwards, with all rows of the founding source left out as `qtp()` does by default, still found it past its cut-off in up to .095 of sound programs.
   - **`pit_commitment`.** In sound programs with few estimates per relation and exact commitments, the error of the estimated tau puts it past its cut-off: in up to .850 with two estimates per relation and .117 with five (`studies/sim8-check-severity/report/RECORD.md`, "Found afterwards").
   - The new rules themselves stay, because chance passes the old ones more often in the frozen studies.
+
+- **Decided 2027-01-01, on the open data questions of the TPB sheet** (`tools/data-open-decisions.md`). The maintainer was given eight questions. The answers:
+  - Estimates the sheet lacked (additions F to J, 22-ND-M, 22-ND-SK, 22-ND-BD): "Add all that qualify". Every printed pooled correlation over a review's full set of studies enters, if it was checked against the page and fits the label rules.
+  - The 17 benchmarks with a small SE (22-3): "Keep the printed SEs". They stay flagged, and the flag now gives the comparison.
+  - Starting points that rest on one behavior (22-7): "Simulate first". Nothing changed; the entry stays open.
+  - Our choices in carrying out the decisions of 2026-12-19, which still had to be confirmed (22-MC, P1-MC): "Confirm them all".
+  - Hagger and Hamilton (2024): "Plain averages". Rows 100 to 104 take the unadjusted correlations of supplement Table E1, and the ten missing cells of that table came in on the same basis.
+  - Subset rows of Rivis and Sheeran (2003) and Rivis et al. (2009) (22-A, 22-B, S7): "Keep, with a written exception". Rule 3 of `tools/data-labels-19.md` now has the exception, and the audit files mark all twelve rows as subset estimates.
+  - Self-efficacy for starting a business, and self-efficacy in the health reviews: "Same construct". The two entrepreneurship reviews enter `SE_to_Int` (.23 and .253).
+  - Altruism and knowledge (Bednall et al., 2013; Tang & Li, 2025): "Join altruism only".
+  - *Applied:* `data-raw/tpb-corrections-11.csv` (9 cells in 5 rows) and `data-raw/tpb-additions-23.csv` (55 rows, appended as rows 502 to 556). The sheet went from 501 rows, 208 labels and 267 scored rows to 556, 211 and 319. CRPS skill -.0219 (SE .0021; before -.0209, .0024), coverage .962 (.963), signed TQ 20.26 (17.59). md5 bc66845aa866f91dac13716a765e278e. The corrections alone would have given -.0218, .959 and 17.32.
+
+- **Calls made without asking, 2027-01-01.** Each can be reversed.
+  - *Trafimow et al. (2002) keep N 1,810.* Their own text implies about 1,950, but prints no such total. Accepted in substance on 2026-12-11. The choice hardly changes a score.
+  - *Leong et al. (2023): no rows with behavior.* The table prints one N (1,205) for all four relations, while the studies with these paths add up to 1,555. So the N of a pair is not settled.
+  - *Anticipated affective reactions (Conner et al., 2015) stay apart from anticipated regret,* which is only one of them.
+  - *Condom use at first sex (Widman et al., 2025) and the .11 for communication (Sheeran et al., 1999) stay out.* The constructs differ or are not settled.
+  - *Number of past donations (Bednall et al., 2013) counts as past behavior.* This follows the other past-behavior rows.
+  - *SE of row 537 (Schlaegel & Koenig, 2013, .23): .0082.* It follows the rule of 2026-12-21 for that paper (.01 x .23/.28, Table 7). The interval of the same table implies .0105 to .0125. The row lies just outside its 95% interval with the first (z -2.00) and inside with the others (z -1.89 and -1.80). Read it as a borderline case.
+  - *Precision of SEs and the N rule* are now written down in `data-raw/README.md`. They describe what the sheet did already.
+  - *`ESE_to_PDes` and `ESE_to_PF` keep their names.* No other source has these outcomes, so nothing is joined or split by the name.
+
+- **Doubts that stay with the applied rows, 2027-01-01.**
+  - Zaremohzzabieh et al. (2019): some inputs of three of the five values look like regression coefficients, but the printed averages come out only if they are converted as p-values. That is our recomputation, not a statement of the paper. For these three the stored SEs, by the N rule, are a fifth to a sixth of the random-effects SEs we get. For the other two, both agree.
+  - The altruism test is not independent of its starting point. One review is about blood donation and the other about organ donation, but the second pools studies of blood donation too. They share three altruism studies, and 19 papers over all relations (`data-raw/tpb-overlap/founder-overlap.csv`).
+  - Hagger and Hamilton (2024): the correlation of behavior and intention at the first occasion is filed as past behavior, although the text of the paper lists it among its intention-behavior results.
+  - Three starting points for descriptive norm rest on the Rivis and Sheeran (2003) subset.
+
+- **Open after 2027-01-01:** nine entries, listed at the head of `tools/data-open-decisions.md`.
