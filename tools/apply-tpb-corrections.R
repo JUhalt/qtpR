@@ -72,7 +72,7 @@
 # from the file, so the file must list every checked row. It comes after the
 # additions of issue 22 and before the moderator levels (the removals file
 # describes the sheet without that column, and would stop on a sheet that has
-# it). The ninth, tenth and eleventh corrections files and the additions of
+# it). The ninth to twelfth corrections files and the additions of
 # data-raw/tpb-additions-23.csv come later. They keep the row numbers of this
 # file valid, because added rows go to the end of the sheet and no later step
 # changes a row listed here:
@@ -106,7 +106,7 @@
 #
 #   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-10.csv
 #
-# The last two steps were decided on 2027-01-01. data-raw/tpb-corrections-11.csv
+# The last three steps were decided on 2027-01-01. data-raw/tpb-corrections-11.csv
 # gives the five rows of Hagger & Hamilton (2024) the values that are not
 # adjusted for study characteristics. data-raw/tpb-additions-23.csv then adds 55
 # printed estimates that the sheet lacked, as rows 502 to 556 (either order of
@@ -114,6 +114,16 @@
 #
 #   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-11.csv
 #   Rscript tools/apply-tpb-corrections.R add --file=data-raw/tpb-additions-23.csv
+#
+# data-raw/tpb-corrections-12.csv (issue 81) comes last, because it changes rows
+# 552, 553 and 556 of these additions. It sets row 112 (Kim & Hunter, 1993b)
+# apart, gives the five rows of Godin & Kok (1996) SEs from their printed study
+# correlations, and replaces three SEs of Zaremohzzabieh et al. (2019). Three
+# relations change their benchmark. The file lists the new commitments of their
+# rows one by one, because the apply step carries over a corrected value of a
+# benchmark, but does not choose a new benchmark:
+#
+#   Rscript tools/apply-tpb-corrections.R apply --file=data-raw/tpb-corrections-12.csv
 #
 # Preview writes nothing and scores with the working tree (pkgload).
 # Preview and apply check each old value, and remove checks every stored
@@ -145,7 +155,7 @@
 #   the sixth, then the additions of issue 22, then the checked rows, then
 #   the moderator levels, then the ninth file, which sets them apart, then
 #   the tenth, then the eleventh, then the additions of
-#   data-raw/tpb-additions-23.csv).
+#   data-raw/tpb-additions-23.csv, then the twelfth).
 
 path <- file.path("inst", "extdata", "tpb.csv")
 # Read every field as text so that the cells left alone are written back

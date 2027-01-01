@@ -596,7 +596,11 @@ stacking_hint <- function(d, mapped = character()) {
 #'   of the results, against .89 where it was above 0. Use this setting to
 #'   show results that no later evidence has touched, not to judge
 #'   calibration. Quantiles of a *t* distribution are no general repair
-#'   (`studies/reference-forms`).
+#'   (`studies/reference-forms`). With this setting read the CRPS skill and
+#'   not the log skill. When only a few earlier studies exist, the log skill
+#'   can make a wrong exact commitment look much worse than it is. A
+#'   commitment with an SD of its own, such as a first estimate or a review,
+#'   often looks better than it is (`studies/few-earlier-studies`).
 #' * **One tau shared by all relations** is not a safe way out. It did better
 #'   when tau was unrelated to the number of rows, but still failed in many
 #'   conditions with 2 or 3 rows. When small relations varied less or more
@@ -1709,8 +1713,8 @@ benchmark_plot <- function(d, relations) {
     ggplot2::geom_linerange(data = d[!is.na(d$se), ], aes(ymin = .data$estimate - half * .data$se, ymax = .data$estimate + half * .data$se,
                                                           colour = .data$state), show.legend = FALSE) +
     ggplot2::geom_point(aes(y = .data$estimate, colour = .data$state, shape = .data$state), fill = "white", size = 1.8) +
-    ggplot2::scale_colour_manual(values = stats::setNames(c(plot_colours, "grey55"), states), name = NULL, drop = FALSE) +
-    ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17, 21), states), name = NULL, drop = FALSE) +
+    ggplot2::scale_colour_manual(values = stats::setNames(c(plot_colours, "grey55"), states), name = NULL) +
+    ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17, 21), states), name = NULL) +
     ggplot2::facet_wrap(~panel) +
     ggplot2::scale_x_continuous(breaks = function(lim) unique(round(pretty(lim)))) +
     ggplot2::labs(x = "Publication year", y = "Estimate (analysis scale)",

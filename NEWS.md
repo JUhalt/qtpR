@@ -49,26 +49,34 @@ In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int
 
 ## The bundled planned-behavior data
 
-`tpb.csv` has 556 rows instead of 501. Five rows were corrected and 55 were added. 319 rows are scored instead of 267, in 46 relations instead of 35. The main message stays the same: the first published averages forecast later ones worse than a running meta-analysis does.
+`tpb.csv` has 556 rows instead of 501. Eleven rows were corrected and 55 were added. 323 rows are scored instead of 267, in 46 relations instead of 35. The main message stays the same: the first published averages forecast later ones worse than a running meta-analysis does.
 
 | | 1.0.0 | now |
 |---|---|---|
-| Mean absolute error | .119 | .116 |
-| CRPS skill (SE) | −.0209 (.0024) | −.0219 (.0021) |
-| Log-score skill (SE) | −.279 (.028) | −.296 (.026) |
-| 95% coverage | .963 | .962 |
-| Mean z, mean z^2 | −.34, .83 | −.33, .85 |
-| Variance-scaled signed TQ | 17.59 | 20.26 |
+| Mean absolute error | .119 | .108 |
+| CRPS skill (SE) | −.0209 (.0024) | −.0184 (.0018) |
+| Log-score skill (SE) | −.279 (.028) | −.272 (.025) |
+| 95% coverage | .963 | .969 |
+| Mean z, mean z^2 | −.34, .83 | −.29, .77 |
+| Variance-scaled signed TQ | 17.59 | 20.99 |
 
 TQ rises mainly because it is a sum and there are more rows.
 
+These changes were decided in two steps on one day. After the corrections and additions of the first step the CRPS skill was −.0219 (.0021), the coverage .962 and TQ 20.26, with 319 scored rows. The second step is the next three points. Their effects on the scores were known before they were decided.
+
+* **One starting value was set apart.** The commitment for attitude and intention was .65, from Kim and Hunter (1993b). About a quarter of the data behind it, and possibly more, are multiple correlations, by our comparison with an earlier review. They are another kind of statistic and are never smaller than simple correlations. The row stays in the data but is not scored. The next review, Van den Putte (1993), now gives the commitment: .60. This step alone changes the skill from −.0219 to −.0194, and the forecasts for this relation now miss by .12 on average instead of .16.
+* **Five rows of Godin and Kok (1996) got an SE.** The review prints none, but it prints the correlations that it averaged. Their SD divided by the square root of their number is, by proof, a right SE for a simple average if the studies are independent and share one mean. These rows could not be scored before. Two of them are now the commitments for perceived behavioral control with intention (.46) and with behavior (.39). They replace values from a review of exercise alone. This step alone gives −.0210.
+* **Three SEs of Zaremohzzabieh et al. (2019) were replaced.** These are rows that were added in the first step. Their SEs were five to six times too small, because they left out the differences between studies. The review's own method, applied to its table of studies, gives .087, .081 and .068. This step alone gives −.0218. The review prints some entries in a way that leaves their meaning open; `data-raw/README.md` has a note on eight of its rows.
 * **Five corrected rows.** The rows of Hagger and Hamilton (2024) held correlations adjusted for study characteristics. They now hold the unadjusted correlations that the paper prints in its supplement, as the rows of other reviews do. They are .11 lower. With this step alone the CRPS skill is −.0218 and the coverage .959. See `data-raw/tpb-corrections-11.csv`.
 * **55 added rows.** The maintainer decided that every printed average over a review's full set of studies belongs in the sheet if it has a usable SE and fits the label rules. 38 such averages were known from an earlier audit, ten come from that supplement, and seven come from other reviews from 2015 on, which were searched on the same day. Each was checked against the page. See `data-raw/tpb-additions-23.csv`; `data-raw/README.md` says what was searched and what was left out.
-* **New relations.** Past behavior with attitude, subjective norm and perceived behavioral control (`PastBeh_to_Att`, `PastBeh_to_SN`, `PastBeh_to_PBC`). They and `Altruism_to_Int` start from an added row. No other starting point changed.
+* **New relations.** Past behavior with attitude, subjective norm and perceived behavioral control (`PastBeh_to_Att`, `PastBeh_to_SN`, `PastBeh_to_PBC`). They and `Altruism_to_Int` start from an added row. With the three changes above (`Att_to_Int`, `PBC_to_Int` and `PBC_to_Beh`) these are all starting points that are new or changed.
 * **Two choices about labels are ours,** not statements of the papers. Self-efficacy for starting a business counts as self-efficacy when it predicts intention. Altruism counts as one construct in a review of blood donation and a review of organ donation.
-* **Starting points from one kind of behavior.** 27 of the 46 relations start from a review of a single behavior domain (19 of 35 before). Such a start stays the commitment. By calculation and in a simulation it adds little over these relations together (at most .012 to the miss rate), because most later reviews are about one behavior each, too. This does not say that the theory is right. In eight relations it can add more; the README names them (`studies/sim21-one-behavior-start`).
-* **Shared primary studies.** 61 of the 319 scored rows share at least one listed study with their starting point, and for 71 a study list is missing. Without the 61 rows the CRPS skill is −.025 and the coverage .953. See `data-raw/tpb-overlap`.
-* **Nine points about the data are still open.** `tools/data-open-decisions.md` lists them.
+* **Starting points from one kind of behavior.** 25 of the 46 relations start from a review of a single behavior domain (19 of 35 before). Such a start stays the commitment. Over these relations together it adds little (at most .012 to the miss rate in a simulation, at most .016 by calculation for the present sheet), because most later reviews are about one behavior each, too. This does not say that the theory is right. In seven relations it can add more; the README names them (`studies/sim21-one-behavior-start`).
+* **Shared primary studies.** 79 of the 323 scored rows share at least one listed study with their starting point, and for 71 a study list is missing. Without the 79 rows the CRPS skill is −.021 and the coverage .959. See `data-raw/tpb-overlap`.
+* **On what the SEs of the starting points rest** is now in a file, `data-raw/tpb-benchmark-se-basis.csv`. 27 of the 46 leave out the differences between studies. With an SE that includes them, in the 25 relations where the review prints enough, the skill would be −.0186 and the coverage the same.
+* **`qtp_check()` finds other things in this sheet than in the one of 1.0.0.** `coverage_wide` has a new note, for `PBC_to_Beh`: all 22 forecasts lie inside their intervals. `icc_skill` and `skill_log_tails` no longer give a note. `influence_relation` no longer gives one for `Att_to_Int`; for the CRPS skill it now names `SN_to_Beh`. The notes about tau now name partly other relations. For `trend` see above.
+* **The test behind the coverage checks was repeated for this sheet,** with the same result (`studies/sim23-coverage-sheet`). Chance gives a warning in at most .0247 of programs per direction if tau is known. `?qtp_check` has the new numbers.
+* **Three points about the data are still open.** They need data or papers that are not at hand. `tools/data-open-decisions.md` lists them.
 * The studies keep their published numbers. `studies/README.md` says which commit holds the sheet they used.
 * The regression fixture of the tests was made again from the new sheet. With the sheet of 1.0.0 the code still gives the old fixture.
 
@@ -100,12 +108,12 @@ TQ rises mainly because it is a sum and there are more rows.
 * `qtp_aggregate()`: its standard errors, too, are about the scored commitments only.
 * `qtp_versions()` and `qtp_compare()`: how the paired tests do when effects are not normal. The CRPS test keeps its error rate with more kinds of effects when two commitments err as often upwards as downwards. With skewed effects both tests take a side between commitments on opposite sides of the mean.
 * Use Fisher z for correlations. `qtp_accuracy()` asked for it only with samples below about 100. Now it says how far off the reference is with raw correlations, and why weights by sample size do not repair everything. `qtp_tau()`, `qtp_hq()`, `qtp_founders()`, `qtp_overlap()` and the check `pet` say what raw correlations do to them (`studies/reference-forms`).
-* `qtp()`: why the intervals of `tau = "prequential"` are often too narrow.
+* `qtp()`: why the intervals of `tau = "prequential"` are often too narrow, and why one should then read the CRPS skill and not the log skill (`studies/few-earlier-studies`).
 * `qtp_progress()`: how often the tests of a stable effect reject when effects are not normal.
 
 ## Studies
 
-* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together` and `studies/reference-forms`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together`, `studies/reference-forms`, `studies/few-earlier-studies` and `studies/size-of-a-miss`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
 
 # qtpR 1.0.0
 

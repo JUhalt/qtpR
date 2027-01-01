@@ -4,7 +4,7 @@
 # (the snapshot was first made at commit 83e05d3, before the study-level
 # checkpoint functions were added, and remade on 2026-12-11 after the data
 # corrections of issue #8 and again after each later change of the data, last on
-# 2027-01-01, when 5 rows were corrected and 55 added):
+# 2027-01-01, when 11 rows were corrected and 55 added):
 #
 #   Rscript tools/make-regression-snapshot.R
 #

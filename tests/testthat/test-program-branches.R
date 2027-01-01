@@ -535,6 +535,12 @@ test_that("the benchmark plot shows each commitment and the estimates it forecas
   expect_equal(d$x[2:3], c(2001.9, 2002.1))
   expect_identical(nrow(ggplot2::layer_data(p, 4)), 6L)
   expect_identical(nrow(ggplot2::layer_data(p, 5)), 7L)
+  # The legend names only the states that the picture shows
+  states <- function(p) lapply(c("colour", "shape"), function(a) ggplot2::ggplot_build(p)$plot$scales$get_scales(a)$get_limits())
+  all <- c("inside its interval", "outside its interval", "not scored")
+  expect_identical(states(p), list(all, all))
+  fit <- suppressWarnings(qtp(benchmark_data()[-c(1, 5, 6), ], commitment = "provided", tau = .05))
+  expect_identical(states(plot(fit, type = "benchmark")), list(all[1:2], all[1:2]))
 })
 
 test_that("the benchmark plot draws the asked relations, by default the four with most scores", {
