@@ -28,7 +28,7 @@ The second family measures the gain over a prediction of zero. That mixes accura
 
 **When does a program make progress?** `vignette("lakatos", package = "qtpR")` shows which part of Lakatos's question the scores answer and which part stays your judgment. It also shows what to do when a prediction fails: the miss counts against the theory together with the assumptions behind the number.
 
-**What comes next?** The [roadmap](https://github.com/JUhalt/qtpR/issues/87) lists the planned versions.
+**What comes next?** The [roadmap](https://github.com/JUhalt/qtpR/blob/main/ROADMAP.md) lists the planned versions.
 
 [Install](#install) · [Quick start](#quick-start) · [History](#a-short-history) · [What the scores measure](#what-the-scores-measure) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data) · [Worked example](#worked-example-eight-tpb-intentionbehavior-reviews-19882011) · [Checking assumptions](#checking-assumptions) · [Your own data](#use-your-own-data) · [Theory revisions](#theory-revisions) · [Status](#status-and-validation)
 
