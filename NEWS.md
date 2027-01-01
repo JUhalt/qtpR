@@ -1,6 +1,6 @@
 # qtpR (development version)
 
-`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. No score, interval or p-value of earlier versions changed.
+`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Two of its checks give a note where they gave a warning. The texts say more exactly what the scores show and what they do not. No score or interval of earlier versions changed. The p-value of the check `icc_z` did, because it has a new test (see below).
 
 ## Two new tests in `qtp_check()`
 
@@ -22,6 +22,13 @@ Two checks of `qtp_check()` warned too often although nothing was wrong with the
 * **`trend` in a relation where a source gives several estimates.** The test takes the estimates as independent. With two correlated estimates from each source, chance alone gave a warning in up to .157 of sound programs (`studies/sim14-simple-methods`). With one estimate per source it can still warn. The table `trend` of the result has a new column `sources`, the number of sources in each relation.
 
 In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. In the intention-behavior example the warning of `trend` is now a note, because some papers give several samples.
+
+## A better test of dependence
+
+* **`icc_z` has a new test** of whether a source errs in the same direction in different relations. It looks at how far each estimate lies above or below the mean of its relation, swaps above and below for whole relations at random, and counts how often chance gives as much agreement within sources. The old F test passed its cut-off of .025 in up to .158 of programs with independent rows. The new one keeps its level of .05, also with an estimated tau and with few estimates per relation, as long as small studies do not give larger estimates: by proof, and in a simulation with rules fixed before the run (`studies/sim20-check-levels`). `icc_p` is now .05. The check still gives at most a note, because the test is not reliable when small studies give larger estimates.
+* **The new test needs at least six relations that are linked by shared sources.** Six are enough to compute it but not to find much: a correlation of .3 was found in .15 to .30 of programs with six relations of five estimates, and in .61 to .90 with 32. With fewer, `icc_z` says that it could not be tested and gives the design effect, as a note if it is high. So it no longer tests the dependence of rows within one relation. In the intergroup-threat example the old test was past its cut-off (p < 1e-6), and in the intention-behavior example it was not (p = .08). Both now give only the design effect (3.4 and 8.1), because they have two relations and one. The bundled planned-behavior data stay past the cut-off (p = .004).
+* `pit_commitment` stays at most a note, also with a supplied tau. The same study showed that the test blames right commitments in up to .79 of programs when the supplied tau is 1.5 times the true one. To ask which commitments are off, use `commitment_off`. With few estimates per relation it finds little. If all commitments may be off in the same direction, a t test of the mean error of each source finds more (see `?qtp_check`).
+* The random numbers of `qtp_check()` no longer depend on the generator that you have chosen with `RNGkind()`.
 
 ## What the texts now say
 
