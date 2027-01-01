@@ -1,0 +1,29 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Sheeran1998,Abraham; Sheeran; Abrams; et al.,Abraham,1996,,women,81,Int_to_Beh,7,
+Sheeran1998,Abraham; Sheeran; Abrams; et al.,Abraham,1996,,men,41,Int_to_Beh,7,
+Sheeran1998,Boldero; Moore; Rosenthal,Boldero,1992,,women,95,Int_to_Beh,7,
+Sheeran1998,Boldero; Moore; Rosenthal,Boldero,1992,,men,49,Int_to_Beh,7,
+Sheeran1998,Breakwell; Millward; Fife-Shaw,Breakwell,1994,,,63,Int_to_Beh,7,
+Sheeran1998,Bryan; Aiken; West,Bryan,1996,,women,81,Int_to_Beh,7,
+Sheeran1998,de Wit; van Griensven; Kok; et al.,de Wit,1993,,gay men,244,Int_to_Beh,7,
+Sheeran1998,Fisher,Fisher,1984,,men,44,Int_to_Beh,7,
+Sheeran1998,Fisher; Fisher; Rye,Fisher,1995,,gay men,29,Int_to_Beh,8,"two printed rows, not independent, averaged by the review; n is the larger N"
+Sheeran1998,Fisher; Fisher; Rye,Fisher,1995,,"undergraduates, women",84,Int_to_Beh,8,
+Sheeran1998,Fisher; Fisher; Rye,Fisher,1995,,"undergraduates, men",70,Int_to_Beh,8,
+Sheeran1998,Fisher; Fisher; Rye,Fisher,1995,,"9th grade pupils, women",34,Int_to_Beh,8,
+Sheeran1998,Fisher; Fisher; Rye,Fisher,1995,,"9th grade pupils, men",29,Int_to_Beh,8,
+Sheeran1998,Galligan; Terry,Galligan,1993,,regular and casual/new partners,50,Int_to_Beh,8,"two printed rows, not independent, averaged by the review; n is the larger N"
+Sheeran1998,Gallois; Kashima; Terry; et al.,Gallois,1992,,,144,Int_to_Beh,8,
+Sheeran1998,Gallois; Terry; Timmins; et al.,Gallois,1994,,women,91,Int_to_Beh,9,
+Sheeran1998,Gallois; Terry; Timmins; et al.,Gallois,1994,,men,70,Int_to_Beh,9,
+Sheeran1998,Morrison,Morrison,1993,,women,140,Int_to_Beh,9,"two printed rows, not independent, averaged by the review; n is the larger N; unpublished paper"
+Sheeran1998,Morrison,Morrison,1993,,men,77,Int_to_Beh,9,"two printed rows, not independent, averaged by the review; n is the larger N; unpublished paper"
+Sheeran1998,Morrison; Rogers Gillmore; Baker,Morrison,1995,,women,163,Int_to_Beh,9,"two printed rows, not independent, averaged by the review; n is the larger N"
+Sheeran1998,Morrison; Rogers Gillmore; Baker,Morrison,1995,,men,105,Int_to_Beh,9,"two printed rows, not independent, averaged by the review; n is the larger N"
+Sheeran1998,Reinecke; Schmidt; Ajzen,Reinecke,1996,,,172,Int_to_Beh,9,
+Sheeran1998,Rye,Rye,1995,,women,56,Int_to_Beh,9,unpublished data
+Sheeran1998,Sanderson; Jemmott,Sanderson,1996,,,85,Int_to_Beh,9,
+Sheeran1998,Stanton; Li; Black; et al.,Stanton,1996,,,24,Int_to_Beh,10,
+Sheeran1998,van der Velde; Hooykaas; van der Pligt,van der Velde,1996,,private partners,100,Int_to_Beh,10,
+Sheeran1998,van der Velde; Hooykaas; van der Pligt,van der Velde,1996,,prostitution partners,147,Int_to_Beh,10,
+Sheeran1998,White; Terry; Hogg,White,1994,,,164,Int_to_Beh,10,

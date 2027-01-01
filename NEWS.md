@@ -39,6 +39,7 @@ In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int
 * `qtp_trajectory()`: a trend in the skill alone does not show that commitments got better or worse, because the running meta-analysis changes too.
 * `qtp_hq()`: the Bayes factor does not include tau, so a commitment can raise it by stating too much uncertainty.
 * `qtp()`: `anchor_id` can list studies that the authors of a theory value knew.
+* `qtp_founders()`: an imprecise first estimate is a fair commitment, but expect a negative skill from it. The page says how to enter the pooled estimate of a later date instead. A rule that waits until the first estimate is precise enough was examined and not added (`studies/start-rule`).
 * `qtp_check()`, "When a right commitment gets a finding": skewed or heavy-tailed effects, selective publication and, above all when tau is near 0, wrong SEs can cause a finding although the commitment is right, in some simulated settings in most programs. The messages of these checks now say so. A wrong commitment gives the same findings, so this is no reason to dismiss one. A clean `pet` does not show that a record is free of selection.
 * `skill_log_tails` no longer says that the CRPS skill "is robust". When two commitments are compared, one extreme result has a limited effect on the CRPS, but skewed effects can still mislead it. Against the running reference extreme results can distort the CRPS skill as well.
 * `qtp()`: how the 95% intervals hold when effects are not normal, and when the interval of the log skill misses too often.

@@ -1,0 +1,15 @@
+"gate","largest_difference","limit","passed"
+"expected CRPS skill against qtp_accuracy(), integrated",0,1e-07,TRUE
+"expected log skill against qtp_accuracy(), integrated",0,1e-07,TRUE
+"grid: mean of the pooled error against the closed form",7.5e-06,2e-05,TRUE
+"grid: variance against the closed form",1.6e-07,2e-05,TRUE
+"no filter: median |error| is .6745 SE of the pool",8.8e-07,3e-04,TRUE
+"no filter: coverage is .95 whatever the start",8.7e-07,1e-04,TRUE
+"no filter: the trend test rejects in .05 whatever the start",3.6e-05,0.001,TRUE
+"S2 with a planning tau is a wait-for-k rule (same start in every equal-size cell)",0,0,TRUE
+"TPB sheet: mean CRPS skill -.021, expected -.025 (README, proofs entry 13)",0,1e-12,TRUE
+"TPB sheet: S0 is qtp(commitment = 'earliest')",0,0,TRUE
+"Integrated threat: S0 is qtp(commitment = 'earliest')",0,0,TRUE
+"Intention-behavior: S0 is qtp(commitment = 'earliest')",0,0,TRUE
+"a pooled start is the running reference, frozen: skill 0 at the next estimates, 171 rows",0,1e-12,TRUE
+"a pool of 10 samples or more entered with its sampling SE gives the start S3 k=10",9.3e-05,2e-04,TRUE

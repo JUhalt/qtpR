@@ -202,6 +202,24 @@ normalized_id <- function(x)
 #' stops when it is blank on a scored row (see "Missing commitment
 #' uncertainty" in [qtp()]).
 #'
+#' @section Imprecise first estimates:
+#' An imprecise first estimate is a fair commitment: its uncertainty widens
+#' its forecasts. Expect a negative skill from it, and a falling curve of
+#' cumulative skill, also when nothing is wrong, because the running
+#' meta-analysis learns and the commitment does not. The package has no
+#' option to wait until a first estimate is precise enough. Such a rule only
+#' averages more studies, which the reference does already, and it does not
+#' remove the bias of a selected literature (`studies/start-rule` in the
+#' source repository).
+#'
+#' To ask how well the evidence of a later date did, enter the pooled
+#' estimate of that date as a commitment of its own. Put its sampling SE in
+#' `delta_se`: the square root of \eqn{\sum a^2 s^2}, where \eqn{a} are the
+#' weights of the pool (they sum to 1) and \eqn{s} the SEs of its estimates.
+#' Do not enter the random-effects SE, because [qtp()] adds the share of
+#' \eqn{\tau^2} itself. Put all sources of the pool in `anchor_id` and its
+#' last year in `anchor_year`. Fix the date before you see the scores.
+#'
 #' @param data A data frame prepared by [qtp_prepare()] (or using its
 #'   default column names).
 #' @param commitment `"provided"` or `"earliest"`; see Details. It has no

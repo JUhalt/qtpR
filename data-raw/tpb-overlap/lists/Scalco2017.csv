@@ -1,0 +1,24 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Scalco2017,Al-Swidi; Huque; Hafeez; et al.,Al-Swidi,2014,,,184,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Arvola; Vassallo; Dean; et al.,Arvola,2008,,"study a, sample Italy",202,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Arvola; Vassallo; Dean; et al.,Arvola,2008,,"study a, sample UK",270,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Arvola; Vassallo; Dean; et al.,Arvola,2008,,"study a, sample Finland",200,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Arvola; Vassallo; Dean; et al.,Arvola,2008,,"study b, sample Italy",202,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Arvola; Vassallo; Dean; et al.,Arvola,2008,,"study b, sample UK",270,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Arvola; Vassallo; Dean; et al.,Arvola,2008,,"study b, sample Finland",200,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Bamberg,Bamberg,2002,,,320,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Int_to_Beh from a subset of 6 samples
+Scalco2017,Dean; Raats; Shepherd,Dean,2012,,study a,501,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Int_to_Beh from a subset of 6 samples
+Scalco2017,Dean; Raats; Shepherd,Dean,2012,,study b,499,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Int_to_Beh from a subset of 6 samples
+Scalco2017,Dowd; Burke,Dowd,2013,,,137,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Guido; Prete; Peluso; et al.,Guido,2010,,,207,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Honkanen; Young,Honkanen,2015,,,755,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Lee; Bonn; Cho,Lee,2015,,,482,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Lodorfos; Dennis,Lodorfos,2008,,,144,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Onwezen; Bartels; Antonides,Onwezen,2014,,study a,944,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Int_to_Beh from a subset of 6 samples
+Scalco2017,Robinson; Smith,Robinson,2002,,,547,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Sparks; Shepherd,Sparks,1992,,,261,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Vassallo; Scalvedi; Saba,Vassallo,2016,,,2905,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Int_to_Beh from a subset of 6 samples
+Scalco2017,Vermeir; Verbeke,Vermeir,2008,,,456,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Yadav; Pathak,Yadav,2016,,,220,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Yazdanpanah; Forouzani,Yazdanpanah,2015,,,389,Att_to_Int; SN_to_Int; PBC_to_Int,7,
+Scalco2017,Zagata,Zagata,2012,,,1054,Att_to_Int; SN_to_Int; PBC_to_Int; Int_to_Beh,7,Int_to_Beh from a subset of 6 samples
