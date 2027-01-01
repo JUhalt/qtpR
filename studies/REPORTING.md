@@ -371,7 +371,7 @@ Files: [protocol](sim11-small-relations/protocol.md), [RECORD](sim11-small-relat
 - **Verdict.** Rule 1, K = 5: the largest share is .041, and dependence is found in .991.
 - **Rules not met.** With K = 2 or 3 the test passes by chance in up to .152, with K = 4 in up to .083.
 - **Later, unfavorable.** A check after the run, outside the fixed rule, used up to 32 relations and the default of `qtp()`, which leaves out the founding source. There the share reached .095 with K = 5, and .060 with all rows.
-- **Effect on the package.** `icc_z` uses relations with at least five estimates and gives at most a note.
+- **Effect on the package.** `icc_z` uses relations with at least five estimates and gives at most a note. Replaced after sim20 by a sign-flip test.
 
 ### sim12-few-samples
 

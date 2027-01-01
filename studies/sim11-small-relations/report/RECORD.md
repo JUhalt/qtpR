@@ -31,6 +31,7 @@ SEs are at most .005. With later rows only, the share is at most .041. An earlie
 
 - **Why** the share is higher without the founding source was not studied.
 - **What follows.** K = 5 is what the frozen rule gives, and `icc_z` uses it. But the largest share under the default setting is .095, above the bound of .05. By the rule of issue 45 the check therefore gives at most a note. A larger K was not chosen, because it would rest on numbers seen before the rule.
+- **Later (2027-01-01): another test.** [`sim20-check-levels`](../../sim20-check-levels/report/RECORD.md) found why the share is higher without the founding source: two scored sources leave nothing to test, and the estimated taus open a false comparison. `icc_z` now uses a sign-flip test, and the minimum of five estimates is gone.
 
 **Limits.** Normal errors, known SEs, DerSimonian-Laird tau in each relation, up to 8 relations in the study and 32 in the check afterwards. Review fits and other kinds of tau were not tested.
 

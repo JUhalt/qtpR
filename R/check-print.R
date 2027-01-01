@@ -87,7 +87,7 @@ check_advice_variants <- list(
     partial = "Overlap is only partly known: list the primary studies of every scored row, or use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once.",
     known_shared = "Sources share primary studies, so their rows are not independent: use the study-level checkpoint mode (qtp_samples(), qtp_reviews()), which counts each shared sample once, or drop or merge the overlapping sources and report results both ways."),
   icc_z = c(
-    not_shown = "The F test does not show, or could not test, that rows of one {cluster} are correlated, but the estimated design effect of z is high. Samples scored several times and commitments that are off can raise it too. If in doubt, use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence."),
+    not_shown = "The sign-flip test does not show, or could not test, that rows of one {cluster} are correlated, but the estimated design effect of z is high. The test compares different relations only, so it does not see rows of one {cluster} that are alike within a relation. Samples scored several times and commitments that are off can raise the design effect too. If in doubt, use the cluster-robust (CR2) SEs and p-values for mean z and coverage in x$dependence."),
   skill_log_tails = c(
     sign_only = "The direction of log skill is unclear. Report its mean and its median, next to the CRPS skill, and see which rows cause it (influence)."),
   effect_type = c(
