@@ -1,0 +1,19 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Sommestad2019,Cox,Cox,2012,,,106,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 8 and its dissertation ref. 9 (Cox 2012) are one row; row of Table 1
+Sommestad2019,Sommestad; Karlzén; Hallberg,Sommestad,2015,,,306,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 10; row of Table 1
+Sommestad2019,Siponen; Adam Mahmood; Pahnila,Siponen,2014,,,669,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 11; row of Table 1
+Sommestad2019,Al-Omari; El-Gayar; Deokar,Al-Omari,2012,,,205,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 12; row of Table 1
+Sommestad2019,Jenkins; Durcikova,Jenkins,2013,,,194,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 13; row of Table 1
+Sommestad2019,Ifinedo,Ifinedo,2012,,,124,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 14; row of Table 1
+Sommestad2019,Dugo,Dugo,2007,,,113,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 15 (dissertation); row of Table 1
+Sommestad2019,Bulgurcu; Cavusoglu; Benbasat,Bulgurcu,2010,,,464,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 16; row of Table 1
+Sommestad2019,Herath; Rao,Herath,2009,,,312,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 17; row of Table 1
+Sommestad2019,Zhang; Reithel; Li,Zhang,2009,,,176,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 18; row of Table 1
+Sommestad2019,Hu; Dinev; Hart; et al.,Hu,2012,,,148,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 19; row of Table 1
+Sommestad2019,Liao; Luo; Gurung; et al.,Liao,2009,,,205,Att_to_Int; SN_to_Int; PBC_to_Int,4,ref. 20; row of Table 1
+Sommestad2019,Li; Zhang; Sarathy,Li,2010,,,246,Att_to_Int; SN_to_Int,4,ref. 21; row of Table 1
+Sommestad2019,Guo; Yuan; Archer; et al.,Guo,2011,,,306,Att_to_Int; SN_to_Int,4,ref. 22; row of Table 1
+Sommestad2019,Sohrabi Safa; Von Solms; Furnell,Sohrabi Safa,2016,,,462,Att_to_Int,4,ref. 23; row of Table 1
+Sommestad2019,Johnston; Wech; Jack; et al.,Johnston,2010,,,435,PBC_to_Int,4,ref. 24; row of Table 1
+Sommestad2019,Vance,Vance,2010,,,210,PBC_to_Int,4,ref. 25; row of Table 1
+Sommestad2019,Johnston; Warkentin,Johnston,2010,,,275,PBC_to_Int,4,ref. 26; row of Table 1

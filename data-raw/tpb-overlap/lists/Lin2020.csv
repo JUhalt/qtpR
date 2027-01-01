@@ -1,0 +1,20 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Lin2020,Clayton; Griffith,Clayton,2008,,record a,113,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Clayton; Griffith,Clayton,2008,,record b,113,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Clayton; Griffith,Clayton,2008,,record c,113,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Hinsz; Nickell; Park,Hinsz,2007,,,162,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,n from Table 1 (one per paper); records and relations from Fig. 1
+Lin2020,Lee; Almanza; Jang; et al.,Lee,2013,,record a,227,Att_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Lee; Almanza; Jang; et al.,Lee,2013,,record b,227,Att_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Lee; Almanza; Jang; et al.,Lee,2013,,record c,227,Att_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Lee; Almanza; Jang; et al.,Lee,2013,,record d,227,Att_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Liu; Kwon; Shanklin; et al.,Liu,2014,,record a,261,Att_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Liu; Kwon; Shanklin; et al.,Liu,2014,,record b,261,Att_to_Int; SN_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Liu; Kwon; Shanklin; et al.,Liu,2014,,record c,261,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Liu; Kwon; Shanklin; et al.,Liu,2014,,record d,261,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Pilling; Brannon; Shanklin; et al.,Pilling,2008,,record a,190,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Pilling; Brannon; Shanklin; et al.,Pilling,2008,,record b,190,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Pilling; Brannon; Shanklin; et al.,Pilling,2008,,record c,190,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,"n from Table 1 (one per paper); records and relations from Fig. 1; letter tells records of one paper apart, it is not a publication suffix"
+Lin2020,Roberts; Barrett,Roberts,2011,,,236,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,n from Table 1 (one per paper); records and relations from Fig. 1
+Lin2020,Seaman; Eves,Seaman,2008,,,135,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,n from Table 1 (one per paper); records and relations from Fig. 1
+Lin2020,Seaman; Eves,Seaman,2010,,,249,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,n from Table 1 (one per paper); records and relations from Fig. 1
+Lin2020,Soon; Baines,Soon,2012,,,62,Att_to_Int; SN_to_Int; PBC_to_Int,5; 6,n from Table 1 (one per paper); records and relations from Fig. 1

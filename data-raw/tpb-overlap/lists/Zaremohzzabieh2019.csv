@@ -1,0 +1,38 @@
+source_id,authors,first_author,year,suffix,label,n,relations,page,note
+Zaremohzzabieh2019,Chinchilla; Garcia,Chinchilla,2017,,,184,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Urban; Kujinga,Urban,2017,,,1200,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Urban; Teise,Urban,2015,,,249,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Liang; Ip; Wu; et al.,Liang,2017,,"study a, Taiwan",276,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Liang; Ip; Wu; et al.,Liang,2017,,"study b, Hong Kong",283,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Wilton,Wilton,2016,,,171,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Hsu; Wang,Hsu,2018,,"study a, Taiwan",301,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Hsu; Wang,Hsu,2018,,"study b, Hong Kong",147,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Ip; Wu; Liu; et al.,Ip,2018,,,331,none of the four,5,"Table 2 (PDF page 6) prints no correlation for any of the four relations; order of the 2017 and 2018 papers differs between Table 1 and Table 2, so year and N may be swapped"
+Zaremohzzabieh2019,Ip; Wu; Liu; et al.,Ip,2017,,,252,none of the four,5,"Table 2 (PDF page 6) prints no correlation for any of the four relations; order of the 2017 and 2018 papers differs between Table 1 and Table 2, so year and N may be swapped"
+Zaremohzzabieh2019,Chipeta,Chipeta,2015,,,294,Att_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Forster; Grichnik,Forster,2013,,,159,SN_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Dacul,Dacul,2017,,,80,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Chikha; Jarboui,Chikha,2017,,,209,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Kedmenec; Rebernik; Perić,Kedmenec,2015,,,512,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Cavazos-Arroyo; Puente-Díaz; Agarwal,Cavazos-Arroyo,2017,,,745,Att_to_Int; SN_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Ernst,Ernst,2011,,,203,Att_to_Int; SN_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Hockerts,Hockerts,2017,,"study a, Scandinavia",257,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Hockerts,Hockerts,2017,,"study b, United States",327,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Hockerts,Hockerts,2017,,"study c, MOOC from 140 countries",2790,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Politis; Ketikidis; Diamantidis; et al.,Politis,2016,,,111,Att_to_Int; SN_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Ayob; Yap; Sapuan; et al.,Ayob,2013,,,257,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,İrengün; Arıkboğa,İrengün,2015,,,197,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Medyanik; Al-Jawni,Medyanik,2017,,,300,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,D'Orazio; Monaco; Palumbo,D'Orazio,2012,,,310,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Tiwari; Bhat; Tikoria,Tiwari,2017,a,,390,Att_to_Int; SN_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Tiwari; Bhat; Tikoria,Tiwari,2017,b,,550,Att_to_Int; SN_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Luc,Luc,2018,,,193,Att_to_Int; SN_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Moorthy; Annamalah,Moorthy,2014,,,1000,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Bacq; Alt,Bacq,2018,,,281,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Chengalvala; Rentala,Chengalvala,2017,,,150,Att_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Rapando,Rapando,2016,,,48,Att_to_Int; SN_to_Int; PBC_to_Int,5,relations from the correlations in Table 2 (PDF page 6)
+Zaremohzzabieh2019,Prabhu; McGuire; Kwong; et al.,Prabhu,2017,,"study a, China",454,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Prabhu; McGuire; Kwong; et al.,Prabhu,2017,,"study b, Russia",306,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Prabhu; McGuire; Kwong; et al.,Prabhu,2017,,"study c, USA",384,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Tan,Tan,2010,,,147,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
+Zaremohzzabieh2019,Aure,Aure,2018,,,270,none of the four,5,Table 2 (PDF page 6) prints no correlation for any of the four relations
