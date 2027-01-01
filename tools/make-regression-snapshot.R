@@ -3,7 +3,8 @@
 # Run from the package root on a build whose qtp() results are the reference
 # (the snapshot was first made at commit 83e05d3, before the study-level
 # checkpoint functions were added, and remade on 2026-12-11 after the data
-# corrections of issue #8 and again after the second round of corrections):
+# corrections of issue #8 and again after each later change of the data, last on
+# 2027-01-01, when 5 rows were corrected and 55 added):
 #
 #   Rscript tools/make-regression-snapshot.R
 #
@@ -15,9 +16,10 @@ pkgload::load_all(".", quiet = TRUE)
 invisible(Sys.setlocale("LC_COLLATE", "C"))
 
 # The snapshot keeps the form that tests/testthat/test-regression.R compares:
-# trajectories as plain data frames, and summaries without the count of rows
-# in small relations (both were added after the first snapshot).
-plain <- function(x) { class(x) <- "data.frame"; x }
+# trajectories as plain data frames without their attribute "size", and
+# summaries without the count of rows in small relations (all were added after
+# the first snapshot).
+plain <- function(x) { attr(x, "size") <- NULL; class(x) <- "data.frame"; x }
 
 snapshot_fit <- function(fit) {
   list(

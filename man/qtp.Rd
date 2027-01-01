@@ -138,7 +138,7 @@ The skill standard errors, clustered by source (see \code{\link[=qtp_aggregate]{
 hold for the scored commitments only, and they assume that different
 sources share no primary studies. A 95\% interval from them says how
 well these commitments forecast, not how well commitments of their kind
-do. In a calculation with the layout of the bundled TPB sheet, a known tau
+do. In a calculation with the layout of the TPB sheet of release 1.0.0, a known tau
 and honest commitments, it missed the first in 4\% of programs and the
 second in 50\% (\code{studies/skill-interval} in the package's repository). In a
 simulation with an estimated tau, 5 to 35 relations and commitments whose

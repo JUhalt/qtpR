@@ -61,9 +61,10 @@
 #' relation label (`<relation>_Level_<source_id>_<n>`) and is its own
 #' commitment, so it stays in the data and is never scored. [qtp()] itself
 #' does not read the column.
-#' Nineteen of the 35 relations with scored rows take their benchmark from a
-#' review of a single behavior domain (exercise, condom use, blood donation
-#' or pro-environmental behavior), and most of their later tests come from
+#' Twenty-seven of the 46 relations with scored rows take their benchmark
+#' from a review of a single behavior domain (exercise, condom use, blood
+#' donation, pro-environmental behavior or starting a business), and most of
+#' their later tests come from
 #' other domains. For these relations a score measures how well one
 #' domain's early estimate anticipated later estimates from many domains.
 #' The benchmark is the earliest estimate with a standard error by design,
@@ -89,6 +90,20 @@
 #' with an SE. Three reviews are left out as benchmarks because they print
 #' no usable SE: Notani (1998, Table 2), Godin and Kok (1996) and Ouellette
 #' and Wood (1998, Table 1).
+#'
+#' On 2027-01-01, 55 printed averages that the sheet lacked were added and
+#' five rows were corrected. *Completeness:* every printed correlation that is
+#' pooled over a review's full set of studies, has an SE under these
+#' conventions and fits the label rules belongs in the sheet. *Subsets:*
+#' twelve rows of Rivis and Sheeran (2003) and Rivis et al. (2009) rest on a
+#' subset of the review's studies, because the papers print no average over
+#' all of them. *Adjusted averages:* when a review prints an average with and
+#' without adjustment for study characteristics, the sheet takes the one
+#' without. Two labels join constructs by our choice, not by a statement of
+#' the papers: self-efficacy for starting a business with self-efficacy in
+#' the health reviews, and altruism in a review of blood donation with
+#' altruism in a review of organ donation. The file `data-raw/README.md` in
+#' the source repository lists what was searched and what was left out.
 #'
 #' @keywords internal
 "_PACKAGE"

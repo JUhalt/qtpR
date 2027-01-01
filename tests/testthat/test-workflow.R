@@ -1,6 +1,6 @@
 test_that("bundled data and template are read", {
   x <- tpb_data()
-  expect_identical(nrow(x), 501L)
+  expect_identical(nrow(x), 556L)
   expect_identical(length(unique(x$source_id)), 58L)
   expect_identical(nrow(qtp_read(system.file("extdata", "qtp-template.csv", package = "qtpR"))), 0L)
   expect_true(all(c("source_id", "delta", "primary_studies") %in% names(qtp_template())))
@@ -10,13 +10,37 @@ test_that("bundled data and template are read", {
   unlink(path)
 })
 
+test_that("the bundled sheet follows its rules for starting points and added rows", {
+  x <- tpb_data()
+  # One estimate per source and relation
+  expect_identical(anyDuplicated(x[c("source_id", "relation")]), 0L)
+  # A commitment is the earliest estimate with an SE, the first in data order on a tie
+  for (d in split(x, x$relation)) {
+    d <- d[order(d$year), ]
+    first <- which(!is.na(d$estimate) & !is.na(d$se))[1L]
+    expect_true(all(d$delta == d$estimate[first] & d$delta_se == d$se[first]) ||
+                  (is.na(first) && all(is.na(d$delta))), info = d$relation[1L])
+  }
+  # The 55 rows added on 2027-01-01 (data-raw/tpb-additions-23.csv) stand at the end
+  new <- x[502:556, ]
+  expect_true(!anyNA(new[c("estimate", "se", "delta", "delta_se")]))
+  own <- new[new$estimate == new$delta & new$se == new$delta_se, ]
+  expect_setequal(paste(own$source_id, own$relation),
+                  c("Albarracin2001 PastBeh_to_Att", "Albarracin2001 PastBeh_to_SN",
+                    "Albarracin2001 PastBeh_to_PBC", "Bednall2013 Altruism_to_Int"))
+  # Schlaegel and Koenig (2013): printed SE times r / rc (.01 x .23 / .28)
+  expect_equal(x$se[x$source_id == "Schlaegel2013" & x$relation == "SE_to_Int"], .01 * .23 / .28)
+  # Hagger and Hamilton (2024): correlations without adjustment for study characteristics
+  expect_equal(x$estimate[x$source_id == "Hagger2024" & x$relation == "SN_to_Int"], .44)
+})
+
 test_that("the moderator_level column of the bundled sheet changes no score", {
   x <- tpb_data()
   marked <- !is.na(x$moderator_level)
   expect_identical(sum(marked), 93L)
   expect_setequal(unique(x$moderator_level[marked]), c("moderator level", "category pool, no overall printed",
                                                          "sub-block of a category, no pool printed"))
-  expect_true(!any(marked[495:501]))
+  expect_true(!any(marked[495:556]))
   with <- suppressWarnings(qtp(x, commitment = "provided"))
   x$moderator_level <- NULL
   without <- suppressWarnings(qtp(x, commitment = "provided"))

@@ -119,7 +119,9 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' Compare a revised commitment with its predecessor
 #'
 #' Scores two fixed commitments on exactly the same observations, which
-#' should be samples collected after both commitments were fixed. On the
+#' should be samples collected after both commitments were fixed. To compare
+#' a commitment with a forecast that is made again for every observation, such
+#' as a meta-regression, see "A rival of your own". On the
 #' observations that produced the revision the comparison is not a test: if
 #' the revision is their mean, the mean squared-error gain can never be
 #' negative. Positive
@@ -137,8 +139,10 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' a 5% test clustered by source rejected in 19% and 38% of simulated programs
 #' without a difference. Clustered by relation, with 4 to 16 relations, it
 #' rejected in about 5% (`studies/sim2-validation`, study 2c, in the package's
-#' repository). For such rows pass the relations as `cluster`. See
-#' [qtp_progress()] for tests that treat checkpoints as estimates.
+#' repository). For such rows pass the relations as `cluster`, unless the same
+#' sources report several relations: then this can reject too often as well (see
+#' [qtp_versions()]). See [qtp_progress()] for tests that treat checkpoints as
+#' estimates.
 #'
 #' @section Choosing tau:
 #' `tau` has no default. A call without it stops and points to [qtp_tau()];
@@ -195,7 +199,9 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' Not tested: checkpoint rows, overlapping samples, other numbers of
 #' relations, non-normal effects, estimated sampling SEs, estimators of tau
 #' other than DL, a tau taken from a published review, and estimated
-#' benchmarks, for which [qtp_progress()] is the right test.
+#' benchmarks. For successive reviews [qtp_progress()] is the right test. A
+#' rival that is fitted again for every observation was tested separately: see
+#' "A rival of your own".
 #'
 #' @inheritParams qtp_hq
 #' @param predecessor,revised The two commitments (scalars or aligned
@@ -224,10 +230,49 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #' `se`, `delta` as the predecessor, `commitment_sd` as its uncertainty
 #' (the uncertainty `qtp()` scored, in which a blank theory-derived
 #' `delta_se` counts as 0 and a commitment copied from the data keeps its
-#' share of \eqn{\tau^2}), `tau`, and `source_id` as `cluster`; the last
+#' share of \eqn{\tau^2}), `tau`, and `source_id` as `cluster`; the second
 #' example shows this. Do not pass `fit$rows$delta_se` itself: its blank
 #' cells give `NA` for `log_score_gain` and `crps_gain`, and
 #' [summary()][summary.qtp_comparison] then leaves those observations out.
+#' @section A rival of your own:
+#' The skill of a fit compares commitments with a running meta-analysis of the
+#' earlier estimates. You can compare them with any other forecast, for example
+#' a meta-regression, an estimate corrected for selective publication or the
+#' forecast of an expert. Take the vectors from `fit$rows` as above. Give the
+#' rival as `predecessor` and the commitment as `revised`. Positive gains then
+#' favor the commitment. The last example shows this. If you enter the running
+#' meta-analysis itself (`ref_delta` and `ref_delta_se`), you get the skill of
+#' the fit.
+#'
+#' * **Every forecast must be older than the estimate it is scored on.** The
+#'   rival may change from row to row, so fit it again for every row, to
+#'   earlier years only. A rival that has seen later data is too strong. The
+#'   function cannot check this. The result is about these forecasts and not
+#'   about the method that made them.
+#' * **Choose the rival before you see the scores,** and report the comparison
+#'   whatever it shows.
+#' * **`predecessor_se` is the uncertainty of the rival's mean.** `tau` adds the
+#'   spread between studies to both forecasts. If the rival has a spread of its
+#'   own, set `tau = 0` and give `sqrt(rival_se^2 + rival_tau^2)` for the rival
+#'   and `sqrt(commitment_sd^2 + tau^2)` for the commitment.
+#' * **The test.** Divide the `mean` of `crps_gain` by its `se` and use a *t*
+#'   distribution with `clusters - 1` degrees of freedom. Cluster by source. In
+#'   simulations with two equally good forecasts and a nominal 5%, this test
+#'   rejected in 3% to 6% of programs when the rival was fitted again for every
+#'   row, and in up to 7% when the same sources reported all relations. The test
+#'   of `log_score_gain` rejected in up to 7% and 9%. Clustering by relation
+#'   failed when the relations shared their sources: 30% to 36%
+#'   (`studies/rivals`). A rival that is one fixed value is another case. If it
+#'   states another SD than the commitment, the CRPS test clustered by source
+#'   can reject in up to 26%; see [qtp_versions()].
+#' * **With a p-value.** [qtp_versions()] gives the same gain and SE, and the
+#'   test. Stack two copies of the rows. In the first set
+#'   `theory_version = "theory"`. In the second set `theory_version = "rival"`
+#'   and `anchor_type = "theory_derived"`, put the rival's forecast in `delta`
+#'   and `delta_se`, and keep the `anchor_year` of the commitment. Score both
+#'   with `qtp(commitment = "provided")` and compare them with
+#'   `versions = c("rival", "theory")`: positive differences favor the
+#'   commitment.
 #' @section Effects that are not normal:
 #' When two commitments err as often upwards as downwards, a test of the mean
 #' CRPS gain keeps its error rate with more kinds of effects than one of the
@@ -262,6 +307,34 @@ qtp_overlap <- function(previous, current, history = previous, effects = NULL,
 #'                  predecessor_se = r$commitment_sd, tau = r$tau,
 #'                  cluster = r$source_id)
 #' summary(y)
+#'
+#' # A rival of your own: a regression on the months between two measurements.
+#' # Later studies waited longer, and effects are smaller after a longer wait.
+#' set.seed(2)
+#' d <- data.frame(source_id = paste0("s", 1:40), relation = "r1", year = 1981:2020,
+#'                 months = c(sample(1:6, 20, TRUE), sample(4:12, 20, TRUE)),
+#'                 se = runif(40, .06, .12))
+#' d$estimate <- rnorm(40, .45 - .02 * d$months, sqrt(.05^2 + d$se^2))
+#' d <- transform(d, delta = .30, delta_se = 0, anchor_type = "theory_derived",
+#'                anchor_year = 2000)
+#' r <- suppressWarnings(qtp(d, commitment = "provided"))$rows
+#' r <- r[r$included & r$year > 2000, ]
+#' # Fit the rival again for every row, to earlier years only. Both forecasts use
+#' # the tau of the fit, which comes from all rows, later ones too. With
+#' # qtp(tau = "prequential") it comes from earlier rows only.
+#' r$rival <- r$rival_se <- NA
+#' for (i in seq_len(nrow(r))) {
+#'   earlier <- d[d$relation == r$relation[i] & d$year < r$year[i], ]
+#'   earlier$w <- 1 / (earlier$se^2 + r$tau[i]^2)
+#'   p <- predict(lm(estimate ~ months, earlier, weights = w), r[i, ], se.fit = TRUE)
+#'   r$rival[i] <- p$fit
+#'   r$rival_se[i] <- p$se.fit / p$residual.scale   # the SE for known SEs and tau
+#' }
+#' z <- qtp_compare(r$estimate, r$se, predecessor = r$rival, predecessor_se = r$rival_se,
+#'                  revised = r$delta, revised_se = r$commitment_sd, tau = r$tau,
+#'                  cluster = r$source_id)
+#' mean(r$skill_crps)   # an advantage over the running meta-analysis ...
+#' summary(z)           # ... that is gone against the regression (crps_gain)
 #' @export
 qtp_compare <- function(estimate, se, predecessor, revised, predecessor_se = 0, revised_se = 0,
                         tau, cluster = NULL) {

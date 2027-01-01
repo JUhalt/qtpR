@@ -76,6 +76,7 @@ ALIASES = [
     ("Cooke2016", "Woolfsen; Maguire", "2010", "Woolfson; Maguire", "spelling", "misprint of Woolfson"),
     ("VanDenPutte1993", "Echebarria Echabe; Paez Rovira; Valencia Garate", "1988", "Echebarria; Paez; Valencia", "spelling", "both Spanish surnames printed; same title and journal"),
     ("Bamberg2007", "Tanner; Wölfing Kast", "2003", "Tanner; Kast", "spelling", "double surname shortened; same title and journal"),
+    ("Tang2025", "Tylus; Quick", "2017", "Reynolds-Tylus; Quick", "spelling", "double surname of the first author shortened; same title, journal and pages"),
     ("Conner2015", "McMillan; Conner; Higgins", "2005", "McMillan; Higgins; Conner", "author order", "second and third author exchanged; same authors, year and behavior (smoking)"),
     ("McEachan2016", "Schutz; Godin; Vezina-Im; et al.", "2011", "Schutz; Godin; Kok; et al.", "author order", "the third author (Kok) is left out in this list; same title, journal and pages"),
 ]
@@ -91,6 +92,7 @@ YEARS = [
     ("Morren2021", "Teng; Wu; Liu", "2013", "2015", "same", "online first in 2013; same title, journal, issue and pages"),
     ("OuelletteWood1998", "Towler; Shepherd", "1992", "1991", "same", "same title, journal, volume and pages"),
     ("Rivis2003", "McMillan; Conner", "2001", "2003", "same", "manuscript under review, published in 2003 with the same title (illicit drug use)"),
+    ("White2023", "Jun", "1993", "1994", "same", "one doctoral dissertation (same title); the sample sizes of the two lists differ"),
     ("Trafimow2002", "Povey; et al.", "in press", "2000", "same", "N 144 and 143 are the two samples that McEachan2016 prints for the article in Br J Health Psychol 5; same two diets"),
 ]
 
@@ -101,12 +103,22 @@ PAPERS = {
     ("Ajzen; Driver", "1992"): {
         "a": ("J Leisure Research 24", [("Notani1998", "a", ANY), ("ArmitageConner2001", "", ANY), ("GodinKok1996", "", ANY), ("Hausenblas1997", "", ANY), ("RandallWolff1994", "", ANY)]),
         "b": ("J Consumer Psychology 1", [("Notani1998", "b", ANY)])},
+    ("Armitage", "2007"): {
+        "a": ("Psychol Health 22", [("McEachan2011", "a", ANY)]),
+        "b": ("J Occup Health Psychol 12", [("McEachan2011", "b", ANY), ("Hagger2024", "", ANY)])},
+    ("Hyde; White", "2009"): {
+        "a": ("Health Educ Res", [("White2023", "a", ANY)]),
+        "b": ("J Appl Soc Psychol, to be a donor", [("White2023", "b", ANY), ("Tang2025", "", ANY)]),
+        "c": ("J Health Psychol", [("Tang2025", "a", ANY)])},
+    ("Hyde; White", "2013"): {
+        "a": ("Psychol Health", [("White2023", "a", ANY)]),
+        "b": ("J Appl Soc Psychol, bone marrow", [("White2023", "b", ANY), ("Tang2025", "", ANY)])},
     ("Armitage; Conner", "1999"): {
         "a": ("J Appl Soc Psychol 29", [("Manning2009", "", ANY), ("McDermott2015", "", ANY), ("McEachan2011", "a", ANY), ("McEachan2016", "a", ANY), ("Rise2010", "a", ANY)]),
-        "b": ("Br J Soc Psychol 38", [("McEachan2011", "b", ANY), ("McEachan2016", "b", ANY), ("Rise2010", "c", ANY)]),
+        "b": ("Br J Soc Psychol 38", [("McEachan2011", "b", ANY), ("McEachan2016", "b", ANY), ("Rise2010", "c", ANY), ("Hagger2024", "", ANY)]),
         "c": ("J Community Appl Soc Psychol 9", [("Rise2010", "b", ANY)])},
     ("Armitage; Conner", "2001"): {
-        "b": ("J Appl Soc Psychol 31, blood donation", [("Rise2010", "b", ANY), ("Tang2025", "", ANY)])},
+        "b": ("J Appl Soc Psychol 31, blood donation", [("Rise2010", "b", ANY), ("Tang2025", "", ANY), ("White2023", "", ANY), ("Bednall2013", "", ANY)])},
     ("Bagozzi", "1981"): {
         "a": ("J Pers Soc Psychol 41", [("OuelletteWood1998", "a", ANY), ("VanDenPutte1993", "a", ANY), ("RandallWolff1994", "", ANY), ("Sheppard1988", "", ANY)]),
         "b": ("Multivariate Behav Res", [("OuelletteWood1998", "b", ANY)])},
@@ -132,12 +144,18 @@ PAPERS = {
     ("Daltroy; Godin", "1989"): {
         "a": ("Am J Health Promot 4", [("DownsHausenblas2005", "", "Am J")]),
         "b": ("J Cardiopulm Rehabil 9", [("DownsHausenblas2005", "", "J Cardio"), ("Hausenblas1997", "", ANY)])},
+    ("France; France; Himawan", "2008"): {
+        "a": ("Transfus Apher Sci 38; the letters in the table of Bednall2013 are those of its reference list exchanged, N = 464", [("Tang2025", "", ANY), ("White2023", "", ANY), ("Bednall2013", "a", ANY)]),
+        "b": ("conference paper on donors and nondonors; N = 282 nondonors", [("Bednall2013", "b", ANY)])},
     ("Godin; Shephard", "1986"): {
         "a": ("Psychol Rep 58", [("DownsHausenblas2005", "", "Psychol Rep"), ("Hausenblas1997", "a", ANY), ("OuelletteWood1998", "a", ANY)]),
         "b": ("Res Q Exerc Sport 57", [("DownsHausenblas2005", "", "Res Q"), ("Hausenblas1997", "b", ANY), ("OuelletteWood1998", "b", ANY)])},
     ("Hagger; Chatzisarantis; Harris", "2006"): {
         "a": ("Pers Soc Psychol Bull 32", [("McDermott2015", "a", ANY), ("Manning2009", "", ANY), ("McEachan2011", "", ANY)]),
         "b": ("Motiv Emot 30", [("McDermott2015", "b", ANY)])},
+    ("Kidwell; Jewell", "2003"): {
+        "a": ("J Consumer Psychol 13, blood donation", [("White2023", "", ANY)]),
+        "b": ("Psychol Market 20, sunscreen", [("StarfeltSutton2016", "", ANY)])},
     ("McMillan; Conner", "2003"): {
         "a": ("J Appl Soc Psychol 33, illicit drugs", [("McEachan2011", "a", ANY), ("McEachan2016", "", ANY), ("Manning2009", "", "LSD"), ("Rivis2003", "", ANY)]),
         "b": ("Psychol Health Med 8, alcohol and tobacco", [("McEachan2011", "b", ANY), ("TopaMoriano2010", "", ANY), ("Manning2009", "", "Alcohol")])},
@@ -192,6 +210,8 @@ UNCERTAIN = [
      "the row with N = 138 in the same table", "one name, two rows with different N; one reference: two samples of one paper, or a second paper"),
     ("Morren2021", "Tenkasi; Zhang", "2018", "", ANY, "ZhangTenkasi2017", "TenkasiZhang2018",
      "Zhang; Tenkasi (2017) in the same list", "same title start with the authors exchanged: possibly one study listed twice"),
+    ("Hagger2024", "Plies; Schmidt", "1996", "", ANY, "ReineckeEtAl1996", "PliesSchmidt1996",
+     "Reinecke; Schmidt; Ajzen (1996) in Sheeran1999 and three other lists", "the reference mixes two papers: authors and title of Plies and Schmidt (1996), journal and pages of Reinecke, Schmidt and Ajzen (1996, J Appl Soc Psychol 26); N = 650 is that of the second in Sheeran1999"),
 ]
 
 # Different papers that report the same participants: (entries, reason)
@@ -215,6 +235,7 @@ NEAR_YEARS = {
     ("Bamberg", "2002/2003"): J,
     ("Bearden; Woodside", "1977/1978a"): "J Appl Psychol 62 against J Health Soc Behav 19; different behaviors",
     ("Blanchard; Courneya; Rodgers", "2002b/2003"): "cancer survivors against cardiac patients",
+    ("Hyde; White", "2013a/2014"): "Psychology and Health against Death Studies 38",
     ("Murnaghan; Blanchard; Rodgers", "2009/2010"): "smoking against nutrition behavior",
     ("Rhodes; Blanchard", "2006/2008"): "Behav Med 31 against Psychol Health 23",
     ("Rhodes; Courneya", "2003a/2005"): "Br J Health Psychol 8 against Psychol Sport Exerc 6",

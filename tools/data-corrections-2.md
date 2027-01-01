@@ -84,7 +84,7 @@ The largest single effects are on mean z²: it rises from .892 to .991 under gro
 
 ## Notes that change no value
 
-- **Sheeran (2002), row 374** (intention → behavior, .53). Kept by the maintainer's decision of 2026-12-11. Caveat: the pooled value includes Kim and Hunter's attenuation-corrected .82; with their uncorrected .46, the recomputed pool is about .49 to .50.
+- **Sheeran (2002), row 374** (intention → behavior, .53). Kept by the maintainer's decision of 2026-12-11. Caveat: the pooled value includes Kim and Hunter's attenuation-corrected .82; with their uncorrected .46, the recomputed pool is about .49 to .50. *Read 2027-01-01 in the published chapter (Table 1.1, p. 4):* the table enters Kim and Hunter with N 5,216, 18 samples and r .82. These are the figures of their attitude–intention line for studies with a moderate match, after full correction (Kim & Hunter, 1993b, Table 4, p. 348). Their intention–behavior mean is also .82 after full correction, on 47 samples and N 10,203 (Table 3, p. 346). The recomputed pool is .49 to .50 with either N. (Row 374 is row 360 of the present sheet.)
 - **Xiao & Wong (2020)**, rows 497, 499, 501. The paper's "norm" combines descriptive and injunctive norm measures. No change proposed.
 - **Notani (1998) and the intention–behavior files.** *Corrected on applying group D.* This note first said that `data-raw/tpb-ib/derivations.md` reads Notani's printed interval as a confidence interval. It does not. It uses the same weighted mean z as group D (.47, r = .438), so the two datasets agree on the estimate. It then reads the interval as ±1.96 SD of the study values and derives an SE (.0228) and a τ (.126) from it. Group D found that the interval equals z ± 1.96/√(k − 3), which depends on k alone, so that SE and τ do not measure the spread of the studies. What should replace them in `inst/extdata/tpb-ib-reviews.csv` is an open question for the maintainer; the options are set out in the group D section of the details page. Nothing in the study-level files was changed in this round. *Settled later on 2026-12-11:* the row is now a fixed-effect mean with an approximate SE and no τ (see the note above and `inst/extdata/tpb-ib/derivations.md`).
 - **Items the checkers refuted** (34) are not proposed: 15 for Schlaegel & Koenig (2013), 7 for Manning (2009), 5 each for Hagger & Hamilton (2024) and Notani (1998), 2 for Geiger et al. (2019). They are in the full list with status `refuted`.
@@ -94,7 +94,7 @@ The largest single effects are on mean z²: it rises from .892 to .991 under gro
 - Each group's draft was checked twice, once by code and once against the evidence. The revisions that followed changed wording only: no cell value changed after the checks. The merged file was then checked by code (every old value against `tpb.csv`, one group per data row, values in range, and a preview run of each group).
 - The re-extraction read the PDFs on file. For Rich et al. (2015) that is not the version of record.
 - The 102 rows that round 1 examined (in ten papers) were corrected where flagged but were not re-extracted in full.
-- Primary-study overlap between the meta-analyses has not been mapped yet. It affects how independent the scored rows are, not the values here.
+- Primary-study overlap between the meta-analyses has not been mapped yet. It affects how independent the scored rows are, not the values here. *2027-01-01:* it is mapped now (`data-raw/tpb-overlap`).
 
 ## How it was applied
 

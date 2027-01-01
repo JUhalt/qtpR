@@ -1,13 +1,15 @@
-# Open data points of the TPB sheet, issues 22, 16 and 21 (501-row sheet, 2026-12-19)
+# Open data points of the TPB sheet, issues 22, 16 and 21
 
-*This page lists, in one place, every point about the sheet's values, labels, rows, flags and rules that is not decided. The detail and the evidence for each entry are on the pages of the three issues: `tools/data-design-22.md`, `tools/data-corrections-16.md` and `tools/data-labels-21.md`. The figures were recomputed on the 501-row sheet and checked by three independent checks (the figures of issue 22; the figures of issues 16 and 21 and the combined effects; completeness and fidelity).*
+*This page lists, in one place, every point about the sheet's values, labels, rows, flags and rules that is not decided. The detail and the evidence for each entry are on the pages of the three issues: `tools/data-design-22.md`, `tools/data-corrections-16.md` and `tools/data-labels-21.md`. The figures in the options of each entry were recomputed on the 501-row sheet of 2026-12-19 and checked by three independent checks (the figures of issue 22; the figures of issues 16 and 21 and the combined effects; completeness and fidelity). Figures in lines dated 2027-01-01 belong to the 556-row sheet, unless the line says otherwise.*
 
-As the list was put to the maintainer, nothing on it was decided. The sheet `inst/extdata/tpb.csv` was not changed (md5 5862b108056e5f70d1bdf864b62d001f), and every decision column of every draft is empty. All figures were computed on copies outside the repository.
+As the list was put to the maintainer on 2026-12-19, nothing on it was decided. The sheet `inst/extdata/tpb.csv` was not changed (md5 5862b108056e5f70d1bdf864b62d001f), and every decision column of every draft is empty. All figures were computed on copies outside the repository.
 
-**Where this list stands now: 38 entries are open** (13 in Part 2, 25 in Part 3). The dated notes, oldest first:
+**Where this list stands now (2027-01-01): 9 entries are open.** Four are older: 22-7, TM-P, 22-2-P and 21-476-S (Part 3). Five are new: 23-KH, 23-GK, 23-NR, 23-NL and 23-SE (Part 4). The present sheet has 556 rows, md5 bc66845aa866f91dac13716a765e278e (file with Windows line ends). In the columns used below: 556; 319; 46; −.021882 (.002098); .962382; 20.264829. The dated notes, oldest first:
 
 - *Updated 2026-12-19: Part 1 decided and applied.* The maintainer accepted the twelve recommendations of Part 1 (the question and the answer are quoted at the head of Part 1). They are recorded as each entry's line "Decided and applied 2026-12-19" says; no value, label or row of the sheet changed, and no score changed (the sheet's md5 is still 5862b108056e5f70d1bdf864b62d001f). The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move of row 476) are now marked `reject`; every other decision column of every draft is still empty. **Counts.** Decided: the 12 entries of Part 1. Not decided: the 13 entries of Part 2 and the 26 entries of Part 3, 39 in all on that date. Part 3 holds the 17 entries that were put to the maintainer and 9 added on 2026-12-19: the parts of Part 1 entries that stay open (TM-P, 16-Q13-F, 16-360-W, 16-MAN-PB, 16-Q11-P, 22-2-P, 21-476-S, 22-4X-N) and the implementation choices of the decision (P1-MC). Parts 2 and 3 are otherwise unchanged.
 - *Updated 2026-12-20: entry 22-1 decided and applied (option c2, the 93 moderator-level rows set apart; sheet md5 2c77c69f21412861083a8e4d2a231774; 501; 264; 35; −.020717 (.002436); .962121; 17.361333). Part 3 then had 25 undecided entries, 38 in all.*
+- *Updated 2026-12-21: entries 16-D3 and 16-337 decided, and the four SEs of Rich et al. (2015) added (sheet md5 7b26e1ad2c1bf1606216d6fd38805517; 501; 267; 35; −.020914 (.002432); .962547; 17.589819). Part 2 then had 11 undecided entries, 36 in all. This count was not corrected on the page at that time.*
+- *Updated 2027-01-01: the rest of Part 2 decided, and of the 25 undecided entries of Part 3 all but four decided or settled by reading. Five rows corrected (`data-raw/tpb-corrections-11.csv`) and 55 rows added (`data-raw/tpb-additions-23.csv`). The corrections alone gave 501; 267; 35; −.021822 (.002313); .958801; 17.315464. The maintainer's answers are quoted in the entries and in `tools/decisions-v0.1.0.md`.*
 
 ## Terms
 
@@ -32,7 +34,7 @@ As the list was put to the maintainer, nothing on it was decided. The sheet `ins
 *Decided and applied 2026-12-19.* On 2026-12-19 the maintainer was shown this list and asked: "Do you accept the twelve Part 1 recommendations, and want me to merge pull request 28 into main once its CI checks pass?" The answer was: "Yes". Pull request 28 was merged (merge commit 1cdb8d3) after all seven CI checks had passed. All twelve recommendations below are accepted, as they were put (each entry's "Recommendation"), and recorded as each entry's line "Decided and applied 2026-12-19" says. No value, label or row of the sheet changed, and no score changed: 501; 345; 35; −.023070 (.003156); .959420; 23.079815. Where an entry says that a part stays open, that part is not decided: it is an entry of Part 3 (added on 2026-12-19) or a line marked "Stays open". The rest of each entry is the text that was put to the maintainer. The decision log is `tools/decisions-v0.1.0.md`.
 
 ### 21-476. Row 476 (Widman et al., 2025): keep under SN_to_Beh, or move to DescNorm_to_Beh?
-- **Decided and applied 2026-12-19:** keep under `SN_to_Beh`, and record a flag. The flag is in the `proposal` column of `data-raw/tpb-label-audit-21.csv` (row 476), and its `verdict` records the decision. The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move) are marked `reject`, with a sentence in their `reason`; the file stays outside the rebuild. **Stays open:** Widman et al.'s per-study norm measures (Supplement 1), which no one has read, could reopen it (Part 3, 21-476-S). Whether L4 of the issue-19 page had already settled the row, which this entry leaves open, is not decided.
+- **Decided and applied 2026-12-19:** keep under `SN_to_Beh`, and record a flag. The flag is in the `proposal` column of `data-raw/tpb-label-audit-21.csv` (row 476), and its `verdict` records the decision. The five lines of group A of `data-raw/tpb-corrections-8-draft.csv` (the move) are marked `reject`, with a sentence in their `reason`; the file stays outside the rebuild. **Stays open:** Widman et al.'s per-study norm measures could reopen it (Part 3, 21-476-S). Supplement 1, read on 2027-01-01, does not give them. Whether L4 of the issue-19 page had already settled the row, which this entry leaves open, is not decided.
 - **Options and effects.**
   - Keep under `SN_to_Beh` (no flag is recorded for it: the audit record says only that the label is unchanged): the sheet; row 476 at z +1.39 against Hausenblas et al. (1997), .0896.
   - Move (`data-raw/tpb-corrections-8-draft.csv`, group A, R8-A001 to A005; preview accepts it): 501; 345; 35; −.023023 (.003156); .959420; 23.077063; 476: +1.39 to −0.81 against Sheeran et al. (1999), .37 (row 363). No other row moves by more than .25.
@@ -112,7 +114,7 @@ The values of rows 354 (round 2 group I) and 245–249 (group D) were decided in
 - **Changed by the 501-row sheet.** Row 237 z +0.55 (was +0.99).
 
 ### 16-360. Sheeran (2002) row 360: keep as a documented exception to the uncorrected-r convention (includes the question-18 observation that its caveat may rest on a mismatched Kim & Hunter input line)
-- **Decided and applied 2026-12-19:** kept as a documented exception, with its caveat; recorded in the `note` of row 360 in `data-raw/tpb-reextraction-2026-12-18.csv`. **Stays open:** whether the caveat's wording is right (it may rest on a mismatched Kim & Hunter input line); the version of record of Sheeran (2002), Table 1, would settle it (Part 3, 16-360-W).
+- **Decided and applied 2026-12-19:** kept as a documented exception, with its caveat; recorded in the `note` of row 360 in `data-raw/tpb-reextraction-2026-12-18.csv`. **Stays open:** whether the caveat's wording is right (it may rest on a mismatched Kim & Hunter input line); settled 2027-01-01 from the published chapter: the caveat stands (Part 3, 16-360-W).
 - **Options and effects.**
   - Keep with its caveat: no effect on scores.
   - Sensitivity, not a proposal, row 360 set apart: 501; 344; 35; −.023177 (.003185); .959302; 22.939365; 360 leaves (z +0.00); no row moves by more than .25.
@@ -150,7 +152,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
 - **Changed by the 501-row sheet.** Nothing.
 
 ### 22-4X. Issue 22, item 4: leave out Notani (1998), Godin & Kok (1996) and Ouellette & Wood (1998) Table 1 as benchmarks
-- **Decided and applied 2026-12-19:** left out as benchmarks (no usable SE); recorded in `data-raw/README.md` ("Rules of the TPB sheet stated on 2026-12-19") and README.md, and in the `proposal` column of the item-4 lines of `data-raw/tpb-design-audit-22.csv` (the five Notani cells, Godin & Kok's attitude–PBC cell and the fifteen Ouellette & Wood Table 1 cells). **Stays open:** a summed N from the study tables, which no one has read, could change it (Part 3, 22-4X-N). 22-OW, and whether the Ouellette & Wood Table 1 rows replace moderator levels (22-I, 22-1), are not decided.
+- **Decided and applied 2026-12-19:** left out as benchmarks (no usable SE); recorded in `data-raw/README.md` ("Rules of the TPB sheet stated on 2026-12-19") and README.md, and in the `proposal` column of the item-4 lines of `data-raw/tpb-design-audit-22.csv` (the five Notani cells, Godin & Kok's attitude–PBC cell and the fifteen Ouellette & Wood Table 1 cells). **Stays open:** a summed N from the study tables could change it (Part 3, 22-4X-N; settled 2027-01-01: the study tables print no N). 22-OW was settled on the same day, and the moderator levels stay (22-I).
 - **Options and effects.**
   - Leave them out: no effect on scores.
   - Sensitivity, all five Notani cells with the median-n proxy SE of the intention-behavior file: 506; 350; 35; −.026035 (.002993); .940000; 23.128882; Notani anchors `Att_to_SN`, `Att_to_PBC` and `SN_to_PBC` ahead of Albarracín; rows 495 (+2.36), 496 (+0.23) and 497 (+0.41) enter; 24 rows move by more than .25: 42 +0.47 to +2.59; 43 +0.06 to +0.47; 108 +0.04 to +2.39; 110 +0.09 to +0.51; 121 +0.20 to +2.53; 125 +0.41 to +0.83; 235 +0.58 to +2.68; 237 +0.55 to +0.98; 284 −1.22 to +1.36; 287 −0.37 to +0.03; 294 +0.04 to +2.38; 297 −0.52 to −0.12; 319 −0.98 to +1.41; 321 −0.11 to +0.29; 322 −0.07 to +1.98; 324 −0.09 to +0.32; 419 −1.75 to +0.90; 422 +0.26 to +0.68; 444 −1.07 to +1.49; 445 −1.15 to −0.77; 465 −0.91 to +1.56; 469 +0.23 to +0.65; 492 −0.91 to +0.64; 494 +0.38 to +0.77. The two Notani behavior cells score −1.54 and +0.67.
@@ -170,6 +172,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Group A as drafted (`data-raw/tpb-corrections-7-draft.csv`, 33 cells in 9 rows; preview accepts it): 501; 339; 35; −.023321 (.003178); .958702; 22.760098; 290 (−0.39), 291 (+0.14), 292 (−0.63), 294 (+0.04), 295 (−0.54), 297 (−0.52) leave; no other row moves by more than .25 (164 rows that stay scored move a little). Moving only the six rows whose labels hold another source gives the same figures.
   - A with B: 501; 338; 35; −.0229 (.0031); .964; 22.70; the six rows and 305 (−1.99) leave; 468: −2.27 to −1.00.
 - **Recommendation.** No recommendation; needs a ruling, recorded in the decision log, on whether rule 3 of `tools/data-labels-19.md` governs relabelling. If it does, rule 3 and the `_TPB` definition warrant the move. Under either choice, reconcile the two audit records (row 298; rows 304–306) as subset estimates; that they are subset estimates is what the paper states (p. 225; Table 2, p. 226), as both pages record.
+- **Decided 2027-01-01: the labels stay.** The maintainer answered "Keep, with a written exception". Rule 3 of `tools/data-labels-19.md` now says it: a subset average keeps the normal label when the paper prints no average over its full set. The rows are marked as subset estimates in `data-raw/tpb-label-audit-21.csv` and `data-raw/tpb-design-audit-22.csv`, and the two records now agree. The 33 lines of group A are marked `reject`. No score changed by this. For the record: 42 other reviews have rows under these labels, so the move would have split each of them by one source. McEachan et al. (2016) is another paper that prints both kinds of table; the sheet uses its main one. Since the additions of the same day, rows 296, 298 and 299 are benchmarks with scored tests (`Att_to_DescNorm`, `SN_to_DescNorm`, `PBC_to_DescNorm`), so the commitment of these three labels is a subset estimate.
 - **Depends on.** Decide with 22-B. If 22-G is also accepted, see 22-AG. 22-3 changes the SEs of rows 495 and 496, which lines R7-A169 and R7-A173 hold as old values.
 - **Earlier check.** A checker confirmed in the text layer that every value and SE of rows 290–299 matches Table 2.
 - **Changed by the 501-row sheet.** Was 157 cells in 43 rows that re-anchored three labels on Bamberg & Möser (2007) and moved 29 rows. Now rows 495–497 anchor those labels, A re-anchors no other row and adds no single-domain benchmark. The draft previews.
@@ -179,6 +182,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Keep: no effect on scores.
   - Group B as drafted (7 cells in 3 rows; preview accepts it): 501; 344; 35; −.0227 (.0031); .965; 23.02; 305 (−1.99, outside its interval) leaves; 468: −2.27 to −1.00 (comes inside its interval).
 - **Recommendation.** No recommendation; needs the same ruling as 22-A.
+- **Decided 2027-01-01: the labels stay,** with 22-A and for the same reason ("Keep, with a written exception"). Rows 304 to 306 are marked as subset estimates in both audit files; the seven lines of group B are marked `reject`.
 - **Depends on.** 22-A (decide together).
 - **Earlier check.** A checker read Rivis et al. (2009) p. 3000 and footnote 3 in the text layer.
 - **Changed by the 501-row sheet.** The lines that re-anchored row 468 fell away (row 499 anchors `Att_to_MoralNorm`); four own-anchor lines for row 305 are new.
@@ -188,6 +192,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Do not add: no effect on scores.
   - Add F (add-preview accepts it): 502; 346; 35; −.023036 (.0032); .960; 23.13; new row z −1.25; no existing row moves by more than .25.
 - **Recommendation.** No recommendation; needs a simulation comparing the scores when every eligible later estimate is scored against when only the estimates the original coding file extracted are scored.
+- **Decided and applied 2027-01-01** (`data-raw/tpb-additions-23.csv`, group F, row 502). The maintainer answered "Add all that qualify": every printed full-set pooled correlation that passes a check against the page and fits the label rules. So the simulation named above was not run first. The text on p. 113 gives k 11 for the intercorrelations, and the title of Table 2 (p. 114) gives N 1,810, so the SE is .047445 and not the drafted .045425, which assumed k 12. z −1.23.
 - **Depends on.** Decide F, G, H, 22-ND-M, 22-ND-SK and 22-ND-BD together (the page says that if one is added the others should be); 16-Q14 (the SE rests on the assumed N 1,810); 22-3 (F's anchor is row 495's SE).
 - **Earlier check.** Cells re-read on the page image; k and N assumed from the table note.
 - **Changed by the 501-row sheet.** Group C, which F needed, is in the sheet; F previews alone.
@@ -198,6 +203,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Add G (add-preview accepts it): 515; 359; 37; −.023755 (.0032); .961; 23.96; new z −0.62, +1.80, −0.12, +1.13, −0.62, +1.63, −0.93, +0.54, +1.66, −0.16, −1.10, −0.55, −1.00, +1.00; no existing row moves by more than .25.
   - F to H: 522; 363; 40; −.023524 (.0031); .961; 24.11.
 - **Recommendation.** No recommendation; needs the simulation named under 22-F.
+- **Decided and applied 2027-01-01** ("Add all that qualify"; `data-raw/tpb-additions-23.csv`, group G, rows 503 to 516). z on the 556-row sheet: −0.59, +1.69, −0.09, +1.10, −0.60, +1.57, −0.94, +0.52, +1.27, −0.16, −1.04, −0.53, −1.00, +1.00. The last two are the only tests of their labels, and such a pair gives z of exactly 1 or −1 whenever τ is estimated from the two rows alone. They carry no information.
 - **Depends on.** 22-F, 22-H; 22-A through 22-AG; 22-3 (anchors on rows 496, 371 and 366); 16-Q19 (the attitude–behavior line anchors on row 111); 16-Q14 (Trafimow SEs); 16-MAN (Manning's attenuated column); 22-358 (the PastBeh_to_Int lines anchor on row 358); 21-KQ row 362 (Sheeran et al.'s .43 pools 9 cross-sectional tests, as row 362 does).
 - **Earlier check.** Cells re-read on page images.
 - **Changed by the 501-row sheet.** Manning's attitude–PBC line is anchored on Albarracín (.431), z −0.16 (was +0.37 on Rivis .16); G now previews.
@@ -207,6 +213,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - A first, then G as drafted: the add step stops on the file's line 14 (Manning, `Att_to_DescNorm`: the file states delta .38, the rule gives .30). G's two DescNorm lines must first be regenerated with their own estimate and SE as anchor (Manning 2009, .30 and .16); the two Manning rows then become benchmarks and are not scored.
   - G first, then A as drafted: the corrections step does not stop. It applies all 40 lines and leaves the two Manning rows anchored on Rivis & Sheeran (2003) rows that are now in other labels, so the sheet breaks the benchmark rule. The rows are 514 and 515 when G is appended alone, 515 and 516 when F is appended before G. A would need eight more lines (four anchor cells for each Manning row).
 - **Recommendation.** If both are accepted, apply A first and regenerate G's two lines before applying G. Warrant: the benchmark rule (README; `tools/decisions-v0.1.0.md`, entry "Decided 2026-12-19, on the merges and on issue #22") and the add step's check in `tools/apply-tpb-corrections.R`; the corrections step only checks old values, which is why the other order fails without a warning.
+- **Fell away 2027-01-01.** Corrections A were not applied (22-A), so the two DescNorm lines of group G kept their drafted anchors.
 - **Depends on.** 22-A and 22-G both accepted.
 - **Earlier check.** Confirmed in both orders by three independent runs in this round.
 - **Changed by the 501-row sheet.** New: on the 494-row sheet A also re-anchored other labels and the interaction was not recorded.
@@ -216,6 +223,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Do not add: no effect on scores.
   - Add H (add-preview accepts it): 507; 348; 38; −.022871 (.0031); .960; 23.17; new tests z −1.00, −1.00, −0.37; no existing row changes z.
 - **Recommendation.** No recommendation; needs the simulation named under 22-F.
+- **Decided and applied 2027-01-01** ("Add all that qualify"; `data-raw/tpb-additions-23.csv`, group H, rows 517 to 522). Three new labels, `PastBeh_to_Att`, `PastBeh_to_SN` and `PastBeh_to_PBC`, with Albarracín et al. (2001) as benchmark. Hagger & Hamilton (2024) add a second test to each (22-ND-X). z of the Sandberg & Conner rows: −1.17, −1.83, −0.37.
 - **Depends on.** 22-F, 22-G.
 - **Earlier check.** A checker found that the pairs form scored tests; confirmed by the writer's run.
 - **Changed by the 501-row sheet.** No cell; summary figures only.
@@ -227,6 +235,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - 1(d1): Somoray's overall rows and Ouellette & Wood's Table 1 rows replace the levels: 513; 325; 35; −.0240 (.0031); .960; 21.09; the 27 Somoray levels leave.
   - 1(d2): as d1 with the McEachan levels set apart: 513; 275; 35; −.0210 (.0024); .956; 18.15.
 - **Recommendation.** No recommendation; needs the item-1 simulation (22-1).
+- **Decided and applied 2027-01-01** ("Add all that qualify"; `data-raw/tpb-additions-23.csv`, group I, rows 523 to 532). The 27 levels of this review stay in the sheet, set apart and never scored (22-1), so no estimate is counted twice. Options 1(d1) and 1(d2) are not needed. z: −0.76, −0.11, −0.02, −0.19, +2.07, +0.80, −0.33, −0.67, −0.18, +0.00. Subjective norm with behavior (+2.07) lies outside its 95% interval.
 - **Depends on.** 22-1 (decide 22-1 first); 22-3 (anchors on rows 495, 496, 371 and 457); 16-Q19 (the attitude–behavior line anchors on row 111); 22-OW for the d1 and d2 lines.
 - **Earlier check.** Table 2 read by the item-1 reader (verdict "holds"); no separate re-read of the ten values recorded.
 - **Changed by the 501-row sheet.** Three anchor columns now name Albarracín (.4372, .431, .2691); I now previews.
@@ -238,6 +247,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Altruism only / knowledge only: 346 scored; −.0230; 23.10 / 23.08.
   - F to J: 534; 375; 42; −.0232 (.0031); .960; 24.94.
 - **Recommendation.** No recommendation; needs a reading of the item content of Bednall's and Tang & Li's altruism and knowledge measures under rule 1 of `tools/data-labels-19.md` (the join rests on the name only).
+- **Decided and applied 2027-01-01: altruism only** ("Join altruism only"; `data-raw/tpb-additions-23.csv`, group J, row 533). Bednall et al. (.221) become the benchmark of `Altruism_to_Int`, and row 435 (Tang & Li, .20) is now its only test (z −0.24). Knowledge stays apart; its line is marked `reject`. *What the papers say, read 2027-01-01:* Bednall et al. (p. 91) call the altruism measures inconsistent in meaning. Their supplement describes the variable as a motive to increase the welfare of others. 16 of the 18 knowledge studies in Tang & Li's Table 3 are not about blood donation. The two reviews share studies (altruism: Ferguson et al., 2008; Lemmens et al., 2009; Reid & Wood, 2008; knowledge: Lemmens et al., 2005, 2009), so the test is not independent of its benchmark. That both altruism pools mean one construct is our judgment, not a statement of either paper.
 - **Depends on.** 22-2 (decide together).
 - **Earlier check.** Bednall's lines re-read on the page image.
 - **Changed by the 501-row sheet.** No cell; summary figures only.
@@ -247,6 +257,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Do not add: no effect on scores.
   - Add the three cells (SEs rounded to four decimals): 504; 348; 36; −.0230 (.0032); .960; 23.25; new z −1.32, −0.11, +0.48; no existing row moves by more than .25.
 - **Recommendation.** No recommendation; needs the simulation named under 22-F. Drafting first needs the SEs recorded to full precision.
+- **Decided and applied 2027-01-01** ("Add all that qualify"; `data-raw/tpb-additions-23.csv`, group K, rows 534 to 536, SEs at full precision). z −1.33, −0.12, +0.48.
 - **Depends on.** 22-F, 22-G, 22-H; 16-MAN (same table).
 - **Earlier check.** Cells re-read on page images.
 - **Changed by the 501-row sheet.** The SN–PBC cell is tested against Albarracín .2691 (z −0.11; was +0.38).
@@ -258,6 +269,7 @@ The page asks for one rule: a pooled correlation over a review's main set, print
   - Placed before row 56, where it anchors the label: 346 scored; −.0235 (.0031); 23.11.
   - F to H with both never-drafted entries: 526; 367; 41; −.0236 (.0031); .965; 24.22.
 - **Recommendation.** No recommendation; needs the simulation named under 22-F. For the SE, rule D2 (`tools/data-corrections-16.md`, decided 2026-12-19) gives .0164, but D2 was decided for the eleven Schlaegel & Koenig rows; using it for a new cell extends it, which is not decided.
+- **Decided and applied 2027-01-01** ("Same construct"; `data-raw/tpb-additions-23.csv`, group L, row 537). The row enters `SE_to_Int`. Its SE is .008214 (.01 × .23/.28, Table 7), not .0164: the rule of 16-D3 takes the analysis that pools the most studies. z −2.00 (−1.999), just outside the 95% interval. **Do not read this as a clear miss.** Table 7 also prints a 90% interval for the corrected mean (.25 to .30, p. 310) that is wider than an SE of .01 allows. It implies an SE of .0105 to .0125 for this row, and with either the row lies inside its interval (z −1.89 or −1.80). Row 77 moves to −0.66 and row 134 to −1.38, inside its interval.
 - **Depends on.** 22-F to 22-H; 16-Q3L (whether `ESE` and `SE_to_*` are one construct decides the label).
 - **Earlier check.** Table 4 self-efficacy cell re-read on the page image; rc .28 re-read from the text layer by the issue-16 check; observed .23 not re-read by that check.
 - **Changed by the 501-row sheet.** Nothing in its cells.
@@ -270,6 +282,7 @@ Recorded in the audit file with SEs .041071 (k 8, N 3,405) and .044388 (k 11, N 
   - With intention (test of `PastBeh_to_Int`, benchmark row 358, .37): 502; 346; 35; −.022987 (.003156); .959538; 23.114595; new z −0.45; no existing row moves by more than .25.
   - Both: 503; 347; 35; −.022808 (.003172); .959654; 23.147355; no existing row moves by more than .25.
 - **Recommendation.** No recommendation; needs the simulation named under 22-F, and a rule-1 reading of whether donation count is past behavior.
+- **Decided and applied 2027-01-01** ("Add all that qualify"; `data-raw/tpb-additions-23.csv`, group M, rows 538 and 539). The rule-1 reading is done: the supplement of Bednall et al. defines the variable as the number of earlier donations, and the item asks for the donations of a stated period. We read this as past behavior. z −0.39 and −0.49. The sample sizes that the supplement lists do not add up to the printed N; the printed N is not used for these SEs, which come from the intervals.
 - **Depends on.** 22-F to 22-H; 22-358 (the intention line is scored against row 358).
 - **Earlier check.** Both lines re-read on the page image (audit file, "holds with a condition").
 - **Changed by the 501-row sheet.** New; not computed before.
@@ -320,6 +333,7 @@ Recorded in the audit file with SEs .041071 (k 8, N 3,405) and .044388 (k 11, N 
   - Rows 495 and 496 only: 501; 345; 35; −.0231 (.0031); .959; 23.08; no row moves by more than .25.
 - **Open parts besides the SEs** (no effect on scores): a written statement that the decided SE rule is the literal rule plus the chi-square exception; recording the SE basis and ratio for every benchmark, not only the 17 (in the audit file, later beside `tpb-se-checked.csv`); and the later statistic-type or SE-method column that `tools/data-corrections-2.md` group K names.
 - **Recommendation.** No recommendation on the SEs; needs a simulation with known heterogeneity comparing fixed-effect and random-effects benchmark SEs. The precedents of rounds 1 and 2 replaced intervals that were r ± 1.96 SD misread as CIs; group I also gave heterogeneity as a reason for its choice of the chi-square SE, but no precedent replaced a printed fixed-effect CI, so they are no warrant for (b′). The count of 17 was confirmed by the maintainer on 2026-12-19 with its condition (15 without reading Albarracín's Q as the chi-square); the SEs themselves are not decided.
+- **Decided 2027-01-01: the SEs stay.** The maintainer answered "Keep the printed SEs". The 17 benchmarks stay flagged, and the flag in `data-raw/tpb-design-audit-22.csv` now gives the comparison: with the heterogeneity-aware SE for all 17, the 501-row sheet of 2026-12-19 gave CRPS skill −.0232 instead of −.0231, the same coverage (.959) and the same signed TQ (23.08), and only two rows moved by more than .25. The reason the choice hardly matters: τ is estimated separately and enters the predictive SD twice, so a small SE of the benchmark adds little. For tests, not benchmarks, the same gap can be larger: the N-rule SEs of Xiao & Wong (2020, rows 483 to 488) are 4 to 8 times smaller than a random-effects SE would be. The open parts named above moved to 23-SE (Part 4).
 - **Depends on.** 22-A, 22-F, 22-G and 22-I: (b′), (c) and the "rows 495 and 496" line change SEs of benchmarks that those drafts copy into their anchor cells (rows 495, 496, 371, 457, 366), so applying any of them first would make those drafts stop or go stale. 22-VdP (the Van den Putte ratios).
 - **Earlier check.** Ratios recorded in the audit file; SEs of rows 495–496 computed 2026-12-19 outside the page's checks.
 - **Changed by the 501-row sheet.** 17 benchmarks, not 18; (c) covers 8 rows, not 10.
@@ -330,6 +344,7 @@ Recorded in the audit file with SEs .041071 (k 8, N 3,405) and .044388 (k 11, N 
   - (ii) earliest multi-domain benchmark: not recomputed; on the sheet before rounds 5 and 6, B1: 322 scored, .978, −.0251 (.0034), 21.85; B3: 319 scored, −.0215 (.0032), 22.17. Rows and labels with scored rows not recorded.
 - **Open remainder of the caveat.** The clause in the benchmark figure's caption (`tools/benchmark-figure.R`) and the sentence in "Quick start" that the page proposed were not done (decision log, item 5, "Not done"). No effect on scores.
 - **Recommendation.** On the rule: no recommendation; needs a simulation with between-domain heterogeneity comparing earliest-overall and domain-matched benchmarks (`tools/decisions-v0.1.0.md`, 2026-12-11, sends start rules to simulation). On the remainder: whether to add the clause and the sentence is not decided.
+- **Still open. Decided 2027-01-01 how to go on:** the maintainer answered "Simulate first". The simulation is not part of this change. On the 556-row sheet 27 of the 46 labels with scored rows have a single-domain benchmark (19 of 35 before): three past-behavior labels (condom use), altruism (blood donation) and four labels of Schlaegel & Koenig (2013, starting a business) came in. They hold 174 of the 319 scored rows.
 - **Depends on.** Nothing.
 - **Earlier check.** Domain classing checked; the count 125 corrected to 122. The count 19 of 35 was confirmed by the maintainer on 2026-12-19.
 - **Changed by the 501-row sheet.** 19 of 35 labels with scored rows have a single-domain benchmark (was 13 of 33).
@@ -338,6 +353,7 @@ Recorded in the audit file with SEs .041071 (k 8, N 3,405) and .044388 (k 11, N 
 The decision log lists choices the implementers made where the decision left a detail open. The two counts (19 of 35; 17) are confirmed; these are not: the behavior of the `add` step; moving the seven accepted lines into their own file; caveats in the `reason` column rather than a new column of `tpb.csv`; the order of the steps; which records were left as written; the form of the `moderator_level` column; the `levels` step; the form of the flags in the audit file; where the Topa & Moriano line is stated; where the single-domain caveat is stated; changing "99" to 93 in the README only; the README's wording of the small-SE flag; the wording of the fixed-effect caveat; and the note on the corrections draft (its statement that the draft was not recomputed no longer holds: the draft was recomputed on the 501-row sheet).
 - **Options and effects.** Confirm or change each: no effect on scores.
 - **Recommendation.** No recommendation; these are the maintainer's to confirm.
+- **Confirmed 2027-01-01.** The maintainer answered "Confirm them all".
 - **Depends on.** Nothing.
 - **Earlier check.** As recorded in `tools/decisions-v0.1.0.md`.
 - **Changed by the 501-row sheet.** Nothing.
@@ -347,17 +363,19 @@ The decision log lists choices the implementers made where the decision left a d
   - Keep .37 with a caveat: no effect on scores.
   - Sensitivity, .35 stored (same SE): 501; 345; 35; −.023064 (.003155); .959420; 23.076395; no row moves by more than .25.
 - **Recommendation.** No recommendation; needs Table 2, p. 1657, read on the page image (the text layer misaligns the rows).
+- **Settled by reading 2027-01-01: .37 stays.** Table 2 (p. 1657) and the text on p. 1666 both print .37, and the printed interval fits .37 and not .35. The .35 on p. 1659 is a slip.
 - **Depends on.** 22-G and 22-ND-BD, whose PastBeh_to_Int lines anchor on this row.
 - **Earlier check.** None recorded beyond the page's note.
 - **Changed by the 501-row sheet.** Sensitivity newly computed.
 
 ### 22-BM. Bamberg & Möser (2007): what "true" correlations means in the title of Table 2
-The method describes only Fisher-z back-transformation, so no reliability correction is inferred; no paper settles it. It bears on four benchmarks added on 2026-12-19 (rows 498–501) and on eleven earlier rows of the source (33–43).
+The method describes only Fisher-z back-transformation, so no reliability correction was inferred; a reconstruction of 2027-01-01 confirms this (below). It bears on four benchmarks added on 2026-12-19 (rows 498–501) and on eleven earlier rows of the source (33–43).
 - **Options and effects.**
   - Keep as uncorrected: no effect on scores.
   - Sensitivity, rows 498–501 set apart: 501; 341; 33; −.022663 (.003151); .964809; 22.910965; 51 (−1.45), 305 (−1.99), 471 (−1.00), 472 (−0.39) leave; 468: −2.27 to −1.00; 473: −1.05 to +1.00.
   - Sensitivity, all fifteen Bamberg & Möser rows set apart: 501; 330; 33; −.022311 (.003376); .969697; 21.900166; 15 rows leave; 59, 428, 462, 468 and 473 move by more than .25.
 - **Recommendation.** No recommendation; needs a passage of the paper that says whether the "true" correlations are corrected.
+- **Settled by reading 2027-01-01: no reliability correction.** The method section describes none, and four printed pools were recomputed from the correlations plotted in the paper without a correction. Rows 33 to 43 and 498 to 501 stay as they are. This is a reconstruction, not a statement of the paper.
 - **Depends on.** 22-B (row 499 anchors `Att_to_MoralNorm`).
 - **Earlier check.** Tables 1–3 read on page images by the reader and a checker.
 - **Changed by the 501-row sheet.** New.
@@ -365,14 +383,16 @@ The method describes only Fisher-z back-transformation, so no reliability correc
 ### 22-OW. Ouellette & Wood (1998), Table 1: PBC with intention printed +.49 while both moderator levels are negative
 - **Options and effects.** No SE, so no effect on scores in any line, including 1(d1) and 1(d2).
 - **Recommendation.** No recommendation; needs a reading of the paper's coding for that cell.
+- **Settled by reading 2027-01-01: the printed +.49 is a sign error for −.49.** The table notes and a sentence on p. 60 say that control is coded as difficulty there. If the Table 1 rows are ever added, perceived control with intention would be stored as +.49 after reversal, as rows 254 and 260 were, and the other control cells would be reversed too.
 - **Depends on.** 22-I and 22-1 (d1, d2).
 - **Earlier check.** Table 1 read on the page image (audit file, "holds with a condition").
 - **Changed by the 501-row sheet.** Nothing.
 
 ### 22-VdP. Van den Putte (1993), Table 3: the scale of the printed SD is not settled
-In four lines s.d.² exceeds the printed population variance by about .002, which suggests an observed SD. This bears on the item-3 ratios of rows 454, 455 and 457.
+In eight lines s.d.² exceeds the printed population variance by about .002, which suggests an observed SD. This bears on the item-3 ratios of rows 454, 455 and 457.
 - **Options and effects.** No definite value: no effect on scores.
 - **Recommendation.** No recommendation; needs a reading of the paper's definition of its s.d.
+- **Settled by reading 2027-01-01: the printed s.d. is the observed SD.** That was already worked out in `inst/extdata/tpb-ib/derivations.md`. The sentence on p. 17 and the arithmetic of eight lines (not four) support it, and the match is exact for two of the five correlations. The paper prints no formula. The ratios 3.23, 3.65 and 2.97 of item 3 stay.
 - **Depends on.** 22-3.
 - **Earlier check.** None recorded beyond the reader.
 - **Changed by the 501-row sheet.** Nothing.
@@ -384,6 +404,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
 - Bednall's anticipated anxiety and satisfaction: recorded as new labels by choice under the issue-19 rules; as one-row labels they change no score.
 - **Options and effects.** Not computed for the first two groups (no SE); no effect on scores for the others.
 - **Recommendation.** No recommendation; needs the SEs recorded from the papers, then the simulation named under 22-F.
+- **Decided and applied 2027-01-01** ("Add all that qualify"; `data-raw/tpb-additions-23.csv`, groups N and O). *Added:* ten cells of Hagger & Hamilton (2024), rows 540 to 549, from supplement Table E1 and not adjusted ("Plain averages"). Subjective norm with behavior is .268 there (CI .230 to .306, SE .019388); the .378 above is the adjusted value (Table 1, CI .340 to .416). And subjective norm with PBC of Conner et al. (2015), .259, SE .011927 by the N rule, row 550. *Left out:* Conner's .310 for subjective norm with instrumental attitude (SE .011556), because instrumental attitude is kept apart from attitude and no other source has this pair. And the three Schlaegel & Koenig cells (.27 with N 23,752; .41 with N 17,773; .27 with N 18,076): the paper prints no SE, interval or Q for them anywhere, and the decision of 2026-12-19 (D2) set the SE rule for this paper and rejected the N rule. For Zaremohzzabieh et al. (2019) no such decision exists, so their cells entered with the N rule. The two papers are treated differently because of that earlier decision, not because the papers differ; see 23-NR (Part 4). The one-row labels stay out; see 23-NL.
 - **Depends on.** 22-F to 22-H.
 - **Earlier check.** Values recorded by the readers (issue 22, item 4; issue 21, "Found along the way").
 - **Changed by the 501-row sheet.** Nothing.
@@ -391,6 +412,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
 ### 16-Q3L. Are entrepreneurial self-efficacy (ESE) and the SE_to_* labels one construct?
 - **Options and effects.** Leave as recorded: no effect on scores.
 - **Recommendation.** No recommendation; needs a reading of the definitions of entrepreneurial self-efficacy against the `SE_to_*` sources under rule 1 of `tools/data-labels-19.md`.
+- **Decided 2027-01-01: one construct with intention.** The maintainer answered "Same construct". Schlaegel & Koenig (2013, .23) and Zaremohzzabieh et al. (2019, .253) enter `SE_to_Int` (`data-raw/tpb-additions-23.csv`, rows 537 and 556). `ESE_to_PDes` and `ESE_to_PF` keep their names, because no source outside entrepreneurship has these outcomes. This is our choice, not a statement of the papers.
 - **Depends on.** Nothing. 22-ND-SK depends on it.
 - **Earlier check.** Not re-read by a check.
 - **Changed by the 501-row sheet.** Nothing.
@@ -401,6 +423,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
   - Sensitivity, rows 117–120 set apart: 501; 341; 35; −.022737 (.003180); .961877; 22.941258; 117 (−0.89), 118 (−0.38), 119 (−2.19), 120 (−0.64) leave; no row moves by more than .25.
   - Sensitivity, rows 360, 141, 144, 145 and 117–120 set apart: 501; 337; 35; −.022636 (.003236); .961424; 22.655798.
 - **Recommendation.** No recommendation; needs a reading of Li et al.'s methods on whether a correction was applied.
+- **Settled by reading 2027-01-01, with 22-1.** The abstract mentions a correction for measurement error, but pp. 12 and 13 describe zero-order correlations only. The rows stay as stored. They are moderator levels, set apart and never scored.
 - **Depends on.** 22-1 (the same rows are moderator-level rows).
 - **Earlier check.** Round 1 and 2 records and this round's readers.
 - **Changed by the 501-row sheet.** Sensitivity newly computed.
@@ -410,6 +433,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
   - Keep: no effect on scores.
   - Sensitivity, row 6 set apart: 501; 344; 35; −.023085 (.003171); .959302; 22.966637; 6 leaves (−0.47); no row moves by more than .25.
 - **Recommendation.** No recommendation; needs a rule-1 reading of whether behavioral expectation counts as intention, or an expectation-free estimate in the paper.
+- **Settled by reading 2027-01-01: row 6 stays.** Its benchmark, Sheppard et al. (1988), pools the same two measures, so under rule 1 both mean the same thing. The value for intention alone is g 1.04, r .461, on 24 effects; its SE of about .028 is our inference. It is a moderator level and does not replace the overall value (22-1).
 - **Depends on.** Nothing.
 - **Earlier check.** None recorded.
 - **Changed by the 501-row sheet.** Sensitivity newly computed.
@@ -417,6 +441,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
 ### 16-Q14. Trafimow rows 446, 447, 449, 450: p. 113 gives N 2,692 against the N 1,810 used for the SE
 - **Options and effects.** Keep N 1,810: no effect on scores. No definite alternative SE.
 - **Recommendation.** No recommendation; needs a reading of the appendix and p. 113 that says which N belongs to the pooled correlations.
+- **Settled 2027-01-01: N 1,810 stays.** 2,692 is not the N of Table 1. The appendix and the printed statistics imply about 1,950, but no page prints that total for the correlations. 1,810 is the value printed in the title of Table 2 and was accepted on 2026-12-11. The choice does not change a score in the third decimal.
 - **Depends on.** 22-F and 22-G (their Trafimow SEs use the same assumed N); 22-6F (row 450 is the `PC_to_Int` benchmark its options are scored against).
 - **Earlier check.** Round 1 recorded the appendix total of 1,948 (C107); p. 113 not viewed by a check.
 - **Changed by the 501-row sheet.** Nothing.
@@ -424,6 +449,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
 ### 16-359. Sheeran (2002) row 359 is an experimental contrast; its interval looks fixed-effect beside χ²(14) = 36.59
 - **Options and effects.** Keep, or set apart: no effect on scores either way (only row of `ImplInt_to_Beh`).
 - **Recommendation.** No recommendation; needs the version of record of Sheeran (2002), Table 1.
+- **Settled by reading 2027-01-01** (Table 1.5, p. 13, and p. 14 of the published chapter; the accepted manuscript has it as Table 5). The row is an experimental contrast: d .70 converted to r .33, 15 samples. Its printed interval (.29 to .38) is a fixed-effect interval: recomputed .289 to .377, against .236 to .392 with random effects. The published chapter prints an overall n of 1,611 where the manuscript has 1,609. The row stays, flagged; it is never scored.
 - **Depends on.** Nothing.
 - **Earlier check.** Sheeran Table 1 not seen by a check.
 - **Changed by the 501-row sheet.** Nothing.
@@ -433,6 +459,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
   - Keep: no effect on scores.
   - Sensitivity, row 111 set apart (row 11, Hausenblas 1997, .387, becomes the benchmark): 501; 344; 35; −.020732 (.002745); .959302; 23.242956; 11 leaves (−0.52); 22 rows move by more than .25, among them 34: −0.29 to +0.21; 46: −1.52 to −1.22; 124: −0.26 to +0.31; 146: −1.70 to −1.44; 165: −1.22 to −0.85; 167: −1.05 to −0.65; 241: −0.39 to +0.12; 276: −0.74 to −0.34; 328: −0.21 to +0.35; 361: −0.93 to −0.50; 396: +0.63 to +1.28; 403: −0.51 to −0.05; 410: −0.30 to +0.22; 421: −0.99 to −0.58.
 - **Recommendation.** No recommendation; needs a reading of how many pooled correlations are multiple correlations, judged under rule 3 of `tools/data-labels-19.md`.
+- **Settled as far as the paper allows, 2027-01-01: row 111 stays.** The paper does not say how many of its inputs are multiple correlations. Most of the pool cannot be, because one survey (Bowers, 1968) holds 58.6% of N. From an assumed list of studies the effect on the mean is about .01. Kim & Hunter (1993b), row 112, has the same rule and probably a larger share; that is a new entry, 23-KH (Part 4).
 - **Depends on.** 22-G and 22-I (their attitude–behavior lines anchor on row 111).
 - **Earlier check.** None recorded: row 111 rests on the two readers.
 - **Changed by the 501-row sheet.** Sensitivity newly computed.
@@ -440,6 +467,7 @@ In four lines s.d.² exceeds the printed population variance by about .002, whic
 ### 16-Q9. Rows 176 and 202 (McEachan 2011) store their SE unrounded
 - **Options and effects.** Leave as stored: no effect on scores.
 - **Recommendation.** No recommendation; needs a stated rule on stored precision (many SEs are stored at full precision, for example rows 436–445).
+- **Settled 2027-01-01 by a rule** (`data-raw/README.md`): an SE is stored as computed; an SE set in a correction round is stored to at most six decimals; a stored SE is not rounded again. It describes every SE of the sheet as it is, so no cell changes. It rests on the practice of the sheet, not on a paper.
 - **Depends on.** Nothing.
 - **Earlier check.** None beyond the readers.
 - **Changed by the 501-row sheet.** Nothing.
@@ -455,6 +483,8 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
   - Rows 142, 144 set apart: 501; 343; 35; −.022983 (.003172); .959184; 22.990400; 142 (−0.27), 144 (+1.23) leave.
   - All eight set apart: 501; 337; 35; −.022769 (.003303); .961424; 22.696163; the eight leave; no other row moves by more than .25.
 - **Recommendation.** No recommendation; needs, row by row, a reading under rule 3 of `tools/data-labels-19.md` of the passage each flag names.
+- **Row 101 decided and applied 2027-01-01,** together with rows 100, 102, 103 and 104, which hold the same kind of value (`data-raw/tpb-corrections-11.csv`). The maintainer answered "Plain averages": the rows take the correlations of supplement Table E1 that are not adjusted for study characteristics. Att_to_Int .618 to .508, SN_to_Int .55 to .44, PBC_to_Int .586 to .475, Int_to_Beh .52 to .41, PBC_to_Beh .421 to .311. The authors interpret the adjusted model; the sheet takes the plain average, as it does for other reviews.
+- **The other rows settled by reading 2027-01-01: no value and no label changes; the flags are reworded** in `data-raw/tpb-label-audit-21.csv`. *Row 329* (Scalco et al., 2017), and with it 328, 330 and 331: 5 of 6 studies, with 95% of the participants, measure past behavior. *Row 362* (Sheeran et al., 1999): 12 of 24 tests, with 82% of the participants, are cross-sectional; the longitudinal value .16 (SE .036) is a moderator level. *Rows 226 and 232* (Nardi et al., 2019), and with them all rows 225 to 234: some inputs were converted from test statistics or from a value called B, and the share is not reported. *Row 132* (Limbu et al., 2022), and with it 131, 133 and 134: some inputs were converted from odds ratios or standardized regression coefficients, and the share is not reported. *Manning:* row 142 does not belong to the question, because its outcome is intention. Rows 141, 144 and 145 are under 16-MAN-PB.
 - **Depends on.** 142 and 144 with 16-MAN; 362 with 22-G (Sheeran et al.'s .43 is partly cross-sectional too).
 - **Earlier check.** As recorded on the issue-21 page; rows 101, 132, 226 and 232 rest on one reader's record.
 - **Changed by the 501-row sheet.** Sensitivities newly computed.
@@ -462,6 +492,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### TM-P. Topa & Moriano (2010): how PBC was scored in the pooled primary studies (open part of TM; added 2026-12-19)
 - **Options and effects.** As under TM: row 445 reversed, all four reversed, or rows set apart. The decision of 2026-12-19 keeps the values as stored.
 - **Recommendation.** No recommendation; needs a reading of the PBC items of the primary studies that the paper pools, which TM names as the warrant for reversing or setting apart.
+- **Still open, 2027-01-01.** No paper read so far settles the scoring. The flag now also records the signs on both sides of the question: the correlations of PBC with intention, behavior, attitude and norm are all negative, as they would be if PBC were scored as difficulty, and the paper does not say so. Three primary studies would help: Guo et al. (2007), McMillan & Conner (2003) and McMillan et al. (2005).
 - **Depends on.** Nothing. 16-Q13-F concerns the same row 445.
 - **Earlier check.** No paper read so far settles the scoring (TM).
 - **Changed by the 501-row sheet.** Nothing.
@@ -469,6 +500,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 16-Q13-F. Topa & Moriano: Figure 2 and the Q degrees of freedom (open part of 16-Q13; added 2026-12-19)
 - **Options and effects.** Keep −.13 as Table 1 prints it: no effect. A value read from Figure 2: not computed, because no check has read one.
 - **Recommendation.** No recommendation; needs Figure 2 read by a check, and the two relations whose Q degrees of freedom are not k − 1 named.
+- **Settled by reading 2027-01-01: −.13 stays.** Table 1 prints −.13, and its interval fits −.13. Figure 2 rests on other values than Table 1. The two relations whose Q degrees of freedom do not match k − 1 are those of rows 438 and 440; for row 438 the paper gives three counts (20, 21 and 23).
 - **Depends on.** TM-P.
 - **Earlier check.** None recorded.
 - **Changed by the 501-row sheet.** Nothing.
@@ -476,6 +508,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 16-360-W. Sheeran (2002) row 360: is the wording of its caveat right? (open part of 16-360; added 2026-12-19)
 - **Options and effects.** Keep the caveat as recorded on 2026-12-11, or reword it: no effect on scores either way.
 - **Recommendation.** No recommendation; needs the version of record of Sheeran (2002), Table 1, which no check has seen.
+- **Settled by reading 2027-01-01** (Table 1.1, p. 4, of the published chapter, which prints the same figures as the manuscript). The caveat stands. Sheeran's table enters Kim & Hunter with N 5,216, 18 samples and r .82. Figure for figure this is their attitude–intention line for studies with a moderate match, after full correction (Table 4, p. 348). Their intention–behavior mean is also .82 after full correction, but on 47 samples and N 10,203 (Table 3, p. 346). The pool recomputed from the table is .49 to .50 with either N; the chapter prints .53.
 - **Depends on.** 16-359 needs the same table.
 - **Earlier check.** The Kim & Hunter side confirmed from the text layer by the check of the issue-16 page.
 - **Changed by the 501-row sheet.** Nothing.
@@ -483,6 +516,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 16-MAN-PB. Manning (2009) rows 141, 144, 145: does the attenuated column still include the point-biserial step? (open part of 16-MAN; added 2026-12-19)
 - **Options and effects.** Keep with the caveat: no effect. For scale, the rows set apart: as under 16-MAN. A value without the step is not printed.
 - **Recommendation.** No recommendation; needs a passage of Manning (2009) saying whether the step is in the attenuated column.
+- **Closed 2027-01-01: the paper does not decide it.** Its wording leans to "not included". The rows keep their values and their caveat. Only the author's own matrices would settle it.
 - **Depends on.** 21-KQ (rows 142 and 144, the same question); 22-G and 22-ND-M (cells of the same table).
 - **Earlier check.** Manning's tables read in the text layer only.
 - **Changed by the 501-row sheet.** Nothing.
@@ -490,6 +524,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 16-Q11-P. Sandberg & Conner (2008): N 1,879 in the text or 2,035 in Table 2? (open part of 16-Q11; added 2026-12-19)
 - **Options and effects.** Keep 2,035: no effect. With 1,879: not computed (the issue-16 page does not say which row's SE would change).
 - **Recommendation.** No recommendation; needs pp. 592 and 596 read by a check.
+- **Settled by reading 2027-01-01: 2,035 stands.** Page 596 gives 1,879 for intention and behavior. That is 2,035 less the 156 of study 20 (Walsh, 2005), and the printed intervals fit 2,035 only. The note moved from row 307 to row 315, whose relation it is about, with a short form on row 308.
 - **Depends on.** Nothing.
 - **Earlier check.** None recorded.
 - **Changed by the 501-row sheet.** Nothing.
@@ -497,6 +532,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 22-2-P. Tang & Li (2025): per-study data on the outcome of the _to_Int pools (open part of 22-2; added 2026-12-19)
 - **Options and effects.** As under 22-2 (all eleven set apart; row 424 set apart). The decision of 2026-12-19 keeps the flag and sets nothing apart.
 - **Recommendation.** No recommendation; needs the authors' per-study data, which 22-2 names as what would settle it.
+- **Still open, 2027-01-01.** The paginated version (2026, 41:4, 601-636) changes no number. Table 3 lists the outcome of 85 studies: intention only 63, both 19, behavior only 2, attitude 1. But the two behavior-only lines (ranks 42 and 43) describe intention, and the pools in Table 1 hold about twice as many effects as the listed studies. The data per effect, which the authors offer on request, are still needed.
 - **Depends on.** 22-J (Part 2).
 - **Earlier check.** As under 22-2.
 - **Changed by the 501-row sheet.** Nothing.
@@ -504,6 +540,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 21-476-S. Widman et al. (2025) row 476: the per-study norm measures (open part of 21-476; added 2026-12-19)
 - **Options and effects.** As under 21-476. The decision of 2026-12-19 keeps the row under `SN_to_Beh` with a flag.
 - **Recommendation.** No recommendation; needs Widman et al.'s Supplement 1, which was not available to any reader.
+- **Still open, 2027-01-01.** Supplement 1 was read. It gives no kind of norm per study (eTable 2, eFigure 17). The primary studies or the authors' coding are needed. Table 3 seems to count Knopp et al. (2023) in its k of 34 and N of 10,216; the pooled r uses 33 samples.
 - **Depends on.** Nothing.
 - **Earlier check.** As under 21-476.
 - **Changed by the 501-row sheet.** Nothing.
@@ -511,6 +548,7 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 ### 22-4X-N. Notani (1998), Godin & Kok (1996), Ouellette & Wood (1998) Table 1: a summed N from the study tables (open part of 22-4X; added 2026-12-19)
 - **Options and effects.** Leave them out (decided 2026-12-19): no effect. With an SE from a summed N, Notani would anchor `Att_to_SN`, `Att_to_PBC` and `SN_to_PBC` ahead of Albarracín; the nearest computed line is the proxy-SE sensitivity under 22-4X.
 - **Recommendation.** No recommendation; needs the study tables read and their N summed.
+- **Settled by reading 2027-01-01: they stay left out.** None of the three study tables prints an N. The rule is now written in `data-raw/README.md`: for the N rule, N must be printed in the review itself, as a total for the relation or study by study. One new question came up, whether Godin & Kok (1996) may take SD/√k from their printed study correlations; see 23-GK (Part 4).
 - **Depends on.** 22-4R (stated); 22-I and 22-1 for the Ouellette & Wood rows.
 - **Earlier check.** None; the study tables were not read.
 - **Changed by the 501-row sheet.** Nothing.
@@ -519,13 +557,49 @@ Row 101 is a covariate-adjusted pooled correlation; row 329 is mostly past behav
 The implementer made choices where the decision of 2026-12-19 left a detail open; `tools/decisions-v0.1.0.md` lists them under that decision, "For the maintainer to confirm".
 - **Options and effects.** Confirm or change each: no effect on scores.
 - **Recommendation.** No recommendation; these are the maintainer's to confirm.
+- **Confirmed 2027-01-01.** The maintainer answered "Confirm them all".
 - **Depends on.** Nothing.
 - **Earlier check.** As recorded in `tools/decisions-v0.1.0.md`.
 - **Changed by the 501-row sheet.** Nothing.
 
 ---
 
+## Part 4. New questions, found 2027-01-01
+
+None of these is decided. None was part of what the maintainer was asked on that day.
+
+### 23-KH. Kim & Hunter (1993b) row 112, the Att_to_Int benchmark (.65): an unstated share of multiple correlations
+- **What is known.** Note 2 (p. 357) gives the same rule as the sister paper (16-Q19): multiple correlations were used where nothing else was printed. From a reconstruction, at least 27 of the 92 inputs are probably multiple correlations, and the mean without them would be about .63. The list of inputs is assumed, not printed.
+- **Options.** Keep .65 with a note (the sheet), or set the row apart. Then Van den Putte (1993, .60) becomes the benchmark: 556; 318; 46; −.019403 (.001933); .965409; 20.321990, and all 35 remaining scored rows of the label move by .24 to .27.
+- **Needs.** A decision of the maintainer. The paper cannot settle the share.
+
+### 23-GK. Godin & Kok (1996) rows 95 to 99: may they take SD/√k from the printed study correlations?
+- **What is known.** The review prints no N, no SE and no interval, but the correlations of its studies. SD/√k would be a new rule of the sheet.
+- **Effect** (on a copy of the sheet before 2027-01-01): 501; 272; 35; −.020111. The 1996 values would become the benchmarks of `PBC_to_Int` and `PBC_to_Beh`, ahead of Hausenblas et al. (1997).
+- **Needs.** A rule, with a source. Not decided because no record warrants it.
+
+### 23-NR. The N rule is used for one entrepreneurship review and not for the other
+- **What is known.** Three cells of Schlaegel & Koenig (2013) stay out, because the decision of 2026-12-19 rejected the N rule for this paper. Five cells of Zaremohzzabieh et al. (2019) came in with the N rule, though for three of them (.351, .392, .253) it gives SEs five to six times smaller than our random-effects recomputation. For the other two, both ways agree.
+- **Effect of adding the three cells:** 559; 322; −.021752; their z −1.78, −0.05 and +0.00.
+- **Options.** One rule for both papers: add the three, or take the five out.
+- **Also recorded.** Three of the five values (.351, .392, .253) can be recomputed only if inputs marked p in the paper's Table 2 are read as p-values, although they look like coefficients.
+
+### 23-NL. Pairs of constructs that have no label yet
+- **What is known.** "Add all that qualify" was applied to labels that the sheet has, and to the three past-behavior labels that the maintainer had seen in the draft (22-H). Other pairs are printed by two or more reviews but have no label: affective with instrumental attitude (Conner et al., 2015, .510; McEachan et al., 2016, .457); self-efficacy with attitude and with subjective norm (Zaremohzzabieh et al., 2019; McAnally & Hagger, 2023; Schlaegel & Koenig, 2013); desirability with feasibility (Zaremohzzabieh et al.; Schlaegel & Koenig).
+- **Why not added.** Reviews before 2015 were not searched for pairs without a label, so adding the pairs that happened to be seen would be a selection without a rule.
+- **Effect of the first pair alone:** 558; 320; 47; −.021813 (.002116); .9625; 20.37. It would be the only test of its label, with z −1.00, which carries no information.
+- **Needs.** A decision on whether new labels are wanted, and then a search of all reviews.
+
+### 23-SE. What is still open about the SEs (from 22-3), and six rows that hold one level of a review
+- Record the basis of the SE for every benchmark, not only for the 17 flagged ones. The eleven labels that gained their first scored rows on 2027-01-01 were not examined this way; the three past-behavior benchmarks of Albarracín et al. (2001) come from the same table as rows 495 to 497, whose intervals have fixed-effect width.
+- A column for the type of statistic or the SE method (`tools/data-corrections-2.md`, group K).
+- Geiger et al. (2019), rows 88 to 93, hold the values of one level of the review, predictors about recycling itself. Table 4 (p. 90) prints values over both levels, this one and predictors about the environment in general (.30, .34, .32, .36, .40, .40), which might replace them. These rows are `_PooledOutcome` labels and are never scored.
+
+---
+
 ## Combined effects (on copies of the 501-row sheet)
+
+*2027-01-01: history. Every draft named here is now decided; the sheet's figures are at the head of the page.*
 
 **(a) Every definite change with a warranted recommendation (Part 1), in list order.** Each keeps the stored values and labels and adds only flags, notes or written rules: the row-476 flag, the 22-6F sign flags, the 22-6R direction rule, the 22-V flags and notes, the 16-Q11 and 16-Q13 notes, the 22-4R rule and the 22-4X record. No score changes: 501; 345; 35; −.023070 (.003156); .959420; 23.079815; no row moves.
 
@@ -543,6 +617,8 @@ The implementer made choices where the decision of 2026-12-19 left a detail open
 **Drafts that cannot be applied together as written.** Only corrections A and additions G (22-AG). The row-336, row-337 and row-476 drafts touch rows no other draft touches and apply in any order. Changing benchmark SEs under 22-3 would make drafts A, F, G and I stale.
 
 ## Order in which to decide
+
+*2027-01-01: history. What is left has no order of its own, except that 23-GK and 23-SE go together.*
 
 1. Independent, warranted, no score effect: 21-476; TM with 16-Q13; 22-6F and 22-6R; 22-V; 16-360; 16-MAN (with the Manning part of 21-KQ, same tables); 16-Q11; 22-4R, then 22-4X (the second follows the rule).
    *Decided and applied 2026-12-19: every entry of this step. 16-MAN was decided without the Manning part of 21-KQ, which stays in Part 3 with 16-MAN-PB.*
