@@ -888,7 +888,7 @@ CHA-044 was made for an earlier sheet with ten tested groups. It was
 repeated for the twelve groups of the sheet of release 1.0.0 (267 scored
 rows), with the same verdict
 (\code{studies/sim7-coverage-release}, 2026-12-22); its numbers below are those
-of the repetition. The sheet now bundled has 319 scored rows; neither test
+of the repetition. The sheet now bundled has 323 scored rows; neither test
 was repeated for it.
 
 \strong{\code{tau_sensitivity} and \code{tau_hindsight} (test CHB-016).} Under a

@@ -1,10 +1,10 @@
 relation,lists,uncertain_matches,in_sheet,reviews,pairs,pairs_sharing,median_rho,mean_rho,largest_rho,largest_pair,cca,n_effective,se_factor
-Att_to_Int,stated only,same,41,20,190,20,0,0.0101,0.4062,Bednall2013 & Tang2025,0.0055,16.78,1.092
-Att_to_Int,stated only,different,41,20,190,20,0,0.0101,0.4025,Bednall2013 & Tang2025,0.0055,16.79,1.091
-Att_to_Int,all lists,same,41,37,666,135,0,0.0152,0.5057,Kim1993b & VanDenPutte1993,0.0079,23.92,1.244
-Att_to_Int,all lists,different,41,37,666,131,0,0.015,0.5057,Kim1993b & VanDenPutte1993,0.0078,24.03,1.241
-Att_to_Int,all but poor lists,same,41,34,561,127,0,0.0173,0.5057,Kim1993b & VanDenPutte1993,0.0086,21.64,1.253
-Att_to_Int,all but poor lists,different,41,34,561,123,0,0.0171,0.5057,Kim1993b & VanDenPutte1993,0.0085,21.75,1.25
+Att_to_Int,stated only,same,40,19,171,18,0,0.011,0.4062,Bednall2013 & Tang2025,0.0063,15.86,1.094
+Att_to_Int,stated only,different,40,19,171,18,0,0.011,0.4025,Bednall2013 & Tang2025,0.0063,15.87,1.094
+Att_to_Int,all lists,same,40,36,630,128,0,0.0151,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0073,23.55,1.236
+Att_to_Int,all lists,different,40,36,630,124,0,0.0149,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0072,23.66,1.233
+Att_to_Int,all but poor lists,same,40,33,528,120,0,0.0172,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0079,21.27,1.246
+Att_to_Int,all but poor lists,different,40,33,528,116,0,0.017,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0078,21.38,1.242
 SN_to_Int,stated only,same,41,21,210,30,0,0.0132,0.4411,Bednall2013 & Tang2025,0.0069,16.62,1.124
 SN_to_Int,stated only,different,41,21,210,30,0,0.0131,0.4353,Bednall2013 & Tang2025,0.0069,16.64,1.124
 SN_to_Int,all lists,same,41,38,703,152,0,0.0161,0.4755,DownsHausenblas2005 & Hausenblas1997,0.0075,23.84,1.262

@@ -32,6 +32,35 @@ test_that("the bundled sheet follows its rules for starting points and added row
   expect_equal(x$se[x$source_id == "Schlaegel2013" & x$relation == "SE_to_Int"], .01 * .23 / .28)
   # Hagger and Hamilton (2024): correlations without adjustment for study characteristics
   expect_equal(x$estimate[x$source_id == "Hagger2024" & x$relation == "SN_to_Int"], .44)
+  # data-raw/tpb-corrections-12.csv: an average with many multiple correlations is set apart
+  expect_identical(x$relation[x$source_id == "Kim1993b" & x$estimate == .65], "Att_to_Int_PooledMultipleR")
+  expect_identical(unique(x$delta[x$relation == "Att_to_Int"]), .6)
+  # Godin and Kok (1996) print the k correlations behind each average: SE = SD / sqrt(k)
+  g <- x[x$source_id == "GodinKok1996", ]
+  k <- c(Att_to_Int = 58, SN_to_Int = 58, PBC_to_Int = 58, Int_to_Beh = 26, PBC_to_Beh = 23)
+  expect_setequal(g$relation, names(k))
+  expect_equal(g$se * sqrt(k[g$relation]), c(.1640, .1665, .2102, .1609, .1600)[match(g$relation, names(k))],
+               tolerance = 1e-3, ignore_attr = TRUE)
+  # Zaremohzzabieh et al. (2019): the review's own random-effects SEs, not the N rule
+  z <- x[552:556, ]
+  expect_identical(unique(z$source_id), "Zaremohzzabieh2019")
+  expect_equal(z$se[c(1, 2, 5)], c(.087266, .080583, .068463))
+})
+
+test_that("the list of the SEs of the starting points agrees with the bundled sheet", {
+  path <- test_path("..", "..", "data-raw", "tpb-benchmark-se-basis.csv")
+  skip_if_not(file.exists(path), "data-raw is not part of the built package")
+  b <- utils::read.csv(path)
+  x <- tpb_data()
+  scored <- suppressWarnings(qtp(x, commitment = "provided"))$rows
+  scored <- scored[scored$included & !is.na(scored$crps), ]
+  expect_setequal(b$relation, scored$relation)
+  expect_identical(anyDuplicated(b$relation), 0L)
+  expect_identical(x$relation[b$row], b$relation)
+  expect_equal(x$estimate[b$row], b$estimate)
+  expect_equal(x$se[b$row], b$se, tolerance = 1e-5)
+  expect_equal(x$se[b$row], x$delta_se[b$row])
+  expect_identical(b$tests, as.integer(table(scored$relation)[b$relation]))
 })
 
 test_that("the moderator_level column of the bundled sheet changes no score", {

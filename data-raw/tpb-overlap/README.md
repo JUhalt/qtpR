@@ -6,18 +6,18 @@ Many meta-analyses in `inst/extdata/tpb.csv` pool some of the same primary studi
 
 1. **Most pairs of meta-analyses share nothing that can be seen.** The median correlation from shared papers is 0 in each of the four relations with the most estimates. A few pairs share a lot: Randall and Wolff (1994) contains 29 of the 31 papers of Sheppard et al. (1988).
 2. **An SE that takes the meta-analyses as independent is too small, by a modest factor.** Where the papers say which studies gave the relation, the factor is 1.09 to 1.12 for the three intention relations and 1.22 for intention-behavior. With every list used as a whole it is 1.24 to 1.31, and more than half of the overlap behind it comes from pairs with a correlation below .25, not from the few large ones.
-3. **The results of the example depend on it only a little.** Of its 319 scored rows, 61 share at least one paper with the source of their benchmark. Without them, 95% of the effects are inside the 95% predictive interval (96% with them), the mean z is -0.33 (-0.33), and the skill is -.025 (-.022). So the benchmarks look slightly worse, not better, on the rows that share nothing that was seen.
+3. **The results of the example depend on it only a little.** Of its 323 scored rows, 79 share at least one paper with the source of their benchmark. Without them, 96% of the effects are inside the 95% predictive interval (97% with them), the mean z is -0.28 (-0.29), and the skill is -.021 (-.018). So the benchmarks look slightly worse, not better, on the rows that share nothing that was seen.
 
 | Scored rows (all relations) | n | Inside 95% | Mean z | Mean z² | Mean CRPS | CRPS skill (SE) |
 |---|---|---|---|---|---|---|
-| all | 319 | .962 | -0.326 | 0.847 | .0899 | -.0219 (.0021) |
-| without rows that share a tenth or more of the founder's papers | 301 | .960 | -0.350 | 0.869 | .0922 | -.0230 (.0021) |
-| without any row that shares a paper with its founder | 258 | .953 | -0.331 | 0.915 | .0972 | -.0252 (.0024) |
-| only rows whose lists are known and share nothing | 187 | .952 | -0.330 | 0.909 | .0997 | -.0252 (.0027) |
+| all | 323 | .969 | -0.287 | 0.770 | .0859 | -.0184 (.0018) |
+| without rows that share a tenth or more of the founder's papers | 301 | .967 | -0.312 | 0.797 | .0878 | -.0196 (.0018) |
+| without any row that shares a paper with its founder | 244 | .959 | -0.277 | 0.859 | .0909 | -.0209 (.0022) |
+| only rows whose lists are known and share nothing | 173 | .960 | -0.262 | 0.839 | .0917 | -.0200 (.0025) |
 
-The founder is the meta-analysis that gives the benchmark of a relation. `consequences.csv` has the same table for the four relations alone. For 71 of the 319 rows the list of the row's source or of its founder is not at hand, so an overlap would not be seen.
+The founder is the meta-analysis that gives the benchmark of a relation. `consequences.csv` has the same table for the four relations alone. For 71 of the 323 rows the list of the row's source or of its founder is not at hand, so an overlap would not be seen.
 
-These figures changed on 2027-01-01 for two reasons. Four more study lists were added (below), so more shared papers can be seen. And the sheet gained 55 rows (`data-raw/tpb-additions-23.csv`), among them tests of descriptive norms and past behavior whose sources name many of the same studies. Before, 36 of 267 rows were known to share a paper, and the lists were unknown for 88.
+These figures changed on 2027-01-01 for three reasons. Four more study lists were added (below), so more shared papers can be seen. The sheet gained 55 rows (`data-raw/tpb-additions-23.csv`), among them tests of descriptive norms and past behavior whose sources name many of the same studies. And three founders changed (`data-raw/tpb-corrections-12.csv`): Godin and Kok (1996) now give the benchmarks of perceived control with intention and with behavior, and Van den Putte (1993) gives the one of attitude with intention. Later reviews share papers with these two more often than with the earlier founders. Before these changes, 36 of 267 rows were known to share a paper, and the lists were unknown for 88. Before the last one, it was 61 of 319 rows.
 
 ## How far it can be trusted
 

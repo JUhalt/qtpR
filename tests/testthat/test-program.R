@@ -108,9 +108,10 @@ test_that("cumulative trajectories survive unscorable years", {
   expect_true(all(is.na(evidence$cumulative[!started])))
   expect_false(anyNA(evidence$cumulative[started]))
   expect_equal(tail(evidence$cumulative, 1), sum(fit$rows$signed_scaled[fit$rows$included], na.rm = TRUE))
-  expect_identical(evidence$unscored[evidence$year == 1996], 3L)
+  expect_identical(evidence$unscored[evidence$year == 1998], 5L)
   strict <- qtp_trajectory(fit, "signed_scaled", missing = "propagate")
-  expect_true(all(is.na(strict$cumulative[strict$year >= 1996])))
+  expect_true(all(is.na(strict$cumulative[strict$year >= 1998])))
+  expect_false(anyNA(strict$cumulative[strict$year < 1998 & started]))
   expect_identical(attr(qtp_trajectory(fit), "score"), "skill_crps")
 })
 
@@ -172,13 +173,18 @@ test_that("printing a fit is short and separates included, scored and excluded r
   fit <- suppressWarnings(qtp(tpb_data(), commitment = "provided"))
   out <- capture.output(print(fit))
   expect_lt(length(out), 10L)
-  expect_true(any(grepl("included: 343 rows (319 scored)", out, fixed = TRUE)))
-  expect_true(any(grepl("13 no commitment, 198 founding source, 2 retrodiction", out, fixed = TRUE)))
-  expect_output(print(summary(fit)), "319 scored rows from 48 sources")
+  expect_true(any(grepl("included: 344 rows (323 scored)", out, fixed = TRUE)))
+  expect_true(any(grepl("13 no commitment, 199 founding source$", out)))
+  expect_output(print(summary(fit)), "323 scored rows from 49 sources")
   s <- summary(fit)
   expect_output(print(s[c("mean_crps", "skill_log")]), "mean_crps")
   later <- capture.output(print(suppressWarnings(qtp(tpb_data(), commitment = "provided", holdout = "later"))))
-  expect_true(any(grepl("2 not after the commitment year", later, fixed = TRUE)))
+  expect_true(any(grepl("1 not after the commitment year", later, fixed = TRUE)))
+  # A commitment that is later than two of the estimates
+  late <- data.frame(source_id = letters[1:4], relation = "r", year = 2001:2004, estimate = .3, se = .1,
+                     delta = .3, delta_se = .05, anchor_year = 2003, anchor_type = "theory_derived")
+  early <- capture.output(print(suppressWarnings(qtp(late, commitment = "provided"))))
+  expect_true(any(grepl("2 retrodiction", early, fixed = TRUE)))
 })
 
 test_that("plots are built for programs with and without unscorable years", {
