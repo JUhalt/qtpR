@@ -26,7 +26,7 @@ A theory states a number, for example a correlation of .30. Later studies come i
 
 **The studies in this example are made up.** A theory of engagement at work states three correlations. Twenty later studies measure each of them.
 
-Your own data need one row per estimate, with these columns: `source_id` (the study), `relation`, `year`, `estimate` and its standard error `se`, `delta` (the number of the theory), `delta_se` (its stated uncertainty, 0 if none), `anchor_type = "theory_derived"` (the number comes from a theory) and `anchor_year` (when it was stated). `commitment = "provided"` tells `qtp()` to use the numbers in `delta`. More is in `vignette("getting-started")`.
+Your own data need one row per estimate, with these columns: `source_id` (the study), `relation`, `year`, `estimate` and its standard error `se`, `delta` (the number of the theory, on the same scale as the estimates), `delta_se` (its stated uncertainty, 0 if none), `anchor_type = "theory_derived"` (the number comes from a theory) and `anchor_year` (when it was stated). `commitment = "provided"` tells `qtp()` to use the numbers in `delta`. More is in `vignette("getting-started")`.
 
 ```{r data}
 library(qtpR)
@@ -85,7 +85,7 @@ Both use the same data: one mean per study or review, each counted once. For a n
 |---|---|---|
 | off | `p_holm` below .05 and `bf` at most 1/3 | The number is off. Say by how much |
 | holds | `bf` at least 3 and `p` not below .05 | The data support the number. It may still be a little off |
-| mixed | Only one of the two speaks against the number, or one speaks for it and the other against it | Report both. The evidence is weak, or it did not survive the correction for several tests |
+| mixed | Only one of the two speaks against the number | Report both. The evidence is weak, or it did not survive the correction for several tests |
 | not decided | Neither is clear | The question is open |
 
 The 3 is a convention and not a law of nature. Fix it before you see the data. `bf_cut = 10` asks for more.
@@ -134,7 +134,7 @@ Here even a perfect hit would give only `r num(v$bf_max, 1)`. More studies would
 
 ## The choice behind the Bayes factor
 
-"Some other value" has to be made precise. `qtp_test()` uses a Cauchy distribution around the number, as the Bayesian *t* test of Rouder et al. (2009) does. Its width is 0.71 spreads: half of the other values lie within about 0.7 spreads of the number, and the other half further away. This width is the default of the R package BayesFactor (Morey & Rouder). Rouder et al. (2009) themselves recommended a width of 1. This is the argument `width`.
+"Some other value" has to be made precise. `qtp_test()` uses a Cauchy distribution around the number, as the Bayesian *t* test of Rouder et al. (2009) does. Its width is 0.71 spreads: half of the other values lie within about 0.7 spreads of the number, and the other half further away. This width is the default of the R package BayesFactor (Morey & Rouder). Rouder et al. (2009) themselves used a width of 1. This is the argument `width`.
 
 The columns `bf_low` and `bf_high` give the range of the Bayes factor for `width` from 0.5 to 1. If this range crosses 3 or 1/3, the printed result says so. Then your conclusion depends on the choice, and the report should say it too.
 
