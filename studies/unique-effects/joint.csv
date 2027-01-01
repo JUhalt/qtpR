@@ -1,0 +1,5 @@
+"relations","score","revisions","median","q90","q99","largest","share_over_3","share_worse_than_one_by_one"
+"unique effect, XM, MY","one_by_one",15782,0,3,9,29,0.073,0
+"unique effect, XM, MY","no_spread",9921,1,6,20.8,74,0.177,0.364
+"XY, XM, MY","one_by_one",15833,1,6,12,24,0.194,0
+"XY, XM, MY","no_spread",9972,1,5,16,48,0.171,0.345

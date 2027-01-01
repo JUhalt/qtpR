@@ -15,6 +15,7 @@
 | PRO-035 | The help gives the rates at which the test of a relation rejects when later reviews share unseen members (`studies/sim12-few-samples`, part B). |
 | REV-025, REV-041, SCO-022, VWS-025 | An SE equal to the fixed-effect SE up to rounding raises no issue; members count as listed; `qtp_tau()` warns about missing groups; an issue names samples linked by a coinciding ID. |
 | CHB-059, CHB-060 | New rows of 2027-01-01 in the full register: the checks `commitment_off` (after `studies/sim18-direct-test`) and `tau_supplied`. |
+| CHA-048, CHA-082, CHA-083, CHA-084, CHB-033, CHB-034 | Since 2027-01-01 `trend` tests pairs of early and late sources (`studies/sim19-trend-sources`). The meta-regression on the year only describes. |
 
 *Note, 2026-12-21:* since issue 45, a check of `qtp_check()` without support from the literature or from our own simulation gives at most a note. `tools/check-warrants.md` lists the checks that changed. The CHA and CHB rows below describe the severities as they were before that change.
 

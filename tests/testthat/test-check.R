@@ -537,8 +537,12 @@ test_that("TPB comparability checks give the specified values", {
   expect_gte(min(tr$trend_p[!tr$relation %in% t3$relation]), .11)
   expect_identical(sum(!is.na(tr$pet_p)), 10L)
   expect_rounds(min(tr$pet_p, na.rm = TRUE), .426, 3)
-  expect_identical(severity_by_id(chk, "trend"), c(Att_to_Int = "note", SN_to_PBC = "warning"))
   expect_identical(t3$sources, c(11L, 40L, 39L))
+  expect_identical(t3$pairs, c(5L, 20L, 19L))
+  expect_rounds(t3$pair_trend_per_decade, c(.139, -.019, .056), 3)
+  expect_rounds(t3$pair_trend_p, c(.051, .490, .0037), c(3, 3, 4))
+  expect_gte(min(tr$pair_trend_p[!tr$relation %in% t3$relation]), .22)
+  expect_identical(severity_by_id(chk, "trend"), c(SN_to_Int = "warning"))
 
   lb <- chk$labels
   expect_identical(lb$label[lb$case_duplicate], c("PBC_to_Int", "PBC_to_int"))

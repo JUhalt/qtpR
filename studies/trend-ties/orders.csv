@@ -1,0 +1,12 @@
+"data","relation","pairs","pair_trend_p","p05","median","p95","below_05"
+"planned behavior","Att_to_Beh",8,0.7501,0.6738,0.7468,0.7853,0
+"planned behavior","Att_to_Int",18,0.8569,0.6128,0.8513,0.9377,0
+"planned behavior","Att_to_PBC",7,0.2749,0.2543,0.2706,0.2884,0
+"planned behavior","Att_to_SN",6,0.5343,0.5331,0.5677,0.778,0
+"planned behavior","Int_to_Beh",16,0.8023,0.7565,0.7853,0.8065,0
+"planned behavior","PBC_to_Beh",10,0.4516,0.3677,0.4537,0.5244,0
+"planned behavior","PBC_to_Int",17,0.6448,0.544,0.6103,0.6577,0
+"planned behavior","SN_to_Beh",8,0.0312,0.0253,0.0444,0.1074,0.567
+"planned behavior","SN_to_Int",18,0.0426,0.0392,0.0673,0.0984,0.2155
+"planned behavior","SN_to_PBC",6,0.0283,0.018,0.0269,0.0381,1
+"intention-behavior samples","Int_to_Beh",59,0.002,4e-04,0.002,0.0064,1

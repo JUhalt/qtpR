@@ -1,0 +1,13 @@
+"what","value"
+"help example: CRPS skill against the running meta-analysis",0.01218
+"help example: CRPS gain over the regression",-0.00175
+"help example: SE of this gain",0.00399
+"seeds 1 to 200: mean skill against the running meta-analysis",0.01133
+"seeds 1 to 200: mean gain over the regression",-0.0024
+"gain over a regression on earlier years",-0.00489
+"gain over the same regression fitted to all years, later ones too",-0.00915
+"rows scored by qtp_versions(), rival dated like the commitment",40
+"rows scored by qtp_versions(), rival dated one year before each row",4
+"difference of the two, B minus A",-0.00349
+"the same with a reference that is worse by .01 in A's relation",-0.00849
+"the same with a reference that is worse by .01 in B's relation",0.00151

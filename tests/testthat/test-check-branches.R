@@ -373,134 +373,253 @@ test_that("a design effect between the two levels is an ordinary note", {
   expect_identical(f$word, "note")
   expect_match(f$message, paste("ICC of z within one source = 0.60, design effect 1.60: the 6 scored rows carry the",
                                 "information of about 4 independent rows"), fixed = TRUE)
-  # F = MSB / MSW = .02 / .005 = 4 with 2 and 3 df
-  expect_match(f$message, "F(2, 3) = 4.00, p 0.142", fixed = TRUE)
-  expect_equal(f$value, stats::pf(4, 2, 3, lower.tail = FALSE))
+  # One relation cannot show whether estimates of one source are alike in several
+  expect_match(f$message, paste("^Whether estimates of one source are alike could not be tested: the test needs 6 or more",
+                                "relations that are linked by shared sources, and here 1 relation has rows of several sources\\."))
+  expect_identical(f$value, NA_real_)
 })
 
-test_that("the F test of icc_z is that of two nested linear models", {
-  by_lm <- function(y, sd, s, g) {
-    d <- data.frame(x = y / sd, w = 1 / sd, s = factor(s), g = factor(g))
-    a <- if (nlevels(d$g) > 1L) stats::lm(x ~ w:g, d) else stats::lm(x ~ w, d)
-    b <- stats::update(a, . ~ . + s)
-    t <- stats::anova(a, b)
-    c(f = t$F[2], df1 = t$Df[2], df2 = t$Res.Df[2], p = t$`Pr(>F)`[2])
+# 6 relations with rows of the same four sources, and the flag of icc_z
+flip_rows <- function(R = 6L, ...) {
+  y <- rep(c(.10, .25, .40, .55), R) + rep(c(-.02, 0, .02, .01, -.01, .03, -.03, .04), length.out = 4L * R)
+  branch_data(y, source_id = rep(LETTERS[1:4], R), relation = rep(sprintf("r%02d", seq_len(R)), each = 4), year = 2010, ...)
+}
+flip_flag <- function(d, ...) branch_flags(qtp_check(branch_fit(d, ...), checks = "dependence", B = 0), "icc_z")
+
+# The sign-flip test by its definition: standardized residuals of the
+# relations' weighted means; every change of signs of whole relations; a common
+# slope on the SE fitted anew each time
+flip_by_lm <- function(d, tau2) {
+  sd <- sqrt(tau2 + d$se^2)
+  w <- 1 / sd
+  g <- factor(d$relation)
+  r <- stats::resid(stats::lm(I(d$estimate / sd) ~ 0 + w:g))
+  o <- stats::resid(stats::lm(I(d$se / sd) ~ 0 + w:g))
+  stat <- function(sign) {
+    e <- sign[as.integer(g)] * r
+    if (sum(o^2) > 1e-12) e <- stats::resid(stats::lm(e ~ 0 + o))
+    sum(tapply(e, as.character(d$source_id), sum)^2)
   }
+  T <- apply(expand.grid(rep(list(c(1, -1)), nlevels(g))), 1L, stat)
+  mean(T >= stat(rep(1, nlevels(g))) - 1e-9)
+}
+
+test_that("the sign-flip test of icc_z is that of its definition", {
+  p <- function(d, tau2, ...) chk_source_flip(d$estimate, d$se, tau2, d$source_id, d$relation, ...)$p
+  data <- unlist(lapply(5:7, function(seed) {
+    set.seed(seed)
+    d <- expand.grid(source_id = 1:5, relation = letters[1:6])[-c(2, 9, 17, 30), ]
+    d$se <- stats::runif(nrow(d), .03, .2)
+    d$estimate <- .3 + stats::rnorm(nrow(d), 0, d$se)
+    list(d, transform(d, se = .1), transform(d, se = c(.05, .1, .2)[1 + as.integer(relation) %% 3]))
+  }), recursive = FALSE)
+  for (x in data) {
+    one <- p(x, .01)
+    expect_equal(one, flip_by_lm(x, .01))
+    expect_gt(one, 1 / 32)   # the smallest p would hide every error
+    # The unit, the mean of a relation, its name and the order of rows do not matter
+    y <- x[sample(nrow(x)), ]
+    y$relation <- rev(letters)[as.integer(y$relation)]
+    y$source_id <- 9 - y$source_id
+    y$estimate <- 100 * (y$estimate + match(y$relation, letters))
+    y$se <- 100 * y$se
+    expect_equal(p(y, 100), one)
+    # A relation with the rows of one source says nothing about sources
+    expect_equal(p(rbind(x, data.frame(source_id = 1, relation = "z", se = .1, estimate = c(.1, .9))), .01), one)
+  }
+})
+
+test_that("icc_z takes one tau2, the mean over the relations", {
+  set.seed(14)
+  d <- expand.grid(source_id = paste0("S", 1:6), relation = letters[1:6], stringsAsFactors = FALSE)[-c(4:6, 10:12), ]
+  d <- cbind(d, year = 2010, se = stats::runif(30, .03, .15), delta = .3, delta_se = 0, anchor_type = "theory_derived")
+  d$estimate <- .3 + stats::rnorm(30, 0, sqrt(d$se^2 + rep(c(0, 0, .1, .2, .05, .3)^2, c(3, 3, 6, 6, 6, 6))))
+  s <- branch_fit(d)$rows
+  p <- flip_flag(d)$value
+  expect_equal(p, flip_by_lm(s, mean(tapply(s$tau^2, as.character(s$relation), mean))))
+  # Another tau2 would be seen here
+  for (other in c(mean(s$tau^2), mean(tapply(s$tau, as.character(s$relation), mean))^2, 0)) expect_false(flip_by_lm(s, other) == p)
+})
+
+test_that("icc_z is not tested when less than a tenth is left after the slope", {
+  left <- function(d, tau2) {
+    sd <- sqrt(tau2 + d$se^2)
+    w <- 1 / sd
+    g <- factor(d$relation)
+    P <- diag(nrow(d)) - outer(w, w) * outer(g, g, `==`) / as.vector(tapply(w^2, g, sum))[g]
+    o <- as.vector(P %*% (d$se / sd))
+    M <- diag(nrow(d)) - outer(o, o) / sum(o^2)
+    K <- P %*% outer(d$source_id, d$source_id, `==`) %*% P
+    apart <- outer(g, g, `!=`)
+    sum((M %*% K %*% M)[apart]^2) / sum(K[apart]^2)
+  }
+  seen <- vapply(seq(.1, .5, .02), function(v) {
+    set.seed(1)
+    d <- expand.grid(row = 1:2, source_id = 1:2, relation = letters[1:6])
+    d$se <- c(.05, .1)[d$source_id] * stats::runif(24, 1 - v, 1 + v)
+    d$estimate <- stats::rnorm(24)
+    x <- left(d, .001)
+    expect_identical(chk_source_flip(d$estimate, d$se, .001, d$source_id, d$relation)$why, if (x < .10) "left" else "")
+    x
+  }, 0)
+  expect_true(any(seen > .05 & seen < .10) && any(seen > .10 & seen < .15))
+})
+
+test_that("the order of rows does not change icc_z with more than 10 relations", {
   set.seed(3)
-  d <- data.frame(g = sample(letters[1:4], 40, TRUE), s = sample(1:9, 40, TRUE), sd = stats::runif(40, .05, .3))
-  d$y <- .3 + stats::rnorm(40, 0, d$sd)
-  one <- chk_source_f(d$y, d$sd, d$s, d$g)
-  expect_equal(one, by_lm(d$y, d$sd, d$s, d$g))
-  # Neither the unit nor the mean of a relation matters
-  expect_equal(chk_source_f(1e-8 * (d$y + match(d$g, letters)), 1e-8 * d$sd, d$s, d$g), one)
-  # One SD per relation: the F test of the standardized values
-  z <- d$y / .2
-  a <- stats::anova(stats::lm(z ~ g, d), stats::lm(z ~ g + factor(s), d))
-  expect_equal(unname(chk_source_f(d$y, rep(.2, 40), d$s, d$g)), c(a$F[2], a$Df[2], a$Res.Df[2], a$`Pr(>F)`[2]))
-  # Sources in one relation each, one of them alone in its relation
-  n <- data.frame(g = rep(c("a", "b", "c"), c(6, 6, 3)), s = rep(1:5, each = 3), sd = stats::runif(15, .1, .2))
-  n$y <- stats::rnorm(15)
-  expect_equal(chk_source_f(n$y, n$sd, n$s, n$g), by_lm(n$y, n$sd, n$s, n$g))
-  # More relations than sources, and one SD per source
-  m <- data.frame(g = rep(1:10, 3), s = rep(c("a", "b", "c"), each = 10), y = stats::rnorm(30))[-c(2, 13), ]
-  m$sd <- c(a = .1, b = .2, c = .4)[m$s]
-  expect_equal(chk_source_f(m$y, m$sd, m$s, m$g), by_lm(m$y, m$sd, m$s, m$g))
-  # One relation, also when the estimates differ in the 13th digit only
-  expect_equal(chk_source_f(n$y, n$sd, n$s, rep("a", 15)), by_lm(n$y, n$sd, n$s, rep("a", 15)))
-  expect_equal(chk_source_f(1e12 + round(n$y, 2), n$sd, n$s, rep("a", 15)),
-               by_lm(round(n$y, 2), n$sd, n$s, rep("a", 15)), tolerance = 1e-3)
-  # Equal estimates vary by rounding error at most
-  expect_identical(chk_source_f(rep(.3, 15), n$sd, n$s, n$g)[["p"]], NA_real_)
-  # A source that is the relation cannot be told apart from it, and two rows
-  # per source and relation are needed for the error
-  one <- rep(1, 6)
-  expect_identical(chk_source_f(c(1, 2, 3, 5), one[1:4], c(1, 1, 2, 2), c("a", "a", "b", "b"))[c("df1", "p")],
-                   c(df1 = 0, p = NA))
-  expect_identical(chk_source_f(c(1, 2, 4), one[1:3], 1:3, c("a", "a", "a"))[c("df2", "p")], c(df2 = 0, p = NA))
-  # Rows of a source that are exact copies leave no error
-  expect_identical(chk_source_f(rep(c(.1, .3, .7), each = 2), one, rep(1:3, each = 2), rep("a", 6))[c("f", "p")],
-                   c(f = Inf, p = 0))
+  d <- data.frame(s = rep(1:4, 12), r = rep(sprintf("r%02d", 1:12), each = 4), y = stats::rnorm(48, 0, .1), se = .05)
+  p <- function(d) chk_source_flip(d$y, d$se, .01, d$s, d$r)$p
+  expect_gt(p(d), .05)
+  expect_identical(p(d[48:1, ]), p(d))
+})
+
+test_that("the sign changes of icc_z form a group and leave the random numbers alone", {
+  same <- function(R, set = rep(1L, R), ...) chk_signs(R, set, ...)
+  key <- function(S) apply(S, 1L, paste, collapse = " ")
+  S <- same(6L)
+  expect_identical(dim(S), c(32L, 6L))
+  expect_true(all(S[1L, ] == 1) && all(S[, 1L] == 1))
+  set.seed(1)
+  before <- .Random.seed
+  S <- same(14L, seed = 1L)
+  expect_identical(.Random.seed, before)
+  expect_identical(same(14L, seed = 1L), S)
+  expect_identical(dim(S), c(512L, 14L))
+  expect_true(all(S[1L, ] == 1))
+  # The product of two changes is one of the changes
+  expect_true(all(key(S[rep(c(2L, 77L, 300L), each = 512L), ] * S[rep(1:512, 3L), ]) %in% key(S)))
+  # Few changes turn only whole sets of linked relations
+  set <- rep(c(1L, 8L), each = 7L)
+  S <- same(14L, set, seed = 1L)
+  expect_lt(mean(rowSums(S != S[, set]) == 0), .05)
+  # All changes up to 10 relations, a random group above
+  S <- same(10L, seed = 1L)
+  expect_identical(nrow(unique(S)), 512L)
+  expect_true(all(S[, 1L] == 1))
+  expect_false(all(same(11L, seed = 1L)[, 1L] == 1))
+  # With five links some first draws have to be drawn again
+  set <- c(rep(1L, 6L), 7:11)
+  turn <- vapply(1:40, function(i) { S <- same(11L, set, seed = i); mean(rowSums(S != S[, match(set, set)]) == 0) }, 0)
+  expect_lt(max(turn), .05)
+  # Without five links no draw would do
+  expect_error(same(11L, 1:11))
 })
 
 test_that("a commitment that is off does not look like dependence", {
   # Independent rows; a source has one SE in all relations; every commitment is .3 too high
   set.seed(1)
-  d <- data.frame(source_id = rep(paste0("s", 1:12), 4), relation = rep(letters[1:4], each = 12), year = 2010,
-                  se = rep(seq(.02, .13, by = .01), 4), delta_se = 0, anchor_type = "theory_derived")
-  d$estimate <- .3 + stats::rnorm(48, 0, d$se)
-  icc <- function(delta) {
-    k <- qtp_check(branch_fit(cbind(d, delta = delta)), checks = "dependence", B = 0)
-    branch_flags(k, "icc_z")
-  }
-  off <- icc(.6)
-  expect_gt(off$value, .025)
-  expect_equal(off$value, icc(.3)$value)
+  d <- data.frame(source_id = rep(paste0("s", 1:12), 6), relation = rep(letters[1:6], each = 12), year = 2010,
+                  se = rep(seq(.02, .13, by = .01), 6), delta_se = 0, anchor_type = "theory_derived")
+  d$estimate <- .3 + stats::rnorm(72, 0, d$se)
+  off <- flip_flag(cbind(d, delta = .6))
+  expect_gt(off$value, .05)
+  expect_equal(off$value, flip_flag(cbind(d, delta = .3))$value)
   # The F test of z, which the check used before, gives p < .001
   z <- branch_fit(cbind(d, delta = .6))$rows
   a <- stats::anova(stats::lm(z ~ relation, z), stats::lm(z ~ relation + source_id, z))
   expect_lt(a$`Pr(>F)`[2], .001)
 })
 
-test_that("icc_z goes past its cut-off by the F test and never warns", {
-  # Four sources far apart, three rows each
-  y <- rep(c(.10, .25, .40, .55), each = 3) + c(-.02, 0, .02)
-  d <- branch_data(y, source_id = rep(LETTERS[1:4], each = 3))
+test_that("icc_z goes past its cut-off by the sign-flip test and never warns", {
+  d <- flip_rows()
   word <- function(fit, ...) branch_flags(qtp_check(fit, checks = "dependence", B = 0, ...), "icc_z")$word
-  expect_identical(word(branch_fit(d)), "past cut-off")
+  f <- flip_flag(d)
+  expect_identical(f$word, "past cut-off")
+  # The smallest p that 6 relations allow
+  expect_identical(f$value, 1 / 32)
+  expect_match(f$message, paste("^Sign-flip test of whether estimates of one source are alike in different relations: p 0\\.031",
+                                "\\(6 relations with rows of several sources\\)\\. It is not reliable when small studies give larger estimates\\."))
   expect_identical(word(branch_fit(d, tau = .05)), "past cut-off")
-  expect_identical(word(branch_fit(d), thresholds = list(icc_p = .05)), "past cut-off")
   # Past the threshold no longer: what is left is the design effect's note
-  expect_identical(word(branch_fit(d), thresholds = list(icc_p = 1e-12)), "note")
+  expect_identical(word(branch_fit(d), thresholds = list(icc_p = .025)), "note")
   expect_error(word(branch_fit(d), thresholds = list(icc_p = 1)), "probability below 1")
-  flag <- function(d, ...) branch_flags(qtp_check(branch_fit(d, ...), checks = "dependence", B = 0), "icc_z")
-  # Each relation has the rows of one source: nothing can be tested
-  one <- "^The F test of sources could not be computed: no relation has 5 or more estimates and rows of several sources\\.$"
-  f <- flag(branch_data(c(.1, .12, .5, .52), source_id = c("A", "A", "B", "B"), relation = c("p", "p", "q", "q")))
-  expect_identical(f$word, "skipped")
-  expect_match(f$message, one)
-  # Also when the estimates follow their SEs, upward in one relation and
-  # downward in the other
+  # More than 10 relations: a random set of sign changes with a fixed seed
+  many <- flip_flag(flip_rows(12L))
+  expect_identical(many$word, "past cut-off")
+  expect_identical(flip_flag(flip_rows(12L))$value, many$value)
+  # Prequential fits and review fits
+  expect_identical(flip_flag(rbind(d, transform(d, year = year + 20)), tau = "prequential")$word, "past cut-off")
+  s <- branch_samples(d$estimate, paper_id = d$source_id, relation = d$relation, year = d$year)
+  rv <- data.frame(review_id = paste0("R", 1:6), relation = unique(d$relation), year = 2000, estimate = .3, se = .02)
+  f <- branch_flags(qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)), checks = "dependence", B = 0), "icc_z")
+  expect_identical(f$word, "past cut-off")
+  expect_match(f$message, "estimates of one paper are alike in different relations: p 0.031", fixed = TRUE)
+})
+
+test_that("icc_z says why sources could not be tested", {
+  says <- function(d, text, word = "note", ...) {
+    f <- flip_flag(d, ...)
+    expect_identical(f$word, word)
+    expect_identical(f$value, NA_real_)
+    expect_match(f$message, paste0("could not be tested: ", text), fixed = TRUE)
+  }
+  needs <- "the test needs 6 or more relations that are linked by shared sources, and here "
+  d <- flip_rows()
+  says(d[d$relation != "r06", ], paste0(needs, "5 relations have rows of several sources."))
+  # Rows of one source each: also when the estimates follow their SEs
   se <- seq(.03, .2, length.out = 10)
   slopes <- branch_data(c(.1 + 2 * se, .6 - 2 * se) + rep(c(.01, -.01), 10), source_id = rep(c("A", "B"), each = 10),
                         relation = rep(c("p", "q"), each = 10))
   slopes$se <- rep(se, 2)
-  f <- flag(slopes)
-  expect_identical(f$word, "skipped")
-  expect_match(f$message, one)
-  # Prequential fits and review fits
-  expect_identical(flag(rbind(d, transform(d, year = year + 20)), tau = "prequential")$word, "past cut-off")
-  s <- branch_samples(y, paper_id = rep(LETTERS[1:4], each = 3), year = rep(2001:2003, 4))
-  rv <- data.frame(review_id = "R", relation = "x", year = 2000, estimate = .3, se = .02)
-  f <- branch_flags(qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)), checks = "dependence", B = 0), "icc_z")
-  expect_identical(f$word, "past cut-off")
+  says(slopes, paste0(needs, "no relation has rows of several sources."), "skipped")
+  # Two sets of relations without a shared source
+  says(transform(d, source_id = paste0(source_id, relation < "r04")), paste0(needs, "6 relations form 2 separate groups (relations minus groups must be at least 5)."))
+  # Each source with one SE: taking out the slope takes out most of two sources
+  two <- d[d$source_id %in% c("A", "D"), ]
+  two$se <- ifelse(two$source_id == "A", .05, .1)
+  says(two, "sources can hardly be told apart from their SEs.")
+  # Copies of one estimate
+  flat <- transform(d, estimate = .3, delta = .2, se = seq(.05, .1, length.out = 24))
+  says(flat, "the estimates do not vary within relations.", flip_flag(flat)$word)
+  # One of six relations has nothing to turn: no p below .05 exists. Either its
+  # estimates are equal, or the slope on the SE takes out all that it has
+  pair <- branch_data(rep(c(.2, .6), 6), se = .1, source_id = rep(c("A", "B"), 6), relation = rep(letters[1:6], each = 2), year = 2010)
+  expect_identical(flip_flag(pair)$value, 1 / 32)
+  few <- "with these estimates and SEs no p-value below .05 is possible."
+  says(transform(pair, estimate = replace(estimate, 1:2, .4)), few)
+  says(transform(pair, se = replace(se, 1L, .05)), few)
+})
+
+test_that("the seed gives the same result with any random number generator of the user", {
+  kind <- RNGkind()
+  on.exit(suppressWarnings(RNGkind(kind[1L], kind[2L], kind[3L])))
+  p <- function() flip_flag(transform(flip_rows(12L), estimate = estimate + rep(c(0, .3, .1), 16)))$value
+  draws <- function() chk_with_seed(4L, c(stats::runif(2), stats::rnorm(2), sample(1000L, 2L)))
+  usual <- list(p(), draws())
+  RNGkind("L'Ecuyer-CMRG", "Box-Muller")
+  set.seed(1)
+  before <- .Random.seed
+  expect_identical(list(p(), draws()), usual)
+  expect_identical(.Random.seed, before)
+  expect_identical(RNGkind()[1:2], c("L'Ecuyer-CMRG", "Box-Muller"))
 })
 
 test_that("icc_z counts an observation once when theory versions are stacked", {
   # Independent rows, one per source: the copies of a row are no dependence
   y <- c(.35, .22, .41, .28, .33, .19, .38, .30, .26, .44)
   two <- function(d) rbind(cbind(d, theory_version = "v1"), cbind(transform(d, delta = .4), theory_version = "v2"))
-  icc <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
   k <- qtp_check(branch_fit(two(branch_data(y))), checks = "dependence", B = 0)
   f <- branch_flags(k, "icc_z")
   expect_false(f$word %in% c("warning", "past cut-off"))
-  expect_match(f$message, "^The F test of sources could not be computed: each source has one observation\\.")
+  expect_match(f$message, "^Whether estimates of one source are alike could not be tested: each source has one observation\\.")
   expect_match(check_advice_for("icc_z", k), "does not show, or could not test, that rows of one source are correlated")
   # Several rows per source: the test is the one without the second version
   set.seed(8)
-  d <- data.frame(source_id = rep(paste0("s", 1:12), 3), relation = rep(c("a", "b", "c"), each = 12),
+  d <- data.frame(source_id = rep(paste0("s", 1:12), 6), relation = rep(letters[1:6], each = 12),
                   year = 2010, delta_se = .02, anchor_type = "theory_derived")
-  d$se <- round(stats::runif(36, .03, .12), 3)
-  d$estimate <- .3 + rep(stats::rnorm(12, 0, .06), 3) + stats::rnorm(36, 0, .08)
+  d$se <- round(stats::runif(72, .03, .12), 3)
+  d$estimate <- .3 + rep(stats::rnorm(12, 0, .06), 6) + stats::rnorm(72, 0, .08)
   v1 <- cbind(d, delta = .3)
-  v2 <- cbind(d, delta = rep(c(.1, .3, .5), each = 12), theory_version = "v2")
-  one <- icc(v1)
+  v2 <- cbind(d, delta = rep(c(.1, .3, .5), each = 24), theory_version = "v2")
+  one <- flip_flag(v1)
+  expect_false(is.na(one$value))
   stacked <- rbind(cbind(v1, theory_version = "v1"), v2)
-  expect_equal(icc(stacked)$value, one$value)
-  expect_equal(icc(stacked[sample(72), ]), icc(stacked))
+  expect_equal(flip_flag(stacked)$value, one$value)
+  expect_equal(flip_flag(stacked[sample(144), ]), flip_flag(stacked))
   # Also when the versions share only some relations, or a version is blank
   part <- cbind(v1, theory_version = ifelse(d$relation == "a", "", "v1"))
-  expect_equal(icc(rbind(part, v2[d$relation != "a", ]))$value, one$value)
-  expect_false(grepl("NA", icc(rbind(part, v2[d$relation != "a", ]))$message))
+  expect_equal(flip_flag(rbind(part, v2[d$relation != "a", ]))$value, one$value)
+  expect_false(grepl("NA", flip_flag(rbind(part, v2[d$relation != "a", ]))$message))
 })
 
 test_that("icc_z counts a sample once when it is scored for several reviews", {
@@ -508,84 +627,32 @@ test_that("icc_z counts a sample once when it is scored for several reviews", {
   set.seed(4)
   s <- branch_samples(.3 + stats::rnorm(20, 0, .1), paper_id = paste0("p", 1:20), year = rep(2005:2009, 4))
   rv <- data.frame(review_id = c("R1", "R2", "R3"), relation = "x", year = 2001:2003, estimate = c(.2, .3, .4), se = .02)
-  icc <- function(s) branch_flags(qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)),
-                                            checks = "dependence", B = 0), "icc_z")
-  f <- icc(s)
+  icc <- function(s, rv) branch_flags(qtp_check(suppressWarnings(qtp_reviews(s, rv, membership = FALSE)),
+                                                checks = "dependence", B = 0), "icc_z")
+  f <- icc(s, rv)
   expect_identical(f$word, "note")
-  expect_match(f$message, "^The F test of papers could not be computed: each paper has one sample\\.")
-  # Two samples per paper: the test is that of the samples
-  s$paper_id <- rep(paste0("p", 1:10), 2)
-  fit <- suppressWarnings(qtp_reviews(s, rv, membership = FALSE))
-  one <- fit$rows[fit$rows$review_id == "R1", ]
-  f <- icc(s)
-  expect_equal(f$value, chk_source_f(one$estimate, sqrt(one$se^2 + one$tau^2), one$paper_id, one$relation)[["p"]])
-  expect_match(f$message, "^F test of papers after relations, each sample once: F\\(9, ")
-})
-
-test_that("icc_z says when the estimates do not vary", {
-  d <- branch_data(rep(.3, 6), source_id = rep(c("A", "B", "C"), 2))
-  d$se <- c(.05, .06, .07, .08, .09, .1)
-  d$delta <- .2
-  f <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
-  expect_match(f$message, "could not be computed: the estimates do not vary within relations", fixed = TRUE)
-})
-
-test_that("icc_z says when sources cannot be told apart", {
-  # Two sources, each with one SE: their difference is one between SEs
-  d <- branch_data(c(.1, .12, .11, .5, .52, .51), source_id = rep(c("A", "B"), each = 3))
-  d$se <- rep(c(.05, .1), each = 3)
-  f <- branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
-  expect_identical(f$word, "note")
-  expect_match(f$message, "^The F test of sources could not be computed: sources cannot be told apart from relations and SEs\\.")
-})
-
-test_that("icc_z leaves out relations with fewer than five estimates", {
-  # A tau above 0 of two estimates makes their standardized difference 1: the F test
-  # of these six rows gives p < .001
-  y <- c(.226, .353, .156, .437, .058, .520)
-  d <- branch_data(y, source_id = rep(c("S1", "S2"), 3), relation = rep(c("a", "b", "c"), each = 2))
-  icc <- function(d) branch_flags(qtp_check(branch_fit(d), checks = "dependence", B = 0), "icc_z")
-  rows <- branch_fit(d)$rows
-  expect_lt(chk_source_f(rows$estimate, sqrt(rows$se^2 + rows$tau^2), rows$source_id, rows$relation)[["p"]], .001)
-  f <- icc(d)
-  expect_false(f$word %in% c("warning", "past cut-off", "ok"))
-  expect_identical(f$value, NA_real_)
-  expect_match(f$message, "^The F test of sources could not be computed: no relation has 5 or more estimates and rows of several sources\\.")
-  # A supplied tau rests on no estimates: every relation counts
-  f <- branch_flags(qtp_check(branch_fit(d, tau = .1), checks = "dependence", B = 0), "icc_z")
-  expect_match(f$message, "^F test of sources after relations: F\\(1, 2\\)")
-  # Beside a relation with five or more, they change nothing
-  set.seed(3)
-  big <- branch_data(.3 + stats::rnorm(8, 0, .1), source_id = rep(paste0("S", 1:4), 2), relation = "z")
-  both <- icc(rbind(d, big))
-  expect_equal(both$value, icc(big)$value)
-  expect_match(both$message, "^F test of sources after relations, in the 1 of 4 relations with 5 or more estimates and rows of several sources: F\\(3, ")
-  # Too little is left in the large relations
-  alone <- transform(big, source_id = paste0("T", 1:8))
-  expect_match(icc(rbind(d, alone))$message, "each source has one observation in the relations with 5 or more estimates and rows of", fixed = TRUE)
-  expect_match(icc(rbind(d, transform(big, source_id = "S1")))$message, "no relation has 5 or more estimates and rows of", fixed = TRUE)
-  # A relation with the rows of one source says nothing about sources
-  slope <- transform(big, source_id = "L", relation = "l", se = seq(.03, .1, .01))
-  slope$estimate <- .1 + 4 * slope$se
-  expect_equal(icc(rbind(big, slope))$value, icc(big)$value)
-  # The estimates behind tau count, not the scored rows
-  four <- transform(big[1:5, ], source_id = c("F", "S1", "S1", "S2", "S2"), delta = NA, delta_se = NA, anchor_type = "",
-                    anchor_id = "", anchor_year = NA)
-  k <- qtp_check(suppressWarnings(qtp(four, commitment = "earliest")), checks = "dependence", B = 0)
-  expect_match(branch_flags(k, "icc_z")$message, "^F test of sources after relations: F\\(1, 2\\)")
+  expect_match(f$message, "^Whether estimates of one paper are alike could not be tested: each paper has one sample\\.")
+  # Papers with samples of six relations, each scored for two reviews
+  s <- branch_samples(.3 + stats::rnorm(36, 0, .1), paper_id = rep(paste0("p", 1:6), 6), relation = rep(letters[1:6], each = 6),
+                      year = 2005)
+  rv <- data.frame(review_id = paste0("R", 1:12), relation = letters[1:6], year = rep(2001:2002, each = 6),
+                   estimate = rep(c(.2, .4), each = 6), se = .02)
+  f <- icc(s, rv)
+  expect_equal(f$value, icc(s, rv[1:6, ])$value)
+  expect_match(f$message, "are alike in different relations, each sample once: p ", fixed = TRUE)
 })
 
 test_that("icc_z says when the design effect is too low", {
-  # Two sources in each relation, no source in two: the design effect is 1
-  y <- rep(c(.10, .12, .11, .50, .52, .51), 2) + rep(c(0, .01), 6)
-  d <- branch_data(y, source_id = rep(c("A", "B", "C", "D"), each = 3), relation = rep(c("p", "q"), each = 6))
-  z <- qtp_check(branch_fit(d), checks = "dependence", B = 0)
-  f <- branch_flags(z, "icc_z")
-  expect_identical(f$word, "past cut-off")
-  expect_match(f$message, "(too low if rows of one source are correlated, because taking out the differences between relations also takes out differences between sources): the 12 scored rows carry the information of at most about", fixed = TRUE)
-  # Sources that report in both relations
-  linked <- qtp_check(branch_fit(transform(d, source_id = rep(c("A", "B"), 6))), checks = "dependence", B = 0)
-  expect_no_match(linked$flags$message[linked$flags$check == "icc_z"], "too low")
+  # Relations in a ring, each with two sources, and each source in two relations
+  set.seed(1)
+  s <- c(sapply(1:6, function(r) rep(c(r, r %% 6 + 1), 2)))
+  d <- branch_data(.3 + stats::rnorm(6, 0, .15)[s] + stats::rnorm(24, 0, .05), source_id = paste0("S", s),
+                   relation = rep(letters[1:6], each = 4), year = 2010)
+  # The ring links all relations, although no source reports in more than two
+  expect_false(is.na(flip_flag(d)$value))
+  expect_match(flip_flag(d)$message, "(too low if rows of one source are correlated, because taking out the differences between relations also takes out differences between sources): the 24 scored rows carry the information of at most about", fixed = TRUE)
+  # Sources that report in all relations
+  expect_no_match(flip_flag(flip_rows())$message, "too low")
   # Sources that report in several relations keep their differences, also when
   # sets of them share no relation: 5 sets of 4 sources x 3 relations
   g <- expand.grid(source = 1:4, relation = 1:3, set = 1:5)
@@ -968,7 +1035,8 @@ test_that("founder_deviation, trend and pet are skipped with too few estimates o
   f <- branch_flags(chk, c("founder_deviation", "trend", "pet"))
   expect_identical(f$word, rep("skipped", 3))
   expect_identical(f$message, c("No commitment has 3 or more later estimates to compare it with.",
-                                "No relation has 10 or more estimates from 3 or more years.",
+                                paste("No relation has 5 or more pairs of an early and a late source and",
+                                      "estimates from 3 or more years."),
                                 paste("PET: no relation has 10 or more estimates from 3 or more years with",
                                       "3 or more different SEs.")))
   # Twelve estimates, but from two years only; then from three
@@ -993,7 +1061,9 @@ test_that("founder_deviation, trend and pet are skipped with too few estimates o
                unname(slope(se)[c(1, 2, 4)]))
   f <- branch_flags(chk, c("trend", "pet"))
   expect_identical(f$word, c("ok", "ok"))
-  expect_identical(f$message[1], "No relation with 10 or more estimates drifts over time (p >= 0.05).")
+  expect_identical(f$message[1],
+                   paste("No drift over time was found (p >= 0.05) in 1 relation(s) with 5 or more pairs of an early",
+                         "and a late source. With few pairs the test finds only strong drift."))
   expect_equal(f$value[2], slope(se)[[4]])
 })
 
@@ -1007,36 +1077,116 @@ test_that("trend and pet follow their own minimum number of estimates", {
   expect_null(qtp_check(fit, checks = "comparability", B = 0)$trend)
 })
 
-test_that("trend gives at most a note when a source gives several estimates", {
-  est <- .1 + .03 * (1:12) + rep(c(.01, -.01), 6)
-  trend <- function(source, checks = "comparability")
-    branch_flags(qtp_check(branch_fit(branch_data(est, source_id = source)), checks = checks, B = 0), "trend")
-  one <- trend(sprintf("S%02d", 1:12))
-  expect_identical(one$word, "warning")
-  expect_identical(one$threshold, "p >= 0.05 (warning below 0.05/1)")
-  expect_match(one$message, "k = 12); both forecasters assume a stable target.", fixed = TRUE)
-  # The same numbers, two of them from one source
-  two <- trend(sprintf("S%02d", c(1:11, 11)))
-  expect_identical(two$word, "past cut-off")
-  expect_equal(two$value, one$value)
-  expect_identical(two$threshold, "p >= 0.05 (at most a note, because some sources give several estimates)")
-  expect_match(two$message, paste("k = 12 from 11 sources); both forecasters assume a stable target; a note, not a",
-                                  "warning, because the test treats estimates of one source as independent, so its",
-                                  "p-value can be too small."), fixed = TRUE)
-  single <- trend(rep("S01", 12))
-  expect_identical(single$word, "past cut-off")
-  expect_match(single$message, "k = 12 from 1 source)", fixed = TRUE)
-  # A p-value (.039) that would not give a warning anyway, with .05 / 2 for
-  # two relations, is an ordinary note without this reason
-  d <- rbind(branch_data(est, source_id = sprintf("S%02d", c(1:11, 11))),
-             transform(branch_data(.3 + rep(c(.01, -.01), 6)), relation = "y"))
-  d$estimate[1:12] <- .3 + .006 * (1:12) + rep(c(.03, -.03, .02), 4)
+test_that("trend compares early with late sources in pairs", {
+  # Twelve sources in mixed order; two estimates from S03 and three from S10
+  m <- c(.21, .30, .25, .28, .19, .33, .31, .42, .36, .40, .29, .45)
+  year <- c(1990, 1991, 1991, 1993, 1994, 1996, 1997, 1999, 2000, 2002, 2002, 2003)
+  se <- c(.05, .09, .04, .05, .06, .03, .05, .08, .04, .07, .02, .05)
+  d <- branch_data(m, source_id = sprintf("S%02d", 1:12), year = year, se = se)
+  more <- d[c(3, 10, 10), ]
+  more$estimate <- c(.35, .44, .50)
+  d <- rbind(d, more)[c(7, 15, 2, 9, 4, 13, 1, 12, 6, 3, 14, 5, 8, 10, 11), ]
+  mean_of <- replace(m, c(3, 10), c((.25 + .35) / 2, (.40 + .44 + .50) / 3))
+  # Sources of one year stand in the order of their names, whatever their SEs
+  late_minus_early <- mean_of[7:12] - mean_of[1:6]
   chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
-  expect_identical(chk$trend$sources, c(11L, 12L))
-  expect_gt(chk$trend$trend_p[1], .025)
-  weak <- branch_flags(chk, "trend")
-  expect_identical(c(weak$id, weak$word), c("x", "note"))
-  expect_no_match(weak$message, "not a warning")
+  tr <- chk$trend
+  expect_identical(c(tr$k, tr$sources, tr$pairs), c(15L, 12L, 6L))
+  expect_equal(tr$pair_trend_p, stats::t.test(late_minus_early)$p.value)
+  expect_equal(tr$pair_trend_per_decade, 10 * mean(late_minus_early) / mean(year[7:12] - year[1:6]))
+  f <- branch_flags(chk, "trend")
+  # Several estimates per source do not limit the finding any more
+  expect_identical(c(f$id, f$word), c("x", "warning"))
+  expect_equal(f$value, tr$pair_trend_per_decade)
+  expect_identical(f$threshold, "p >= 0.05 (warning below 0.05/1)")
+  expect_match(f$message, "x: estimates drift +0.1", fixed = TRUE)
+  expect_match(f$message, "per decade (6 pairs of an early and a late source, p = 5.6e-04)", fixed = TRUE)
+  expect_match(f$message, "; both forecasters assume a stable target.", fixed = TRUE)
+  # A second relation without drift: the cut-off of the warning is .05 / 2
+  flat <- transform(branch_data(.3 + rep(c(.01, -.01), 6)), relation = "y")
+  two <- branch_flags(qtp_check(branch_fit(rbind(d, flat)), checks = "comparability", B = 0), "trend")
+  expect_identical(c(two$id, two$threshold), c("x", "p >= 0.05 (warning below 0.05/2)"))
+})
+
+test_that("trend leaves out the middle source and pairs from one year", {
+  p <- function(y, year, source = sprintf("S%02d", seq_along(y))) check_trend_pairs(y, year, source)
+  # Five sources: the third is in no pair
+  y <- c(.1, .3, 9, .2, .6)
+  expect_equal(p(y, 2001:2005), c(pairs = 2, trend = 10 * .2 / 3, p = stats::t.test(c(.1, .3))$p.value))
+  # Six sources, four of them from 2003: two pairs are left
+  y <- c(.1, .3, .2, .5, .4, .6)
+  year <- c(2001, 2002, 2003, 2003, 2003, 2003)
+  expect_equal(p(y, year), c(pairs = 2, trend = 10 * .25 / 1.5, p = stats::t.test(c(.4, .1))$p.value))
+  # Too few pairs for a test; a single source; years that are all the same
+  expect_identical(p(c(.1, .2), c(2001, 2002)), c(pairs = 1, trend = NA, p = NA))
+  expect_identical(p(c(.1, .2), c(2001, 2002), c("a", "a")), c(pairs = 0, trend = NA, p = NA))
+  expect_identical(p(y, rep(2001, 6)), c(pairs = 0, trend = NA, p = NA))
+  # A source with estimates from several years stands at its mean year: here
+  # a (2003), b (2002), c (2004), d (2005)
+  expect_equal(p(c(.1, .3, .5, .6, .9), c(2001, 2005, 2002, 2004, 2005), c("a", "a", "b", "c", "d")),
+               c(pairs = 2, trend = 10 * .4 / 2, p = stats::t.test(c(.6 - .5, .9 - .2))$p.value))
+  # Equal differences up to rounding error are no drift
+  expect_identical(p(c(.3, .1 + .2, .3, .3 + 1e-16, .3, .1 + .2), 2001:2006), c(pairs = 3, trend = 0, p = 1))
+  # Ties are sorted by name in the same way in every language: "C" before "a".
+  # testthat runs in the C locale, which would hide a difference
+  collate <- Sys.getlocale("LC_COLLATE")
+  on.exit(Sys.setlocale("LC_COLLATE", collate), add = TRUE)
+  suppressWarnings(Sys.setlocale("LC_COLLATE", "en_US.UTF-8"))  # no change where it does not exist
+  expect_equal(p(c(.1, .2, .7, .3, .5, .6), c(2001, 2001, 2001, 2004, 2004, 2004), c("b", "a", "C", "f", "e", "d")),
+               c(pairs = 3, trend = 10 * mean(c(.6 - .7, .5 - .2, .3 - .1)) / 3, p = stats::t.test(c(-.1, .3, .2))$p.value))
+  # The order of the rows does not matter, also with equal years
+  y <- c(.1, .3, .2, .5, .4, .6, .35)
+  year <- c(2001, 2001, 2001, 2004, 2004, 2004, 2004)
+  s <- c("b", "a", "C", "d", "f", "e", "g")
+  i <- c(5, 2, 7, 1, 4, 6, 3)
+  expect_identical(p(y[i], year[i], s[i]), p(y, year, s))
+})
+
+test_that("trend does not sort sources of one year by an SE that depends on the estimate", {
+  # Raw correlations of 40 equal samples without drift, 24 from one year. In
+  # the order of their SEs the largest come first, and p was below .05 in about
+  # a third of such programs (other layouts: studies/trend-ties)
+  set.seed(2)
+  r <- tanh(atanh(stats::rnorm(40, .5, .15)) + stats::rnorm(40) / sqrt(147))
+  d <- branch_data(r, source_id = sprintf("S%02d", sample(40)), year = 2000 + c(1:8, rep(9, 24), 10:17), se = (1 - r^2) / sqrt(149))
+  chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  by_name <- d[order(d$year, d$source_id), "estimate"]
+  by_se <- d[order(d$year, d$se), "estimate"]
+  year <- sort(d$year)
+  apart <- year[21:40] > year[1:20]
+  expect_equal(chk$trend$pair_trend_p, stats::t.test((by_name[21:40] - by_name[1:20])[apart])$p.value)
+  expect_lt(stats::t.test((by_se[21:40] - by_se[1:20])[apart])$p.value, .01)
+  expect_identical(branch_flags(chk, "trend")$word, "ok")
+})
+
+test_that("trend needs enough pairs, not enough estimates", {
+  trend <- function(d, ...) {
+    chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0, ...)
+    list(table = chk$trend, flag = branch_flags(chk, "trend"))
+  }
+  est <- c(.20, .24, .21, .26, .23, .31, .34, .33, .35, .36)
+  # Twenty estimates from ten sources, of which seven are from the last year
+  late <- branch_data(c(est, est + .01), source_id = rep(sprintf("S%02d", 1:10), 2), year = rep(c(2001, 2002, 2003, rep(2004, 7)), 2))
+  x <- trend(late)
+  expect_identical(c(x$table$k, x$table$sources, x$table$pairs), c(20L, 10L, 3L))
+  expect_identical(x$flag$word, "skipped")
+  expect_identical(x$flag$message, "No relation has 5 or more pairs of an early and a late source and estimates from 3 or more years (the most: 3 pair(s) from 10 source(s) in x).")
+  # Twelve sources with one estimate per year each have the same mean year
+  inside <- trend(branch_data(rep(seq(.1, .4, by = .1), 12) + rep(c(.01, -.01), each = 4), source_id = rep(sprintf("S%02d", 1:12), each = 4),
+                              year = rep(2001:2004, 12)))
+  expect_match(inside$flag$message, "(the most: 0 pair(s) from 12 source(s) in x).", fixed = TRUE)
+  # A huge minimum is no integer, and the check is skipped
+  huge <- trend(late, thresholds = list(min_k_trend_flag = 1e10))$flag
+  expect_identical(huge$word, "skipped")
+  expect_match(huge$message, "No relation has 5000000000 or more pairs", fixed = TRUE)
+  # A relation with too few pairs is not tested, so it does not count in the
+  # cut-off of the warning
+  both <- trend(rbind(late, transform(branch_data(c(est, .37, .41)), relation = "y")))
+  expect_identical(both$table$pairs, c(3L, 6L))
+  expect_identical(c(both$flag$id, both$flag$threshold), c("y", "p >= 0.05 (warning below 0.05/1)"))
+  expect_match(trend(late, thresholds = list(min_k_trend_flag = 6))$flag$message, "3 pairs of an early and a late source", fixed = TRUE)
+  # An uneven number is rounded up to whole pairs
+  expect_identical(trend(late, thresholds = list(min_k_trend_flag = 7))$flag$word, "skipped")
 })
 
 test_that("trend counts the papers of a fit of reviews", {
@@ -1048,16 +1198,12 @@ test_that("trend counts the papers of a fit of reviews", {
   }
   samples <- ex("tpb-ib-samples.csv")
   x <- trend(samples)
-  expect_identical(c(x$table$k, x$table$sources), c(140L, 119L))
-  expect_identical(x$flag$word, "past cut-off")
-  expect_match(x$flag$threshold, "at most a note, because some papers give several estimates", fixed = TRUE)
-  expect_match(x$flag$message, "k = 140 from 119 papers", fixed = TRUE)
-  expect_match(x$flag$message, "the test treats estimates of one paper as independent", fixed = TRUE)
+  expect_identical(c(x$table$k, x$table$sources, x$table$pairs), c(140L, 119L, 59L))
+  expect_identical(x$flag$word, "warning")
+  expect_match(x$flag$message, "59 pairs of an early and a late paper", fixed = TRUE)
   # A sample without a paper counts as a paper of its own (see the help page)
   samples$paper_id <- NULL
-  y <- trend(samples)
-  expect_identical(y$table$sources, 140L)
-  expect_identical(y$flag$word, "warning")
+  expect_identical(trend(samples)$table$sources, 140L)
 })
 
 test_that("equal estimates have no trend", {
@@ -1065,8 +1211,9 @@ test_that("equal estimates have no trend", {
   for (est in c(.3, .17)) {
     fit <- branch_fit(branch_data(rep(est, 12), se = seq(.04, .062, by = .002)))
     chk <- qtp_check(fit, checks = "comparability", B = 0)
-    expect_identical(unlist(chk$trend[c("trend_per_decade", "trend_se", "trend_p", "pet_slope", "pet_p")], use.names = FALSE),
-                     c(0, 0, 1, 0, 1))
+    expect_identical(unlist(chk$trend[c("pair_trend_per_decade", "pair_trend_p", "trend_per_decade", "trend_se", "trend_p",
+                                        "pet_slope", "pet_p")], use.names = FALSE),
+                     c(0, 1, 0, 0, 1, 0, 1))
     expect_identical(branch_flags(chk, c("trend", "pet"))$word, c("ok", "ok"))
   }
 })
@@ -1510,17 +1657,6 @@ test_that("a sign that flips when only one source is left is a finding without a
   expect_identical(two$check, c("influence_source", "influence_relation"))
   expect_identical(two$word, c("past cut-off", "note"))
   expect_match(two$message, "the rows left come from one source, so the shift has no SE", fixed = TRUE)
-})
-
-test_that("icc_z words an F statistic without a useful size and too few observations", {
-  icc <- function(d) branch_flags(qtp_check(branch_fit(d, tau = 0), checks = "dependence", B = 0), "icc_z")$message
-  # Rows of one source agree to nine digits, and the sources differ.
-  d <- branch_data(c(.1, .1 + 1e-9, .5, .5 + 1e-9), source_id = rep(c("A", "B"), each = 2), year = rep(2001:2002, 2))
-  expect_match(icc(d), "F(1, 2) > 1e6, p < 1e-6", fixed = TRUE)
-  # Two relations and three sources use up the four observations.
-  d <- branch_data(c(.1, .2, .3, .5), source_id = c("A", "B", "A", "C"), relation = c("x", "x", "y", "y"),
-                   year = c(2001, 2002, 2001, 2002))
-  expect_match(icc(d), "could not be computed: too few observations", fixed = TRUE)
 })
 
 test_that("a supplied tau is tested against the spread of the estimates", {
