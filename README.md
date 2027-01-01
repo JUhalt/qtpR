@@ -121,7 +121,7 @@ The first row scores the data the way the original manuscript analysis did. On t
 
 ## A short history
 
-**Lakatos (1970)** judged research programs by their predictions. A program is *progressive* when its revisions predict new facts that are later corroborated. It is *degenerating* when revisions only accommodate results already known. He gave no numerical measure of it.
+**Lakatos (1970)** judged research programs by their predictions. A program is *progressive* when its revisions predict new facts that are later corroborated. It is *degenerating* when revisions only accommodate results already known. As far as we could find, he gave no numerical measure of it, and he doubted that there can be one.
 
 **Meehl (1978, 1990)** argued that the usual test in psychology, a significance test against zero, is too weak to appraise a theory. With large samples almost every directional prediction comes out "significant", whatever the theory's merit. A theory earns credit only for risky predictions: point values or narrow ranges that would be embarrassing if wrong. Meehl (1990) also sketched a corroboration index: how close the observed value came to the predicted one, times how narrow the prediction was, each relative to the range of values plausible beforehand (the *Spielraum*), averaged over experiments.
 

@@ -32,7 +32,9 @@ The standard error of a share is at most .022.
 - The right repair never lost to the wrong one with p < .05 in these programs. With five later studies the question mostly stays open.
 - A correct new prediction hardly beats saying nothing (mean gain .002 to .003). A version that is silent is scored like the running average of earlier studies, and this average learns the new correlation after a few studies.
 
-These numbers hold for this example only: for a difference of about .11 between the two predictions, 300 people per study and an SD of .05 between true effects.
+- The check `commitment_off` asks a simpler question: is .32 off for the better scale? It is a t test of the later studies, so its power can be computed exactly. With an SD of sqrt(.05² + 1/297) between estimates and a distance of atanh(.424) − atanh(.32), it is .75 with 5 studies and above .99 with 12.
+
+These numbers hold for this example only: for two predictions that differ by .10 (.32 and .42), 300 people per study and an SD of .05 between true effects.
 
 ## Files
 
