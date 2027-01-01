@@ -21,7 +21,7 @@ A scratch calculation made for the register is not enough, since the register ca
 | `effect_type`: commitment and scored rows of different types | FAIL | Schmidt & Hunter (2015); Roth et al. (2018); no cut-off involved | CHB-030, CHA-047 |
 | `effect_type`: mixed types | WARN | same | CHB-030 |
 | `overlap`: sources known to share primary studies | WARN | `studies/sim2-validation`: false positives of .19 to .38 instead of .05 | CHB-022 |
-| `ref_coverage_wide`; `coverage_narrow`, `ref_coverage_narrow` only with a supplied tau (since 2026-12-22). `coverage_wide` no longer warns (since 2026-12-25). See below | WARN | `studies/sim3-defaults`, repeated for the sheet of release 1.0.0 in `studies/sim7-coverage-release`: false warnings at most .0247 per direction | CHA-044 |
+| `ref_coverage_wide`; `coverage_narrow`, `ref_coverage_narrow` only with a supplied tau (since 2026-12-22). `coverage_wide` no longer warns (since 2026-12-25). See below | WARN | `studies/sim3-defaults`, repeated for the sheet of release 1.0.0 in `studies/sim7-coverage-release` and for the present sheet in `studies/sim23-coverage-sheet`: false warnings at most .0247 per direction | CHA-044 |
 | `trend`, with a new test (proposed 2027-01-01, see below) | WARN | A proof for normal effects (Bakirov & Székely, 2005) and `studies/sim19-trend-sources`; .05 divided by the number of relations | CHB-033, CHB-034 |
 
 Two of these are judgment calls:
