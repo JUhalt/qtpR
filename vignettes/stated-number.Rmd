@@ -1,0 +1,175 @@
+---
+title: "Is a stated number right? A t test and a Bayes factor"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Is a stated number right? A t test and a Bayes factor}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(width = 100)
+```
+
+A theory states a number, for example a correlation of .30. Later studies come in. Is the number right? `qtp_test()` answers this question twice: with a *t* test and with a Bayes factor. This guide shows how to read the two answers together.
+
+**In short**
+
+- The *t* test can show that a number is **off**. It can never show that it is right.
+- The Bayes factor can do both. It compares the number with other values.
+- Believe "off" or "holds" only if both answers agree. The column `reading` does this for you.
+- "Not decided" is no support for the number. It often means: too few studies.
+- Plan with 20 or more later studies if you want to *support* a number.
+
+## An example
+
+**The studies in this example are made up.** A theory of engagement at work states three correlations. Twenty later studies measure each of them.
+
+```{r data}
+library(qtpR)
+set.seed(7)
+program <- data.frame(relation = c("autonomy", "feedback", "pay"),
+                      stated = c(.50, .30, .20),      # what the theory says
+                      truth = c(.50, .30, .32))       # what is true in this made-up world
+later <- program[rep(1:3, each = 20), ]
+later$source_id <- sprintf("study%02d", rep(1:20, 3))
+later$year <- rep(2006:2025, 3)
+later$se <- 1 / sqrt(200 - 3)                         # 200 people per study
+later$estimate <- rnorm(60, atanh(later$truth), sqrt(.08^2 + later$se^2))
+later <- transform(later, delta = atanh(stated), delta_se = 0,
+                   anchor_type = "theory_derived", anchor_year = 2005)
+
+fit <- qtp(later, commitment = "provided")
+result <- qtp_test(fit)
+result
+```
+
+```{r example-numbers, include = FALSE}
+num <- function(x, d = 2) sub("^(-?)0\\.", "\\1.", formatC(x, digits = d, format = "f"))
+row <- function(r) as.list(as.data.frame(result)[result$relation == r, ])
+auto <- row("autonomy"); feed <- row("feedback"); pay <- row("pay")
+stopifnot(auto$reading == "not decided", feed$reading == "holds", pay$reading == "off")
+```
+
+The values are Fisher z, the usual transformation of *r* in meta-analysis.
+
+- **Feedback: holds.** The later studies average `r num(feed$mean)`, and the theory said `r num(feed$commitment)`. The data are `r num(feed$bf, 1)` times as likely if the number is right than if the mean is some other value.
+- **Pay: off.** The *t* test rejects the number, also after the correction for three tests (`p_holm`). The Bayes factor is far below 1/3.
+- **Autonomy: not decided.** This number is right, too. But chance moved these twenty studies, and the Bayes factor is only `r num(auto$bf, 1)`. This happens often, as the table below shows.
+
+We chose random numbers that show three different readings.
+
+## What the two answers ask
+
+| | *t* test (`p`) | Bayes factor (`bf`) |
+|---|---|---|
+| Question | Could chance alone explain the distance between the mean and the number? | Do the data fit the number better than other values? |
+| Can speak against the number | Yes | Yes |
+| Can support the number | No | Yes |
+| Error rate | Known: a right number is rejected in 5% of cases at most, if effects are not strongly skewed | No fixed rate. The table below gives the shares |
+| Needs a choice from you | The 5% | How far off the other values may be (`width`) |
+
+Both use the same data: one mean per study or review, each counted once. For a number without a stated uncertainty both even come from the same *t*. So their agreement is not a second, independent confirmation. They are two ways to read one result.
+
+`reading` combines them:
+
+| Reading | Rule | What to write |
+|---|---|---|
+| off | `p_holm` below .05 and `bf` at most 1/3 | The number is off. Say by how much |
+| holds | `bf` at least 3 and `p` not below .05 | The data support the number. It may still be a little off |
+| mixed | The two do not agree | The evidence is weak. Report both |
+| not decided | Neither is clear | The question is open |
+
+The 3 is a convention and not a law of nature. Fix it before you see the data. `bf_cut = 10` asks for more.
+
+### When the two disagree
+
+Suppose 40 later studies give p = .03. The *t* test rejects the number. But the Bayes factor is .62, so the data are almost as likely if the number is right. How can this be?
+
+With 40 studies a right number seldom gives a p near .03: in 2 of 100 cases it lies between .02 and .04. But a number that is off seldom does so either, in about 3 of 100 cases. It mostly gives a much smaller p. So a p of .03 hardly tells the two apart.
+
+The reading is then "mixed". Write: "The *t* test rejects the number (p = .03), but the Bayes factor does not (.62). The evidence against the number is weak." For one number and 40 studies, the two agree on "off" from about p = .014 down. With 10 studies this is .025, with 100 studies .009.
+
+## How many studies does it take?
+
+The distance between the number and the true average is counted here in *spreads*: the standard deviation between the later studies. In the example the spread is about .11, so a number that is off by .11 is off by one spread.
+
+| Later studies | Right number: holds | Off by ¼ spread: holds | Off by ½: holds | Off by 1: holds | Right number: off | Off by ½: off | Off by 1: off |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 0% | 0% | 0% | 0% | 3% | 10% | 31% |
+| 10 | 32% | 24% | 10% | under 1% | 3% | 19% | 68% |
+| 20 | 62% | 39% | 9% | under 1% | 2% | 39% | 96% |
+| 40 | 76% | 35% | 3% | under 1% | 1% | 72% | over 99% |
+| 100 | 87% | 16% | under 1% | under 1% | under 1% | 99% | over 99% |
+
+These are exact values for one number without a stated uncertainty, and for normal effects.
+
+- **With fewer than 9 studies no number can be supported.** Even a perfect hit stays below 3. The column `bf_max` shows this limit for your data.
+- **Support means "close", not "exact".** A number that is off by a quarter of a spread is often supported too.
+- **A number that is off by a whole spread is hardly ever supported.**
+
+## A number with a stated uncertainty
+
+A theory may say ".30, give or take .03". Enter .03 as `delta_se`. Both answers then allow for it. This has a price: a vague number is hard to support, because other values near it fit as well.
+
+```{r ceiling}
+vague <- transform(subset(later, relation == "feedback"), delta_se = .08)
+qtp_test(qtp(vague, commitment = "provided"))
+```
+
+```{r ceiling-numbers, include = FALSE}
+v <- qtp_test(qtp(vague, commitment = "provided"))
+stopifnot(v$bf_max < 3, v$reading == "not decided")
+```
+
+Here even a perfect hit would give only `r num(v$bf_max, 1)`. More studies would not change this. As a rule of thumb, a number can be supported only if its stated uncertainty is less than a third of the spread.
+
+## The choice behind the Bayes factor
+
+"Some other value" has to be made precise. `qtp_test()` uses the usual default of a Bayesian *t* test (Rouder et al., 2009): half of the other values lie within about 0.7 spreads of the number, and the other half further away. This is the argument `width`.
+
+The columns `bf_low` and `bf_high` give the range of the Bayes factor for `width` from 0.5 to 1. If this range crosses 3 or 1/3, the printed result says so. Then your conclusion depends on the choice, and the report should say it too.
+
+## Numbers that were copied from an estimate
+
+Often no theory states a number, and the first published estimate is used instead (`commitment = "earliest"`). `qtp_test()` skips these numbers by default. Such an estimate does not claim to be the average: it is one of many, and true effects differ between studies.
+
+With `copied = TRUE` you can test them as if they were claims about the average. In the bundled data on the theory of planned behavior, several first estimates are then "off":
+
+```{r copied}
+tpb <- qtp_read(system.file("extdata", "tpb.csv", package = "qtpR"))
+first <- qtp_test(suppressWarnings(qtp(tpb, commitment = "provided")), copied = TRUE)
+table(first$reading)
+```
+
+This says that first estimates are often not typical. It says nothing against the theory, because the theory never stated these numbers.
+
+## What to avoid
+
+- **Do not read `bf` as the probability that the theory is right.** It compares one number with other values. It says nothing about the theory behind it.
+- **Do not use `bf_zero` to support a number.** It compares the number with an effect of exactly 0. Almost any number of the right sign wins. In the example, pay was off, and its `bf_zero` is still far above 1000.
+- **Do not multiply Bayes factors over relations.** The product compares "all numbers are right" with "all are wrong". The truth usually lies in between.
+- **Do not choose between `p` and `bf` after you have seen them.** Report both.
+
+```{r zero-check, include = FALSE}
+stopifnot(pay$bf_zero > 1000)
+```
+
+## What to report
+
+> The theory stated a correlation of .20 between pay and engagement. Twenty later studies averaged `r num(tanh(pay$mean))` (95% CI `r num(tanh(pay$lo))` to `r num(tanh(pay$hi))`). The number was too low (*t* test, p `r if (pay$p_holm < .001) "< .001" else paste("=", num(pay$p_holm, 3))`, corrected for three tests; Bayes factor for the number against other values `r if (pay$bf < .001) "< .001" else num(pay$bf, 3)`, Cauchy distribution with a width of 0.71 standard deviations).
+
+`qtp_report(fit, test = result)` adds the readings to the reporting table of a fit. Give the mean and its interval first. They show how far off the number is, and this matters more than any test.
+
+## How it was tested
+
+The rules for the readings were fixed before the simulation ran ([`studies/sim22-bayes-beside-t`](https://github.com/JUhalt/qtpR/blob/main/studies/sim22-bayes-beside-t/report/RECORD.md)). A number that is off by a whole spread was called "holds" in at most 2 of 100 simulated cases. A right number was called "off" in at most 4 of 100 cases when effects were normal. This also held when a few studies were much more precise than the others.
+
+One case is worse: strongly skewed effects. Then a right number was called "off" in up to 9 of 100 cases with 5 studies, 7 with 10 and 5 with 20. So look at a plot of the later studies first (`plot(fit, type = "benchmark")`).
+
+The study assumes that every study is published, whatever it found. If only some are, both answers can be wrong.
+
+## Reference
+
+Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., & Iverson, G. (2009). Bayesian *t* tests for accepting and rejecting the null hypothesis. *Psychonomic Bulletin & Review, 16*(2), 225–237. https://doi.org/10.3758/PBR.16.2.225

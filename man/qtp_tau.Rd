@@ -34,6 +34,7 @@ clinical trials. \emph{Controlled Clinical Trials, 7}(3), 177-188.
 \seealso{
 Other scoring:
 \code{\link[=qtp_accuracy]{qtp_accuracy()}},
-\code{\link[=qtp_hq]{qtp_hq()}}
+\code{\link[=qtp_hq]{qtp_hq()}},
+\code{\link[=qtp_test]{qtp_test()}}
 }
 \concept{scoring}

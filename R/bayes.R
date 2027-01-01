@@ -102,6 +102,24 @@ later_sources <- function(fit, level = .95) {
 #' "all numbers are right" with "all are wrong", and the truth usually lies in
 #' between.
 #'
+#' @section How often the readings are right:
+#' For normal effects and a number without a stated SD. A *spread* is the
+#' standard deviation between sources.
+#'
+#' | Later sources | Right number: holds | Off by half a spread: holds | Right number: off | Off by half a spread: off | Off by one spread: off |
+#' |---|---|---|---|---|---|
+#' | 5 | 0 | 0 | .03 | .10 | .31 |
+#' | 10 | .32 | .10 | .03 | .19 | .68 |
+#' | 20 | .62 | .09 | .02 | .39 | .96 |
+#' | 40 | .76 | .03 | .01 | .72 | over .99 |
+#'
+#' A number that is off by one spread gets `"holds"` in at most .017 of
+#' programs, also with unequal SEs, skewed or heavy-tailed effects or a stated
+#' SD. The weak point is strong skew. With a skewness of 2 a right number is
+#' called `"off"` in up to .09 of programs with 5 sources, and in up to .05
+#' with 20 (`studies/sim22-bayes-beside-t`, rules fixed before the run). The
+#' study assumed independent sources and no selective publication.
+#'
 #' @section Numbers that were copied from an estimate:
 #' With `commitment = "earliest"` in [qtp()] the commitment is the first
 #' estimate of a relation. Such an estimate does not claim to be the average.
@@ -115,7 +133,8 @@ later_sources <- function(fit, level = .95) {
 #'   too? See below.
 #' @param width The scale of the other values, in standard deviations between
 #'   sources. The default, \eqn{\sqrt 2/2}, is the usual one for a t test. Fix
-#'   it before you see the result.
+#'   it before you see the result. Do not use 1 with few sources: it then
+#'   supported a number that is off by one spread in up to .06 of programs.
 #' @param bf_cut The Bayes factor from which on `reading` calls a result clear.
 #' @param level The level of the two intervals.
 #' @return A data frame of class `qtp_test` with one row per commitment:
@@ -208,6 +227,10 @@ qtp_test <- function(fit, copied = FALSE, width = sqrt(2) / 2, bf_cut = 3, level
   structure(out, class = c("qtp_test", "data.frame"), copied = copied, width = width, bf_cut = bf_cut, level = level)
 }
 
+#' @rdname qtp_test
+#' @param x A result of `qtp_test()`.
+#' @param digits Decimal places of the estimates.
+#' @param ... Not used.
 #' @export
 print.qtp_test <- function(x, digits = 2, ...) {
   a <- attributes(x)

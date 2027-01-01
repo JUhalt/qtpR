@@ -89,6 +89,7 @@ Statistical Association, 102}(477), 359-378.
 \seealso{
 Other scoring:
 \code{\link[=qtp_hq]{qtp_hq()}},
-\code{\link[=qtp_tau]{qtp_tau()}}
+\code{\link[=qtp_tau]{qtp_tau()}},
+\code{\link[=qtp_test]{qtp_test()}}
 }
 \concept{scoring}
