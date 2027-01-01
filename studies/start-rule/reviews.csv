@@ -1,0 +1,15 @@
+"data","review","relation","k","se","S1","S2_plan10","S2_own","fails_f10","fails_k5","rows","commitment_sd","skill","coverage","z2"
+"Integrated threat","Riek2006","RealisticThr",38,0.024,0.01052,0.03349,0.04704,FALSE,FALSE,56,0.0711,-0.02078,0.91071,1.14398
+"Integrated threat","Riek2006","SymbolicThre",53,0.0243,0.01136,0.02922,0.04763,FALSE,FALSE,54,0.0485,-0.00173,0.92593,1.14243
+"Integrated threat","Cowling2019","RealisticThr",3,0.2551,0.06996,0.13304,0.49999,TRUE,TRUE,17,0.16953,-0.06546,0.94118,1.46325
+"Integrated threat","Cowling2019","SymbolicThre",3,0.1046,0.07359,0.13498,0.20501,TRUE,TRUE,13,0.1387,-0.06121,0.84615,1.94461
+"Integrated threat","Knez2020","RealisticThr",81,0.0128,0.0111,0.02445,0.02509,FALSE,FALSE,0,,,,
+"Integrated threat","Knez2020","SymbolicThre",78,0.0102,0.00852,0.02377,0.01999,FALSE,FALSE,0,,,,
+"Intention-behavior","Sheppard1988","Int_to_Beh",34,0.03066,0,0.03361,0.06008,FALSE,FALSE,73,0.05389,0.0064,0.9726,0.8668
+"Intention-behavior","KimHunter1993b","Int_to_Beh",42,0.04068,0,0.03024,0.07974,FALSE,FALSE,73,0.04801,0.02116,0.9589,0.75491
+"Intention-behavior","VanDenPutte1993","Int_to_Beh",58,0.04565,0.01772,0.03125,0.08946,FALSE,FALSE,70,0.04184,-0.04303,0.97143,1.38394
+"Intention-behavior","RandallWolff1994","Int_to_Beh",63,0.02533,0,0.02469,0.04965,FALSE,FALSE,52,0.03973,0.01665,0.92308,0.96908
+"Intention-behavior","OuelletteWood1998","Int_to_Beh",19,0.06452,0.03058,0.05438,0.12646,TRUE,FALSE,44,0.06969,-0.00282,0.95455,1.0757
+"Intention-behavior","ArmitageConner2001","Int_to_Beh",48,0.03202,0.02162,0.03561,0.06276,FALSE,FALSE,27,0.0495,0.00977,0.88889,1.16062
+"Intention-behavior","Notani1998","Int_to_Beh",45,0.01293,0.02533,0.03867,0.02533,FALSE,FALSE,36,0.05492,0.01912,0.91667,1.06011
+"Intention-behavior","McEachan2011","Int_to_Beh",237,0.01428,0.0074,0.01473,0.02798,FALSE,FALSE,5,0.02218,-0.05421,1,1.16808
