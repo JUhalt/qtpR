@@ -13,6 +13,10 @@
 * The new guide `vignette("unique-effects")` shows how to score what one variable adds beyond another: as a partial correlation, with the sample size minus the number of covariates, with the functions that exist. It also shows why a unique effect of 0 should be stated for measured scores. If the covariate is measured with error, a part of its effect is left over, and a commitment of 0 is then wrong although the theory is right. The texts no longer say that such effects cannot be scored.
 * `qtp_check()`, check `effect_type`: a note when a relation compares partial correlations, semipartial correlations and betas with each other. Before, this passed.
 
+## A new guide: from Lakatos to a score
+
+* `vignette("lakatos")` shows which part of Lakatos's question about progress the package can answer and which part stays your judgment. It explains why a failed prediction counts against the theory together with the assumptions behind the number, and how to state such an assumption as a number. A worked example with made-up studies compares four reactions to one failed prediction. It also says what the scores miss: a correct new prediction earns little, and the first study of a new relation is not scored (`studies/lakatos-example`).
+
 ## New pictures
 
 * `plot(fit, type = "benchmark")` draws each commitment of a `qtp()` fit as a line from its year on, with the estimates it had to forecast, and marks those outside their 95% predictive interval.

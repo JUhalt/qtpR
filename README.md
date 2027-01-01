@@ -26,6 +26,10 @@ The second family measures the gain over a prediction of zero. That mixes accura
 
 **A step-by-step procedure.** `vignette("procedure", package = "qtpR")` sets out what to decide, record, run and report at each of nine steps, works through the TPB example below, and shows which step answers which common objection (evidence against zero, the starting point, overlap, changes in measurement or publication, applicability beyond psychology, validation).
 
+**When does a program make progress?** `vignette("lakatos", package = "qtpR")` shows which part of Lakatos's question the scores answer and which part stays your judgment. It also shows what to do when a prediction fails: the miss counts against the theory together with the assumptions behind the number.
+
+**What comes next?** The [roadmap](https://github.com/JUhalt/qtpR/issues/87) lists the planned versions.
+
 [Install](#install) · [Quick start](#quick-start) · [History](#a-short-history) · [What the scores measure](#what-the-scores-measure) · [Why evidence against zero is not accuracy](#why-evidence-against-zero-is-not-accuracy) · [Scoring formulas](#scoring-formulas) · [Commitments and holdout](#commitments-and-holdout) · [Choosing a starting point](#choosing-a-starting-point) · [Reviews as checkpoints](#reviews-as-checkpoints-study-level-data) · [Worked example](#worked-example-eight-tpb-intentionbehavior-reviews-19882011) · [Checking assumptions](#checking-assumptions) · [Your own data](#use-your-own-data) · [Theory revisions](#theory-revisions) · [Status](#status-and-validation)
 
 ## Install
@@ -144,7 +148,8 @@ The chain rule of probability links this to Bayesian model comparison. The sum o
 **What they do not measure.**
 
 - Explanatory scope, coherence or parsimony, or whether a theory is true.
-- Whether a predicted number was new when it was stated. Lakatos asks for this; the origin of a number can be recorded, but it is not scored.
+- Whether a predicted number was new when it was stated. Lakatos asks for this; the origin of a number can be recorded, but it is not scored (`vignette("lakatos", package = "qtpR")`).
+- Which part was wrong when a number fails. A number follows from a theory only together with other assumptions, for example about the measures and the samples. The data speak about all of them at once.
 - Predictions that are not single numbers: a new qualitative fact, a sign, an ordering. A joint statement about several relations is scored relation by relation. A unique (partial) effect is a single number and can be scored as a relation of its own (`vignette("unique-effects", package = "qtpR")`).
 - Where a number came from. A good score for a benchmark taken from an earlier estimate says that the estimate generalized, not that a theory specified the magnitude (Step 1 of `vignette("procedure", package = "qtpR")`).
 - Whether a theory added anything to what was known. On the TPB sheet, the benchmarks forecast later estimates better on average than one constant, .25, used for all relations (mean CRPS .090 against .113), but neither forecasts them better than the running meta-analysis (next section).
