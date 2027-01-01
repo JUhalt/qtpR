@@ -333,7 +333,9 @@
 #'   relation is tested if 5 pairs or more remain (that is 10 sources,
 #'   `min_k_trend_flag`) and its estimates come from 3 or more years. With R
 #'   such relations the check gives a warning when p is below .05 / R and a
-#'   note when it is below .05 (the threshold `trend_p`).
+#'   note when it is below .05 (the threshold `trend_p`). A source with
+#'   estimates from several years counts once, at its mean year, so a change
+#'   inside a source is not tested.
 #'
 #'   *What to report:* the columns `pairs`, `pair_trend_per_decade` (the mean
 #'   difference per decade) and `pair_trend_p` of the table `trend`. The
@@ -3332,12 +3334,15 @@ check_run <- function(cf, opt) {
                             th$min_k_pet)
     out$trend <- tp
     # min_k_trend_flag counts the sources that stand in a pair
-    enough <- as.integer(ceiling(th$min_k_trend_flag / 2))
-    paired <- sprintf("%d or more pairs of an early and a late %s", enough, w$cluster)
+    enough <- ceiling(th$min_k_trend_flag / 2)
+    paired <- sprintf("%.0f or more pairs of an early and a late %s", enough, w$cluster)
     t10 <- if (is.null(tp)) NULL else tp[tp$pairs >= enough, , drop = FALSE]
     R <- NROW(t10)
     if (!R) {
-      skip(A, "trend", sprintf("No relation has %s and estimates from 3 or more years.", paired))
+      most <- if (!is.null(tp)) tp[order(-tp$pairs, -tp$sources)[1L], ]
+      skip(A, "trend", paste0(sprintf("No relation has %s and estimates from 3 or more years", paired),
+                              if (!is.null(most)) sprintf(" (the most: %d pair(s) from %d %s(s) in %s)", most$pairs, most$sources,
+                                                          w$cluster, most$relation), "."))
     } else {
       hit <- which(t10$pair_trend_p < th$trend_p)
       for (i in hit)

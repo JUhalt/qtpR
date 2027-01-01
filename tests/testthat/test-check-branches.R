@@ -1077,8 +1077,8 @@ test_that("trend leaves out the middle source and pairs from one year", {
 
 test_that("trend does not sort sources of one year by an SE that depends on the estimate", {
   # Raw correlations of 40 equal samples without drift, 24 from one year. In
-  # the order of their SEs the largest come first, and p was below .05 in .80
-  # of such programs (studies/trend-ties)
+  # the order of their SEs the largest come first, and p was below .05 in about
+  # a third of such programs (other layouts: studies/trend-ties)
   set.seed(2)
   r <- tanh(atanh(stats::rnorm(40, .5, .15)) + stats::rnorm(40) / sqrt(147))
   d <- branch_data(r, source_id = sprintf("S%02d", sample(40)), year = 2000 + c(1:8, rep(9, 24), 10:17), se = (1 - r^2) / sqrt(149))
@@ -1103,7 +1103,15 @@ test_that("trend needs enough pairs, not enough estimates", {
   x <- trend(late)
   expect_identical(c(x$table$k, x$table$sources, x$table$pairs), c(20L, 10L, 3L))
   expect_identical(x$flag$word, "skipped")
-  expect_identical(x$flag$message, "No relation has 5 or more pairs of an early and a late source and estimates from 3 or more years.")
+  expect_identical(x$flag$message, "No relation has 5 or more pairs of an early and a late source and estimates from 3 or more years (the most: 3 pair(s) from 10 source(s) in x).")
+  # Twelve sources with one estimate per year each have the same mean year
+  inside <- trend(branch_data(rep(seq(.1, .4, by = .1), 12) + rep(c(.01, -.01), each = 4), source_id = rep(sprintf("S%02d", 1:12), each = 4),
+                              year = rep(2001:2004, 12)))
+  expect_match(inside$flag$message, "(the most: 0 pair(s) from 12 source(s) in x).", fixed = TRUE)
+  # A huge minimum is no integer, and the check is skipped
+  huge <- trend(late, thresholds = list(min_k_trend_flag = 1e10))$flag
+  expect_identical(huge$word, "skipped")
+  expect_match(huge$message, "No relation has 5000000000 or more pairs", fixed = TRUE)
   # A relation with too few pairs is not tested, so it does not count in the
   # cut-off of the warning
   both <- trend(rbind(late, transform(branch_data(c(est, .37, .41)), relation = "y")))

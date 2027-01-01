@@ -459,7 +459,9 @@ late minus early gives p. Two sources from the same year are no pair. A
 relation is tested if 5 pairs or more remain (that is 10 sources,
 \code{min_k_trend_flag}) and its estimates come from 3 or more years. With R
 such relations the check gives a warning when p is below .05 / R and a
-note when it is below .05 (the threshold \code{trend_p}).
+note when it is below .05 (the threshold \code{trend_p}). A source with
+estimates from several years counts once, at its mean year, so a change
+inside a source is not tested.
 
 \emph{What to report:} the columns \code{pairs}, \code{pair_trend_per_decade} (the mean
 difference per decade) and \code{pair_trend_p} of the table \code{trend}. The
