@@ -1,0 +1,11 @@
+"reviews","kind","pairs","half_squared_difference"
+"without the smoking review","both several",227,0.00411796809735971
+"without the smoking review","one and several",1350,0.00587928679576462
+"without the smoking review","same behavior",57,0.00347699351583701
+"without the smoking review","two behaviors, same domain",586,0.00566760537953217
+"without the smoking review","two behaviors, two domains",1200,0.00567675980396773
+"all reviews","both several",227,0.00411796809735971
+"all reviews","one and several",1417,0.00848984235529953
+"all reviews","same behavior",57,0.00347699351583701
+"all reviews","two behaviors, same domain",684,0.0156373781064901
+"all reviews","two behaviors, two domains",1283,0.0112375553068403

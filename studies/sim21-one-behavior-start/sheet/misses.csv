@@ -1,0 +1,13 @@
+"relation","source_id","year","estimate","start","start_label","start_behavior","start_estimate","z","one","big"
+"Att_to_MoralNorm","White2023",2023,0.39,"Bamberg2007","Bamberg & Moser (2007)","pro-environmental behavior",0.67,-2.27475096524832,TRUE,FALSE
+"Att_to_MoralNorm","Rivis2009",2009,0.43,"Bamberg2007","Bamberg & Moser (2007)","pro-environmental behavior",0.67,-1.99434606114724,TRUE,FALSE
+"MoralNorm_to_Int","Tang2025",2025,0.32,"Bamberg2007","Bamberg & Moser (2007)","pro-environmental behavior",0.59,-2.31646769816567,TRUE,TRUE
+"SE_to_Int","Schlaegel2013",2013,0.23,"Bednall2013","Bednall et al. (2013)","blood donation",0.632,-1.99891928675264,TRUE,TRUE
+"SN_to_Beh","Nguyen2019",2019,0.408659,"Hausenblas1997","Hausenblas et al. (1997)","exercise",0.0896376994958906,3.00953423289731,TRUE,TRUE
+"SN_to_Beh","Scalco2017",2017,0.379,"Hausenblas1997","Hausenblas et al. (1997)","exercise",0.0896376994958906,2.60326661843671,TRUE,TRUE
+"SN_to_Beh","Li2025",2025,0.31,"Hausenblas1997","Hausenblas et al. (1997)","exercise",0.0896376994958906,2.23766247109457,TRUE,TRUE
+"SN_to_Beh","Somoray2024",2024,0.31,"Hausenblas1997","Hausenblas et al. (1997)","exercise",0.0896376994958906,2.07435506910021,TRUE,TRUE
+"SN_to_Beh","Bamberg2007",2007,0.31,"Hausenblas1997","Hausenblas et al. (1997)","exercise",0.0896376994958906,2.03034114721691,TRUE,TRUE
+"Att_to_Int","TopaMoriano2010",2010,0.16,"Kim1993b","Kim & Hunter (1993b)","many topics",0.65,-2.67568091291675,FALSE,TRUE
+"Att_to_Int","Lin2020",2020,0.271,"Kim1993b","Kim & Hunter (1993b)","many topics",0.65,-1.96673062711077,FALSE,TRUE
+"Int_to_Beh","TopaMoriano2010",2010,0.3,"Sheppard1988","Sheppard et al. (1988)","many behaviors",0.53,-2.16146618702829,FALSE,TRUE

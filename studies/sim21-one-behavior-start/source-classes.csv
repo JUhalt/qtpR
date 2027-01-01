@@ -1,0 +1,52 @@
+source_id,class,behavior,width,domain,title_says,basis,uncertain
+Albarracin2001,one,condom use,narrow,health,models of condom use,title,
+Andrew2016,one,condom use,narrow,health,condom use among men who have sex with men,title,
+Bamberg2007,one,pro-environmental behavior,field,environment,pro-environmental behaviour,title; the audit file (question 7) calls it single-domain,a field of several acts (the title names no single act)
+Bednall2013,one,blood donation,narrow,giving,blood donation behavior and intentions,title; audit file (question 7),
+Brewer2016,several,health behaviors,several,health,anticipated regret and health behavior,title,all from the field of health
+Conner2015,several,health behaviors,several,health,affective variables and health behaviors,abstract as recorded in tools/data-design-22.md (relations vary by behavior),all from the field of health; the title itself was not on the page that was read
+Cooke2016,one,alcohol consumption,narrow,health,alcohol consumption,title,
+CookeFrench2008,one,attending health screening,narrow,health,attendance at screening programmes,title,several screening programmes
+DownsHausenblas2005,one,exercise,narrow,health,applied to exercise,title,
+Hagger2024,several,70 health and 17 other samples,several,health,longitudinal tests of the theory,title; the sheet's notes print 70 health and 17 non-health samples of 87,
+HanStoel2017,one,socially responsible consumption,field,buying,socially responsible consumer behavior,title,a field of several purchases (organic food; apparel; hotels in its study list)
+Hausenblas1997,one,exercise,narrow,health,exercise behavior,title; audit file (question 7),
+Kim1993a,several,many topics,several,all,attitudinal relevance and topic,title,
+Kim1993b,several,many topics,several,all,past research on attitudes intentions and behavior,title,
+Leong2023,one,buying in social commerce,narrow,buying,social commerce context,title,
+Li2025,one,visiting a destination,narrow,buying,tourists' destination visits,title,
+Limbu2022,one,vaccination,narrow,health,vaccination intention against COVID-19,title,
+Lin2020,one,food safety,field,health,food safety behavioral intention,title,several handling acts
+Manning2009,several,many behaviors,several,all,effects of subjective norms on behaviour,title,
+McAnally2023,several,health behaviors,several,health,health literacy and health behaviors,title as known to the reader and the sheet's notes (health behavior),the title itself was not on the page that was read
+McDermott2015,one,diet,field,health,dietary patterns,title,several eating patterns
+McEachan2016,several,health behaviors,several,health,understanding health behaviors,title,all from the field of health
+Morren2021,one,pro-environmental behavior,field,environment,integrating personal norms into the theory,title names no behavior; the sheet's notes say environmental behavior,a field of several acts; classed like Bamberg2007 (the title names no behavior)
+Nardi2019,one,diet,field,health,food choice,title,several food choices
+Nguyen2019,one,knowledge sharing,narrow,work,knowledge sharing,title,
+RandallWolff1994,several,many behaviors,several,all,time interval in the intention-behaviour relationship,title,
+Rich2015,one,adherence to treatment,field,health,adherence in chronic illness,title,several illnesses and treatments
+Riebl2015,one,diet,field,health,nutrition-related behaviors in youth,title,several eating behaviors
+Rise2010,several,many behaviors,several,all,role of self-identity,title,
+Rivis2003,several,many behaviors,several,all,descriptive norms as an additional predictor,title,
+Rivis2009,several,many behaviors,several,all,anticipated affect and moral norms,title,
+SandbergConner2008,several,many behaviors,several,all,anticipated regret as an additional predictor,title,
+Scalco2017,one,buying organic food,narrow,buying,organic food consumption,title,
+Schlaegel2013,one,starting a business,narrow,work,entrepreneurial intent,title,
+Sheeran1998,one,condom use,narrow,health,condom use,title,
+Sheeran1999,one,condom use,narrow,health,intentions to use condoms,title; audit file (question 7),
+Sheeran2002,several,many behaviors,several,all,intention-behaviour relations,title (a review of meta-analyses),
+SheeranAbraham1999,one,condom use,narrow,health,heterosexual condom use,title; audit file (question 7),
+Sheppard1988,several,many behaviors,several,all,past research on the theory of reasoned action,title,
+Sommestad2019,one,following security rules at work,narrow,work,information security policy compliance,title,
+Somoray2024,one,risky and safe driving,field,health,driving behaviour,the sheet's notes and tables name five driving behaviors (drink driving; seat belt use; and others),a field of several acts; whether driving belongs to the domain of health is a choice
+StarfeltSutton2016,one,sun protection,narrow,health,sun-protective intentions and behaviours,title,
+Tang2025,one,organ donation,narrow,giving,organ donation intention and behavior,title,
+TopaMoriano2010,one,smoking,narrow,health,smoking,title,smoking and stopping may be mixed
+Trafimow2002,several,many behaviors,several,all,perceived control and perceived difficulty,title,
+Tsou2023,one,starting a business,narrow,work,entrepreneurial intention and behavior,title,
+VanDenPutte1993,several,many behaviors,several,all,on the theory of reasoned action,title and tools/data-labels-21.md S8 (many behavior domains),
+White2023,one,giving to charity,narrow,giving,charitable donations,title,
+Widman2025,one,condom use,narrow,health,condom use among adolescents,title,
+XiaoWong2020,one,vaccination,narrow,health,vaccine hesitancy,title,
+Zaremohzzabieh2019,one,starting a business,narrow,work,social entrepreneurial intention,title,social enterprises only
