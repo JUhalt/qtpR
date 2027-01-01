@@ -92,12 +92,12 @@ TQ rises mainly because it is a sum and there are more rows.
 * `qtp_aggregate()`: its standard errors, too, are about the scored commitments only.
 * `qtp_versions()` and `qtp_compare()`: how the paired tests do when effects are not normal. The CRPS test keeps its error rate with more kinds of effects when two commitments err as often upwards as downwards. With skewed effects both tests take a side between commitments on opposite sides of the mean.
 * Use Fisher z for correlations. `qtp_accuracy()` asked for it only with samples below about 100. Now it says how far off the reference is with raw correlations, and why weights by sample size do not repair everything. `qtp_tau()`, `qtp_hq()`, `qtp_founders()`, `qtp_overlap()` and the check `pet` say what raw correlations do to them (`studies/reference-forms`).
-* `qtp()`: why the intervals of `tau = "prequential"` are often too narrow.
+* `qtp()`: why the intervals of `tau = "prequential"` are often too narrow, and why one should then read the CRPS skill and not the log skill (`studies/few-earlier-studies`).
 * `qtp_progress()`: how often the tests of a stable effect reject when effects are not normal.
 
 ## Studies
 
-* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together` and `studies/reference-forms`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together`, `studies/reference-forms`, `studies/few-earlier-studies` and `studies/size-of-a-miss`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
 
 # qtpR 1.0.0
 
