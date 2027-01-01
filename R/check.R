@@ -176,30 +176,46 @@
 #' with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 #' \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 #' 2018).
-#' * `icc_z`: an F test of whether the estimates of sources (of papers in a
-#'   `qtp_reviews()` fit) differ after differences between relations are
-#'   taken out: past the cut-off when p < `icc_p`. With
-#'   \eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
-#'   \eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
-#'   \eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
-#'   source. Relations with fewer than five estimates are left out, unless
-#'   you supply tau, because a tau estimated from so few fits them too
-#'   closely for the test; so are relations with the rows of one source. No
-#'   commitment enters, so a commitment that is off cannot look
-#'   like dependence, and an observation that is scored for several theory
-#'   versions or reviews counts once. The design effect of z describes how
-#'   much the scored rows depend on each other; above `deff_note` it is a
-#'   note when the F test is not past its cut-off. There, an observation
-#'   counts each time it is scored, and commitments that are off can raise
-#'   the design effect. Taking out differences between relations also takes
-#'   out differences between sources, mostly when relations have few sources
-#'   that report in few other relations. The design effect is then clearly too
-#'   low if rows of one source are correlated, and the finding says so. When the F test cannot be computed, the finding says why, and it
-#'   is N/A unless the design effect is above `deff_note`. When no source has
-#'   two scored rows, there is nothing to test and the check passes. The check
-#'   gives at most a note, because chance passes the test too often in
-#'   some programs (see "The dependence and calibration rules and their
-#'   evidence").
+#' * `icc_z`: a sign-flip test of whether a source (a paper in a
+#'   `qtp_reviews()` fit) errs in the same direction in different relations,
+#'   for example always above the mean of the relation: past the cut-off when
+#'   p < `icc_p`. Each estimate enters as its distance from
+#'   the weighted mean of its relation, divided by
+#'   \eqn{\sqrt{\tau^2 + s^2}}, with one \eqn{\tau^2}, the mean over the
+#'   relations. If imprecise studies give larger estimates in all relations
+#'   alike, this trend is taken out first, because it would look like
+#'   dependence. The statistic is the sum over sources of the squared sum of
+#'   these distances. To see what chance does, the signs of all distances in a
+#'   relation are turned together: in all combinations with up to 10
+#'   relations, otherwise in 512 that a fixed seed chooses. Then p has a
+#'   simulation error of about .01 near .05, and a new name for a relation can
+#'   change it by as much. No commitment enters, so a commitment that is off
+#'   cannot look like dependence, and an observation that is scored for
+#'   several theory versions or reviews counts once.
+#'
+#'   The test needs five links: the number of relations with rows of several
+#'   sources, minus the number of separate groups that shared sources make of
+#'   them, must be at least five. So six relations are enough if all are
+#'   linked. It cannot be done in a program with fewer relations, and it does
+#'   not see dependence between rows of one source within a relation. It is
+#'   not done either when sources can hardly be told apart from their SEs. The
+#'   usual case is two scored sources of which each has about the same SE in
+#'   all relations: one cannot tell then whether estimates agree because of
+#'   the source or because of its precision. And it is not done when the
+#'   estimates allow no p below .05, for example when one of six relations has
+#'   equal estimates. The finding then says why, and is N/A unless the design
+#'   effect is above `deff_note`.
+#'
+#'   The design effect of z describes how much the scored rows depend on each
+#'   other, also within relations; above `deff_note` it is a note. There, an
+#'   observation counts each time it is scored, and commitments that are off
+#'   can raise the design effect. Taking out differences between relations also
+#'   takes out differences between sources, mostly when relations have few
+#'   sources that report in few other relations. The design effect is then
+#'   clearly too low if rows of one source are correlated, and the finding says
+#'   so. When no source has two scored rows, there is nothing to test and the
+#'   check passes. The check gives at most a note (see "The dependence and
+#'   calibration rules and their evidence").
 #' * `icc_skill`: the larger skill design effect above `deff_warning`; note.
 #'   Skipped when a source has several rows with skill but each relation has
 #'   only one.
@@ -287,7 +303,10 @@
 #'   `delta_effect_type` or, where that is blank, from the founding source's
 #'   rows). A commitment of another type than its scored rows is serious;
 #'   mixed types a warning; no column, a blank type, or a label that is not
-#'   recognized, a note. A commitment whose type is not known is also a note,
+#'   recognized, a note. Partial correlations (`partial`, `partial_r`),
+#'   semipartial correlations (`semipartial`) and betas (`beta`) count as one
+#'   type, but a relation that compares two of these kinds gives a note,
+#'   because they are different numbers for the same data. A commitment whose type is not known is also a note,
 #'   because it was not compared: an external commitment without
 #'   `delta_effect_type`, or a founding source with several types. For
 #'   `qtp_reviews()` fits see Study-level fits.
@@ -542,7 +561,7 @@
 #' | `se_rounded_share`, `se_rel_err`, `se_hq_share` | .20, .25, .25 | se_rounding, hq_se_rounding |
 #' | `implied_n_min`, `implied_n_ratio` | 10, 2 | implied_n |
 #' | `tau_ratio`, `tau_min_k_ci`, `min_k_loo` | \[2/3, 3/2\], 3, 5 | tau checks |
-#' | `icc_p` | .025 | icc_z (F test) |
+#' | `icc_p` | .05 | icc_z (sign-flip test) |
 #' | `deff_note` | 1.25 | icc_z (note) |
 #' | `deff_warning` | 2 | icc_skill |
 #' | `df_note`, `df_warning`, `df_serious` | 30, 10, 4 | cluster_df |
@@ -574,9 +593,10 @@
 #' finds the violation it is for in at least .80 of programs with the layout
 #' of the bundled TPB sheet. `pit_commitment` and `icc_z` met this rule
 #' there. Later simulations found other designs in which chance passes their
-#' cut-offs too often, so **all seven give at most a note**. The simulations
-#' estimated tau. No warning was tested for a tau that you supply, so the
-#' checks give at most a note there too.
+#' cut-offs too often, so **all seven give at most a note**. For `icc_z` and
+#' `pit_commitment`, `studies/sim20-check-levels` then looked for a rule that
+#' may warn, also with a tau that you supply, and found none. For the other
+#' five no warning was tested for a supplied tau.
 #'
 #' **`pit_commitment`**, twice the median p below .05:
 #'
@@ -600,34 +620,54 @@
 #' * *How to read it.* A finding speaks about the commitments when most
 #'   relations have many estimates. The share grows with the number of
 #'   relations, so no minimum number of estimates makes it safe in every
-#'   program.
+#'   program. A bootstrap does not repair this. With a tau that you supply the
+#'   test is right only if that tau is: with 1.5 times the true tau up to .785
+#'   of sound programs were past the cut-off, with two thirds of it up to
+#'   .716.
+#' * *What to use instead.* Two tests need no tau. To ask *which* commitments
+#'   are off, use `commitment_off`. It tests each commitment alone, so it
+#'   finds little when relations have few estimates. When all commitments were
+#'   off by .10 in the same direction and each row had a source of its own, it
+#'   found this in .11 of programs with 3 estimates per relation and in .27
+#'   with 5. This check, given the true tau, found it in .90 and .96. To ask
+#'   whether commitments are off *on average*, take the mean error (estimate
+#'   minus commitment) of each source over all its relations and give these
+#'   means to [t.test()]: .92 and .97. This needs commitments that are stated
+#'   as exact. This check found more than both tests only when commitments
+#'   were off in both directions, each row had a source of its own, and
+#'   relations had 3 or 5 estimates (.37 against .12 and .45 against .32), and
+#'   there it had the true tau.
 #'
-#' **`icc_z`**, the F test at .025:
+#' **`icc_z`**, the sign-flip test at .05:
 #'
 #' * *What it finds.* When the errors of two rows from one source correlate
-#'   .3, .991 of programs with the TPB layout are past the cut-off, and .516
-#'   with 4 relations of 12 rows. Such dependence makes tests that treat all
-#'   rows as independent reject too often. Mean coverage and mean skill
-#'   themselves hardly move.
-#' * *What chance does.* With the TPB layout, .018 of programs with
-#'   independent rows are past the cut-off. In the designs of
-#'   `studies/sim11-small-relations` with at least five estimates per
-#'   relation it was at most .041. Elsewhere it can be more. With no
-#'   heterogeneity and one SE per source it was .05 to .06 in 32 relations of
-#'   five estimates. When the default `holdout` also leaves out several rows
-#'   of the founding source in each relation, it was up to .095 with five
-#'   estimates per relation, .081 with six, .046 with eight and .036 with
-#'   twelve.
-#' * *Relations with fewer than five estimates are left out.* With them,
-#'   chance gave p < .025 in up to .152 of programs whose relations have two
-#'   or three estimates, and in up to .083 with four.
+#'   .3, .99 of programs with the TPB layout are past the cut-off. With five
+#'   estimates per relation and one row of each source in every relation it is
+#'   .25 to .30 with 6 relations, .57 to .68 with 12 and .80 to .90 with 32.
+#'   When each source reports in only four relations it is .15 to .17, .47 to
+#'   .50 and .84 to .86. When sources report two rows in every relation and
+#'   their SEs differ between relations, it is .17, .39 and .61. With three
+#'   estimates per relation it is .05 to .13, .18 to .34 and .37 to .57. So
+#'   with few relations, or few estimates in each, "not past the cut-off" says
+#'   little. Such dependence makes tests that treat all rows as independent
+#'   reject too often. Mean coverage and mean skill themselves hardly move.
+#' * *What chance does.* With independent relations, symmetric errors and no
+#'   link between estimates and their SEs the test is exact: at most .05,
+#'   whatever the SEs, with an estimated tau and with few estimates per
+#'   relation. In the simulation of such programs it was at most .054, also
+#'   with skewed effects (`studies/sim20-check-levels`).
+#' * *Small studies with larger estimates are its weak point.* With each
+#'   estimate raised by one or two of its SEs, chance passed the cut-off in
+#'   at most .049 of programs, but the test found less: .26 and .00 instead of
+#'   .86 in the worst layout with 32 relations. If one relation also had far
+#'   more rows than the others, chance passed it in up to .27. This is why the
+#'   check gives at most a note.
 #' * *It takes the estimates, not z.* When commitments are off and SEs differ
 #'   between sources, z is alike within a source although the rows are
-#'   independent: an F test of z gave p < .025 in up to .874 of such
-#'   programs, that of the estimates in at most .036
-#'   (`studies/sim10-dependence-test`). When imprecise studies give larger
-#'   estimates (each estimate raised by its SE), the test of the estimates
-#'   gave p < .025 in up to .051 of programs with independent rows.
+#'   independent (`studies/sim10-dependence-test`).
+#' * *Before.* Until 1.0.0 the check used an F test at .025. It could also see
+#'   dependence within a relation, but chance passed it in up to .158 of
+#'   programs with independent rows.
 #'
 #' **The other five.** `tails`, `tau_dl_outside_ci`, `tau_estimator_ratio`
 #' and `tau_influential_row` were past their cut-offs in .329, .840, .734 and
@@ -1017,7 +1057,7 @@ qtp_check_thresholds <- function() {
        se_rounded_share = .20, se_rel_err = .25, se_hq_share = .25,
        implied_n_min = 10, implied_n_ratio = 2,
        tau_ratio = c(2 / 3, 3 / 2), tau_min_k_ci = 3, min_k_loo = 5,
-       icc_p = .025, deff_note = 1.25, deff_warning = 2,
+       icc_p = .05, deff_note = 1.25, deff_warning = 2,
        df_note = 30, df_warning = 10, df_serious = 4,
        few_clusters = 10,
        pit_warning = .05,
@@ -1464,14 +1504,19 @@ check_overlap_review <- function(fit) {
 
 # ------------------------------------------------------------------ numerics
 
-# Seeds and the caller's random-number state.
+# Seeds and the caller's random-number state. The generator is R's default one,
+# whatever the user has chosen, so that a seed always gives the same result.
 chk_with_seed <- function(seed, expr) {
   genv <- globalenv()
+  kind <- RNGkind()
   had <- exists(".Random.seed", envir = genv, inherits = FALSE)
   old <- if (had) get(".Random.seed", envir = genv, inherits = FALSE) else NULL
-  on.exit(if (had) assign(".Random.seed", old, envir = genv) else
-    if (exists(".Random.seed", envir = genv, inherits = FALSE)) rm(".Random.seed", envir = genv))
-  set.seed(seed)
+  on.exit({
+    suppressWarnings(RNGkind(kind[1L], kind[2L], kind[3L]))
+    if (had) assign(".Random.seed", old, envir = genv) else
+      if (exists(".Random.seed", envir = genv, inherits = FALSE)) rm(".Random.seed", envir = genv)
+  })
+  set.seed(seed, "default", "default", "default")
   expr
 }
 
@@ -1575,52 +1620,93 @@ chk_icc_expected <- function(cluster, group, rho) {
   (msb - msw) / (msb + ((n - sum(m^2) / n) / (G - 1) - 1) * msw)
 }
 
-# icc_z tests relations whose tau rests on at least this many estimates. With
-# two, a DerSimonian-Laird tau above 0 makes their standardized difference
-# exactly 1, and the F test rejects too often
-# (studies/sim11-small-relations).
-icc_min_k <- 5L
-
-# F test of whether clusters differ, when each group has a mean of its own:
-# y = mean of the group + sd * (effect of the cluster + e), with e normal and
-# of variance 1. It is the comparison of two linear models of y / sd: 1 / sd
-# within each group and an intercept, without and with the clusters. For
-# known `sd` it is exact. It takes no commitment, so that a commitment that is
-# off cannot look like dependence (studies/sim10-dependence-test). The p-value
-# is NA when clusters cannot be told apart from the groups (df1 = 0) or when
-# no degrees of freedom are left (df2 = 0), and when y varies within the
-# groups by rounding error only.
-chk_source_f <- function(y, sd, cluster, group) {
-  group <- as.character(group)
+# Sign-flip test of whether the errors of one source resemble each other in
+# different relations. r is the residual of an estimate from the weighted mean
+# of its relation, divided by its SD sqrt(tau2 + SE^2), with one tau2 for the
+# program. A slope on the SE that all relations share is taken out, so that
+# imprecise sources with larger estimates do not look dependent. The statistic
+# is the sum over sources of the squared sum of their r, and its reference
+# distribution comes from turning the signs of whole relations. If errors are
+# symmetric and independent between relations, and no such slope exists, the
+# test is exact, also with an estimated tau and few estimates per relation
+# (studies/sim20-check-levels). No commitment enters. `p` is NA, with the
+# reason in `why`, if the relations have fewer than five links ("links"), if
+# less than a tenth of the information is left after the slope ("left"), if
+# the estimates vary by rounding error only ("constant"), or if no change of
+# signs gives a p below .05 ("few"). This last reason is the same for every
+# change of signs, so the test stays exact.
+chk_source_flip <- function(y, se, tau2, cluster, group, seed = 1L) {
   cluster <- as.character(cluster)
+  group <- as.character(group)
+  # A relation with the rows of one source says nothing about sources
+  pairs <- unique(data.frame(group, cluster))$group
+  use <- group %in% pairs[duplicated(pairs)]
+  y <- y[use]
+  se <- se[use]
+  # The result must not depend on the order of the rows
+  g <- match(group[use], sort(unique(group[use]), method = "radix"))
+  s <- match(cluster[use], unique(cluster[use]))
+  R <- length(unique(g))
+  # Relations that are linked by shared sources get the same number
+  set <- seq_len(R)
+  repeat {
+    low <- as.vector(tapply(stats::ave(set[g], s, FUN = min), g, min))
+    if (all(low == set)) break
+    set <- low
+  }
+  sets <- length(unique(set))
+  none <- function(why) list(p = NA_real_, relations = R, sets = sets, why = why)
+  if (R - sets < 5L) return(none("links"))
+  by <- function(x) rowsum(x, g)
+  sd <- sqrt(tau2 + se^2)
   w <- min(sd) / sd
-  # Taking a constant from each group changes no residual and saves digits
-  x <- w * (y - stats::ave(y, group))
-  by <- function(v, f) rowsum(v, f)[, 1L]
-  size <- by(w^2, group)
-  off <- function(v) v - w * (by(w * v, group) / size)[group]        # residuals on 1 / sd, by group
-  r <- off(x)
-  one <- off(rep(1, length(w)))
-  own_level <- sum(one^2) > 1e-9 * length(w)                         # 0 when each group has one SD
-  rss0 <- sum(r^2) - if (own_level) sum(one * r)^2 / sum(one^2) else 0
-  # Both models hold the intercept. With the clusters first, what is left of
-  # the groups is a matrix of the size of their number.
-  centered <- x - stats::ave(x, cluster)
-  A <- tapply(w, list(cluster, group), sum, default = 0) / sqrt(as.vector(table(cluster)))
-  s <- 1 / sqrt(size[colnames(A)])
-  C <- diag(ncol(A)) - crossprod(t(t(A) * s))
-  R <- suppressWarnings(chol(C, pivot = TRUE, tol = 1e-9))
-  k <- if (max(diag(C)) > 1e-9) seq_len(attr(R, "rank")) else integer()
-  b <- (by(w * centered, group)[colnames(A)] * s)[attr(R, "pivot")[k]]
-  within <- sum(centered^2) - if (length(k)) sum(backsolve(R[k, k, drop = FALSE], b, transpose = TRUE)^2) else 0
-  df1 <- nrow(A) + length(k) - ncol(A) - own_level
-  df2 <- length(y) - nrow(A) - length(k)
-  out <- c(f = NA_real_, df1 = df1, df2 = df2, p = NA_real_)
-  if (df1 < 1 || df2 < 1 || !rss0 > 1e-28 * sum((w * y)^2)) return(out)
-  if (within < 1e-10 * rss0) within <- 0                             # rounding error only
-  out[["f"]] <- max(0, rss0 - within) / df1 / (within / df2)
-  out[["p"]] <- stats::pf(out[["f"]], df1, df2, lower.tail = FALSE)
-  out
+  size <- as.vector(by(w^2))
+  res <- function(x) x - w * (by(w * x) / size)[g, , drop = FALSE]
+  # Taking a constant from each relation changes no residual and saves digits
+  r <- res(cbind(w * (y - stats::ave(y, g))))[, 1L]
+  rss <- sum(r^2)
+  if (!rss > 1e-28 * sum((w * y)^2)) return(none("constant"))
+  o <- res(cbind(w * se / max(se)))[, 1L]                            # 0 when each relation has one SE
+  slope <- sum(o^2) > 1e-9 * length(y)
+  cells <- function(x) tapply(x, list(factor(g, seq_len(R)), s), sum, default = 0)
+  if (slope) {
+    # Without the slope, the statistic is z'BB'z for independent standardized
+    # errors z. What is left: the squared entries of BB' for rows of different
+    # relations, after the slope and before. The entries for all rows have the
+    # same sum of squares as those of B'B, which is much smaller.
+    B <- res(outer(s, seq_len(max(s)), `==`) + 0)
+    BB <- diag(tabulate(s)) - crossprod(cells(w) / sqrt(size))
+    v <- colSums(cells(o)) / sqrt(sum(o^2))
+    squares <- function(B) sum((if (nrow(B) < ncol(B)) tcrossprod(B) else crossprod(B))^2)
+    between <- function(BB, B) sum(BB^2) - sum(vapply(split(seq_along(g), g), function(i) squares(B[i, , drop = FALSE]), 0))
+    if (between(BB - tcrossprod(v), B - outer(o, v) / sqrt(sum(o^2))) < .10 * between(BB, B)) return(none("left"))
+  }
+  S <- chk_signs(R, set, seed)
+  D <- S %*% cells(r)
+  T <- rowSums(D^2)
+  if (slope) {
+    O <- colSums(cells(o))
+    b <- as.vector(S %*% by(r * o)) / sum(o^2)
+    T <- T - 2 * b * as.vector(D %*% O) + b^2 * sum(O^2)
+  }
+  if (mean(T >= max(T) - 1e-9 * rss) >= .05) return(none("few"))
+  list(p = mean(T >= T[1L] - 1e-9 * rss), relations = R, sets = sets, why = "")
+}
+
+# The sign changes of chk_source_flip(), one row each, the first one without a
+# change. Up to 10 relations: all, up to the sign of the whole. More: the 512
+# products of 9 random changes, drawn again if a twentieth or more of them turn
+# only whole sets of linked relations, because then no p below .05 exists. Both
+# are groups, so the test is exact for the changes that are used.
+chk_signs <- function(R, set, seed) {
+  if (R <= 10L) return(unname(as.matrix(expand.grid(c(list(1), rep(list(c(1, -1)), R - 1L))))))
+  use <- as.matrix(expand.grid(rep(list(0:1), 9L)))
+  first <- match(set, set)
+  stopifnot(R - length(unique(set)) >= 5L)   # with fewer links the loop could not end
+  chk_with_seed(seed, repeat {
+    S <- unname(1 - 2 * ((use %*% matrix(sample(0:1, 9L * R, TRUE), 9L)) %% 2))
+    if (mean(rowSums(S != S[, first]) == 0) < .05) return(S)
+  })
 }
 
 tabulate_sum <- function(x, bin, nbins) {
@@ -2021,6 +2107,39 @@ chk_effect_type_map <- function(x) {
                "partial_r")] <- "partial"
   out[is.na(out) & !is.na(x) & nzchar(x)] <- "unrecognized"
   out
+}
+
+# Partial correlations, semipartial correlations and betas are one type above,
+# but different numbers for the same data.
+chk_partial_kind <- function(x) {
+  x <- tolower(trimws(as.character(x)))
+  out <- rep(NA_character_, length(x))
+  out[x %in% c("partial", "pr", "partial_r")] <- "partial r"
+  out[x %in% c("semipartial", "semi-partial", "sr")] <- "semipartial r"
+  out[x %in% c("beta", "standardized_beta")] <- "beta"
+  out
+}
+# The relations whose scored rows are of several such kinds, or of another kind
+# than the commitment: a text for each. The commitment has the kind of
+# `delta_effect_type` or, where that is blank, of the founding source's rows.
+# A reviews sheet does not name the kind, so there only the rows are compared.
+check_partial_kinds <- function(rows, col, reviews) {
+  kind <- chk_partial_kind(rows[[col]])
+  own <- rows$.scored %in% TRUE & !is.na(kind)
+  label <- if (reviews || is.null(rows$delta_effect_type)) rep("", nrow(rows)) else rows$delta_effect_type
+  out <- lapply(chk_sort(rows$relation[own]), function(r) {
+    x <- rows$relation == r
+    of_rows <- chk_sort(kind[x & own])
+    stated <- x & !is.na(rows$delta)
+    of_commitment <- if (!reviews && all(is.na(chk_effect_type_map(label[stated])))) kind[x & rows$same_source %in% TRUE] else
+      chk_partial_kind(label[stated])
+    of_commitment <- chk_sort(of_commitment[!is.na(of_commitment)])
+    if (length(union(of_rows, of_commitment)) < 2L) return(NULL)
+    paste0(r, ": ", paste(of_rows, collapse = ", "),
+           if (length(of_commitment) && !identical(of_rows, of_commitment))
+             paste0("; commitment: ", paste(of_commitment, collapse = ", ")))
+  })
+  unlist(out)
 }
 
 # Weighted least squares with Knapp-Hartung-type residual scaling.
@@ -2936,45 +3055,34 @@ check_run <- function(cf, opt) {
       once <- if (cf$class == "qtp_fit") evidence_rows(s) else !duplicated(s$.sample)
       o <- s[once, , drop = FALSE]
       observation <- if (cf$class == "qtp_fit") "observation" else "sample"
-      # Two kinds of relation are left out. An estimated tau fits the few
-      # estimates of a small relation too closely. With the rows of one source,
-      # the test would compare how the estimates change with their SE.
-      small <- cf$mode != "supplied" & as.vector(table(cf$evidence$relation)[as.character(o$relation)]) < icc_min_k
-      pairs <- as.character(unique(o[c("relation", ".cluster")])$relation)
-      alone <- !as.character(o$relation) %in% pairs[duplicated(pairs)]
-      u <- o[!small & !alone, , drop = FALSE]
-      large <- if (cf$mode == "supplied") "" else sprintf("%d or more estimates", icc_min_k)
-      kind <- paste0(large, if (nzchar(large)) " and ", "rows of several ", w$clusters)
-      left_out <- nrow(u) < nrow(o)
-      ft <- if (!anyDuplicated(u$.cluster)) c(p = NA_real_) else
-        chk_source_f(u$estimate, sqrt(u$se^2 + u$tau^2), u$.cluster, u$relation)
-      test <- if (!is.na(ft[["p"]]))
-        sprintf("F test of %s after relations%s%s: F(%d, %d) %s, p %s.", w$clusters,
-                if (all(once)) "" else sprintf(", each %s once", observation),
-                if (left_out) sprintf(", in the %d of %d relations with %s", length(unique(u$relation)),
-                                      length(unique(o$relation)), kind) else "",
-                as.integer(ft[["df1"]]), as.integer(ft[["df2"]]),
-                if (ft[["f"]] > 1e6) "> 1e6" else sprintf("= %.2f", ft[["f"]]), chk_pf6(ft[["p"]])) else
-        sprintf("The F test of %s could not be computed: %s.", w$clusters,
-                if (!anyDuplicated(o$.cluster)) sprintf("each %s has one %s", w$cluster, observation) else
-                  if (!nrow(u)) paste("no relation has", kind) else paste0(
-                    if (!anyDuplicated(u$.cluster)) sprintf("each %s has one %s", w$cluster, observation) else
-                      if (ft[["df1"]] < 1) sprintf("%s cannot be told apart from relations and SEs", w$clusters) else
-                        if (ft[["df2"]] < 1) paste0("too few ", observation, "s") else
-                          "the estimates do not vary within relations",
-                    if (left_out) paste(" in the relations with", kind) else ""))
+      ft <- if (!anyDuplicated(o$.cluster)) list(p = NA_real_, why = "single") else
+        chk_source_flip(o$estimate, o$se, mean(tapply(o$tau^2, as.character(o$relation), mean)), o$.cluster, o$relation)
+      test <- if (!is.na(ft$p))
+        sprintf("Sign-flip test of whether estimates of one %s are alike in different relations%s: p %s (%d relations with rows of several %s). It is not reliable when small studies give larger estimates.",
+                w$cluster, if (all(once)) "" else sprintf(", each %s once", observation), chk_pf6(ft$p), ft$relations,
+                w$clusters) else
+        sprintf("Whether estimates of one %s are alike could not be tested: %s.", w$cluster, switch(ft$why,
+          single = sprintf("each %s has one %s", w$cluster, observation),
+          links = sprintf("the test needs 6 or more relations that are linked by shared %s, and here %s", w$clusters,
+                          if (ft$relations < 6L) sprintf("%2$s rows of several %1$s", w$clusters, c("no relation has",
+                            "1 relation has", paste(2:5, "relations have"))[ft$relations + 1L]) else
+                            sprintf("%d relations form %d separate groups (relations minus groups must be at least 5)",
+                                    ft$relations, ft$sets)),
+          left = sprintf("%s can hardly be told apart from their SEs", w$clusters),
+          constant = "the estimates do not vary within relations",
+          few = "with these estimates and SEs no p-value below .05 is possible"))
       if (is.na(dz$icc)) {
         flag(A, "icc_z", "program", NA, "cluster_p", NA, NA, "ok",
              sprintf("No %s contributes two scored rows: there is no within-%s dependence to estimate.",
                      w$cluster, w$cluster))
-      } else if (is.na(ft[["p"]]) && dz$deff <= th$deff_note) {
+      } else if (is.na(ft$p) && dz$deff <= th$deff_note) {
         skip(A, "icc_z", test)
       } else {
         # A fifth or more below a correlation of .3, for these sources and relations
         too_low <- chk_icc_expected(s$.cluster, s$.group, .3) < .8 * .3
-        flag(A, "icc_z", "program", NA, "cluster_p", ft[["p"]],
+        flag(A, "icc_z", "program", NA, "cluster_p", ft$p,
              sprintf("p >= %s; design effect <= %s", th$icc_p, th$deff_note),
-             if (ft[["p"]] %in% NA || ft[["p"]] >= th$icc_p) { if (dz$deff > th$deff_note) "note" else "ok" } else "warning",
+             if (is.na(ft$p) || ft$p >= th$icc_p) { if (dz$deff > th$deff_note) "note" else "ok" } else "warning",
              paste0(
                test,
                sprintf(" %s-adjusted ICC of z within one %s = %.2f, design effect %.2f",
@@ -3237,6 +3345,11 @@ check_run <- function(cf, opt) {
           flag(A, "effect_type", scope, et$relation[i], "mixed", 1, "one type", "warning",
                sprintf("%s: scored rows mix %s effects.", et$relation[i], et$scored_types[i]))
       }
+      kinds <- check_partial_kinds(er, opt$effect_type, !is.null(rt))
+      if (length(kinds))
+        flag(A, "effect_type", "program", NA, "partial_kinds", length(kinds), "0", "note",
+             sprintf("Partial effects of several kinds are compared in %d %s (%s). They are different numbers for the same data: use partial correlations throughout (from a regression, t / sqrt(t^2 + df)).",
+                     length(kinds), if (length(kinds) == 1L) "relation" else "relations", chk_list(kinds)))
       raw <- er[[opt$effect_type]]
       unrec <- chk_effect_type_map(raw) %in% "unrecognized"
       if (any(unrec))
@@ -3268,7 +3381,7 @@ check_run <- function(cf, opt) {
                               if (any(no_flag) && cf$old_fit) "This fit is from a version before 0.3.0 and does not show whether the column was blank, so fit again. ",
                               if (!all(no_flag)) "The reviews sheet states only whether a published estimate is corrected, and a recomputed one needs members of one type; compare the others yourself.")))
       }
-      if ((is.null(et) || !any(cm$mismatch) && !any(et$mixed)) && !any(unrec) && !any(blank) && !length(open))
+      if ((is.null(et) || !any(cm$mismatch) && !any(et$mixed)) && !any(unrec) && !any(blank) && !length(open) && !length(kinds))
         flag(A, "effect_type", "program", NA, "relations", 0, "0", "ok",
              "Each relation uses one effect type, matching its commitment.")
     }

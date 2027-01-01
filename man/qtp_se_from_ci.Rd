@@ -54,7 +54,7 @@ are not interchangeable:\tabular{lll}{
    Source \tab What it assumes \tab What goes wrong otherwise \cr
    The SE a paper prints \tab It belongs to this estimate, on this scale. For a pooled estimate, you know whether it includes the spread between studies (random effects) or not (fixed effect) \tab A fixed-effect SE of a varied literature is too small. Some reviews print the SD of the correlations, which is not an SE \cr
    A confidence interval (this function) \tab The level, the quantile (normal, or t with \code{df}) and the scale on which the interval is symmetric are the ones you state \tab See the sizes below \cr
-   The sample size (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}) \tab One sample of \code{n} independent pairs; an observed correlation, neither corrected for unreliability nor partial \tab It holds sampling error only, so it is too small for a pooled estimate or for clustered data \cr
+   The sample size (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}) \tab One sample of \code{n} independent pairs; a correlation that is not corrected for unreliability. For a partial correlation with \code{q} covariates, enter \code{n - q} \tab It holds sampling error only, so it is too small for a pooled estimate, for clustered data and for a corrected correlation \cr
 }
 
 

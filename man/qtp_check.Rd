@@ -294,30 +294,46 @@ with \eqn{S_c = \sum_{i \in c}(x_i - \bar x)}, \eqn{p_c = m_c/n} and
 \eqn{q_c = p_c^2/(1 - p_c)} (Bell & McCaffrey 2002; Pustejovsky & Tipton
 2018).
 \itemize{
-\item \code{icc_z}: an F test of whether the estimates of sources (of papers in a
-\code{qtp_reviews()} fit) differ after differences between relations are
-taken out: past the cut-off when p < \code{icc_p}. With
-\eqn{\sigma = \sqrt{\tau^2 + s^2}}, it compares two linear models of
-\eqn{y_i/\sigma_i}. Both have a mean for each relation (the regressor
-\eqn{1/\sigma_i}) and an intercept, and one adds an effect of each
-source. Relations with fewer than five estimates are left out, unless
-you supply tau, because a tau estimated from so few fits them too
-closely for the test; so are relations with the rows of one source. No
-commitment enters, so a commitment that is off cannot look
-like dependence, and an observation that is scored for several theory
-versions or reviews counts once. The design effect of z describes how
-much the scored rows depend on each other; above \code{deff_note} it is a
-note when the F test is not past its cut-off. There, an observation
-counts each time it is scored, and commitments that are off can raise
-the design effect. Taking out differences between relations also takes
-out differences between sources, mostly when relations have few sources
-that report in few other relations. The design effect is then clearly too
-low if rows of one source are correlated, and the finding says so. When the F test cannot be computed, the finding says why, and it
-is N/A unless the design effect is above \code{deff_note}. When no source has
-two scored rows, there is nothing to test and the check passes. The check
-gives at most a note, because chance passes the test too often in
-some programs (see "The dependence and calibration rules and their
-evidence").
+\item \code{icc_z}: a sign-flip test of whether a source (a paper in a
+\code{qtp_reviews()} fit) errs in the same direction in different relations,
+for example always above the mean of the relation: past the cut-off when
+p < \code{icc_p}. Each estimate enters as its distance from
+the weighted mean of its relation, divided by
+\eqn{\sqrt{\tau^2 + s^2}}, with one \eqn{\tau^2}, the mean over the
+relations. If imprecise studies give larger estimates in all relations
+alike, this trend is taken out first, because it would look like
+dependence. The statistic is the sum over sources of the squared sum of
+these distances. To see what chance does, the signs of all distances in a
+relation are turned together: in all combinations with up to 10
+relations, otherwise in 512 that a fixed seed chooses. Then p has a
+simulation error of about .01 near .05, and a new name for a relation can
+change it by as much. No commitment enters, so a commitment that is off
+cannot look like dependence, and an observation that is scored for
+several theory versions or reviews counts once.
+
+The test needs five links: the number of relations with rows of several
+sources, minus the number of separate groups that shared sources make of
+them, must be at least five. So six relations are enough if all are
+linked. It cannot be done in a program with fewer relations, and it does
+not see dependence between rows of one source within a relation. It is
+not done either when sources can hardly be told apart from their SEs. The
+usual case is two scored sources of which each has about the same SE in
+all relations: one cannot tell then whether estimates agree because of
+the source or because of its precision. And it is not done when the
+estimates allow no p below .05, for example when one of six relations has
+equal estimates. The finding then says why, and is N/A unless the design
+effect is above \code{deff_note}.
+
+The design effect of z describes how much the scored rows depend on each
+other, also within relations; above \code{deff_note} it is a note. There, an
+observation counts each time it is scored, and commitments that are off
+can raise the design effect. Taking out differences between relations also
+takes out differences between sources, mostly when relations have few
+sources that report in few other relations. The design effect is then
+clearly too low if rows of one source are correlated, and the finding says
+so. When no source has two scored rows, there is nothing to test and the
+check passes. The check gives at most a note (see "The dependence and
+calibration rules and their evidence").
 \item \code{icc_skill}: the larger skill design effect above \code{deff_warning}; note.
 Skipped when a source has several rows with skill but each relation has
 only one.
@@ -413,7 +429,10 @@ relation (column \code{effect_type}; the commitment's type from
 \code{delta_effect_type} or, where that is blank, from the founding source's
 rows). A commitment of another type than its scored rows is serious;
 mixed types a warning; no column, a blank type, or a label that is not
-recognized, a note. A commitment whose type is not known is also a note,
+recognized, a note. Partial correlations (\code{partial}, \code{partial_r}),
+semipartial correlations (\code{semipartial}) and betas (\code{beta}) count as one
+type, but a relation that compares two of these kinds gives a note,
+because they are different numbers for the same data. A commitment whose type is not known is also a note,
 because it was not compared: an external commitment without
 \code{delta_effect_type}, or a founding source with several types. For
 \code{qtp_reviews()} fits see Study-level fits.
@@ -680,7 +699,7 @@ reliably.
    \code{se_rounded_share}, \code{se_rel_err}, \code{se_hq_share} \tab .20, .25, .25 \tab se_rounding, hq_se_rounding \cr
    \code{implied_n_min}, \code{implied_n_ratio} \tab 10, 2 \tab implied_n \cr
    \code{tau_ratio}, \code{tau_min_k_ci}, \code{min_k_loo} \tab [2/3, 3/2], 3, 5 \tab tau checks \cr
-   \code{icc_p} \tab .025 \tab icc_z (F test) \cr
+   \code{icc_p} \tab .05 \tab icc_z (sign-flip test) \cr
    \code{deff_note} \tab 1.25 \tab icc_z (note) \cr
    \code{deff_warning} \tab 2 \tab icc_skill \cr
    \code{df_note}, \code{df_warning}, \code{df_serious} \tab 30, 10, 4 \tab cluster_df \cr
@@ -716,9 +735,10 @@ a warning in at most .05 of sound programs in every design, and when it
 finds the violation it is for in at least .80 of programs with the layout
 of the bundled TPB sheet. \code{pit_commitment} and \code{icc_z} met this rule
 there. Later simulations found other designs in which chance passes their
-cut-offs too often, so \strong{all seven give at most a note}. The simulations
-estimated tau. No warning was tested for a tau that you supply, so the
-checks give at most a note there too.
+cut-offs too often, so \strong{all seven give at most a note}. For \code{icc_z} and
+\code{pit_commitment}, \code{studies/sim20-check-levels} then looked for a rule that
+may warn, also with a tau that you supply, and found none. For the other
+five no warning was tested for a supplied tau.
 
 \strong{\code{pit_commitment}}, twice the median p below .05:
 \itemize{
@@ -742,35 +762,55 @@ still .180 with 75 relations of two later estimates and a true tau of
 \item \emph{How to read it.} A finding speaks about the commitments when most
 relations have many estimates. The share grows with the number of
 relations, so no minimum number of estimates makes it safe in every
-program.
+program. A bootstrap does not repair this. With a tau that you supply the
+test is right only if that tau is: with 1.5 times the true tau up to .785
+of sound programs were past the cut-off, with two thirds of it up to
+.716.
+\item \emph{What to use instead.} Two tests need no tau. To ask \emph{which} commitments
+are off, use \code{commitment_off}. It tests each commitment alone, so it
+finds little when relations have few estimates. When all commitments were
+off by .10 in the same direction and each row had a source of its own, it
+found this in .11 of programs with 3 estimates per relation and in .27
+with 5. This check, given the true tau, found it in .90 and .96. To ask
+whether commitments are off \emph{on average}, take the mean error (estimate
+minus commitment) of each source over all its relations and give these
+means to \code{\link[=t.test]{t.test()}}: .92 and .97. This needs commitments that are stated
+as exact. This check found more than both tests only when commitments
+were off in both directions, each row had a source of its own, and
+relations had 3 or 5 estimates (.37 against .12 and .45 against .32), and
+there it had the true tau.
 }
 
-\strong{\code{icc_z}}, the F test at .025:
+\strong{\code{icc_z}}, the sign-flip test at .05:
 \itemize{
 \item \emph{What it finds.} When the errors of two rows from one source correlate
-.3, .991 of programs with the TPB layout are past the cut-off, and .516
-with 4 relations of 12 rows. Such dependence makes tests that treat all
-rows as independent reject too often. Mean coverage and mean skill
-themselves hardly move.
-\item \emph{What chance does.} With the TPB layout, .018 of programs with
-independent rows are past the cut-off. In the designs of
-\code{studies/sim11-small-relations} with at least five estimates per
-relation it was at most .041. Elsewhere it can be more. With no
-heterogeneity and one SE per source it was .05 to .06 in 32 relations of
-five estimates. When the default \code{holdout} also leaves out several rows
-of the founding source in each relation, it was up to .095 with five
-estimates per relation, .081 with six, .046 with eight and .036 with
-twelve.
-\item \emph{Relations with fewer than five estimates are left out.} With them,
-chance gave p < .025 in up to .152 of programs whose relations have two
-or three estimates, and in up to .083 with four.
+.3, .99 of programs with the TPB layout are past the cut-off. With five
+estimates per relation and one row of each source in every relation it is
+.25 to .30 with 6 relations, .57 to .68 with 12 and .80 to .90 with 32.
+When each source reports in only four relations it is .15 to .17, .47 to
+.50 and .84 to .86. When sources report two rows in every relation and
+their SEs differ between relations, it is .17, .39 and .61. With three
+estimates per relation it is .05 to .13, .18 to .34 and .37 to .57. So
+with few relations, or few estimates in each, "not past the cut-off" says
+little. Such dependence makes tests that treat all rows as independent
+reject too often. Mean coverage and mean skill themselves hardly move.
+\item \emph{What chance does.} With independent relations, symmetric errors and no
+link between estimates and their SEs the test is exact: at most .05,
+whatever the SEs, with an estimated tau and with few estimates per
+relation. In the simulation of such programs it was at most .054, also
+with skewed effects (\code{studies/sim20-check-levels}).
+\item \emph{Small studies with larger estimates are its weak point.} With each
+estimate raised by one or two of its SEs, chance passed the cut-off in
+at most .049 of programs, but the test found less: .26 and .00 instead of
+.86 in the worst layout with 32 relations. If one relation also had far
+more rows than the others, chance passed it in up to .27. This is why the
+check gives at most a note.
 \item \emph{It takes the estimates, not z.} When commitments are off and SEs differ
 between sources, z is alike within a source although the rows are
-independent: an F test of z gave p < .025 in up to .874 of such
-programs, that of the estimates in at most .036
-(\code{studies/sim10-dependence-test}). When imprecise studies give larger
-estimates (each estimate raised by its SE), the test of the estimates
-gave p < .025 in up to .051 of programs with independent rows.
+independent (\code{studies/sim10-dependence-test}).
+\item \emph{Before.} Until 1.0.0 the check used an F test at .025. It could also see
+dependence within a relation, but chance passed it in up to .158 of
+programs with independent rows.
 }
 
 \strong{The other five.} \code{tails}, \code{tau_dl_outside_ci}, \code{tau_estimator_ratio}

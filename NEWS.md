@@ -1,12 +1,17 @@
 # qtpR (development version)
 
-`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Its check for drift over time has a new test that holds with sources of any precision, and `coverage_wide` gives a note where it gave a warning. The texts say more exactly what the scores show and what they do not. No score changed.
+`qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Its checks for drift over time (`trend`) and for dependence between estimates (`icc_z`) have new tests, and `coverage_wide` gives a note where it gave a warning. The texts say more exactly what the scores show and what they do not. No score or interval of earlier versions changed. The p-values of `trend` and `icc_z` did.
 
 ## Two new tests in `qtp_check()`
 
 * **Is a commitment off?** The new check `commitment_off` tests each commitment against the mean of its later estimates: a t test with one mean per source, from 3 sources on, corrected for the number of commitments. It gives at most a note, because a commitment that is off is a result. The table `founder` has the new columns `sources`, `source_mean`, `source_lo`, `source_hi`, `commitment_sd`, `p_off` and `p_holm`. This test was chosen by rules fixed before the run (`studies/sim18-direct-test`). With independent sources and normal effects it keeps its level for any SEs and any number of estimates per source. The Knapp-Hartung test of a random-effects meta-analysis rejected right commitments in up to .24 of programs (3 sources, one of them much more precise). With strongly skewed effects the new test rejects too often as well (up to .11). For reviews it uses the SD that `qtp_reviews()` scores with, because the stated SE of a fixed-effect review is too small for this question (`studies/direct-test-reviews`). In the intention-behavior example it rejects one of eight reviews, Van den Putte (1993).
 * **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
 * `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
+
+## Unique (partial) effects
+
+* The new guide `vignette("unique-effects")` shows how to score what one variable adds beyond another: as a partial correlation, with the sample size minus the number of covariates, with the functions that exist. It also shows why a unique effect of 0 should be stated for measured scores. If the covariate is measured with error, a part of its effect is left over, and a commitment of 0 is then wrong although the theory is right. The texts no longer say that such effects cannot be scored.
+* `qtp_check()`, check `effect_type`: a note when a relation compares partial correlations, semipartial correlations and betas with each other. Before, this passed.
 
 ## New pictures
 
@@ -23,18 +28,26 @@ Two checks of `qtp_check()` gave findings too often although nothing was wrong.
 
 In the bundled planned-behavior data one warning of `coverage_wide` (`PBC_to_Int`) is now a note. `trend` gives notes for three relations of subjective norms (`SN_to_PBC`, as before, `SN_to_Beh` and `SN_to_Int`). In the intention-behavior example `trend` still gives a warning (p = .002).
 
+## A better test of dependence
+
+* **`icc_z` has a new test** of whether a source errs in the same direction in different relations. It looks at how far each estimate lies above or below the mean of its relation, swaps above and below for whole relations at random, and counts how often chance gives as much agreement within sources. The old F test passed its cut-off of .025 in up to .158 of programs with independent rows. The new one keeps its level of .05, also with an estimated tau and with few estimates per relation, as long as small studies do not give larger estimates: by proof, and in a simulation with rules fixed before the run (`studies/sim20-check-levels`). `icc_p` is now .05. The check still gives at most a note, because the test is not reliable when small studies give larger estimates.
+* **The new test needs at least six relations that are linked by shared sources.** Six are enough to compute it but not to find much: a correlation of .3 was found in .15 to .30 of programs with six relations of five estimates, and in .61 to .90 with 32. With fewer, `icc_z` says that it could not be tested and gives the design effect, as a note if it is high. So it no longer tests the dependence of rows within one relation. In the intergroup-threat example the old test was past its cut-off (p < 1e-6), and in the intention-behavior example it was not (p = .08). Both now give only the design effect (3.4 and 8.1), because they have two relations and one. The bundled planned-behavior data stay past the cut-off (p = .004).
+* `pit_commitment` stays at most a note, also with a supplied tau. The same study showed that the test blames right commitments in up to .79 of programs when the supplied tau is 1.5 times the true one. To ask which commitments are off, use `commitment_off`. With few estimates per relation it finds little. If all commitments may be off in the same direction, a t test of the mean error of each source finds more (see `?qtp_check`).
+* The random numbers of `qtp_check()` no longer depend on the generator that you have chosen with `RNGkind()`.
+
 ## What the texts now say
 
 * **Progress in forecasting.** The README and the guides call what qtpR measures one mark of scientific progress and not a definition of it.
 * **HQ and TQ measure the gain over a prediction of zero,** which mixes accuracy with the size of the effect. "Not a measure of accuracy" was too strong: among simulated programs with equal effects, HQ per test ranked the more accurate program higher in .81 of pairs (CRPS .90). When the more accurate one had the smaller effects, it did so in .10 of pairs (CRPS .91). See `studies/hq-comparison`.
 * **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a t test of the mean error (the check `commitment_off`). The scores say how well a commitment forecasts.
 * **How many studies one needs** is in `vignette("when-to-use")`, with tables in `studies/planning`.
+* **A rival of your own.** `?qtp_compare` shows how to compare a commitment with another forecast than the running meta-analysis, for example a meta-regression. `vignette("when-to-use")` says when to split a relation by a feature of the studies. It also says why the package has no reference that corrects for selective publication: if the later studies are selected as strongly as the earlier ones, a correction usually forecasts them worse. If selection became weaker or ended, a correction can help, and you can enter it as a rival (`studies/rivals`).
 * **Dates and stated uncertainties.** The procedure guide says how to date a theory value and why its stated uncertainty has to be reported. A stated SD twice as wide as it should be can cost little skill. See `studies/stated-uncertainty`.
 
 ## Limits that the help pages now state
 
 * `coverage_wide` can hardly show that a commitment states too much uncertainty.
-* `qtp_versions()`: when the paired tests reject too often, with an estimated tau or with versions that state different uncertainties.
+* `qtp_versions()`: when the paired tests reject too often, with an estimated tau or with versions that state different uncertainties. Clustered by relation they can also do so when the same sources report several relations.
 * `qtp_progress()`: `excess_*` and `p_stable_*` look better for a checkpoint that states too much uncertainty.
 * `qtp_trajectory()`: a trend in the skill alone does not show that commitments got better or worse, because the running meta-analysis changes too.
 * `qtp_hq()`: the Bayes factor does not include tau, so a commitment can raise it by stating too much uncertainty.

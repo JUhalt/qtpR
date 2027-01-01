@@ -152,13 +152,14 @@
                test.
       
       3. Independence and dependence: NOTE
-        [NOTE] F test of sources after relations, in the 10 of 35 relations with 5 or
-               more estimates and rows of several sources: F(50, 243) = 3.88, p <
-               1e-6. Relation-adjusted ICC of z within one source = 0.33, design
-               effect 5.54: the 341 scored rows carry the information of about 62
+        [NOTE] Sign-flip test of whether estimates of one source are alike in
+               different relations: p 0.002 (16 relations with rows of several
+               sources). It is not reliable when small studies give larger estimates.
+               Relation-adjusted ICC of z within one source = 0.33, design effect
+               5.54: the 341 scored rows carry the information of about 62
                independent rows. Mean z, coverage and the PIT tests on all rows treat
                the rows as independent; see the one-row-per-source results below.
-               [cluster_p = 8.19e-13; untested cut-off: p >= 0.025; design effect <=
+               [cluster_p = 0.00195; untested cut-off: p >= 0.05; design effect <=
                1.25]
                Try: Rows from the same source look correlated: read mean z, coverage
                     and the PIT tests on all rows as optimistic. Use the
