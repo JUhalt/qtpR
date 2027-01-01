@@ -45,7 +45,7 @@ for (kind in c("fixed", "random", "recomputed")) for (k in c(1L, 3L, 10L)) {
                    model = if (kind == "fixed") "fixed" else "random",
                    tau = if (kind == "random") dl(y[, i, drop = FALSE], s[, i, drop = FALSE]^2) else NA)
   fit <- suppressWarnings(qtp_reviews(d, rv, commitment = if (kind == "recomputed") "recomputed" else "published"))
-  stopifnot(all.equal(unique(fit$scored$commitment_sd), r$u), all.equal(unique(fit$scored$tau), t))
+  stopifnot(all.equal(unique(fit$rows$commitment_sd[fit$rows$included]), r$u), all.equal(unique(fit$rows$tau), t))
 }
 N <- N0
 
