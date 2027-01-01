@@ -25,7 +25,7 @@ The test keeps its level because the estimates play no part in the pairing. That
 
 ## The price: none
 
-In the 128 designs with drift of sim19, arm D, the mean power is .202 sorted by SE and .201 sorted by name (exact calculation, mean of 40 random orders; `power.csv`). Without drift the exact rate was at most .050 in each of these orders.
+In the 128 designs with drift of sim19, arm D, the mean power is .202 sorted by SE and .201 sorted by name (exact calculation, mean of 40 random orders; `power.csv`). Single designs differ in both directions, because another order makes other pairs: the largest gaps are .393 by SE against .317 by name (15 sources in shared years, unequal SEs, tau .05) and .188 against .199 (10 sources). Without drift the exact rate was at most .050 in each of these orders.
 
 ## p depends on the names
 
