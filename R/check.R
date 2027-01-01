@@ -37,7 +37,7 @@
 #' | `overlap` | warning | Simulation: shared primary studies make the standard errors too small (`studies/sim2-validation`) |
 #' | `ref_coverage_wide` | warning | Simulation: false warnings stay below .025 per direction with a known tau (`studies/sim3-defaults`), and at most .02 of sound programs had one with an estimated tau (`studies/sim8-check-severity`). Both hold for normal effects and right SEs only. A warning means that the model that both forecasters share does not fit. The cause can be tau, the shape of the effects or the SEs. With tau .25 it came in .17 to .52 of programs with heavy tails, strong skew or a second population when each relation had 40 studies, and in .03 to .15 with 20 studies (100 programs each; `studies/sim17-distributions`) |
 #' | `coverage_narrow`, `ref_coverage_narrow` | warning, with a supplied tau only | The same with a known tau. With an estimated tau, chance gives such a finding too often (limits below), so it is at most a note |
-#' | `trend` | warning | The test keeps its level for any SEs and any number of estimates per source when effects are normal (a theorem of Bakirov & Szekely 2005), and it did so with other effects in simulation (`studies/sim19-trend-sources`); .05 is divided by the number of relations tested |
+#' | `trend` | warning | For independent sources and normal effects the test keeps its level with any SEs and any number of estimates per source (a theorem of Bakirov & Szekely 2005). In simulations it did so with effects that are not normal too (`studies/sim19-trend-sources`). .05 is divided by the number of relations tested |
 #'
 #' An estimated tau is any tau but a number that you supply. A number that you
 #' estimated from the same data, for example with [qtp_tau()], counts as
@@ -326,34 +326,50 @@
 #'   lie outside it and still not be rejected. See "Is a commitment off?"
 #'   below.
 #' * `trend`: do the estimates drift over time? One mean per source (for
-#'   reviews, per paper). The sources are sorted by year (ties: by SE) and cut
+#'   reviews, per paper). The sources are sorted by year (ties: by name) and cut
 #'   in the middle, and each early source is paired with a late one: the first
 #'   with the first of the late half, and so on. A t test of the differences
-#'   late minus early gives p. Pairs from one year are left out. Relations
-#'   with at least `min_k_trend_flag` sources in such pairs (10, that is 5
-#'   pairs) from 3 or more years are tested: warning when p < `trend_p` / R
-#'   for these R relations, note when p < `trend_p`. In `qtp_reviews()` a
-#'   sample without a `paper_id` counts as a paper of its own, so fill in
-#'   `paper_id`: without it the check takes the samples of one paper as
-#'   independent.
+#'   late minus early gives p. Two sources from the same year are no pair. A
+#'   relation is tested if 5 pairs or more remain (that is 10 sources,
+#'   `min_k_trend_flag`) and its estimates come from 3 or more years. With R
+#'   such relations the check gives a warning when p is below .05 / R and a
+#'   note when it is below .05 (the threshold `trend_p`).
 #'
-#'   The table `trend` has the number of estimates (`k`), of `sources` and of
-#'   `pairs`, the mean difference per decade (`pair_trend_per_decade`) and its
-#'   p-value (`pair_trend_p`). `trend_per_decade`, `trend_se` and `trend_p`
-#'   are a random-effects regression of all estimates on the year (Knapp &
-#'   Hartung 2003), which was the test until version 1.0.0. Read them as a
-#'   description: that test found drift that was not there in up to .19 of
+#'   *What to report:* the columns `pairs`, `pair_trend_per_decade` (the mean
+#'   difference per decade) and `pair_trend_p` of the table `trend`. The
+#'   finding rests on them. The columns `trend_per_decade`, `trend_se` and
+#'   `trend_p` are a random-effects regression of all estimates on the year
+#'   (Knapp & Hartung 2003), the test of version 1.0.0 and earlier. They only
+#'   describe. That test found drift that was not there in up to .19 of
 #'   simulated programs when a few sources were much more precise than the
-#'   others, and more often with several correlated estimates per source. The
-#'   two slopes can differ, because the regression gives precise sources more
-#'   weight.
+#'   others, and in up to .34 with several correlated estimates per source.
+#'   The two slopes can differ, because the regression gives precise sources
+#'   more weight.
 #'
-#'   **No finding is weak evidence.** The test finds less than the old one, as
-#'   the price for a correct p-value. In simulations with a drift of .10 per
-#'   decade over two decades it found the drift in .11 of programs with 10
-#'   sources and in .33 with 40 (the old one in .24 and .50). If one source is
-#'   early and all others much later it finds almost nothing (.08). See
-#'   `studies/sim19-trend-sources`.
+#'   *When the check finds nothing, drift is still possible.* The test finds
+#'   less than the old one. That is the price for a correct p-value. In
+#'   simulations with a drift of .10 per decade over two decades it gave a
+#'   finding in .20 of programs on average (the old test in .35): .11 with 10
+#'   sources and .33 with 40. If one source is early and all others are much
+#'   later it finds almost nothing (.08). A warning is rarer than a note. For a
+#'   strong drift (3 SDs from the first to the last source) and 10 sources it
+#'   came in .52 of programs with one relation, .27 with 3, .16 with 6 and .09
+#'   with 12. With 20 sources it was .88, .71, .58 and .45
+#'   (`studies/sim19-trend-sources`).
+#'
+#'   *Sources from the same year* have no order in time, so their names decide
+#'   which pairs they form. Other names can give another p. In the
+#'   intention-behavior example p is .002, and with random names it was .0004 to
+#'   .006 in 90% of cases. So a p close to .05 is weak evidence. The names must
+#'   not follow the size of the estimates, as numbers do that were given after
+#'   sorting a sheet by effect (`studies/trend-ties`).
+#'
+#'   *When a finding can be wrong.* The sources must be independent.
+#'   Meta-analyses that share primary studies are not, and then p can be much
+#'   too small. In `qtp_reviews()` fill in `paper_id`: a sample without one
+#'   counts as a paper of its own. And drift is a change over time, not its
+#'   cause: methods, samples or the selection of what is published may have
+#'   changed.
 #' * `pet`: a random-effects weighted regression of the estimates on their SE
 #'   (descriptive), for relations with
 #'   at least `min_k_pet` rows from 3 or more years and 3 or more different
@@ -1036,7 +1052,7 @@ check_warrants <- c(
   ref_coverage_narrow = "simulation",  # with a supplied tau only
   ref_coverage_wide = "simulation",    # but not coverage_wide: studies/sim17-distributions
   effect_type = "literature",          # CHB-030
-  trend = "simulation")                # CHB-033, CHA-082: a proof and studies/sim19-trend-sources
+  trend = "simulation")                # CHB-033, CHB-034: a proof and studies/sim19-trend-sources
 
 chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x == trunc(x)
 
@@ -2355,21 +2371,20 @@ check_founder_table <- function(keys, aux, level) {
 }
 
 # Drift of the estimates over time (studies/sim19-trend-sources). One mean per
-# source. The sources are sorted by year (ties: by SE, then by name) and cut in
-# the middle, and source i of the early half is paired with source i of the
-# late half. A t test of the differences late minus early keeps its level for
-# any SEs, because the pairs share no source and the estimates play no part in
-# the pairing.
-check_trend_pairs <- function(y, v, year, source) {
+# source. The sources are sorted by year (ties: by name) and cut in the middle,
+# and source i of the early half is paired with source i of the late half. A t
+# test of the differences late minus early keeps its level for any SEs, because
+# the pairs share no source and the estimates play no part in the pairing. So
+# ties must not be sorted by SE: the SE of r or d depends on its estimate
+# (studies/trend-ties).
+check_trend_pairs <- function(y, year, source) {
   s <- as.character(source)
-  n_s <- as.vector(tapply(y, s, length))
   m <- tapply(y, s, mean)
   id <- names(m)
   m <- as.vector(m)
   x <- as.vector(tapply(year, s, mean))
-  se <- signif(sqrt(as.vector(tapply(v, s, sum))) / n_s, 10)
   half <- length(m) %/% 2L
-  o <- order(x, se, id, method = "radix")
+  o <- order(x, id, method = "radix")
   early <- o[seq_len(half)]
   late <- o[length(m) - half + seq_len(half)]
   apart <- x[late] - x[early]
@@ -2397,7 +2412,7 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
     # SEs computed from intervals of one width differ by rounding error only
     pet <- if (k >= min_k_pet && length(unique(signif(x$se, 10))) > 2L) chk_wls(x$estimate, x$se, w) else
       rep(NA_real_, 6L)
-    drift <- check_trend_pairs(x$estimate, x$se^2, x$year, x$source_id)
+    drift <- check_trend_pairs(x$estimate, x$year, x$source_id)
     data.frame(relation = x$relation[1L], k = k, sources = length(unique(x$source_id)),
                years = paste(range(x$year), collapse = "-"), pairs = as.integer(drift[["pairs"]]),
                pair_trend_per_decade = drift[["trend"]], pair_trend_p = drift[["p"]], tau_aux = t, trend_per_decade = tr[["slope"]], trend_se = tr[["se_slope"]],

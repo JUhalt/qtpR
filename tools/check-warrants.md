@@ -63,11 +63,13 @@ The maintainer accepted these changes on 2026-12-25. The reasons differ. `trend`
 
 ## A new test for `trend` (proposed 2027-01-01)
 
-`studies/sim19-trend-sources` (rules fixed before the run) tested the check also with sources of very different precision. Its test, the meta-regression of Knapp and Hartung (2003), passed p < .05 without drift in up to .188 of programs for one relation, and the cut-off of the warning in up to .529 with 12 relations, although each source gave one estimate. So by the rule of issue 45 it has no warrant as a warning at all. The earlier simulation had SEs that differ by a factor of 4 or less.
+`studies/sim19-trend-sources` (rules fixed before the run) tested the check also with sources of very different precision. Its test, the meta-regression of Knapp and Hartung (2003), passed p < .05 without drift in up to .188 of programs for one relation, and the cut-off of the warning in up to .529 with 12 relations, although each source gave one estimate. So by the rule of issue 45 it has no warrant as a warning at all. The earlier simulation had SEs that differ by a factor of 5 or less.
 
-The new test pairs early with late sources, one mean per source, and applies a *t* test to the differences. By a theorem it keeps its level for normal effects with any SEs. It did so in all 1,152 cells, 72 of them with effects that are not normal, for one and for 12 relations. So it may warn below .05 divided by the number of relations, also where a source gives several estimates. It finds less: mean power .20 against .35.
+The new test pairs early with late sources, one mean per source, and applies a *t* test to the differences. By a theorem it keeps its level for independent sources and normal effects with any SEs. It did so in all 1,152 cells, 72 of them with effects that are not normal, for one and for 12 relations. So it may warn below .05 divided by the number of relations, also where a source gives several estimates. It finds less: mean power .20 against .35.
 
-In the bundled data: the intention-behavior example gets a warning (59 pairs, p = .006) instead of a note. In the planned-behavior sheet (`tpb_data()`) the new test gives notes for `SN_to_PBC` (p = .018) and `SN_to_Beh` (p = .041). The former test gave a note for the first only (p = .044).
+Sources from the same year are ordered by name. The first version ordered them by SE, as the frozen protocol says. A reader found that this breaks the level for raw correlations and *d* values, because their SE depends on the estimate: with equal sample sizes and many sources in one year it passed p < .05 without drift in up to .79 of programs. Ordered by name the largest rate in the same 54 cells is .056 (10,000 programs each), and the power is the same (`studies/trend-ties`).
+
+In the bundled data: the intention-behavior example gets a warning (59 pairs, p = .002) instead of a note. In the bundled planned-behavior sheet (`inst/extdata/tpb.csv`) the new test gives notes for `SN_to_PBC` (p = .028), `SN_to_Beh` (p = .031) and `SN_to_Int` (p = .043). The last two depend on the order of sources from the same year: with random orders p is below .05 in .57 and .22 of cases. The former test gave a note for the first only (p = .044).
 
 ## Checks that change to a note
 

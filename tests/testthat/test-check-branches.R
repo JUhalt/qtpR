@@ -1020,9 +1020,8 @@ test_that("trend compares early with late sources in pairs", {
   more$estimate <- c(.35, .44, .50)
   d <- rbind(d, more)[c(7, 15, 2, 9, 4, 13, 1, 12, 6, 3, 14, 5, 8, 10, 11), ]
   mean_of <- replace(m, c(3, 10), c((.25 + .35) / 2, (.40 + .44 + .50) / 3))
-  # 1991: S03 has the smaller SE (.04 * sqrt(2) / 2) and comes first; 2002: S11
-  o <- c(1, 3, 2, 4:9, 11, 10, 12)
-  late_minus_early <- mean_of[o][7:12] - mean_of[o][1:6]
+  # Sources of one year stand in the order of their names, whatever their SEs
+  late_minus_early <- mean_of[7:12] - mean_of[1:6]
   chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
   tr <- chk$trend
   expect_identical(c(tr$k, tr$sources, tr$pairs), c(15L, 12L, 6L))
@@ -1034,7 +1033,7 @@ test_that("trend compares early with late sources in pairs", {
   expect_equal(f$value, tr$pair_trend_per_decade)
   expect_identical(f$threshold, "p >= 0.05 (warning below 0.05/1)")
   expect_match(f$message, "x: estimates drift +0.1", fixed = TRUE)
-  expect_match(f$message, "per decade (6 pairs of an early and a late source, p = 0.022)", fixed = TRUE)
+  expect_match(f$message, "per decade (6 pairs of an early and a late source, p = 5.6e-04)", fixed = TRUE)
   expect_match(f$message, "; both forecasters assume a stable target.", fixed = TRUE)
   # A second relation without drift: the cut-off of the warning is .05 / 2
   flat <- transform(branch_data(.3 + rep(c(.01, -.01), 6)), relation = "y")
@@ -1043,8 +1042,7 @@ test_that("trend compares early with late sources in pairs", {
 })
 
 test_that("trend leaves out the middle source and pairs from one year", {
-  p <- function(y, year, source = sprintf("S%02d", seq_along(y)), se = rep(.05, length(y)))
-    check_trend_pairs(y, se^2, year, source)
+  p <- function(y, year, source = sprintf("S%02d", seq_along(y))) check_trend_pairs(y, year, source)
   # Five sources: the third is in no pair
   y <- c(.1, .3, 9, .2, .6)
   expect_equal(p(y, 2001:2005), c(pairs = 2, trend = 10 * .2 / 3, p = stats::t.test(c(.1, .3))$p.value))
@@ -1056,12 +1054,42 @@ test_that("trend leaves out the middle source and pairs from one year", {
   expect_identical(p(c(.1, .2), c(2001, 2002)), c(pairs = 1, trend = NA, p = NA))
   expect_identical(p(c(.1, .2), c(2001, 2002), c("a", "a")), c(pairs = 0, trend = NA, p = NA))
   expect_identical(p(y, rep(2001, 6)), c(pairs = 0, trend = NA, p = NA))
-  # The order of the rows does not matter, also with equal years and SEs
+  # A source with estimates from several years stands at its mean year: here
+  # a (2003), b (2002), c (2004), d (2005)
+  expect_equal(p(c(.1, .3, .5, .6, .9), c(2001, 2005, 2002, 2004, 2005), c("a", "a", "b", "c", "d")),
+               c(pairs = 2, trend = 10 * .4 / 2, p = stats::t.test(c(.6 - .5, .9 - .2))$p.value))
+  # Equal differences up to rounding error are no drift
+  expect_identical(p(c(.3, .1 + .2, .3, .3 + 1e-16, .3, .1 + .2), 2001:2006), c(pairs = 3, trend = 0, p = 1))
+  # Ties are sorted by name in the same way in every language: "C" before "a".
+  # testthat runs in the C locale, which would hide a difference
+  collate <- Sys.getlocale("LC_COLLATE")
+  on.exit(Sys.setlocale("LC_COLLATE", collate), add = TRUE)
+  suppressWarnings(Sys.setlocale("LC_COLLATE", "en_US.UTF-8"))  # no change where it does not exist
+  expect_equal(p(c(.1, .2, .7, .3, .5, .6), c(2001, 2001, 2001, 2004, 2004, 2004), c("b", "a", "C", "f", "e", "d")),
+               c(pairs = 3, trend = 10 * mean(c(.6 - .7, .5 - .2, .3 - .1)) / 3, p = stats::t.test(c(-.1, .3, .2))$p.value))
+  # The order of the rows does not matter, also with equal years
   y <- c(.1, .3, .2, .5, .4, .6, .35)
   year <- c(2001, 2001, 2001, 2004, 2004, 2004, 2004)
   s <- c("b", "a", "C", "d", "f", "e", "g")
   i <- c(5, 2, 7, 1, 4, 6, 3)
   expect_identical(p(y[i], year[i], s[i]), p(y, year, s))
+})
+
+test_that("trend does not sort sources of one year by an SE that depends on the estimate", {
+  # Raw correlations of 40 equal samples without drift, 24 from one year. In
+  # the order of their SEs the largest come first, and p was below .05 in .80
+  # of such programs (studies/trend-ties)
+  set.seed(2)
+  r <- tanh(atanh(stats::rnorm(40, .5, .15)) + stats::rnorm(40) / sqrt(147))
+  d <- branch_data(r, source_id = sprintf("S%02d", sample(40)), year = 2000 + c(1:8, rep(9, 24), 10:17), se = (1 - r^2) / sqrt(149))
+  chk <- qtp_check(branch_fit(d), checks = "comparability", B = 0)
+  by_name <- d[order(d$year, d$source_id), "estimate"]
+  by_se <- d[order(d$year, d$se), "estimate"]
+  year <- sort(d$year)
+  apart <- year[21:40] > year[1:20]
+  expect_equal(chk$trend$pair_trend_p, stats::t.test((by_name[21:40] - by_name[1:20])[apart])$p.value)
+  expect_lt(stats::t.test((by_se[21:40] - by_se[1:20])[apart])$p.value, .01)
+  expect_identical(branch_flags(chk, "trend")$word, "ok")
 })
 
 test_that("trend needs enough pairs, not enough estimates", {
@@ -1076,6 +1104,11 @@ test_that("trend needs enough pairs, not enough estimates", {
   expect_identical(c(x$table$k, x$table$sources, x$table$pairs), c(20L, 10L, 3L))
   expect_identical(x$flag$word, "skipped")
   expect_identical(x$flag$message, "No relation has 5 or more pairs of an early and a late source and estimates from 3 or more years.")
+  # A relation with too few pairs is not tested, so it does not count in the
+  # cut-off of the warning
+  both <- trend(rbind(late, transform(branch_data(c(est, .37, .41)), relation = "y")))
+  expect_identical(both$table$pairs, c(3L, 6L))
+  expect_identical(c(both$flag$id, both$flag$threshold), c("y", "p >= 0.05 (warning below 0.05/1)"))
   expect_match(trend(late, thresholds = list(min_k_trend_flag = 6))$flag$message, "3 pairs of an early and a late source", fixed = TRUE)
   # An uneven number is rounded up to whole pairs
   expect_identical(trend(late, thresholds = list(min_k_trend_flag = 7))$flag$word, "skipped")

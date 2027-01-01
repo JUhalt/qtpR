@@ -1,0 +1,55 @@
+"kind","n","years","size","by_se","by_name"
+"z",12,"four years","same",0.0515,0.0515
+"z",12,"four years","varied",0.0474,0.047
+"z",12,"busy year","same",0.0503,0.0503
+"z",12,"busy year","varied",0.0472,0.0488
+"z",12,"one source per year","same",0.0493,0.0493
+"z",12,"one source per year","varied",0.0476,0.0476
+"z",20,"four years","same",0.0532,0.0532
+"z",20,"four years","varied",0.0505,0.0525
+"z",20,"busy year","same",0.0489,0.0489
+"z",20,"busy year","varied",0.0465,0.0459
+"z",20,"one source per year","same",0.0496,0.0496
+"z",20,"one source per year","varied",0.0475,0.0475
+"z",40,"four years","same",0.0514,0.0514
+"z",40,"four years","varied",0.0539,0.0534
+"z",40,"busy year","same",0.0478,0.0478
+"z",40,"busy year","varied",0.0505,0.0467
+"z",40,"one source per year","same",0.0559,0.0559
+"z",40,"one source per year","varied",0.0498,0.0498
+"r",12,"four years","same",0.176,0.0484
+"r",12,"four years","varied",0.0447,0.0518
+"r",12,"busy year","same",0.19,0.0513
+"r",12,"busy year","varied",0.0635,0.0495
+"r",12,"one source per year","same",0.0502,0.0502
+"r",12,"one source per year","varied",0.0508,0.0508
+"r",20,"four years","same",0.2791,0.0534
+"r",20,"four years","varied",0.06,0.0471
+"r",20,"busy year","same",0.393,0.0514
+"r",20,"busy year","varied",0.0643,0.0508
+"r",20,"one source per year","same",0.0472,0.0472
+"r",20,"one source per year","varied",0.0484,0.0484
+"r",40,"four years","same",0.4306,0.0533
+"r",40,"four years","varied",0.0621,0.0488
+"r",40,"busy year","same",0.7932,0.0535
+"r",40,"busy year","varied",0.0985,0.0478
+"r",40,"one source per year","same",0.0504,0.0504
+"r",40,"one source per year","varied",0.0532,0.0532
+"d",12,"four years","same",0.1363,0.0479
+"d",12,"four years","varied",0.0445,0.049
+"d",12,"busy year","same",0.1731,0.0457
+"d",12,"busy year","varied",0.0604,0.0462
+"d",12,"one source per year","same",0.0495,0.0495
+"d",12,"one source per year","varied",0.0472,0.0472
+"d",20,"four years","same",0.1939,0.0493
+"d",20,"four years","varied",0.0557,0.0431
+"d",20,"busy year","same",0.3331,0.0469
+"d",20,"busy year","varied",0.0661,0.051
+"d",20,"one source per year","same",0.0511,0.0511
+"d",20,"one source per year","varied",0.0475,0.0475
+"d",40,"four years","same",0.2729,0.0495
+"d",40,"four years","varied",0.0431,0.0538
+"d",40,"busy year","same",0.6855,0.0474
+"d",40,"busy year","varied",0.0521,0.0489
+"d",40,"one source per year","same",0.0495,0.0495
+"d",40,"one source per year","varied",0.0497,0.0497
