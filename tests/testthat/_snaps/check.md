@@ -6,12 +6,12 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
                 se_rounding, implied_n; note: outliers
-        NOTE  2. Heterogeneity (tau) (7 checks)
+        NOTE  2. Heterogeneity (tau) (8 checks)
               note past an untested cut-off: tau_dl_outside_ci, tau_influential_row;
                 note: tau_k_small, tau_sensitivity, tau_hindsight
         NOTE  3. Independence and dependence (5 checks)
@@ -21,7 +21,7 @@
               warn: ref_coverage_wide; note past an untested cut-off: tails,
                 coverage_wide, scale_bounds; note: pit_commitment, pit_reference,
                 pit_interpretation, coverage_narrow, ref_coverage_narrow
-        WARN  5. Exchangeability and comparability (8 checks)
+        WARN  5. Exchangeability and comparability (9 checks)
               warn: trend; note past an untested cut-off: founder_deviation,
                 labels_case, labels_variants; note: effect_type, labels_single,
                 converted_rows
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      45 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 1 N/A (73 findings in x$flags)
+      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (75 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -148,6 +148,8 @@
                     later row, but its intervals were often too narrow in simulations
                     (see "Relations with few rows" in ?qtp).
         [PASS] tau_estimator_ratio, tau_fallback
+        [N/A]  The fit estimated tau from the data, so there is no supplied tau to
+               test.
       
       3. Independence and dependence: NOTE
         [NOTE] F test of sources after relations, in the 10 of 35 relations with 5 or
@@ -386,6 +388,9 @@
                Try: Rows converted from d or odds ratios carry conversion
                     assumptions: check them, or score them separately.
         [PASS] pet
+        [N/A]  No commitment could be tested against the mean of its later estimates.
+               The test needs later estimates from 3 or more sources, and a
+               commitment that is not itself an estimate from the data.
       
       6. Influence: NOTE
         [NOTE] skill_log: dropping one row moves the mean (-0.4229, SE 0.0468) by at
