@@ -435,10 +435,14 @@ reviews, each paper), and the \eqn{k} source means, each counted once, get a
 one-sample t test: \eqn{t = (\bar y - \delta)/\sqrt{s^2/k + u^2}} with
 \eqn{k - 1} df and \eqn{u} = \code{commitment_sd}. In a \code{\link[=qtp]{qtp()}} fit this is
 the stated \code{delta_se}. A blank one of a theory-derived commitment counts
-as 0, so the value is tested as exact. For a review it is the SD that
-\code{\link[=qtp_reviews]{qtp_reviews()}} scores with. Only samples published after the review's
-cutoff year enter, whatever \code{holdout} is. The test needs 3 or more
-sources whose means are not all equal. The table \code{founder} has the number
+as 0, so the value is tested as exact. (For a commitment copied from an
+estimate of the data, which gets no p-value, it also includes tau.) For a
+review it is the SD that \code{\link[=qtp_reviews]{qtp_reviews()}} scores with; with
+\code{tau = "prequential"} it is the largest among the later samples. Only
+scored samples published after the review's cutoff year enter. So
+\code{holdout = "outside"} and \code{"none"} give the same test as the default, and
+\code{"after_review"} tests with the samples after the review's own year. The
+test needs 3 or more sources whose means are not all equal. The table \code{founder} has the number
 of \code{sources}, their mean (\code{source_mean}) with its interval (\code{source_lo}
 and \code{source_hi}, at \code{level}), \code{commitment_sd}, the p-value (\code{p_off}) and
 the p-value after Holm's correction for the number of commitments

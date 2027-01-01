@@ -1691,6 +1691,15 @@ test_that("commitment_off tests a review with later samples only, whatever the h
   expect_identical(all$founder$k_later, 8L)
   expect_equal(all$founder[new], later$founder[new], tolerance = 1e-12)
   expect_equal(tested("outside")$founder[new], later$founder[new], tolerance = 1e-12)
+  # With a prequential tau the SD differs between samples: that of the later ones counts
+  spread <- branch_samples(c(.05, .60, .28, .30, .31, .22, .25, .27), year = c(1998, 1999, 2000, 2005, 2006, 2007, 2008, 2009))
+  running <- lapply(c("after_cutoff", "outside", "none"), function(holdout) {
+    fit <- branch_review_fit(spread, branch_reviews("R1"), membership = FALSE, holdout = holdout, tau = "prequential")
+    list(fit = fit, founder = qtp_check(fit, checks = "comparability", B = 0)$founder)
+  })
+  sds <- running[[3]]$fit$rows$commitment_sd
+  expect_gt(max(sds), max(sds[running[[3]]$fit$rows$status %in% c("after_cutoff", "after_review")]))
+  for (i in 2:3) expect_equal(running[[i]]$founder[c(new, "commitment_sd")], running[[1]]$founder[c(new, "commitment_sd")], tolerance = 1e-12)
   # No sample is later than this review
   old <- tested("none", transform(branch_reviews("R1"), year = 2009, cutoff_year = 2009))
   expect_identical(old$founder$sources, 0L)
@@ -1709,6 +1718,16 @@ test_that("commitment_off counts one value tested against the same estimates onc
   f <- branch_flags(many, "commitment_off")
   expect_equal(f$value, one$founder$p_off, tolerance = 1e-12)
   expect_match(f$message, "of 1 commitment(s) (t test of one mean per source)", fixed = TRUE)
+  # Two reviews with one value and the same later samples are one test, also
+  # when holdout = "outside" scores other earlier samples for each
+  s <- branch_samples(c(.30, .32, .28, .10, .14, .22, .18, .05))
+  rv <- rbind(branch_reviews("R1"), branch_reviews("R2"))
+  members <- data.frame(review_id = c("R1", "R1", "R1", "R2"), relation = "x", sample_id = c("s01", "s02", "s03", "s03"))
+  for (holdout in c("after_cutoff", "outside", "none")) {
+    both <- qtp_check(branch_review_fit(s, transform(rv, model = "other"), membership = members, holdout = holdout),
+                      checks = "comparability", B = 0)$founder
+    expect_equal(both$p_holm, both$p_off, tolerance = 1e-12)
+  }
   # Another stated SD or another year is another commitment, and is named
   versions <- rbind(d, transform(d[5:8, ], anchor_year = 2004, delta_se = .02))
   chk <- qtp_check(branch_fit(versions), checks = "comparability", B = 0)
