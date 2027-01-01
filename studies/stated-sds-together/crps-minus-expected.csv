@@ -1,0 +1,19 @@
+"stated","off_by","crps_minus_expected"
+"right tau, exact",0,0
+"right tau, exact",0.05,0.005
+"right tau, exact",0.1,0.0195
+"SD .10",0,-0.017
+"SD .10",0.05,-0.0126
+"SD .10",0.1,5e-04
+"SD .20",0,-0.0507
+"SD .20",0.05,-0.0472
+"SD .20",0.1,-0.0368
+"tau .15",0,-0.0206
+"tau .15",0.05,-0.0163
+"tau .15",0.1,-0.0035
+"tau .20",0,-0.0412
+"tau .20",0.05,-0.0375
+"tau .20",0.1,-0.0263
+"SEs a quarter too large",0,-0.0102
+"SEs a quarter too large",0.05,-0.0056
+"SEs a quarter too large",0.1,0.0081

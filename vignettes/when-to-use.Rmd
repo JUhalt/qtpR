@@ -28,7 +28,7 @@ The method is not specific to psychology. Effect sizes, rates, risks, elasticiti
 - 31 to show that a new number that halves the error is better;
 - 71 to 75 to show that it forecasts worse than a running meta-analysis.
 
-With one relation you cannot show that a right number forecasts *better* than the running meta-analysis: that needs many relations, for example 26 with 5 earlier and 10 later studies each. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) has the tables and the code for your own numbers.
+With one relation you cannot show that a right number forecasts *better* than the running meta-analysis: that needs many relations, for example 26 with 5 earlier and 10 later studies each. [`studies/planning`](https://github.com/JUhalt/qtpR/blob/main/studies/planning/README.md) has the tables and the code for your own numbers. To tell which of two programs that were tested on different studies is more accurate, plan for 10 to 20 later sources per relation in both. That is for 6 relations per program and a difference of .05 (`?qtp_aggregate`, "Comparing two programs").
 
 ## When the method does not fit yet
 
@@ -53,6 +53,6 @@ Each decision is an argument of `qtp()`. `?qtp` describes each argument in full,
 | Tied earliest estimates (with `"earliest"`) | `ties` | `"pool"`: combines them by inverse-variance weighting | `"drop"` | `?qtp_founders` |
 | Evidence against zero (legacy) | `evidence` | `"both"` | `"signed"`, `"bayes"` | `?qtp_hq` |
 
-With `tau = "relation"`, the spread of each relation is estimated from rows published after some of its forecasts, so the scores are not strictly prequential. `tau = "prequential"` avoids that, at a cost: in our simulations its 95% intervals were often too narrow, even with 20 rows per relation (`?qtp`).
+With `tau = "relation"`, the spread of each relation is estimated from rows published after some of its forecasts, so the scores are not strictly prequential. `tau = "prequential"` avoids that, at a cost: in our simulations its 95% intervals were often too narrow, even with 20 rows per relation, because the tau of a few earlier studies is taken as known (`?qtp`).
 
 **Plan for at least 10 estimates per relation, and better 20.** Tau is estimated from a relation's own rows. In our simulations the 95% intervals were reliable with 20 rows and nearly always with 10, often wrong with 5, and never right with 2 or 3. With so few rows, an interval around an early estimate contains the later ones even when the early estimate is wrong. Smaller relations can stay in the analysis, but do not read their coverage as support for a commitment. Even in larger relations, coverage is lenient towards a commitment taken from the same data (`?qtp`, "Relations with few rows").

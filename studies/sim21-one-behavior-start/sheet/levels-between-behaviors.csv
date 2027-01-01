@@ -1,0 +1,5 @@
+"what","estimates","groups","sd","low","high"
+"McEachan et al. (2011), 6 behavior types, all relations",50,9,0.0498059076812052,0.0351146982964359,0.0708687959252204
+"McEachan et al. (2011), without past behavior",42,7,0.0252946049077091,0.0144400946650344,0.0397489008422762
+"McEachan et al. (2011), past behavior only",8,2,0.135302822861273,0.0788615873169244,0.314163665855692
+"Somoray et al. (2024), 5 driving behaviors",27,7,0.0355816529445459,0,0.0869051319050815

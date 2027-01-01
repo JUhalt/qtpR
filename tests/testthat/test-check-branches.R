@@ -1729,6 +1729,32 @@ test_that("pet says how often chance gives a finding", {
   expect_match(say(d[1:10, ]), "Chance alone gives one or more in about 5% of programs with 1 such relation(s).", fixed = TRUE)
 })
 
+test_that("pet warns when the estimates are raw correlations", {
+  # Their SE depends on the estimate (studies/reference-forms)
+  set.seed(5)
+  d <- branch_data(stats::rnorm(20, .3, .1), se = rep(seq(.05, .15, length.out = 10), 2),
+                   source_id = paste0("S", 1:20), relation = rep(c("x", "y"), each = 10), year = rep(2001:2010, 2))
+  pet <- function(...) branch_flags(qtp_check(branch_fit(transform(d, ...)), checks = "comparability", B = 0), "pet")
+  why <- ", whose SE depends on the correlation itself: that alone can give a finding or hide one, so use Fisher z here (see ?qtp_fisher_z)."
+  r <- pet(metric = "r")
+  expect_match(r$message, paste0("The estimates are raw correlations", why), fixed = TRUE)
+  # Without a metric column the scale is a guess, and the message says so
+  guess <- pet()
+  expect_match(guess$message, paste0("The estimates are read as raw correlations (every estimate and commitment lies in (-1, 1))", why), fixed = TRUE)
+  for (metric in c("Fisher z", "g", "d")) {
+    other <- pet(metric = metric)
+    expect_no_match(other$message, "raw correlations", fixed = TRUE)
+    # Text only: the value and the status do not depend on the scale
+    expect_identical(other[c("word", "value")], r[c("word", "value")])
+  }
+  expect_no_match(pet(delta = 1.3)$message, "raw correlations", fixed = TRUE)
+  # Also when the check finds a slope
+  d$estimate <- d$estimate + 3 * d$se
+  found <- pet(metric = "r")
+  expect_identical(found$word, "note")
+  expect_match(found$message, why, fixed = TRUE)
+})
+
 test_that("commitment_off is the t test of one mean per source", {
   # Source A gives three estimates; the others one each
   y <- c(.20, .26, .14, .10, .24, .31, .18, .05)

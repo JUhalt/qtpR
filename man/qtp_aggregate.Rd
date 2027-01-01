@@ -45,6 +45,35 @@ with more scored rows weighs more. The counts and the totals (\code{accuracy_n},
 \code{by = "theory_version"} for one row per version, or \code{\link[=qtp_versions]{qtp_versions()}} to
 compare versions on the same observations.
 }
+\section{Comparing two programs}{
+
+The means above compare forecasts of the same studies. If two programs were
+tested on different studies, the means also differ because one field has
+noisier studies. Then compare the squared errors of the later means, without
+their noise. Both programs must use the same effect scale.
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{f <- qtp_check(fit)$founder
+se <- (f$source_hi - f$source_lo) / (2 * qt(.975, f$sources - 1))
+mean((f$delta - f$source_mean)^2 - se^2, na.rm = TRUE)
+}\if{html}{\out{</div>}}
+
+Lower is better. A value below 0 means that no miss shows.
+\itemize{
+\item \strong{It needs many later sources in both programs.} In four examples with 6
+relations per program, one program was right and the other off by .05. If
+one or both had only 3 later studies per relation, the right one came
+first in .56 to .72 of simulated pairs. With 10 it was .76 to .94, and
+with 20 .91 to .99 (\code{studies/stated-sds-together}).
+\item \strong{Report how many relations are left.} The table \code{founder} leaves out
+relations with fewer than 3 later estimates. A relation with several
+commitments counts several times.
+\item \strong{Use the CRPS minus the value that the forecast expects}
+(\code{pred_sd / sqrt(pi)}) only if you trust every predictive SD. SDs that are
+too wide make it look better, whether through tau, the SEs or the stated
+SD.
+}
+}
+
 \examples{
 set.seed(1)
 fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")

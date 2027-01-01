@@ -49,7 +49,10 @@ supplied data becomes its commitment. When several sources report the
 earliest year, \code{ties = "pool"} combines them by inverse-variance
 weighting (all of them become founding sources), while \code{ties = "drop"}
 leaves the relation without a commitment. Several estimates from one
-source are always pooled. The pool treats its estimates as independent.
+source are always pooled. With raw correlations the pool is too high,
+because the higher estimate has the smaller SE: by about .03 for two
+estimates when the mean correlation is .30 and tau is .25. Use Fisher z
+(\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}). The pool treats its estimates as independent.
 Several estimates from the same participants make \code{delta_se} and
 \code{anchor_tau_share} too small, so enter one combined estimate instead (see
 \code{\link[=qtp_samples]{qtp_samples()}}). Rows of one source with the same year, estimate and SE

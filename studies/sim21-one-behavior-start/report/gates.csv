@@ -1,0 +1,15 @@
+"gate","passed","value"
+"1 the sheet: the same scored rows as qtp() (count)",TRUE,319
+"1 the sheet: z, CRPS, skill and tau equal those of qtp() (largest difference)",TRUE,4.441e-16
+"2 the formula for equal SEs equals the general one (largest difference)",TRUE,2.22e-16
+"2 the largest miss rate lies where statement 3 puts it (excess of the search)",TRUE,0
+"2 mean z2: the one-behavior start is nearer to 1 for every p above .5 (share)",TRUE,1
+"1 drawn sheets: fast scoring equals qtp(), both starts (largest difference)",TRUE,1.066e-14
+"1 drawn sheets: every scored row compared (count)",TRUE,3594
+"3 long tails: the draws have the right distribution (largest distance)",TRUE,0.001075
+"3 the mean of the uncut DL equals statement 1 (largest |z|)",TRUE,3.814
+"4 tau2 at its mean: coverage and mean z2 equal statement 2 (largest |z|)",TRUE,3.036
+"4 their SDs between sheets equal the calculated ones (largest ratio off 1)",TRUE,0.03462
+"5 no z2 above the limit of statement 5 (count)",TRUE,0
+"6 every cell complete (blocks)",TRUE,2550
+"7 every cell has a twin without a difference between behaviors and with the same mean tau2 (largest difference)",TRUE,2.154e-13

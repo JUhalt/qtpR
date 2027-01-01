@@ -14,8 +14,8 @@ theory <- function(estimate, delta = .30, se = .05, source = seq_along(estimate)
 fit_of <- function(d) suppressWarnings(qtp(d, commitment = "provided"))
 
 test_that("the Bayes factor is the published one for a t test", {
-  # Paired sleep data, width sqrt(2)/2: 17.25888 against an effect of 0, as the
-  # manual of the package BayesFactor prints it
+  # Paired sleep data, width sqrt(2)/2: 17.259 against an effect of 0 in the
+  # manual of the package BayesFactor (with more digits 17.25888)
   y <- with(datasets::sleep, extra[group == 1] - extra[group == 2])
   b <- commitment_bf(mean(y), stats::sd(y), 10, 0)
   expect_equal(1 / exp(b$other), 17.25888, tolerance = 1e-6)
@@ -24,6 +24,8 @@ test_that("the Bayes factor is the published one for a t test", {
     b <- commitment_bf(.3, .1, k, .3 - t * .1 / sqrt(k), 0, c(.5, 1))
     expect_equal(b$other, c(jzs_log(t, k, .5), jzs_log(t, k, 1)), tolerance = 1e-8)
   }
+  # Very narrow and very wide other values
+  for (w in c(1e-4, .003, 50)) expect_equal(commitment_bf(.3, .1, 20, .3, 0, w)$other, jzs_log(0, 20, w), tolerance = 1e-5)
   # Against zero there is a closed form
   t0 <- .3 / (.1 / sqrt(8))
   t1 <- (.3 - .25) / (.1 / sqrt(8))
@@ -111,6 +113,9 @@ test_that("several relations are corrected as in qtp_check()", {
   expect_equal(a$p_holm[1], 3 * a$p[1])
   expect_identical(a$reading[1], "mixed")
   expect_output(print(a), "Readings: 2 holds, 1 mixed")
+  # One row of this result still shows the corrected p that its reading uses
+  expect_output(print(a[1, ]), "p_holm")
+  expect_match(qtp_report(fit_of(more), test = a[1, ])$report[8], "Holm's correction")
 })
 
 test_that("a copied estimate is tested only on request, as a claim about the average", {
@@ -126,7 +131,37 @@ test_that("a copied estimate is tested only on request, as a claim about the ave
   expect_equal(yes$commitment_sd, .03)
   expect_equal(yes$p, 2 * stats::pt(-abs(mean(y) - .45) / sqrt(.03^2 + stats::var(y) / 11), 10))
   expect_identical(yes$reading, "off")
-  expect_match(paste(trimws(capture.output(print(yes))), collapse = " "), "says nothing against a theory")
+  note <- "says nothing against a theory"
+  flat <- function(x) paste(trimws(capture.output(print(x))), collapse = " ")
+  expect_match(flat(yes), note)
+  # The number of a theory is no copy, whatever `copied` says
+  own <- qtp_test(fit_of(theory(exact_sources(30, .45))), copied = TRUE)
+  expect_identical(c(own$reading, own$copied), c("off", "FALSE"))
+  expect_no_match(flat(own), note)
+  # Both kinds in one fit: the note names the copied one
+  both <- rbind(own, yes)
+  both$relation <- c("A_to_T", "A_to_P")
+  expect_match(flat(both), "The numbers of A_to_P were copied")
+})
+
+test_that("the settings, the stated SD and the place in the table reach the result", {
+  d <- rbind(transform(theory(c(.3, .2)), relation = "A_to_A"), theory(exact_sources(20, .33), delta_se = .04))
+  a <- qtp_test(fit_of(d), width = 1.5, level = .8)[2, ]
+  b <- commitment_bf(.33, .1, 20, .30, .04, c(1.5, .5, sqrt(2) / 2, 1))
+  expect_equal(c(a$bf, a$bf_low, a$bf_high, a$bf_zero), exp(c(b$other[1], range(b$other[-1]), b$zero)))
+  expect_equal(a$bf_max, exp(commitment_bf(.30, .1, 20, .30, .04, 1.5)$other))
+  half <- stats::qt(.9, 19) * .1
+  expect_equal(c(a$lo, a$hi, a$next_lo, a$next_hi), .33 + half * c(-1, 1, -1, 1) * sqrt(rep(c(1 / 20, 21 / 20), each = 2)))
+  expect_output(print(a), "ci_80")
+})
+
+test_that("samples that are not later than the review do not count", {
+  set.seed(2)
+  ex <- qtp_simulate_reviews()
+  r <- suppressWarnings(qtp_reviews(ex$samples, ex$reviews, holdout = "none"))
+  a <- qtp_test(r)
+  expect_equal(a$sources, qtp_check(r, B = 0)$founder$sources)
+  expect_output(print(a), "scored_sd")
 })
 
 test_that("commitments that cannot be tested stay in the table, with the reason", {
@@ -151,6 +186,12 @@ test_that("the printed table explains itself", {
   out <- paste(capture.output(print(a)), collapse = " ")
   expect_match(out, "how many times as likely")
   expect_no_match(out, "p_holm")
+  expect_match(out, "stated_sd")
+  # A value just below the cut-off does not look like the cut-off
+  a[c("bf", "reading")] <- list(2.98, "not decided")
+  expect_output(print(a), "2.98 +not decided")
+  a$bf <- 12.66
+  expect_output(print(a), "12.7 ")
   # A part of the columns prints as an ordinary table
   expect_output(print(a[c("relation", "bf")]), "relation")
   expect_no_match(paste(capture.output(print(a[c("relation", "bf")])), collapse = " "), "how many times")

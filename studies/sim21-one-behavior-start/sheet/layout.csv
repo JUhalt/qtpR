@@ -1,0 +1,47 @@
+"relation","estimates","start","start_class","start_behavior","start_domain","tests","one_tests","p","same_behavior","same_domain","broad_start","broad_tests","common","behavior_start_tests","domain_start_tests","domain_start_is_earliest","can_miss","largest_z2"
+"AffAtt_to_Beh",2,"Conner2015","several","health behaviors","health",1,0,0,0,1,"Conner2015",1,1,0,1,1,0,1
+"AffAtt_to_Int",2,"Conner2015","several","health behaviors","health",1,0,0,0,1,"Conner2015",1,1,0,1,1,0,1
+"Altruism_to_Int",2,"Bednall2013","one","blood donation","giving",1,1,1,0,1,NA,0,0,0,1,1,0,1
+"AnticRegret_to_Beh",3,"SandbergConner2008","several","many behaviors","all",2,1,0.5,0,0,"SandbergConner2008",2,2,0,0,0,0,3.48
+"AnticRegret_to_Int",3,"SandbergConner2008","several","many behaviors","all",2,1,0.5,0,0,"SandbergConner2008",2,2,0,0,0,1,5.27
+"Att_to_Beh",21,"Kim1993a","several","many topics","all",20,15,0.75,0,0,"Kim1993a",20,20,3,12,0,20,335.83
+"Att_to_DescNorm",2,"Rivis2003","several","many behaviors","all",1,0,0,0,0,"Rivis2003",1,1,0,0,0,0,1
+"Att_to_Int",37,"Kim1993b","several","many topics","all",36,29,0.805555555555556,0,0,"Kim1993b",36,36,6,24,0,36,1318.95
+"Att_to_MoralNorm",3,"Bamberg2007","one","pro-environmental behavior","environment",2,1,0.5,0,0,"Rivis2009",1,1,0,0,0,2,13.95
+"Att_to_PBC",17,"Albarracin2001","one","condom use","health",16,11,0.6875,0,5,"Rivis2003",15,15,0,6,5,16,263.54
+"Att_to_SN",17,"Albarracin2001","one","condom use","health",16,10,0.625,0,4,"Trafimow2002",15,15,0,5,4,16,642.47
+"BB_to_Att",2,"VanDenPutte1993","several","many behaviors","all",1,1,1,0,0,"VanDenPutte1993",1,1,0,0,0,0,1
+"CondomComm_to_Beh",2,"SheeranAbraham1999","one","condom use","health",1,1,1,1,1,NA,0,0,1,1,1,0,1
+"DescNorm_to_Beh",4,"SheeranAbraham1999","one","condom use","health",3,1,0.333333333333333,0,1,"Manning2009",2,2,0,1,1,1,4.91
+"DescNorm_to_Int",6,"Sheeran1999","one","condom use","health",5,2,0.4,0,1,"Rivis2003",4,4,0,2,1,5,32.3
+"ESE_to_PDes",2,"Schlaegel2013","one","starting a business","work",1,1,1,1,1,NA,0,0,1,1,1,0,1
+"ESE_to_PF",2,"Schlaegel2013","one","starting a business","work",1,1,1,1,1,NA,0,0,1,1,1,0,1
+"InstAtt_to_Beh",2,"Conner2015","several","health behaviors","health",1,0,0,0,1,"Conner2015",1,1,0,1,1,0,1
+"InstAtt_to_Int",2,"Conner2015","several","health behaviors","health",1,0,0,0,1,"Conner2015",1,1,0,1,1,0,1
+"Int_to_Beh",34,"Sheppard1988","several","many behaviors","all",33,23,0.696969696969697,0,0,"Sheppard1988",33,33,6,21,0,33,1205.48
+"Int_to_Beh_IntentionMeasure",2,"Sheppard1988","several","many behaviors","all",1,1,1,0,0,"Sheppard1988",1,1,0,0,0,0,1
+"MoralNorm_to_Beh",3,"Bamberg2007","one","pro-environmental behavior","environment",2,2,1,0,0,NA,0,0,0,1,0,2,7.33
+"MoralNorm_to_Int",5,"Bamberg2007","one","pro-environmental behavior","environment",4,3,0.75,0,0,"Rivis2009",3,3,0,2,0,4,15.4
+"NB_to_SN",2,"VanDenPutte1993","several","many behaviors","all",1,1,1,0,0,"VanDenPutte1993",1,1,0,0,0,0,1
+"PartnerNorm_to_Beh",2,"SheeranAbraham1999","one","condom use","health",1,1,1,1,1,NA,0,0,1,1,1,0,1
+"PastBeh_to_Att",3,"Albarracin2001","one","condom use","health",2,0,0,0,1,"SandbergConner2008",1,1,0,1,1,1,3.91
+"PastBeh_to_Beh",6,"SheeranAbraham1999","one","condom use","health",5,3,0.6,1,3,"SandbergConner2008",3,3,1,3,3,5,39.95
+"PastBeh_to_Int",6,"Sheeran1999","one","condom use","health",5,3,0.6,1,3,"SandbergConner2008",3,3,1,3,3,5,17.29
+"PastBeh_to_PBC",3,"Albarracin2001","one","condom use","health",2,0,0,0,1,"SandbergConner2008",1,1,0,1,1,1,13.32
+"PastBeh_to_SN",3,"Albarracin2001","one","condom use","health",2,0,0,0,1,"SandbergConner2008",1,1,0,1,1,1,4.81
+"PBC_to_Beh",22,"Hausenblas1997","one","exercise","health",21,17,0.80952380952381,1,13,"SandbergConner2008",17,17,3,15,13,21,880.7
+"PBC_to_DescNorm",2,"Rivis2003","several","many behaviors","all",1,0,0,0,0,"Rivis2003",1,1,0,0,0,0,1
+"PBC_to_Int",35,"Hausenblas1997","one","exercise","health",34,28,0.823529411764706,1,18,"Rivis2003",31,31,6,25,18,34,907.09
+"PBC_to_MoralNorm",2,"Bamberg2007","one","pro-environmental behavior","environment",1,1,1,0,0,NA,0,0,0,0,0,0,1
+"PC_to_Beh",3,"Trafimow2002","several","many behaviors","all",2,1,0.5,0,0,"Trafimow2002",2,2,0,0,0,0,3.23
+"PC_to_Int",3,"Trafimow2002","several","many behaviors","all",2,1,0.5,0,0,"Trafimow2002",2,2,0,0,0,0,3.1
+"PDes_to_Int",2,"Schlaegel2013","one","starting a business","work",1,1,1,1,1,NA,0,0,1,1,1,0,1
+"PF_to_Int",2,"Schlaegel2013","one","starting a business","work",1,1,1,1,1,NA,0,0,1,1,1,0,1
+"SE_to_Beh",6,"SheeranAbraham1999","one","condom use","health",5,3,0.6,1,4,"McEachan2016",3,3,1,4,4,5,30.96
+"SE_to_Int",6,"Bednall2013","one","blood donation","giving",5,4,0.8,0,0,"McEachan2016",3,3,1,2,0,5,137.26
+"SI_to_Int",2,"Rise2010","several","many behaviors","all",1,1,1,0,0,"Rise2010",1,1,0,0,0,0,1
+"SN_to_Beh",21,"Hausenblas1997","one","exercise","health",20,14,0.7,0,11,"Trafimow2002",17,17,3,13,11,20,182.96
+"SN_to_DescNorm",3,"Rivis2003","several","many behaviors","all",2,0,0,0,0,"Rivis2003",2,2,0,0,0,1,5.2
+"SN_to_Int",37,"VanDenPutte1993","several","many behaviors","all",36,28,0.777777777777778,0,0,"VanDenPutte1993",36,36,5,25,0,36,1417.3
+"SN_to_MoralNorm",2,"Bamberg2007","one","pro-environmental behavior","environment",1,1,1,0,0,NA,0,0,0,0,0,0,1
+"SN_to_PBC",17,"Albarracin2001","one","condom use","health",16,10,0.625,0,5,"Rivis2003",15,15,0,6,5,16,1353.55

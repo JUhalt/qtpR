@@ -401,6 +401,17 @@
 #'   finding by chance in about one program of four (`studies/sim15-selection`).
 #'   The message gives this chance for your number of relations R, as
 #'   \eqn{1 - .95^R}, which takes the relations as independent.
+#'   The check tests whether the estimates change with their SE, so it needs
+#'   SEs that do not depend on the estimate. The SE of a raw correlation
+#'   does. Without any selection, samples of 20 to 100 people and a
+#'   correlation of .30 gave a finding in .20 of relations with 10 samples
+#'   and in .79 with 40. In the layout of the bundled sheet, whose rows are
+#'   meta-analyses, it was .05 to .15. So use Fisher z ([qtp_fisher_z()])
+#'   here. The message says so when the estimates are read as raw
+#'   correlations. The SE of *d* and *g* depends on the estimate too. Do not
+#'   read the check when studies with *d* or *g* have nearly the same size:
+#'   with 100 people in each, .77 or more of the relations gave a finding
+#'   (`studies/reference-forms`).
 #' * `labels_case`, `labels_variants`, `labels_single`: relation labels
 #'   differing only in case, or in punctuation (periods included) and
 #'   spacing, labels that extend another label (subgroups or moderators) and
@@ -505,6 +516,11 @@
 #'   look: the level of using both was not studied.
 #' * **Not rejected is not confirmed.** With 3 sources a miss of .10 was found
 #'   in at most .15 of programs. Read the interval.
+#' * **Several commitments with stated SDs.** `p_holm` tests for misses that
+#'   are larger than stated, also when the same sources report several
+#'   relations. Nothing in the package finds reliably that a stated SD is too
+#'   wide. Read `mean_z2` of [qtp_aggregate()]: with many relations, a value
+#'   well below 1 is a hint (`studies/stated-sds-together`).
 #' * **A note, not a warning.** A commitment that is off is a result. With many
 #'   sources a small miss is found too, so judge its size.
 #' * **No p-value** for a commitment that was copied from an estimate in the
@@ -894,12 +910,12 @@
 #' @param scale The effect scale: `"auto"` (correlations when a `metric`
 #'   column says so or, without one, when every estimate and commitment
 #'   lies in (-1, 1); Fisher z when `metric` says so), `"r"`, `"fisher_z"`
-#'   or `"other"`. Used by `implied_n` and `scale_bounds`. `"auto"` reads
-#'   the metrics `r`, `cor`, `corr`, `correlation`, `Pearson`, `Pearson r`
-#'   and `Pearson's r` as correlations, and `z`, `zr`, `fz`, `Fisher z`,
-#'   `Fisher's z` and `Fisher r-to-z` as Fisher z. Case, spaces and
-#'   punctuation do not matter. Any other metric, or a mix of the two, is
-#'   `"other"`.
+#'   or `"other"`. Used by `implied_n`, `scale_bounds` and the message of
+#'   `pet`. `"auto"` reads the metrics `r`, `cor`, `corr`, `correlation`,
+#'   `Pearson`, `Pearson r` and `Pearson's r` as correlations, and `z`, `zr`,
+#'   `fz`, `Fisher z`, `Fisher's z` and `Fisher r-to-z` as Fisher z. Case,
+#'   spaces and punctuation do not matter. Any other metric, or a mix of the
+#'   two, is `"other"`.
 #' @param effect_type Name of an optional column classifying each
 #'   estimate as observed, corrected or partial; `NULL` skips the check.
 #'   For `qtp_reviews()` fits, a column of the samples sheet (see
@@ -3477,10 +3493,14 @@ check_run <- function(cf, opt) {
                              th$min_k_pet))
     } else {
       flag(A, "pet", "program", NA, "min_p", min(pe$pet_p), "descriptive", if (any(pe$pet_p < .05)) "note" else "ok",
-           sprintf("PET slopes (random-effects weights, %d relation(s) with k >= %d): %d with p < .05 (smallest p %s). Chance alone gives one or more in about %.0f%% of programs with %d such relation(s). Descriptive only: %s.",
+           sprintf("PET slopes (random-effects weights, %d relation(s) with k >= %d): %d with p < .05 (smallest p %s). Chance alone gives one or more in about %.0f%% of programs with %d such relation(s). Descriptive only: %s.%s",
                    nrow(pe), th$min_k_pet, sum(pe$pet_p < .05), chk_pf(min(pe$pet_p)), 100 * (1 - .95^nrow(pe)), nrow(pe),
                    if (cf$class == "qtp_fit") "the units are meta-analyses whose SEs vary with their size, not small studies" else
-                     "a small-study check"))
+                     "a small-study check",
+                   # The SE of a raw correlation depends on its estimate (studies/reference-forms)
+                   if (cf$scale$scale != "r") "" else
+                     sprintf(" The estimates are %s, whose SE depends on the correlation itself: that alone can give a finding or hide one, so use Fisher z here (see ?qtp_fisher_z).",
+                             if (cf$scale$assumed) "read as raw correlations (every estimate and commitment lies in (-1, 1))" else "raw correlations")))
     }
     lb <- check_label_table(rows)
     out$labels <- lb

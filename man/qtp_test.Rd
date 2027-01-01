@@ -16,9 +16,10 @@ qtp_test(fit, copied = FALSE, width = sqrt(2)/2, bf_cut = 3, level = 0.95)
 too? See below.}
 
 \item{width}{The scale of the other values, in standard deviations between
-sources. The default, \eqn{\sqrt 2/2}, is the usual one for a t test. Fix
-it before you see the result. Do not use 1 with few sources: it then
-supported a number that is off by one spread in up to .06 of programs.}
+sources. The default, \eqn{\sqrt 2/2}, is the one of the R package
+BayesFactor for a t test. Fix it before you see the result. Do not use 1
+with few sources: it then supported a number that is off by one spread in
+up to .06 of programs.}
 
 \item{bf_cut}{The Bayes factor from which on \code{reading} calls a result clear.}
 
@@ -33,14 +34,17 @@ supported a number that is off by one spread in up to .06 of programs.}
 \value{
 A data frame of class \code{qtp_test} with one row per commitment:
 \itemize{
-\item \code{relation}, \code{anchor}, \code{commitment}, and \code{commitment_sd}, its stated SD.
+\item \code{relation}, \code{anchor}, \code{commitment}, and \code{commitment_sd}, its SD. For the
+number of a theory this is the stated SD. For a review it is the SD that
+\code{\link[=qtp_reviews]{qtp_reviews()}} scores with, which can be larger than the printed SE. For
+a copied number that was not tested it includes tau.
 \item \code{sources}, the number of later sources; \code{mean}, their mean, with its
 interval \code{lo} to \code{hi}; and \code{next_lo} to \code{next_hi}, in which the mean of
 one further source of this kind is expected.
 \item \code{p}, and \code{p_holm}, corrected for the number of commitments.
 \item \code{bf}, \code{bf_max} and \code{bf_zero}, see above; \code{bf_low} and \code{bf_high}, the
 lowest and the highest \code{bf} with a \code{width} of 0.5, \eqn{\sqrt 2/2} or 1.
-\item \code{reading}.
+\item \code{reading}, and \code{copied}: was the number copied from an estimate?
 }
 }
 \description{
@@ -56,17 +60,22 @@ deviation between them, and on their number.
 \item \strong{The t test} is the one of the check \code{commitment_off} in \code{\link[=qtp_check]{qtp_check()}}.
 It asks whether the mean differs from the number.
 \item \strong{The Bayes factor} \code{bf} compares two claims. First: the mean is the
-stated number, within the SD that was stated with it. Second: the mean is
-some other value. A \code{bf} of 5 means that the data are five times as likely
-under the first claim as under the second. A \code{bf} of 0.2 means the
-reverse. Unlike the t test it can support a number.
+stated number. If an SD was stated with the number, the mean may differ
+from it by that much (a normal distribution). Second: the mean is some
+other value. A \code{bf} of 5 means that the data are five times as likely
+under the first claim as under the second. A \code{bf} of 0.2 (1/5) means that
+they are five times as likely under the second. Unlike the t test it can
+support a number.
 }
 
 The second claim needs to say how far off the number may be. It uses a
-Cauchy distribution around the number. Its scale is \code{width} times the
-standard deviation between sources. For a number without a stated SD this is
-the default Bayes factor of Rouder et al. (2009) for a one-sample t test,
-turned around.
+Cauchy distribution around the number: half of the other values lie within
+\code{width} standard deviations between sources, the other half further away.
+For a number without a stated SD this is the default Bayes factor of Rouder
+et al. (2009) for a one-sample t test. As in their article, values above 1
+favor the number (the R package BayesFactor prints the inverse). They
+recommended a \code{width} of 1. The default here is the later default of
+BayesFactor.
 
 \code{bf_zero} compares the number with a mean of exactly 0. Almost any number of
 the right sign beats zero. So a large value does not say that the number is
@@ -80,18 +89,23 @@ The column \code{reading} puts the two answers together:
 \item \code{"off"}: the number is off. \code{p_holm} is below .05, and \code{bf} is at most
 1 / \code{bf_cut}.
 \item \code{"holds"}: the data support the number. \code{bf} is at least \code{bf_cut}, and \code{p}
-is not below .05. The number may still be a little off.
+is not below .05. This means close, not exact: see the table below. It does
+not show that the theory behind the number is right.
 \item \code{"mixed"}: only one of the two speaks against the number, or they
-contradict each other. Report both, and call the evidence weak.
+contradict each other. Report both. With one number the evidence is weak.
+With several, look at \code{p} too. If \code{p} is small and only \code{p_holm} is above
+.05, the number may be off, but this did not survive the correction for
+several tests.
 \item \code{"not decided"}: neither is clear. This is no support for the number.
 \item \code{"not tested: ..."}: with the reason.
 }
 
 Look at \code{bf_max} before you read \code{"not decided"}. It is the Bayes factor that
 a perfect hit would have given with as many sources and the same spread. If
-it is below \code{bf_cut}, the data could not have supported the number. That is
-so with fewer than 9 sources, and with a stated SD above about a third of
-the standard deviation between sources.
+it is below \code{bf_cut}, the data could not have supported the number. With the
+default settings that is so with fewer than 9 sources. It is also so if the
+stated SD is too large: above about .14 of the standard deviation between
+sources with 10 sources, .27 with 20, .31 with 40, and .35 with very many.
 
 The two answers come from the same data. For a number without a stated SD
 they even come from the same t. So their agreement is not a second,
@@ -105,12 +119,12 @@ between.
 \section{How often the readings are right}{
 
 For normal effects and a number without a stated SD. A \emph{spread} is the
-standard deviation between sources.\tabular{llllll}{
-   Later sources \tab Right number: holds \tab Off by half a spread: holds \tab Right number: off \tab Off by half a spread: off \tab Off by one spread: off \cr
-   5 \tab 0 \tab 0 \tab .03 \tab .10 \tab .31 \cr
-   10 \tab .32 \tab .10 \tab .03 \tab .19 \tab .68 \cr
-   20 \tab .62 \tab .09 \tab .02 \tab .39 \tab .96 \cr
-   40 \tab .76 \tab .03 \tab .01 \tab .72 \tab over .99 \cr
+standard deviation between sources.\tabular{lllllll}{
+   Later sources \tab Right number: holds \tab Off by a quarter of a spread: holds \tab Off by half a spread: holds \tab Right number: off \tab Off by half a spread: off \tab Off by one spread: off \cr
+   5 \tab 0 \tab 0 \tab 0 \tab .03 \tab .10 \tab .31 \cr
+   10 \tab .32 \tab .24 \tab .10 \tab .03 \tab .19 \tab .68 \cr
+   20 \tab .62 \tab .39 \tab .09 \tab .02 \tab .39 \tab .96 \cr
+   40 \tab .76 \tab .35 \tab .03 \tab .01 \tab .72 \tab over .99 \cr
 }
 
 
@@ -145,6 +159,9 @@ Rouder, J. N., Speckman, P. L., Sun, D., Morey, R. D., &
 Iverson, G. (2009). Bayesian t tests for accepting and rejecting the null
 hypothesis. \emph{Psychonomic Bulletin & Review, 16}(2), 225-237.
 \doi{10.3758/PBR.16.2.225}
+
+Morey, R. D., & Rouder, J. N. \emph{BayesFactor: Computation of Bayes factors
+for common designs}. R package. \doi{10.32614/CRAN.package.BayesFactor}
 }
 \seealso{
 \code{\link[=qtp_check]{qtp_check()}} for the check \code{commitment_off}; \code{\link[=qtp_hq]{qtp_hq()}} for the

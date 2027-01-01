@@ -124,9 +124,10 @@ qtp_report <- function(fit, check = NULL, test = NULL) {
       count(sum(n), "number"), " tested", if (sum(n)) paste0(": ", paste(n[n > 0], names(n)[n > 0], collapse = ", ")),
       if (any(is.na(test$p))) sprintf("; %d not tested", sum(is.na(test$p))),
       sprintf(". A t test with one mean per source%s, and a Bayes factor against other values (Cauchy distribution with a width of %s standard deviations; clear from %s or 1/%s on).",
-              if (sum(n) > 1L) " (Holm's correction)" else "", format(round(attr(test, "width"), 2)),
+              if (sum(n) > 1L || any(test$p_holm != test$p, na.rm = TRUE)) " (Holm's correction)" else "", format(round(attr(test, "width"), 2)),
               format(attr(test, "bf_cut")), format(attr(test, "bf_cut"))),
-      if (isTRUE(attr(test, "copied"))) " Numbers copied from an estimate were tested as claims about the average.")
+      if (any(test$copied & !is.na(test$p))) sprintf(" %s copied from an estimate and tested as claims about the average.",
+        if (all(test$copied[!is.na(test$p)])) "The numbers were" else paste0("The numbers of ", paste(test$relation[test$copied & !is.na(test$p)], collapse = ", "), " were")))
     if (sum(n)) test_text <- paste(test_text, analyst("for each number the mean of the later sources with its interval, p and the Bayes factor; both come from the same data."))
     rows <- append(rows, list(c("Test of the stated numbers", test_text, "qtp_test(fit)")), 7L)
   }

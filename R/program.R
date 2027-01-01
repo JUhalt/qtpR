@@ -179,7 +179,10 @@ normalized_id <- function(x)
 #' earliest year, `ties = "pool"` combines them by inverse-variance
 #' weighting (all of them become founding sources), while `ties = "drop"`
 #' leaves the relation without a commitment. Several estimates from one
-#' source are always pooled. The pool treats its estimates as independent.
+#' source are always pooled. With raw correlations the pool is too high,
+#' because the higher estimate has the smaller SE: by about .03 for two
+#' estimates when the mean correlation is .30 and tau is .25. Use Fisher z
+#' ([qtp_fisher_z()]). The pool treats its estimates as independent.
 #' Several estimates from the same participants make `delta_se` and
 #' `anchor_tau_share` too small, so enter one combined estimate instead (see
 #' [qtp_samples()]). Rows of one source with the same year, estimate and SE
@@ -506,6 +509,16 @@ stacking_hint <- function(d, mapped = character()) {
 #' over rows has no interval for commitments of their kind: none of the five
 #' that were tested holds (`studies/sim16-new-commitments`).
 #'
+#' An easier question has an answer: are commitments of their kind too high or
+#' too low on average? Take `f <- qtp_check(fit)$founder`, keep one row per
+#' relation, and read the interval of `t.test(f$delta - f$source_mean)`. If it
+#' lies above 0, they are too high. It needs commitments that were set
+#' independently, with normal errors, and sources that report one relation
+#' each. Then it missed in at most 6% of the programs of that simulation (5 or
+#' more relations). With sources that report several relations it missed in up
+#' to 74%, and with a few commitments far off to one side in up to 18%. An
+#' average near 0 does not show that the single commitments are close.
+#'
 #' If effects are skewed or have extreme values, use the interval of the CRPS
 #' skill and not that of the log skill. In a simulation with 10 to 40 rows per
 #' relation the interval of the log skill missed in up to 23% of programs, and
@@ -577,8 +590,13 @@ stacking_hint <- function(d, mapped = character()) {
 #'   to 10% with 10.
 #' * **`tau = "prequential"`** was calibrated in 11 of 56 conditions with 10
 #'   rows and in 16 of 56 with 20, mostly because its intervals were too
-#'   narrow. Use it to show results that no later evidence has touched, not
-#'   to judge calibration.
+#'   narrow. The tau of a few earlier studies is taken as known. This does
+#'   most harm where that tau is estimated as 0: with a true tau of .25 and 4
+#'   to 9 earlier studies, the 95% intervals of the reference then held .54
+#'   of the results, against .89 where it was above 0. Use this setting to
+#'   show results that no later evidence has touched, not to judge
+#'   calibration. Quantiles of a *t* distribution are no general repair
+#'   (`studies/reference-forms`).
 #' * **One tau shared by all relations** is not a safe way out. It did better
 #'   when tau was unrelated to the number of rows, but still failed in many
 #'   conditions with 2 or 3 rows. When small relations varied less or more
@@ -1060,6 +1078,30 @@ fit_issues <- function(fit, mapped = character()) {
 #' `skill_n`, `signed_total`, `bayes_total`) add over the versions. Use
 #' `by = "theory_version"` for one row per version, or [qtp_versions()] to
 #' compare versions on the same observations.
+#'
+#' @section Comparing two programs:
+#' The means above compare forecasts of the same studies. If two programs were
+#' tested on different studies, the means also differ because one field has
+#' noisier studies. Then compare the squared errors of the later means, without
+#' their noise. Both programs must use the same effect scale.
+#' ```
+#' f <- qtp_check(fit)$founder
+#' se <- (f$source_hi - f$source_lo) / (2 * qt(.975, f$sources - 1))
+#' mean((f$delta - f$source_mean)^2 - se^2, na.rm = TRUE)
+#' ```
+#' Lower is better. A value below 0 means that no miss shows.
+#' * **It needs many later sources in both programs.** In four examples with 6
+#'   relations per program, one program was right and the other off by .05. If
+#'   one or both had only 3 later studies per relation, the right one came
+#'   first in .56 to .72 of simulated pairs. With 10 it was .76 to .94, and
+#'   with 20 .91 to .99 (`studies/stated-sds-together`).
+#' * **Report how many relations are left.** The table `founder` leaves out
+#'   relations with fewer than 3 later estimates. A relation with several
+#'   commitments counts several times.
+#' * **Use the CRPS minus the value that the forecast expects**
+#'   (`pred_sd / sqrt(pi)`) only if you trust every predictive SD. SDs that are
+#'   too wide make it look better, whether through tau, the SEs or the stated
+#'   SD.
 #'
 #' @param fit A `qtp_fit`.
 #' @param by `"program"` for one row, or the name of any column of

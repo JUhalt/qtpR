@@ -45,6 +45,11 @@ bounds are \eqn{U = \log((1-\beta)/\alpha)} and
 \eqn{N(\delta, s^2 + u^2)} with \eqn{N(0, s^2)} at \eqn{y}, where
 \eqn{u} is \code{delta_se}; with \eqn{u = 0} it equals \eqn{L}.
 
+With raw correlations a high estimate has a small SE, which makes \eqn{L}
+too large on average. For a right commitment of .30 and no heterogeneity
+its mean is 37\% above the exact one with 50 people per sample, and 20\%
+with 200 (\code{studies/reference-forms}). Use Fisher z (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}).
+
 The variance-scaled scores multiply by \eqn{s^2}. Outside the Wald dead
 zone, scaled signed HQ equals \eqn{y^2/2 - (y - \delta)^2/2}: half the
 reduction in squared error achieved by \eqn{\delta} relative to a forecast

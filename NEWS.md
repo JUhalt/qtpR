@@ -4,7 +4,7 @@
 
 ## A Bayes factor beside the t test
 
-* **`qtp_test()` asks twice whether a stated number is right.** For each commitment it gives the *t* test of the check `commitment_off` and a Bayes factor. The Bayes factor compares the number with other values. Unlike the *t* test it can also support a number. The column `reading` puts both together: off, holds, mixed or not decided. It is the default Bayes factor of a *t* test (Rouder et al., 2009), turned around, with one mean per source.
+* **`qtp_test()` asks twice whether a stated number is right.** For each commitment it gives the *t* test of the check `commitment_off` and a Bayes factor. The Bayes factor compares the number with other values. Unlike the *t* test it can also support a number. The column `reading` puts both together: off, holds, mixed or not decided. It is the default Bayes factor of a *t* test (Rouder et al., 2009) with the width of the R package BayesFactor, and with one mean per source. Values above 1 favor the number.
 * A number needs at least 9 later sources before it can be supported, and about 20 before this happens in most cases. The column `bf_max` says what your data could have shown at best.
 * Numbers that were copied from an estimate (`commitment = "earliest"`) are tested only with `copied = TRUE`. Such an estimate does not claim to be the average.
 * The new guide `vignette("stated-number")` shows how to read and report the two answers. `qtp_report()` has the new argument `test`.
@@ -14,12 +14,16 @@
 
 * **Is a commitment off?** The new check `commitment_off` tests each commitment against the mean of its later estimates: a t test with one mean per source, from 3 sources on, corrected for the number of commitments. It gives at most a note, because a commitment that is off is a result. The table `founder` has the new columns `sources`, `source_mean`, `source_lo`, `source_hi`, `commitment_sd`, `p_off` and `p_holm`. This test was chosen by rules fixed before the run (`studies/sim18-direct-test`). With independent sources and normal effects it keeps its level for any SEs and any number of estimates per source. The Knapp-Hartung test of a random-effects meta-analysis rejected right commitments in up to .24 of programs (3 sources, one of them much more precise). With strongly skewed effects the new test rejects too often as well (up to .11). For reviews it uses the SD that `qtp_reviews()` scores with, because the stated SE of a fixed-effect review is too small for this question (`studies/direct-test-reviews`). In the intention-behavior example it rejects one of eight reviews, Van den Putte (1993).
 * **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
-* `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
+* `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six). If the estimates are raw correlations, it also says that this alone can give a finding or hide one, because their SE depends on the correlation.
 
 ## Unique (partial) effects
 
 * The new guide `vignette("unique-effects")` shows how to score what one variable adds beyond another: as a partial correlation, with the sample size minus the number of covariates, with the functions that exist. It also shows why a unique effect of 0 should be stated for measured scores. If the covariate is measured with error, a part of its effect is left over, and a commitment of 0 is then wrong although the theory is right. The texts no longer say that such effects cannot be scored.
 * `qtp_check()`, check `effect_type`: a note when a relation compares partial correlations, semipartial correlations and betas with each other. Before, this passed.
+
+## A new guide: from Lakatos to a score
+
+* `vignette("lakatos")` shows which part of Lakatos's question about progress the package can answer and which part stays your judgment. It explains why a failed prediction counts against the theory together with the assumptions behind the number, and how to state such an assumption as a number. A worked example with made-up studies compares four reactions to one failed prediction. It also says what the scores miss: a correct new prediction earns little, and the first study of a new relation is not scored (`studies/lakatos-example`).
 
 ## New pictures
 
@@ -62,7 +66,7 @@ TQ rises mainly because it is a sum and there are more rows.
 * **55 added rows.** The maintainer decided that every printed average over a review's full set of studies belongs in the sheet if it has a usable SE and fits the label rules. 38 such averages were known from an earlier audit, ten come from that supplement, and seven come from other reviews from 2015 on, which were searched on the same day. Each was checked against the page. See `data-raw/tpb-additions-23.csv`; `data-raw/README.md` says what was searched and what was left out.
 * **New relations.** Past behavior with attitude, subjective norm and perceived behavioral control (`PastBeh_to_Att`, `PastBeh_to_SN`, `PastBeh_to_PBC`). They and `Altruism_to_Int` start from an added row. No other starting point changed.
 * **Two choices about labels are ours,** not statements of the papers. Self-efficacy for starting a business counts as self-efficacy when it predicts intention. Altruism counts as one construct in a review of blood donation and a review of organ donation.
-* **Starting points from one kind of behavior.** 27 of the 46 relations start from a review of a single behavior domain (19 of 35 before).
+* **Starting points from one kind of behavior.** 27 of the 46 relations start from a review of a single behavior domain (19 of 35 before). Such a start stays the commitment. By calculation and in a simulation it adds little over these relations together (at most .012 to the miss rate), because most later reviews are about one behavior each, too. This does not say that the theory is right. In eight relations it can add more; the README names them (`studies/sim21-one-behavior-start`).
 * **Shared primary studies.** 61 of the 319 scored rows share at least one listed study with their starting point, and for 71 a study list is missing. Without the 61 rows the CRPS skill is −.025 and the coverage .953. See `data-raw/tpb-overlap`.
 * **Nine points about the data are still open.** `tools/data-open-decisions.md` lists them.
 * The studies keep their published numbers. `studies/README.md` says which commit holds the sheet they used.
@@ -73,6 +77,9 @@ TQ rises mainly because it is a sum and there are more rows.
 * **Progress in forecasting.** The README and the guides call what qtpR measures one mark of scientific progress and not a definition of it.
 * **HQ and TQ measure the gain over a prediction of zero,** which mixes accuracy with the size of the effect. "Not a measure of accuracy" was too strong: among simulated programs with equal effects, HQ per test ranked the more accurate program higher in .81 of pairs (CRPS .90). When the more accurate one had the smaller effects, it did so in .10 of pairs (CRPS .91). See `studies/hq-comparison`.
 * **Simpler methods are often the better test.** In `studies/sim14-simple-methods`, with rules fixed before the run, the scores found more than the best simple method in none of seven comparisons. To ask whether a number is off, use a t test of the mean error (the check `commitment_off`). The scores say how well a commitment forecasts.
+* **Comparing two programs on different studies.** `?qtp_aggregate` has the code for a measure that does not count noisy studies as errors: the squared error of each later mean minus its squared SE. It needs 10 to 20 later sources per relation in both programs. See `studies/stated-sds-together`.
+* **Are commitments of one kind too high or too low on average?** `?qtp` shows a *t* interval for this, with its conditions.
+* **Are the stated SDs right?** `commitment_off` shows when a commitment misses by more than it states. Nothing in the package shows reliably that a stated SD is too wide. A chi-square test of the pooled errors, which the README recommended for a while, rejected right SDs in up to .84 of simulated programs.
 * **How many studies one needs** is in `vignette("when-to-use")`, with tables in `studies/planning`.
 * **A rival of your own.** `?qtp_compare` shows how to compare a commitment with another forecast than the running meta-analysis, for example a meta-regression. `vignette("when-to-use")` says when to split a relation by a feature of the studies. It also says why the package has no reference that corrects for selective publication: if the later studies are selected as strongly as the earlier ones, a correction usually forecasts them worse. If selection became weaker or ended, a correction can help, and you can enter it as a rival (`studies/rivals`).
 * **Dates and stated uncertainties.** The procedure guide says how to date a theory value and why its stated uncertainty has to be reported. A stated SD twice as wide as it should be can cost little skill. See `studies/stated-uncertainty`.
@@ -92,12 +99,13 @@ TQ rises mainly because it is a sum and there are more rows.
 * `qtp()`: the interval of the mean skill is about the commitments that were scored. Read as an interval for commitments of their kind it missed in up to 80% of simulated programs with normal errors, and none of the five intervals that were tested for this mean is right for that question. See `studies/sim16-new-commitments`.
 * `qtp_aggregate()`: its standard errors, too, are about the scored commitments only.
 * `qtp_versions()` and `qtp_compare()`: how the paired tests do when effects are not normal. The CRPS test keeps its error rate with more kinds of effects when two commitments err as often upwards as downwards. With skewed effects both tests take a side between commitments on opposite sides of the mean.
-* `qtp_accuracy()`: use Fisher z for correlations. The old text asked for it only with samples below about 100.
+* Use Fisher z for correlations. `qtp_accuracy()` asked for it only with samples below about 100. Now it says how far off the reference is with raw correlations, and why weights by sample size do not repair everything. `qtp_tau()`, `qtp_hq()`, `qtp_founders()`, `qtp_overlap()` and the check `pet` say what raw correlations do to them (`studies/reference-forms`).
+* `qtp()`: why the intervals of `tau = "prequential"` are often too narrow.
 * `qtp_progress()`: how often the tests of a stable effect reject when effects are not normal.
 
 ## Studies
 
-* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments` and `studies/sim17-distributions`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together` and `studies/reference-forms`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
 
 # qtpR 1.0.0
 

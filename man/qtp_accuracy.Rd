@@ -59,13 +59,16 @@ The SE and \eqn{\tau} are taken as known, and the intervals use normal, not
 correlation this does not hold: the SE is computed from the correlation, so
 a sample that overestimates it gets too small an SE and too much weight in
 the reference. Use Fisher z (\code{\link[=qtp_fisher_z]{qtp_fisher_z()}}), whose SE depends on the
-sample size only. In a simulation with raw correlations, paired tests took
-the side of the higher one of two equally wrong commitments: with 20 to 100
-people per sample in up to 47\% of programs by the log score and 16\% by the
-CRPS, and with 100 to 400 people in up to 16\% and 13\%. A reference that
-weights raw correlations by sample size had as small a mean error as Fisher
-z, but a worse log score, by .03 to .05 per result in the small samples
-(\code{studies/sim17-distributions}). The package does not offer it.
+sample size only. At a correlation of .30 and a small tau the reference is
+too high by about .02 with 50 people per sample and .005 with 200. More
+studies do not repair this. In a simulation with raw correlations, paired
+tests took the side of the higher one of two equally wrong commitments: with
+20 to 100 people per sample in up to 47\% of programs by the log score and
+16\% by the CRPS, and with 100 to 400 people in up to 16\% and 13\%
+(\code{studies/sim17-distributions}). Weights by sample size would repair most of
+the reference, but not the comparison of two commitments. Fisher z repairs
+most of both, so the package offers no such weights
+(\code{studies/reference-forms}).
 
 The continuous ranked probability score (CRPS) is in effect-size units,
 lower is better, and reduces to the absolute error when the predictive

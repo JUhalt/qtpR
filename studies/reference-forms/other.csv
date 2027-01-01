@@ -1,0 +1,17 @@
+"what","value"
+"Q test, no heterogeneity, r 0.3, 20 people: finds some, raw r",0.276
+"Q test, no heterogeneity, r 0.3, 20 people: finds some, Fisher z",0.0515
+"Q test, no heterogeneity, r 0.3, 50 people: finds some, raw r",0.1157
+"Q test, no heterogeneity, r 0.3, 50 people: finds some, Fisher z",0.05
+"Q test, no heterogeneity, r 0.3, 100 people: finds some, raw r",0.0809
+"Q test, no heterogeneity, r 0.3, 100 people: finds some, Fisher z",0.0495
+"Q test, no heterogeneity, r 0.5, 20 people: finds some, raw r",0.2035
+"Q test, no heterogeneity, r 0.5, 20 people: finds some, Fisher z",0.0497
+"Q test, no heterogeneity, r 0.5, 50 people: finds some, raw r",0.0987
+"Q test, no heterogeneity, r 0.5, 50 people: finds some, Fisher z",0.0482
+"Q test, no heterogeneity, r 0.5, 100 people: finds some, raw r",0.0745
+"Q test, no heterogeneity, r 0.5, 100 people: finds some, Fisher z",0.0508
+"qtp_founders(ties = ""pool""), r .3, tau .25, 200 people: mean error",0.0313
+"the same: its Monte Carlo SE",0.0028
+"sheets of 25 with a finding of implied_n, usual SE of r",0
+"sheets of 25 with a finding of implied_n, SE from N and the mean r",25
