@@ -64,7 +64,7 @@ test_that("the t test is the one of qtp_check()", {
   ex <- qtp_simulate_reviews()
   r <- suppressWarnings(qtp_reviews(ex$samples, ex$reviews))
   b <- qtp_test(r)
-  g <- qtp_check(r, B = 0)$founder
+  g <- qtp_check(r, checks = "comparability", B = 0)$founder
   i <- match(g$anchor, b$anchor)
   expect_equal(b$p[i], g$p_off)
   expect_equal(b$sources[i], g$sources)
@@ -160,7 +160,7 @@ test_that("samples that are not later than the review do not count", {
   ex <- qtp_simulate_reviews()
   r <- suppressWarnings(qtp_reviews(ex$samples, ex$reviews, holdout = "none"))
   a <- qtp_test(r)
-  expect_equal(a$sources, qtp_check(r, B = 0)$founder$sources)
+  expect_equal(a$sources, qtp_check(r, checks = "comparability", B = 0)$founder$sources)
   expect_output(print(a), "scored_sd")
 })
 
@@ -213,8 +213,10 @@ test_that("the planning table of the guide is right", {
   for (r in list(c(10, 32, 24, 10, 3, 19, 68), c(20, 62, 39, 9, 2, 39, 96), c(40, 76, 35, 3, 1, 72, 100))) {
     k <- r[1]
     t05 <- stats::qt(.975, k - 1)
-    holds <- vapply(c(0, .25, .5), function(m) inside(min(edge(k, 3), t05), m, k), 0)
-    off <- vapply(c(0, .5, 1), function(m) 1 - inside(max(edge(k, 1 / 3), t05), m, k), 0)
+    support <- min(edge(k, 3), t05)
+    against <- max(edge(k, 1 / 3), t05)
+    holds <- vapply(c(0, .25, .5), function(m) inside(support, m, k), 0)
+    off <- vapply(c(0, .5, 1), function(m) 1 - inside(against, m, k), 0)
     expect_true(all(abs(100 * c(holds, off) - r[-1]) <= .5))
   }
 })
