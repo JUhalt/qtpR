@@ -385,3 +385,64 @@ as.data.frame.qtp_check <- function(x, row.names = NULL, optional = FALSE, what 
     stop("x$", what, " is empty: its check was skipped or not run (see x$flags)", call. = FALSE)
   as.data.frame(tab, row.names = row.names, optional = optional)
 }
+
+#' Plot the direct test of the commitments
+#'
+#' Draws the table `founder` of a [qtp_check()] result: for each commitment the
+#' mean of its later sources with its interval, and the commitment itself. This
+#' is the picture of the check `commitment_off` ("Is a commitment off?" in
+#' [qtp_check()]).
+#'
+#' The short line through a commitment is \eqn{\pm 1.96} times its
+#' `commitment_sd`. The color says whether the t test rejects the commitment
+#' after Holm's correction (`p_holm` < .05). A commitment copied from an
+#' estimate of the data is not tested. A commitment that is not rejected is not
+#' confirmed: look at the width of the interval. Commitments with fewer than 3
+#' later sources have no interval and are left out.
+#'
+#' @param x A result of [qtp_check()] that includes the check group
+#'   `"comparability"`.
+#' @param y,... Unused.
+#' @return A ggplot object (ggplot2 must be installed).
+#' @family program
+#' @examples
+#' samples <- read.csv(system.file("extdata", "tpb-ib-samples.csv", package = "qtpR"))
+#' reviews <- read.csv(system.file("extdata", "tpb-ib-reviews.csv", package = "qtpR"))
+#' members <- read.csv(system.file("extdata", "tpb-ib-membership.csv", package = "qtpR"))
+#' fit <- suppressWarnings(qtp_reviews(samples, reviews, membership = members))
+#' chk <- qtp_check(fit, checks = "comparability", B = 0)
+#' if (requireNamespace("ggplot2", quietly = TRUE)) plot(chk)
+#' @export
+plot.qtp_check <- function(x, y, ...) {
+  if (!requireNamespace("ggplot2", quietly = TRUE)) stop("Install ggplot2 to plot checks", call. = FALSE)
+  d <- x$founder
+  d <- d[!is.na(d$source_lo), , drop = FALSE]
+  if (!NROW(d))
+    stop("The result has no commitment with later estimates from 3 or more sources to plot. ",
+         "The check group 'comparability' makes this table.", call. = FALSE)
+  states <- c("rejected", "not rejected", "not tested (copied from an estimate)")
+  d$state <- factor(ifelse(is.na(d$p_holm), states[3L], ifelse(d$p_holm < .05, states[1L], states[2L])), states)
+  reviews <- identical(x$settings$fit_class, "qtp_review_fit")
+  name <- if (reviews) d$relation else ifelse(is.na(d$anchor), d$relation, paste0(d$relation, " (", d$anchor, ")"))
+  # Versions with one name are told apart by their year, then by their number
+  again <- name %in% name[duplicated(name)]
+  name[again] <- paste0(name[again], ifelse(is.na(d$anchor_year[again]), "", paste0(" ", d$anchor_year[again])))
+  number <- stats::ave(seq_along(name), name, FUN = seq_along)
+  name <- paste0(name, ifelse(number > 1L, paste0(" #", number), ""))
+  name <- paste0(name, "\n", d$sources, if (reviews) " later papers" else " later sources")
+  d$name <- factor(name, rev(name))
+  aes <- ggplot2::aes
+  ggplot2::ggplot(d, aes(y = .data$name)) +
+    ggplot2::geom_linerange(aes(xmin = .data$source_lo, xmax = .data$source_hi), colour = "grey60", linewidth = 2.5, alpha = .5) +
+    ggplot2::geom_point(aes(x = .data$source_mean), shape = 21, fill = "white", colour = "grey30", size = 2.5) +
+    ggplot2::geom_linerange(aes(xmin = .data$delta - stats::qnorm(.975) * .data$commitment_sd,
+                                xmax = .data$delta + stats::qnorm(.975) * .data$commitment_sd, colour = .data$state), show.legend = FALSE) +
+    ggplot2::geom_point(aes(x = .data$delta, colour = .data$state, shape = .data$state), size = 3) +
+    ggplot2::scale_colour_manual(values = stats::setNames(c(plot_colours[["contrast"]], plot_colours[["main"]], "grey55"), states), name = "Commitment") +
+    ggplot2::scale_shape_manual(values = stats::setNames(c(17, 18, 15), states), name = "Commitment") +
+    ggplot2::labs(x = "Effect (analysis scale)", y = NULL,
+                  caption = sprintf("Circle and bar: mean of the later %s with its %s%% interval. Colored mark and line: the commitment +/- 1.96 SD.",
+                                    if (reviews) "papers" else "sources", format(100 * x$settings$level))) +
+    ggplot2::theme_minimal(base_size = 12) +
+    ggplot2::theme(legend.position = "bottom", plot.title.position = "plot", plot.caption.position = "plot")
+}

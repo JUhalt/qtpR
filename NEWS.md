@@ -8,6 +8,12 @@
 * **Does a supplied tau fit?** The new check `tau_supplied` compares the spread of the estimates with a tau that you supply, and gives the values of one common tau that would fit. The table `tau` then has the columns `Q_supplied` and `p_supplied`.
 * `pet` now says in its message how often chance alone gives a finding with your number of relations (about 26% with six).
 
+## New pictures
+
+* `plot(fit, type = "benchmark")` draws each commitment of a `qtp()` fit as a line from its year on, with the estimates it had to forecast, and marks those outside their 95% predictive interval.
+* `plot()` works on the result of `qtp_check()`. It draws the new test `commitment_off`: each commitment next to the mean of its later sources.
+* In the default plot of a review fit the names of the reviews no longer cover each other.
+
 ## Two checks that warned too often
 
 Two checks of `qtp_check()` warned too often although nothing was wrong with the commitment. They now give at most a note where this can happen. The finding, its numbers and its p-value stay the same.

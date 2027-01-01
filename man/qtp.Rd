@@ -339,6 +339,7 @@ summary(fit)
 }
 \seealso{
 Other program:
+\code{\link[=plot.qtp_check]{plot.qtp_check()}},
 \code{\link[=print.qtp_check]{print.qtp_check()}},
 \code{\link[=qtp_aggregate]{qtp_aggregate()}},
 \code{\link[=qtp_check]{qtp_check()}},

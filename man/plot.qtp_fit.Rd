@@ -7,8 +7,9 @@
 \method{plot}{qtp_fit}(
   x,
   y,
-  type = c("accuracy", "calibration", "evidence", "trajectory"),
+  type = c("accuracy", "calibration", "evidence", "trajectory", "benchmark"),
   score = NULL,
+  relations = NULL,
   ...
 )
 }
@@ -21,6 +22,9 @@
 
 \item{score}{For \code{"accuracy"} and \code{"evidence"}, the column passed to
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}.}
+
+\item{relations}{For \code{"benchmark"}, the relations to draw. By default the
+four with the most scored estimates.}
 
 \item{...}{Unused.}
 }
@@ -37,11 +41,21 @@ default the variance-scaled signed TQ (the variance-scaled Bayes factor
 sum when \code{evidence = "bayes"}); choose another with \code{score} (see
 \code{\link[=qtp_trajectory]{qtp_trajectory()}}). \code{"trajectory"} is an alias of \code{"evidence"}.
 }
+\details{
+\code{"benchmark"} shows, for a few relations, each commitment as a line from
+the year it was made, with the estimates by publication year. A pale bar
+is the 95\% predictive interval of a scored estimate. Estimates outside
+their interval have another color and shape. Hollow points were not scored
+(the founding source, estimates before the commitment or without an SE, and
+all others that \code{holdout} leaves out). With a right commitment and a right
+tau about 1 estimate in 20 lies outside.
+}
 \examples{
 if (requireNamespace("ggplot2", quietly = TRUE)) {
   set.seed(1)
   fit <- qtp(qtp_simulate(drift = .02, tau = .05), commitment = "provided")
   plot(fit)
   plot(fit, type = "calibration")
+  plot(fit, type = "benchmark")
 }
 }

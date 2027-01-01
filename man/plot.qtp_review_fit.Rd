@@ -37,7 +37,8 @@ as a horizontal line at its commitment, from its year to the next
 review's year (or the last sample year), with a band of
 \eqn{\pm 1.96 \sqrt{u^2 + \tau^2}} (the commitment's uncertainty and the
 heterogeneity of true effects, the median over its rows) and a dashed
-line at its cutoff year. Theory values are drawn in a second color.
+line at its cutoff year. A thin line joins each review to its name at the
+top. Theory values are drawn in a second color.
 }
 \details{
 \code{type = "accuracy"} draws, for each review, the cumulative CRPS skill

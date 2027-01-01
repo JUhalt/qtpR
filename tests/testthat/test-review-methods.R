@@ -418,3 +418,23 @@ test_that("review fits plot checkpoints, accuracy and calibration", {
   expect_no_error(ggplot2::ggplot_build(plot(none, type = "accuracy")))
   expect_error(plot(none, type = "accuracy", score = "skill_crps"), "reference = 'none'")
 })
+
+test_that("the names of the reviews stand apart above the data", {
+  skip_if_not_installed("ggplot2")
+  points <- data.frame(relation = "r", year = c(1990, 2010), lower = 0, upper = 1)
+  lines <- data.frame(relation = "r", review_id = c("First2000", "Second2001", "Third2001", "Last2009"),
+                      start = c(2000, 2001, 2001, 2009), end = 2010, cutoff = 1999, lower = .2, upper = .8)
+  out <- place_labels(lines, points)
+  expect_equal(out$label_end, lines$start + 20 * .015 * (nchar(lines$review_id) + 1))
+  # Each name is higher than the later reviews that start within its width
+  expect_equal(out$label_y, 1 + .065 * c(3, 1, 2, 1))
+  expect_true(all(out$top == 1 + .4 * .065))
+  # Without another review in the way every name is on the first line, in each panel
+  far <- place_labels(transform(lines[c(1, 4), ], relation = c("r", "s")), rbind(points, transform(points, relation = "s", upper = 3)))
+  expect_equal(far$label_y, c(1 + .065, 3 + 3 * .065))
+  fit <- fit_example(tau = .05)
+  built <- plot(fit)
+  text <- Filter(function(l) inherits(l$geom, "GeomText"), built$layers)[[1]]$data
+  expect_identical(text$review_id, fit$reviews$review_id)
+  expect_true(all(text$label_y > max(fit$samples$estimate + 1.96 * fit$samples$se)))
+})
