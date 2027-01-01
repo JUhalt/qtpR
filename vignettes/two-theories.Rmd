@@ -13,12 +13,12 @@ options(width = 100)
 num <- function(x, d = 2) sub("^(-?)0\\.", "\\1.", formatC(round(x, d) + 0, digits = d, format = "f"))
 ```
 
-Many theories in psychology say that an effect exists, but not how large it is. Two theories about decisions do name a number. This guide follows them through 25 years of later studies. It shows each step, from the plan to the report.
+Many theories in psychology say that an effect exists, but not how large it is. Two theories about decisions do name a number. This guide follows them through later studies: from 2000 to 2024 for inequality aversion, and from 2007 to 2017 for loss aversion. It shows each step, from the plan to the report. If `qtp_test()` is new to you, read `vignette("stated-number")` first.
 
 **In short**
 
 - **Loss aversion, 2.25 (1992): off.** Thirty-two later articles average 1.80.
-- **Inequality aversion, .315 (1999) and .24 (2004): both hold** for individual decisions. The studies differ so much that they cannot tell the two numbers apart.
+- **Inequality aversion, .315 (1999) and .24 (2004): both hold** for individual decisions, but the support is weak. The studies differ so much that they cannot tell the two numbers apart.
 - **One odd study can make a number look good.** In one analysis the stated number beat the running average only because a single extreme study had spoiled that average.
 - None of this says whether the theories are true. The results are about the numbers.
 
@@ -27,10 +27,14 @@ Many theories in psychology say that an effect exists, but not how large it is. 
 | Theory | What the number means | Number | Where it comes from |
 |---|---|---|---|
 | Inequality aversion (Fehr & Schmidt, 1999) | How much people dislike having *more* than others (the parameter *beta*) | .315 | Our average of four types of persons in the article of 1999. The authors chose the types to agree with earlier experiments |
-| Inequality aversion, simpler version | The same | .24 | Our average of the two types of persons that the authors used from 2004 on |
+| Inequality aversion, simpler version (Fehr & Schmidt, 2004) | The same | .24 | Our average of the two types of persons that the authors used from 2004 on |
 | Loss aversion (Tversky & Kahneman, 1992) | How much more a loss weighs than a gain of the same size | 2.25 | The median of 25 persons in one study. Later work treats it as the standard value |
 
-So none of the numbers was *deduced* from a theory. This is common, and a report should say it.
+**What beta means.** It is not a regression weight. Suppose you already have more than another person, and you get one euro more. With a beta of 0 this euro is worth a full euro to you. With .315 it is worth only .685 euro, because you dislike the larger distance. A negative beta means that you *like* to have more than others.
+
+**How we got .315 and .24.** The types of 1999 are 30% of persons with a beta of 0, 30% with .25 and 40% with .6. The average is .3 × .25 + .4 × .6 = .315. The earlier experiments also allow other averages, from about .27 to .62. The simpler version has 60% with 0 and 40% with .6, so its average is .24.
+
+So none of the numbers was *deduced* from a theory. This is common, and a report should say it. The number 2.25 is even the estimate of one study. We test it as a claim about the average only because later work uses it as the standard value.
 
 ## Step 1: write the plan first
 
@@ -44,9 +48,11 @@ Before we read any estimate, we fixed in writing ([the plan](https://github.com/
 
 The plan also says what was known before. Published averages existed, so this is an illustration and not a blind test.
 
+**The plan was not perfect.** In our first run the average beta in games was 769. The file marks a missing value with the number 9999, and our script took it for an estimate. We kept the output of this run, added two corrections to the plan, and ran the script again. That output already contained most of the results. So look for such codes before you start, and say so if you have to correct your plan.
+
 ## Step 2: the data
 
-The later estimates of beta come from an open data set by Nunnari and Pozzi (2026). The package holds our short version, with one row per article.
+The later estimates of beta come from an open data set by Nunnari and Pozzi (2026). The package holds our short version, with one row per article and setting. `estimate` is the average of the estimates in the article, `se` the average of their standard errors, and `averaged` says how many estimates were averaged.
 
 ```{r data}
 library(qtpR)
@@ -66,13 +72,17 @@ sheet <- rbind(later_than(.315, 1999), later_than(.24, 2004))
 fit <- qtp(sheet, commitment = "provided")
 ```
 
+`delta_se = 0` says that the number was stated without an uncertainty. `anchor_type = "theory_derived"` tells the package that the number comes from outside the sheet. Our numbers were not deduced from the theory, so the label `"historical"` with `anchor_id = "external"` would be more exact. The results are the same.
+
 Look at the studies before you test anything:
 
 ```{r plot, fig.alt = "Four panels, one for each number and setting. The later articles are points in order of time around the line of the stated number. In games, one article of 2008 lies near 2, far above all others, which lie between .11 and .42. In individual decisions most articles lie between 0 and .65, and one article of 2016 lies near -.7.", fig.height = 5}
 plot(fit, type = "benchmark")
 ```
 
-Two articles lie far from the rest: Bellemare et al. (2008) in games and He and Wu (2016) in individual decisions. The plan says that they stay. But now we know where to look.
+The diamond and the line are the stated number (the package calls it the *commitment*). Each point is one article. The thin line through it is the 95% interval for the error of this study. The pale bar is the *95% predictive interval*: if the number is right, about 95 of 100 later articles should lie inside it. It is wide because studies also differ for real. A red triangle lies outside its bar.
+
+Two articles lie far from the rest: Bellemare et al. (2008) in games and He and Wu (2016) in individual decisions. (For .24, two more articles lie just outside their bars, near .63. They are not far from the others.) The plan says that all of them stay. But now we know where to look.
 
 ## Step 3: is the number right?
 
@@ -87,27 +97,43 @@ at <- function(r) as.list(res[res$relation == r, ])
 i315 <- at("individual decisions 0.315"); i24 <- at("individual decisions 0.24")
 g315 <- at("games 0.315"); g24 <- at("games 0.24")
 sd_i <- sd(beta$estimate[beta$setting == "individual decisions"])
+reach <- qt(1 - .05 / 8, 15) * sd_i / sqrt(16)   # "off" needs p < .05 after Holm's correction for four tests
 rest <- range(beta$estimate[beta$setting == "games" & beta$source_id != "Bellemare et al. (2008)"])
 stopifnot(i315$reading == "holds", i24$reading == "holds", g315$reading == "not decided", g24$reading == "not decided",
           i315$bf_low < 3, i24$bf_low < 3)
 ```
 
-**Individual decisions: both numbers hold.** The `r i315$sources` articles average `r num(i315$mean)`. How can .315 and .24 both be supported? "Holds" means *close*, not *exact*. The articles differ with a standard deviation of `r num(sd_i)`, and the two numbers are only .075 apart. That is less than a quarter of this spread. The data cannot tell them apart. And the support is weak: with other settings of the Bayes factor it falls below 3 (`r num(i315$bf_low, 1)` and `r num(i24$bf_low, 1)`).
+(The table prints .315 as 0.32.)
 
-**Games: not decided.** The article of 2008 has an average of `r num(max(beta$estimate))`, and all others lie between `r num(rest[1])` and `r num(rest[2])`. This one value makes the interval so wide that nothing can be decided.
+**Individual decisions: both numbers hold.** The `r i315$sources` articles average `r num(i315$mean)`. How can .315 and .24 both be supported? "Holds" means *close*, not *exact*. The articles differ with a standard deviation of `r num(sd_i)`, and the two numbers are only .075 apart. That is less than a quarter of this spread. The data cannot tell them apart.
+
+And the support is weak, for three reasons:
+
+- **The Bayes factor depends on a choice:** how far off the other values may be (the *width*, see `vignette("stated-number")`). With a width of 0.5 and not 0.71 it falls below 3 (`bf_low`):
+
+```{r range}
+as.data.frame(result)[c("relation", "bf", "bf_low", "bf_high")]
+```
+
+- **Both readings changed in our planned checks.** Without the estimates that give one value for all persons together, .315 was "not decided". When we added the articles whose SE had to be estimated, .24 was "not decided".
+- **One odd study matters.** Without the article of 2016 the average is .35, and .24 is "not decided".
+
+**Games: not decided.** The article of 2008 has an average of `r num(max(beta$estimate))`, and all others lie between `r num(rest[1])` and `r num(rest[2])`. This one value makes the interval very wide. But without it (one of our planned checks) both readings are still "not decided": 11 articles are left for .315 and 8 for .24. There are too few articles. With fewer than 9, no number can be supported at all.
 
 ## Step 4: does the number forecast better than the average of earlier studies?
 
+The *running average* is a meta-analysis of all articles in the sheet from earlier years. It is the rival that the stated number has to beat. The *CRPS* is a score for a forecast: roughly the distance between the forecast and the result, so small is good. The *CRPS skill* is the CRPS of the running average minus that of the stated number. It has the unit of the estimates, here beta. The *log skill* does the same with another score, which punishes big misses more.
+
 ```{r skill}
 skill <- function(fit) {
-  r <- subset(fit$rows, included & !is.na(skill_crps))
-  s <- aggregate(skill_crps ~ relation, r, function(x) c(articles = length(x), mean = mean(x), se = sd(x) / sqrt(length(x))))
-  data.frame(relation = s$relation, round(s$skill_crps, 3))
+  s <- qtp_aggregate(fit, by = "relation")
+  data.frame(relation = s$group, articles = s$skill_n, crps = round(s$skill_crps, 3), se = round(s$skill_crps_se, 3),
+             log = round(s$skill_log, 2), log_se = round(s$skill_log_se, 2))
 }
 skill(fit)
 ```
 
-Positive values mean that the stated number forecast the later articles better than the running average did. In games both numbers look very good. Should we celebrate? First look at what happens without the one extreme article. **This step was not in the plan**, and a report has to say so.
+Positive values mean that the stated number forecast the later articles better than the running average did. The first articles do not count, because nothing came before them. In games both numbers look very good on the CRPS. Should we celebrate? The log skill of .315 already gives a warning: .04 with an SE of .57 is no clear advantage. So look at what happens without the one extreme article. **This step was not in the plan**, and a report has to say so.
 
 ```{r without}
 without <- subset(sheet, source_id != "Bellemare et al. (2008)")
@@ -117,13 +143,19 @@ skill(qtp(without, commitment = "provided"))
 ```{r skill-numbers, include = FALSE}
 with_it <- skill(fit); less <- skill(qtp(without, commitment = "provided"))
 v <- function(d, r, k) d[[k]][d$relation == r]
-stopifnot(v(with_it, "games 0.315", "mean") > 2 * v(with_it, "games 0.315", "se"),
-          abs(v(less, "games 0.315", "mean")) < v(less, "games 0.315", "se"))
+older <- skill(qtp(transform(subset(beta, setting == "games"), relation = "games", delta = .24, delta_se = 0,
+                             anchor_type = "theory_derived", anchor_year = 2004), commitment = "provided"))
+stopifnot(v(with_it, "games 0.315", "crps") > 2 * v(with_it, "games 0.315", "se"),
+          abs(v(less, "games 0.315", "crps")) < v(less, "games 0.315", "se"))
 ```
 
-The advantage of .315 in games is gone: it falls from `r num(v(with_it, "games 0.315", "mean"), 3)` to `r num(v(less, "games 0.315", "mean"), 3)`. The extreme study had pulled the *running average* away, and all later forecasts of that average were bad. The stated number did not move. So it won because its rival was led astray.
+The advantage of .315 in games is gone: it falls from `r num(v(with_it, "games 0.315", "crps"), 3)` to `r num(v(less, "games 0.315", "crps"), 3)`. The extreme study had pulled the *running average* away, and all later forecasts of that average were bad. The stated number did not move. So it did not win because it was very good. It won because one study had made the average bad.
 
-This is a real strength of a stated number: one odd study cannot move it. But a claim of progress cannot rest on one odd study. `qtp_check(fit)` warns of such cases in its group *Influence*.
+This is a real strength of a stated number: one odd study cannot move it. But a claim of progress cannot rest on one odd study. `print(qtp_check(fit), detail = TRUE)` helps you to find such an article: group 1 lists estimates that lie far from the rest, and group 4 says when the running average is a weak rival. Group 6 (*Influence*) is not enough, because it does not compute the running average again. To see what one article does, leave it out and run `qtp()` again, as above.
+
+**Leave older studies in your sheet.** As planned, our running average starts with the first article *after* the number was stated. This is a disadvantage for the average. For .24 in games it starts with the extreme article of 2008 alone. If the three articles of 2000 and 2002 stay in the sheet, the CRPS skill of .24 is `r num(older$crps, 3)` and not `r num(v(with_it, "games 0.24", "crps"), 3)`. (We calculated this later; it was not planned.) `qtp()` does not score older studies, but the running average uses them.
+
+**Individual decisions: no clear advantage.** For .315 the 95% interval of the CRPS skill just includes 0 (−.001 to .051, with the *t* distribution), and that of the log skill lies just above 0 (.002 to .353). For .24 both intervals include 0. This is no surprise. After some studies their average is a good forecast, too, and with one relation even a right number can hardly beat it (`vignette("when-to-use")`). So a skill near 0 does not speak against a number.
 
 ## Step 5: did the revision do better?
 
@@ -140,11 +172,13 @@ revision <- function(where) {
 rbind(revision("games"), revision("individual decisions"))
 ```
 
-There is no sign that one version forecasts better. This is an honest answer to a good question: with so few studies, and so much difference between them, a change of .075 cannot be judged. The authors say that the change was made to simplify the analysis. It did not rest on new evidence.
+There is no sign that one version forecasts better. This is an honest answer to a good question: with so few studies, and so much difference between them, a change of .075 cannot be judged. The authors write that the main reason for the change was to simplify the analysis, and they reject the claim that they fitted the values to new data (Fehr & Schmidt, 2010).
 
 ## Loss aversion: a number that is off
 
-For loss aversion we used the data of Brown et al. (2024). They show no license, so the package does not hold them. We report only our results ([the record](https://github.com/JUhalt/qtpR/blob/main/studies/theory-numbers/report/RECORD.md)):
+For loss aversion we used the data of Brown et al. (2024). They show no license, so the package does not hold them. We report only our results ([the record](https://github.com/JUhalt/qtpR/blob/main/studies/theory-numbers/report/RECORD.md)).
+
+Loss aversion is a ratio: 2 means "twice as much", and ½ is as far from 1 as 2 is. Such values are analyzed as logarithms. So we entered `log(estimate)`, the SE divided by the estimate, and `log(2.25)` as the number. The average is changed back with `exp()`. It is a geometric mean (the ordinary mean of the same articles is 1.90, which is also off). The two CRPS values in the table are on the log scale. Do the same with your own ratios.
 
 | | |
 |---|---|
@@ -156,20 +190,20 @@ For loss aversion we used the data of Brown et al. (2024). They show no license,
 | CRPS skill against the running average (SE) | −.026 (.019) |
 | CRPS gain over "no loss aversion", the number 1 (SE) | .180 (.059) |
 
-This result did not change in any of our checks. Loss aversion itself is not in doubt here: 2.25 forecasts far better than 1. But the later studies average a smaller number. This agrees with what Brown et al. had written.
+This reading did not change in any of our checks. We did not test whether the theory is right. But the later studies average clearly more than 1, the number for "no loss aversion", and 2.25 forecasts them far better than 1 does. Only the number is too high. Brown et al. had already written this.
 
 Note the last row. **A number can be off and still beat "no effect" by far.** That is why a test against zero does not show that a number is right.
 
 ## What to report
 
-> Later studies of individual decisions averaged a beta of `r num(i315$mean)` (`r i315$sources` articles, 95% CI `r num(i315$lo)` to `r num(i315$hi)`). This supports a value close to .315 (Bayes factor `r num(i315$bf, 1)`; `r num(i315$bf_low, 1)` to `r num(i315$bf_high, 1)` for other widths), but also one close to .24 (`r num(i24$bf, 1)`). The studies cannot tell the two versions apart. In games the question is open, because one study with an extreme value makes the interval very wide. The stated value was not deduced from the theory but chosen to agree with experiments before 1999.
+> Later studies of individual decisions averaged a beta of `r num(i315$mean)` (`r i315$sources` articles, 95% CI `r num(i315$lo)` to `r num(i315$hi)`). The data support a value close to .315 (Bayes factor `r num(i315$bf, 1)`; `r num(i315$bf_low, 1)` to `r num(i315$bf_high, 1)` for widths from 0.5 to 1; *t* test, p = `r num(i315$p)`), but also one close to .24 (`r num(i24$bf, 1)`; `r num(i24$bf_low, 1)` to `r num(i24$bf_high, 1)`; p = `r num(i24$p)`). The studies cannot tell the two numbers apart. The support is weak: each of the two readings changed to "not decided" in at least one check. In games the question is open: there are only `r g315$sources` and `r g24$sources` articles, and one of them has an extreme value. The theory does not state these numbers. They are our averages of the types of persons that its authors described. The types of 1999 were chosen to agree with earlier experiments.
 
 ## What this example teaches
 
-1. **Write the plan first.** Most decisions here could be made in two ways, and one of our checks changed a reading for inequality aversion.
-2. **"Holds" means close.** When studies differ a lot, several numbers hold at the same time.
-3. **Look at single studies** before you believe a good score.
-4. **State a number that can fail.** The number 2.25 failed, and this taught more than the numbers that could not be told apart.
+1. **Write the plan first.** Most decisions here could be made in two ways. Three of our five checks changed a reading for inequality aversion. Without a plan we could have chosen the result that we liked.
+2. **"Holds" means close.** When studies differ a lot, several numbers hold at the same time. Here every number from about .22 to .35 would.
+3. **Look at single studies** before you believe a good score or a reading.
+4. **State a number that can fail, and ask what your studies can show.** The number 2.25 was off after 32 articles. The numbers .315 and .24 could have failed, too. But with these 16 articles only a number below about `r num(i315$mean - reach)` or above about `r num(i315$mean + reach)` would have been "off".
 
 ## References
 
@@ -177,6 +211,10 @@ Brown, A. L., Imai, T., Vieider, F. M., & Camerer, C. F. (2024). Meta-analysis o
 
 Fehr, E., & Schmidt, K. M. (1999). A theory of fairness, competition, and cooperation. *Quarterly Journal of Economics, 114*(3), 817–868. https://doi.org/10.1162/003355399556151
 
-Nunnari, S., & Pozzi, M. (2026). *Replication package for "Meta-analysis of distributional preferences"* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20206066 (CC BY 4.0; changed: averaged per article)
+Fehr, E., & Schmidt, K. M. (2004). Fairness and incentives in a multi-task principal–agent model. *Scandinavian Journal of Economics, 106*(3), 453–474. https://doi.org/10.1111/j.0347-0520.2004.00372.x
+
+Fehr, E., & Schmidt, K. M. (2010). On inequity aversion: A reply to Binmore and Shaked. *Journal of Economic Behavior & Organization, 73*(1), 101–108. https://doi.org/10.1016/j.jebo.2009.12.001 (we read the version of 2009, https://epub.ub.uni-muenchen.de/13296/, p. 9)
+
+Nunnari, S., & Pozzi, M. (2026). *Replication package for "Meta-analysis of distributional preferences"* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20206066 (CC BY 4.0; changed: rows selected, estimates averaged per article)
 
 Tversky, A., & Kahneman, D. (1992). Advances in prospect theory: Cumulative representation of uncertainty. *Journal of Risk and Uncertainty, 5*(4), 297–323. https://doi.org/10.1007/BF00122574

@@ -80,11 +80,17 @@ The first run (script of commit 7d469fb) gave an average beta of 769. The reason
 
 No other rule changed. What the first run had already shown: all results for loss aversion, which the corrections do not touch, and check A for individual decisions, which has no row with 9999. There .24 got "holds" and .315 "not decided", with a mean of .23 from 12 articles.
 
+**Added after the record:** this list was not complete. Check E of the first run leaves out one article at a time. Without the article with the code 9999 it gave the corrected result. So its table already showed the final p values, Bayes factors and readings of all four tests of beta. The corrections do not depend on them: 9999 is a code for a missing value, and the source leaves these rows out, too.
+
 ## References
 
 Brown, A. L., Imai, T., Vieider, F. M., & Camerer, C. F. (2024). Meta-analysis of empirical estimates of loss aversion. *Journal of Economic Literature, 62*(2), 485–516. https://doi.org/10.1257/jel.20221698
 
 Fehr, E., & Schmidt, K. M. (1999). A theory of fairness, competition, and cooperation. *Quarterly Journal of Economics, 114*(3), 817–868. https://doi.org/10.1162/003355399556151
+
+Fehr, E., & Schmidt, K. M. (2004). Fairness and incentives in a multi-task principal–agent model. *Scandinavian Journal of Economics, 106*(3), 453–474. https://doi.org/10.1111/j.0347-0520.2004.00372.x (added after the record)
+
+Fehr, E., & Schmidt, K. M. (2010). On inequity aversion: A reply to Binmore and Shaked. *Journal of Economic Behavior & Organization, 73*(1), 101–108. https://doi.org/10.1016/j.jebo.2009.12.001 (added after the record; the version of 2009, https://epub.ub.uni-muenchen.de/13296/, has the two distributions and the reason for the change on p. 9)
 
 Nunnari, S., & Pozzi, M. (2026). *Replication package for "Meta-analysis of distributional preferences"* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20206066
 

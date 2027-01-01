@@ -11,7 +11,7 @@ Values of loss aversion are on the scale of the ratio; its tau is on the log sca
                       A: definition, kind inequality .315 (1999), individual decisions      12 0.233  0.0290 0.436 3.93e-01 1.000000 2.49197 1.99744 3.23312   3.48 1.00e+01 not decided     11    0.02025       0.00891    0.2032       0.0841 0.130       0.727
                       A: definition, kind                 inequality .24 (2004), games       7 0.493 -0.1330 1.118 3.61e-01 1.000000 1.93384 1.62066 2.40931   2.83 3.18e+00 not decided      6    0.44388       0.21350    1.9829       1.0557 0.348       1.000
                       A: definition, kind  inequality .24 (2004), individual decisions      12 0.233  0.0290 0.436 9.38e-01 1.000000 3.47066 2.67334 4.64530   3.48 1.52e+01       holds     11    0.01889       0.02323    0.1297       0.2608 0.130       0.818
-                B: every kind of estimate                   loss aversion, 2.25 (1992)     119 1.915  1.7504 2.095 5.57e-04 0.002786 0.02825 0.02330 0.03646   9.83 2.38e+23         off    118   -0.01932       0.01190   -0.0973       0.0558 0.359       0.542
+                B: every kind of estimate                   loss aversion, 2.25 (1992)     102 1.884  1.7331 2.049 5.70e-05 0.000285 0.00325 0.00285 0.00402   9.12 2.63e+22         off    101   -0.02083       0.01168   -0.0929       0.0494 0.371       0.545
                 B: every kind of estimate                inequality .315 (1999), games      12 0.411  0.0820 0.740 5.34e-01 1.000000 2.91585 2.29396 3.83898   3.48 1.85e+01 not decided     11    0.08329       0.02576    0.0471       0.5572 0.248       0.727
                 B: every kind of estimate inequality .315 (1999), individual decisions      16 0.291  0.1130 0.470 7.82e-01 1.000000 3.78004 2.88235 5.09860   3.92 1.09e+02       holds     14    0.02511       0.01308    0.1766       0.0854 0.206       0.714
                 B: every kind of estimate                 inequality .24 (2004), games       9 0.442 -0.0180 0.902 3.41e-01 1.000000 2.05716 1.69942 2.59968   3.11 5.01e+00 not decided      8    0.37679       0.15444    2.1153       0.9434 0.292       0.875
@@ -37,7 +37,7 @@ Values of loss aversion are on the scale of the ratio; its tau is on the log sca
   1187    0.2253
    320    0.1702
   1145    0.4632
-  -183   20.1091
+  -650   16.1611
    936    0.8843
   2670    0.5289
    466    0.2398

@@ -10,7 +10,7 @@
 * The new guide `vignette("stated-number")` shows how to read and report the two answers. `qtp_report()` has the new argument `test`.
 * The help of `qtp_hq()` now warns against adding its Bayes factors over studies to test a number. When true effects differ, the sum can favor a stated .20 by more than 10 to 1 although the average is 0. The function itself did not change.
 
-* The new guide `vignette("two-theories")` follows two theories that state a number, loss aversion and inequality aversion, from the plan to the report. Its data are in `inst/extdata/inequality-beta.csv`, a short version of an open data set by Nunnari and Pozzi (2026). The record is in `studies/theory-numbers`.
+* The new guide `vignette("two-theories")` follows two theories that state a number, loss aversion and inequality aversion, from the plan to the report. The data for inequality aversion are in `inst/extdata/inequality-beta.csv`, a short version of an open data set by Nunnari and Pozzi (2026). The data for loss aversion show no license and are not included. The record is in `studies/theory-numbers`.
 
 ## Two new tests in `qtp_check()`
 

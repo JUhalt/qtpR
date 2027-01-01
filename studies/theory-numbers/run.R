@@ -128,7 +128,7 @@ closer$se[closer$iqr] <- closer$se[closer$iqr] / 1.35^2
 checks <- list(
   analyse(all_rows[(is_loss & all_rows$has_se & all_rows$kind == "median") |
                    (!is_loss & all_rows$has_se & all_rows$kind %in% c("mean", "mixture")), ], "A: definition, kind"),
-  analyse(all_rows[all_rows$has_se, ], "B: every kind of estimate"),
+  analyse(all_rows[all_rows$has_se & (!is_loss | all_rows$definition == "Tversky-Kahneman"), ], "B: every kind of estimate"),
   analyse(all_rows[(is_loss & all_rows$kind == "median" & all_rows$definition == "Tversky-Kahneman") |
                    (!is_loss & all_rows$kind != "median"), ], "C: with imputed SEs"),
   analyse(closer[main_loss | main_beta, ], "D: smaller SEs from interquartile ranges"))
