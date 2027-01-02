@@ -2602,22 +2602,14 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
 # Are there more results just above the line of significance (z = 1.96 in the
 # direction of the commitment) than just below it, compared with normal effects
 # of the relation's own mean and Paule-Mandel tau? The test, its window of 1
-# and its cut-off are fixed in studies/sim24-selection-line; functions.R there
-# has the same formulas. `power` is the chance to find selection that publishes
-# 1 in 5 of the results below the line, given the results in the window.
-check_significance_line <- function(y, s, relation, window = 1) {
+# and its cut-off are fixed in studies/sim24-selection-line. Two parts come from
+# studies/sim25-rounded-results: an estimate typed with 0 to 3 decimals can only
+# take some values, and rows of one source add to the variance. `power` is the
+# chance to find selection that publishes 1 in 5 of the results below the line,
+# given the results in the window.
+check_significance_line <- function(y, s, relation, source = seq_along(y), window = 1) {
+  force(source) # before y gets shorter
   line <- stats::qnorm(.975)
-  # Of z ~ N(mz, sz^2): probability, sum of x and of x^2 over l < x < u, x = z - line
-  part <- function(mz, sz, l, u) {
-    d <- mz - line
-    a <- (l - d) / sz
-    b <- (u - d) / sz
-    P <- ifelse(a > 0, stats::pnorm(-a) - stats::pnorm(-b), stats::pnorm(b) - stats::pnorm(a))
-    fa <- stats::dnorm(a)
-    fb <- stats::dnorm(b)
-    list(P = P, x = d * P + sz * (fa - fb),
-         x2 = (d^2 + sz^2) * P + 2 * d * sz * (fa - fb) + sz^2 * (a * fa - b * fb))
-  }
   m <- t2 <- numeric(length(y))
   for (i in split(seq_along(y), relation)) {
     t2[i] <- tau2_estimate(y[i], s[i]^2, "PM")
@@ -2626,29 +2618,84 @@ check_significance_line <- function(y, s, relation, window = 1) {
   }
   x <- y / s - line
   k <- abs(x) < window
+  out <- list(above = sum(x[k] > 0), below = sum(x[k] <= 0), expected = NA_real_, p = NA_real_, power = NA_real_)
+  if (!any(k)) return(out)
   x <- x[k]
-  out <- list(above = sum(x > 0), below = sum(x <= 0), p = NA_real_, power = NA_real_)
-  if (!length(x)) return(out)
-  mz <- m[k] / s[k]
-  sz <- sqrt(1 + t2[k] / s[k]^2)
-  up <- part(mz, sz, 0, window)
-  lo <- part(mz, sz, -window, 0)
-  W <- pmax(up$P + lo$P, 1e-300)
-  p <- up$P / W
-  e <- (up$x + lo$x) / W
-  eu <- up$x / pmax(up$P, 1e-300)
-  el <- lo$x / pmax(lo$P, 1e-300)
-  cv <- up$x / W - p * e
-  b <- sum(cv) / sum((up$x2 + lo$x2) / W - e^2)
+  y <- y[k]
+  s <- s[k]
+  m <- m[k]
+  sd <- sqrt(t2[k] + s^2)
+  source <- source[k]
+  n <- length(x)
+  # Number of decimals that a value needs, 0 to 3; 4 stands for an exact value
+  digits <- function(v) {
+    d <- rep(4, length(v))
+    for (j in 3:0) d[abs(v * 10^j - round(v * 10^j)) < 1e-9] <- j
+    d
+  }
+  # Gauss-Legendre nodes and weights on (0, 1), from the Jacobi matrix
+  i <- 1:9
+  J <- matrix(0, 10L, 10L)
+  J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- i / sqrt(4 * i^2 - 1)
+  J <- eigen(J, symmetric = TRUE)
+  gx <- window * (J$values + 1) / 2
+  gw <- window * J$vectors[1L, ]^2
+  # The values that each result could have taken in the window, as x = z - line,
+  # with their probabilities: any value if the estimate is exact, otherwise the
+  # multiples of 10^-j that need all j decimals
+  dy <- digits(y)
+  nodes <- lapply(seq_len(n), function(r) {
+    if (dy[r] == 4) {
+      v <- c(-gx, gx)
+      return(list(x = v, P = stats::dnorm((v + line) * s[r], m[r], sd[r]) * s[r] * c(gw, gw)))
+    }
+    step <- 10^-dy[r]
+    q <- seq(ceiling((line - window) * s[r] / step), floor((line + window) * s[r] / step))
+    if (dy[r] > 0) q <- q[q %% 10 != 0]
+    v <- q * step / s[r] - line
+    q <- q[abs(v) < window]
+    list(x = q * step / s[r] - line,
+         P = stats::pnorm((q + .5) * step, m[r], sd[r]) - stats::pnorm((q - .5) * step, m[r], sd[r]))
+  })
+  # For one result: share above the line, mean of x, of x above the line and of x^2
+  moments <- function(x, P) {
+    P <- P / max(sum(P), 1e-300)
+    up <- x > 0
+    c(p = sum(P[up]), e = sum(P * x), u = sum((P * x)[up]), x2 = sum(P * x^2))
+  }
+  M <- vapply(nodes, function(a) moments(a$x, a$P), numeric(4))
+  p <- M["p", ]
+  e <- M["e", ]
+  cv <- M["u", ] - p * e
+  b <- sum(cv) / sum(M["x2", ] - e^2)
   info <- sum(p * (1 - p)) - b * sum(cv)
   cut <- stats::qnorm(.95) * sqrt(max(info, 0))
+  top <- ifelse(p > 0, 1 - p - b * (M["u", ] / pmax(p, 1e-300) - e), 0)
   # Not testable: no finding even if every result in the window lay above the line
-  if (!is.finite(info) || info <= 1e-8 || sum(1 - p) - b * sum(eu - e) <= cut) return(out)
-  out$p <- stats::pnorm((sum((x > 0) - p) - b * sum(x - e)) / sqrt(info), lower.tail = FALSE)
-  q <- p / (p + (1 - p) * .2)
-  shift <- (q - p) - b * (q * eu + (1 - q) * el - e)
-  v <- q * ((1 - p) - b * (eu - e))^2 + (1 - q) * (-p - b * (el - e))^2 +
-    b^2 * (q * (up$x2 / pmax(up$P, 1e-300) - eu^2) + (1 - q) * (lo$x2 / pmax(lo$P, 1e-300) - el^2)) - shift^2
+  if (!is.finite(info) || info <= 1e-8 || sum(top) <= cut) return(out)
+  term <- (x > 0) - p - b * (x - e)
+  same <- sum(rowsum(term, as.character(source))^2) - sum(term^2)
+  out$expected <- sum(p)
+  out$p <- stats::pnorm(sum(term) / sqrt(max(info, info + same)), lower.tail = FALSE)
+  # Under selection: a journal sees the exact z. Behind a typed value there are
+  # exact values on both sides of the line
+  ds <- digits(s)
+  both <- dy < 4 & ds < 4
+  step <- function(d) ifelse(both, 10^-pmax(dy, ds), ifelse(d < 4, 10^-pmax(d, 2), 0))
+  sy <- step(dy)
+  ss <- step(ds)
+  S <- vapply(seq_len(n), function(r) {
+    a <- nodes[[r]]
+    v <- (a$x + line) * s[r]
+    lines <- line * (s[r] + ((1:10 - .5) / 10 - .5) * ss[r])
+    d <- outer(v, lines, `-`)
+    above <- rowMeans(if (sy[r] > 0) pmin(pmax(d / sy[r] + .5, 0), 1) else d > 0)
+    moments(a$x, a$P * (.2 + .8 * above))
+  }, numeric(4))
+  q <- S["p", ]
+  ex <- S["e", ]
+  shift <- q - p - b * (ex - e)
+  v <- q * (1 - 2 * p) + p^2 - 2 * b * (S["u", ] - e * q - p * (ex - e)) + b^2 * (S["x2", ] - 2 * e * ex + e^2) - shift^2
   out$power <- stats::pnorm((sum(shift) - cut) / sqrt(max(sum(v), 1e-12)))
   out
 }
@@ -3593,28 +3640,43 @@ check_run <- function(cf, opt) {
                      sprintf(" The estimates are %s, whose SE depends on the correlation itself: that alone can give a finding or hide one, so use Fisher z here (see ?qtp_fisher_z).",
                              if (cf$scale$assumed) "read as raw correlations (every estimate and commitment lies in (-1, 1))" else "raw correlations")))
     }
+    line_of <- "Selection near the line of significance: "
     if (!opt$single_studies) {
-      skip(A, "significance_line", "Selection near the line of significance: for single studies only. If every row is one study, set single_studies = TRUE.")
+      skip(A, "significance_line", paste0(line_of, "for single studies only. If every row is one study, set single_studies = TRUE."))
     } else if (cf$scale$scale == "r") {
-      skip(A, "significance_line", paste0("Selection near the line of significance: not for raw correlations. Use Fisher z (see ?qtp_fisher_z).",
+      skip(A, "significance_line", paste0(line_of, "not for raw correlations. Use Fisher z (see ?qtp_fisher_z).",
                                           if (cf$scale$assumed) " If these are no correlations, name their metric in a metric column."))
     } else {
-      # Relations with 5 or more estimates whose commitments have one direction
       e <- cf$evidence
+      # An average of several effects has no published test of its own
+      averaged <- if (is.null(e$effects)) rep(FALSE, nrow(e)) else !is.na(e$effects) & e$effects > 1
+      # The study that gave the commitment may be known because it was significant
+      key <- function(d) paste(d$relation, d$source_id, sep = "\r")
+      founder <- !averaged & key(e) %in% key(rows)[rows$same_source %in% TRUE]
+      # Relations with 5 or more such estimates and commitments of one direction
       dir <- vapply(split(sign(s$delta), s$relation), function(v) if (length(unique(v)) == 1L) v[1L] else 0, 0)
       dir <- unname(dir[as.character(e$relation)])
-      use <- !is.na(dir) & dir != 0
+      use <- !is.na(dir) & dir != 0 & !averaged & !founder
       use <- use & e$relation %in% names(which(table(e$relation[use]) >= 5L))
-      ln <- check_significance_line(dir[use] * e$estimate[use], e$se[use], e$relation[use])
-      if (is.na(ln$p)) {
-        skip(A, "significance_line", sprintf("Selection near the line of significance: too few results to test (%d within 1 of z = 1.96).",
-                                             ln$above + ln$below))
+      total <- length(unique(e$relation))
+      out_of <- total - length(unique(e$relation[use]))
+      left <- c(if (out_of) sprintf("%d of %d relations (fewer than 5 estimates, or commitments of 0 or of both signs)", out_of, total),
+                if (any(averaged)) sprintf("%d samples whose estimate averages several effects", sum(averaged)),
+                if (any(founder)) sprintf("%d studies that a commitment was taken from", sum(founder)))
+      left <- if (length(left)) sprintf(" Left out: %s.", paste(left, collapse = "; ")) else ""
+      ln <- if (any(use)) check_significance_line(dir[use] * e$estimate[use], e$se[use], e$relation[use], e$source_id[use])
+      if (is.null(ln)) {
+        skip(A, "significance_line", paste0(line_of, "no relation can be used.", left))
+      } else if (is.na(ln$p)) {
+        skip(A, "significance_line", paste0(line_of, sprintf("too few results to test (%d within 1 of z = 1.96).", ln$above + ln$below), left))
       } else {
         flag(A, "significance_line", "program", NA, "p", ln$p, "p >= 0.05", if (ln$p < .05) "note" else "ok",
-             paste0(sprintf("Within 1 of z = 1.96, %d results lie just above the line of significance and %d just below it: %s (p = %s). ",
-                            ln$above, ln$below, if (ln$p < .05) "more above than expected" else "no clear excess above", chk_pf(ln$p)),
-                    if (ln$p < .05) "Selective publication can cause this, and so can stopping once a result is significant." else
-                      sprintf("If only 1 in 5 results below the line were published, this test would find it in about %.0f%% of such records.", 100 * ln$power)))
+             paste0(sprintf("Within 1 of z = 1.96, %d results lie just above the line of significance (about %.0f expected) and %d just below it: %s (p = %s). ",
+                            ln$above, ln$expected, ln$below, if (ln$p < .05) "more above than expected" else "no clear excess above", chk_pf(ln$p)),
+                    if (ln$p < .05) "Selective publication can cause this, and so can stopping once a result is significant. Chance alone does it in up to 7 of 100 records." else
+                      sprintf("This does not show that the record is complete. If only 1 in 5 results below the line were published, this test would find it in %s of such records, provided that the estimates and SEs are those of the published tests.",
+                              if (ln$power > .99) "more than 99%" else sprintf("about %.0f%%", 100 * ln$power)),
+                    left))
       }
     }
     lb <- check_label_table(rows)
