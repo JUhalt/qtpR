@@ -597,6 +597,8 @@ print(x, detail = TRUE) shows each test's result and what to try next;
 
 Only a few checks can give FAIL or WARN: those whose rule rests on published work or on a simulation of ours, and an interval whose bounds are reversed, which is an error by definition. All other cut-offs are conventions: nobody has tested them for this use, or a test showed that they do not support a warning. A figure past one of them is a **note past an untested cut-off**. Read these notes first, because some point to real errors; but do not count them as failures. The table in `?qtp_check` ("Which checks can warn") gives the support for each.
 
+**An example from the output above.** `significance_line` gives a note: 14 results lie just above the line of significance, and about 9 are expected. Selective publication can cause this. But in simulated programs with the layout of these data the note came about as often without selection (.034) as with strong selection (.050). So here it says little.
+
 **A finding is not a verdict on the commitment.** The checks assume normal effects, right SEs and a complete record. In simulations with 20 studies per relation, strong skew (τ = .25) gave at least one finding against a *right* commitment in 87% of programs. When half of the nonsignificant results were unpublished it was up to 85%, and when four in five were, 88% to 100%. Chance gives about 15%. A wrong commitment gives the same findings, so do not dismiss one: look at the estimates, the SEs and the record, and name every explanation that is left (`?qtp_check`, "When a right commitment gets a finding").
 
 `?qtp_check` describes each check and its rule, group by group. The checks:

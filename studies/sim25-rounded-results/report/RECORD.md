@@ -30,6 +30,8 @@ The maintainer decides whether the check enters the package, where, and under wh
 
 If only the estimate or only the SE was typed with two decimals, both tests stayed at or below .055.
 
+In 16 of the 146 cells fewer than half of the programs could be tested, because nearly all results were significant. Their low rates say little about the repair. The largest rate does not change without them.
+
 ## Strong selection is harder to find in typed values
 
 Share of programs with a finding when 1 in 5 results below the line were published, for true means of 0 and .15 (6 relations of 20, tau .10):
@@ -51,7 +53,16 @@ So two decimals hide much of what the check could find. Estimates and SEs with t
 
 Effects were normal in parts B to E. Tau and the mean were the same in all relations of a program. Journals selected by the exact z. The trial runs and what was known before are in section 5 of the protocol.
 
+## After the run
+
+A second review found two gaps. Both are outside the cells of this study, and [sim26](../../sim26-hidden-grids/protocol.md) is about them.
+
+- **Typed values that the code does not recognize:** numbers stored with 4 bytes, four decimals, or seconds changed to milliseconds.
+- **Values that were typed with two decimals and then converted,** for example correlations changed to Fisher z when many studies have the same sample size.
+
+And one sentence of the protocol goes too far. For estimates with a trailing zero (.20 in a sheet with two decimals) the probabilities of section 3 are approximate and not exact. The simulations show no harm.
+
 ## Checks of the code
 
-- The function of the package gives the same p and the same stated chance as the code of this study: largest difference 2e-12 in 79 random records (exact, typed, with one or three rows per source, with and without selection). 41 more records could not be tested in either.
+- The function of the package gives the same p and the same stated chance as the code of this study: largest difference 2e-12 in 79 random records (1e-12 in 120 more records of the second review; the scripts are not kept here) (exact, typed, with one or three rows per source, with and without selection). 41 more records could not be tested in either.
 - A test of the package lists all numbers with at most two decimals one by one and gets the same p.

@@ -2,7 +2,7 @@
 
 Run 2027-01-01 at commit 01c4627 (the protocol, fixed before the run): 413 cells in 44 minutes on 6 cores. `verdict.txt` has the printout of the rules, `cells.csv` all rates.
 
-**Read this first.** A review after the run found that the test gives far more false findings than .114 when estimates and SEs have two decimals and the SEs are smaller than here: .67 with 300 studies and SEs of .03 to .06. [sim25](../../sim25-rounded-results/report/RECORD.md) repairs this: at most .060 in 146 settings. The sentences marked *(review)* come from the same review. No rule and no result of this study was changed.
+**Read this first.** A review after the run found that the test gives far more false findings than .114 when estimates and SEs have two decimals and the SEs are smaller than here: .67 with 300 studies and SEs of .03 to .06. [sim25](../../sim25-rounded-results/report/RECORD.md) repairs this: at most .060 in 146 settings. The sentences marked *(review)* come from the same review. Its scripts are not kept here, so their numbers cannot be checked from this folder. No rule and no result of this study was changed.
 
 ## Verdict: the check may be proposed, as a note
 
