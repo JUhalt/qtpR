@@ -2,7 +2,10 @@
 
 Fixed on 2027-01-02, before the run. The code is in `functions.R` and `run.R`.
 
-*An earlier version of this protocol (commit d00cc3b) was started and stopped after some minutes. No result was read. The reason was the bundled sheet: its Fisher z values have six decimals, and the first version found a typed correlation only if Fisher z had all its decimals. That is rare in real sheets.*
+*Two earlier versions were started and stopped after some minutes. No result was read.*
+
+- *Commit d00cc3b: it found a typed correlation only if Fisher z had all its decimals. The bundled sheet has six decimals, as most real sheets have few.*
+- *Commit bd0c5f0: a mistake in the code. All settings with 3, 4 or 6 decimals had 4. A test of the package found it.*
 
 ## 1. Question
 
@@ -15,7 +18,7 @@ Can the check use the typed correlation, and can it notice hidden steps in a bet
 
 ## 2. The changes
 
-**A. Find the typed correlation.** Fisher z is atanh(r), so tanh(z) gives r back. A correlation r with up to four decimals *fits* an estimate if atanh(r) differs from it by no more than the last decimal of the estimate allows. Some fits are luck: an estimate with three decimals fits a correlation with two decimals in about 1 of 10 cases. So a fit counts only if luck gives it in at most .02 of values, or if more than half of the record fits and luck gives it in at most .25. Then:
+**A. Find the typed correlation.** Fisher z is atanh(r), so tanh(z) gives r back. A correlation r with up to four decimals *fits* an estimate if atanh(r) differs from it by no more than the last decimal of the estimate allows. (An estimate has at least as many decimals as most of its record: .51 is .510 if the others have three.) Some fits are luck: an estimate with three decimals fits a correlation with two decimals in about 1 of 10 cases. So a fit counts only if luck gives it in at most .02 of values, or if more than half of the record fits and luck gives it in at most .25. Then:
 
 - The values that the estimate could have taken are atanh(k x 10^-j) for whole numbers k. The probability of each is that of the interval from atanh((k - .5) x 10^-j) to atanh((k + .5) x 10^-j). This is the calculation of sim25 on the scale of r.
 - Behind the typed r lie exact values in an interval of width 10^-j / (1 - r^2). The stated chance uses this width.
@@ -30,7 +33,7 @@ The standard deviation is sqrt(2 x sum of e(1 - e)), with e the chance for each 
 
 ## 3. What was known before
 
-Two trials with 300 to 500 programs in each of 46 settings. False findings: .000 to .070 in the settings with typed correlations. The repeated share and the explained share were alike where all steps are known (.97 and .97; .74 and .72), and no such program was skipped. With hidden steps .92 to 1.00 were skipped. The stated chance was .135 too low to .005 too high.
+Three trials with 300 to 500 programs in each of 59 settings. False findings: .000 to .070 in the settings with typed correlations. The repeated share and the explained share were alike where all steps are known (.97 and .97; .74 and .72), and no such program was skipped. With hidden steps .16 to 1.00 were skipped. The share was low where the steps were small beside the SEs, and there the test gave few false findings without skipping, too. The stated chance was .135 too low to .005 too high.
 
 ## 4. Settings
 

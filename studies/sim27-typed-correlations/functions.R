@@ -5,6 +5,7 @@
 # y may be rounded itself: r fits if atanh(r) differs from y by no more than that rounding allows. A fit that chance gives in more than .02 of values
 # counts only if more than half of the record fits
 decimals_of_r <- function(y, s, g) { r <- tanh(pmax(pmin(y, 3), -3)); D <- rep(7, length(y)); for (j in 6:2) { a <- y * 10^j; D[abs(a - round(a)) <= 1e-7 * abs(a) + 1e-9] <- j }
+  D <- pmax(D, ceiling(tapply(D, g, median))[as.character(g)])   # .51 is .510 if the others have three decimals
   tol <- 1.01 * pmax(.5 * 10^-D, 1e-7 * abs(y)); d <- rep(99, length(y))
   for (j in 4:1) { q <- round(r, j); fit <- abs(y) < 3 & q != 0 & abs(q) < 1; fit[fit] <- abs(atanh(q[fit]) - y[fit]) <= tol[fit]; luck <- 2 * tol * (1 - r^2) * 10^j
     most <- (rowsum(as.numeric(fit), g) / rowsum(rep(1, length(y)), g))[as.character(g), 1] > .5; d[fit & 10^-j > s * (1 - r^2) / 100 & (luck <= .02 | most & luck <= .25)] <- j }
@@ -44,7 +45,7 @@ corr_test <- function(Y, S, g, src = NULL, h = 1, power = TRUE) {
   v <- q * (1 - 2 * p) + p^2 - 2 * B * ((Q[, "xu"] - e * Q[, "Pu"]) / q0 - p * (ex - e)) + B^2 * (Q[, "x2"] / q0 - 2 * e * ex + e^2) - d^2
   out$power <- ifelse(can, pnorm((add(d) - qnorm(.95) * sqrt(I)) / sqrt(pmax(add(v), 1e-12))), 0); out }
 # More ways to a sheet: the converted values are rounded again
-again <- function(how, dec) function(y, s) { a <- TYPED[[how]](y, s); list(round(a[[1]], dec), pmax(round(a[[2]], dec), 10^-dec)) }
+again <- function(how, dec) { force(how); force(dec); function(y, s) { a <- TYPED[[how]](y, s); list(round(a[[1]], dec), pmax(round(a[[2]], dec), 10^-dec)) } }
 for (d in c(3, 4, 6)) TYPED[[paste("r typed, Fisher z with", d, "decimals")]] <- again("r typed, then Fisher z", d)
 TYPED[["r typed with three decimals, then Fisher z"]] <- function(y, s) list(atanh(round(tanh(y), 3)), s)
 TYPED[["half of the correlations typed, then Fisher z"]] <- function(y, s) list(ifelse(runif(length(y)) < .5, atanh(round(tanh(y), 2)), y), s)
