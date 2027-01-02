@@ -96,3 +96,5 @@ The Python scripts were run from a scratch folder, so their paths must be adjust
 ## License
 
 The effect-size extractions installed with the package (`inst/extdata/`) and kept here (`data-raw/`) are released under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). When you use them, cite qtpR and the original meta-analyses. The package code is GPL-3.
+
+`inst/extdata/inequality-beta.csv` is our short version of an open data set (Nunnari & Pozzi, 2026, <https://doi.org/10.5281/zenodo.20206066>, CC BY 4.0). `data-raw/inequality-beta.R` makes it and says what we changed. When you use it, cite that source.

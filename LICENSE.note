@@ -7,3 +7,9 @@ under the Creative Commons Attribution 4.0 International license (CC BY 4.0,
 https://creativecommons.org/licenses/by/4.0/). When you use them, cite qtpR
 and the original meta-analyses. The copies of these data used as test
 fixtures (tests/testthat/fixtures/) are under the same license.
+
+inst/extdata/inequality-beta.csv is adapted from: Nunnari, S., & Pozzi, M.
+(2026). Replication package for "Meta-analysis of distributional preferences"
+[Data set]. Zenodo. https://doi.org/10.5281/zenodo.20206066, CC BY 4.0.
+Changes: rows were selected, and the estimates of one article were averaged
+(data-raw/inequality-beta.R). When you use it, cite that source.
