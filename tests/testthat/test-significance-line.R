@@ -1,6 +1,9 @@
 # The check significance_line: the test of studies/sim24-selection-line, with
-# the parts for typed values and rows of one source of studies/sim25-rounded-results
-# and for values that hide their rounding of studies/sim26-hidden-grids
+# the parts for typed values and rows of one source of studies/sim25-rounded-results,
+# and for converted and coded values of studies/sim27-converted-results
+
+# Values of x = z - 1.96 that count: not within .03 of p = .05 or p = .01
+counts <- function(x) abs(x) < 1 & abs(x) >= .03 & abs(x - stats::qnorm(.995) + stats::qnorm(.975)) >= .03
 
 line_data <- function() {
   set.seed(4)
@@ -33,9 +36,11 @@ test_that("significance_line agrees with its definition, worked out by numerical
     t2 <- stats::uniroot(Q, c(0, 1), tol = 1e-14)$root
     m <- stats::weighted.mean(r$estimate, 1 / (r$se^2 + t2))
     x <- r$estimate / r$se - line
-    do.call(rbind, lapply(which(abs(x) < 1), function(i) {
+    do.call(rbind, lapply(which(counts(x)), function(i) {
       f <- function(u) stats::dnorm(u + line, m / r$se[i], sqrt(1 + t2 / r$se[i]^2))
-      int <- function(g, lo) stats::integrate(function(u) g(u) * f(u), lo, 1, rel.tol = 1e-11)$value
+      part <- function(g, lo, hi) stats::integrate(function(u) g(u) * f(u), lo, hi, rel.tol = 1e-11)$value
+      p1 <- stats::qnorm(.995) - line
+      int <- function(g, lo) (if (lo < 0) part(g, -1, -.03) else 0) + part(g, .03, p1 - .03) + part(g, p1 + .03, 1)
       W <- int(function(u) 1 + 0 * u, -1)
       e <- int(identity, -1) / W
       p <- int(function(u) 1 + 0 * u, 0) / W
@@ -67,8 +72,8 @@ test_that("estimates with two decimals are compared with the values they can tak
   r <- do.call(rbind, lapply(split(seq_len(120), d$relation), function(i) {
     t2 <- tau2_estimate(d$y[i], d$s[i]^2, "PM")
     m <- stats::weighted.mean(d$y[i], 1 / (d$s[i]^2 + t2))
-    do.call(rbind, lapply(i[abs(d$y[i] / d$s[i] - line) < 1], function(j) {
-      v <- all[short == need[j] & abs(all / d$s[j] - line) < 1]
+    do.call(rbind, lapply(i[counts(d$y[i] / d$s[i] - line)], function(j) {
+      v <- all[short == need[j] & counts(all / d$s[j] - line)]
       half <- .5 * 10^-need[j]
       P <- stats::pnorm(v + half, m, sqrt(t2 + d$s[j]^2)) - stats::pnorm(v - half, m, sqrt(t2 + d$s[j]^2))
       P <- P / sum(P)
@@ -83,7 +88,7 @@ test_that("estimates with two decimals are compared with the values they can tak
   expect_equal(got$expected, sum(r$p))
   # Nothing is unpublished here. Read as exact values, they would speak more for selection
   expect_gt(got$p, .05)
-  expect_lt(check_significance_line(d$y + 1e-7, d$s, d$relation, skip_hidden = FALSE)$p, got$p)
+  expect_lt(check_significance_line(d$y + 1e-7, d$s, d$relation, max_shift = Inf)$p, got$p)
   # Selection is harder to see in typed values, and the stated chance says so
   expect_lt(got$power, published$power)
 })
@@ -92,7 +97,7 @@ test_that("typed values are recognized on every scale and in every storage forma
   set.seed(6)
   d <- data.frame(relation = rep(c("a", "b"), each = 60), s = round(stats::runif(120, .03, .06), 2))
   d$y <- round(.1 + .1 * stats::rnorm(120) + d$s * stats::rnorm(120), 2)
-  test <- function(y, s) unlist(check_significance_line(y, s, d$relation)[c("p", "power", "expected", "repeated", "hidden")])
+  test <- function(y, s) unlist(check_significance_line(y, s, d$relation)[c("p", "power", "expected", "same", "shift", "hidden")])
   got <- test(d$y, d$s)
   expect_false(anyNA(got))
   float <- function(x) readBin(writeBin(x, raw(), size = 4L), "double", length(x), size = 4L)
@@ -116,10 +121,10 @@ test_that("correlations that were typed and changed to Fisher z are found again"
   line <- stats::qnorm(.975)
   t2 <- tau2_estimate(atanh(r), rep(s^2, 120), "PM")
   m <- mean(atanh(r))
-  d <- do.call(rbind, lapply(r[abs(atanh(r) / s - line) < 1], function(v) {
+  d <- do.call(rbind, lapply(r[counts(atanh(r) / s - line)], function(v) {
     k <- if (round(v * 100) %% 10 == 0) 1:9 / 10 else setdiff(1:99, 10 * 1:9) / 100
     h <- if (round(v * 100) %% 10 == 0) .05 else .005
-    k <- k[abs(atanh(k) / s - line) < 1]
+    k <- k[counts(atanh(k) / s - line)]
     P <- stats::pnorm(atanh(k + h), m, sqrt(t2 + s^2)) - stats::pnorm(atanh(k - h), m, sqrt(t2 + s^2))
     P <- P / sum(P)
     u <- atanh(k) / s - line
@@ -145,7 +150,7 @@ test_that("correlations that were typed and changed to Fisher z are found again"
 test_that("values that hide how they were typed are not tested", {
   # Log odds ratios with two decimals, changed to d
   set.seed(8)
-  s <- round(stats::runif(120, .03, .10), 2)
+  s <- round(stats::runif(120, .03, .06), 2)
   y <- round(.15 + .1 * stats::rnorm(120) + stats::rnorm(120) * s, 2)
   test <- function(y, s, source = seq_along(y)) check_significance_line(y, s, rep("a", length(y)), source)
   k <- sqrt(3) / pi
@@ -153,19 +158,40 @@ test_that("values that hide how they were typed are not tested", {
   expect_true(got$hidden)
   expect_true(is.na(got$p))
   # As typed, the same values repeat as often, and their decimals explain it
-  expect_identical(test(y, s)$repeated, got$repeated)
+  expect_equal(test(y, s)$same, got$same)
   expect_false(test(y, s)$hidden)
   expect_true(test(round(y * k, 4), round(s * k, 4))$hidden)
   # Equal rows of one source are no sign of rounding
   y2 <- .1 + .1 * stats::rnorm(60) + stats::runif(60, .05, .15)
   s2 <- stats::runif(60, .05, .15)
-  expect_identical(test(rep(y2, 2), rep(s2, 2), rep(1:60, 2))$repeated, 0L)
+  expect_identical(test(rep(y2, 2), rep(s2, 2), rep(1:60, 2))$same, 0)
   expect_true(test(rep(y2, 2), rep(s2, 2))$hidden)
   d <- data.frame(relation = "a", source_id = paste0("s", 1:120), year = 2001, estimate = y * k, se = s * k, delta = .2,
                   delta_se = 0, anchor_type = "theory_derived", anchor_year = 2000, metric = "d")
   f <- line_flag(d, single_studies = TRUE)
   expect_identical(f$severity, "skipped")
-  expect_match(f$message, "share their z with another study.*Use three or more decimals before you convert an estimate")
+  expect_match(f$message, "pairs from different sources have the same z.*Use three or more decimals at every step")
+})
+
+test_that("results known only as p < .05 or p < .01 do not count", {
+  set.seed(1)
+  n <- round(exp(stats::runif(300, log(50), log(400))))
+  s <- 1 / sqrt(n - 3)
+  g <- rep(c("a", "b", "c"), each = 100)
+  y <- rep(c(0, .15, .3), each = 100) + .1 * stats::rnorm(300) + s * stats::rnorm(300)
+  # One in three significant results is coded as p = .05 or p = .01
+  k <- y / s > stats::qnorm(.975) & seq_len(300) %% 3 == 0
+  q <- stats::qt(ifelse(y / s > stats::qnorm(.995), .995, .975), n - 2)
+  coded <- ifelse(k, atanh(q / sqrt(q^2 + n - 2)), y)
+  expect_lt(check_significance_line(coded, s, g, gap = 0)$p, .03)
+  got <- check_significance_line(coded, s, g)
+  expect_gt(got$p, .05)
+  expect_gte(got$at_limit, sum(k))
+  d <- data.frame(relation = g, source_id = paste0("s", 1:300), year = 2001, estimate = coded, se = s, delta = .2, delta_se = 0,
+                  anchor_type = "theory_derived", anchor_year = 2000, metric = "z")
+  expect_match(line_flag(d, single_studies = TRUE)$message, paste("Not counted:", got$at_limit, "result(s) within .03 of z = 1.96 or 2.58"), fixed = TRUE)
+  # With 22 or more persons the z of d computed from p = .05 lies in the gap
+  for (n in c(22, 100)) expect_true(stats::qt(.975, n - 2) / sqrt(1 + stats::qt(.975, n - 2)^2 / (2 * n)) - stats::qnorm(.975) < .03)
 })
 
 test_that("rows of one source add to the variance and never lower it", {
@@ -175,7 +201,7 @@ test_that("rows of one source add to the variance and never lower it", {
   # Each result three times under one source: no more evidence than once
   i <- rep(seq_len(nrow(d)), 3)
   three <- check_significance_line(d$estimate[i], d$se[i], d$relation[i], d$source_id[i])
-  apart <- check_significance_line(d$estimate[i], d$se[i], d$relation[i], skip_hidden = FALSE)
+  apart <- check_significance_line(d$estimate[i], d$se[i], d$relation[i], max_shift = Inf)
   expect_lt(apart$p, one$p / 10)
   expect_gt(three$p, apart$p * 10)
   expect_gt(three$p, one$p / 5)
@@ -248,7 +274,8 @@ test_that("reviews of single samples run significance_line by default", {
   f <- suppressWarnings(qtp_check(fit, checks = "comparability", B = 0))$flags
   f <- f[f$check == "significance_line", ]
   expect_identical(nrow(f), 1L)
-  expect_true(as.character(f$severity) %in% c("ok", "note"))
+  # Nearly all results are significant here, so the check cannot say anything
+  expect_match(f$message, "too few results to test (15 within 1 of z = 1.96)", fixed = TRUE)
   f <- suppressWarnings(qtp_check(fit, checks = "comparability", B = 0, single_studies = FALSE))$flags
-  expect_identical(as.character(f$severity[f$check == "significance_line"]), "skipped")
+  expect_match(f$message[f$check == "significance_line"], "for single studies only", fixed = TRUE)
 })

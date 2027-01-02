@@ -2685,13 +2685,15 @@ typed_r_decimals <- function(y, se) {
 # direction of the commitment) than just below it, compared with normal effects
 # of the relation's own mean and Paule-Mandel tau? The test, its window of 1
 # and its cut-off are fixed in studies/sim24-selection-line. Later studies added:
-# typed values, which can only take some values, and rows of one source, which
-# add to the variance (sim25-rounded-results); typed values on every scale
-# (sim26-hidden-grids); correlations that were typed before Fisher z, and no
-# test if more values of z repeat than the known rounding explains
-# (sim27-typed-correlations). `power` is the chance to find selection that
-# publishes 1 in 5 of the results below the line, given the results in the window.
-check_significance_line <- function(y, s, relation, source = seq_along(y), window = 1, skip_hidden = TRUE) {
+# - typed values, which can only take some values, and rows of one source, which
+#   add to the variance (sim25-rounded-results)
+# - typed values on every scale (sim26-hidden-grids)
+# - correlations that were typed before Fisher z; gaps around p = .05 and p = .01,
+#   because "p < .05" is often coded as p = .05; and no test if repeated values
+#   of z can shift it (sim27-converted-results)
+# `power` is the chance to find selection that publishes 1 in 5 of the results
+# below the line, given the results in the window.
+check_significance_line <- function(y, s, relation, source = seq_along(y), window = 1, gap = .03, max_shift = .1) {
   force(source) # before y gets shorter
   line <- stats::qnorm(.975)
   m <- t2 <- numeric(length(y))
@@ -2700,66 +2702,85 @@ check_significance_line <- function(y, s, relation, source = seq_along(y), windo
     w <- 1 / (s[i]^2 + t2[i])
     m[i] <- sum(w * y[i]) / sum(w)
   }
+  # Every typed value is set to what was typed: values stored with 4 bytes differ
   dr <- typed_r_decimals(y, s)
   from_r <- dr < 99
+  dy <- ifelse(from_r, 99, typed_decimals(y, s))
+  ds <- typed_decimals(s, s)
   if (any(from_r)) y[from_r] <- atanh(round(tanh(y[from_r]), dr[from_r]))
+  if (any(dy < 99)) y[dy < 99] <- round(y[dy < 99], dy[dy < 99])
+  if (any(ds < 99)) s[ds < 99] <- round(s[ds < 99], ds[ds < 99])
   x <- y / s - line
-  k <- abs(x) < window
-  out <- list(above = sum(x[k] > 0), below = sum(x[k] <= 0), expected = NA_real_, p = NA_real_, power = NA_real_,
-              repeated = NA_integer_, hidden = FALSE)
+  limits <- c(0, stats::qnorm(.995) - line)
+  at_limit <- function(x) abs(x - limits[1L]) < gap | abs(x - limits[2L]) < gap
+  k <- abs(x) < window & !at_limit(x)
+  out <- list(above = sum(x[k] > 0), below = sum(x[k] <= 0), at_limit = sum(at_limit(x)), expected = NA_real_,
+              p = NA_real_, power = NA_real_, same = NA_integer_, shift = NA_real_, hidden = FALSE)
   if (!any(k)) return(out)
   x <- x[k]
   y <- y[k]
   s <- s[k]
   m <- m[k]
   sd <- sqrt(t2[k] + s^2)
-  source <- as.character(source[k])
+  source <- match(source[k], unique(source[k]))
   dr <- dr[k]
   from_r <- from_r[k]
-  dy <- ifelse(from_r, 99, typed_decimals(y, s))
+  dy <- dy[k]
+  ds <- ds[k]
   n <- length(x)
   # Gauss-Legendre nodes and weights on (0, 1), from the Jacobi matrix
   i <- 1:9
   J <- matrix(0, 10L, 10L)
   J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- i / sqrt(4 * i^2 - 1)
   J <- eigen(J, symmetric = TRUE)
-  gx <- window * (J$values + 1) / 2
-  gw <- window * J$vectors[1L, ]^2
+  # ... and on each part of the window between the gaps
+  from <- c(-window, limits + gap)
+  size <- c(limits - gap, window) - from
+  gx <- as.vector(outer((J$values + 1) / 2, size) + rep(from, each = 10L))
+  gw <- as.vector(outer(J$vectors[1L, ]^2, size))
   # The values that each result could have taken in the window, as x = z - line,
   # with their probabilities: any value if the estimate is exact, otherwise the
   # multiples of 10^-j that need all j decimals, of the estimate or of its r
   nodes <- lapply(seq_len(n), function(r) {
-    if (dy[r] == 99 && !from_r[r]) {
-      v <- c(-gx, gx)
-      return(list(x = v, P = stats::dnorm((v + line) * s[r], m[r], sd[r]) * s[r] * c(gw, gw)))
-    }
+    if (dy[r] == 99 && !from_r[r])
+      return(list(x = gx, P = stats::dnorm((gx + line) * s[r], m[r], sd[r]) * s[r] * gw))
     step <- 10^-(if (from_r[r]) dr[r] else dy[r])
     to_typed <- if (from_r[r]) tanh else identity
     to_used <- if (from_r[r]) function(v) atanh(pmin(v, 1 - 1e-12)) else identity
     q <- seq(ceiling(to_typed((line - window) * s[r]) / step), floor(to_typed((line + window) * s[r]) / step))
     q <- q[q %% 10 != 0]
-    q <- q[abs(to_used(q * step) / s[r] - line) < window]
-    list(x = to_used(q * step) / s[r] - line,
+    v <- to_used(q * step) / s[r] - line
+    k <- abs(v) < window & !at_limit(v)
+    q <- q[k]
+    list(x = v[k],
          P = stats::pnorm(to_used((q + .5) * step), m[r], sd[r]) - stats::pnorm(to_used((q - .5) * step), m[r], sd[r]))
   })
-  # Results that share their z with another source, and how many of them the
-  # known steps explain: each of the others takes this value with some chance
+  # Pairs of results from different sources with the same z: found, minus what the
+  # known decimals explain. The difference has mean 0 if nothing is hidden. On a
+  # hidden grid the test can shift by about 2 * sqrt(n) * (share of such pairs)
   code <- function(z) round(z * 1e6)
+  pairs_same <- function(v, z, source)
+    (sum(rowsum(v, z)^2) - sum(rowsum(v, paste(z, source))^2)) / 2
   z <- code(y / s)
-  one <- z[!duplicated(data.frame(z, source))]
-  out$repeated <- sum(z %in% one[duplicated(one)])
-  steps <- which(dy < 99 | from_r)
-  share <- rep(0, n)
-  own <- rep(0, n)
-  for (r in steps) {
-    P <- nodes[[r]]$P / max(sum(nodes[[r]]$P), 1e-300)
-    i <- match(z, code(nodes[[r]]$x + line))
-    share <- share + ifelse(is.na(i), 0, P[i])
-    own[r] <- if (is.na(i[r])) 0 else P[i[r]]
+  out$same <- found <- pairs_same(rep(1, n), z, source)
+  explained <- both <- 0
+  r <- which(dy < 99 | from_r)
+  if (length(r)) {
+    v <- code(unlist(lapply(nodes[r], `[[`, "x")) + line)
+    P <- unlist(lapply(nodes[r], function(a) a$P / max(sum(a$P), 1e-300)))
+    of <- source[rep(r, vapply(nodes[r], function(a) length(a$x), 1L))]
+    count <- function(key, keys) {
+      o <- table(keys)
+      o <- o[match(key, names(o))]
+      ifelse(is.na(o), 0, o)
+    }
+    explained <- sum(P * (count(v, z) - count(paste(v, of), paste(z, source))))
+    both <- pairs_same(P, v, of)
   }
-  e <- 1 - exp(-pmax(share - own, 0))
-  out$hidden <- out$repeated > sum(e) + .1 * n + 2 * sqrt(2 * sum(e * (1 - e)))
-  if (skip_hidden && out$hidden) return(out)
+  # Two standard deviations of chance are taken off
+  out$shift <- sqrt(n) * (found - explained + both - 2 * sqrt(max(both, 0))) / max(n * (n - 1) / 2, 1)
+  out$hidden <- out$shift > max_shift
+  if (out$hidden) return(out)
   # For one result: share above the line, mean of x, of x above the line and of x^2
   moments <- function(x, P) {
     P <- P / max(sum(P), 1e-300)
@@ -2789,7 +2810,7 @@ check_significance_line <- function(y, s, relation, source = seq_along(y), windo
     ifelse(typed, 10^-pmax(d, ceiling(stats::median(d[typed]))), 0)
   }
   sy <- width(dy) + width(dr) / (1 - ifelse(from_r, tanh(y), 0)^2)
-  ss <- width(typed_decimals(s, s))
+  ss <- width(ds)
   S <- vapply(seq_len(n), function(r) {
     a <- nodes[[r]]
     v <- (a$x + line) * s[r]
@@ -3774,11 +3795,13 @@ check_run <- function(cf, opt) {
                 if (any(founder)) sprintf("%d estimate(s) from studies that a commitment was taken from", sum(founder)))
       left <- if (length(left)) sprintf(" Left out: %s.", paste(left, collapse = "; ")) else ""
       ln <- if (any(use)) check_significance_line(dir[use] * e$estimate[use], e$se[use], e$relation[use], e$source_id[use])
+      if (isTRUE(ln$at_limit > 0))
+        left <- paste0(left, sprintf(" Not counted: %d result(s) within .03 of z = 1.96 or 2.58, because an estimate computed from \"p < .05\" or \"p < .01\" lies there.", ln$at_limit))
       if (is.null(ln)) {
         skip(A, "significance_line", paste0(line_of, "no relation can be used.", left))
       } else if (ln$hidden) {
-        skip(A, "significance_line", paste0(line_of, sprintf("%d of the %d results within 1 of z = 1.96 share their z with another study, more than chance and the decimals explain. So the estimates were rounded before they were converted, and the test could take the rounding for selection. Use three or more decimals before you convert an estimate.",
-                                                             ln$repeated, ln$above + ln$below), left))
+        skip(A, "significance_line", paste0(line_of, sprintf("among the %d results within 1 of z = 1.96, %d pairs from different sources have the same z, more than chance and the decimals explain. Probably values were rounded before they were converted, or one result stands under several sources. The test could take this for selection. Use three or more decimals at every step.",
+                                                             ln$above + ln$below, ln$same), left))
       } else if (is.na(ln$p)) {
         skip(A, "significance_line", paste0(line_of, sprintf("too few results to test (%d within 1 of z = 1.96).", ln$above + ln$below), left))
       } else {
