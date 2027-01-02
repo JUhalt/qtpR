@@ -412,6 +412,35 @@
 #'   read the check when studies with *d* or *g* have nearly the same size:
 #'   with 100 people in each, .77 or more of the relations gave a finding
 #'   (`studies/reference-forms`).
+#' * `significance_line`: for single studies only (`single_studies = TRUE`).
+#'   Are there too many results just above the line of significance? A result
+#'   lies above it when it is significant (two-sided p < .05) in the direction
+#'   of the commitment. If results below the line are published less often,
+#'   their number jumps there. The check compares the results within 1 of
+#'   z = 1.96 with normal effects of the same mean and tau. It uses relations
+#'   with 5 or more estimates. In a simulation without selection it gave a
+#'   finding in at most .07 of programs, also with skewed effects and with
+#'   groups of effects (`studies/sim24-selection-line`).
+#'
+#'   *It needs many studies near the line.* When only 1 in 5 results below the
+#'   line were published, it gave a finding in .52 to .91 of programs with 120
+#'   studies, and in .78 to 1.00 with 240. When half of them were published,
+#'   it mostly missed it. The message of a clean result says how often strong
+#'   selection would be found in a record like yours.
+#'
+#'   *When a finding can be wrong.* Stopping a study once its result is
+#'   significant gives a finding, although nothing is unpublished. So do
+#'   estimates and SEs that are rounded to two decimals (up to .11 of programs)
+#'   and, rarely, studies whose size was planned for the effect (up to .08).
+#'
+#'   *What it cannot see.* It does not find studies that were left out because
+#'   of another result. It needs the z of the test that was published: if the
+#'   estimates were corrected or converted, or the SEs are rough, the jump is
+#'   blurred. Raw correlations are skipped for this reason; use Fisher z.
+#'
+#'   A count of *all* significant results is not offered. Without any
+#'   selection, skewed effects or groups of effects give too many of them: by
+#'   calculation in up to .98 of records with 300 studies.
 #' * `labels_case`, `labels_variants`, `labels_single`: relation labels
 #'   differing only in case, or in punctuation (periods included) and
 #'   spacing, labels that extend another label (subgroups or moderators) and
@@ -931,6 +960,10 @@
 #' @param thresholds A named list overriding entries of
 #'   [qtp_check_thresholds()].
 #' @param ... Unused; unknown arguments are an error.
+#' @param single_studies Is every row one study, and not an average over
+#'   studies? `TRUE` runs the check `significance_line`. The default is `FALSE`
+#'   for `qtp()` and `TRUE` for `qtp_reviews()`, whose samples are single
+#'   studies.
 #' @return An object of class `qtp_check`: a list with `flags` (one row per
 #'   finding: `assumption`, `check`, `scope`, `id`, `statistic`, `value`,
 #'   `threshold`, `severity`, `untested_cutoff` (`TRUE` for a finding past a
@@ -1029,9 +1062,9 @@ qtp_check.qtp_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
                               aux_tau = c("PM", "REML", "DL"), level = 0.95,
                               scale = c("auto", "r", "fisher_z", "other"),
                               effect_type = "effect_type", ci = c("ci_lower", "ci_upper"),
-                              n = NULL, thresholds = list(), ...) {
+                              n = NULL, thresholds = list(), ..., single_studies = FALSE) {
   opt <- check_options(checks, B, seed, aux_tau, level, scale, effect_type, ci,
-                       n, thresholds, list(...))
+                       n, thresholds, list(...), single_studies)
   check_run(check_frame_fit(fit, opt), opt)
 }
 
@@ -1041,9 +1074,9 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
                                      aux_tau = c("PM", "REML", "DL"), level = 0.95,
                                      scale = c("auto", "r", "fisher_z", "other"),
                                      effect_type = "effect_type", ci = c("ci_lower", "ci_upper"),
-                                     n = NULL, thresholds = list(), ...) {
+                                     n = NULL, thresholds = list(), ..., single_studies = TRUE) {
   opt <- check_options(checks, B, seed, aux_tau, level, scale, effect_type, ci,
-                       n, thresholds, list(...))
+                       n, thresholds, list(...), single_studies)
   check_run(check_frame_review(fit, opt), opt)
 }
 
@@ -1117,7 +1150,7 @@ chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x =
 
 # Validates the arguments shared by the qtp_check() methods.
 check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, ci, n,
-                          thresholds, dots) {
+                          thresholds, dots, single_studies = FALSE) {
   if (length(dots))
     stop("Unknown argument(s) to qtp_check(): ",
          paste(if (is.null(names(dots))) rep("<unnamed>", length(dots)) else
@@ -1146,6 +1179,8 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
     stop("ci must name two columns: the lower and the upper bound", call. = FALSE)
   if (!is.null(n) && !isFALSE(n) && (!is.character(n) || length(n) != 1L || is.na(n)))
     stop("n must be NULL, FALSE or the name of a sample-size column", call. = FALSE)
+  if (!isTRUE(single_studies) && !isFALSE(single_studies))
+    stop("single_studies must be TRUE or FALSE", call. = FALSE)
   th <- qtp_check_thresholds()
   if (!is.list(thresholds) || (length(thresholds) && (is.null(names(thresholds)) ||
                                                       any(!nzchar(names(thresholds))))))
@@ -1170,7 +1205,7 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
   for (key in c("pit_warning", "icc_p", "cov_p", "trend_p", "outlier_poisson_p"))
     if (th[[key]] >= 1) stop("Threshold '", key, "' must be a probability below 1", call. = FALSE)
   list(checks = checks, B = as.integer(B), seed = seed, aux_tau = aux_tau, level = level,
-       scale = scale, effect_type = effect_type, ci = ci, n = n, th = th)
+       scale = scale, effect_type = effect_type, ci = ci, n = n, th = th, single_studies = single_studies)
 }
 
 # ------------------------------------------------------------------ check frames
@@ -2562,6 +2597,60 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
   out
 }
 
+# Are there more results just above the line of significance (z = 1.96 in the
+# direction of the commitment) than just below it, compared with normal effects
+# of the relation's own mean and Paule-Mandel tau? The test, its window of 1
+# and its cut-off are fixed in studies/sim24-selection-line; functions.R there
+# has the same formulas. `power` is the chance to find selection that publishes
+# 1 in 5 of the results below the line, given the results in the window.
+check_significance_line <- function(y, s, relation, window = 1) {
+  line <- stats::qnorm(.975)
+  # Of z ~ N(mz, sz^2): probability, sum of x and of x^2 over l < x < u, x = z - line
+  part <- function(mz, sz, l, u) {
+    d <- mz - line
+    a <- (l - d) / sz
+    b <- (u - d) / sz
+    P <- ifelse(a > 0, stats::pnorm(-a) - stats::pnorm(-b), stats::pnorm(b) - stats::pnorm(a))
+    fa <- stats::dnorm(a)
+    fb <- stats::dnorm(b)
+    list(P = P, x = d * P + sz * (fa - fb),
+         x2 = (d^2 + sz^2) * P + 2 * d * sz * (fa - fb) + sz^2 * (a * fa - b * fb))
+  }
+  m <- t2 <- numeric(length(y))
+  for (i in split(seq_along(y), relation)) {
+    t2[i] <- tau2_estimate(y[i], s[i]^2, "PM")
+    w <- 1 / (s[i]^2 + t2[i])
+    m[i] <- sum(w * y[i]) / sum(w)
+  }
+  x <- y / s - line
+  k <- abs(x) < window
+  x <- x[k]
+  out <- list(above = sum(x > 0), below = sum(x <= 0), p = NA_real_, power = NA_real_)
+  if (!length(x)) return(out)
+  mz <- m[k] / s[k]
+  sz <- sqrt(1 + t2[k] / s[k]^2)
+  up <- part(mz, sz, 0, window)
+  lo <- part(mz, sz, -window, 0)
+  W <- pmax(up$P + lo$P, 1e-300)
+  p <- up$P / W
+  e <- (up$x + lo$x) / W
+  eu <- up$x / pmax(up$P, 1e-300)
+  el <- lo$x / pmax(lo$P, 1e-300)
+  cv <- up$x / W - p * e
+  b <- sum(cv) / sum((up$x2 + lo$x2) / W - e^2)
+  info <- sum(p * (1 - p)) - b * sum(cv)
+  cut <- stats::qnorm(.95) * sqrt(max(info, 0))
+  # Not testable: no finding even if every result in the window lay above the line
+  if (!is.finite(info) || info <= 1e-8 || sum(1 - p) - b * sum(eu - e) <= cut) return(out)
+  out$p <- stats::pnorm((sum((x > 0) - p) - b * sum(x - e)) / sqrt(info), lower.tail = FALSE)
+  q <- p / (p + (1 - p) * .2)
+  shift <- (q - p) - b * (q * eu + (1 - q) * el - e)
+  v <- q * ((1 - p) - b * (eu - e))^2 + (1 - q) * (-p - b * (el - e))^2 +
+    b^2 * (q * (up$x2 / pmax(up$P, 1e-300) - eu^2) + (1 - q) * (lo$x2 / pmax(lo$P, 1e-300) - el^2)) - shift^2
+  out$power <- stats::pnorm((sum(shift) - cut) / sqrt(max(sum(v), 1e-12)))
+  out
+}
+
 # A relation label without case, punctuation and spacing. Letters of every
 # script and accents are kept, so that unrelated labels do not look alike.
 # Periods are dropped too, unlike in normalized_id(), which suggests IDs.
@@ -3501,6 +3590,30 @@ check_run <- function(cf, opt) {
                    if (cf$scale$scale != "r") "" else
                      sprintf(" The estimates are %s, whose SE depends on the correlation itself: that alone can give a finding or hide one, so use Fisher z here (see ?qtp_fisher_z).",
                              if (cf$scale$assumed) "read as raw correlations (every estimate and commitment lies in (-1, 1))" else "raw correlations")))
+    }
+    if (!opt$single_studies) {
+      skip(A, "significance_line", "Selection near the line of significance: for single studies only. If every row is one study, set single_studies = TRUE.")
+    } else if (cf$scale$scale == "r") {
+      skip(A, "significance_line", paste0("Selection near the line of significance: not for raw correlations. Use Fisher z (see ?qtp_fisher_z).",
+                                          if (cf$scale$assumed) " If these are no correlations, name their metric in a metric column."))
+    } else {
+      # Relations with 5 or more estimates whose commitments have one direction
+      e <- cf$evidence
+      dir <- vapply(split(sign(s$delta), s$relation), function(v) if (length(unique(v)) == 1L) v[1L] else 0, 0)
+      dir <- unname(dir[as.character(e$relation)])
+      use <- !is.na(dir) & dir != 0
+      use <- use & e$relation %in% names(which(table(e$relation[use]) >= 5L))
+      ln <- check_significance_line(dir[use] * e$estimate[use], e$se[use], e$relation[use])
+      if (is.na(ln$p)) {
+        skip(A, "significance_line", sprintf("Selection near the line of significance: too few results to test (%d within 1 of z = 1.96).",
+                                             ln$above + ln$below))
+      } else {
+        flag(A, "significance_line", "program", NA, "p", ln$p, "p >= 0.05", if (ln$p < .05) "note" else "ok",
+             paste0(sprintf("Within 1 of z = 1.96, %d results lie just above the line of significance and %d just below it: %s (p = %s). ",
+                            ln$above, ln$below, if (ln$p < .05) "more above than expected" else "no clear excess above", chk_pf(ln$p)),
+                    if (ln$p < .05) "Selective publication can cause this, and so can stopping once a result is significant." else
+                      sprintf("If only 1 in 5 results below the line were published, this test would find it in about %.0f%% of such records.", 100 * ln$power)))
+      }
     }
     lb <- check_label_table(rows)
     out$labels <- lb

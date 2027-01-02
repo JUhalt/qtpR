@@ -33,6 +33,10 @@ Share of programs with a finding, for true means of 0, .1, .2 and .3:
 - **It does not see whole studies that were selected by another result** (.04 to .07), even if that result correlates .8 with ours.
 - **It needs the z of the published test.** With random errors of 10% in the SEs it finds strong selection in only .21 to .40 of programs.
 
+## Why not count all significant results?
+
+`all-results.R` calculates this for a record without any selection, where effects are not normal. Counting all results above the line and comparing with normal effects gives false findings in up to .78 of records with 120 studies and .98 with 300 (tau .25). With the sample sizes of the two bundled sheets it is .81 and .57 when effects are skewed to the right, and .78 and .46 with a few large effects. Close to the line the same shapes give at most .07.
+
 ## The bundled sheets
 
 These data were looked at before the rules were fixed. So this is an example and no evidence.

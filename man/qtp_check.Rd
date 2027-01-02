@@ -23,7 +23,8 @@ qtp_check(fit, ...)
   ci = c("ci_lower", "ci_upper"),
   n = NULL,
   thresholds = list(),
-  ...
+  ...,
+  single_studies = FALSE
 )
 
 \method{qtp_check}{qtp_review_fit}(
@@ -38,7 +39,8 @@ qtp_check(fit, ...)
   ci = c("ci_lower", "ci_upper"),
   n = NULL,
   thresholds = list(),
-  ...
+  ...,
+  single_studies = TRUE
 )
 }
 \arguments{
@@ -91,6 +93,11 @@ fits).}
 
 \item{thresholds}{A named list overriding entries of
 \code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}}.}
+
+\item{single_studies}{Is every row one study, and not an average over
+studies? \code{TRUE} runs the check \code{significance_line}. The default is \code{FALSE}
+for \code{qtp()} and \code{TRUE} for \code{qtp_reviews()}, whose samples are single
+studies.}
 }
 \value{
 An object of class \code{qtp_check}: a list with \code{flags} (one row per
@@ -538,6 +545,35 @@ correlations. The SE of \emph{d} and \emph{g} depends on the estimate too. Do no
 read the check when studies with \emph{d} or \emph{g} have nearly the same size:
 with 100 people in each, .77 or more of the relations gave a finding
 (\code{studies/reference-forms}).
+\item \code{significance_line}: for single studies only (\code{single_studies = TRUE}).
+Are there too many results just above the line of significance? A result
+lies above it when it is significant (two-sided p < .05) in the direction
+of the commitment. If results below the line are published less often,
+their number jumps there. The check compares the results within 1 of
+z = 1.96 with normal effects of the same mean and tau. It uses relations
+with 5 or more estimates. In a simulation without selection it gave a
+finding in at most .07 of programs, also with skewed effects and with
+groups of effects (\code{studies/sim24-selection-line}).
+
+\emph{It needs many studies near the line.} When only 1 in 5 results below the
+line were published, it gave a finding in .52 to .91 of programs with 120
+studies, and in .78 to 1.00 with 240. When half of them were published,
+it mostly missed it. The message of a clean result says how often strong
+selection would be found in a record like yours.
+
+\emph{When a finding can be wrong.} Stopping a study once its result is
+significant gives a finding, although nothing is unpublished. So do
+estimates and SEs that are rounded to two decimals (up to .11 of programs)
+and, rarely, studies whose size was planned for the effect (up to .08).
+
+\emph{What it cannot see.} It does not find studies that were left out because
+of another result. It needs the z of the test that was published: if the
+estimates were corrected or converted, or the SEs are rough, the jump is
+blurred. Raw correlations are skipped for this reason; use Fisher z.
+
+A count of \emph{all} significant results is not offered. Without any
+selection, skewed effects or groups of effects give too many of them: by
+calculation in up to .98 of records with 300 studies.
 \item \code{labels_case}, \code{labels_variants}, \code{labels_single}: relation labels
 differing only in case, or in punctuation (periods included) and
 spacing, labels that extend another label (subgroups or moderators) and

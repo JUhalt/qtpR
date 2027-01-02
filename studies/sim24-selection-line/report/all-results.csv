@@ -1,0 +1,157 @@
+"record","form","tau","mean","finding"
+"120 studies","normal",0.1,0,0.05
+"300 studies","normal",0.1,0,0.05
+"120 studies","skewed right",0.1,0,0.035
+"300 studies","skewed right",0.1,0,0.029
+"120 studies","skewed left",0.1,0,0.005
+"300 studies","skewed left",0.1,0,0.001
+"120 studies","two groups, low",0.1,0,0.017
+"300 studies","two groups, low",0.1,0,0.009
+"120 studies","two groups, high",0.1,0,0.199
+"300 studies","two groups, high",0.1,0,0.326
+"120 studies","heavy tails",0.1,0,0.003
+"300 studies","heavy tails",0.1,0,0.001
+"120 studies","normal",0.1,0.1,0.05
+"300 studies","normal",0.1,0.1,0.05
+"120 studies","skewed right",0.1,0.1,0.007
+"300 studies","skewed right",0.1,0.1,0.002
+"120 studies","skewed left",0.1,0.1,0.088
+"300 studies","skewed left",0.1,0.1,0.119
+"120 studies","two groups, low",0.1,0.1,0.177
+"300 studies","two groups, low",0.1,0.1,0.301
+"120 studies","two groups, high",0.1,0.1,0.022
+"300 studies","two groups, high",0.1,0.1,0.013
+"120 studies","heavy tails",0.1,0.1,0.014
+"300 studies","heavy tails",0.1,0.1,0.006
+"120 studies","normal",0.1,0.2,0.05
+"300 studies","normal",0.1,0.2,0.05
+"120 studies","skewed right",0.1,0.2,0.019
+"300 studies","skewed right",0.1,0.2,0.01
+"120 studies","skewed left",0.1,0.2,0.154
+"300 studies","skewed left",0.1,0.2,0.26
+"120 studies","two groups, low",0.1,0.2,0.092
+"300 studies","two groups, low",0.1,0.2,0.126
+"120 studies","two groups, high",0.1,0.2,0.014
+"300 studies","two groups, high",0.1,0.2,0.006
+"120 studies","heavy tails",0.1,0.2,0.077
+"300 studies","heavy tails",0.1,0.2,0.1
+"120 studies","normal",0.1,0.3,0.05
+"300 studies","normal",0.1,0.3,0.05
+"120 studies","skewed right",0.1,0.3,0.065
+"300 studies","skewed right",0.1,0.3,0.078
+"120 studies","skewed left",0.1,0.3,0.097
+"300 studies","skewed left",0.1,0.3,0.139
+"120 studies","two groups, low",0.1,0.3,0.037
+"300 studies","two groups, low",0.1,0.3,0.029
+"120 studies","two groups, high",0.1,0.3,0.046
+"300 studies","two groups, high",0.1,0.3,0.044
+"120 studies","heavy tails",0.1,0.3,0.116
+"300 studies","heavy tails",0.1,0.3,0.184
+"120 studies","normal",0.1,0.4,0.05
+"300 studies","normal",0.1,0.4,0.05
+"120 studies","skewed right",0.1,0.4,0.092
+"300 studies","skewed right",0.1,0.4,0.139
+"120 studies","skewed left",0.1,0.4,0.047
+"300 studies","skewed left",0.1,0.4,0.044
+"120 studies","two groups, low",0.1,0.4,0.034
+"300 studies","two groups, low",0.1,0.4,0.025
+"120 studies","two groups, high",0.1,0.4,0.07
+"300 studies","two groups, high",0.1,0.4,0.091
+"120 studies","heavy tails",0.1,0.4,0.093
+"300 studies","heavy tails",0.1,0.4,0.137
+"120 studies","normal",0.1,0.5,0.05
+"300 studies","normal",0.1,0.5,0.05
+"120 studies","skewed right",0.1,0.5,0.085
+"300 studies","skewed right",0.1,0.5,0.136
+"120 studies","skewed left",0.1,0.5,0.03
+"300 studies","skewed left",0.1,0.5,0.018
+"120 studies","two groups, low",0.1,0.5,0.038
+"300 studies","two groups, low",0.1,0.5,0.029
+"120 studies","two groups, high",0.1,0.5,0.074
+"300 studies","two groups, high",0.1,0.5,0.105
+"120 studies","heavy tails",0.1,0.5,0.062
+"300 studies","heavy tails",0.1,0.5,0.074
+"120 studies","normal",0.25,0,0.05
+"300 studies","normal",0.25,0,0.05
+"120 studies","skewed right",0.25,0,0.001
+"300 studies","skewed right",0.25,0,0
+"120 studies","skewed left",0.25,0,0.056
+"300 studies","skewed left",0.25,0,0.061
+"120 studies","two groups, low",0.25,0,0.307
+"300 studies","two groups, low",0.25,0,0.551
+"120 studies","two groups, high",0.25,0,0.154
+"300 studies","two groups, high",0.25,0,0.246
+"120 studies","heavy tails",0.25,0,0
+"300 studies","heavy tails",0.25,0,0
+"120 studies","normal",0.25,0.1,0.05
+"300 studies","normal",0.25,0.1,0.05
+"120 studies","skewed right",0.25,0.1,0
+"300 studies","skewed right",0.25,0.1,0
+"120 studies","skewed left",0.25,0.1,0.294
+"300 studies","skewed left",0.25,0.1,0.535
+"120 studies","two groups, low",0.25,0.1,0.777
+"300 studies","two groups, low",0.25,0.1,0.984
+"120 studies","two groups, high",0.25,0.1,0.001
+"300 studies","two groups, high",0.25,0.1,0
+"120 studies","heavy tails",0.25,0.1,0.004
+"300 studies","heavy tails",0.25,0.1,0.001
+"120 studies","normal",0.25,0.2,0.05
+"300 studies","normal",0.25,0.2,0.05
+"120 studies","skewed right",0.25,0.2,0.001
+"300 studies","skewed right",0.25,0.2,0
+"120 studies","skewed left",0.25,0.2,0.462
+"300 studies","skewed left",0.25,0.2,0.794
+"120 studies","two groups, low",0.25,0.2,0.675
+"300 studies","two groups, low",0.25,0.2,0.955
+"120 studies","two groups, high",0.25,0.2,0
+"300 studies","two groups, high",0.25,0.2,0
+"120 studies","heavy tails",0.25,0.2,0.07
+"300 studies","heavy tails",0.25,0.2,0.086
+"120 studies","normal",0.25,0.3,0.05
+"300 studies","normal",0.25,0.3,0.05
+"120 studies","skewed right",0.25,0.3,0.007
+"300 studies","skewed right",0.25,0.3,0.002
+"120 studies","skewed left",0.25,0.3,0.428
+"300 studies","skewed left",0.25,0.3,0.764
+"120 studies","two groups, low",0.25,0.3,0.148
+"300 studies","two groups, low",0.25,0.3,0.245
+"120 studies","two groups, high",0.25,0.3,0
+"300 studies","two groups, high",0.25,0.3,0
+"120 studies","heavy tails",0.25,0.3,0.277
+"300 studies","heavy tails",0.25,0.3,0.527
+"120 studies","normal",0.25,0.4,0.05
+"300 studies","normal",0.25,0.4,0.05
+"120 studies","skewed right",0.25,0.4,0.088
+"300 studies","skewed right",0.25,0.4,0.126
+"120 studies","skewed left",0.25,0.4,0.258
+"300 studies","skewed left",0.25,0.4,0.498
+"120 studies","two groups, low",0.25,0.4,0.006
+"300 studies","two groups, low",0.25,0.4,0.001
+"120 studies","two groups, high",0.25,0.4,0.024
+"300 studies","two groups, high",0.25,0.4,0.015
+"120 studies","heavy tails",0.25,0.4,0.425
+"300 studies","heavy tails",0.25,0.4,0.779
+"120 studies","normal",0.25,0.5,0.05
+"300 studies","normal",0.25,0.5,0.05
+"120 studies","skewed right",0.25,0.5,0.344
+"300 studies","skewed right",0.25,0.5,0.692
+"120 studies","skewed left",0.25,0.5,0.102
+"300 studies","skewed left",0.25,0.5,0.154
+"120 studies","two groups, low",0.25,0.5,0.001
+"300 studies","two groups, low",0.25,0.5,0
+"120 studies","two groups, high",0.25,0.5,0.225
+"300 studies","two groups, high",0.25,0.5,0.461
+"120 studies","heavy tails",0.25,0.5,0.385
+"300 studies","heavy tails",0.25,0.5,0.748
+"itt-samples.csv","normal",NA,NA,0.05
+"itt-samples.csv","skewed right",NA,NA,0.809
+"itt-samples.csv","skewed left",NA,NA,0.026
+"itt-samples.csv","two groups, low",NA,NA,0.003
+"itt-samples.csv","two groups, high",NA,NA,0.779
+"itt-samples.csv","heavy tails",NA,NA,0.243
+"tpb-ib-samples.csv","normal",NA,NA,0.05
+"tpb-ib-samples.csv","skewed right",NA,NA,0.57
+"tpb-ib-samples.csv","skewed left",NA,NA,0.094
+"tpb-ib-samples.csv","two groups, low",NA,NA,0
+"tpb-ib-samples.csv","two groups, high",NA,NA,0.457
+"tpb-ib-samples.csv","heavy tails",NA,NA,0.464
