@@ -23,6 +23,7 @@ articles:
     contents:
       - getting-started
       - procedure
+      - stated-number
       - itt
       - unique-effects
 
@@ -73,6 +74,11 @@ reference:
       - print.qtp_check
       - plot.qtp_check
       - qtp_check_thresholds
+
+  - title: Test a stated number
+    desc: A frequentist and a Bayesian answer to one question, side by side.
+    contents:
+      - qtp_test
 
   - title: Scores for single observations
     contents:

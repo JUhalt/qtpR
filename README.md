@@ -22,6 +22,8 @@ So the first published values missed by about as much as studies of one relation
 
 The second family measures the gain over a prediction of zero. That mixes accuracy with the size of the effect, so on its own it is **not** a measure of accuracy, and a rising TQ alone does not show that predictions improve (see [why](#why-evidence-against-zero-is-not-accuracy)).
 
+**Testing one stated number.** The scores compare forecasts. They do not say whether a number is right. `qtp_test()` does this for each commitment: a *t* test, which can show that the number is off, and beside it a Bayes factor, which can also support it. `vignette("stated-number", package = "qtpR")` shows how to read the two together.
+
 **Before you start.** `vignette("when-to-use", package = "qtpR")` lists what the method needs, the cases it does not handle yet, and the decisions you make, each with its default.
 
 **A step-by-step procedure.** `vignette("procedure", package = "qtpR")` sets out what to decide, record, run and report at each of nine steps, works through the TPB example below, and shows which step answers which common objection (evidence against zero, the starting point, overlap, changes in measurement or publication, applicability beyond psychology, validation).

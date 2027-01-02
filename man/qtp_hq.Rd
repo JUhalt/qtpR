@@ -56,6 +56,18 @@ reduction in squared error achieved by \eqn{\delta} relative to a forecast
 of zero. It therefore rises when an observation overshoots a positive
 commitment, and its sum grows with the number of observations.
 }
+\section{The sum of log Bayes factors}{
+
+Adding \code{log_bf} over studies does not test whether the average effect is
+the stated number. With \eqn{u > 0} the sum compares "the average is
+exactly \eqn{\delta} and true effects differ between studies with SD
+\eqn{u}" with "every true effect is exactly 0". If true effects do differ,
+the second claim can lose although the average is 0. Example: ten studies
+with SE .05, an average of 0 and true effects with an SD of .15. Then the sum
+favors a stated .20 (SD .10) by more than 10 to 1 in about 74\% of cases. To
+test a stated number, use \code{\link[=qtp_test]{qtp_test()}}.
+}
+
 \section{Correspondence with Witte (2025)}{
 
 \itemize{
@@ -117,6 +129,7 @@ Outline of an ideal research program in empirical psychology.
 
 Other scoring:
 \code{\link[=qtp_accuracy]{qtp_accuracy()}},
-\code{\link[=qtp_tau]{qtp_tau()}}
+\code{\link[=qtp_tau]{qtp_tau()}},
+\code{\link[=qtp_test]{qtp_test()}}
 }
 \concept{scoring}

@@ -1,3 +1,13 @@
+# qtpR (development version)
+
+## A Bayes factor beside the t test
+
+* **`qtp_test()` asks twice whether a stated number is right.** For each commitment it gives the *t* test of the check `commitment_off` and a Bayes factor. The Bayes factor compares the number with other values. Unlike the *t* test it can also support a number. The column `reading` puts both together: off, holds, mixed or not decided. It is the default Bayes factor of a *t* test (Rouder et al., 2009) with the width of the R package BayesFactor, and with one mean per source. Values above 1 favor the number.
+* A number needs at least 9 later sources before it can be supported, and about 20 before this happens in most cases. The column `bf_max` says what your data could have shown at best.
+* Numbers that were copied from an estimate (`commitment = "earliest"`) are tested only with `copied = TRUE`. Such an estimate does not claim to be the average.
+* The new guide `vignette("stated-number")` shows how to read and report the two answers. `qtp_report()` has the new argument `test`.
+* The help of `qtp_hq()` now warns against adding its Bayes factors over studies to test a number. When true effects differ, the sum can favor a stated .20 by more than 10 to 1 although the average is 0. The function itself did not change.
+
 # qtpR 1.1.0
 
 `qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Its checks for drift over time (`trend`) and for dependence between estimates (`icc_z`) have new tests, and `coverage_wide` gives a note where it gave a warning. The texts say more exactly what the scores show and what they do not. With your own data, no score or interval of earlier versions changed; the p-values of `trend` and `icc_z` did. The bundled planned-behavior sheet `tpb.csv` changed, and its results changed with it.

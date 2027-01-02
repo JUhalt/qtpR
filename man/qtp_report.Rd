@@ -4,7 +4,7 @@
 \alias{qtp_report}
 \title{The reporting table of a fit}
 \usage{
-qtp_report(fit, check = NULL)
+qtp_report(fit, check = NULL, test = NULL)
 }
 \arguments{
 \item{fit}{A \code{qtp_fit} from \code{\link[=qtp]{qtp()}} or a \code{qtp_review_fit} from
@@ -12,6 +12,10 @@ qtp_report(fit, check = NULL)
 
 \item{check}{Optional result of \code{\link[=qtp_check]{qtp_check()}} on the same fit. Without it,
 item 6 says to run the checks.}
+
+\item{test}{Optional result of \code{\link[=qtp_test]{qtp_test()}} on the same fit. With it, the
+table gets one more item: how many of the stated numbers are off, hold, or
+stay open.}
 }
 \value{
 A data frame with one row per item and columns \code{item}, \code{topic},
