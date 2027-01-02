@@ -1,0 +1,80 @@
+Values of loss aversion are on the scale of the ratio; its tau is on the log scale.
+
+                                      set                                     relation sources     mean        lo       hi        p   p_holm      bf  bf_low bf_high bf_max  bf_zero     reading scored crps_skill crps_skill_se log_skill log_skill_se   tau
+                                     main                   loss aversion, 2.25 (1992)      32    1.800     1.612    2.010 2.61e-04 0.001307 0.00929 0.00929 0.01000   5.30 7.50e+07         off     30   -0.02640       0.01918   -0.1190       0.0798 0.397
+                                     main                inequality .315 (1999), games      13  769.534  -906.239 2445.307 3.37e-01 1.000000 2.35619 1.89747 3.04709   3.59 1.00e+00 not decided     12    0.06680       0.02895    0.0405       0.5205 0.245
+                                     main inequality .315 (1999), individual decisions      17  588.448  -658.395 1835.290 3.32e-01 1.000000 2.60085 2.05930 3.41230   4.02 1.00e+00 not decided     15    0.01531       0.01471    0.1656       0.0764 0.198
+                                     main                 inequality .24 (2004), games      10 1000.299 -1261.532 3262.130 3.43e-01 1.000000 2.15079 1.76213 2.73874   3.24 1.00e+00 not decided      9    0.30981       0.15309    1.9437       0.8965 0.287
+                                     main  inequality .24 (2004), individual decisions      17  588.448  -658.395 1835.290 3.32e-01 1.000000 2.60057 2.05910 3.41191   4.02 1.00e+00 not decided     15    0.00643       0.02595    0.0974       0.1644 0.198
+                      A: definition, kind                   loss aversion, 2.25 (1992)      37    1.769     1.585    1.974 8.18e-05 0.000409 0.00336 0.00336 0.00361   5.66 6.00e+07         off     35   -0.03322       0.02241   -0.1797       0.0977 0.367
+                      A: definition, kind                inequality .315 (1999), games       8 1250.306 -1705.033 4205.645 3.51e-01 1.000000 1.99894 1.66236 2.50969   2.97 1.00e+00 not decided      7    0.32548       0.21110    1.6791       0.9302 0.348
+                      A: definition, kind inequality .315 (1999), individual decisions      12    0.233     0.029    0.436 3.93e-01 1.000000 2.49197 1.99744 3.23312   3.48 1.00e+01 not decided     11    0.02025       0.00891    0.2032       0.0841 0.130
+                      A: definition, kind                 inequality .24 (2004), games       8 1250.306 -1705.033 4205.645 3.51e-01 1.000000 1.99885 1.66229 2.50957   2.97 1.00e+00 not decided      7    0.32381       0.21674    1.6996       0.9362 0.348
+                      A: definition, kind  inequality .24 (2004), individual decisions      12    0.233     0.029    0.436 9.38e-01 1.000000 3.47066 2.67334 4.64530   3.48 1.52e+01       holds     11    0.01889       0.02323    0.1297       0.2608 0.130
+                B: every kind of estimate                   loss aversion, 2.25 (1992)     119    1.915     1.750    2.095 5.57e-04 0.002786 0.02825 0.02330 0.03646   9.83 2.38e+23         off    118   -0.01932       0.01190   -0.0973       0.0558 0.359
+                B: every kind of estimate                inequality .315 (1999), games      13  769.533  -906.240 2445.307 3.37e-01 1.000000 2.35619 1.89748 3.04710   3.59 1.00e+00 not decided     12    0.06657       0.02885    0.0432       0.5087 0.248
+                B: every kind of estimate inequality .315 (1999), individual decisions      17  588.451  -658.391 1835.293 3.32e-01 1.000000 2.60084 2.05929 3.41228   4.02 1.00e+00 not decided     15    0.01539       0.01558    0.1648       0.0804 0.206
+                B: every kind of estimate                 inequality .24 (2004), games      10 1000.298 -1261.533 3262.129 3.43e-01 1.000000 2.15079 1.76214 2.73874   3.24 1.00e+00 not decided      9    0.30821       0.15250    1.8802       0.8645 0.292
+                B: every kind of estimate  inequality .24 (2004), individual decisions      17  588.451  -658.391 1835.293 3.32e-01 1.000000 2.60056 2.05909 3.41189   4.02 1.00e+00 not decided     15    0.00591       0.02721    0.0977       0.1676 0.206
+                      C: with imputed SEs                   loss aversion, 2.25 (1992)      38    1.819     1.650    2.006 8.63e-05 0.000432 0.00355 0.00355 0.00384   5.73 1.13e+10         off     37   -0.02220       0.01744   -0.0752       0.0678 0.408
+                      C: with imputed SEs                inequality .315 (1999), games      16  625.250  -706.728 1957.229 3.33e-01 1.000000 2.54216 2.02041 3.32489   3.92 1.00e+00 not decided     15    0.04299       0.01955    0.1111       0.2421 0.291
+                      C: with imputed SEs inequality .315 (1999), individual decisions      24  416.946  -444.879 1278.772 3.28e-01 1.000000 2.97481 2.30793 3.96667   4.66 1.00e+00 not decided     23    0.00277       0.01249    0.0355       0.1181 0.157
+                      C: with imputed SEs                 inequality .24 (2004), games      11  909.302 -1116.009 2934.613 3.41e-01 1.000000 2.22199 1.80901 2.84581   3.36 1.00e+00 not decided     10    0.31685       0.14462    1.6529       0.6899 0.334
+                      C: with imputed SEs  inequality .24 (2004), individual decisions      24  416.946  -444.879 1278.772 3.28e-01 1.000000 2.97434 2.30760 3.96601   4.66 1.00e+00 not decided     23   -0.01927       0.02228   -0.2408       0.2280 0.157
+ D: smaller SEs from interquartile ranges                   loss aversion, 2.25 (1992)      32    1.800     1.612    2.010 2.61e-04 0.001307 0.00929 0.00929 0.01000   5.30 7.50e+07         off     30   -0.02628       0.01888   -0.1135       0.0768 0.404
+ D: smaller SEs from interquartile ranges                inequality .315 (1999), games      13  769.534  -906.239 2445.307 3.37e-01 1.000000 2.35619 1.89747 3.04709   3.59 1.00e+00 not decided     12    0.06680       0.02895    0.0405       0.5205 0.245
+ D: smaller SEs from interquartile ranges inequality .315 (1999), individual decisions      17  588.448  -658.395 1835.290 3.32e-01 1.000000 2.60085 2.05930 3.41230   4.02 1.00e+00 not decided     15    0.01531       0.01471    0.1656       0.0764 0.198
+ D: smaller SEs from interquartile ranges                 inequality .24 (2004), games      10 1000.299 -1261.532 3262.130 3.43e-01 1.000000 2.15079 1.76213 2.73874   3.24 1.00e+00 not decided      9    0.30981       0.15309    1.9437       0.8965 0.287
+ D: smaller SEs from interquartile ranges  inequality .24 (2004), individual decisions      17  588.448  -658.395 1835.290 3.32e-01 1.000000 2.60057 2.05910 3.41191   4.02 1.00e+00 not decided     15    0.00643       0.02595    0.0974       0.1644 0.198
+ hq_positive    tq tq_scaled
+       0.633  -277    3.4113
+       0.667   954    0.8888
+       0.667  2665    0.5124
+       0.778   485    0.2425
+       0.733  2355    0.7000
+       0.571  -594    3.2088
+       0.714   303    0.1525
+       0.727  1187    0.2253
+       0.857   320    0.1702
+       0.818  1145    0.4632
+       0.542  -183   20.1091
+       0.667   936    0.8843
+       0.667  2670    0.5289
+       0.778   466    0.2398
+       0.733  2359    0.7126
+       0.676   134    4.8665
+       0.600   622    0.7595
+       0.783 12697    1.2898
+       0.600   246    0.0544
+       0.826 10734    1.3643
+       0.633  1166    3.4113
+       0.667   954    0.8888
+       0.667  2665    0.5124
+       0.778   485    0.2425
+       0.733  2355    0.7000
+
+One article left out at a time (readings without Holm's correction)
+                                     relation articles reading_without_holm changed    to    p_low   p_high  bf_low bf_high
+                   loss aversion, 2.25 (1992)       32                  off       0       0.000118 0.000542 0.00452  0.0177
+                inequality .315 (1999), games       13          not decided       0       0.338732 0.529849 2.29022  2.9053
+ inequality .315 (1999), individual decisions       17          not decided       1 holds 0.333142 0.748222 2.54209  3.7338
+                 inequality .24 (2004), games       10          not decided       0       0.337792 0.346591 2.04615  2.0770
+  inequality .24 (2004), individual decisions       17          not decided       1 holds 0.333086 0.566146 2.54184  3.3640
+
+Two numbers against each other (positive: the number named first forecasts better)
+                          comparison        measure  n clusters     mean     se   total       p
+                games: .24 over .315 log_score_gain 10       10 -0.13041 0.1574 -1.3041 0.42865
+                games: .24 over .315      crps_gain 10       10 -0.00766 0.0109 -0.0766 0.50134
+ individual decisions: .24 over .315 log_score_gain 17       17 -0.10758 0.0908 -1.8289 0.25337
+ individual decisions: .24 over .315      crps_gain 17       17 -0.01308 0.0117 -0.2224 0.27847
+          loss aversion: 2.25 over 1 log_score_gain 32       32  0.60775 0.2338 19.4481 0.01418
+          loss aversion: 2.25 over 1      crps_gain 32       32  0.17977 0.0590  5.7527 0.00472
+                  games: .315 over 0 log_score_gain 13       13  1.18487 0.6898 15.4033 0.11152
+                  games: .315 over 0      crps_gain 13       13  0.11915 0.0306  1.5489 0.00212
+   individual decisions: .315 over 0 log_score_gain 17       17  1.26511 0.4146 21.5069 0.00762
+   individual decisions: .315 over 0      crps_gain 17       17  0.13002 0.0438  2.2103 0.00906
+
+Did the revision forecast better? (CRPS, Holm over the two groups)
+                          comparison     mean     se     p p_holm
+                games: .24 over .315 -0.00766 0.0109 0.501  0.557
+ individual decisions: .24 over .315 -0.01308 0.0117 0.278  0.557

@@ -48,6 +48,16 @@ check_error_rates <- function(alpha, beta) {
 #' of zero. It therefore rises when an observation overshoots a positive
 #' commitment, and its sum grows with the number of observations.
 #'
+#' @section The sum of log Bayes factors:
+#' Adding `log_bf` over studies does not test whether the average effect is
+#' the stated number. With \eqn{u > 0} the sum compares "the average is
+#' exactly \eqn{\delta} and true effects differ between studies with SD
+#' \eqn{u}" with "every true effect is exactly 0". If true effects do differ,
+#' the second claim can lose although the average is 0. Example: ten studies
+#' with SE .05, an average of 0 and true effects with an SD of .15. Then the sum
+#' favors a stated .20 (SD .10) by more than 10 to 1 in about 74% of cases. To
+#' test a stated number, use [qtp_test()].
+#'
 #' @section Correspondence with Witte (2025):
 #' * \eqn{L} is the natural log of Witte's likelihood ratio
 #'   \eqn{L(d = \delta)/L(d = 0)}, computed under a normal model with known

@@ -12,6 +12,9 @@
 #'   [qtp_reviews()].
 #' @param check Optional result of [qtp_check()] on the same fit. Without it,
 #'   item 6 says to run the checks.
+#' @param test Optional result of [qtp_test()] on the same fit. With it, the
+#'   table gets one more item: how many of the stated numbers are off, hold, or
+#'   stay open.
 #' @return A data frame with one row per item and columns `item`, `topic`,
 #'   `report` (the text to report, or what to add) and `from` (where it comes
 #'   from).
@@ -21,11 +24,13 @@
 #' fit <- suppressWarnings(qtp(tpb, commitment = "provided"))
 #' qtp_report(fit)[c("topic", "report")]
 #' @export
-qtp_report <- function(fit, check = NULL) {
+qtp_report <- function(fit, check = NULL, test = NULL) {
   if (!inherits(fit, c("qtp_fit", "qtp_review_fit")))
     stop("Supply a fit from qtp() or qtp_reviews()", call. = FALSE)
   if (!is.null(check) && !inherits(check, "qtp_check"))
     stop("check must be the result of qtp_check()", call. = FALSE)
+  if (!is.null(test) && (!inherits(test, "qtp_test") || is.null(attr(test, "bf_cut"))))
+    stop("test must be the result of qtp_test()", call. = FALSE)
   review <- inherits(fit, "qtp_review_fit")
   s <- summary(fit)
   x <- if (review) s[is.na(s$review_id), , drop = FALSE] else s
@@ -113,6 +118,19 @@ qtp_report <- function(fit, check = NULL) {
     c("Software", paste(sprintf("qtpR %s, %s.", utils::packageVersion("qtpR"), R.version.string),
                         analyst("the data files and the analysis code.")), "packageVersion(\"qtpR\"), sessionInfo()"),
     c("Limits", analyst("what the data cannot show, and which claim is not made."), "Steps 1, 4 and 7"))
+  if (!is.null(test)) {
+    n <- table(factor(test$reading[!is.na(test$p)], c("off", "holds", "mixed", "not decided")))
+    test_text <- paste0(
+      count(sum(n), "number"), " tested", if (sum(n)) paste0(": ", paste(n[n > 0], names(n)[n > 0], collapse = ", ")),
+      if (any(is.na(test$p))) sprintf("; %d not tested", sum(is.na(test$p))),
+      sprintf(". A t test with one mean per source%s, and a Bayes factor against other values (Cauchy distribution with a width of %s standard deviations; clear from %s or 1/%s on).",
+              if (sum(n) > 1L || any(test$p_holm != test$p, na.rm = TRUE)) " (Holm's correction)" else "", format(round(attr(test, "width"), 2)),
+              format(attr(test, "bf_cut")), format(attr(test, "bf_cut"))),
+      if (any(test$copied & !is.na(test$p))) sprintf(" %s copied from an estimate and tested as claims about the average.",
+        if (all(test$copied[!is.na(test$p)])) "The numbers were" else paste0("The numbers of ", paste(test$relation[test$copied & !is.na(test$p)], collapse = ", "), " were")))
+    if (sum(n)) test_text <- paste(test_text, analyst("for each number the mean of the later sources with its interval, p and the Bayes factor; both come from the same data."))
+    rows <- append(rows, list(c("Test of the stated numbers", test_text, "qtp_test(fit)")), 7L)
+  }
   out <- as.data.frame(do.call(rbind, rows), stringsAsFactors = FALSE)
   names(out) <- c("topic", "report", "from")
   cbind(item = seq_len(nrow(out)), out)

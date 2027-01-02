@@ -420,7 +420,8 @@ plot.qtp_check <- function(x, y, ...) {
   d <- d[!is.na(d$source_lo), , drop = FALSE]
   if (!NROW(d))
     stop("The result has no commitment with later estimates from 3 or more sources to plot. ",
-         "The check group 'comparability' makes this table.", call. = FALSE)
+         "The check group 'comparability' makes this table. ",
+         "A result that was saved with version 1.0.0 lacks it: run qtp_check() again.", call. = FALSE)
   states <- c("rejected", "not rejected", "not tested (copied from an estimate)")
   d$state <- factor(ifelse(is.na(d$p_holm), states[3L], ifelse(d$p_holm < .05, states[1L], states[2L])), states)
   reviews <- identical(x$settings$fit_class, "qtp_review_fit")
