@@ -578,6 +578,16 @@ SEs of .03 to .06 and a true mean of 0 it found strong selection in .36 of
 programs with two decimals and in .74 with exact values. So give three or
 more decimals if you can. The message of a clean result says how often
 strong selection would be found in a record like yours.
+\code{print(x, detail = TRUE)} shows it.
+
+\emph{Values that were converted.} If correlations with few decimals were changed
+to Fisher z, the check finds the typed correlation again and uses it. After
+other conversions (log odds ratios to \emph{d}) this is not possible. Estimates
+that were rounded before then share the same few values of z, and some of
+these lie just above the line by chance. So the check is skipped when more
+results near the line share their z with another study than chance and the
+decimals explain (\code{studies/sim26-hidden-grids},
+\code{studies/sim27-typed-correlations}).
 
 \emph{When a finding can be wrong.} Stopping a study once its result is
 significant gives a finding, although nothing is unpublished. So can a

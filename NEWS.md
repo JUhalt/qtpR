@@ -4,9 +4,9 @@
 
 * **`qtp_check()` has the new check `significance_line`.** It asks whether too many results lie just above the line of significance (z = 1.96). This happens when results below the line are published less often. It gives at most a note. It runs by default for `qtp_reviews()` fits, whose samples are single studies. For a `qtp()` fit whose rows are single studies set the new argument `single_studies = TRUE`.
 * It looks only at results close to the line. A count of *all* significant results would blame skewed effects.
-* It needs many studies. With 120 studies and small true effects it found strong selection (1 in 5 results below the line published) in .52 to .91 of simulated programs. Weaker selection is often missed. The message says how often strong selection would be found in a record like yours.
+* It needs many studies. With 120 studies, exact values and SEs of .05 to .15 it found strong selection (1 in 5 results below the line published) in .52 to .91 of simulated programs. With two decimals and smaller SEs it found much less (.08 to .49). Weaker selection is often missed. The message of a clean result says how often strong selection would be found in a record like yours; `print(x, detail = TRUE)` shows it.
 * Stopping a study once its result is significant gives a note, too. So a note does not show that results are missing.
-* Estimates with two decimals need care, because an estimate of .10 with an SE of .05 is always z = 2.00. The check takes this into account (`studies/sim24-selection-line`, `studies/sim25-rounded-results`).
+* Estimates with two decimals need care, because an estimate of .10 with an SE of .05 is always z = 2.00. The check takes this into account. It also finds correlations again that were typed and then changed to Fisher z. After other conversions it is skipped if many studies share the same z (`studies/sim24-selection-line` to `studies/sim27-typed-correlations`).
 
 ## Advice about odd studies
 

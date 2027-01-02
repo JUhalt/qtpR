@@ -1,5 +1,6 @@
 # The check significance_line: the test of studies/sim24-selection-line, with
 # the parts for typed values and rows of one source of studies/sim25-rounded-results
+# and for values that hide their rounding of studies/sim26-hidden-grids
 
 line_data <- function() {
   set.seed(4)
@@ -82,9 +83,89 @@ test_that("estimates with two decimals are compared with the values they can tak
   expect_equal(got$expected, sum(r$p))
   # Nothing is unpublished here. Read as exact values, they would speak more for selection
   expect_gt(got$p, .05)
-  expect_lt(check_significance_line(d$y + 1e-7, d$s, d$relation)$p, got$p)
+  expect_lt(check_significance_line(d$y + 1e-7, d$s, d$relation, skip_hidden = FALSE)$p, got$p)
   # Selection is harder to see in typed values, and the stated chance says so
   expect_lt(got$power, published$power)
+})
+
+test_that("typed values are recognized on every scale and in every storage format", {
+  set.seed(6)
+  d <- data.frame(relation = rep(c("a", "b"), each = 60), s = round(stats::runif(120, .03, .06), 2))
+  d$y <- round(.1 + .1 * stats::rnorm(120) + d$s * stats::rnorm(120), 2)
+  test <- function(y, s) unlist(check_significance_line(y, s, d$relation)[c("p", "power", "expected", "repeated", "hidden")])
+  got <- test(d$y, d$s)
+  expect_false(anyNA(got))
+  float <- function(x) readBin(writeBin(x, raw(), size = 4L), "double", length(x), size = 4L)
+  expect_equal(test(float(d$y), float(d$s)), got, tolerance = 1e-5)
+  for (k in c(1e-3, 10, 1000)) expect_equal(test(d$y * k, d$s * k), got, tolerance = 1e-6)
+  # Large numbers with decimals that do not matter count as exact, and the test stays quick
+  s <- stats::runif(40, 5e3, 1.5e4)
+  y <- 2e4 + 1e4 * stats::rnorm(40) + s * stats::rnorm(40)
+  money <- function(y, s) check_significance_line(y, s, rep(1:2, each = 20))$p
+  expect_lt(system.time(typed <- money(round(y, 2), round(s, 2)))[["elapsed"]], 5)
+  expect_equal(typed, money(y, s), tolerance = 1e-4)
+})
+
+test_that("correlations that were typed and changed to Fisher z are found again", {
+  # All studies have 200 persons, so only a few values of z are possible
+  set.seed(8)
+  s <- 1 / sqrt(197)
+  r <- round(tanh(.15 + .1 * stats::rnorm(120) + stats::rnorm(120) * s), 2)
+  got <- check_significance_line(atanh(r), rep(s, 120), rep("a", 120))
+  # The same by listing every correlation with at most two decimals
+  line <- stats::qnorm(.975)
+  t2 <- tau2_estimate(atanh(r), rep(s^2, 120), "PM")
+  m <- mean(atanh(r))
+  d <- do.call(rbind, lapply(r[abs(atanh(r) / s - line) < 1], function(v) {
+    k <- if (round(v * 100) %% 10 == 0) 1:9 / 10 else setdiff(1:99, 10 * 1:9) / 100
+    h <- if (round(v * 100) %% 10 == 0) .05 else .005
+    k <- k[abs(atanh(k) / s - line) < 1]
+    P <- stats::pnorm(atanh(k + h), m, sqrt(t2 + s^2)) - stats::pnorm(atanh(k - h), m, sqrt(t2 + s^2))
+    P <- P / sum(P)
+    u <- atanh(k) / s - line
+    data.frame(x = atanh(v) / s - line, p = sum(P[u > 0]), e = sum(P * u), V = sum(P * u^2) - sum(P * u)^2,
+               c = sum((P * u)[u > 0]) - sum(P[u > 0]) * sum(P * u))
+  }))
+  b <- sum(d$c) / sum(d$V)
+  z <- (sum((d$x > 0) - d$p) - b * sum(d$x - d$e)) / sqrt(sum(d$p * (1 - d$p)) - b * sum(d$c))
+  expect_equal(got$p, stats::pnorm(-z), tolerance = 1e-9)
+  expect_false(got$hidden)
+  # Also if Fisher z was rounded to 3, 4 or 6 decimals
+  for (k in c(3, 4, 6)) expect_equal(check_significance_line(round(atanh(r), k), rep(s, 120), rep("a", 120))$p, got$p, tolerance = .005)
+  # Estimates with three decimals are not taken for correlations with two
+  y <- round(stats::rnorm(200, .2, .1), 3)
+  expect_true(all(typed_r_decimals(y, rep(.08, 200)) >= 99))
+  expect_identical(typed_r_decimals(round(atanh(c(.37, -.37, .2, .123)), 6), rep(.08, 4)), c(2, 2, 1, 3))
+  # A correlation of .08 gives .080. Among values with two decimals, .08 is no correlation
+  r <- c(.08, .09, .37, .41, .22)
+  expect_identical(typed_r_decimals(round(atanh(r), 3), rep(.07, 5)), rep(2, 5))
+  expect_identical(typed_r_decimals(r, rep(.07, 5)), rep(99, 5))
+})
+
+test_that("values that hide how they were typed are not tested", {
+  # Log odds ratios with two decimals, changed to d
+  set.seed(8)
+  s <- round(stats::runif(120, .03, .10), 2)
+  y <- round(.15 + .1 * stats::rnorm(120) + stats::rnorm(120) * s, 2)
+  test <- function(y, s, source = seq_along(y)) check_significance_line(y, s, rep("a", length(y)), source)
+  k <- sqrt(3) / pi
+  got <- test(y * k, s * k)
+  expect_true(got$hidden)
+  expect_true(is.na(got$p))
+  # As typed, the same values repeat as often, and their decimals explain it
+  expect_identical(test(y, s)$repeated, got$repeated)
+  expect_false(test(y, s)$hidden)
+  expect_true(test(round(y * k, 4), round(s * k, 4))$hidden)
+  # Equal rows of one source are no sign of rounding
+  y2 <- .1 + .1 * stats::rnorm(60) + stats::runif(60, .05, .15)
+  s2 <- stats::runif(60, .05, .15)
+  expect_identical(test(rep(y2, 2), rep(s2, 2), rep(1:60, 2))$repeated, 0L)
+  expect_true(test(rep(y2, 2), rep(s2, 2))$hidden)
+  d <- data.frame(relation = "a", source_id = paste0("s", 1:120), year = 2001, estimate = y * k, se = s * k, delta = .2,
+                  delta_se = 0, anchor_type = "theory_derived", anchor_year = 2000, metric = "d")
+  f <- line_flag(d, single_studies = TRUE)
+  expect_identical(f$severity, "skipped")
+  expect_match(f$message, "share their z with another study.*Use three or more decimals before you convert an estimate")
 })
 
 test_that("rows of one source add to the variance and never lower it", {
@@ -94,7 +175,7 @@ test_that("rows of one source add to the variance and never lower it", {
   # Each result three times under one source: no more evidence than once
   i <- rep(seq_len(nrow(d)), 3)
   three <- check_significance_line(d$estimate[i], d$se[i], d$relation[i], d$source_id[i])
-  apart <- check_significance_line(d$estimate[i], d$se[i], d$relation[i])
+  apart <- check_significance_line(d$estimate[i], d$se[i], d$relation[i], skip_hidden = FALSE)
   expect_lt(apart$p, one$p / 10)
   expect_gt(three$p, apart$p * 10)
   expect_gt(three$p, one$p / 5)
@@ -108,14 +189,14 @@ test_that("significance_line says what it left out", {
   }
   d$delta[d$relation == "b"] <- 0
   f <- fit(d, commitment = "provided")
-  expect_match(f$message, "Left out: 1 of 2 relations (fewer than 5 estimates, or commitments of 0 or of both signs).", fixed = TRUE)
+  expect_match(f$message, "Left out: 1 of 2 relations (fewer than 5 estimates, or commitments that are missing, 0 or of both signs).", fixed = TRUE)
   d$delta <- 0
   f <- fit(d, commitment = "provided")
   expect_identical(as.character(f$severity), "skipped")
   expect_match(f$message, "no relation can be used. Left out: 2 of 2 relations", fixed = TRUE)
   # The study that gave the commitment
   f <- fit(line_data()[c("source_id", "relation", "year", "estimate", "se", "metric")], commitment = "earliest")
-  expect_match(f$message, "Left out: [0-9]+ studies that a commitment was taken from\\.")
+  expect_match(f$message, "Left out: 18 estimate\\(s\\) from studies that a commitment was taken from\\.")
 })
 
 test_that("significance_line runs for single studies and gives at most a note", {
@@ -125,7 +206,7 @@ test_that("significance_line runs for single studies and gives at most a note", 
   expect_match(f$message, "single_studies = TRUE", fixed = TRUE)
   f <- line_flag(d, single_studies = TRUE)
   expect_identical(f$severity, "note")
-  expect_match(f$message, "\\(about [0-9]+ expected\\) and [0-9]+ just below it: more above than expected")
+  expect_match(f$message, "\\(about [0-9]+ expected without selection\\) and [0-9]+ just below it: more above than expected")
   expect_match(f$message, "Chance alone does it in up to 7 of 100 records.", fixed = TRUE)
   # The direction of the commitment counts, not the sign of the estimates
   turned <- d
@@ -140,6 +221,12 @@ test_that("significance_line runs for single studies and gives at most a note", 
   expect_identical(clean$severity, "ok")
   expect_match(clean$message, "this test would find it in (about|more than) [0-9]+% of such records, provided that")
   expect_match(clean$message, "This does not show that the record is complete.", fixed = TRUE)
+  # The detailed view prints this message although the check passes
+  fit <- suppressWarnings(qtp(d[!(x > 0 & x < 1 & seq_along(x) %% 5 > 0), ], commitment = "provided"))
+  out <- paste(utils::capture.output(print(suppressWarnings(qtp_check(fit, checks = "comparability", B = 0, single_studies = TRUE)),
+                                           detail = TRUE, width = 800)), collapse = "\n")
+  expect_match(out, "\\[PASS\\] Within 1 of z = 1.96, .*This does not show that the record is complete")
+  expect_no_match(out, "\\[PASS\\][^\n]*, significance_line")
 })
 
 test_that("significance_line is skipped for raw correlations, small relations and few results", {
