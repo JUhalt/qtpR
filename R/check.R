@@ -2553,11 +2553,11 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
     pet <- if (k >= min_k_pet && length(unique(signif(x$se, 10))) > 2L) chk_wls(x$estimate, x$se, w) else
       rep(NA_real_, 6L)
     drift <- check_trend_pairs(x$estimate, x$year, x$source_id)
-    data.frame(relation = x$relation[1L], k = k, sources = length(unique(x$source_id)),
-               years = paste(range(x$year), collapse = "-"), pairs = as.integer(drift[["pairs"]]),
-               pair_trend_per_decade = drift[["trend"]], pair_trend_p = drift[["p"]], tau_aux = t, trend_per_decade = tr[["slope"]], trend_se = tr[["se_slope"]],
-               trend_p = tr[["p"]], pet_slope = pet[[2L]], pet_se = pet[[3L]], pet_p = pet[[6L]],
-               se_ratio = max(x$se) / min(x$se), stringsAsFactors = FALSE)
+    data.frame(relation = x$relation[1L], k = k, years = paste(range(x$year), collapse = "-"), tau_aux = t,
+               trend_per_decade = tr[["slope"]], trend_se = tr[["se_slope"]], trend_p = tr[["p"]],
+               pet_slope = pet[[2L]], pet_se = pet[[3L]], pet_p = pet[[6L]], se_ratio = max(x$se) / min(x$se),
+               sources = length(unique(x$source_id)), pairs = as.integer(drift[["pairs"]]),
+               pair_trend_per_decade = drift[["trend"]], pair_trend_p = drift[["p"]], stringsAsFactors = FALSE)
   })
   out <- do.call(rbind, out)
   if (!is.null(out)) rownames(out) <- NULL
