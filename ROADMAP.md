@@ -4,6 +4,11 @@ What qtpR will bring in which version, and why in this order. The work itself is
 
 ## Released
 
+**[1.2.0](https://github.com/JUhalt/qtpR/releases/tag/v1.2.0)** (January 2027): Bayesian beside frequentist. *Can the data also support a number?* A *t* test can only speak against it.
+
+- A Bayes factor beside the *t* test of each commitment, and one reading for both.
+- A worked example with two theories that state their own numbers.
+
 **[1.1.0](https://github.com/JUhalt/qtpR/releases/tag/v1.1.0)** (January 2027): direct tests and complete data. *Is a stated number off? And is the example data set complete?*
 
 - A direct test of each commitment, and of a supplied tau.
@@ -14,15 +19,6 @@ What qtpR will bring in which version, and why in this order. The work itself is
 **[1.0.0](https://github.com/JUhalt/qtpR/releases/tag/v1.0.0)** (December 2026). In all versions 1.x, the functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning.
 
 What each version changed is in the [news](https://github.com/JUhalt/qtpR/blob/main/NEWS.md).
-
-## 1.2.0: Bayesian beside frequentist
-
-*Can the data also support a number?* A *t* test can only speak against it.
-
-- A Bayes factor beside the *t* test of each commitment, and one reading for both.
-- A worked example with a theory that states its own numbers. In the present examples the numbers come from earlier studies.
-
-[What is open](https://github.com/JUhalt/qtpR/milestone/6)
 
 ## 1.3.0: open questions of method, and the first version for CRAN
 
