@@ -213,7 +213,8 @@ A row of the opposite sign to \eqn{\hat\mu_{-i}} with
 \eqn{|r_i| >} \code{rstudent} is past the cut-off (reverse-coded scale?); the count
 of \eqn{|r_i| >} \code{rstudent} against a Poisson count with mean
 \eqn{2\Phi(-3)} per row is a note when its upper-tail p is below
-\code{outlier_poisson_p}.
+\code{outlier_poisson_p}. One such row alone never is. \code{print(x, detail = TRUE)}
+names it all the same, because one odd study can move the running average.
 \item \code{se_rounding}: an SE is a hit when \eqn{s \times 3.92} or
 \eqn{s \times 2 \times 1.959964} lies within 1e-4 of a multiple of .01
 (back-computed from a 2-decimal CI). Its possible relative error is
@@ -625,13 +626,16 @@ When the sources left without a unit all have the same mean, their SE is 0
 and a shift is past the cut-off (\code{top_shift_se} is infinite); the message says
 so.
 
-\emph{These values leave out only the scores of a unit.} Its estimates stay in the
-running average of all later rows and in tau. So an odd study that made this
-average bad can go unnoticed. Example: in \code{vignette("two-theories")} the
-CRPS skill of .315 in games is .084. Without the scores of the odd article
-it is .094. Without the article in the data it is .000. To see the result
-without a study, leave it out and run \code{\link[=qtp]{qtp()}} or \code{\link[=qtp_reviews]{qtp_reviews()}} again
-(\code{studies/robust-reference}).
+\emph{These values leave out only the scores of a unit.} The estimates of a row,
+source, sample or paper stay in the running average of all later rows and in
+tau. So an odd study that made this average bad can go unnoticed. Example: in
+\code{vignette("two-theories")} the CRPS skill of .315 in games is .084. Without
+the scores of the odd article it is .094. Without the article in the data it
+is .000. To see the result without a study, leave it out and run \code{\link[=qtp]{qtp()}} or
+\code{\link[=qtp_reviews]{qtp_reviews()}} again (\code{studies/robust-reference}). A review's published value
+still contains a sample that it pooled, so look at
+\code{commitment = "recomputed"}, too. For a relation or a review the value here is
+what a new run gives, unless other relations borrow their tau.
 
 \code{skill_log_tails} notes a log-score skill whose mean and median differ in
 sign or by more than one SE. Neither score is safe from extreme results. When
