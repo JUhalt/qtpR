@@ -12,7 +12,7 @@ Run on 2 January 2027 at commit 45321c0 (protocol and code, fixed before the run
 | 4. Hidden rounding, test skipped above a repeated share of .10: at most .075 in each of 176 cells | largest .058 (without the limit up to .624) | the limit is .10 |
 | 5. Stated chance to find strong selection: at most .05 too high and .15 too low | typed estimates: .085 too low to .000 too high. Correlations changed to Fisher z: up to .112 too high | **failed for Fisher z from typed correlations** when the true mean is 0 |
 
-**What rule 5 means.** For such correlations the message may not give the stated chance. [sim27](../../sim27-typed-correlations/protocol.md) looks at a repair: the typed correlation can be found again from Fisher z.
+**What rule 5 means.** For such correlations the message may not give the stated chance. [sim27](../../sim27-converted-results/protocol.md) looks at a repair: the typed correlation can be found again from Fisher z.
 
 ## How often the test is skipped
 

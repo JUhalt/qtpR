@@ -6,7 +6,7 @@
 * It looks only at results close to the line. A count of *all* significant results would blame skewed effects.
 * It needs many studies. With 120 studies, exact values and SEs of .05 to .15 it found strong selection (1 in 5 results below the line published) in .52 to .91 of simulated programs. With two decimals and smaller SEs it found much less (.08 to .49). Weaker selection is often missed. The message of a clean result says how often strong selection would be found in a record like yours; `print(x, detail = TRUE)` shows it.
 * Stopping a study once its result is significant gives a note, too. So a note does not show that results are missing.
-* Estimates with two decimals need care, because an estimate of .10 with an SE of .05 is always z = 2.00. The check takes this into account. It also finds correlations again that were typed and then changed to Fisher z. After other conversions it is skipped if many studies share the same z (`studies/sim24-selection-line` to `studies/sim27-typed-correlations`).
+* Estimates with two decimals need care, because an estimate of .10 with an SE of .05 is always z = 2.00. The check takes this into account. It also finds correlations again that were typed and then changed to Fisher z, and it leaves out results just at p = .05 and p = .01, because "p < .05" is often entered as p = .05. It is skipped if equal values of z are so frequent that they can shift the test (`studies/sim24-selection-line` to `studies/sim27-converted-results`).
 
 ## Advice about odd studies
 

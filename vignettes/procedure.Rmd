@@ -451,7 +451,7 @@ hs <- per_review$crps[per_review$component == "analysis" &
 
 `qtp_decompose(fit)` gives the same split per review, and `qtp_decompose(fit, "sample_set")` per stratum.
 
-**Publication.** Only `r sum(!samples$published)` of the `r n_samples` samples are unpublished, too few for a stratum, so two checks of Step 4 are the available evidence here, and both are weak. The small-study check (`pet`) missed even strong selection in about half of the programs of a simulation (`studies/sim15-selection`). The check `significance_line` passes: about as many results lie just above the line of significance as expected. But this says little, because nearly all results here are significant. In simulated programs with the layout of these data the check found even strong selection in only .05 of programs (`studies/sim24-selection-line`).
+**Publication.** Only `r sum(!samples$published)` of the `r n_samples` samples are unpublished, too few for a stratum, so two checks of Step 4 are the available evidence here, and both are weak. The small-study check (`pet`) missed even strong selection in about half of the programs of a simulation (`studies/sim15-selection`). The check `significance_line` is skipped: nearly all results here are significant, so too few lie near the line of significance to test anything.
 
 **Sensitivity.** Each refit changes one choice of the evaluation:
 

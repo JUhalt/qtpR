@@ -446,17 +446,21 @@
 #'   strong selection would be found in a record like yours.
 #'   `print(x, detail = TRUE)` shows it.
 #'
-#'   *Values that were converted.* If correlations with few decimals were changed
-#'   to Fisher z, the check finds the typed correlation again and uses it. After
-#'   other conversions (log odds ratios to *d*) this is not possible. Estimates
-#'   that were rounded before then share the same few values of z, and some of
-#'   these lie just above the line by chance. So the check is skipped when more
-#'   results near the line share their z with another study than chance and the
-#'   decimals explain (`studies/sim26-hidden-grids`,
-#'   `studies/sim27-typed-correlations`).
+#'   *Values that were converted or coded.* If correlations with few decimals
+#'   were changed to Fisher z, the check finds the typed correlation again and
+#'   uses it. After other conversions (log odds ratios to *d*) this is not
+#'   possible. Estimates that were rounded before then share the same few values
+#'   of z, and some of these lie just above the line by chance. So the check is
+#'   skipped when equal values of z from different sources are so frequent that
+#'   they can shift the test. Results known only as "p < .05" are often entered
+#'   with p = .05, which puts all of them just above the line. So results within
+#'   .03 of z = 1.96 or of z = 2.58 (p = .01) do not count
+#'   (`studies/sim27-converted-results`).
 #'
 #'   *When a finding can be wrong.* Stopping a study once its result is
-#'   significant gives a finding, although nothing is unpublished. So can a
+#'   significant gives a finding, although nothing is unpublished. So do results
+#'   known only as "n.s." that were entered as 0. Then results are missing just
+#'   below the line, as with selective publication. Leave them out here. So can a
 #'   first study that became known because it was significant (in .10 of
 #'   programs with 6 relations of 20 studies, in .28 with 20 relations of 5).
 #'   Studies whose size was planned for the effect gave a finding in up to .08
@@ -2659,7 +2663,7 @@ typed_decimals <- function(v, se) {
 # Decimals of the typed correlation behind each Fisher z value, 99 for none.
 # The values may be rounded themselves: r fits if atanh(r) differs from y by no
 # more than that allows. A fit that luck gives in more than 2% of values counts
-# only if more than half of the values fit (studies/sim27-typed-correlations).
+# only if more than half of the values fit (studies/sim27-converted-results).
 typed_r_decimals <- function(y, se) {
   r <- tanh(pmax(pmin(y, 3), -3))
   last <- rep(7, length(y))
@@ -2679,6 +2683,59 @@ typed_r_decimals <- function(y, se) {
   }
   d[d >= last] <- 99 # .080 comes from r = .08, but .08 among two decimals does not
   d
+}
+
+# Gauss-Legendre nodes and weights (10 for each interval), from the Jacobi matrix
+legendre_nodes <- function(from, to) {
+  i <- 1:9
+  J <- matrix(0, 10L, 10L)
+  J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- i / sqrt(4 * i^2 - 1)
+  J <- eigen(J, symmetric = TRUE)
+  list(x = as.vector(outer((J$values + 1) / 2, to - from) + rep(from, each = 10L)),
+       w = as.vector(outer(J$vectors[1L, ]^2, to - from)))
+}
+
+# The values that one typed result could have taken near the line, as
+# x = z - line, with their probabilities for N(m, sd). d: its decimals. from_r:
+# the typed number is the correlation behind Fisher z
+typed_nodes <- function(d, from_r, m, sd, s, line, window, counts) {
+  step <- 10^-d
+  to_typed <- if (from_r) tanh else identity
+  to_used <- if (from_r) function(v) atanh(pmin(v, 1 - 1e-12)) else identity
+  q <- seq(ceiling(to_typed((line - window) * s) / step), floor(to_typed((line + window) * s) / step))
+  q <- q[q %% 10 != 0]
+  x <- to_used(q * step) / s - line
+  k <- counts(x)
+  q <- q[k]
+  list(x = x[k], P = stats::pnorm(to_used((q + .5) * step), m, sd) - stats::pnorm(to_used((q - .5) * step), m, sd))
+}
+
+# Pairs of results from different sources with the same z: found, minus what the
+# known decimals explain. The difference has mean 0 if nothing is hidden. Two
+# standard deviations of chance are taken off. On a hidden grid the test can
+# shift by about 2 * sqrt(n) * (share of such pairs) standard deviations
+# (studies/sim27-converted-results). values, P: what each result could have been
+same_z_shift <- function(z, source, values, P, typed) {
+  n <- length(z)
+  code <- function(z) round(z * 1e6)
+  pairs <- function(v, z, source) (sum(rowsum(v, z)^2) - sum(rowsum(v, paste(z, source))^2)) / 2
+  z <- code(z)
+  found <- pairs(rep(1, n), z, source)
+  explained <- both <- 0
+  if (any(typed)) {
+    v <- code(unlist(values[typed]))
+    P <- unlist(lapply(P[typed], function(p) p / max(sum(p), 1e-300)))
+    of <- rep(source[typed], lengths(values[typed]))
+    count <- function(key, keys) {
+      o <- table(keys)
+      o <- o[match(key, names(o))]
+      ifelse(is.na(o), 0, o)
+    }
+    explained <- sum(P * (count(v, z) - count(paste(v, of), paste(z, source))))
+    both <- pairs(P, v, of)
+  }
+  extra <- found - explained + both - 2 * sqrt(max(both, 0))
+  list(pairs = found, shift = sqrt(n) * extra / max(n * (n - 1) / 2, 1))
 }
 
 # Are there more results just above the line of significance (z = 1.96 in the
@@ -2713,7 +2770,8 @@ check_significance_line <- function(y, s, relation, source = seq_along(y), windo
   x <- y / s - line
   limits <- c(0, stats::qnorm(.995) - line)
   at_limit <- function(x) abs(x - limits[1L]) < gap | abs(x - limits[2L]) < gap
-  k <- abs(x) < window & !at_limit(x)
+  counts <- function(x) abs(x) < window & !at_limit(x)
+  k <- counts(x)
   out <- list(above = sum(x[k] > 0), below = sum(x[k] <= 0), at_limit = sum(at_limit(x)), expected = NA_real_,
               p = NA_real_, power = NA_real_, same = NA_integer_, shift = NA_real_, hidden = FALSE)
   if (!any(k)) return(out)
@@ -2728,57 +2786,20 @@ check_significance_line <- function(y, s, relation, source = seq_along(y), windo
   dy <- dy[k]
   ds <- ds[k]
   n <- length(x)
-  # Gauss-Legendre nodes and weights on (0, 1), from the Jacobi matrix
-  i <- 1:9
-  J <- matrix(0, 10L, 10L)
-  J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- i / sqrt(4 * i^2 - 1)
-  J <- eigen(J, symmetric = TRUE)
-  # ... and on each part of the window between the gaps
+  # The values that each result could have taken: any value if the estimate is
+  # exact, otherwise the multiples of 10^-j that need all j decimals, of the
+  # estimate or of its r
   from <- c(-window, limits + gap)
-  size <- c(limits - gap, window) - from
-  gx <- as.vector(outer((J$values + 1) / 2, size) + rep(from, each = 10L))
-  gw <- as.vector(outer(J$vectors[1L, ]^2, size))
-  # The values that each result could have taken in the window, as x = z - line,
-  # with their probabilities: any value if the estimate is exact, otherwise the
-  # multiples of 10^-j that need all j decimals, of the estimate or of its r
+  exact <- legendre_nodes(from, c(limits - gap, window))
   nodes <- lapply(seq_len(n), function(r) {
     if (dy[r] == 99 && !from_r[r])
-      return(list(x = gx, P = stats::dnorm((gx + line) * s[r], m[r], sd[r]) * s[r] * gw))
-    step <- 10^-(if (from_r[r]) dr[r] else dy[r])
-    to_typed <- if (from_r[r]) tanh else identity
-    to_used <- if (from_r[r]) function(v) atanh(pmin(v, 1 - 1e-12)) else identity
-    q <- seq(ceiling(to_typed((line - window) * s[r]) / step), floor(to_typed((line + window) * s[r]) / step))
-    q <- q[q %% 10 != 0]
-    v <- to_used(q * step) / s[r] - line
-    k <- abs(v) < window & !at_limit(v)
-    q <- q[k]
-    list(x = v[k],
-         P = stats::pnorm(to_used((q + .5) * step), m[r], sd[r]) - stats::pnorm(to_used((q - .5) * step), m[r], sd[r]))
+      return(list(x = exact$x, P = stats::dnorm((exact$x + line) * s[r], m[r], sd[r]) * s[r] * exact$w))
+    typed_nodes(if (from_r[r]) dr[r] else dy[r], from_r[r], m[r], sd[r], s[r], line, window, counts)
   })
-  # Pairs of results from different sources with the same z: found, minus what the
-  # known decimals explain. The difference has mean 0 if nothing is hidden. On a
-  # hidden grid the test can shift by about 2 * sqrt(n) * (share of such pairs)
-  code <- function(z) round(z * 1e6)
-  pairs_same <- function(v, z, source)
-    (sum(rowsum(v, z)^2) - sum(rowsum(v, paste(z, source))^2)) / 2
-  z <- code(y / s)
-  out$same <- found <- pairs_same(rep(1, n), z, source)
-  explained <- both <- 0
-  r <- which(dy < 99 | from_r)
-  if (length(r)) {
-    v <- code(unlist(lapply(nodes[r], `[[`, "x")) + line)
-    P <- unlist(lapply(nodes[r], function(a) a$P / max(sum(a$P), 1e-300)))
-    of <- source[rep(r, vapply(nodes[r], function(a) length(a$x), 1L))]
-    count <- function(key, keys) {
-      o <- table(keys)
-      o <- o[match(key, names(o))]
-      ifelse(is.na(o), 0, o)
-    }
-    explained <- sum(P * (count(v, z) - count(paste(v, of), paste(z, source))))
-    both <- pairs_same(P, v, of)
-  }
-  # Two standard deviations of chance are taken off
-  out$shift <- sqrt(n) * (found - explained + both - 2 * sqrt(max(both, 0))) / max(n * (n - 1) / 2, 1)
+  typed <- dy < 99 | from_r
+  repeated <- same_z_shift(y / s, source, lapply(nodes, function(a) a$x + line), lapply(nodes, `[[`, "P"), typed)
+  out$same <- repeated$pairs
+  out$shift <- repeated$shift
   out$hidden <- out$shift > max_shift
   if (out$hidden) return(out)
   # For one result: share above the line, mean of x, of x above the line and of x^2
