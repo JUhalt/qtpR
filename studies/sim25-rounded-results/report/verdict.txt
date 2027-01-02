@@ -1,0 +1,7 @@
+sim25-rounded-results: 277 cells, 4000 programs per cell (parts D and E 2000), 1.675529 hours
+Rule 1, gate: largest difference from the test of sim24 on exact values 4.5e-14: passed
+Rule 2, rounding: findings without selection 0.000 to 0.060 in 146 cells (sim24 test: 0.000 to 0.907); limit .075: typed values stay in the check
+Rule 3, rows of one source: 0.030 to 0.058 in 32 cells (rows independent: up to 0.159); limit .075: the check uses the variance by source
+Rule 4, stated chance minus share found: exact values -0.099 to 0.001, typed values -0.096 to 0.001; allowed -.15 to .05: the message may give it
+Part C, first study had to be significant: 6 x 6 0.132, 6 x 10 0.116, 6 x 20 0.095, 20 x 5 0.281, 20 x 10 0.190
+Part E, selection by one of 3 rows: found 0.262, 0.198, 0.440, 0.309, stated 0.877, 0.686, 0.991, 0.917

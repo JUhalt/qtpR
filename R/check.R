@@ -417,26 +417,46 @@
 #'   lies above it when it is significant (two-sided p < .05) in the direction
 #'   of the commitment. If results below the line are published less often,
 #'   their number jumps there. The check compares the results within 1 of
-#'   z = 1.96 with normal effects of the same mean and tau. It uses relations
-#'   with 5 or more estimates. In a simulation without selection it gave a
-#'   finding in at most .07 of programs, also with skewed effects and with
-#'   groups of effects (`studies/sim24-selection-line`).
+#'   z = 1.96 with normal effects of the same mean and tau. For an estimate
+#'   typed with few decimals it asks only which values such a number can take.
+#'   Otherwise .10 with an SE of .05, which is z = 2.00, would count too often.
+#'   In simulations without selection the check gave a finding in at most .07
+#'   of programs with up to 300 studies, also with skewed effects, groups of
+#'   effects (`studies/sim24-selection-line`), rounded values and several rows
+#'   per source (`studies/sim25-rounded-results`).
+#'
+#'   *What it uses.* Relations with 5 or more estimates whose commitments all
+#'   have the same sign. The study that a commitment was taken from is left
+#'   out, because it may be known only because it was significant. So are
+#'   samples whose estimate averages several effects. The message says what was
+#'   left out. Use published studies only, for example
+#'   `qtp_reviews(samples[samples$published, ], ...)`. Unpublished studies in
+#'   the data hide the jump.
 #'
 #'   *It needs many studies near the line.* When only 1 in 5 results below the
 #'   line were published, it gave a finding in .52 to .91 of programs with 120
-#'   studies, and in .78 to 1.00 with 240. When half of them were published,
-#'   it mostly missed it. The message of a clean result says how often strong
-#'   selection would be found in a record like yours.
+#'   studies, and in .78 to 1.00 with 240. This holds for normal effects with
+#'   true means of 0 to .3, exact values and SEs of .05 to .15. With smaller
+#'   SEs it finds less. When half of the results below the line were published,
+#'   it was .22 to .36 and .36 to .58. Rounding hides a part of the jump: with
+#'   SEs of .03 to .06 and a true mean of 0 it found strong selection in .36 of
+#'   programs with two decimals and in .74 with exact values. So give three or
+#'   more decimals if you can. The message of a clean result says how often
+#'   strong selection would be found in a record like yours.
 #'
 #'   *When a finding can be wrong.* Stopping a study once its result is
-#'   significant gives a finding, although nothing is unpublished. So do
-#'   estimates and SEs that are rounded to two decimals (up to .11 of programs)
-#'   and, rarely, studies whose size was planned for the effect (up to .08).
+#'   significant gives a finding, although nothing is unpublished. So can a
+#'   first study that became known because it was significant (in .10 of
+#'   programs with 6 relations of 20 studies, in .28 with 20 relations of 5).
+#'   Studies whose size was planned for the effect gave a finding in up to .08
+#'   of programs with 300 studies, and in more with larger records.
 #'
 #'   *What it cannot see.* It does not find studies that were left out because
-#'   of another result. It needs the z of the test that was published: if the
+#'   of another result. It needs the z of the test that was published. If the
 #'   estimates were corrected or converted, or the SEs are rough, the jump is
-#'   blurred. Raw correlations are skipped for this reason; use Fisher z.
+#'   blurred: with random errors of 10% in the SEs it found strong selection in
+#'   only .21 to .40 of programs, and the stated share is then far too high.
+#'   Raw correlations are skipped for this reason; use Fisher z.
 #'
 #'   A count of *all* significant results is not offered. Without any
 #'   selection, skewed effects or groups of effects give too many of them: by
@@ -965,7 +985,8 @@
 #' @param single_studies Is every row one study, and not an average over
 #'   studies? `TRUE` runs the check `significance_line`. The default is `FALSE`
 #'   for `qtp()` and `TRUE` for `qtp_reviews()`, whose samples are single
-#'   studies.
+#'   studies. A sample whose estimate averages several effects is left out. An
+#'   average that you made yourself before is not recognized.
 #' @return An object of class `qtp_check`: a list with `flags` (one row per
 #'   finding: `assumption`, `check`, `scope`, `id`, `statistic`, `value`,
 #'   `threshold`, `severity`, `untested_cutoff` (`TRUE` for a finding past a
