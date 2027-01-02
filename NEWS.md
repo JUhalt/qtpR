@@ -1,3 +1,19 @@
+# qtpR (development version)
+
+## A check for selective publication
+
+* **`qtp_check()` has the new check `significance_line`.** It asks whether too many results lie just above the line of significance (z = 1.96). This happens when results below the line are published less often. It gives at most a note. It runs by default for `qtp_reviews()` fits, whose samples are single studies. For a `qtp()` fit whose rows are single studies set the new argument `single_studies = TRUE`.
+* It looks only at results close to the line. A count of *all* significant results would blame skewed effects.
+* It needs many studies. With 120 studies and small true effects it found strong selection (1 in 5 results below the line published) in .52 to .91 of simulated programs. Weaker selection is often missed. The message says how often strong selection would be found in a record like yours.
+* Stopping a study once its result is significant gives a note, too. So a note does not show that results are missing.
+* Estimates with two decimals need care, because an estimate of .10 with an SE of .05 is always z = 2.00. The check takes this into account (`studies/sim24-selection-line`, `studies/sim25-rounded-results`).
+
+## Advice about odd studies
+
+* **The advice of the check `outliers` in `qtp_check()` was wrong.** It told you to compare the scores with and without an odd study "in the influence checks". These checks leave out only the scores of a study and keep it in the running average of all later ones. So they can hide that an advantage comes from one study. The advice is now: keep the study in your main result, then leave it out of the data, run `qtp()` or `qtp_reviews()` again, and report both results. The advice of the influence checks says the same. No score and no check changed.
+* `vignette("when-to-use")` has a new paragraph on one odd study among the earlier ones, and `?qtp_check` says what the influence values leave out.
+* The package gets no robust running average. With one or two earlier studies it would be the same as the ordinary one, and there an odd first study does most of its harm (`studies/robust-reference`).
+
 # qtpR 1.2.0
 
 The new function `qtp_test()` asks whether a stated number is right, with a *t* test and a Bayes factor side by side. Two new guides show how to use it. No score, interval or check of 1.1.0 changed.
