@@ -3681,8 +3681,8 @@ check_run <- function(cf, opt) {
       # An average of several effects has no published test of its own
       averaged <- if (is.null(e$effects)) rep(FALSE, nrow(e)) else !is.na(e$effects) & e$effects > 1
       # The study that gave the commitment may be known because it was significant
-      key <- function(d) paste(d$relation, d$source_id, sep = "\r")
-      founder <- !averaged & key(e) %in% key(rows)[rows$same_source %in% TRUE]
+      study <- function(d) paste(d$relation, d$source_id, sep = "\r")
+      founder <- !averaged & study(e) %in% study(rows)[rows$same_source %in% TRUE]
       # Relations with 5 or more such estimates and commitments of one direction
       dir <- vapply(split(sign(s$delta), s$relation), function(v) if (length(unique(v)) == 1L) v[1L] else 0, 0)
       dir <- unname(dir[as.character(e$relation)])
