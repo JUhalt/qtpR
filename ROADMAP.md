@@ -4,21 +4,16 @@ What qtpR will bring in which version, and why in this order. The work itself is
 
 ## Released
 
-**[1.0.0](https://github.com/JUhalt/qtpR/releases/tag/v1.0.0)** (December 2026). The functions, their arguments and the columns of their results stay the same for all versions 1.x.
-
-What each version changed is in the [news](https://github.com/JUhalt/qtpR/blob/main/NEWS.md).
-
-## 1.1.0: direct tests and complete data
-
-*Is a stated number off? And is the example data set complete?*
+**[1.1.0](https://github.com/JUhalt/qtpR/releases/tag/v1.1.0)** (January 2027): direct tests and complete data. *Is a stated number off? And is the example data set complete?*
 
 - A direct test of each commitment, and of a supplied tau.
 - Better tests of drift over time and of dependence between estimates.
 - The completed planned-behavior data: 556 pooled correlations instead of 501.
 - Guides on unique effects and on Lakatos.
-- The first version for CRAN.
 
-[What is open](https://github.com/JUhalt/qtpR/milestone/3)
+**[1.0.0](https://github.com/JUhalt/qtpR/releases/tag/v1.0.0)** (December 2026). In all versions 1.x, the functions, their arguments and the columns of `fit$rows` that `?qtp` names keep their names and their meaning.
+
+What each version changed is in the [news](https://github.com/JUhalt/qtpR/blob/main/NEWS.md).
 
 ## 1.2.0: Bayesian beside frequentist
 
@@ -29,13 +24,15 @@ What each version changed is in the [news](https://github.com/JUhalt/qtpR/blob/m
 
 [What is open](https://github.com/JUhalt/qtpR/milestone/6)
 
-## 1.3.0: open questions of method
+## 1.3.0: open questions of method, and the first version for CRAN
 
 *What can go wrong that the package does not notice yet?* Each point needs a study of its own first, and the answer may be no.
 
-- A check for selective publication that fits a selection model.
-- An interval for the typical size of a miss.
-- Forecasts from few earlier studies.
+- A check for selective publication.
+- A reference forecaster that single odd studies move less, as an option.
+- The first version for CRAN. Versions before it are on GitHub and R-universe. One submission for three versions saves the reviewers and the users two rounds.
+
+Two other questions are answered, both with no. The package gets no interval for the typical size of a miss ([study](https://github.com/JUhalt/qtpR/blob/main/studies/size-of-a-miss/README.md)). Forecasts from few earlier studies keep the normal distribution ([study](https://github.com/JUhalt/qtpR/blob/main/studies/few-earlier-studies/README.md)).
 
 [What is open](https://github.com/JUhalt/qtpR/milestone/7)
 

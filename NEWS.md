@@ -1,4 +1,4 @@
-# qtpR (development version)
+# qtpR 1.1.0
 
 `qtp_check()` can now test directly whether a commitment is off, and whether a supplied tau fits. Its checks for drift over time (`trend`) and for dependence between estimates (`icc_z`) have new tests, and `coverage_wide` gives a note where it gave a warning. The texts say more exactly what the scores show and what they do not. With your own data, no score or interval of earlier versions changed; the p-values of `trend` and `icc_z` did. The bundled planned-behavior sheet `tpb.csv` changed, and its results changed with it.
 
@@ -105,7 +105,7 @@ These changes were decided in two steps on one day. After the corrections and ad
 
 ## Studies
 
-* New: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together`, `studies/reference-forms`, `studies/few-earlier-studies` and `studies/size-of-a-miss`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
+* Also new: `studies/proofs`, `studies/planning`, `studies/stated-uncertainty`, `studies/hq-comparison`, `studies/sim14-simple-methods`, `studies/sim15-selection`, `studies/sim16-new-commitments`, `studies/sim17-distributions`, `studies/stated-sds-together`, `studies/reference-forms`, `studies/few-earlier-studies` and `studies/size-of-a-miss`. `studies/REPORTING.md` describes sim2 to sim13 in one common form.
 
 # qtpR 1.0.0
 

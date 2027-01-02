@@ -9,6 +9,8 @@
 # .github/workflows/R-CMD-check.yaml, and passes only on "Status: OK": a
 # NOTE, WARNING or ERROR fails it, as in the CI jobs. It also runs the tests
 # that are skipped on CRAN. It installs nothing.
+# It leaves out the PDF manual and the incoming checks of CRAN. Before a
+# submission, also send the built file to win-builder (R-devel).
 # It does not test links: run `Rscript tools/check-links.R` as well.
 #
 # Usage, from the top folder of a clone of the repository:
@@ -16,7 +18,8 @@
 #   R=R-4.5.0 sh tools/check-release.sh     # another R, e.g. one added with rig
 #
 # It needs R, pandoc (for the vignettes), the packages in Suggests of
-# DESCRIPTION and, with R before 4.6, qpdf. It lists what is missing and stops.
+# DESCRIPTION, commonmark and xml2 (R checks NEWS.md only with these two)
+# and, with R before 4.6, qpdf. It lists what is missing and stops.
 set -eu
 
 R="${R:-R}"
@@ -53,6 +56,8 @@ if (requireNamespace("rmarkdown", quietly = TRUE) && !rmarkdown::pandoc_availabl
 # and this package has none.
 if (getRversion() < "4.6.0" && !nzchar(Sys.which(Sys.getenv("R_QPDF", "qpdf"))))
   missing <- c(missing, "qpdf (R CMD check --as-cran asks for it before R 4.6)")
+for (p in c("commonmark", "xml2")) if (!requireNamespace(p, quietly = TRUE))
+  missing <- c(missing, paste(p, "(to check NEWS.md)"))
 if (length(missing)) {
   cat("Missing:", paste(missing, collapse = ", "), "\n")
   quit(save = "no", status = 3)

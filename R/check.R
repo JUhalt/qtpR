@@ -842,13 +842,15 @@
 #'   groups with `cov_warn_n` or more rows were not computed.
 #'
 #' @section Reproducibility:
-#' Only the one-row-per-source draws and the simulated null samples of the
-#' PIT tests use random numbers. They run under `set.seed(seed)`, and the
-#' caller's random-number state is restored afterwards. With `seed = NULL`
+#' Random numbers are used by the one-row-per-source draws and the simulated
+#' null samples of the PIT tests. They run under `set.seed(seed)`. With more
+#' than 10 relations `icc_z` draws random sign changes as well, always under
+#' one fixed seed, whatever `seed` and `B` are. The caller's random-number
+#' state is restored afterwards. With `seed = NULL`
 #' one integer is first drawn from the current stream (so an earlier
 #' [set.seed()] reproduces the result) and stored in `x$settings$seed`.
-#' With `B = 0`, or without the calibration checks, no random numbers are
-#' used. The draws take a few seconds for large fits. The exact coverage
+#' With `B = 0`, or without the calibration checks, only `icc_z` can use
+#' random numbers. The draws take a few seconds for large fits. The exact coverage
 #' tests take longer when the SEs of a relation differ, about half a minute
 #' for a relation of 100 rows, also with `B = 0`. For interactive use, name
 #' only the groups that you need, for example
@@ -1700,14 +1702,14 @@ chk_source_flip <- function(y, se, tau2, cluster, group, seed = 1L) {
   }
   S <- chk_signs(R, set, seed)
   D <- S %*% cells(r)
-  T <- rowSums(D^2)
+  stat <- rowSums(D^2)
   if (slope) {
     O <- colSums(cells(o))
     b <- as.vector(S %*% by(r * o)) / sum(o^2)
-    T <- T - 2 * b * as.vector(D %*% O) + b^2 * sum(O^2)
+    stat <- stat - 2 * b * as.vector(D %*% O) + b^2 * sum(O^2)
   }
-  if (mean(T >= max(T) - 1e-9 * rss) >= .05) return(none("few"))
-  list(p = mean(T >= T[1L] - 1e-9 * rss), relations = R, sets = sets, why = "")
+  if (mean(stat >= max(stat) - 1e-9 * rss) >= .05) return(none("few"))
+  list(p = mean(stat >= stat[1L] - 1e-9 * rss), relations = R, sets = sets, why = "")
 }
 
 # The sign changes of chk_source_flip(), one row each, the first one without a
@@ -1752,9 +1754,9 @@ chk_ad_p <- function(A2) {
     if (a >= 2)
       return(-expm1(-exp(1.0776 - (2.30695 - (.43424 - (.082433 - (.008056 - .0003146 * a) * a) *
                                                 a) * a) * a)))
-    F <- exp(-1.2337141 / a) / sqrt(a) *
+    cdf <- exp(-1.2337141 / a) / sqrt(a) *
       (2.00012 + (.247105 - (.0649821 - (.0347962 - (.011672 - .00168691 * a) * a) * a) * a) * a)
-    min(1, max(0, 1 - F))
+    min(1, max(0, 1 - cdf))
   }, numeric(1))
 }
 
@@ -3495,7 +3497,7 @@ check_run <- function(cf, opt) {
       flag(A, "pet", "program", NA, "min_p", min(pe$pet_p), "descriptive", if (any(pe$pet_p < .05)) "note" else "ok",
            sprintf("PET slopes (random-effects weights, %d relation(s) with k >= %d): %d with p < .05 (smallest p %s). Chance alone gives one or more in about %.0f%% of programs with %d such relation(s). Descriptive only: %s.%s",
                    nrow(pe), th$min_k_pet, sum(pe$pet_p < .05), chk_pf(min(pe$pet_p)), 100 * (1 - .95^nrow(pe)), nrow(pe),
-                   if (cf$class == "qtp_fit") "the units are meta-analyses whose SEs vary with their size, not small studies" else
+                   if (cf$class == "qtp_fit") "if the rows are meta-analyses, their SEs depend on the number of studies, and this is no check of small studies" else
                      "a small-study check",
                    # The SE of a raw correlation depends on its estimate (studies/reference-forms)
                    if (cf$scale$scale != "r") "" else

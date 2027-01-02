@@ -53,8 +53,9 @@ noisier studies. Then compare the squared errors of the later means, without
 their noise. Both programs must use the same effect scale.
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{f <- qtp_check(fit)$founder
+f <- f[!is.na(f$source_lo), ]
 se <- (f$source_hi - f$source_lo) / (2 * qt(.975, f$sources - 1))
-mean((f$delta - f$source_mean)^2 - se^2, na.rm = TRUE)
+mean((f$delta - f$source_mean)^2 - se^2)
 }\if{html}{\out{</div>}}
 
 Lower is better. A value below 0 means that no miss shows.
@@ -64,8 +65,8 @@ relations per program, one program was right and the other off by .05. If
 one or both had only 3 later studies per relation, the right one came
 first in .56 to .72 of simulated pairs. With 10 it was .76 to .94, and
 with 20 .91 to .99 (\code{studies/stated-sds-together}).
-\item \strong{Report how many relations are left.} The table \code{founder} leaves out
-relations with fewer than 3 later estimates. A relation with several
+\item \strong{Report how many relations are left} (\code{nrow(f)}). Relations with later
+estimates from fewer than 3 sources are left out. A relation with several
 commitments counts several times.
 \item \strong{Use the CRPS minus the value that the forecast expects}
 (\code{pred_sd / sqrt(pi)}) only if you trust every predictive SD. SDs that are
