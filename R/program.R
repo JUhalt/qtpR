@@ -1090,8 +1090,9 @@ fit_issues <- function(fit, mapped = character()) {
 #' their noise. Both programs must use the same effect scale.
 #' ```
 #' f <- qtp_check(fit)$founder
+#' f <- f[!is.na(f$source_lo), ]
 #' se <- (f$source_hi - f$source_lo) / (2 * qt(.975, f$sources - 1))
-#' mean((f$delta - f$source_mean)^2 - se^2, na.rm = TRUE)
+#' mean((f$delta - f$source_mean)^2 - se^2)
 #' ```
 #' Lower is better. A value below 0 means that no miss shows.
 #' * **It needs many later sources in both programs.** In four examples with 6
@@ -1099,8 +1100,8 @@ fit_issues <- function(fit, mapped = character()) {
 #'   one or both had only 3 later studies per relation, the right one came
 #'   first in .56 to .72 of simulated pairs. With 10 it was .76 to .94, and
 #'   with 20 .91 to .99 (`studies/stated-sds-together`).
-#' * **Report how many relations are left.** The table `founder` leaves out
-#'   relations with fewer than 3 later estimates. A relation with several
+#' * **Report how many relations are left** (`nrow(f)`). Relations with later
+#'   estimates from fewer than 3 sources are left out. A relation with several
 #'   commitments counts several times.
 #' * **Use the CRPS minus the value that the forecast expects**
 #'   (`pred_sd / sqrt(pi)`) only if you trust every predictive SD. SDs that are
@@ -1688,6 +1689,8 @@ benchmark_plot <- function(d, relations) {
   if (length(unknown)) stop("relations not in the fit: ", list_items(paste0("'", unknown, "'")), call. = FALSE)
   relations <- unique(as.character(relations))
   d <- d[d$relation %in% relations & !is.na(d$estimate), , drop = FALSE]
+  if (!nrow(d)) stop("The chosen relations have no estimate to plot", call. = FALSE)
+  shown <- sum(counts[relations] > 0L)
   half <- stats::qnorm(.975)
   states <- c("inside its interval", "outside its interval", "not scored")
   d$state <- factor(ifelse(!d$scored, states[3L], ifelse(d$covered_95, states[1L], states[2L])), states)
@@ -1718,8 +1721,8 @@ benchmark_plot <- function(d, relations) {
     ggplot2::facet_wrap(~panel) +
     ggplot2::scale_x_continuous(breaks = function(lim) unique(round(pretty(lim)))) +
     ggplot2::labs(x = "Publication year", y = "Estimate (analysis scale)",
-                  subtitle = if (length(relations) < sum(counts > 0L))
-                    sprintf("%d of %d relations with scored estimates", length(relations), sum(counts > 0L)),
+                  subtitle = if (shown < sum(counts > 0L))
+                    sprintf("%d of %d relations with scored estimates", shown, sum(counts > 0L)),
                   caption = paste("Diamond and line: the commitment. Pale bars: 95% predictive intervals.",
                                   "Thin lines: 95% sampling intervals.")) +
     ggplot2::theme_minimal(base_size = 12) + ggplot2::theme(legend.position = "bottom")
