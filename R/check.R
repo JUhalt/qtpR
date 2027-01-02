@@ -413,6 +413,98 @@
 #'   read the check when studies with *d* or *g* have nearly the same size:
 #'   with 100 people in each, .77 or more of the relations gave a finding
 #'   (`studies/reference-forms`).
+#' * `significance_line`: for single studies only (`single_studies = TRUE`).
+#'   Are there too many results just above the line of significance? A result
+#'   lies above it when it is significant (two-sided p < .05) in the direction
+#'   of the commitment. If results below the line are published less often,
+#'   their number jumps there. The check compares the results within 1 of
+#'   z = 1.96 with normal effects of the same mean and tau. For an estimate
+#'   typed with few decimals it asks only which values such a number can take.
+#'   Otherwise .10 with an SE of .05, which is z = 2.00, would count too often.
+#'   In simulations without selection the check gave a finding in at most .07
+#'   of programs with up to 300 studies, also with skewed effects, groups of
+#'   effects (`studies/sim24-selection-line`), rounded values and several rows
+#'   per source (`studies/sim27-converted-results`).
+#'
+#'   *What it uses.* Relations with 5 or more estimates whose commitments all
+#'   have the same sign. The study that a commitment was taken from is left
+#'   out, because it may be known only because it was significant. So are
+#'   samples whose estimate averages several effects. The message says what was
+#'   left out. Use published studies only, for example
+#'   `qtp_reviews(samples[samples$published, ], ...)`. Unpublished studies in
+#'   the data hide the jump.
+#'
+#'   *It needs many studies near the line.* When only 1 in 5 results below the
+#'   line were published, it gave a finding in .58 to .86 of programs with 120
+#'   studies, and in .84 to .99 with 240. This holds for normal effects with
+#'   true means of 0 to .3, exact values and SEs of .05 to .15. With smaller
+#'   SEs it finds less, and nothing at all if nearly every result is
+#'   significant. When half of the results below the line were published, it
+#'   was .25 to .33 and .39 to .55. Rounding hides a part of the jump: with SEs of
+#'   .03 to .06 and a true mean of 0 it found strong selection in .37 of
+#'   programs with two decimals and in .69 with exact values. So give three or
+#'   more decimals if you can. The message of a clean result says how often
+#'   strong selection would at least be found in a record like yours. It gives
+#'   no number if most values are correlations with few decimals, because the
+#'   calculation was up to .08 too high there. `print(x, detail = TRUE)` shows
+#'   the message.
+#'
+#'   *Values that were converted or coded.* If correlations with few decimals
+#'   were changed to Fisher z, the check finds the typed correlation again and
+#'   uses it. After other conversions (log odds ratios to *d*) this is not
+#'   possible. Estimates that were rounded before then share the same few values
+#'   of z, and some of these lie just above the line by chance. So the check is
+#'   skipped when equal values of z from different sources are so frequent that
+#'   they can shift the test. Results known only as "p < .05" are often entered
+#'   with p = .05, which puts all of them just above the line. So results within
+#'   .03 of z = 1.96 or of z = 2.58 (p = .01) do not count
+#'   (`studies/sim27-converted-results`).
+#'
+#'   *When a finding can be wrong: how the studies were run.* Stopping a study
+#'   once its result is significant gives a finding in most programs (.68 to
+#'   .97), although nothing is unpublished. So can a first study that became
+#'   known because it was significant (in .10 of programs with 6 relations of
+#'   20 studies, in .27 with 20 relations of 5). Studies whose size was planned
+#'   for the effect gave a finding in up to .08 of programs with 300 studies,
+#'   and in more with larger records.
+#'
+#'   *When a finding can be wrong: coded results.* Leave out results known only
+#'   as "n.s.". Entered as 0 or with p = .50 they give a finding, because
+#'   results are then missing just below the line: with 300 studies in .15 of
+#'   programs if 20% of such results were entered this way, and in .46 if 50%
+#'   were. Enter "p < .05" with p = .05 itself, or leave it out. With p = .025
+#'   for 10% of the significant results, .28 of programs with 120 studies
+#'   gave a finding. In studies with about 20 persons or fewer p = .05 does
+#'   not help either, because z then lies further above 1.96. With 10 to 20
+#'   persons and 20% of the significant results entered this way, .33 of
+#'   programs with 120 studies gave a finding.
+#'
+#'   *When a finding can be wrong: rounding that the check cannot see.* An
+#'   estimate that was computed from a rounded number but has many decimals
+#'   hides the rounding. Hedges' *g* with all decimals, computed from a *d* with
+#'   two, beside an SE with two decimals gave a finding in up to .19 of programs
+#'   with SEs of .05 to .15, and in up to .64 with SEs of .03 to .06. With *g*
+#'   and its SE rounded alike it was at most .06. Three other cases gave up to
+#'   .10: SEs computed from a rounded p; estimates and SEs with two decimals
+#'   that were multiplied by a constant; and Fisher z with two decimals from a
+#'   correlation with two, in studies of 50 to 75 persons.
+#'
+#'   *When the check is skipped without need.* Two kinds of values have so few
+#'   possible z that the check nearly always stops with 300 studies: *d* from
+#'   means and SDs with one decimal when many groups have the same size, and log
+#'   odds ratios from odds ratios and SEs with two decimals when the SEs are
+#'   small (.03 to .06).
+#'
+#'   *What it cannot see.* It does not find studies that were left out because
+#'   of another result. It needs the z of the test that was published. If the
+#'   estimates were corrected or converted, or the SEs are rough, the jump is
+#'   blurred: with random errors of 10% in the SEs it found strong selection in
+#'   only .22 to .43 of programs, and the stated share is then far too high.
+#'   Raw correlations are skipped for this reason; use Fisher z.
+#'
+#'   A count of *all* significant results is not offered. Without any
+#'   selection, skewed effects or groups of effects give too many of them: by
+#'   calculation in up to .98 of records with 300 studies.
 #' * `labels_case`, `labels_variants`, `labels_single`: relation labels
 #'   differing only in case, or in punctuation (periods included) and
 #'   spacing, labels that extend another label (subgroups or moderators) and
@@ -946,6 +1038,11 @@
 #' @param thresholds A named list overriding entries of
 #'   [qtp_check_thresholds()].
 #' @param ... Unused; unknown arguments are an error.
+#' @param single_studies Is every row one study, and not an average over
+#'   studies? `TRUE` runs the check `significance_line`. The default is `FALSE`
+#'   for `qtp()` and `TRUE` for `qtp_reviews()`, whose samples are single
+#'   studies. A sample whose estimate averages several effects is left out. An
+#'   average that you made yourself before is not recognized.
 #' @return An object of class `qtp_check`: a list with `flags` (one row per
 #'   finding: `assumption`, `check`, `scope`, `id`, `statistic`, `value`,
 #'   `threshold`, `severity`, `untested_cutoff` (`TRUE` for a finding past a
@@ -1044,9 +1141,9 @@ qtp_check.qtp_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
                               aux_tau = c("PM", "REML", "DL"), level = 0.95,
                               scale = c("auto", "r", "fisher_z", "other"),
                               effect_type = "effect_type", ci = c("ci_lower", "ci_upper"),
-                              n = NULL, thresholds = list(), ...) {
+                              n = NULL, thresholds = list(), ..., single_studies = FALSE) {
   opt <- check_options(checks, B, seed, aux_tau, level, scale, effect_type, ci,
-                       n, thresholds, list(...))
+                       n, thresholds, list(...), single_studies)
   check_run(check_frame_fit(fit, opt), opt)
 }
 
@@ -1056,9 +1153,9 @@ qtp_check.qtp_review_fit <- function(fit, checks = "all", B = 1000, seed = NULL,
                                      aux_tau = c("PM", "REML", "DL"), level = 0.95,
                                      scale = c("auto", "r", "fisher_z", "other"),
                                      effect_type = "effect_type", ci = c("ci_lower", "ci_upper"),
-                                     n = NULL, thresholds = list(), ...) {
+                                     n = NULL, thresholds = list(), ..., single_studies = TRUE) {
   opt <- check_options(checks, B, seed, aux_tau, level, scale, effect_type, ci,
-                       n, thresholds, list(...))
+                       n, thresholds, list(...), single_studies)
   check_run(check_frame_review(fit, opt), opt)
 }
 
@@ -1132,7 +1229,7 @@ chk_whole <- function(x) is.numeric(x) && length(x) == 1L && is.finite(x) && x =
 
 # Validates the arguments shared by the qtp_check() methods.
 check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, ci, n,
-                          thresholds, dots) {
+                          thresholds, dots, single_studies = FALSE) {
   if (length(dots))
     stop("Unknown argument(s) to qtp_check(): ",
          paste(if (is.null(names(dots))) rep("<unnamed>", length(dots)) else
@@ -1161,6 +1258,8 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
     stop("ci must name two columns: the lower and the upper bound", call. = FALSE)
   if (!is.null(n) && !isFALSE(n) && (!is.character(n) || length(n) != 1L || is.na(n)))
     stop("n must be NULL, FALSE or the name of a sample-size column", call. = FALSE)
+  if (!isTRUE(single_studies) && !isFALSE(single_studies))
+    stop("single_studies must be TRUE or FALSE", call. = FALSE)
   th <- qtp_check_thresholds()
   if (!is.list(thresholds) || (length(thresholds) && (is.null(names(thresholds)) ||
                                                       any(!nzchar(names(thresholds))))))
@@ -1185,7 +1284,7 @@ check_options <- function(checks, B, seed, aux_tau, level, scale, effect_type, c
   for (key in c("pit_warning", "icc_p", "cov_p", "trend_p", "outlier_poisson_p"))
     if (th[[key]] >= 1) stop("Threshold '", key, "' must be a probability below 1", call. = FALSE)
   list(checks = checks, B = as.integer(B), seed = seed, aux_tau = aux_tau, level = level,
-       scale = scale, effect_type = effect_type, ci = ci, n = n, th = th)
+       scale = scale, effect_type = effect_type, ci = ci, n = n, th = th, single_studies = single_studies)
 }
 
 # ------------------------------------------------------------------ check frames
@@ -2577,6 +2676,210 @@ check_trend_table <- function(ev, aux, min_k_trend, min_k_pet) {
   out
 }
 
+# Decimals that a typed value needs, from -8 to 8 (-2: a multiple of 100). 99
+# stands for an exact value. So does a value whose last decimal is less than
+# 1/100 of its SE, because such rounding does no harm. The tolerance allows for
+# numbers that were stored with 4 bytes.
+typed_decimals <- function(v, se) {
+  d <- rep(99, length(v))
+  for (j in 8:-8) {
+    a <- v * 10^j
+    d[10^-j > se / 100 & abs(a - round(a)) <= 1e-7 * abs(a) & round(a) != 0] <- j
+  }
+  d
+}
+
+# Decimals of the typed correlation behind each Fisher z value, 99 for none.
+# The values may be rounded themselves: r fits if atanh(r) differs from y by no
+# more than that allows. A fit that luck gives in more than 2% of values counts
+# only if more than half of the values fit (studies/sim27-converted-results).
+typed_r_decimals <- function(y, se) {
+  r <- tanh(pmax(pmin(y, 3), -3))
+  last <- rep(7, length(y))
+  for (j in 6:2) {
+    a <- y * 10^j
+    last[abs(a - round(a)) <= 1e-7 * abs(a) + 1e-9] <- j
+  }
+  last <- pmax(last, ceiling(stats::median(last))) # .51 is .510 if most have three
+  tol <- 1.01 * pmax(.5 * 10^-last, 1e-7 * abs(y))
+  d <- rep(99, length(y))
+  for (j in 4:1) {
+    q <- round(r, j)
+    fit <- abs(y) < 3 & q != 0 & abs(q) < 1
+    fit[fit] <- abs(atanh(q[fit]) - y[fit]) <= tol[fit]
+    luck <- 2 * tol * (1 - r^2) * 10^j
+    d[fit & 10^-j > se * (1 - r^2) / 100 & (luck <= .02 | mean(fit) > .5 & luck <= .25)] <- j
+  }
+  d[d >= last] <- 99 # .080 comes from r = .08, but .08 among two decimals does not
+  d
+}
+
+# Gauss-Legendre nodes and weights (10 for each interval), from the Jacobi matrix
+legendre_nodes <- function(from, to) {
+  i <- 1:9
+  J <- matrix(0, 10L, 10L)
+  J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- i / sqrt(4 * i^2 - 1)
+  J <- eigen(J, symmetric = TRUE)
+  list(x = as.vector(outer((J$values + 1) / 2, to - from) + rep(from, each = 10L)),
+       w = as.vector(outer(J$vectors[1L, ]^2, to - from)))
+}
+
+# The values that one typed result could have taken near the line, as
+# x = z - line, with their probabilities for N(m, sd). d: its decimals. from_r:
+# the typed number is the correlation behind Fisher z
+typed_nodes <- function(d, from_r, m, sd, s, line, window, counts) {
+  step <- 10^-d
+  to_typed <- if (from_r) tanh else identity
+  to_used <- if (from_r) function(v) atanh(pmin(v, 1 - 1e-12)) else identity
+  q <- seq(ceiling(to_typed((line - window) * s) / step), floor(to_typed((line + window) * s) / step))
+  q <- q[q %% 10 != 0]
+  x <- to_used(q * step) / s - line
+  k <- counts(x)
+  q <- q[k]
+  list(x = x[k], P = stats::pnorm(to_used((q + .5) * step), m, sd) - stats::pnorm(to_used((q - .5) * step), m, sd))
+}
+
+# Pairs of results from different sources with the same z: found, minus what the
+# known decimals explain. The difference has mean 0 if nothing is hidden. Two
+# standard deviations of chance are taken off. On a hidden grid the test can
+# shift by about 2 * sqrt(n) * (share of such pairs) standard deviations
+# (studies/sim27-converted-results). values, P: what each result could have been
+same_z_shift <- function(z, source, values, P, typed) {
+  n <- length(z)
+  code <- function(z) round(z * 1e6)
+  pairs <- function(v, z, source) (sum(rowsum(v, z)^2) - sum(rowsum(v, paste(z, source))^2)) / 2
+  z <- code(z)
+  found <- pairs(rep(1, n), z, source)
+  explained <- both <- 0
+  if (any(typed)) {
+    v <- code(unlist(values[typed]))
+    P <- unlist(lapply(P[typed], function(p) p / max(sum(p), 1e-300)))
+    of <- rep(source[typed], lengths(values[typed]))
+    count <- function(key, keys) {
+      o <- table(keys)
+      o <- o[match(key, names(o))]
+      ifelse(is.na(o), 0, o)
+    }
+    explained <- sum(P * (count(v, z) - count(paste(v, of), paste(z, source))))
+    both <- pairs(P, v, of)
+  }
+  extra <- found - explained + both - 2 * sqrt(max(both, 0))
+  list(pairs = found, shift = sqrt(n) * extra / max(n * (n - 1) / 2, 1))
+}
+
+# Are there more results just above the line of significance (z = 1.96 in the
+# direction of the commitment) than just below it, compared with normal effects
+# of the relation's own mean and Paule-Mandel tau? The test, its window of 1
+# and its cut-off are fixed in studies/sim24-selection-line. Later studies added:
+# - typed values, which can only take some values, and rows of one source, which
+#   add to the variance (sim25-rounded-results)
+# - typed values on every scale (sim26-hidden-grids)
+# - correlations that were typed before Fisher z; gaps around p = .05 and p = .01,
+#   because "p < .05" is often coded as p = .05; and no test if repeated values
+#   of z can shift it (sim27-converted-results)
+# `power` is the chance to find selection that publishes 1 in 5 of the results
+# below the line, given the results in the window. It was never too high in
+# sim27, but up to .26 too low, except where most values are typed correlations:
+# there it was up to .08 too high, so it stays NA.
+check_significance_line <- function(y, s, relation, source = seq_along(y), window = 1, gap = .03, max_shift = .1) {
+  force(source) # before y gets shorter
+  line <- stats::qnorm(.975)
+  m <- t2 <- numeric(length(y))
+  for (i in split(seq_along(y), relation)) {
+    t2[i] <- tau2_estimate(y[i], s[i]^2, "PM")
+    w <- 1 / (s[i]^2 + t2[i])
+    m[i] <- sum(w * y[i]) / sum(w)
+  }
+  # Every typed value is set to what was typed: values stored with 4 bytes differ
+  dr <- typed_r_decimals(y, s)
+  from_r <- dr < 99
+  dy <- ifelse(from_r, 99, typed_decimals(y, s))
+  ds <- typed_decimals(s, s)
+  if (any(from_r)) y[from_r] <- atanh(round(tanh(y[from_r]), dr[from_r]))
+  if (any(dy < 99)) y[dy < 99] <- round(y[dy < 99], dy[dy < 99])
+  if (any(ds < 99)) s[ds < 99] <- round(s[ds < 99], ds[ds < 99])
+  x <- y / s - line
+  limits <- c(0, stats::qnorm(.995) - line)
+  at_limit <- function(x) abs(x - limits[1L]) < gap | abs(x - limits[2L]) < gap
+  counts <- function(x) abs(x) < window & !at_limit(x)
+  k <- counts(x)
+  out <- list(above = sum(x[k] > 0), below = sum(x[k] <= 0), at_limit = sum(at_limit(x)), expected = NA_real_,
+              p = NA_real_, power = NA_real_, same = NA_integer_, shift = NA_real_, hidden = FALSE)
+  if (!any(k)) return(out)
+  x <- x[k]
+  y <- y[k]
+  s <- s[k]
+  m <- m[k]
+  sd <- sqrt(t2[k] + s^2)
+  source <- match(source[k], unique(source[k]))
+  dr <- dr[k]
+  from_r <- from_r[k]
+  dy <- dy[k]
+  ds <- ds[k]
+  n <- length(x)
+  # The values that each result could have taken: any value if the estimate is
+  # exact, otherwise the multiples of 10^-j that need all j decimals, of the
+  # estimate or of its r
+  from <- c(-window, limits + gap)
+  exact <- legendre_nodes(from, c(limits - gap, window))
+  nodes <- lapply(seq_len(n), function(r) {
+    if (dy[r] == 99 && !from_r[r])
+      return(list(x = exact$x, P = stats::dnorm((exact$x + line) * s[r], m[r], sd[r]) * s[r] * exact$w))
+    typed_nodes(if (from_r[r]) dr[r] else dy[r], from_r[r], m[r], sd[r], s[r], line, window, counts)
+  })
+  typed <- dy < 99 | from_r
+  repeated <- same_z_shift(y / s, source, lapply(nodes, function(a) a$x + line), lapply(nodes, `[[`, "P"), typed)
+  out$same <- repeated$pairs
+  out$shift <- repeated$shift
+  out$hidden <- out$shift > max_shift
+  if (out$hidden) return(out)
+  # For one result: share above the line, mean of x, of x above the line and of x^2
+  moments <- function(x, P) {
+    P <- P / max(sum(P), 1e-300)
+    up <- x > 0
+    c(p = sum(P[up]), e = sum(P * x), u = sum((P * x)[up]), x2 = sum(P * x^2))
+  }
+  M <- vapply(nodes, function(a) moments(a$x, a$P), numeric(4))
+  p <- M["p", ]
+  e <- M["e", ]
+  cv <- M["u", ] - p * e
+  b <- sum(cv) / sum(M["x2", ] - e^2)
+  info <- sum(p * (1 - p)) - b * sum(cv)
+  cut <- stats::qnorm(.95) * sqrt(max(info, 0))
+  top <- ifelse(p > 0, 1 - p - b * (M["u", ] / pmax(p, 1e-300) - e), 0)
+  # Not testable: no finding even if every result in the window lay above the line
+  if (!is.finite(info) || info <= 1e-8 || sum(top) <= cut) return(out)
+  term <- (x > 0) - p - b * (x - e)
+  same <- sum(rowsum(term, source)^2) - sum(term^2)
+  out$expected <- sum(p + b * (x - e)) # with the slope, as in the test
+  out$p <- stats::pnorm(sum(term) / sqrt(max(info, info + same)), lower.tail = FALSE)
+  if (mean(from_r) > .5) return(out)
+  # Under selection: a journal sees the exact z. Behind a typed value there are
+  # exact values on both sides of the line. Rounding is as wide as most typed
+  # values of the record say: .20 is .195 to .205 if the others have two decimals
+  width <- function(d) {
+    typed <- d < 99
+    if (!any(typed)) return(numeric(n))
+    ifelse(typed, 10^-pmax(d, ceiling(stats::median(d[typed]))), 0)
+  }
+  sy <- width(dy) + width(dr) / (1 - ifelse(from_r, tanh(y), 0)^2)
+  ss <- width(ds)
+  S <- vapply(seq_len(n), function(r) {
+    a <- nodes[[r]]
+    v <- (a$x + line) * s[r]
+    lines <- line * (s[r] + ((1:10 - .5) / 10 - .5) * ss[r])
+    d <- outer(v, lines, `-`)
+    above <- rowMeans(if (sy[r] > 0) pmin(pmax(d / sy[r] + .5, 0), 1) else d > 0)
+    moments(a$x, a$P * (.2 + .8 * above))
+  }, numeric(4))
+  q <- S["p", ]
+  ex <- S["e", ]
+  shift <- q - p - b * (ex - e)
+  v <- q * (1 - 2 * p) + p^2 - 2 * b * (S["u", ] - e * q - p * (ex - e)) + b^2 * (S["x2", ] - 2 * e * ex + e^2) - shift^2
+  out$power <- stats::pnorm((sum(shift) - cut) / sqrt(max(sum(v), 1e-12)))
+  out
+}
+
 # A relation label without case, punctuation and spacing. Letters of every
 # script and accents are kept, so that unrelated labels do not look alike.
 # Periods are dropped too, unlike in normalized_id(), which suggests IDs.
@@ -3519,6 +3822,53 @@ check_run <- function(cf, opt) {
                    if (cf$scale$scale != "r") "" else
                      sprintf(" The estimates are %s, whose SE depends on the correlation itself: that alone can give a finding or hide one, so use Fisher z here (see ?qtp_fisher_z).",
                              if (cf$scale$assumed) "read as raw correlations (every estimate and commitment lies in (-1, 1))" else "raw correlations")))
+    }
+    line_of <- "Selection near the line of significance: "
+    if (!opt$single_studies) {
+      skip(A, "significance_line", paste0(line_of, "for single studies only. If every row is one study, set single_studies = TRUE in qtp_check()."))
+    } else if (cf$scale$scale == "r") {
+      skip(A, "significance_line", paste0(line_of, "not for raw correlations. Use Fisher z (see ?qtp_fisher_z).",
+                                          if (cf$scale$assumed) " If these are no correlations, name their metric in a metric column."))
+    } else {
+      e <- cf$evidence
+      # An average of several effects has no published test of its own
+      averaged <- if (is.null(e$effects)) rep(FALSE, nrow(e)) else !is.na(e$effects) & e$effects > 1
+      # The study that gave the commitment may be known because it was significant
+      study <- function(d) paste(d$relation, d$source_id, sep = "\r")
+      founder <- !averaged & study(e) %in% study(rows)[rows$same_source %in% TRUE]
+      # Relations with 5 or more such estimates and commitments of one direction
+      dir <- vapply(split(sign(s$delta), s$relation), function(v) if (length(unique(v)) == 1L) v[1L] else 0, 0)
+      dir <- unname(dir[as.character(e$relation)])
+      use <- !is.na(dir) & dir != 0 & !averaged & !founder
+      use <- use & e$relation %in% names(which(table(e$relation[use]) >= 5L))
+      total <- length(unique(e$relation))
+      out_of <- total - length(unique(e$relation[use]))
+      left <- c(if (out_of) sprintf("%d of %d relations (fewer than 5 estimates, or commitments that are missing, 0 or of both signs)", out_of, total),
+                if (any(averaged)) sprintf("%d samples whose estimate averages several effects", sum(averaged)),
+                if (any(founder)) sprintf("%d estimate(s) from studies that a commitment was taken from", sum(founder)))
+      left <- if (length(left)) sprintf(" Left out: %s.", paste(left, collapse = "; ")) else ""
+      ln <- if (any(use)) check_significance_line(dir[use] * e$estimate[use], e$se[use], e$relation[use], e$source_id[use])
+      if (isTRUE(ln$at_limit > 0))
+        left <- paste0(left, sprintf(" Not counted: %d result(s) within .03 of z = 1.96 or 2.58, because an estimate computed from \"p < .05\" or \"p < .01\" lies there.", ln$at_limit))
+      if (is.null(ln)) {
+        skip(A, "significance_line", paste0(line_of, "no relation can be used.", left))
+      } else if (ln$hidden) {
+        skip(A, "significance_line", paste0(line_of, sprintf("among the %d results within 1 of z = 1.96, %d pairs from different sources have the same z, more than chance and the decimals explain. Probably values were rounded before they were converted, or one result stands under several sources. The test could take this for selection. Use three or more decimals at every step.",
+                                                             ln$above + ln$below, ln$same), left))
+      } else if (is.na(ln$p)) {
+        skip(A, "significance_line", paste0(line_of, sprintf("too few results to test (%d within 1 of z = 1.96).", ln$above + ln$below), left))
+      } else {
+        flag(A, "significance_line", "program", NA, "p", ln$p, "p >= 0.05", if (ln$p < .05) "note" else "ok",
+             paste0(sprintf("Within 1 of z = 1.96, %d results lie just above the line of significance (about %.0f expected without selection) and %d just below it: %s (p = %s). ",
+                            ln$above, ln$expected, ln$below, if (ln$p < .05) "more above than expected" else "no clear excess above", chk_pf(ln$p)),
+                    if (ln$p < .05) "Selective publication can cause this. So can stopping once a result is significant, and some ways of entering or rounding results (see ?qtp_check). Chance alone does it in up to 7 of 100 records." else
+                      paste("This does not show that the record is complete.",
+                            # Too high for typed correlations (studies/sim27-converted-results)
+                            if (is.na(ln$power)) "How often this test would find strong selection is not stated, because that calculation is not reliable for correlations with few decimals." else
+                              sprintf("If only 1 in 5 results below the line were published, this test would find it in %s of such records, provided that the estimates and SEs are those of the published tests.",
+                                      if (ln$power > .99) "more than 99%" else sprintf("at least about %.0f%%", 100 * ln$power))),
+                    left))
+      }
     }
     lb <- check_label_table(rows)
     out$labels <- lb

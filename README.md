@@ -562,7 +562,7 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-44 checks: 0 FAIL, 1 WARN, 12 NOTE, 25 PASS, 6 N/A (59 findings in x$flags)
+45 checks: 0 FAIL, 1 WARN, 12 NOTE, 25 PASS, 7 N/A (60 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (8 checks)
@@ -571,7 +571,7 @@ tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   NOTE  4. Normality, calibration and scale (9 checks)
         note past an untested cut-off: pit_commitment, pit_reference; note:
           pit_interpretation, coverage_narrow, ref_coverage_narrow
-  WARN  5. Exchangeability and comparability (9 checks)
+  WARN  5. Exchangeability and comparability (10 checks)
         warn: trend; note past an untested cut-off: published_vs_recomputed;
           note: effect_type, commitment_off
   NOTE  6. Influence (5 checks)
@@ -607,7 +607,7 @@ Only a few checks can give FAIL or WARN: those whose rule rests on published wor
 | Heterogeneity (τ) | DL τ against its Q-profile CI, agreement of DL, PM and REML, influential rows, small k, whether the results change under another τ or a leave-one-out τ, and whether a supplied τ fits |
 | Independence | Clustering of scores within sources or papers (ICC, design effect), effective number of clusters, primary-study overlap |
 | Normality and calibration | PIT uniformity (Anderson–Darling and KS, with one row per cluster resampled), tails, 50% and 95% coverage per group, for the commitments and the reference model separately, and predictive mass beyond \|r\| = 1 |
-| Exchangeability | Effect types (observed, corrected, partial), commitments far from later evidence or off their mean, time trends, small-study patterns, inconsistent relation labels, published against recomputed review estimates |
+| Exchangeability | Effect types (observed, corrected, partial), commitments far from later evidence or off their mean, time trends, small-study patterns, too many results just above the line of significance, inconsistent relation labels, published against recomputed review estimates |
 | Influence | Whether one row, source, relation or review drives a mean score |
 | Legacy HQ/TQ | Decisions in the inconclusive zone, decisions that change once τ is allowed, concentration of TQ, misleading Bayes factors |
 

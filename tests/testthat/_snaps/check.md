@@ -6,7 +6,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (74 findings in x$flags)
+      48 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 4 N/A (75 findings in x$flags)
       
         NOTE  1. Data integrity (7 checks)
               note past an untested cut-off: duplicate_values, sign_suspect,
@@ -21,7 +21,7 @@
               warn: ref_coverage_wide; note past an untested cut-off: tails,
                 coverage_wide, scale_bounds; note: pit_commitment, pit_reference,
                 pit_interpretation, coverage_narrow, ref_coverage_narrow
-        WARN  5. Exchangeability and comparability (9 checks)
+        WARN  5. Exchangeability and comparability (10 checks)
               warn: trend; note past an untested cut-off: founder_deviation,
                 labels_case, labels_variants; note: effect_type, labels_single,
                 converted_rows
@@ -48,7 +48,7 @@
       Assumption checks for a qtp_fit: 341 scored rows (339 with skill) from 51
         sources in 35 relations
       tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: none (B = 0)
-      47 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 3 N/A (74 findings in x$flags)
+      48 checks: 0 FAIL, 2 WARN, 37 NOTE, 5 PASS, 4 N/A (75 findings in x$flags)
       
       1. Data integrity: NOTE
         [NOTE] McEachan2011: 20 (estimate, SE) pairs repeat across relations:
@@ -393,6 +393,8 @@
         [N/A]  No commitment could be tested against the mean of its later estimates.
                The test needs later estimates from 3 or more sources whose means
                differ, and a commitment that is not itself an estimate from the data.
+               Selection near the line of significance: for single studies only. If
+               every row is one study, set single_studies = TRUE in qtp_check().
       
       6. Influence: NOTE
         [NOTE] skill_log: dropping one row moves the mean (-0.4229, SE 0.0468) by at

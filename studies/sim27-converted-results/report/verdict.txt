@@ -1,0 +1,16 @@
+sim27-converted-results: 221 cells, 2000 programs per cell (part D 1000), 2.051837 hours
+Rule 1, gate: largest difference from sim26 in z 5.6e-08, in the stated chance 5.8e-05 (0 of 800 records left out, because a value fits a correlation by luck): passed
+Rule 2, part A: false findings 0.030 to 0.059 in 54 cells (without skipping up to 0.059); limit .075: passed
+Rule 2, part B: false findings 0.038 to 0.061 in 30 cells (without skipping up to 0.061); limit .075: passed
+Rule 2, part C: false findings 0.000 to 0.076 in 24 cells (without skipping up to 0.656); limit .075: 1 cells above it
+Rule 2, part E: false findings 0.000 to 0.045 in 32 cells (without skipping up to 0.045); limit .075: passed
+Rule 2, part F: false findings 0.000 to 0.185 in 26 cells (without skipping up to 0.185); limit .075: 3 cells above it
+Rule 2, part H: false findings 0.042 to 0.049 in 4 cells (without skipping up to 0.049); limit .075: passed
+Rule 2, part S: false findings 0.044 to 0.062 in 5 cells (without skipping up to 0.062); limit .075: passed
+Rule 3, gap: without it false findings in part E up to 1.000, with it up to 0.045
+   Strong selection found, mean of part D: 0.564 with the gap, 0.572 without
+Rule 4, skipped without need, parts A, B, E, H, S: up to 0.010 in 125 cells; limit .05: passed
+   Part F, where the test does no harm without skipping (23 cells): up to 1.000, 2 cells above .05
+   Part C, hidden steps: skipped in 0.000 to 1.000
+Rule 5, stated chance minus share found: -0.100 to 0.084 in 42 cells; allowed -.15 to .05: no number where it is too high
+Part G (no rule), results that are not significant coded 0 or p = .50: false findings 0.144 to 0.461

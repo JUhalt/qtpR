@@ -1,0 +1,41 @@
+# sim27-converted-results. From the repository: Rscript studies/sim27-converted-results/run.R OUT [programs per cell] [first seed] [processes]
+# Each cell has its own seed and its own file in OUT/cells. So a stopped run goes on when it is started again, and the number of processes does not change a result.
+a <- commandArgs(TRUE); out <- a[1]; M <- if (length(a) > 1) as.integer(a[2]) else 2000L; SEED <- if (length(a) > 2) as.integer(a[3]) else 275000L; cores <- if (length(a) > 3) as.integer(a[4]) else 1L; dir.create(file.path(out, "cells"), FALSE, TRUE)
+load_all <- function() for (d in c("sim24-selection-line", "sim25-rounded-results", "sim26-hidden-grids", "sim27-converted-results")) source(file.path("studies", d, "functions.R"), local = globalenv())
+load_all()
+logs <- function(lo, hi) sizes(round(exp(seq(log(lo), log(hi), length.out = 200))))
+SE <- list("all n = 200" = sizes(200), "n 180 to 220" = sizes(180:220), "n 60 to 600" = logs(60, 600), "all n = 40" = sizes(40), "all n = 100" = sizes(100), "all n = 500" = sizes(500), "n 80 or 160" = sizes(c(80, 160)), "n 120, 180, 240, 300, 360" = sizes(c(120, 180, 240, 300, 360)),
+  "half n = 200, half 60 to 600" = function(k) ifelse(runif(k) < .5, 1 / sqrt(197), logs(60, 600)(k)), "n 100, 110, ..., 300" = sizes(seq(100, 300, 10)), "n 197 to 203" = sizes(197:203), "n 30 to 300" = logs(30, 300), "SE .03 to .06" = uniform(.03, .06), "SE .05 to .15" = uniform(.05, .15), "SE .10 to .30" = uniform(.10, .30))
+n.sets <- names(SE)[1:12]; three <- n.sets[1:3]; se.sets <- names(SE)[13:15]; z4 <- "r typed, Fisher z with 4 decimals"; cells <- NULL
+put <- function(part, ..., w = 1, tau = .1, R = 6, shape = "normal", rows = 1) cells <<- rbind(cells, cbind(part = part, expand.grid(..., tau = tau, R = R, w = w, shape = shape, rows = rows, stringsAsFactors = FALSE)))
+put("A", typed = z4, se = n.sets, mu = .15, L = c(20, 50)); put("A", typed = z4, se = three, mu = c(0, .3), L = 50); put("A", typed = z4, se = three, mu = .15, L = 20, tau = c(0, .25)); put("A", typed = z4, se = three, mu = .15, L = 30, R = 1)
+put("A", typed = c("r typed, Fisher z with 3 decimals", "r typed, Fisher z with 6 decimals", "r typed, then Fisher z", "r typed with three decimals, then Fisher z", "half of the correlations typed, then Fisher z"), se = three, mu = .15, L = 50)
+put("B", typed = c("exact", "two decimals", "1 to 4 decimals mixed", "only 3 decimals", "only 4 decimals"), se = se.sets, mu = .15, L = c(20, 50))
+put("C", typed = c("typed, then times .5513", "typed, times .5513 with 3 decimals", "typed, times .5513 with 4 decimals", "r and SE typed, then Fisher z"), se = se.sets, mu = .15, L = c(20, 50))
+put("D", typed = z4, se = three, mu = c(0, .15, .3), L = c(20, 40), w = .2); put("D", typed = c("exact", "two decimals"), se = se.sets[1:2], mu = c(0, .15, .3), L = c(20, 40), w = .2)
+lim <- grep("only (limits|p <)", names(TYPED), value = TRUE); for (ty in lim) { s <- if (grepl("r exact|r typed", ty)) "n 60 to 600" else "SE .10 to .30"; put("E", typed = ty, se = s, mu = .15, L = c(20, 50)); if (grepl("^20", ty)) put("E", typed = ty, se = s, mu = c(0, .3), L = 50) }
+put("F", typed = c("d and its interval typed", "odds ratio and its interval typed, then log", "the same with odds ratios below 1", "estimate and t typed, SE = b / t", "estimate and p typed, SE from p", "d typed, then Hedges g with two decimals", "three in ten typed, then times .5513", "three decimals, all SEs .12"), se = "SE .05 to .15", mu = .15, L = c(20, 50))
+put("F", typed = "odds ratio and SE typed, then log", se = "SE .03 to .06", mu = .15, L = c(20, 50)); put("F", typed = c("r typed, then d", "mean of two typed r, then Fisher z"), se = c("n 60 to 600", "n 180 to 220"), mu = .15, L = c(20, 50))
+put("G", typed = grep("n.s. results", names(TYPED), value = TRUE), se = "n 60 to 600", mu = .15, L = 50)
+put("H", typed = c("none", "both"), se = se.sets[1:2], mu = .15, L = 20, rows = 3); put("S", typed = "exact", se = "SE .05 to .15", mu = .15, L = 50, shape = names(SHAPE)[-1])
+set.seed(SEED %% 1000L + 27L); gate <- c(z = 0, power = 0, lucky = 0, records = 0)
+for (ty in c("exact", "two decimals")) for (w in c(1, .2)) { P <- hidden_programs(200, 6, 20, .1, .1, uniform(.05, .15), ty, w); x <- grid_test(P$Y, P$S, P$g); y <- final_test(P$Y, P$S, P$g, gap = 0, limit = Inf); g <- P$g[as.vector(row(P$Y))]; no <- !seq_len(max(g)) %in% g[decimals_of_r(as.vector(P$Y), as.vector(P$S), g) < 99]
+  stopifnot(identical(x$can[no], y$can[no])); gate <- c(pmax(gate[1:2], c(max(abs(x$zs - y$zs)[x$can & no]), max(abs(x$power - y$power)[no]))), gate[3] + sum(!no), gate[4] + length(no)) }
+t0 <- Sys.time(); hit <- qnorm(.95)
+one <- function(i) { file <- file.path(out, "cells", sprintf("%d-%d-%03d.rds", M, SEED, i)); if (file.exists(file)) return(readRDS(file)); c <- cells[i, ]; set.seed(SEED + i); m <- if (c$part == "D") M %/% 2L else M
+  P <- if (c$part == "H") typed_programs(m, c$R, c$L, c$mu, c$tau, if (c$se == "SE .03 to .06") .03 else .05, if (c$se == "SE .03 to .06") .06 else .15, c$typed, 2, c$rows, .5) else hidden_programs(m, c$R, c$L, c$mu, c$tau, SE[[c$se]], c$typed, c$w, c$shape)
+  o <- final_test(P$Y, P$S, P$g, P$src, power = c$part == "D"); f <- o$zs > hit; k <- !o$hidden; z <- if (c$part %in% c("D", "E")) { z <- final_test(P$Y, P$S, P$g, gap = 0, power = FALSE); z$zs > hit & !z$hidden } else NA
+  if (i %% 10 == 0) cat(i, "of", nrow(cells), format(Sys.time() - t0), "\n")
+  r <- data.frame(c, programs = m, in.window = mean(o$n), can = mean(o$can), shift = median(o$shift), skipped = mean(!k), without.skip = mean(f), finding = mean(f & k), without.gap = mean(z), if.tested = mean(f[k]), stated = if (c$part == "D") mean(o$power[k]) else NA); saveRDS(r, file); r }
+res <- if (cores > 1) { cl <- parallel::makeCluster(cores); parallel::clusterExport(cl, ls()); parallel::clusterEvalQ(cl, load_all()); r <- parallel::parLapplyLB(cl, seq_len(nrow(cells)), one, chunk.size = 1); parallel::stopCluster(cl); r } else lapply(seq_len(nrow(cells)), one)
+res <- do.call(rbind, res)
+write.csv(res, file.path(out, "cells.csv"), row.names = FALSE)
+v <- sprintf("sim27-converted-results: %d cells, %d programs per cell (part D %d), %s", nrow(res), M, M %/% 2L, format(Sys.time() - t0)); say <- function(...) v <<- c(v, sprintf(...)); of <- function(...) res[res$part %in% c(...), ]; D <- of("D"); d <- D$stated - D$if.tested
+say("Rule 1, gate: largest difference from sim26 in z %.1e, in the stated chance %.1e (%d of %d records left out, because a value fits a correlation by luck): %s", gate[1], gate[2], as.integer(gate[3]), as.integer(gate[4]), if (gate[1] <= 1e-6 && gate[2] <= 1e-3) "passed" else "FAILED, the run does not count")
+for (p in c("A", "B", "C", "E", "F", "H", "S")) { x <- of(p); say("Rule 2, part %s: false findings %.3f to %.3f in %d cells (without skipping up to %.3f); limit .075: %s", p, min(x$finding), max(x$finding), nrow(x), max(x$without.skip), if (max(x$finding) <= .075) "passed" else sprintf("%d cells above it", sum(x$finding > .075))) }
+say("Rule 3, gap: without it false findings in part E up to %.3f, with it up to %.3f", max(of("E")$without.gap), max(of("E")$finding)); say("   Strong selection found, mean of part D: %.3f with the gap, %.3f without", mean(D$finding), mean(D$without.gap))
+x <- of("A", "B", "E", "H", "S"); say("Rule 4, skipped without need, parts A, B, E, H, S: up to %.3f in %d cells; limit .05: %s", max(x$skipped), nrow(x), if (max(x$skipped) <= .05) "passed" else sprintf("%d cells above it", sum(x$skipped > .05)))
+x <- of("F"); x <- x[x$without.skip <= .075, ]; say("   Part F, where the test does no harm without skipping (%d cells): up to %.3f, %d cells above .05", nrow(x), max(x$skipped), sum(x$skipped > .05)); say("   Part C, hidden steps: skipped in %.3f to %.3f", min(of("C")$skipped), max(of("C")$skipped))
+say("Rule 5, stated chance minus share found: %.3f to %.3f in %d cells; allowed -.15 to .05: %s", min(d), max(d), nrow(D), if (any(d > .05)) "no number where it is too high" else if (any(d < -.15)) "the message says 'at least'" else "the message may give it")
+say("Part G (no rule), results that are not significant coded 0 or p = .50: false findings %.3f to %.3f", min(of("G")$finding), max(of("G")$finding))
+writeLines(v, file.path(out, "verdict.txt")); cat(v, sep = "\n")

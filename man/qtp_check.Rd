@@ -23,7 +23,8 @@ qtp_check(fit, ...)
   ci = c("ci_lower", "ci_upper"),
   n = NULL,
   thresholds = list(),
-  ...
+  ...,
+  single_studies = FALSE
 )
 
 \method{qtp_check}{qtp_review_fit}(
@@ -38,7 +39,8 @@ qtp_check(fit, ...)
   ci = c("ci_lower", "ci_upper"),
   n = NULL,
   thresholds = list(),
-  ...
+  ...,
+  single_studies = TRUE
 )
 }
 \arguments{
@@ -91,6 +93,12 @@ fits).}
 
 \item{thresholds}{A named list overriding entries of
 \code{\link[=qtp_check_thresholds]{qtp_check_thresholds()}}.}
+
+\item{single_studies}{Is every row one study, and not an average over
+studies? \code{TRUE} runs the check \code{significance_line}. The default is \code{FALSE}
+for \code{qtp()} and \code{TRUE} for \code{qtp_reviews()}, whose samples are single
+studies. A sample whose estimate averages several effects is left out. An
+average that you made yourself before is not recognized.}
 }
 \value{
 An object of class \code{qtp_check}: a list with \code{flags} (one row per
@@ -539,6 +547,98 @@ correlations. The SE of \emph{d} and \emph{g} depends on the estimate too. Do no
 read the check when studies with \emph{d} or \emph{g} have nearly the same size:
 with 100 people in each, .77 or more of the relations gave a finding
 (\code{studies/reference-forms}).
+\item \code{significance_line}: for single studies only (\code{single_studies = TRUE}).
+Are there too many results just above the line of significance? A result
+lies above it when it is significant (two-sided p < .05) in the direction
+of the commitment. If results below the line are published less often,
+their number jumps there. The check compares the results within 1 of
+z = 1.96 with normal effects of the same mean and tau. For an estimate
+typed with few decimals it asks only which values such a number can take.
+Otherwise .10 with an SE of .05, which is z = 2.00, would count too often.
+In simulations without selection the check gave a finding in at most .07
+of programs with up to 300 studies, also with skewed effects, groups of
+effects (\code{studies/sim24-selection-line}), rounded values and several rows
+per source (\code{studies/sim27-converted-results}).
+
+\emph{What it uses.} Relations with 5 or more estimates whose commitments all
+have the same sign. The study that a commitment was taken from is left
+out, because it may be known only because it was significant. So are
+samples whose estimate averages several effects. The message says what was
+left out. Use published studies only, for example
+\code{qtp_reviews(samples[samples$published, ], ...)}. Unpublished studies in
+the data hide the jump.
+
+\emph{It needs many studies near the line.} When only 1 in 5 results below the
+line were published, it gave a finding in .58 to .86 of programs with 120
+studies, and in .84 to .99 with 240. This holds for normal effects with
+true means of 0 to .3, exact values and SEs of .05 to .15. With smaller
+SEs it finds less, and nothing at all if nearly every result is
+significant. When half of the results below the line were published, it
+was .25 to .33 and .39 to .55. Rounding hides a part of the jump: with SEs of
+.03 to .06 and a true mean of 0 it found strong selection in .37 of
+programs with two decimals and in .69 with exact values. So give three or
+more decimals if you can. The message of a clean result says how often
+strong selection would at least be found in a record like yours. It gives
+no number if most values are correlations with few decimals, because the
+calculation was up to .08 too high there. \code{print(x, detail = TRUE)} shows
+the message.
+
+\emph{Values that were converted or coded.} If correlations with few decimals
+were changed to Fisher z, the check finds the typed correlation again and
+uses it. After other conversions (log odds ratios to \emph{d}) this is not
+possible. Estimates that were rounded before then share the same few values
+of z, and some of these lie just above the line by chance. So the check is
+skipped when equal values of z from different sources are so frequent that
+they can shift the test. Results known only as "p < .05" are often entered
+with p = .05, which puts all of them just above the line. So results within
+.03 of z = 1.96 or of z = 2.58 (p = .01) do not count
+(\code{studies/sim27-converted-results}).
+
+\emph{When a finding can be wrong: how the studies were run.} Stopping a study
+once its result is significant gives a finding in most programs (.68 to
+.97), although nothing is unpublished. So can a first study that became
+known because it was significant (in .10 of programs with 6 relations of
+20 studies, in .27 with 20 relations of 5). Studies whose size was planned
+for the effect gave a finding in up to .08 of programs with 300 studies,
+and in more with larger records.
+
+\emph{When a finding can be wrong: coded results.} Leave out results known only
+as "n.s.". Entered as 0 or with p = .50 they give a finding, because
+results are then missing just below the line: with 300 studies in .15 of
+programs if 20\% of such results were entered this way, and in .46 if 50\%
+were. Enter "p < .05" with p = .05 itself, or leave it out. With p = .025
+for 10\% of the significant results, .28 of programs with 120 studies
+gave a finding. In studies with about 20 persons or fewer p = .05 does
+not help either, because z then lies further above 1.96. With 10 to 20
+persons and 20\% of the significant results entered this way, .33 of
+programs with 120 studies gave a finding.
+
+\emph{When a finding can be wrong: rounding that the check cannot see.} An
+estimate that was computed from a rounded number but has many decimals
+hides the rounding. Hedges' \emph{g} with all decimals, computed from a \emph{d} with
+two, beside an SE with two decimals gave a finding in up to .19 of programs
+with SEs of .05 to .15, and in up to .64 with SEs of .03 to .06. With \emph{g}
+and its SE rounded alike it was at most .06. Three other cases gave up to
+.10: SEs computed from a rounded p; estimates and SEs with two decimals
+that were multiplied by a constant; and Fisher z with two decimals from a
+correlation with two, in studies of 50 to 75 persons.
+
+\emph{When the check is skipped without need.} Two kinds of values have so few
+possible z that the check nearly always stops with 300 studies: \emph{d} from
+means and SDs with one decimal when many groups have the same size, and log
+odds ratios from odds ratios and SEs with two decimals when the SEs are
+small (.03 to .06).
+
+\emph{What it cannot see.} It does not find studies that were left out because
+of another result. It needs the z of the test that was published. If the
+estimates were corrected or converted, or the SEs are rough, the jump is
+blurred: with random errors of 10\% in the SEs it found strong selection in
+only .22 to .43 of programs, and the stated share is then far too high.
+Raw correlations are skipped for this reason; use Fisher z.
+
+A count of \emph{all} significant results is not offered. Without any
+selection, skewed effects or groups of effects give too many of them: by
+calculation in up to .98 of records with 300 studies.
 \item \code{labels_case}, \code{labels_variants}, \code{labels_single}: relation labels
 differing only in case, or in punctuation (periods included) and
 spacing, labels that extend another label (subgroups or moderators) and

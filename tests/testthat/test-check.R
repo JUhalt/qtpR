@@ -727,7 +727,7 @@ test_that("as.data.frame(), summary() and print() work", {
   expect_false(res$visible)
   expect_identical(res$value, chk)
   expect_true(all(nchar(out) < 70))
-  expect_true(any(grepl("^47 checks: 0 FAIL, 2 WARN", out)))
+  expect_true(any(grepl("^48 checks: 0 FAIL, 2 WARN", out)))
   expect_true(any(grepl("note past an untested cut-off: duplicate_values", out, fixed = TRUE)))
   expect_match(gsub(" +", " ", paste(out, collapse = " ")), "read these notes first", fixed = TRUE)
   expect_identical(sum(grepl("^  (FAIL|WARN|NOTE|PASS|N/A) +[1-7][.] ", out)),
