@@ -1,0 +1,39 @@
+
+RULE 1, false findings ( 189 cells ): largest 0.069 in two groups, high, 6x50, tau 0.10, mean 0.0 | MET 
+RULE 2, several estimates per source: largest 0.056 | with the variance by source 0.044 | INDEPENDENT ROWS ARE GOOD ENOUGH 
+RULE 3, other forms that the help must name if above .075:
+    small studies 0.6 : largest 0.055 ( small studies 0.6, 6x50, tau 0.10, mean 0.3 ) fine 
+    planned sizes : largest 0.076 ( planned sizes, 6x50, tau 0.10, mean 0.3 ) NAME IT 
+    rounded : largest 0.114 ( rounded, 6x50, tau 0.10, mean 0.2 ) NAME IT 
+    d with its own SE : largest 0.054 ( d with its own SE, 6x20, tau 0.25, mean 0.2 ) fine 
+    Fisher z of r : largest 0.054 ( Fisher z of r, 6x50, tau 0.25, mean 0.5 ) fine 
+RULE 4, selection with weight .2 found in at least .80 of programs: in 10 of 16 cells | MET 
+RULE 5, stated power minus the share found: -0.082 to -0.006 | PRINT THE POWER 
+VERDICT: PROPOSE THE CHECK, AS A NOTE 
+
+Share found (w = .2 | w = .5), rows: programs x studies and tau, columns: mean 0, .1, .2, .3
+   6x10 tau 0.10 :  0.617 0.667 0.580 0.276  |  0.180 0.233 0.227 0.179 
+   6x10 tau 0.25 :  0.449 0.434 0.319 0.118  |  0.145 0.178 0.157 0.100 
+   6x20 tau 0.10 :  0.858 0.913 0.828 0.623  |  0.266 0.357 0.358 0.280 
+   6x20 tau 0.25 :  0.710 0.684 0.609 0.519  |  0.246 0.264 0.244 0.219 
+   6x40 tau 0.10 :  0.986 0.996 0.984 0.888  |  0.454 0.583 0.528 0.458 
+   6x40 tau 0.25 :  0.941 0.908 0.873 0.779  |  0.383 0.403 0.372 0.359 
+
+Other forms of selection, 6x20: smallest and largest share found over tau and mean
+   skewed right     w 0.20 :  0.640 0.917 
+   skewed left      w 0.20 :  0.427 0.937 
+   both directions  w 0.20 :  0.504 0.901 
+   SE with errors   w 0.20 :  0.213 0.401 
+   whole study      w 0.03 :  0.040 0.071 
+   two steps        w 1.00 :  0.481 0.948 
+   stopping         w 1.00 :  0.747 0.978 
+
+Layouts of the bundled sheets: finding, share of programs that can be tested, results in the window, stated power
+   itt-samples.csv     normal        w 1.0 :  0.001 0.030 9.6 0.010 
+   itt-samples.csv     skewed right  w 1.0 :  0.000 0.002 7.9 0.001 
+   itt-samples.csv     skewed left   w 1.0 :  0.000 0.001 6.5 0.000 
+   tpb-ib-samples.csv  normal        w 1.0 :  0.034 0.661 16.0 0.232 
+   tpb-ib-samples.csv  skewed right  w 1.0 :  0.045 0.891 19.3 0.335 
+   tpb-ib-samples.csv  skewed left   w 1.0 :  0.008 0.170 11.3 0.055 
+   itt-samples.csv     normal        w 0.2 :  0.000 0.001 7.1 0.000 
+   tpb-ib-samples.csv  normal        w 0.2 :  0.050 0.127 12.3 0.042 
