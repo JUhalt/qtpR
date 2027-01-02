@@ -460,28 +460,46 @@
 #'   .03 of z = 1.96 or of z = 2.58 (p = .01) do not count
 #'   (`studies/sim27-converted-results`).
 #'
-#'   *When a finding can be wrong.* Stopping a study once its result is
-#'   significant gives a finding, although nothing is unpublished. So do results
-#'   known only as "n.s." that were entered as 0 or with p = .50. Then results
-#'   are missing just below the line, as with selective publication. With 20% of
-#'   such results entered this way, .15 of programs gave a finding, and with 50%
-#'   .46. Leave them out here. An estimate that was computed from a rounded
-#'   number but has many decimals can hide the rounding. Hedges' *g* with all
-#'   decimals, computed from a *d* with two, beside an SE with two decimals gave
-#'   a finding in up to .19 of programs. With *g* and its SE rounded alike it was
-#'   at most .06. Two other cases gave up to .08: SEs computed from a rounded p,
-#'   and estimates and SEs that were rounded to two decimals before they were
-#'   multiplied by a constant. And a first study that became known because it
-#'   was significant can give a finding (in .10 of programs with 6 relations of
-#'   20 studies, in .28 with 20 relations of 5).
-#'   Studies whose size was planned for the effect gave a finding in up to .08
-#'   of programs with 300 studies, and in more with larger records.
+#'   *When a finding can be wrong: how the studies were run.* Stopping a study
+#'   once its result is significant gives a finding in most programs (.68 to
+#'   .97), although nothing is unpublished. So can a first study that became
+#'   known because it was significant (in .10 of programs with 6 relations of
+#'   20 studies, in .27 with 20 relations of 5). Studies whose size was planned
+#'   for the effect gave a finding in up to .08 of programs with 300 studies,
+#'   and in more with larger records.
+#'
+#'   *When a finding can be wrong: coded results.* Leave out results known only
+#'   as "n.s.". Entered as 0 or with p = .50 they give a finding, because
+#'   results are then missing just below the line: with 300 studies in .15 of
+#'   programs if 20% of such results were entered this way, and in .46 if 50%
+#'   were. Enter "p < .05" with p = .05 itself, or leave it out. With p = .025
+#'   for 10% of the significant results, .28 of programs with 120 studies
+#'   gave a finding. In studies with about 20 persons or fewer p = .05 does
+#'   not help either, because z then lies further above 1.96. With 10 to 20
+#'   persons and 20% of the significant results entered this way, .33 of
+#'   programs with 120 studies gave a finding.
+#'
+#'   *When a finding can be wrong: rounding that the check cannot see.* An
+#'   estimate that was computed from a rounded number but has many decimals
+#'   hides the rounding. Hedges' *g* with all decimals, computed from a *d* with
+#'   two, beside an SE with two decimals gave a finding in up to .19 of programs
+#'   with SEs of .05 to .15, and in up to .64 with SEs of .03 to .06. With *g*
+#'   and its SE rounded alike it was at most .06. Three other cases gave up to
+#'   .10: SEs computed from a rounded p; estimates and SEs with two decimals
+#'   that were multiplied by a constant; and Fisher z with two decimals from a
+#'   correlation with two, in studies of 50 to 75 persons.
+#'
+#'   *When the check is skipped without need.* Two kinds of values have so few
+#'   possible z that the check nearly always stops with 300 studies: *d* from
+#'   means and SDs with one decimal when many groups have the same size, and log
+#'   odds ratios from odds ratios and SEs with two decimals when the SEs are
+#'   small (.03 to .06).
 #'
 #'   *What it cannot see.* It does not find studies that were left out because
 #'   of another result. It needs the z of the test that was published. If the
 #'   estimates were corrected or converted, or the SEs are rough, the jump is
 #'   blurred: with random errors of 10% in the SEs it found strong selection in
-#'   only .21 to .40 of programs, and the stated share is then far too high.
+#'   only .22 to .43 of programs, and the stated share is then far too high.
 #'   Raw correlations are skipped for this reason; use Fisher z.
 #'
 #'   A count of *all* significant results is not offered. Without any
@@ -2833,7 +2851,7 @@ check_significance_line <- function(y, s, relation, source = seq_along(y), windo
   if (!is.finite(info) || info <= 1e-8 || sum(top) <= cut) return(out)
   term <- (x > 0) - p - b * (x - e)
   same <- sum(rowsum(term, source)^2) - sum(term^2)
-  out$expected <- sum(p)
+  out$expected <- sum(p + b * (x - e)) # with the slope, as in the test
   out$p <- stats::pnorm(sum(term) / sqrt(max(info, info + same)), lower.tail = FALSE)
   if (mean(from_r) > .5) return(out)
   # Under selection: a journal sees the exact z. Behind a typed value there are
@@ -3843,7 +3861,7 @@ check_run <- function(cf, opt) {
         flag(A, "significance_line", "program", NA, "p", ln$p, "p >= 0.05", if (ln$p < .05) "note" else "ok",
              paste0(sprintf("Within 1 of z = 1.96, %d results lie just above the line of significance (about %.0f expected without selection) and %d just below it: %s (p = %s). ",
                             ln$above, ln$expected, ln$below, if (ln$p < .05) "more above than expected" else "no clear excess above", chk_pf(ln$p)),
-                    if (ln$p < .05) "Selective publication can cause this, and so can stopping once a result is significant. Chance alone does it in up to 7 of 100 records." else
+                    if (ln$p < .05) "Selective publication can cause this. So can stopping once a result is significant, and some ways of entering or rounding results (see ?qtp_check). Chance alone does it in up to 7 of 100 records." else
                       paste("This does not show that the record is complete.",
                             # Too high for typed correlations (studies/sim27-converted-results)
                             if (is.na(ln$power)) "How often this test would find strong selection is not stated, because that calculation is not reliable for correlations with few decimals." else

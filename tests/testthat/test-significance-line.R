@@ -85,12 +85,31 @@ test_that("estimates with two decimals are compared with the values they can tak
   b <- sum(r$c) / sum(r$V)
   z <- (sum((r$x > 0) - r$p) - b * sum(r$x - r$e)) / sqrt(sum(r$p * (1 - r$p)) - b * sum(r$c))
   expect_equal(got$p, stats::pnorm(-z), tolerance = 1e-9)
-  expect_equal(got$expected, sum(r$p))
+  expect_equal(got$expected, sum(r$p) + b * sum(r$x - r$e))
   # Nothing is unpublished here. Read as exact values, they would speak more for selection
   expect_gt(got$p, .05)
   expect_lt(check_significance_line(d$y + 1e-7, d$s, d$relation, max_shift = Inf)$p, got$p)
   # Selection is harder to see in typed values, and the stated chance says so
   expect_lt(got$power, published$power)
+})
+
+test_that("the printed numbers never contradict the finding", {
+  # More above than expected is a z above 0. The slope belongs to both
+  for (i in 1:30) {
+    set.seed(i)
+    g <- rep(1:3, each = 30)
+    s <- stats::runif(90, .05, .15)
+    got <- check_significance_line(.15 + .1 * stats::rnorm(90) + s * stats::rnorm(90), s, g)
+    expect_identical(got$p < .5, got$above > got$expected)
+  }
+  # This record had 58 above the line, 59 expected without the slope, and p = .024
+  set.seed(120)
+  g <- rep(1:6, each = 50)
+  s <- stats::runif(300, .05, .15)
+  got <- check_significance_line(.15 + .1 * stats::rnorm(300) + s * stats::rnorm(300), s, g)
+  expect_lt(got$p, .05)
+  expect_identical(got$above, 58L)
+  expect_lt(got$expected, 57)
 })
 
 test_that("typed values are recognized on every scale and in every storage format", {

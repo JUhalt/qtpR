@@ -27,7 +27,7 @@ The gaps cost little: strong selection was found in .564 of programs on average,
 | The estimate has two decimals, the SE was computed from a *p* with three | .05 to .15 | .062 and .076 |
 | Estimate and SE typed, then times .5513, with four decimals | .05 to .15 | .077 and .024 |
 
-**The label of the first row is misleading in the code.** It says "Hedges g with two decimals", but only the SE is rounded there. So `extra.R` looked at four forms after the run. It gave .169 for this form. With *g* and SE both exact, both with two or both with three decimals it gave .039 to .058. So *g* itself is not the problem. The problem is an estimate that comes from a rounded number but has many decimals: the check cannot see the rounding. Each study has its own factor, so equal values of *z* do not betray it either.
+**The label of the first row is misleading in the code.** It says "Hedges g with two decimals", but only the SE is rounded there. So `extra.R` looked at four forms after the run. It gave .169 for this form with SEs of .05 to .15, and .057 with .10 to .30. With *g* and SE both exact, both with two or both with three decimals it gave .039 to .058. So *g* itself is not the problem. The problem is an estimate that comes from a rounded number but has many decimals: the check cannot see the rounding. Each study has its own factor, so equal values of *z* do not betray it either.
 
 **Skipped without need.** Log odds ratios from odds ratios and SEs with two decimals, SEs of .03 to .06. Their steps are so coarse that the test could be wrong, but in these two cells it was not.
 
@@ -80,8 +80,41 @@ Weaker selection, half of the results below the line published (`extra-half.R`, 
 | Exact | .25, .33, .26 | .39, .55, .40 |
 | Two decimals | .20, .26, .20 | .30, .42, .32 |
 
+## More limits, found by an independent review after the run
+
+The reviewer looked for realistic sheets without selection that the help did not name. `extra-limits.R` makes these sheets again with the code of this study (2,000 programs per setting; `extra-limits.csv`).
+
+| Values | SEs or sizes | False findings with 120 and 300 studies |
+|---|---|---|
+| 5% of the significant results known as "p < .05" and entered with p = .025 | n of 60 to 600 | .140 and .224 |
+| 10% of them | n of 60 to 600 | .275 and .531 |
+| 10% of the significant results entered with p = .05, *d* (mean .6, tau .3) | 10 to 20 persons | .162 and .263 |
+| 20% of them | 10 to 20 persons | .330 and .581 |
+| The same with none entered this way | 10 to 20 persons | .052 and .063 |
+| 20% of them (mean .4, tau .2) | 22 to 60 persons | .024 and .008 |
+| Fisher z with two decimals, from an *r* with two; SE with two | n of 50 to 75 | .072 and .100 |
+| | n of 30 to 150 | .054 and .055 |
+| | n of 60 to 600 | .051 and .053 |
+| Odds ratio and its interval with two decimals, then log (mean and tau .05) | .02 to .05 | .067 and .063 (skipped: .041 and .280) |
+| *g* with all decimals from a *d* with two, SE with two | .03 to .06 | .354 and .644 |
+| *d* from means and SDs with one decimal | groups of 20, 30, 40 or 50 | .041 and .003 (skipped: .191 and .941; without skipping .053 and .051) |
+
+**What this means.** The gaps help only if "p < .05" was entered with p = .05 itself, and only in studies with about 22 persons or more. Section 2 of the protocol gives that limit. The help now names these cases, and it says when the check is skipped without need.
+
+The review also found a message that contradicted itself: 58 results above the line, "about 59 expected", and still "more above than expected". The test corrects for the slope of the density and the printed number did not. Now both do.
+
+**Older figures with the final form** (`extra-older.csv`). The help took them from sim24 and sim25, whose tests had no gaps.
+
+| Programs | Share with a finding |
+|---|---|
+| Sizes planned for the effect, 300 studies | .058 to .084 |
+| Stopping once the result is significant, 120 studies | .676 to .965 |
+| The first study of each relation had to be significant | .104 (6 relations of 20), .272 (20 relations of 5) |
+| Strong selection, SEs with random errors of 10%, 120 studies | .215 to .429 |
+
 ## What changed in the package
 
 - The check uses typed correlations, gaps and the new rule for skipping, as tested here. `agree.R` compares the function of the package with the code of this study.
 - Its message gives the stated chance as "at least about", and not at all for typed correlations.
 - `?qtp_check` names the conversions that still give too many findings, and the rates for results coded as 0.
+- The number of results expected above the line is corrected for the slope, as the test is.
