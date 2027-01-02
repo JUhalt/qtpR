@@ -562,7 +562,7 @@ Assumption checks for a qtp_review_fit: 380 scored review-sample pairs (380
   with skill) from 57 papers in 8 review x relation groups
 tau = 'relation' (DL); auxiliary tau for checks: PM; resampling: 200 draws,
   seed 1
-45 checks: 0 FAIL, 1 WARN, 12 NOTE, 26 PASS, 6 N/A (60 findings in x$flags)
+45 checks: 0 FAIL, 1 WARN, 12 NOTE, 25 PASS, 7 N/A (60 findings in x$flags)
 
   PASS  1. Data integrity (7 checks)
   PASS  2. Heterogeneity (tau) (8 checks)

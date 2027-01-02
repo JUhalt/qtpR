@@ -135,11 +135,23 @@ test_that("correlations that were typed and changed to Fisher z are found again"
   z <- (sum((d$x > 0) - d$p) - b * sum(d$x - d$e)) / sqrt(sum(d$p * (1 - d$p)) - b * sum(d$c))
   expect_equal(got$p, stats::pnorm(-z), tolerance = 1e-9)
   expect_false(got$hidden)
+  # The chance to find strong selection is not stated for them: it was too high in sim27
+  expect_true(is.na(got$power))
+  few <- ifelse(seq_along(r) %% 3 == 0, atanh(r), .15 + .1 * stats::rnorm(120) + stats::rnorm(120) * s)
+  expect_false(is.na(check_significance_line(few, rep(s, 120), rep("a", 120))$power))
+  d <- data.frame(relation = "a", source_id = paste0("s", 1:120), year = 2001, estimate = atanh(r), se = s, delta = .2,
+                  delta_se = 0, anchor_type = "theory_derived", anchor_year = 2000, metric = "fisher_z")
+  f <- line_flag(d, single_studies = TRUE)
+  expect_identical(f$severity, "ok")
+  expect_match(f$message, "How often this test would find strong selection is not stated, because that calculation is not reliable for correlations with few decimals.", fixed = TRUE)
   # Also if Fisher z was rounded to 3, 4 or 6 decimals
   for (k in c(3, 4, 6)) expect_equal(check_significance_line(round(atanh(r), k), rep(s, 120), rep("a", 120))$p, got$p, tolerance = .005)
-  # Estimates with three decimals are not taken for correlations with two
-  y <- round(stats::rnorm(200, .2, .1), 3)
-  expect_true(all(typed_r_decimals(y, rep(.08, 200)) >= 99))
+  # Estimates with three decimals are not taken for correlations with two. A few fit one
+  # with one decimal by luck (.203 is atanh(.2)), at most 2 in 100
+  y <- round(stats::rnorm(2000, .2, .1), 3)
+  found <- typed_r_decimals(y, rep(.08, 2000))
+  expect_true(all(found %in% c(1, 99)))
+  expect_lt(mean(found == 1), .02)
   expect_identical(typed_r_decimals(round(atanh(c(.37, -.37, .2, .123)), 6), rep(.08, 4)), c(2, 2, 1, 3))
   # A correlation of .08 gives .080. Among values with two decimals, .08 is no correlation
   r <- c(.08, .09, .37, .41, .22)
@@ -245,7 +257,7 @@ test_that("significance_line runs for single studies and gives at most a note", 
   x <- d$estimate / d$se - stats::qnorm(.975)
   clean <- line_flag(d[!(x > 0 & x < 1 & seq_along(x) %% 5 > 0), ], single_studies = TRUE)
   expect_identical(clean$severity, "ok")
-  expect_match(clean$message, "this test would find it in (about|more than) [0-9]+% of such records, provided that")
+  expect_match(clean$message, "this test would find it in (at least about|more than) [0-9]+% of such records, provided that")
   expect_match(clean$message, "This does not show that the record is complete.", fixed = TRUE)
   # The detailed view prints this message although the check passes
   fit <- suppressWarnings(qtp(d[!(x > 0 & x < 1 & seq_along(x) %% 5 > 0), ], commitment = "provided"))

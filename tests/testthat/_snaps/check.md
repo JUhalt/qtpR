@@ -394,7 +394,7 @@
                The test needs later estimates from 3 or more sources whose means
                differ, and a commitment that is not itself an estimate from the data.
                Selection near the line of significance: for single studies only. If
-               every row is one study, set single_studies = TRUE.
+               every row is one study, set single_studies = TRUE in qtp_check().
       
       6. Influence: NOTE
         [NOTE] skill_log: dropping one row moves the mean (-0.4229, SE 0.0468) by at

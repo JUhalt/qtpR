@@ -424,7 +424,7 @@
 #'   In simulations without selection the check gave a finding in at most .07
 #'   of programs with up to 300 studies, also with skewed effects, groups of
 #'   effects (`studies/sim24-selection-line`), rounded values and several rows
-#'   per source (`studies/sim25-rounded-results`).
+#'   per source (`studies/sim27-converted-results`).
 #'
 #'   *What it uses.* Relations with 5 or more estimates whose commitments all
 #'   have the same sign. The study that a commitment was taken from is left
@@ -435,16 +435,19 @@
 #'   the data hide the jump.
 #'
 #'   *It needs many studies near the line.* When only 1 in 5 results below the
-#'   line were published, it gave a finding in .52 to .91 of programs with 120
-#'   studies, and in .78 to 1.00 with 240. This holds for normal effects with
+#'   line were published, it gave a finding in .58 to .86 of programs with 120
+#'   studies, and in .84 to .99 with 240. This holds for normal effects with
 #'   true means of 0 to .3, exact values and SEs of .05 to .15. With smaller
-#'   SEs it finds less. When half of the results below the line were published,
-#'   it was .22 to .36 and .36 to .58. Rounding hides a part of the jump: with
-#'   SEs of .03 to .06 and a true mean of 0 it found strong selection in .36 of
-#'   programs with two decimals and in .74 with exact values. So give three or
+#'   SEs it finds less, and nothing at all if nearly every result is
+#'   significant. When half of the results below the line were published, it
+#'   was .25 to .33 and .39 to .55. Rounding hides a part of the jump: with SEs of
+#'   .03 to .06 and a true mean of 0 it found strong selection in .37 of
+#'   programs with two decimals and in .69 with exact values. So give three or
 #'   more decimals if you can. The message of a clean result says how often
-#'   strong selection would be found in a record like yours.
-#'   `print(x, detail = TRUE)` shows it.
+#'   strong selection would at least be found in a record like yours. It gives
+#'   no number if most values are correlations with few decimals, because the
+#'   calculation was up to .08 too high there. `print(x, detail = TRUE)` shows
+#'   the message.
 #'
 #'   *Values that were converted or coded.* If correlations with few decimals
 #'   were changed to Fisher z, the check finds the typed correlation again and
@@ -459,10 +462,18 @@
 #'
 #'   *When a finding can be wrong.* Stopping a study once its result is
 #'   significant gives a finding, although nothing is unpublished. So do results
-#'   known only as "n.s." that were entered as 0. Then results are missing just
-#'   below the line, as with selective publication. Leave them out here. So can a
-#'   first study that became known because it was significant (in .10 of
-#'   programs with 6 relations of 20 studies, in .28 with 20 relations of 5).
+#'   known only as "n.s." that were entered as 0 or with p = .50. Then results
+#'   are missing just below the line, as with selective publication. With 20% of
+#'   such results entered this way, .15 of programs gave a finding, and with 50%
+#'   .46. Leave them out here. An estimate that was computed from a rounded
+#'   number but has many decimals can hide the rounding. Hedges' *g* with all
+#'   decimals, computed from a *d* with two, beside an SE with two decimals gave
+#'   a finding in up to .19 of programs. With *g* and its SE rounded alike it was
+#'   at most .06. Two other cases gave up to .08: SEs computed from a rounded p,
+#'   and estimates and SEs that were rounded to two decimals before they were
+#'   multiplied by a constant. And a first study that became known because it
+#'   was significant can give a finding (in .10 of programs with 6 relations of
+#'   20 studies, in .28 with 20 relations of 5).
 #'   Studies whose size was planned for the effect gave a finding in up to .08
 #'   of programs with 300 studies, and in more with larger records.
 #'
@@ -2749,7 +2760,9 @@ same_z_shift <- function(z, source, values, P, typed) {
 #   because "p < .05" is often coded as p = .05; and no test if repeated values
 #   of z can shift it (sim27-converted-results)
 # `power` is the chance to find selection that publishes 1 in 5 of the results
-# below the line, given the results in the window.
+# below the line, given the results in the window. It was never too high in
+# sim27, but up to .26 too low, except where most values are typed correlations:
+# there it was up to .08 too high, so it stays NA.
 check_significance_line <- function(y, s, relation, source = seq_along(y), window = 1, gap = .03, max_shift = .1) {
   force(source) # before y gets shorter
   line <- stats::qnorm(.975)
@@ -2822,6 +2835,7 @@ check_significance_line <- function(y, s, relation, source = seq_along(y), windo
   same <- sum(rowsum(term, source)^2) - sum(term^2)
   out$expected <- sum(p)
   out$p <- stats::pnorm(sum(term) / sqrt(max(info, info + same)), lower.tail = FALSE)
+  if (mean(from_r) > .5) return(out)
   # Under selection: a journal sees the exact z. Behind a typed value there are
   # exact values on both sides of the line. Rounding is as wide as most typed
   # values of the record say: .20 is .195 to .205 if the others have two decimals
@@ -3830,8 +3844,11 @@ check_run <- function(cf, opt) {
              paste0(sprintf("Within 1 of z = 1.96, %d results lie just above the line of significance (about %.0f expected without selection) and %d just below it: %s (p = %s). ",
                             ln$above, ln$expected, ln$below, if (ln$p < .05) "more above than expected" else "no clear excess above", chk_pf(ln$p)),
                     if (ln$p < .05) "Selective publication can cause this, and so can stopping once a result is significant. Chance alone does it in up to 7 of 100 records." else
-                      sprintf("This does not show that the record is complete. If only 1 in 5 results below the line were published, this test would find it in %s of such records, provided that the estimates and SEs are those of the published tests.",
-                              if (ln$power > .99) "more than 99%" else sprintf("about %.0f%%", 100 * ln$power)),
+                      paste("This does not show that the record is complete.",
+                            # Too high for typed correlations (studies/sim27-converted-results)
+                            if (is.na(ln$power)) "How often this test would find strong selection is not stated, because that calculation is not reliable for correlations with few decimals." else
+                              sprintf("If only 1 in 5 results below the line were published, this test would find it in %s of such records, provided that the estimates and SEs are those of the published tests.",
+                                      if (ln$power > .99) "more than 99%" else sprintf("at least about %.0f%%", 100 * ln$power))),
                     left))
       }
     }

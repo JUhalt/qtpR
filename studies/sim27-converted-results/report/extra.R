@@ -1,0 +1,13 @@
+# Done after the run, to explain two results of sim27. It changes no rule. From the repository: Rscript studies/sim27-converted-results/report/extra.R
+for (d in c("sim24-selection-line", "sim25-rounded-results", "sim26-hidden-grids", "sim27-converted-results")) source(file.path("studies", d, "functions.R"))
+set.seed(2701); hit <- qnorm(.95); t0 <- Sys.time()
+# 1. Hedges g from a typed d: which decimals matter? In the run g kept all decimals and only the SE was rounded
+g_from_d <- function(dg, ds) function(y, s) { n <- pmax(round(2 / s^2), 4); d <- round(y, 2); J <- 1 - 3 / (4 * (2 * n - 2) - 1); list(round(J * d, dg), pmax(round(J * sqrt(2 / n + d^2 / (4 * n)), ds), .01)) }
+TYPED[["g exact, SE with 2 decimals"]] <- g_from_d(12, 2); TYPED[["g and SE with 2 decimals"]] <- g_from_d(2, 2); TYPED[["g and SE exact"]] <- g_from_d(12, 12); TYPED[["g and SE with 3 decimals"]] <- g_from_d(3, 3)
+a <- expand.grid(typed = names(TYPED)[grepl("^g ", names(TYPED))], lo = c(.05, .1), L = 50, stringsAsFactors = FALSE); a$hi <- ifelse(a$lo == .05, .15, .3)
+a <- cbind(a, t(mapply(function(ty, lo, hi, L) { P <- hidden_programs(1000, 6, L, .15, .1, uniform(lo, hi), ty, 1); o <- final_test(P$Y, P$S, P$g, power = FALSE); c(skipped = mean(o$hidden), finding = mean(o$zs > hit & !o$hidden)) }, a$typed, a$lo, a$hi, a$L))); print(a, row.names = FALSE)
+# 2. Is the stated chance too high because the correlation was typed or because all studies have the same SE?
+SE <- list("all SEs .07" = function(k) rep(.07, k), "SEs .06, .07 or .08" = function(k) sample(c(.06, .07, .08), k, TRUE), "SE .05 to .15" = uniform(.05, .15), "n 197 to 203" = sizes(197:203), "n 80 or 160" = sizes(c(80, 160)), "all n = 100" = sizes(100), "all n = 500" = sizes(500), "half n = 200, half 60 to 600" = function(k) ifelse(runif(k) < .5, 1 / sqrt(197), sizes(60:600)(k)))
+r4 <- "r typed, Fisher z with 4 decimals"; b <- rbind(expand.grid(typed = c("exact", "two decimals"), se = names(SE)[1:2], mu = c(0, .15), L = c(20, 40), stringsAsFactors = FALSE), expand.grid(typed = r4, se = names(SE)[4:8], mu = c(0, .15), L = c(20, 40), stringsAsFactors = FALSE))
+b <- cbind(b, t(mapply(function(ty, se, mu, L) { P <- hidden_programs(600, 6, L, mu, .1, SE[[se]], ty, .2); o <- final_test(P$Y, P$S, P$g); k <- !o$hidden; c(skipped = mean(!k), if.tested = mean(o$zs[k] > hit), stated = mean(o$power[k])) }, b$typed, b$se, b$mu, b$L))); b$too.high <- b$stated - b$if.tested; print(b, row.names = FALSE, digits = 3)
+write.csv(a, "studies/sim27-converted-results/report/extra-g.csv", row.names = FALSE); write.csv(b, "studies/sim27-converted-results/report/extra-stated.csv", row.names = FALSE); print(Sys.time() - t0)

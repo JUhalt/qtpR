@@ -1,0 +1,9 @@
+"typed","lo","L","hi","skipped","finding"
+"g exact, SE with 2 decimals",0.05,50,0.15,0,0.169
+"g and SE with 2 decimals",0.05,50,0.15,0,0.052
+"g and SE exact",0.05,50,0.15,0,0.056
+"g and SE with 3 decimals",0.05,50,0.15,0,0.058
+"g exact, SE with 2 decimals",0.1,50,0.3,0,0.057
+"g and SE with 2 decimals",0.1,50,0.3,0,0.054
+"g and SE exact",0.1,50,0.3,0,0.042
+"g and SE with 3 decimals",0.1,50,0.3,0,0.039

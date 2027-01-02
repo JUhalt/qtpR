@@ -558,7 +558,7 @@ Otherwise .10 with an SE of .05, which is z = 2.00, would count too often.
 In simulations without selection the check gave a finding in at most .07
 of programs with up to 300 studies, also with skewed effects, groups of
 effects (\code{studies/sim24-selection-line}), rounded values and several rows
-per source (\code{studies/sim25-rounded-results}).
+per source (\code{studies/sim27-converted-results}).
 
 \emph{What it uses.} Relations with 5 or more estimates whose commitments all
 have the same sign. The study that a commitment was taken from is left
@@ -569,30 +569,45 @@ left out. Use published studies only, for example
 the data hide the jump.
 
 \emph{It needs many studies near the line.} When only 1 in 5 results below the
-line were published, it gave a finding in .52 to .91 of programs with 120
-studies, and in .78 to 1.00 with 240. This holds for normal effects with
+line were published, it gave a finding in .58 to .86 of programs with 120
+studies, and in .84 to .99 with 240. This holds for normal effects with
 true means of 0 to .3, exact values and SEs of .05 to .15. With smaller
-SEs it finds less. When half of the results below the line were published,
-it was .22 to .36 and .36 to .58. Rounding hides a part of the jump: with
-SEs of .03 to .06 and a true mean of 0 it found strong selection in .36 of
-programs with two decimals and in .74 with exact values. So give three or
+SEs it finds less, and nothing at all if nearly every result is
+significant. When half of the results below the line were published, it
+was .25 to .33 and .39 to .55. Rounding hides a part of the jump: with SEs of
+.03 to .06 and a true mean of 0 it found strong selection in .37 of
+programs with two decimals and in .69 with exact values. So give three or
 more decimals if you can. The message of a clean result says how often
-strong selection would be found in a record like yours.
-\code{print(x, detail = TRUE)} shows it.
+strong selection would at least be found in a record like yours. It gives
+no number if most values are correlations with few decimals, because the
+calculation was up to .08 too high there. \code{print(x, detail = TRUE)} shows
+the message.
 
-\emph{Values that were converted.} If correlations with few decimals were changed
-to Fisher z, the check finds the typed correlation again and uses it. After
-other conversions (log odds ratios to \emph{d}) this is not possible. Estimates
-that were rounded before then share the same few values of z, and some of
-these lie just above the line by chance. So the check is skipped when more
-results near the line share their z with another study than chance and the
-decimals explain (\code{studies/sim26-hidden-grids},
-\code{studies/sim27-typed-correlations}).
+\emph{Values that were converted or coded.} If correlations with few decimals
+were changed to Fisher z, the check finds the typed correlation again and
+uses it. After other conversions (log odds ratios to \emph{d}) this is not
+possible. Estimates that were rounded before then share the same few values
+of z, and some of these lie just above the line by chance. So the check is
+skipped when equal values of z from different sources are so frequent that
+they can shift the test. Results known only as "p < .05" are often entered
+with p = .05, which puts all of them just above the line. So results within
+.03 of z = 1.96 or of z = 2.58 (p = .01) do not count
+(\code{studies/sim27-converted-results}).
 
 \emph{When a finding can be wrong.} Stopping a study once its result is
-significant gives a finding, although nothing is unpublished. So can a
-first study that became known because it was significant (in .10 of
-programs with 6 relations of 20 studies, in .28 with 20 relations of 5).
+significant gives a finding, although nothing is unpublished. So do results
+known only as "n.s." that were entered as 0 or with p = .50. Then results
+are missing just below the line, as with selective publication. With 20\% of
+such results entered this way, .15 of programs gave a finding, and with 50\%
+.46. Leave them out here. An estimate that was computed from a rounded
+number but has many decimals can hide the rounding. Hedges' \emph{g} with all
+decimals, computed from a \emph{d} with two, beside an SE with two decimals gave
+a finding in up to .19 of programs. With \emph{g} and its SE rounded alike it was
+at most .06. Two other cases gave up to .08: SEs computed from a rounded p,
+and estimates and SEs that were rounded to two decimals before they were
+multiplied by a constant. And a first study that became known because it
+was significant can give a finding (in .10 of programs with 6 relations of
+20 studies, in .28 with 20 relations of 5).
 Studies whose size was planned for the effect gave a finding in up to .08
 of programs with 300 studies, and in more with larger records.
 
