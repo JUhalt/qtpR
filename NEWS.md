@@ -1,4 +1,6 @@
-# qtpR (development version)
+# qtpR 1.2.0
+
+The new function `qtp_test()` asks whether a stated number is right, with a *t* test and a Bayes factor side by side. Two new guides show how to use it. No score, interval or check of 1.1.0 changed.
 
 ## A Bayes factor beside the t test
 
