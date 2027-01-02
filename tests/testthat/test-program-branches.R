@@ -551,6 +551,11 @@ test_that("the benchmark plot draws the asked relations, by default the four wit
   expect_identical(unique(one$data$relation), "b")
   expect_identical(one$labels$subtitle, "1 of 2 relations with scored estimates")
   expect_error(plot(fit, type = "benchmark", relations = c("b", "zz")), "^relations not in the fit: 'zz'$")
+  # A relation without an estimate is not counted, and alone it is an error
+  blank <- suppressWarnings(qtp(rbind(d, transform(d[6:7, ], relation = "c", estimate = NA)), commitment = "provided", tau = .05))
+  expect_identical(plot(blank, type = "benchmark", relations = c("b", "c"))$labels$subtitle, "1 of 2 relations with scored estimates")
+  for (none in list("c", character(0)))
+    expect_error(plot(blank, type = "benchmark", relations = none), "^The chosen relations have no estimate to plot$")
   six <- do.call(rbind, lapply(1:6, function(i) transform(d[seq_len(if (i == 6) 4 else 3), ], relation = paste0("r", i))))
   many <- plot(suppressWarnings(qtp(six, commitment = "provided", tau = .05)), type = "benchmark")
   expect_identical(sub("\n.*", "", levels(many$data$panel)), c("r6", "r1", "r2", "r3"))

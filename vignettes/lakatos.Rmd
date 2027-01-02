@@ -9,7 +9,7 @@ vignette: >
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-options(width = 100)
+old <- options(width = 100)
 ```
 
 Imre Lakatos (1970) asked when a research program makes progress. His answer: when its revisions predict something new, and some of that turns out to be true. This guide shows which part of his question qtpR can answer, which part stays your judgment, and what to do when a prediction fails.
@@ -275,3 +275,7 @@ Spearman, C. (1904). The proof and measurement of association between two things
 St Quinton, T., & Trafimow, D. (2025). The need to consider auxiliary assumptions in preregistration practices. *Frontiers in Psychology, 16*, Article 1633990. https://doi.org/10.3389/fpsyg.2025.1633990
 
 Worrall, J. (2014). Prediction and accommodation revisited. *Studies in History and Philosophy of Science Part A, 45*, 54–61. https://doi.org/10.1016/j.shpsa.2013.10.001
+
+```{r, include = FALSE}
+options(old)
+```
