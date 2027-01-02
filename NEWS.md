@@ -1,3 +1,12 @@
+# qtpR (development version)
+
+## Advice about odd studies
+
+* **The advice of the check `outliers` in `qtp_check()` was wrong.** It told you to compare the scores with and without an odd study "in the influence checks". These checks leave out only the scores of a study and keep it in the running average of all later ones. So they can hide that an advantage comes from one study. The advice is now: keep the study in your main result, then leave it out of the data, run `qtp()` or `qtp_reviews()` again, and report both results. The advice of the influence checks says the same for a row, a source, a sample and a paper. No score and no verdict changed.
+* `print(qtp_check(fit), detail = TRUE)` names studies that lie far from the rest also when `outliers` passes. A single odd study never sets off this check, but it can move the running average.
+* `vignette("when-to-use")` has a new paragraph on one odd study among the earlier ones, and `?qtp_check` says what the influence values leave out.
+* The package gets no robust running average. With one earlier study, or two of equal precision, it would be the same as the ordinary one, and there an odd first study does most of its harm (`studies/robust-reference`).
+
 # qtpR 1.2.0
 
 The new function `qtp_test()` asks whether a stated number is right, with a *t* test and a Bayes factor side by side. Two new guides show how to use it. No score, interval or check of 1.1.0 changed.

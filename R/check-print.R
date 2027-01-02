@@ -29,7 +29,7 @@ check_advice <- c(
   duplicate_values = "Re-read the source table: values repeated across relations usually mean a copied or shifted block. Correct or drop the block before reading any score; as.data.frame(x, what = \"duplicate_pairs\") lists the pairs.",
   ci_consistency = "Compare the estimate, CI and SE columns with the source; an estimate outside its own interval or a missing bound usually means a column shift. Recompute SEs from intervals with qtp_se_from_ci().",
   sign_suspect = "Check the primary study for a reverse-coded scale or a lost minus sign, and correct it from the source. If it is genuine, report results with and without the row.",
-  outliers = "Inspect the listed rows in the source; if they are genuine, report the scores with and without them (see the influence checks).",
+  outliers = "Inspect the listed rows in the source and repair errors. If a row is genuine, keep it in the main result. Then leave it out of the data, run qtp() again, and report both results. Say how you chose the row: one far row is often there by chance. The influence checks do not replace this. They leave out only its scores and keep it in the running average.",
   se_rounding = "Where the source gives the sample sizes, recompute the SE from them instead of from a rounded interval; treat log scores and HQ of these rows with caution.",
   implied_n = "An SE implying implausibly few participants (or far more than reported) is usually an extraction error or a different metric: check the source and recompute the SE.",
   within_relation_duplicates = "Remove exact duplicates from the input unless they are genuinely distinct samples.",
@@ -65,7 +65,7 @@ check_advice <- c(
   labels_single = "Single-row relations get no tau of their own (they borrow it or are excluded) and give no evidence about change over time; drop them, merge them with their base relation if they measure the same effect, or report them separately.",
   converted_rows = "Rows converted from d or odds ratios carry conversion assumptions: check them, or score them separately.",
   published_vs_recomputed = "The review's published estimate differs from the pool of its members: check membership, the metric (r or z; observed or corrected) and double-counted dependent rows.",
-  influence = "The result depends on one unit: report it with and without that unit, and check that unit's data (see data integrity).",
+  influence = "The result depends on one unit: check its data (see data integrity). Keep it in the main result. Then leave it out of the data, run qtp() again, and report both results. This check leaves out only its scores and keeps it in the running average and in tau, so it can miss the study that matters. Look also at the rows far from the rest: subset(x$sign, outlier).",
   skill_log_tails = "Mean and median log skill disagree. Report both, next to the CRPS skill, and see which rows cause it (influence). A few extreme rows can distort the CRPS skill against the reference as well.",
   hq = "HQ/TQ measure evidence against zero, not accuracy alone: report them only as legacy metrics.",
   hq_dead_zone = "Many Wald decisions are inconclusive: report HQ/TQ as legacy metrics alongside the accuracy scores.",
@@ -77,6 +77,12 @@ check_advice <- c(
 # Advice that depends on the fit: by check, one entry per variant, chosen by
 # check_advice_variant().
 check_advice_variants <- list(
+  outliers = c(
+    reviews = "Inspect the listed rows in the source and repair errors. If a row is genuine, keep it in the main result. Then leave it out of the data, run qtp_reviews() again, and report both results. Say how you chose the row: one far row is often there by chance. The influence checks do not replace this. They leave out only its scores and keep it in the running average. A review's published value still contains a sample that it pooled, so look at commitment = \"recomputed\", too."),
+  influence = c(
+    reviews = "The result depends on one unit: check its data (see data integrity). Keep it in the main result. Then leave it out of the data, run qtp_reviews() again, and report both results. This check leaves out only its scores and keeps it in the running average and in tau, so it can miss the study that matters. Look also at the rows far from the rest: subset(x$sign, outlier). A review's published value still contains a sample that it pooled, so look at commitment = \"recomputed\", too.",
+    pair = "The result depends on one pair of a review and a sample: check the data of both (see data integrity). A pair cannot be left out of the data. Leave out its sample or its review, run qtp_reviews() again, and report both results.",
+    group = "The result depends on one unit: check its data (see data integrity). Report the result with and without it. The mean without it in the message is what a new run gives, too, unless other relations borrow their tau."),
   se_rounding = c(
     r = "Where the source gives N, recompute the SE of r as (1 - r^2)/sqrt(N - 1) instead of from a rounded interval, or move the whole analysis to Fisher z (qtp_fisher_z(r, n) converts estimates and SEs; convert the commitments too); treat log scores and HQ of these rows with caution.",
     fisher_z = "Where the source gives N, recompute the SE as 1/sqrt(N - 3) (qtp_fisher_z(r, n)$se) instead of from a rounded interval; treat log scores and HQ of these rows with caution."),
@@ -128,8 +134,11 @@ check_advice_variant <- function(key, x) {
 check_advice_for <- function(check, x = NULL) {
   key <- ifelse(startsWith(check, "influence_"), "influence", check)
   out <- unname(check_advice[key])
+  reviews <- identical(x$settings$fit_class, "qtp_review_fit")
   for (i in seq_along(key)) {
-    v <- check_advice_variant(key[i], x)
+    v <- if (check[i] %in% c("influence_relation", "influence_review")) "group" else
+      if (check[i] == "influence_pair") "pair" else
+        if (reviews && key[i] %in% c("outliers", "influence")) "reviews" else check_advice_variant(key[i], x)
     alt <- check_advice_variants[[key[i]]]
     if (!is.na(v) && v %in% names(alt)) out[i] <- alt[[v]]
   }
@@ -267,7 +276,9 @@ print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("w
     for (ck in gw$check) {
       gc <- g[g$check == ck, , drop = FALSE]
       gc <- gc[order(-as.integer(gc$severity), !gc$untested_cutoff), , drop = FALSE]
-      show <- if (all) gc else gc[gc$severity >= "note", , drop = FALSE]
+      # Studies far from the rest are named also when their number can be chance
+      far <- ck == "outliers" & gc$severity == "ok" & gc$value > 0
+      show <- if (all) gc else gc[gc$severity >= "note" | far, , drop = FALSE]
       if (!nrow(show)) next
       done <- character()
       for (i in seq_len(nrow(show))) {
@@ -292,10 +303,10 @@ print.qtp_check <- function(x, detail = FALSE, all = FALSE, width = getOption("w
                     if (r$untested_cutoff) "untested cut-off" else "threshold", r$threshold))
         }
       }
-      if (any(show$severity >= "note")) try_line(check_advice_for(ck, x))
+      if (any(show$severity >= "note") || any(far)) try_line(check_advice_for(ck, x))
     }
     if (!all) {
-      okc <- check_pass_names(g)
+      okc <- check_pass_names(g[!(g$check == "outliers" & g$value > 0), , drop = FALSE])
       if (length(okc)) emit("ok", paste(okc, collapse = ", "))
       skc <- g[g$severity == "skipped", , drop = FALSE]
       if (nrow(skc)) emit("skipped", paste(unique(skc$message), collapse = " "))
