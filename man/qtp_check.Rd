@@ -994,13 +994,15 @@ groups with \code{cov_warn_n} or more rows were not computed.
 
 \section{Reproducibility}{
 
-Only the one-row-per-source draws and the simulated null samples of the
-PIT tests use random numbers. They run under \code{set.seed(seed)}, and the
-caller's random-number state is restored afterwards. With \code{seed = NULL}
+Random numbers are used by the one-row-per-source draws and the simulated
+null samples of the PIT tests. They run under \code{set.seed(seed)}. With more
+than 10 relations \code{icc_z} draws random sign changes as well, always under
+one fixed seed, whatever \code{seed} and \code{B} are. The caller's random-number
+state is restored afterwards. With \code{seed = NULL}
 one integer is first drawn from the current stream (so an earlier
 \code{\link[=set.seed]{set.seed()}} reproduces the result) and stored in \code{x$settings$seed}.
-With \code{B = 0}, or without the calibration checks, no random numbers are
-used. The draws take a few seconds for large fits. The exact coverage
+With \code{B = 0}, or without the calibration checks, only \code{icc_z} can use
+random numbers. The draws take a few seconds for large fits. The exact coverage
 tests take longer when the SEs of a relation differ, about half a minute
 for a relation of 100 rows, also with \code{B = 0}. For interactive use, name
 only the groups that you need, for example

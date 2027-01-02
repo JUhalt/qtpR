@@ -9,7 +9,7 @@ vignette: >
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-options(width = 100)
+old <- options(width = 100)
 ```
 
 Some theories say what one variable adds **beyond another**. An example: workload raises turnover intention, but only because it exhausts people. Among people who are equally exhausted, workload should then tell nothing more about turnover intention. Its *unique effect* is 0, although its plain correlation with turnover intention is not.
@@ -216,3 +216,7 @@ The unique effect of realistic threat is .33 or .11, depending on a number that 
 ## What a score does not show
 
 A unique effect of 0 is what full mediation predicts. It does not prove mediation. Other causal orders and a common cause can give the same correlations.
+
+```{r, include = FALSE}
+options(old)
+```

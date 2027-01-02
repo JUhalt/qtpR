@@ -36,9 +36,7 @@ reviews <- qtp_read(system.file("extdata", "checkpoint-example-reviews.csv",
                                 package = "qtpR"), type = "reviews")
 fit <- suppressWarnings(qtp_reviews(samples, reviews, tau = .05))
 progress <- qtp_progress(fit, draws = 50, seed = 1)
-\donttest{
 if (requireNamespace("ggplot2", quietly = TRUE)) plot(progress)
-}
 }
 \seealso{
 Other checkpoints:
