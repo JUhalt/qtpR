@@ -438,6 +438,15 @@
 #' When the sources left without a unit all have the same mean, their SE is 0
 #' and a shift is past the cut-off (`top_shift_se` is infinite); the message says
 #' so.
+#'
+#' *These values leave out only the scores of a unit.* Its estimates stay in the
+#' running average of all later rows and in tau. So an odd study that made this
+#' average bad can go unnoticed. Example: in `vignette("two-theories")` the
+#' CRPS skill of .315 in games is .084. Without the scores of the odd article
+#' it is .094. Without the article in the data it is .000. To see the result
+#' without a study, leave it out and run [qtp()] or [qtp_reviews()] again
+#' (`studies/robust-reference`).
+#'
 #' `skill_log_tails` notes a log-score skill whose mean and median differ in
 #' sign or by more than one SE. Neither score is safe from extreme results. When
 #' two commitments are compared, one extreme result has a limited effect on

@@ -84,6 +84,8 @@ These have no protocol that was fixed in advance. Each has a script that prints 
 
 [`few-earlier-studies`](few-earlier-studies/README.md): should forecasts with `tau = "prequential"` use a *t* distribution, because few earlier studies estimate tau? No. The CRPS skill is close to right without it, and each score would need a different one. With this setting read the CRPS skill and not the log skill: the log skill can make a wrong exact commitment look much worse than it is, and a first estimate better. Proved, calculated and simulated; not preregistered.
 
+[`robust-reference`](robust-reference/README.md): should the running reference use a robust average, which odd studies move less? No. With one or two earlier studies it would be the same as the ordinary average, and there an odd first study does most of its harm. Leaving the odd study out and running `qtp()` again shows more. The influence checks do not replace this.
+
 [`size-of-a-miss`](size-of-a-miss/README.md): could the package print an interval for the typical size of a miss? No. The plain interval is right only with known variances. A repaired one also holds with estimated variances, but only if every source reports one relation and the misses are normal. And below about 20 relations it is too wide to help. Proved, calculated and simulated; not preregistered.
 
 [`direct-test-reviews`](direct-test-reviews/README.md): does the test of sim18 keep its level when the commitment is a review? Yes, with the SD that `qtp_reviews()` scores with. Its rule was fixed in a commit before the run.

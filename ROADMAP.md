@@ -25,10 +25,9 @@ What each version changed is in the [news](https://github.com/JUhalt/qtpR/blob/m
 *What can go wrong that the package does not notice yet?* Each point needs a study of its own first, and the answer may be no.
 
 - A check for selective publication.
-- A reference forecaster that single odd studies move less, as an option.
 - The first version for CRAN. Versions before it are on GitHub and R-universe. One submission for three versions saves the reviewers and the users two rounds.
 
-Two other questions are answered, both with no. The package gets no interval for the typical size of a miss ([study](https://github.com/JUhalt/qtpR/blob/main/studies/size-of-a-miss/README.md)). Forecasts from few earlier studies keep the normal distribution ([study](https://github.com/JUhalt/qtpR/blob/main/studies/few-earlier-studies/README.md)).
+Three other questions are answered, all with no. The package gets no interval for the typical size of a miss ([study](https://github.com/JUhalt/qtpR/blob/main/studies/size-of-a-miss/README.md)). Forecasts from few earlier studies keep the normal distribution ([study](https://github.com/JUhalt/qtpR/blob/main/studies/few-earlier-studies/README.md)). The running average gets no robust form, which single odd studies would move less ([study](https://github.com/JUhalt/qtpR/blob/main/studies/robust-reference/README.md)). Leaving the odd study out shows more.
 
 [What is open](https://github.com/JUhalt/qtpR/milestone/7)
 

@@ -93,9 +93,11 @@
                TopaMoriano2010 Att_to_Int (0.16), TopaMoriano2010 Att_to_PBC (-0.34),
                Li2019 Int_to_Beh (-0.29) and 4 more. [rstudent_gt_cut = 9; threshold:
                Poisson p >= 0.01]
-               Try: Inspect the listed rows in the source; if they are genuine,
-                    report the scores with and without them (see the influence
-                    checks).
+               Try: Inspect the listed rows in the source and repair errors. If a row
+                    is genuine, keep it in the main result. Then leave it out, run
+                    qtp() or qtp_reviews() again, and report both results. The
+                    influence checks do not replace this: they leave out only its
+                    scores and keep it in the running average.
         [PASS] within_relation_duplicates
         [N/A]  No CI columns: estimates were not checked against their intervals.
       
@@ -396,14 +398,20 @@
                most 1.16 SE (Li2019 Int_to_Beh (2019) #130: mean without it -0.4571,
                SE 0.0294; range over rows -0.4571 to -0.4133). [shift_se_skill_log =
                -1.16; untested cut-off: |shift| <= 1 SE(without), no sign flip]
-               Try: The result depends on one unit: report it with and without that
-                    unit, and check that unit's data (see data integrity).
+               Try: The result depends on one unit: check that unit's data (see data
+                    integrity). This check leaves out only the unit's scores. The
+                    estimates of a row or a source stay in the running average and in
+                    tau. So leave the unit out of the data, run qtp() or
+                    qtp_reviews() again, and report both results.
         [NOTE] skill_log: dropping one source moves the mean (-0.4229, SE 0.0468) by
                at most 1.22 SE (Li2019: mean without it -0.4591, SE 0.0297; range
                over sources -0.4591 to -0.4131). [shift_se_skill_log = -1.22;
                untested cut-off: |shift| <= 1 SE(without), no sign flip]
-               Try: The result depends on one unit: report it with and without that
-                    unit, and check that unit's data (see data integrity).
+               Try: The result depends on one unit: check that unit's data (see data
+                    integrity). This check leaves out only the unit's scores. The
+                    estimates of a row or a source stay in the running average and in
+                    tau. So leave the unit out of the data, run qtp() or
+                    qtp_reviews() again, and report both results.
         [NOTE] skill_crps: dropping one relation moves the mean (-0.0513, SE 0.0028)
                by at most 9.57 SE (Att_to_Int: mean without it -0.0268, SE 0.0026;
                range over relations -0.0591 to -0.0268). [shift_se_skill_crps = 9.57;
@@ -416,8 +424,11 @@
                most 3.58 SE (Att_to_Int: mean without it -0.1189, SE 0.0721; range
                over relations -0.4885 to -0.1189). [shift_se_z = 3.58; threshold:
                |shift| <= 1 SE(without), no sign flip]
-               Try: The result depends on one unit: report it with and without that
-                    unit, and check that unit's data (see data integrity).
+               Try: The result depends on one unit: check that unit's data (see data
+                    integrity). This check leaves out only the unit's scores. The
+                    estimates of a row or a source stay in the running average and in
+                    tau. So leave the unit out of the data, run qtp() or
+                    qtp_reviews() again, and report both results.
         [NOTE] skill_log: mean -0.423, median -0.286, 10% trimmed mean -0.332. Its
                mean is driven by tails; report both, next to skill_crps.
                [mean_minus_median = -0.137; threshold: same sign and |mean - median|
