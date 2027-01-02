@@ -95,7 +95,8 @@
 #'   \eqn{|r_i| >} `rstudent` is past the cut-off (reverse-coded scale?); the count
 #'   of \eqn{|r_i| >} `rstudent` against a Poisson count with mean
 #'   \eqn{2\Phi(-3)} per row is a note when its upper-tail p is below
-#'   `outlier_poisson_p`.
+#'   `outlier_poisson_p`. One such row alone never is. `print(x, detail = TRUE)`
+#'   names it all the same, because one odd study can move the running average.
 #' * `se_rounding`: an SE is a hit when \eqn{s \times 3.92} or
 #'   \eqn{s \times 2 \times 1.959964} lies within 1e-4 of a multiple of .01
 #'   (back-computed from a 2-decimal CI). Its possible relative error is
@@ -439,13 +440,16 @@
 #' and a shift is past the cut-off (`top_shift_se` is infinite); the message says
 #' so.
 #'
-#' *These values leave out only the scores of a unit.* Its estimates stay in the
-#' running average of all later rows and in tau. So an odd study that made this
-#' average bad can go unnoticed. Example: in `vignette("two-theories")` the
-#' CRPS skill of .315 in games is .084. Without the scores of the odd article
-#' it is .094. Without the article in the data it is .000. To see the result
-#' without a study, leave it out and run [qtp()] or [qtp_reviews()] again
-#' (`studies/robust-reference`).
+#' *These values leave out only the scores of a unit.* The estimates of a row,
+#' source, sample or paper stay in the running average of all later rows and in
+#' tau. So an odd study that made this average bad can go unnoticed. Example: in
+#' `vignette("two-theories")` the CRPS skill of .315 in games is .084. Without
+#' the scores of the odd article it is .094. Without the article in the data it
+#' is .000. To see the result without a study, leave it out and run [qtp()] or
+#' [qtp_reviews()] again (`studies/robust-reference`). A review's published value
+#' still contains a sample that it pooled, so look at
+#' `commitment = "recomputed"`, too. For a relation or a review the value here is
+#' what a new run gives, unless other relations borrow their tau.
 #'
 #' `skill_log_tails` notes a log-score skill whose mean and median differ in
 #' sign or by more than one SE. Neither score is safe from extreme results. When
@@ -2883,10 +2887,13 @@ check_run <- function(cf, opt) {
       po <- stats::ppois(sum(sg$outlier) - 1, ex, lower.tail = FALSE)
       flag(A, "outliers", "program", NA, "rstudent_gt_cut", sum(sg$outlier),
            sprintf("Poisson p >= %s", th$outlier_poisson_p), if (po < th$outlier_poisson_p) "note" else "ok",
-           sprintf("%d estimates lie more than %s SD from the rest of their relation (%.1f expected)%s.",
-                   sum(sg$outlier), th$rstudent, ex, if (!any(sg$outlier)) "" else
+           sprintf("%d %s more than %s SD from the rest of %s relation (%.1f expected)%s.%s",
+                   sum(sg$outlier), if (sum(sg$outlier) == 1L) "estimate lies" else "estimates lie", th$rstudent,
+                   if (sum(sg$outlier) == 1L) "its" else "their", ex, if (!any(sg$outlier)) "" else
                      paste0(": ", chk_list(sprintf("%s %s (%s)", sg$source_id, sg$relation,
-                                                   chk_f(sg$estimate, 2))[sg$outlier], 5L))))
+                                                   chk_f(sg$estimate, 2))[sg$outlier], 5L)),
+                   if (!any(sg$outlier) || po < th$outlier_poisson_p) "" else
+                     " So few can be chance, so the check passes. But one such study can move the running average."))
     }
     sr <- se_round
     out$se_rounding <- sr

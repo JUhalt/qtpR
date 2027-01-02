@@ -202,3 +202,35 @@ test_that("the list of passed checks names the parts of a check that passed", {
                   id = c(NA, "x", "y", "reference", "commitment", "S1", "S2"))
   expect_identical(check_pass_names(g), c("a", "b", "tails (reference)", "influence_source (z)"))
 })
+
+test_that("a single odd study is named although the check passes", {
+  # The first study is odd. The number is right, and its advantage comes from that study
+  y <- c(1.6, .31, .25, .36, .28, .33, .22, .30, .35, .27, .29)
+  d <- data.frame(relation = "a", source_id = paste0("s", 1:11), year = 2001:2011, estimate = y, se = .05,
+                  delta = .3, delta_se = 0, anchor_type = "theory_derived", anchor_year = 2000)
+  x <- qtp_check(suppressWarnings(qtp(d, commitment = "provided")), checks = "integrity", B = 0)
+  f <- x$flags[x$flags$check == "outliers", ]
+  expect_identical(c(as.character(f$severity), f$value), c("ok", "1"))
+  expect_match(f$message, "^1 estimate lies more than 3 SD from the rest of its relation .*: s1 a \\(1.60\\)\\. So few can be chance")
+  out <- paste(capture.output(print(x, detail = TRUE, width = 500)), collapse = "\n")
+  expect_match(out, "[PASS] 1 estimate lies more than 3 SD", fixed = TRUE)
+  expect_match(out, "Try: Inspect the listed rows in the source", fixed = TRUE)
+  expect_no_match(out, "\\[PASS\\][^\n]*, outliers")
+  # Without an odd study only the name of the check is listed
+  d$estimate[1L] <- .32
+  x <- qtp_check(suppressWarnings(qtp(d, commitment = "provided")), checks = "integrity", B = 0)
+  out <- paste(capture.output(print(x, detail = TRUE, width = 500)), collapse = "\n")
+  expect_match(out, "\\[PASS\\][^\n]*outliers")
+  expect_no_match(out, "SD from the rest")
+})
+
+test_that("the advice of the influence checks fits the unit and the fit", {
+  one <- list(settings = list(fit_class = "qtp_fit"))
+  rev <- list(settings = list(fit_class = "qtp_review_fit"))
+  expect_match(check_advice_for(c("influence_row", "influence_source"), one), "running average and in tau", fixed = TRUE)
+  expect_match(check_advice_for(c("influence_row", "outliers"), one), "run qtp() again", fixed = TRUE)
+  expect_match(check_advice_for(c("influence_sample", "influence_paper", "outliers"), rev),
+               "run qtp_reviews\\(\\) again, and report both results.*still contains a sample that it pooled")
+  expect_match(check_advice_for(c("influence_relation", "influence_review"), rev), "is what a new run gives, too", fixed = TRUE)
+  expect_match(check_advice_for("influence_pair", rev), "A pair cannot be left out", fixed = TRUE)
+})
