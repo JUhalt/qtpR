@@ -11,8 +11,9 @@ put("A", typed = c("r typed, Fisher z with 3 decimals", "r typed, Fisher z with 
 put("B", typed = c("exact", "two decimals", "1 to 4 decimals mixed", "only 3 decimals", "only 4 decimals"), se = se.sets, mu = .15, L = c(10, 20, 50))
 put("C", typed = c("typed, then times .5513", "typed, times .5513 with 3 decimals", "typed, times .5513 with 4 decimals", "r and SE typed, then Fisher z"), se = se.sets, mu = .15, L = c(10, 20, 50))
 put("D", typed = c(z4, "r typed, Fisher z with 3 decimals"), se = three, mu = c(0, .15, .3), L = c(20, 40), w = .2)
-set.seed(27); gate <- c(z = 0, power = 0)
-for (ty in c("exact", "two decimals")) for (w in c(1, .2)) { P <- hidden_programs(200, 6, 20, .1, .1, uniform(.05, .15), ty, w); x <- grid_test(P$Y, P$S, P$g); y <- corr_test(P$Y, P$S, P$g); stopifnot(identical(x$can, y$can)); gate <- pmax(gate, c(max(abs(x$zs - y$zs)[x$can]), max(abs(x$power - y$power)))) }
+set.seed(27); gate <- c(z = 0, power = 0, lucky = 0, records = 0)
+for (ty in c("exact", "two decimals")) for (w in c(1, .2)) { P <- hidden_programs(200, 6, 20, .1, .1, uniform(.05, .15), ty, w); x <- grid_test(P$Y, P$S, P$g); y <- corr_test(P$Y, P$S, P$g); g <- P$g[as.vector(row(P$Y))]; no <- !seq_len(max(g)) %in% g[decimals_of_r(as.vector(P$Y), as.vector(P$S), g) < 99]
+  stopifnot(identical(x$can[no], y$can[no])); gate <- c(pmax(gate[1:2], c(max(abs(x$zs - y$zs)[x$can & no]), max(abs(x$power - y$power)[no]))), gate[3] + sum(!no), gate[4] + length(no)) }
 t0 <- Sys.time(); hit <- qnorm(.95)
 res <- do.call(rbind, lapply(seq_len(nrow(cells)), function(i) { c <- cells[i, ]; set.seed(275000 + i); m <- if (c$part == "D") M %/% 2L else M
   P <- hidden_programs(m, c$R, c$L, c$mu, c$tau, SE[[c$se]], c$typed, c$w); o <- corr_test(P$Y, P$S, P$g, power = c$part == "D"); f <- o$zs > hit; k <- !o$hidden
@@ -20,7 +21,7 @@ res <- do.call(rbind, lapply(seq_len(nrow(cells)), function(i) { c <- cells[i, ]
   data.frame(c, programs = m, in.window = mean(o$n), can = mean(o$can), repeated = mean(o$repeated), explained = mean(o$explained), skipped = mean(!k), without.skip = mean(f), finding = mean(f & k), if.tested = mean(f[k]), stated = if (c$part == "D") mean(o$power[k]) else NA) }))
 write.csv(res, file.path(out, "cells.csv"), row.names = FALSE)
 v <- sprintf("sim27-typed-correlations: %d cells, %d programs per cell (part D %d), %s", nrow(res), M, M %/% 2L, format(Sys.time() - t0)); say <- function(...) v <<- c(v, sprintf(...)); of <- function(p) res[res$part %in% p, ]; D <- of("D"); d <- D$stated - D$if.tested
-say("Rule 1, gate: largest difference from sim26 in z %.1e, in the stated chance %.1e: %s", gate[1], gate[2], if (max(gate) <= .02) "passed" else "FAILED, the run does not count")
+say("Rule 1, gate: largest difference from sim26 in z %.1e, in the stated chance %.1e (%d of %d records left out, because a value fits a correlation by luck): %s", gate[1], gate[2], as.integer(gate[3]), as.integer(gate[4]), if (max(gate[1:2]) <= 1e-6) "passed" else "FAILED, the run does not count")
 for (p in c("A", "B", "C")) say("Rule 2, part %s: false findings %.3f to %.3f in %d cells (without skipping up to %.3f); limit .075: %s", p, min(of(p)$finding), max(of(p)$finding), nrow(of(p)), max(of(p)$without.skip), if (max(of(p)$finding) <= .075) "passed" else if (p == "A") "change A is not used" else "the help names the cells")
 say("Rule 3, skipped without need: up to %.3f in %d cells; limit .05: %s", max(of(c("A", "B"))$skipped), nrow(of(c("A", "B"))), if (max(of(c("A", "B"))$skipped) <= .05) "passed" else "the help names the cells")
 say("Rule 4, stated chance minus share found: %.3f to %.3f in %d cells; allowed -.15 to .05: %s", min(d), max(d), nrow(D), if (any(d > .05)) "no number for such values" else if (any(d < -.15)) "the message says 'at least'" else "the message may give it")

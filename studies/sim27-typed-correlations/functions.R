@@ -9,7 +9,7 @@ decimals_of_r <- function(y, s, g) { r <- tanh(pmax(pmin(y, 3), -3)); D <- rep(7
   tol <- 1.01 * pmax(.5 * 10^-D, 1e-7 * abs(y)); d <- rep(99, length(y))
   for (j in 4:1) { q <- round(r, j); fit <- abs(y) < 3 & q != 0 & abs(q) < 1; fit[fit] <- abs(atanh(q[fit]) - y[fit]) <= tol[fit]; luck <- 2 * tol * (1 - r^2) * 10^j
     most <- (rowsum(as.numeric(fit), g) / rowsum(rep(1, length(y)), g))[as.character(g), 1] > .5; d[fit & 10^-j > s * (1 - r^2) / 100 & (luck <= .02 | most & luck <= .25)] <- j }
-  d }
+  d[d >= D] <- 99; d }   # the typed correlation must be coarser than the estimate: .080 from r = .08 is, .08 among values with two decimals is not
 # The possible values of x = z - LINE for such a value: atanh(k * 10^-j), and the probability of the interval atanh((k -+ .5) * 10^-j)
 nodes_r <- function(m, sd, s, d, h = 1) { out <- list()
   for (j in sort(unique(d[d < 99]))) { i <- which(d == j); st <- 10^-j; lo <- ceiling(tanh((LINE - h) * s[i]) / st); k <- max(floor(tanh((LINE + h) * s[i]) / st) - lo) + 1; K <- lo + rep(0:(k - 1), each = length(i)); dim(K) <- c(length(i), k)
@@ -19,7 +19,7 @@ nodes_r <- function(m, sd, s, d, h = 1) { out <- list()
 # grid_test() of sim26 with these values. hidden: TRUE if more results share their z with another source than the known steps explain
 corr_test <- function(Y, S, g, src = NULL, h = 1, power = TRUE) {
   if (is.null(src)) { src <- seq_along(Y); dim(src) <- dim(Y) }
-  f <- fit_rows(Y, S); G <- max(g); DR <- decimals_of_r(as.vector(Y), as.vector(S), g[as.vector(row(Y))]); DR[DR >= decimals_of(as.vector(Y), as.vector(S))] <- 99; k <- which(DR < 99); if (length(k)) Y[k] <- atanh(round(tanh(Y[k]), DR[k]))
+  f <- fit_rows(Y, S); G <- max(g); DR <- decimals_of_r(as.vector(Y), as.vector(S), g[as.vector(row(Y))]); k <- which(DR < 99); if (length(k)) Y[k] <- atanh(round(tanh(Y[k]), DR[k]))
   i <- which(abs(Y / S - LINE) < h & is.finite(S) & S > 0); r <- row(Y)[i]; gi <- g[r]; y <- Y[i]; s <- S[i]; x <- y / s - LINE
   add <- function(v) { o <- numeric(G); a <- rowsum(v, gi); o[as.integer(rownames(a))] <- a; o }
   dr <- DR[i]; dy <- ifelse(dr < 99, 99, decimals_of(y, s)); ds <- decimals_of(s, s)

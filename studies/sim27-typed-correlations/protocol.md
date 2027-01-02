@@ -2,10 +2,11 @@
 
 Fixed on 2027-01-02, before the run. The code is in `functions.R` and `run.R`.
 
-*Two earlier versions were started and stopped after some minutes. No result was read.*
+*Three earlier versions were started and stopped after some minutes. No result of these runs was read.*
 
 - *Commit d00cc3b: it found a typed correlation only if Fisher z had all its decimals. The bundled sheet has six decimals, as most real sheets have few.*
 - *Commit bd0c5f0: a mistake in the code. All settings with 3, 4 or 6 decimals had 4. A test of the package found it.*
+- *Commit eadf934: with three decimals, a correlation of .08 becomes a Fisher z of .080. The code took this for a typed .08 and not for a correlation. So up to 4 of 10 sheets were skipped without need in a trial.*
 
 ## 1. Question
 
@@ -18,7 +19,7 @@ Can the check use the typed correlation, and can it notice hidden steps in a bet
 
 ## 2. The changes
 
-**A. Find the typed correlation.** Fisher z is atanh(r), so tanh(z) gives r back. A correlation r with up to four decimals *fits* an estimate if atanh(r) differs from it by no more than the last decimal of the estimate allows. (An estimate has at least as many decimals as most of its record: .51 is .510 if the others have three.) Some fits are luck: an estimate with three decimals fits a correlation with two decimals in about 1 of 10 cases. So a fit counts only if luck gives it in at most .02 of values, or if more than half of the record fits and luck gives it in at most .25. Then:
+**A. Find the typed correlation.** Fisher z is atanh(r), so tanh(z) gives r back. A correlation r with up to four decimals *fits* an estimate if atanh(r) differs from it by no more than the last decimal of the estimate allows. (An estimate has at least as many decimals as most of its record: .51 is .510 if the others have three. The correlation must have fewer decimals than the estimate.) Some fits are luck: an estimate with three decimals fits a correlation with two decimals in about 1 of 10 cases. So a fit counts only if luck gives it in at most .02 of values, or if more than half of the record fits and luck gives it in at most .25. Then:
 
 - The values that the estimate could have taken are atanh(k x 10^-j) for whole numbers k. The probability of each is that of the interval from atanh((k - .5) x 10^-j) to atanh((k + .5) x 10^-j). This is the calculation of sim25 on the scale of r.
 - Behind the typed r lie exact values in an interval of width 10^-j / (1 - r^2). The stated chance uses this width.
@@ -33,7 +34,7 @@ The standard deviation is sqrt(2 x sum of e(1 - e)), with e the chance for each 
 
 ## 3. What was known before
 
-Three trials with 300 to 500 programs in each of 59 settings. False findings: .000 to .070 in the settings with typed correlations. The repeated share and the explained share were alike where all steps are known (.97 and .97; .74 and .72), and no such program was skipped. With hidden steps .16 to 1.00 were skipped. The share was low where the steps were small beside the SEs, and there the test gave few false findings without skipping, too. The stated chance was .135 too low to .005 too high.
+Four trials with 300 to 600 programs in each of 65 settings. False findings: .000 to .070 in the settings with typed correlations. A trial of all settings with 40 programs each and other random numbers: no sheet was skipped without need. The repeated share and the explained share were alike where all steps are known (.97 and .97; .74 and .72), and no such program was skipped. With hidden steps .16 to 1.00 were skipped. The share was low where the steps were small beside the SEs, and there the test gave few false findings without skipping, too. The stated chance was .135 too low to .005 too high.
 
 ## 4. Settings
 
@@ -49,7 +50,7 @@ Programs have 6 relations of 10, 20, 50 or 100 studies, or one relation of 30. T
 
 ## 5. Rules
 
-1. **Gate.** On values that are no typed correlations the test gives the z and the stated chance of sim26. Largest difference allowed: .02.
+1. **Gate.** On values that are no typed correlations the test gives the z and the stated chance of sim26. Largest difference allowed: 1e-6. Records in which a value fits a correlation by luck are left out and counted (in a trial 4 of 48,000 exact values, in 4 of 800 records; the largest change of z there was .03).
 2. **False findings** (parts A, B and C): at most .075 in every cell. If a cell of part A fails, change A is not used. If a cell of part B or C fails, the help names it.
 3. **Skipped without need** (parts A and B): at most .05 of programs in every cell. Otherwise the help names the cells.
 4. **Part D.** The stated chance is at most .05 higher and .15 lower than the share of findings. If it is too high in a cell, the message gives no number for such values. If it is only too low, the message says "at least".
