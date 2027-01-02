@@ -60,7 +60,7 @@ Programs have 6 relations with 10 or 20 studies, 1,000 programs per cell (Monte 
 | Heavy tails (*t* with 3 df) | .015 | .002 | .005 |
 | Strong skew (skewness 2) | .006 | .001 | .003 |
 
-One odd first study makes such a number read better about five to eight times as often. A robust average takes back about a third to a half of this. Leaving the study out takes back nearly all of it. If the first *two* studies are odd, neither helps much.
+One odd first study makes such a number read better about five to eight times as often. A robust average takes back about a third to a half of this. Leaving the study out takes back nearly all of it. If the first *two* studies are odd, neither of the two remedies is clearly better than the other.
 
 **A right number.** How often does it read better?
 
